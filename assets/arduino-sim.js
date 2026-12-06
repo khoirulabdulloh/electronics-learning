@@ -4,7 +4,9 @@
    if/else, for, while, do-while, break/continue, functions with parameters and return,
    Serial.begin/print/println/available/read/peek/parseInt/parseFloat, delay, millis, pinMode,
    digitalWrite/digitalRead (pin 13 = L light), analogRead (noise), random/randomSeed,
-   abs/min/max/constrain/map/sq/sqrt/pow, tone/noTone (buzzer), Servo objects (#include <Servo.h>, attach/write/read/detach).
+   abs/min/max/constrain/map/sq/sqrt/pow, tone/noTone (buzzer), Servo objects (#include <Servo.h>, attach/write/read/detach),
+   lists (arrays, 1 or 2 dimensions, char arrays from "text"), B01010101 constants,
+   LCD objects (LiquidCrystal_I2C, Adafruit_LiquidCrystal, LiquidCrystal) and Keypad objects (Keypad.h, getKey).
    Error messages are written for beginners.
 
    API:  ArduinoSim.compile(src) -> { ok, prog } | { ok:false, error:{ line, msg } }
@@ -74,7 +76,8 @@
       }
       if (/[A-Za-z_]/.test(c)) {
         var id = /^[A-Za-z_]\w*/.exec(src.slice(i))[0];
-        toks.push({ t: "id", v: id, line: line });
+        if (/^B[01]{1,8}$/.test(id)) toks.push({ t: "num", v: parseInt(id.slice(1), 2), nt: "int", line: line });   // Arduino binary constants like B01100000
+        else toks.push({ t: "id", v: id, line: line });
         i += id.length; continue;
       }
       var two = src.substr(i, 2);
@@ -89,7 +92,13 @@
 
   /* ---------------- parser ---------------- */
   var TYPEWORDS = ["int", "long", "float", "double", "bool", "boolean", "char", "byte", "void", "unsigned", "signed", "const", "short", "word", "static", "volatile"];
-  function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; this.servos = {}; }
+  var OBJTYPES = { LiquidCrystal_I2C: "lcd", Adafruit_LiquidCrystal: "lcd", LiquidCrystal: "lcd", Keypad: "keypad" };
+  var OBJMETHODS = {
+    lcd: ["init", "begin", "backlight", "noBacklight", "setBacklight", "clear", "home", "setCursor", "print", "write", "display", "noDisplay", "cursor", "noCursor", "blink", "noBlink"],
+    keypad: ["getKey"]
+  };
+  var OBJLIB = { LiquidCrystal_I2C: "LiquidCrystal_I2C.h", Adafruit_LiquidCrystal: "Adafruit_LiquidCrystal.h", LiquidCrystal: "LiquidCrystal.h", Keypad: "Keypad.h" };
+  function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; this.servos = {}; this.objs = {}; }
   Parser.prototype = {
     peek: function (k) { return this.toks[this.p + (k || 0)]; },
     next: function () { return this.toks[this.p++]; },
@@ -140,6 +149,22 @@
           this.expect(";");
           continue;
         }
+        if (t.t === "id" && OBJTYPES[t.v]) {                       // LiquidCrystal_I2C lcd(0x27, 16, 2);  or  Keypad keypad = Keypad(...);
+          this.next();
+          var on = this.next();
+          if (on.t !== "id") throw new SimError(t.line, "A name is missing after " + t.v + ".");
+          var oargs = [];
+          if (this.is("(")) oargs = this.args(t.v);
+          else if (this.accept("=")) {
+            var ce = this.expr();
+            if (ce.k !== "call" || ce.name !== t.v) throw new SimError(on.line, "Write it like this: " + t.v + " " + on.v + " = " + t.v + "( ... );");
+            oargs = ce.args;
+          }
+          if (this.objs[on.v] || this.servos[on.v]) throw new SimError(on.line, "There are two things called " + on.v + ". Give each one its own name.");
+          this.objs[on.v] = { type: t.v, kind: OBJTYPES[t.v], args: oargs, line: on.line };
+          this.expect(";");
+          continue;
+        }
         if (t.t === "id" && t.v === "String") throw new SimError(t.line, "String variables are not used in this course yet. Print text directly with Serial.print(\"...\").");
         if (!this.isType()) {
           if (t.t === "id") {
@@ -177,7 +202,7 @@
       }
       if (!funcs.setup) throw new SimError(1, "Your sketch needs a setup() function: void setup() { ... }");
       if (!funcs.loop) throw new SimError(1, "Your sketch needs a loop() function: void loop() { ... } (it can be empty).");
-      return { globals: globals, funcs: funcs, calls: this.calls, servos: this.servos };
+      return { globals: globals, funcs: funcs, calls: this.calls, servos: this.servos, objs: this.objs };
     },
     declRest: function (ty) {
       if (ty.t === "void") throw new SimError(ty.line, "A variable cannot have the type void.");
@@ -186,12 +211,33 @@
         var nm = this.next();
         if (nm.t !== "id") throw new SimError(nm.line, "A name is missing after the type.");
         if (TYPEWORDS.indexOf(nm.v) >= 0) throw new SimError(nm.line, "'" + nm.v + "' is a special word and cannot be used as a name.");
-        if (this.is("[")) throw new SimError(nm.line, "Lists (arrays) are not supported in this simulator yet.");
+        var dims = null;
+        if (this.is("[")) {
+          dims = [];
+          while (this.accept("[")) {
+            dims.push(this.is("]") ? null : this.expr());
+            this.expect("]", "after the size of the list");
+          }
+          if (dims.length > 2) throw new SimError(nm.line, "Lists with more than 2 [ ] are not supported here.");
+        }
         var init = null;
-        if (this.accept("=")) init = this.expr();
-        list.push({ name: nm.v, init: init, line: nm.line });
+        if (this.accept("=")) init = dims ? this.listInit() : this.expr();
+        list.push({ name: nm.v, init: init, dims: dims, line: nm.line });
       } while (this.accept(","));
       return { k: "decl", type: ty.t, list: list, line: ty.line };
+    },
+    listInit: function () {
+      var t = this.peek();
+      if (t.t === "str") { this.next(); return { k: "strlit", v: t.v, line: t.line }; }
+      if (!this.is("{")) throw new SimError(t.line, "A list starts with { and ends with }, for example: int pins[3] = {2, 3, 4};");
+      this.next();
+      var items = [];
+      while (!this.is("}")) {
+        items.push(this.is("{") ? this.listInit() : this.expr());
+        if (!this.accept(",")) break;
+      }
+      this.expect("}", "at the end of the list");
+      return { k: "list", items: items, line: t.line };
     },
     block: function () {
       var line = this.peek().line;
@@ -209,6 +255,7 @@
       if (t.t === "op" && t.v === "{") return this.block();
       if (t.t === "op" && t.v === ";") { this.next(); return { k: "empty", line: t.line }; }
       if (t.t === "id") {
+        if (OBJTYPES[t.v] && this.peek(1).t === "id") throw new SimError(t.line, "Make the " + t.v + " at the top of the sketch, outside setup() and loop().");
         if (t.v === "Servo" && this.peek(1).t === "id") throw new SimError(t.line, "Make the servo at the top of the sketch, outside setup() and loop(): Servo " + this.peek(1).v + ";");
         if (this.isType()) {
           var ty = this.type();
@@ -267,9 +314,9 @@
     assign: function () {
       var left = this.ternary(), t = this.peek();
       if (t.t === "op" && ["=", "+=", "-=", "*=", "/=", "%="].indexOf(t.v) >= 0) {
-        if (left.k !== "var") throw new SimError(t.line, "The left side of " + t.v + " must be a variable name.");
+        if (left.k !== "var" && left.k !== "index") throw new SimError(t.line, "The left side of " + t.v + " must be a variable name.");
         this.next();
-        return { k: "assign", op: t.v, name: left.name, e: this.assign(), line: t.line };
+        return { k: "assign", op: t.v, name: left.name, idx: left.idx || null, e: this.assign(), line: t.line };
       }
       return left;
     },
@@ -300,8 +347,8 @@
       if (t.t === "op" && (t.v === "++" || t.v === "--")) {
         this.next();
         var tg = this.unary();
-        if (tg.k !== "var") throw new SimError(t.line, t.v + " only works on a variable.");
-        return { k: "inc", op: t.v, name: tg.name, pre: true, line: t.line };
+        if (tg.k !== "var" && tg.k !== "index") throw new SimError(t.line, t.v + " only works on a variable.");
+        return { k: "inc", op: t.v, name: tg.name, idx: tg.idx || null, pre: true, line: t.line };
       }
       if (t.t === "op" && t.v === "(" && this.isType(1)) {
         this.next(); var ct = this.type(); this.expect(")");
@@ -313,9 +360,14 @@
       var e = this.primary();
       for (;;) {
         var t = this.peek();
-        if (t.t === "op" && (t.v === "++" || t.v === "--")) {
-          if (e.k !== "var") throw new SimError(t.line, t.v + " only works on a variable.");
-          this.next(); e = { k: "inc", op: t.v, name: e.name, pre: false, line: t.line };
+        if (t.t === "op" && t.v === "[") {
+          if (e.k !== "var") throw new SimError(t.line, "[ ] only works after the name of a list.");
+          var idx = [];
+          while (this.accept("[")) { idx.push(this.expr()); this.expect("]", "after the box number"); }
+          e = { k: "index", name: e.name, idx: idx, line: t.line };
+        } else if (t.t === "op" && (t.v === "++" || t.v === "--")) {
+          if (e.k !== "var" && e.k !== "index") throw new SimError(t.line, t.v + " only works on a variable.");
+          this.next(); e = { k: "inc", op: t.v, name: e.name, idx: e.idx || null, pre: false, line: t.line };
         } else return e;
       }
     },
@@ -394,9 +446,9 @@
 
   var CONSTS = { HIGH: V("int", 1), LOW: V("int", 0), OUTPUT: V("int", 1), INPUT: V("int", 0), INPUT_PULLUP: V("int", 2),
     LED_BUILTIN: V("int", 13), A0: V("int", 14), A1: V("int", 15), A2: V("int", 16), A3: V("int", 17), A4: V("int", 18), A5: V("int", 19),
-    "true": V("bool", 1), "false": V("bool", 0), PI: V("float", Math.PI), DEC: V("int", 10), HEX: V("int", 16), OCT: V("int", 8), BIN: V("int", 2) };
+    "true": V("bool", 1), "false": V("bool", 0), PI: V("float", Math.PI), NO_KEY: V("char", 0), DEC: V("int", 10), HEX: V("int", 16), OCT: V("int", 8), BIN: V("int", 2) };
   var BUILTINS = ["delay", "delayMicroseconds", "millis", "micros", "pinMode", "digitalWrite", "digitalRead", "analogRead", "analogWrite",
-    "random", "randomSeed", "abs", "min", "max", "constrain", "map", "sq", "sqrt", "pow", "log", "exp", "round", "tone", "noTone"];
+    "random", "randomSeed", "abs", "min", "max", "constrain", "map", "sq", "sqrt", "pow", "log", "exp", "round", "tone", "noTone", "makeKeymap"];
   var SERIAL = ["begin", "print", "println", "available", "read", "peek", "parseInt", "parseFloat", "flush", "end", "write"];
 
   function Signal(kind, val) { this.kind = kind; this.val = val; }
@@ -411,6 +463,10 @@
     this.pins = {}; this.modes = {}; this.ledEvents = []; this.warnings = []; this.pwm = {};
     this.toneEvents = [];                                   // { t, pin, f (0 = silent), dur (ms or 0 = until noTone) }
     this.servoEvents = []; this.servoObj = {};              // servoEvents: { t, pin, angle }; servoObj[name] = { pin, angle }
+    this.objs = {}; this.lcdEvents = [];                    // lcdEvents: { t, lines: ["...", "..."], light }
+    /* keypad: checks give opts.keys = [[ms, "5"], ...] (labels of the standard 4x4 keypad); live: pressKey(label) */
+    this.keyScript = (this.opts.keys || []).map(function (k) { return { at: k[0], key: k[1] }; });
+    this.keyQueue = [];
     /* buttons: pins with a push button connected. Live: this.buttons[pin] = true while pressed.
        Checks: opts.presses = [{ pin, at (ms), dur (ms), bounce (true = contacts bounce for 4 ms) }]
        Buttons are wired from the pin to GND (as in the course): INPUT_PULLUP reads pressed = LOW. */
@@ -481,11 +537,14 @@
     num: function (val, line, what) {
       if (val === undefined) throw new SimError(line, "This function gives nothing back (void), so it cannot be used as a value" + (what ? " in " + what : "") + ".");
       if (val.t === "str") throw new SimError(line, "You cannot do maths with text. To print text and a number, use two print commands.");
+      if (val.t === "arr") throw new SimError(line, val.ref.name + " is a list. Use one box of it, for example " + val.ref.name + "[0].");
       return val;
     },
     run: function* () {
       var self = this;
       for (var g = 0; g < this.prog.globals.length; g++) yield* this.execDecl(this.prog.globals[g], this.globals);
+      var on = Object.keys(this.prog.objs || {});
+      for (var oi = 0; oi < on.length; oi++) yield* this.makeObj(on[oi], this.prog.objs[on[oi]]);
       yield* this.call("setup", [], 0);
       for (;;) {
         yield* this.call("loop", [], 0);
@@ -496,13 +555,131 @@
     execDecl: function* (d, sc) {
       for (var i = 0; i < d.list.length; i++) {
         var it = d.list[i], v = 0;
+        if (it.dims) { yield* this.declArray(d.type, it, sc); continue; }
         if (it.init) {
           var r = yield* this.eval(it.init, sc);
           if (r === undefined) this.num(r, it.line);
-          if (r.t === "str") throw new SimError(it.line, "A number box cannot hold text. Text goes straight into Serial.print(\"...\").");
+          if (r.t === "str") throw new SimError(it.line, "A number box cannot hold text. Text goes straight into Serial.print(\"...\"). For a word, use a char list: char word[] = \"hi\";");
+          if (r.t === "arr") this.num(r, it.line);
           v = r.v;
         }
         this.declare(sc, d.type, it.name, v, it.line);
+      }
+    },
+    declArray: function* (type, it, sc) {
+      var dims = [], k;
+      for (k = 0; k < it.dims.length; k++) {
+        if (it.dims[k] === null) dims.push(null);
+        else { var dv = this.num(yield* this.eval(it.dims[k], sc), it.line, "[ ]"); if (dv.v < 1 || dv.v > 2000) throw new SimError(it.line, "A list needs a size from 1 to 2000."); dims.push(Math.trunc(dv.v)); }
+      }
+      var init = it.init, flat = [];
+      if (init && init.k === "strlit") {
+        if (type !== "char" && type !== "byte") throw new SimError(it.line, "Only a char list can hold text, for example: char word[] = \"hello\";");
+        for (k = 0; k < init.v.length; k++) flat.push(init.v.charCodeAt(k));
+        flat.push(0);
+        if (dims[0] === null) dims[0] = flat.length;
+      } else if (init) {
+        if (dims.length === 1) {
+          if (dims[0] === null) dims[0] = init.items.length;
+          for (k = 0; k < init.items.length; k++) {
+            if (init.items[k].k === "list") throw new SimError(it.line, "This list has one [ ], so it cannot hold { } inside { }.");
+            flat.push(this.num(yield* this.eval(init.items[k], sc), it.line).v);
+          }
+        } else {
+          if (dims[1] === null) throw new SimError(it.line, "Give the second size of the list, for example: char keys[4][4].");
+          if (dims[0] === null) dims[0] = init.items.length;
+          for (var r = 0; r < init.items.length; r++) {
+            var row = init.items[r];
+            if (row.k !== "list") throw new SimError(it.line, "Each row of the list goes in its own { }.");
+            if (row.items.length > dims[1]) throw new SimError(it.line, "Row " + (r + 1) + " has " + row.items.length + " values, but each row has room for " + dims[1] + ".");
+            for (k = 0; k < dims[1]; k++) flat[r * dims[1] + k] = k < row.items.length ? this.num(yield* this.eval(row.items[k], sc), it.line).v : 0;
+          }
+        }
+      }
+      if (dims[0] === null) throw new SimError(it.line, "Give the size of the list, for example: int values[5];");
+      var size = dims.reduce(function (a, b) { return a * b; }, 1);
+      if (flat.length > size) throw new SimError(it.line, "The list " + it.name + " has room for " + size + " values, but you gave " + flat.length + ".");
+      var data = [];
+      for (k = 0; k < size; k++) data.push(wrap(type, flat[k] || 0));
+      if (Object.prototype.hasOwnProperty.call(sc.vars, it.name)) throw new SimError(it.line, "'" + it.name + "' is made twice here. Make each variable only once.");
+      sc.vars[it.name] = { t: type, arr: true, dims: dims, data: data, name: it.name };
+    },
+    cell: function* (ref, idxNodes, sc, line) {
+      if (!ref.arr) throw new SimError(line, ref.name ? ref.name + " is not a list, so it has no [ ]." : "This is not a list, so it has no [ ].");
+      if (idxNodes.length !== ref.dims.length) throw new SimError(line, ref.name + " needs " + ref.dims.length + " box number" + (ref.dims.length > 1 ? "s, like " + ref.name + "[0][1]." : ", like " + ref.name + "[0]."));
+      var pos = 0;
+      for (var k = 0; k < idxNodes.length; k++) {
+        var iv = this.num(yield* this.eval(idxNodes[k], sc), line, "[ ]").v;
+        if (iv !== Math.trunc(iv)) throw new SimError(line, "A box number must be a whole number.");
+        if (iv < 0 || iv >= ref.dims[k]) throw new SimError(line, "The list " + ref.name + " has " + ref.dims[k] + " boxes (numbers 0 to " + (ref.dims[k] - 1) + "), but you used box " + iv + ". The first box is number 0.");
+        pos = pos * ref.dims[k] + iv;
+      }
+      return pos;
+    },
+    makeObj: function* (name, o) {
+      var args = [];
+      for (var i = 0; i < o.args.length; i++) args.push(yield* this.eval(o.args[i], this.globals));
+      if (o.kind === "lcd") {
+        var cols = 16, rows = 2;
+        if (o.type === "LiquidCrystal_I2C") { if (args.length < 3) throw new SimError(o.line, "Write it like this: LiquidCrystal_I2C " + name + "(0x27, 16, 2);"); cols = args[1].v; rows = args[2].v; }
+        this.objs[name] = { kind: "lcd", type: o.type, cols: cols, rows: rows, on: false, light: o.type !== "LiquidCrystal_I2C", col: 0, row: 0, buf: [], name: name };
+        this.lcdBlank(this.objs[name]);
+      } else if (o.kind === "keypad") {
+        if (args.length !== 5 || !args[0] || args[0].t !== "arr") throw new SimError(o.line, "Write it like this: Keypad " + name + " = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);");
+        this.objs[name] = { kind: "keypad", keys: args[0].ref, rows: args[3].v, cols: args[4].v, name: name };
+      }
+    },
+    lcdBlank: function (L) { L.buf = []; for (var r = 0; r < L.rows; r++) L.buf.push(new Array(L.cols + 1).join(" ")); },
+    lcdShow: function (L) {
+      var lines = L.on ? L.buf.slice() : L.buf.map(function (x) { return x.replace(/./g, " "); });
+      this.lcdEvents.push({ t: this.time, lines: lines, light: L.light && L.on, obj: L.name });
+      if (this.opts.onLcd) this.opts.onLcd(lines, L.light && L.on);
+    },
+    objCall: function (name, m, args, L) {
+      var o = this.objs[name], self = this;
+      if (!o) throw new SimError(L, name + " is not ready yet.");
+      function need(k) { if (args.length < k) throw new SimError(L, name + "." + m + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); }
+      if (o.kind === "lcd") {
+        switch (m) {
+          case "init": o.on = true; o.col = 0; o.row = 0; this.lcdBlank(o); this.lcdShow(o); return undefined;
+          case "begin": o.on = true; o.col = 0; o.row = 0; if (args.length >= 2) { o.cols = args[0].v; o.rows = args[1].v; } this.lcdBlank(o); this.lcdShow(o); return undefined;
+          case "backlight": o.light = true; this.lcdShow(o); return undefined;
+          case "noBacklight": o.light = false; this.lcdShow(o); return undefined;
+          case "setBacklight": need(1); o.light = !!args[0].v; this.lcdShow(o); return undefined;
+          case "clear": this.lcdBlank(o); o.col = 0; o.row = 0; this.time += 2; this.lcdShow(o); return undefined;   // clear takes about 2 ms
+          case "home": o.col = 0; o.row = 0; return undefined;
+          case "setCursor":
+            need(2);
+            if (args[1].v < 0 || args[1].v >= o.rows) throw new SimError(L, "The screen has rows 0 to " + (o.rows - 1) + ". setCursor(column, row): the column comes first.");
+            if (args[0].v < 0 || args[0].v >= o.cols) throw new SimError(L, "The screen has columns 0 to " + (o.cols - 1) + ".");
+            o.col = args[0].v; o.row = args[1].v; return undefined;
+          case "print": case "write": {
+            if (!o.on && !this.warned["lcdinit" + name]) { this.warned["lcdinit" + name] = true; this.warnings.push("lcdInit"); if (this.opts.onNote) this.opts.onNote("The screen shows nothing: " + name + (o.type === "LiquidCrystal_I2C" ? ".init();" : ".begin(16, 2);") + " is missing in setup()."); }
+            if (args.length > 2) throw new SimError(L, name + ".print prints one thing at a time.");
+            var txt = m === "write" ? String.fromCharCode(args[0].v) : this.fmt(args[0], args[1]);
+            var line = o.buf[o.row].split("");
+            for (var i = 0; i < txt.length; i++) {
+              if (txt[i] === "\n" || txt[i] === "\r") continue;
+              if (o.col < o.cols) line[o.col] = txt[i];
+              o.col++;
+            }
+            o.buf[o.row] = line.join("");
+            this.lcdShow(o);
+            return undefined;
+          }
+          default: return undefined;   // display, cursor, blink ...
+        }
+      }
+      if (o.kind === "keypad") {
+        /* getKey: the next key press (once per press), or NO_KEY (0) */
+        var label = null;
+        if (this.keyScript.length && this.keyScript[0].at <= this.time) label = this.keyScript.shift().key;
+        else if (this.keyQueue.length) label = this.keyQueue.shift();
+        if (label === null) return V("char", 0);
+        var STD = ["123A", "456B", "789C", "*0#D"], pos = -1;
+        STD.forEach(function (rw, r) { var c = rw.indexOf(label); if (c >= 0) pos = r * o.keys.dims[o.keys.dims.length - 1] + c; });
+        var code = pos >= 0 && pos < o.keys.data.length ? o.keys.data[pos] : 0;
+        return V("char", code);
       }
     },
     tick: function* () {
@@ -563,6 +740,7 @@
       f.params.forEach(function (p, i) {
         if (args[i] === undefined) throw new SimError(line, "A void function cannot be used as a value for " + name + ".");
         if (args[i].t === "str") throw new SimError(line, name + " needs a number for " + p.name + ", not text.");
+        if (args[i].t === "arr") throw new SimError(line, "A whole list cannot be given to a function in this simulator. Give one box, like " + args[i].ref.name + "[0], or use the list directly inside the function.");
         sc.vars[p.name] = { t: p.type, v: wrap(p.type, args[i].v) };
       });
       var ret;
@@ -582,10 +760,22 @@
       switch (e.k) {
         case "num": return { t: e.nt, v: e.v };
         case "str": return { t: "str", v: e.v };
-        case "var": { var r = this.lookup(sc, e.name, e.line); return { t: r.t, v: r.v }; }
+        case "var": { var r = this.lookup(sc, e.name, e.line); if (r.arr) return { t: "arr", ref: r }; return { t: r.t, v: r.v }; }
+        case "index": {
+          var ar = this.lookup(sc, e.name, e.line), ip = yield* this.cell(ar, e.idx, sc, e.line);
+          return { t: ar.t, v: ar.data[ip] };
+        }
         case "assign": {
           var tgt = this.lookup(sc, e.name, e.line);
           if (tgt.isConst) throw new SimError(e.line, e.name + " is a fixed value and cannot be changed.");
+          if (tgt.arr && !e.idx) throw new SimError(e.line, e.name + " is a list. Change one box at a time, for example: " + e.name + "[0] = 5;");
+          if (e.idx) {
+            var cp = yield* this.cell(tgt, e.idx, sc, e.line), cv2 = yield* this.eval(e.e, sc);
+            this.num(cv2, e.line, "=");
+            if (e.op !== "=") cv2 = this.arith(e.op[0], { t: tgt.t, v: tgt.data[cp] }, cv2, e.line);
+            tgt.data[cp] = wrap(tgt.t, cv2.v);
+            return { t: tgt.t, v: tgt.data[cp] };
+          }
           var val = yield* this.eval(e.e, sc);
           this.num(val, e.line, "=");
           if (e.op !== "=") val = this.arith(e.op[0], { t: tgt.t, v: tgt.v }, val, e.line);
@@ -595,6 +785,12 @@
         case "inc": {
           var iv = this.lookup(sc, e.name, e.line);
           if (iv.isConst) throw new SimError(e.line, e.name + " is a fixed value and cannot be changed.");
+          if (e.idx) {
+            var ipos = yield* this.cell(iv, e.idx, sc, e.line), o2 = iv.data[ipos];
+            iv.data[ipos] = wrap(iv.t, o2 + (e.op === "++" ? 1 : -1));
+            return { t: iv.t, v: e.pre ? iv.data[ipos] : o2 };
+          }
+          if (iv.arr) throw new SimError(e.line, e.name + " is a list. Use one box, for example: " + e.name + "[0]++;");
           var old = iv.v;
           iv.v = wrap(iv.t, iv.v + (e.op === "++" ? 1 : -1));
           return { t: iv.t, v: e.pre ? iv.v : old };
@@ -656,6 +852,11 @@
     fmt: function (v, base) {
       if (v === undefined) return "";
       if (v.t === "str") return v.v;
+      if (v.t === "arr") {
+        if (v.ref.t !== "char" || v.ref.dims.length !== 1) throw new SimError(0, v.ref.name + " is a list of numbers. Print one box at a time, for example " + v.ref.name + "[0].");
+        var sOut = ""; for (var q = 0; q < v.ref.data.length && v.ref.data[q] !== 0; q++) sOut += String.fromCharCode((v.ref.data[q] + 256) % 256);
+        return sOut;
+      }
       if (v.t === "char") return String.fromCharCode((v.v + 256) % 256);
       if (v.t === "float") {
         var d = base === undefined ? 2 : base.v;
@@ -674,6 +875,8 @@
       var n = e.name, L = e.line, self = this;
       function need(k) { if (args.length < k) throw new SimError(L, n + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); for (var j = 0; j < args.length; j++) self.num(args[j], L, n); }
       if (e.obj && this.prog.servos && this.prog.servos[e.obj]) return this.servoCall(e.obj, n.slice(e.obj.length + 1), args, L);
+      if (e.obj && this.prog.objs && this.prog.objs[e.obj]) return this.objCall(e.obj, n.slice(e.obj.length + 1), args, L);
+      if (n === "makeKeymap") { if (!args[0] || args[0].t !== "arr") throw new SimError(L, "makeKeymap needs the name of your keys list: makeKeymap(keys)"); return args[0]; }
       if (e.obj) {
         if (e.obj !== "Serial") throw new SimError(L, objMsg(e.obj, this.prog));
         var m = n.slice(7);
@@ -829,9 +1032,10 @@
     }
   };
   function objMsg(obj, prog) {
-    var sv = Object.keys(prog.servos || {}), near = suggest(obj, sv.concat(["Serial"]));
+    var sv = Object.keys(prog.servos || {}).concat(Object.keys(prog.objs || {})), near = suggest(obj, sv.concat(["Serial"]));
     if (near) return "'" + obj + "' is not known. Did you mean '" + near + "'? (Capital letters matter.)";
     if (/servo/i.test(obj)) return "'" + obj + "' is not known. Make the servo first, at the top: Servo " + obj + ";";
+    if (/lcd/i.test(obj)) return "'" + obj + "' is not known. Make the screen first, at the top: LiquidCrystal_I2C " + obj + "(0x27, 16, 2);";
     return "'" + obj + "' is not known. Did you mean 'Serial'?";
   }
 
@@ -851,13 +1055,17 @@
       if (!e) return;
       switch (e.k) {
         case "var": varRef(e.name, e.line, st); break;
-        case "assign": varRef(e.name, e.line, st); ex(e.e, st); break;
-        case "inc": varRef(e.name, e.line, st); break;
+        case "assign": varRef(e.name, e.line, st); if (e.idx) e.idx.forEach(function (x) { ex(x, st); }); ex(e.e, st); break;
+        case "inc": varRef(e.name, e.line, st); if (e.idx) e.idx.forEach(function (x) { ex(x, st); }); break;
+        case "index": varRef(e.name, e.line, st); e.idx.forEach(function (x) { ex(x, st); }); break;
         case "tern": ex(e.c, st); ex(e.a, st); ex(e.b, st); break;
         case "cast": case "un": ex(e.e, st); break;
         case "bin": ex(e.a, st); ex(e.b, st); break;
         case "call":
-          if (e.obj && prog.servos[e.obj]) {
+          if (e.obj && prog.objs[e.obj]) {
+            var om = e.name.slice(e.obj.length + 1), ol = OBJMETHODS[prog.objs[e.obj].kind];
+            if (ol.indexOf(om) < 0) { var on2 = suggest(om, ol); throw new SimError(e.line, e.name + " is not known." + (on2 ? " Did you mean " + e.obj + "." + on2 + "? (Capital letters matter.)" : "")); }
+          } else if (e.obj && prog.servos[e.obj]) {
             var sm2 = e.name.slice(e.obj.length + 1);
             if (["attach", "write", "read", "detach", "attached"].indexOf(sm2) < 0) throw new SimError(e.line, e.name + " is not known. A servo has attach, write, read and detach." + (/^Write|^Attach/.test(sm2) ? " (Use small letters.)" : ""));
           } else if (e.obj) {
@@ -874,7 +1082,8 @@
           break;
       }
     }
-    function decl(d, st) { d.list.forEach(function (it) { ex(it.init, st); st[st.length - 1][it.name] = 1; }); }
+    function initEx(i, st) { if (!i) return; if (i.k === "list") i.items.forEach(function (x) { initEx(x, st); }); else if (i.k !== "strlit") ex(i, st); }
+    function decl(d, st) { d.list.forEach(function (it) { (it.dims || []).forEach(function (x) { if (x) ex(x, st); }); initEx(it.init, st); st[st.length - 1][it.name] = 1; }); }
     function sm(s, st) {
       switch (s.k) {
         case "block": st.push({}); s.body.forEach(function (b) { sm(b, st); }); st.pop(); break;
@@ -886,7 +1095,8 @@
         case "return": ex(s.e, st); break;
       }
     }
-    prog.globals.forEach(function (d) { d.list.forEach(function (it) { ex(it.init, []); }); });
+    prog.globals.forEach(function (d) { d.list.forEach(function (it) { (it.dims || []).forEach(function (x) { if (x) ex(x, []); }); initEx(it.init, []); }); });
+    Object.keys(prog.objs).forEach(function (n) { prog.objs[n].args.forEach(function (a) { ex(a, []); }); });
     Object.keys(funcs).forEach(function (n) {
       var f = funcs[n], top = {};
       f.params.forEach(function (p) { top[p.name] = 1; });
@@ -901,6 +1111,10 @@
       var prog = p.program();
       resolve(prog);
       var svn = Object.keys(prog.servos);
+      Object.keys(prog.objs).forEach(function (n) {
+        var lib = OBJLIB[prog.objs[n].type];
+        if (!new RegExp("^[ \\t]*#\\s*include\\s*[<\"]" + lib.replace(".", "\\.") + "[>\"]", "m").test(src)) throw new SimError(prog.objs[n].line, prog.objs[n].type + " comes from a library. Add this line at the very top: #include <" + lib + ">");
+      });
       if (svn.length && !/^[ \t]*#\s*include\s*<Servo\.h>/m.test(src)) throw new SimError(prog.servos[svn[0]], "Servo is part of the Servo library. Add this line at the very top: #include <Servo.h>");
       prog.src = src;
       return { ok: true, prog: prog };
@@ -919,7 +1133,7 @@
   /* Fast run for checking: virtual time, inputs typed one after another. */
   function runFast(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { seed: o.seed, buttons: o.buttons, presses: o.presses, analog: o.analog, sensors: o.sensors });
+    var m = new Machine(prog, { seed: o.seed, buttons: o.buttons, presses: o.presses, analog: o.analog, sensors: o.sensors, keys: o.keys });
     var gen = m.run(), loops = 0, maxLoops = o.loops || 5, maxSteps = o.maxSteps || 300000 + (o.untilMs || 0) * 200, maxMs = o.maxMs || Math.max(120000, (o.untilMs || 0) + 1000);
     var until = o.untilMs || 0;
     var inputs = (o.inputs || []).slice(), lastIn = -1e9, res = { error: null, timedOut: false, stuck: false };
@@ -958,6 +1172,9 @@
       });
       return list;
     };
+    res.lcdEvents = m.lcdEvents;
+    /* the screen at time t: ["line 1", "line 2"] (trailing spaces kept), or null if nothing was shown yet */
+    res.lcdAt = function (t) { var l = null; m.lcdEvents.forEach(function (e) { if (e.t <= t) l = e.lines; }); return l; };
     res.servoAt = function (pin, t) { var a = null; m.servoEvents.forEach(function (e) { if (e.pin === pin && e.t <= t) a = e.angle; }); return a; };
     /* helpers for checks */
     res.pinEvents = function (pin) { return m.ledEvents.filter(function (e) { return e.pin === pin; }); };
@@ -969,7 +1186,7 @@
   /* Real-time run: delays are real (up to a speed factor), output streamed. */
   function runLive(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
+    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, onLcd: o.onLcd, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
     var gen = m.run(), stopped = false, timer = null, quietLoops = 0, started = Date.now(), maxSec = o.maxSeconds || 120;
     function finish(err, why) { stopped = true; clearTimeout(timer); if (o.onEnd) o.onEnd(err ? errOf(err) : null, why); }
     function step() {
@@ -994,6 +1211,7 @@
       send: function (txt) { m.inBuf += txt; },
       setButton: function (pin, pressed) { m.buttons[pin] = !!pressed; },
       setAnalog: function (pin, value) { m.analog[pin] = value; },
+      pressKey: function (label) { m.keyQueue.push(label); },
       machine: m
     };
   }

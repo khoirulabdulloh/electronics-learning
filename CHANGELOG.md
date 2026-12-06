@@ -2,7 +2,23 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
-## 2026-12-06
+## 2026-12-06 (Part 5)
+
+### Added
+- **Arduino Part 5 "Displays and inputs"**, four lessons, each with schematic, wiring diagram, pin map, wire table, Tinkercad steps,
+  a "Your turn" task per part and a test project:
+  5.1 LCD screen (I2C screen with 4 wires, cursor grid lab, setCursor, old digits, knob meter, LCD thermometer test project)
+  · 5.2 7-segment display (segment clicker lab, lists/arrays, 2D list of digits, showDigit(), press counter, electronic dice test project)
+  · 5.3 Joystick (drag-the-stick lab, X/Y, directions with a dead zone and char, click button, servo steering, crane arm test project)
+  · 5.4 Keypad (matrix lab, Keypad library, char keys, typing a number, lists of keys, code lock test project).
+- Simulator: arrays (1D and 2D, `{...}` lists, char lists, beginner bounds errors), `LiquidCrystal_I2C` / `Adafruit_LiquidCrystal`
+  screens (init, backlight, setCursor, print, clear ...), `Keypad` with `makeKeymap` and `NO_KEY`. Checks can use `lcdAt`,
+  `lcdEvents` and `run.keys`.
+- Task boxes: LCD screen, 7-segment display and clickable 4×4 keypad parts.
+- circuit.js: 7-segment display and modules (LCD with I2C board, joystick, keypad) with plug and cable.
+- tools/overlap-scan.js: `window.SCAN_ONLY` to scan only some pages.
+
+## 2026-12-06 (Part 4)
 
 ### Added
 - **Arduino Part 4 "Sound and motion"**, four lessons, each with schematic, wiring diagram, pin map, wire table, Tinkercad steps,

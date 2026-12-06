@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>LCD Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .grid-lab { overflow-x: auto; }
+  .lcdgrid { display: inline-grid; grid-template-columns: 26px repeat(16, 26px); gap: 2px; background: #1B2A41; padding: 8px; border-radius: 8px; }
+  .lcdgrid span { font-size: 0.7rem; color: #B8C2CF; text-align: center; align-self: center; }
+  .lcdgrid button { width: 26px; height: 34px; border: 0; border-radius: 2px; background: #8ED14F; font-family: Consolas, monospace; font-weight: 700; font-size: 1rem; cursor: pointer; padding: 0; color: #1E2A12; }
+  .lcdgrid button.cur { outline: 3px solid var(--amp); outline-offset: -3px; }
+  .kv { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+  .kv b { color: var(--amp); }
+  .old-lab .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .mini-lcd { display: inline-block; background: #8ED14F; border: 6px solid #1B2A41; border-radius: 6px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 1.2rem; white-space: pre; color: #1E2A12; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 5</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 5.1</span>
+      <h1>LCD screen</h1>
+      <p>Your project gets its own <mark>screen</mark>: 2 rows of 16 letters. No computer needed to read the values any more. Only 4 wires, thanks to a small I2C board on the back.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="230" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="166" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="94">SDA</text><text x="114" y="134">SCL</text><text x="114" y="194">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 50 H270" stroke="#C62F2F"/><path d="M120 90 H270" stroke="#2563C9"/><path d="M120 130 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
+        <rect x="270" y="30" width="170" height="180" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="10" fill="#1B2A41"><text x="278" y="54">VCC</text><text x="278" y="94">SDA</text><text x="278" y="134">SCL</text><text x="278" y="194">GND</text></g>
+        <rect x="320" y="70" width="108" height="56" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="2"/>
+        <g font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A12"><text x="328" y="93">Hello!</text><text x="328" y="115">16 x 2</text></g>
+        <text x="374" y="160" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">LCD 1602</text>
+        <text x="374" y="176" font-size="11" fill="#4A5A72" text-anchor="middle">with I2C board</text>
+        <text x="195" y="82" font-size="10" fill="#2563C9" text-anchor="middle">data</text>
+        <text x="195" y="122" font-size="10" fill="#1E8C5A" text-anchor="middle">clock</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: screen with 4 wires</a></li>
+      <li><a href="#cursor">2. Where the text goes</a></li>
+      <li><a href="#numbers">3. Numbers that change</a></li>
+      <li><a href="#meter">4. A bar on the screen</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>LCD 1602 with I2C board</b><span>A green or blue screen with a small black board on the back (4 pins). In Tinkercad: "LCD 16 x 2 (I2C)".</span></div>
+      <div><b>4 jumper wires</b><span>Plus a knob (Lesson 3.1) and a TMP36 (Lesson 3.3) for later.</span></div>
+      <div><b>A library</b><span>"LiquidCrystal I2C" in Arduino IDE 2 (see Part 1).</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>LCD</strong> – liquid crystal display: a screen that shows letters in small boxes</li>
+      <li><strong>1602</strong> – 16 letters on each row, 2 rows</li>
+      <li><strong>Character</strong> – one letter, number or sign in one box of the screen</li>
+      <li><strong>I2C</strong> – a way to send data over only 2 wires: SDA (data) and SCL (clock)</li>
+      <li><strong>Address</strong> – the number of the screen on the I2C wires, usually 0x27 (sometimes 0x3F)</li>
+      <li><strong>Cursor</strong> – the place where the next letter will be written</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: screen with 4 wires</h2>
+    <p class="lead">The I2C board on the back of the screen has 4 pins: <mark>GND, VCC, SDA, SCL</mark>. VCC and GND give power, SDA and SCL carry the data. On the Uno, SDA and SCL are the two pins at the top left (they are the same as A4 and A5).</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to VCC, SDA to SDA, SCL to SCL, GND to GND of the LCD with I2C board">
+        <rect width="460" height="230" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="166" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="94">SDA</text><text x="114" y="134">SCL</text><text x="114" y="194">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 50 H270" stroke="#C62F2F"/><path d="M120 90 H270" stroke="#2563C9"/><path d="M120 130 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
+        <rect x="270" y="30" width="170" height="180" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="10" fill="#1B2A41"><text x="278" y="54">VCC</text><text x="278" y="94">SDA</text><text x="278" y="134">SCL</text><text x="278" y="194">GND</text></g>
+        <rect x="320" y="70" width="108" height="56" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="2"/>
+        <g font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A12"><text x="328" y="93">Hello!</text><text x="328" y="115">16 x 2</text></g>
+        <text x="374" y="160" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">LCD 1602</text>
+        <text x="374" y="176" font-size="11" fill="#4A5A72" text-anchor="middle">with I2C board</text>
+        <text x="195" y="82" font-size="10" fill="#2563C9" text-anchor="middle">data</text>
+        <text x="195" y="122" font-size="10" fill="#1E8C5A" text-anchor="middle">clock</text>
+      </svg>
+      <figcaption>Schematic. Four wires: power (VCC, GND) and the two I2C wires (SDA, SCL).</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring51" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: LCD plug in 14c to 17c (GND, VCC, SDA, SCL); SDA to 16a; SCL to 17a; 14a to the top minus rail; 15a to the top plus rail; top and bottom rails joined at the left; board GND and 5V to the bottom rails"></svg>
+      <figcaption>Wiring diagram. You can also plug the 4 wires straight from the screen to the board, without the breadboard. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins51" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL and SDA on the top header; 5V and GND on the bottom header"></svg>
+      <figcaption>Pin map: SDA and SCL at the <b>top left</b>, 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
+      <tr><td>1</td><td>blue</td><td>board SDA</td><td>column 16, row a (screen SDA)</td></tr>
+      <tr><td>2</td><td>green</td><td>board SCL</td><td>column 17, row a (screen SCL)</td></tr>
+      <tr><td>3</td><td>black</td><td>column 14, row a (screen GND)</td><td>top − rail</td></tr>
+      <tr><td>4</td><td>red</td><td>column 15, row a (screen VCC)</td><td>top + rail</td></tr>
+      <tr><td>5, 6</td><td>black, red</td><td>board GND, board 5V</td><td>bottom − rail, bottom + rail</td></tr>
+      <tr><td>7, 8</td><td>black, red</td><td>top − rail, top + rail (left end)</td><td>bottom − rail, bottom + rail</td></tr>
+    </tbody></table></div>
+    <h3>Install the library (Arduino IDE 2)</h3>
+    <ol class="steps">
+      <li>Click the <span class="ui">Library Manager</span> icon on the left (the books).</li>
+      <li>Search for <b>LiquidCrystal I2C</b> and install the one by <b>Frank de Brabander</b>.</li>
+    </ol>
+<pre data-hl>
+// Lesson 5.1 - hello on the screen
+#include &lt;Wire.h&gt;                 // I2C
+#include &lt;LiquidCrystal_I2C.h&gt;    // the screen library
+
+LiquidCrystal_I2C lcd(0x27, 16, 2); // address 0x27, 16 columns, 2 rows
+
+void setup() {
+  lcd.init();          // start the screen
+  lcd.backlight();     // switch the light on
+  lcd.print("Hello!");
+}
+
+void loop() {
+}
+</pre>
+    <div class="note"><strong>In Tinkercad</strong><p>Use <b>LCD 16 x 2 (I2C)</b>. Tinkercad uses a different library, so change the top of the code to:</p>
+<pre data-hl>
+#include &lt;Adafruit_LiquidCrystal.h&gt;
+Adafruit_LiquidCrystal lcd(0);   // and in setup(): lcd.begin(16, 2); lcd.setBacklight(1);
+</pre>
+    <p>Everything else (<code>setCursor</code>, <code>print</code>, <code>clear</code>) is the same. The task boxes on this page understand both.</p></div>
+    <div id="turn-hello"></div>
+  </section>
+
+  <section class="part" id="cursor">
+    <span class="part-num">Part 2</span>
+    <h2>Where the text goes</h2>
+    <p class="lead"><code>lcd.setCursor(column, row)</code> moves the cursor. Columns are <mark>0 to 15</mark>, rows are <mark>0 and 1</mark>. The column comes first!</p>
+    <div class="lab grid-lab">
+      <h3>Try it: click a box</h3>
+      <div class="lcdgrid" id="grid" role="group" aria-label="The 32 boxes of the screen"></div>
+      <div class="kv" id="gridOut" aria-live="polite">Click a box on the screen.</div>
+    </div>
+<pre data-hl>
+lcd.setCursor(0, 0);   // column 0, row 0: top left
+lcd.print("Top");
+lcd.setCursor(5, 1);   // column 5, row 1: bottom row, 6th box
+lcd.print("Bottom");
+</pre>
+    <div id="turn-cursor"></div>
+  </section>
+
+  <section class="part" id="numbers">
+    <span class="part-num">Part 3</span>
+    <h2>Numbers that change</h2>
+    <p class="lead"><code>lcd.print(count)</code> prints a number. But the screen <mark>keeps old letters</mark> until you write over them.</p>
+    <div class="lab old-lab">
+      <h3>Try it: count down from 10</h3>
+      <div class="row"><button type="button" class="btn" id="oldNext">Next number</button><button type="button" class="btn" id="oldFix" aria-pressed="false">Add a space after the number</button></div>
+      <div class="mini-lcd" id="oldLcd">Count: 10      </div>
+      <p id="oldTxt" aria-live="polite"></p>
+    </div>
+    <p>Two ways to fix it: print a space after the number (<code>lcd.print(" ");</code>), or <code>lcd.clear()</code> the screen before you write. <code>clear()</code> is slower and can make the screen flicker, so the space trick is often better.</p>
+    <div id="turn-numbers"></div>
+  </section>
+
+  <section class="part" id="meter">
+    <span class="part-num">Part 4</span>
+    <h2>A bar on the screen</h2>
+    <p class="lead">Add the knob from Lesson 3.1 on <mark>A0</mark>. Show the number on the top row and a <mark>bar of # signs</mark> on the bottom row, like a volume bar.</p>
+<pre data-hl>
+int value = analogRead(A0);      // 0 ... 1023
+int len = value / 64;            // 0 ... 15 boxes
+lcd.setCursor(0, 1);
+for (int i = 0; i &lt; 16; i++) {
+  if (i &lt; len) {
+    lcd.print("#");
+  } else {
+    lcd.print(" ");              // spaces wipe out the old bar
+  }
+}
+</pre>
+    <div id="turn-meter"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: LCD thermometer</h2>
+    <p class="lead">A thermometer on the wall: the TMP36 from Lesson 3.3 on <mark>A0</mark>, the temperature on the screen, and a word that says if it is cool, OK or hot.</p>
+    <figure class="wide">
+      <svg id="wiring51b" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the screen as in Part 1, plus the TMP36 in 3h, 4h, 5h of the bottom half, with 3j to the plus rail, 5j to the minus rail and A0 to 4j"></svg>
+      <figcaption>Wiring for the test project: the screen (top half) and the TMP36 (bottom half, flat side to the front). Pin map: SDA, SCL → screen; A0 → TMP36 middle leg; 5V and GND → rails.</figcaption>
+    </figure>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-1"></span></p>
+    <ul class="checklist" data-key="arduino-5-1">
+      <li><label><input type="checkbox"><span><span class="q">The light is on, but no letters.</span><span class="fix">Turn the small blue knob (contrast) on the back with a screwdriver. Then check the address: try <code>0x3F</code> instead of <code>0x27</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The screen shows a row of black boxes.</span><span class="fix">The screen has power but no data. Check SDA and SCL (not swapped), and that <code>lcd.init();</code> is in setup().</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">"LiquidCrystal_I2C.h: No such file".</span><span class="fix">Install the library: Library Manager → LiquidCrystal I2C (Frank de Brabander).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">Old digits stay on the screen.</span><span class="fix">Print a space after the number, or <code>lcd.clear()</code> first.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The text is on the wrong row.</span><span class="fix"><code>setCursor(column, row)</code>: the column comes first, and rows are 0 and 1.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The screen flickers.</span><span class="fix">Do not call <code>lcd.clear()</code> in every loop. Write over the old text instead, or update less often.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. How many characters fit on a 1602 screen?</summary><div class="answer">32: 16 on each of the 2 rows.</div></details>
+    <details><summary>2. Where does <code>lcd.setCursor(3, 1)</code> put the cursor?</summary><div class="answer">Column 3 (the 4th box) of the bottom row.</div></details>
+    <details><summary>3. Which two wires carry the data in I2C?</summary><div class="answer">SDA (data) and SCL (clock).</div></details>
+    <details><summary>4. The screen shows "Count: 90" after counting down from 10 to 9. Why?</summary><div class="answer">The 0 of "10" was never written over. Print a space after the number.</div></details>
+    <details><summary>5. What is the usual address of the I2C screen?</summary><div class="answer">0x27 (some screens use 0x3F).</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>#include &lt;LiquidCrystal_I2C.h&gt;</code></td><td>The screen library</td></tr>
+        <tr><td><code>LiquidCrystal_I2C lcd(0x27, 16, 2);</code></td><td>Make the screen (above setup)</td></tr>
+        <tr><td><code>lcd.init(); lcd.backlight();</code></td><td>Start it, light on (in setup)</td></tr>
+        <tr><td><code>lcd.setCursor(col, row);</code></td><td>Column 0–15, row 0–1</td></tr>
+        <tr><td><code>lcd.print(x);</code></td><td>Text or a number (float: <code>lcd.print(t, 1)</code>)</td></tr>
+        <tr><td><code>lcd.clear();</code></td><td>Wipe everything, cursor to 0, 0</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="4-4-dc-motor.html"><small>&larr; Previous lesson</small>4.4 DC motor</a>
+    <a class="next" href="5-2-seven-segment.html"><small>Next lesson &rarr;</small>5.2 7-segment display</a>
+  </nav>
+  <footer>Arduino · Part 5 · Lesson 5.1</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var BR = [ { from: "T-1", to: "B-1", color: "#1B2A41", n: 7, badge: [356, 196] }, { from: "T+2", to: "B+2", color: "#C62F2F", n: 8, badge: [370, 166] } ];
+  var LCDP = { type: "module", kind: "lcd", col: 14, row: "c", pins: ["GND", "VCC", "SDA", "SCL"], colors: ["#1B2A41", "#C62F2F", "#2563C9", "#1E8C5A"], at: [366, 30] };
+  var LW = [ { from: "SDA", to: "16a", color: "#2563C9", lane: 0, n: 1, badge: [250, 40] }, { from: "SCL", to: "17a", color: "#1E8C5A", lane: 1, n: 2, badge: [300, 31] },
+             { from: "14a", to: "T-14", color: "#1B2A41", n: 3, badge: [516, 74] }, { from: "15a", to: "T+15", color: "#C62F2F", n: 4 } ];
+  function plain(ws) { return ws.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }); }
+  Circuit.wiring(document.getElementById("wiring51"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: [Object.assign({ text: ["Hello!", ""] }, LCDP)],
+    wires: LW.concat(BR, [ { from: "GND2", to: "B-17", color: "#1B2A41", lane: 0, n: 5, badge: [300, 316] }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 1, n: 6, badge: [460, 325] } ]) });
+  Circuit.pinmap(document.getElementById("pins51"), { y: 80, pins: [ { pin: "SCL", text: "screen SCL (clock)", color: "#1E8C5A" }, { pin: "SDA", text: "screen SDA (data)", color: "#2563C9" },
+    { pin: "5V", text: "+ rails → screen VCC", color: "#C62F2F" }, { pin: "GND2", text: "− rails → screen GND", color: "#1B2A41" } ] });
+  Circuit.wiring(document.getElementById("wiring51b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
+    parts: [Object.assign({ text: ["Temp: 23.5 C", "OK"] }, LCDP), { type: "tmp36", legs: ["3h", "4h", "5h"], label: "TMP36", pins: ["+", "out", "−"] }],
+    wires: plain(LW).concat(plain(BR), [ { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
+      { from: "A0", to: "4j", color: "#7A4BC2", lane: 0 }, { from: "GND2", to: "B-17", color: "#1B2A41", lane: 1 }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 2 } ]) });
+
+  /* cursor grid */
+  var grid = document.getElementById("grid"), out = document.getElementById("gridOut"), cells = [];
+  grid.appendChild(document.createElement("span"));
+  for (var c = 0; c < 16; c++) { var h = document.createElement("span"); h.textContent = c; grid.appendChild(h); }
+  for (var r = 0; r < 2; r++) {
+    var rl = document.createElement("span"); rl.textContent = "row " + r; grid.appendChild(rl);
+    for (c = 0; c < 16; c++) (function (c, r) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", "Column " + c + ", row " + r);
+      b.addEventListener("click", function () {
+        cells.forEach(function (x) { x.classList.remove("cur"); x.textContent = ""; });
+        b.classList.add("cur");
+        var word = "Hi!";
+        for (var k = 0; k < word.length && c + k < 16; k++) cells[r * 16 + c + k].textContent = word[k];
+        out.innerHTML = "lcd.setCursor(<b>" + c + "</b>, <b>" + r + "</b>);<br>lcd.print(\"Hi!\");" + (c > 13 ? "<br>Letters after column 15 are not shown!" : "");
+      });
+      grid.appendChild(b); cells.push(b);
+    })(c, r);
+  }
+  /* old digits lab */
+  var n = 10, fix = false, lcd = document.getElementById("oldLcd"), txt = document.getElementById("oldTxt"), screen = "Count: 10      ";
+  function write() {
+    var s = "Count: " + n + (fix ? " " : "");
+    screen = s + screen.slice(s.length);
+    lcd.textContent = screen;
+    txt.innerHTML = !fix && n < 10 && screen.indexOf(n + "0") === 7 ? "The screen shows <b>" + screen.trim() + "</b>: the 0 from 10 is still there!" : "lcd.print(\"Count: \"); lcd.print(" + n + ");" + (fix ? " lcd.print(\" \");" : "");
+  }
+  document.getElementById("oldNext").addEventListener("click", function () { n = n > 0 ? n - 1 : 10; if (n === 10) screen = "                "; write(); });
+  document.getElementById("oldFix").addEventListener("click", function () { fix = !fix; this.setAttribute("aria-pressed", fix); n = 10; screen = "                "; write(); });
+  write();
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var LCD = { type: "lcd" };
+  var HEAD = "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n";
+  function pad(s) { return (s + "                ").slice(0, 16); }
+  function scr(r, t) { var l = r.lcdAt(t === undefined ? r.time : t); return l ? l : ["", ""]; }
+  function show(l) { return "\"" + (l[0] || "").replace(/\s+$/, "") + "\" / \"" + (l[1] || "").replace(/\s+$/, "") + "\""; }
+  function rowIs(r, row, text, t) { var l = scr(r, t); return l[row] === pad(text); }
+  function started(r) { return r.lcdEvents.length > 0 || "The screen never started. Add lcd.init(); in setup()."; }
+
+  TaskKit.mount(document.getElementById("turn-hello"), {
+    id: "arduino-5-1-turn-hello", kind: "turn",
+    title: "Two lines",
+    html: "<p>Show <code>Hello, world!</code> on the top row and <code>I can talk!</code> on the bottom row. Switch the light on.</p>",
+    parts: [LCD],
+    example: "Hello, world!\nI can talk!", exampleTitle: "Your screen should show:",
+    starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 2 },
+    hints: ["lcd.setCursor(0, 0); lcd.print(\"Hello, world!\");", "lcd.setCursor(0, 1); lcd.print(\"I can talk!\");"],
+    checks: [
+      { label: "The screen is started (<code>lcd.init()</code>)", test: started },
+      { label: "Top row: <code>Hello, world!</code>", test: function (r) { return rowIs(r, 0, "Hello, world!") || "The screen shows " + show(scr(r)) + "."; } },
+      { label: "Bottom row: <code>I can talk!</code>", test: function (r) { return rowIs(r, 1, "I can talk!") || "The screen shows " + show(scr(r)) + ". Use setCursor(0, 1) for the bottom row."; } },
+      { label: "The light is on (<code>lcd.backlight()</code>)", test: function (r) { var e = r.lcdEvents[r.lcdEvents.length - 1]; return !!(e && e.light) || "Add lcd.backlight(); in setup()."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-cursor"), {
+    id: "arduino-5-1-turn-cursor", kind: "turn",
+    title: "A menu screen",
+    html: "<p>Write <code>MENU</code> in the middle of the top row, starting at <b>column 6</b>. Write <code>1 2 3</code> at the <b>right end</b> of the bottom row, so the 3 is in the last box (column 15).</p>",
+    parts: [LCD],
+    example: "      MENU\n           1 2 3", exampleTitle: "Your screen should show (spaces in front):",
+    exampleNote: "\"1 2 3\" has 5 characters. Which column must it start in, so it ends in column 15?",
+    starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 2 },
+    hints: ["lcd.setCursor(6, 0); lcd.print(\"MENU\");", "15 - 5 + 1 = 11: lcd.setCursor(11, 1);"],
+    checks: [
+      { label: "<code>MENU</code> starts in column 6 of row 0", test: function (r) { return rowIs(r, 0, "      MENU") || "The top row is " + show(scr(r)) + "."; } },
+      { label: "<code>1 2 3</code> ends in column 15 of row 1", test: function (r) { return rowIs(r, 1, "           1 2 3") || "The bottom row is \"" + scr(r)[1] + "\" (16 boxes)."; } },
+      { label: "Uses <code>setCursor</code>", test: function (r) { return (r.calls["lcd.setCursor"] || 0) >= 2 || "Use lcd.setCursor(column, row) for each word."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-numbers"), {
+    id: "arduino-5-1-turn-numbers", kind: "turn",
+    title: "Countdown on the screen",
+    html: "<p>Count down from <b>10 to 0</b>, one number per second, on the top row like <code>Count: 10</code>. No old digits may stay on the screen. After 0, stop (do nothing more).</p>",
+    parts: [LCD],
+    example: "Count: 10\nCount: 9\n...\nCount: 0", exampleTitle: "The top row of your screen changes like this (one per second):",
+    exampleNote: "Count: 9 must not look like Count: 90.",
+    starter: HEAD + "int count = 10;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  if (count >= 0) {\n    lcd.setCursor(0, 0);\n    lcd.print(\"Count: \");\n    lcd.print(count);\n\n    count = count - 1;\n    delay(1000);\n  }\n}\n",
+    run: { loops: 30, untilMs: 11500 },
+    hints: ["After lcd.print(count); add lcd.print(\" \");", "Or call lcd.clear(); before you print."],
+    checks: [
+      { label: "Shows <code>Count: 10</code> at the start", test: function (r) { return rowIs(r, 0, "Count: 10", 500) || "At the start the screen shows " + show(scr(r, 500)) + "."; } },
+      { label: "One second later: <code>Count: 9</code> (no extra 0)", test: function (r) { return rowIs(r, 0, "Count: 9", 1500) || "After 1 s the top row is \"" + scr(r, 1500)[0].replace(/\s+$/, "") + "\". The 0 from 10 is still there!"; } },
+      { label: "Ends at <code>Count: 0</code>", test: function (r) { return rowIs(r, 0, "Count: 0", 11400) || "At the end the screen shows " + show(scr(r, 11400)) + "."; } }
+    ]
+  });
+
+  var TURN = [[0, 0], [400, 512], [800, 1023], [1200, 200]];
+  TaskKit.mount(document.getElementById("turn-meter"), {
+    id: "arduino-5-1-turn-meter", kind: "turn",
+    title: "Knob meter",
+    html: "<p>Every 100 ms: top row <code>Knob: 512</code> (no old digits), bottom row a bar of <code>#</code>, <code>value / 64</code> long, filled up with spaces. Press ▶ Run and move the knob slider.</p>",
+    parts: [{ type: "sensor", pin: 14, kind: "pot", label: "knob" }, LCD],
+    example: "Knob: 512\n########", exampleTitle: "With the knob at 512, your screen should show:",
+    exampleNote: "512 / 64 = 8, so 8 # signs. At 1023: 15 # signs. At 0: no # at all.",
+    starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n\n  delay(100);\n}\n",
+    run: { loops: 5, analog: { A0: TURN }, untilMs: 1600 },
+    hints: ["lcd.setCursor(0, 0); lcd.print(\"Knob: \"); lcd.print(value); lcd.print(\"   \");", "int len = value / 64; then the for loop from the lesson on row 1."],
+    checks: [
+      { label: "Knob 512: <code>Knob: 512</code> and 8 # signs", test: function (r) { return rowIs(r, 0, "Knob: 512", 700) && rowIs(r, 1, "########", 700) || "At 512 the screen shows " + show(scr(r, 700)) + "."; } },
+      { label: "Knob 1023: 15 # signs", test: function (r) { return rowIs(r, 0, "Knob: 1023", 1100) && rowIs(r, 1, "###############", 1100) || "At 1023 the screen shows " + show(scr(r, 1100)) + "."; } },
+      { label: "Knob back to 200: old digits and # are gone", test: function (r) { return rowIs(r, 0, "Knob: 200", 1550) && rowIs(r, 1, "###", 1550) || "At 200 the screen shows " + show(scr(r, 1550)) + ". Write spaces over old text."; } }
+    ]
+  });
+
+  var TEMPS = [[0, 174], [2500, 158], [5000, 143]];   // about 35.0 °C, 27.2 °C, 19.9 °C
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-5-1-test", kind: "project",
+    title: "LCD thermometer",
+    html: "<p>Every second, read the TMP36 on A0 and work out °C (Lesson 3.3). Show:</p>" +
+      "<ul><li>Top row: <code>Temp: 23.5 C</code> (one decimal: <code>lcd.print(tempC, 1)</code>).</li>" +
+      "<li>Bottom row: <code>Cool</code> below 20 °C, <code>OK</code> from 20 to below 28 °C, <code>Hot!</code> at 28 °C or more.</li></ul>" +
+      "<p>No old letters may stay on the screen.</p>",
+    parts: [{ type: "sensor", pin: 14, kind: "temp", label: "temperature", start: 23 }, LCD],
+    example: "Temp: 35.0 C\nHot!\n\nTemp: 27.2 C\nOK\n\nTemp: 19.9 C\nCool", exampleTitle: "When the checker cools the sensor from hot to cool, your screen shows these three pictures:",
+    exampleNote: "Careful: \"OK\" after \"Hot!\" must not become \"OKt!\".",
+    starter: "// LCD thermometer\n" + HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n\n  delay(1000);\n}\n",
+    run: { loops: 3, analog: { A0: TEMPS }, untilMs: 7500 },
+    hints: ["float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;", "lcd.setCursor(0, 0); lcd.print(\"Temp: \"); lcd.print(tempC, 1); lcd.print(\" C\");", "lcd.setCursor(0, 1); then if / else if / else, and print \"Hot!\", \"OK  \" or \"Cool\" (or clear the row first)."],
+    checks: [
+      { label: "Hot: <code>Temp: 35.0 C</code> and <code>Hot!</code>", test: function (r) { return rowIs(r, 0, "Temp: 35.0 C", 1500) && rowIs(r, 1, "Hot!", 1500) || "At 35 °C the screen shows " + show(scr(r, 1500)) + "."; } },
+      { label: "Warm: <code>Temp: 27.2 C</code> and <code>OK</code>", test: function (r) { return rowIs(r, 0, "Temp: 27.2 C", 4000) && rowIs(r, 1, "OK", 4000) || "At 27 °C the screen shows " + show(scr(r, 4000)) + "."; } },
+      { label: "Cool: <code>Temp: 19.9 C</code> and <code>Cool</code>", test: function (r) { return rowIs(r, 0, "Temp: 19.9 C", 7200) && rowIs(r, 1, "Cool", 7200) || "At 20 °C the screen shows " + show(scr(r, 7200)) + "."; } },
+      { label: "Updates every second", test: function (r) { var n = r.lcdEvents.filter(function (e) { return e.t > 100; }).length; return n >= 6 || "The screen should change once every second."; } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

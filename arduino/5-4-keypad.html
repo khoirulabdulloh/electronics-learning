@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Keypad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .mx-lab { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .mx-lab svg { width: 260px; max-width: 100%; height: auto; flex: none; }
+  .mx-lab svg .key { cursor: pointer; }
+  .mx-lab svg .key rect { fill: #F4F1EA; stroke: #1B2A41; stroke-width: 1.5; }
+  .mx-lab svg .key.on rect { fill: #FFD27A; }
+  .mx-lab svg .key:focus { outline: none; }
+  .mx-lab svg .key:focus rect { stroke: var(--amp); stroke-width: 3; }
+  .mx-lab svg .wire { stroke: #C9C2B3; stroke-width: 3; }
+  .mx-lab svg .wire.on { stroke: var(--amp); stroke-width: 4; }
+  .mx-lab .side { flex: 1 1 220px; min-width: 0; }
+  .kv { font-family: Consolas, monospace; font-size: 1rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
+  .kv b { color: var(--amp); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 5</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 5.4</span>
+      <h1>Keypad</h1>
+      <p>16 buttons with only 8 wires. The keypad lets people type numbers into your project. At the end you build a <mark>code lock</mark> that opens a servo door when the right code is typed.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="290" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="264" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="272" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="44">D2</text><text x="94" y="74">D3</text><text x="94" y="104">D4</text><text x="94" y="134">D5</text><text x="94" y="174">D6</text><text x="94" y="199">D7</text><text x="94" y="224">D8</text><text x="94" y="249">D9</text></g>
+        <g stroke-width="2.5" fill="none"><path d="M100 40 H440" stroke="#2563C9"/><path d="M100 70 H440" stroke="#1E8C5A"/><path d="M100 100 H440" stroke="#7A4BC2"/><path d="M100 130 H440" stroke="#D4A400"/><path d="M100 170 H250 V25" stroke="#00878F"/><path d="M100 195 H300 V25" stroke="#8C6D3A"/><path d="M100 220 H350 V25" stroke="#C2185B"/><path d="M100 245 H400 V25" stroke="#8C99AB"/></g>
+        <g font-size="10" fill="#4A5A72"><text x="140" y="35">row 1</text><text x="140" y="65">row 2</text><text x="140" y="95">row 3</text><text x="140" y="125">row 4</text></g>
+        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="250" y="16">col 1</text><text x="300" y="16">col 2</text><text x="350" y="16">col 3</text><text x="400" y="16">col 4</text></g>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle"><rect x="239" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="44">1</text><rect x="289" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="44">2</text><rect x="339" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="44">3</text><rect x="389" y="30" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="44">A</text><rect x="239" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="74">4</text><rect x="289" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="74">5</text><rect x="339" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="74">6</text><rect x="389" y="60" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="74">B</text><rect x="239" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="104">7</text><rect x="289" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="104">8</text><rect x="339" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="104">9</text><rect x="389" y="90" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="104">C</text><rect x="239" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="134">*</text><rect x="289" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="134">0</text><rect x="339" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="134">#</text><rect x="389" y="120" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="134">D</text></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: 16 keys, 8 wires</a></li>
+      <li><a href="#react">2. Different keys, different jobs</a></li>
+      <li><a href="#number">3. Type a number</a></li>
+      <li><a href="#remember">4. Remember the keys</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>4×4 keypad</b><span>A flat keypad with 8 pins (1 2 3 A … * 0 # D). In Tinkercad: "Keypad 4x4".</span></div>
+      <div><b>8 jumper wires</b><span>Plus the servo from Lesson 4.3 for the test project.</span></div>
+      <div><b>A library</b><span>"Keypad" by Mark Stanley and Alexander Brevig, in Arduino IDE 2.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Matrix</strong> – buttons in rows and columns. Each key joins one row wire to one column wire</li>
+      <li><strong>Scanning</strong> – the library checks the rows one by one, very fast, to find which key is down</li>
+      <li><strong>Keymap</strong> – a 2D list that says which letter sits at each row and column</li>
+      <li><strong>NO_KEY</strong> – what <code>getKey()</code> gives when no key was pressed</li>
+      <li><strong>char</strong> – one letter or sign, like <code>'5'</code> or <code>'#'</code>. Note: <code>'5'</code> is a sign, not the number 5</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: 16 keys, 8 wires</h2>
+    <p class="lead">Each key sits where a <mark>row wire</mark> crosses a <mark>column wire</mark>. Press it and the two wires touch. 4 rows + 4 columns = 8 wires for 16 keys.</p>
+    <div class="lab mx-lab">
+      <svg viewBox="0 0 260 250" id="mx" role="group" aria-label="Keypad matrix: click a key">
+        <rect width="260" height="250" fill="#fff"/>
+      </svg>
+      <div class="side">
+        <h3>Try it: press a key</h3>
+        <div class="kv" id="mxOut" aria-live="polite">Click a key.</div>
+      </div>
+    </div>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D2 to D5 to rows 1 to 4, D6 to D9 to columns 1 to 4 of the keypad matrix">
+        <rect width="460" height="290" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="264" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="272" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="44">D2</text><text x="94" y="74">D3</text><text x="94" y="104">D4</text><text x="94" y="134">D5</text><text x="94" y="174">D6</text><text x="94" y="199">D7</text><text x="94" y="224">D8</text><text x="94" y="249">D9</text></g>
+        <g stroke-width="2.5" fill="none"><path d="M100 40 H440" stroke="#2563C9"/><path d="M100 70 H440" stroke="#1E8C5A"/><path d="M100 100 H440" stroke="#7A4BC2"/><path d="M100 130 H440" stroke="#D4A400"/><path d="M100 170 H250 V25" stroke="#00878F"/><path d="M100 195 H300 V25" stroke="#8C6D3A"/><path d="M100 220 H350 V25" stroke="#C2185B"/><path d="M100 245 H400 V25" stroke="#8C99AB"/></g>
+        <g font-size="10" fill="#4A5A72"><text x="140" y="35">row 1</text><text x="140" y="65">row 2</text><text x="140" y="95">row 3</text><text x="140" y="125">row 4</text></g>
+        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="250" y="16">col 1</text><text x="300" y="16">col 2</text><text x="350" y="16">col 3</text><text x="400" y="16">col 4</text></g>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle"><rect x="239" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="44">1</text><rect x="289" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="44">2</text><rect x="339" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="44">3</text><rect x="389" y="30" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="44">A</text><rect x="239" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="74">4</text><rect x="289" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="74">5</text><rect x="339" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="74">6</text><rect x="389" y="60" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="74">B</text><rect x="239" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="104">7</text><rect x="289" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="104">8</text><rect x="339" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="104">9</text><rect x="389" y="90" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="104">C</text><rect x="239" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="134">*</text><rect x="289" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="134">0</text><rect x="339" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="134">#</text><rect x="389" y="120" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="134">D</text></g>
+      </svg>
+      <figcaption>Schematic. Pins 2–5 go to the 4 row wires, pins 6–9 to the 4 column wires. No resistors: the library uses the pull-ups inside the board.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring54" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: keypad plug in 8h to 15h (R1 R2 R3 R4 C1 C2 C3 C4); D2 to D9 to 8f to 15f"></svg>
+      <figcaption>Wiring diagram. Hold the keypad with the keys facing you: the 8 pins are R1 R2 R3 R4 C1 C2 C3 C4 from left to right. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins54" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pins 2 to 5 to rows 1 to 4, pins 6 to 9 to columns 1 to 4"></svg>
+      <figcaption>Pin map: <b>2, 3, 4, 5</b> = rows, <b>6, 7, 8, 9</b> = columns. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Keypad pin</th><th>Colour</th><th>Breadboard</th><th>Board</th></tr></thead><tbody>
+      <tr><td>R1, R2, R3, R4</td><td>blue, green, purple, yellow</td><td>8f, 9f, 10f, 11f</td><td>2, 3, 4, 5</td></tr>
+      <tr><td>C1, C2, C3, C4</td><td>teal, brown, pink, grey</td><td>12f, 13f, 14f, 15f</td><td>6, 7, 8, 9</td></tr>
+    </tbody></table></div>
+    <h3>Install the library (Arduino IDE 2)</h3>
+    <ol class="steps">
+      <li>Click the <span class="ui">Library Manager</span> icon on the left (the books).</li>
+      <li>Search for <b>Keypad</b> and install the one by <b>Mark Stanley, Alexander Brevig</b>.</li>
+      <li>In Tinkercad: drag in <b>Keypad 4x4</b>. The library is already there.</li>
+    </ol>
+<pre data-hl>
+// Lesson 5.4 - which key?
+#include &lt;Keypad.h&gt;
+
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {        // the keymap: what is printed on each key
+  {'1', '2', '3', 'A'},
+  {'4', '5', '6', 'B'},
+  {'7', '8', '9', 'C'},
+  {'*', '0', '#', 'D'}
+};
+byte rowPins[ROWS] = {2, 3, 4, 5};   // R1 R2 R3 R4
+byte colPins[COLS] = {6, 7, 8, 9};   // C1 C2 C3 C4
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  char key = keypad.getKey();    // NO_KEY if nothing was pressed
+  if (key != NO_KEY) {
+    Serial.println(key);
+  }
+}
+</pre>
+    <p><code>byte</code> is a small whole number (0 … 255), good for pin numbers. <code>getKey()</code> gives each press <b>once</b>, so you do not need the HIGH-to-LOW trick from Lesson 2.4.</p>
+    <div id="turn-keys"></div>
+  </section>
+
+  <section class="part" id="react">
+    <span class="part-num">Part 2</span>
+    <h2>Different keys, different jobs</h2>
+    <p class="lead">A key is a <code>char</code>. Compare it with single quotes: <code>key == '#'</code>. Digits are in order, so <mark><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></mark> means "any digit".</p>
+<pre data-hl>
+if (key == '#') {
+  Serial.println("Enter");
+} else if (key == '*') {
+  Serial.println("Clear");
+} else if (key &gt;= '0' &amp;&amp; key &lt;= '9') {
+  Serial.print("Digit ");
+  Serial.println(key);
+}
+</pre>
+    <div id="turn-react"></div>
+  </section>
+
+  <section class="part" id="number">
+    <span class="part-num">Part 3</span>
+    <h2>Type a number</h2>
+    <p class="lead">The key <code>'4'</code> is a sign, not the number 4. <mark><code>key - '0'</code></mark> turns it into a number. To add a digit at the end: multiply by 10 and add.</p>
+    <div class="scroll"><table><thead><tr><th>You press</th><th>number = number * 10 + digit</th></tr></thead><tbody>
+      <tr><td>4</td><td>0 * 10 + 4 = <b>4</b></td></tr>
+      <tr><td>2</td><td>4 * 10 + 2 = <b>42</b></td></tr>
+      <tr><td>7</td><td>42 * 10 + 7 = <b>427</b></td></tr>
+    </tbody></table></div>
+<pre data-hl>
+int number = 0;
+
+// ... in loop():
+if (key &gt;= '0' &amp;&amp; key &lt;= '9') {
+  number = number * 10 + (key - '0');
+}
+</pre>
+    <div id="turn-number"></div>
+  </section>
+
+  <section class="part" id="remember">
+    <span class="part-num">Part 4</span>
+    <h2>Remember the keys</h2>
+    <p class="lead">For a code like 1234 you need to keep each key. Put them in a <mark>list of chars</mark> and count how many you have.</p>
+<pre data-hl>
+char typed[4];          // room for 4 keys
+int count = 0;          // how many are in the list
+
+// ... in loop(), when a digit is pressed:
+if (count &lt; 4) {
+  typed[count] = key;   // first key at place 0, then 1, 2, 3
+  count++;
+}
+if (count == 4) {
+  Serial.print("You typed: ");
+  for (int i = 0; i &lt; 4; i++) {
+    Serial.print(typed[i]);
+  }
+  Serial.println();
+  count = 0;            // start again
+}
+</pre>
+    <p>Compare two lists place by place with a <code>for</code> loop. If one place is different, the code is wrong.</p>
+<pre data-hl>
+char secret[4] = {'1', '2', '3', '4'};
+bool same = true;
+for (int i = 0; i &lt; 4; i++) {
+  if (typed[i] != secret[i]) {
+    same = false;
+  }
+}
+</pre>
+    <div id="turn-remember"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: code lock</h2>
+    <p class="lead">A door that opens only with the code <mark>1234</mark>. The servo on <b>pin 10</b> is the bolt: 0° = locked, 90° = open.</p>
+    <figure class="wide">
+      <svg id="wiring54b" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the keypad as in Part 1, plus the servo plug in 17c to 19c; D10 to 19a; 17a to the top minus rail; 18a to the top plus rail; rails joined at the left; board GND and 5V to the bottom rails"></svg>
+      <figcaption>Wiring for the code lock: the keypad (bottom half) and the servo (top half, signal to D10). Board GND and 5V go to the rails. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-4"></span></p>
+    <ul class="checklist" data-key="arduino-5-4">
+      <li><label><input type="checkbox"><span><span class="q">"Keypad.h: No such file".</span><span class="fix">Install the library: Library Manager → Keypad (Mark Stanley, Alexander Brevig).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">Nothing is printed.</span><span class="fix">Check that <code>Serial.begin(9600);</code> is in setup() and that you print only when <code>key != NO_KEY</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The wrong keys come out (5 prints 8).</span><span class="fix">Rows and columns are swapped or the plug is turned around. Swap <code>rowPins</code> and <code>colPins</code>, or turn the plug.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">One whole row or column does nothing.</span><span class="fix">That wire is loose or in the wrong column of the breadboard.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The number is far too big (4 then 2 gives 5250).</span><span class="fix">Use <code>key - '0'</code>. Without it you add the sign code of '2' (50), not 2.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The right code says "Wrong code".</span><span class="fix">Set <code>count = 0</code> after every # and after *. Old keys may still be in the list.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. How many wires does a 4×4 keypad need? Why not 16?</summary><div class="answer">8. Each key joins one of 4 row wires to one of 4 column wires.</div></details>
+    <details><summary>2. What is <code>'7' - '0'</code>?</summary><div class="answer">The number 7.</div></details>
+    <details><summary>3. You press 3, 0, 5. What is <code>number</code>?</summary><div class="answer">305: 0 → 3 → 30 → 305.</div></details>
+    <details><summary>4. What does <code>getKey()</code> give when no key was pressed?</summary><div class="answer"><code>NO_KEY</code>.</div></details>
+    <details><summary>5. Why do we reset <code>count</code> to 0 after #?</summary><div class="answer">So the next code starts at place 0 of the list again.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>#include &lt;Keypad.h&gt;</code></td><td>The keypad library</td></tr>
+        <tr><td><code>Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);</code></td><td>Make the keypad</td></tr>
+        <tr><td><code>char key = keypad.getKey();</code></td><td>The key, once per press</td></tr>
+        <tr><td><code>if (key != NO_KEY)</code></td><td>A key was pressed</td></tr>
+        <tr><td><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></td><td>Any digit</td></tr>
+        <tr><td><code>key - '0'</code></td><td>The digit as a number</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="5-3-joystick.html"><small>&larr; Previous lesson</small>5.3 Joystick</a>
+    <a class="next" href="index.html"><small>Part 5 done! &rarr;</small>Back to the Arduino course</a>
+  </nav>
+  <footer>Arduino · Part 5 · Lesson 5.4</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var COL = ["#2563C9", "#1E8C5A", "#7A4BC2", "#D4A400", "#00878F", "#8C6D3A", "#C2185B", "#8C99AB"];
+  var KP = { type: "module", kind: "keypad", col: 8, row: "h", pins: ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"], colors: COL, at: [356, 120], cableY: 20 };
+  var KW = COL.map(function (c, i) { return { from: "D" + (i + 2), to: (8 + i) + "f", color: c, lane: i }; });
+  Circuit.wiring(document.getElementById("wiring54"), { uno: { x: 20, y: 110 }, bb: { x: 330, y: 100, cols: 22 }, parts: [KP], wires: KW });
+  Circuit.wiring(document.getElementById("wiring54b"), { uno: { x: 20, y: 110 }, bb: { x: 330, y: 100, cols: 22 },
+    parts: [KP, { type: "servo", col: 17, row: "c", at: [380, -40] }],
+    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" } ].concat(KW, [ { from: "D10", to: "19a", color: "#E8792B", lane: 8 },
+      { from: "17a", to: "T-17", color: "#1B2A41" }, { from: "18a", to: "T+18", color: "#C62F2F" },
+      { from: "GND2", to: "B-4", color: "#1B2A41", lane: 0 }, { from: "5V", to: "B+5", color: "#C62F2F", lane: 1 } ]) });
+  var NM = ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"];
+  Circuit.pinmap(document.getElementById("pins54"), { y: 130, pins: COL.map(function (c, i) { return { pin: "D" + (i + 2), text: "keypad " + NM[i], color: c }; }) });
+
+  /* matrix lab */
+  var svg = document.getElementById("mx"), out = document.getElementById("mxOut"), NS = "http://www.w3.org/2000/svg";
+  var LAB = ["123A", "456B", "789C", "*0#D"], rows = [], cols = [], keys = [];
+  function mk(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+  for (var i = 0; i < 4; i++) {
+    rows.push(mk("path", { "class": "wire", d: "M30 " + (40 + i * 50) + " H250" }));
+    cols.push(mk("path", { "class": "wire", d: "M" + (70 + i * 50) + " 15 V230" }));
+    var t = mk("text", { x: 4, y: 44 + i * 50, "font-size": 11, fill: "#4A5A72" }); t.textContent = "R" + (i + 1);
+    var t2 = mk("text", { x: 70 + i * 50, y: 246, "font-size": 11, fill: "#4A5A72", "text-anchor": "middle" }); t2.textContent = "C" + (i + 1);
+  }
+  LAB.forEach(function (row, r) {
+    row.split("").forEach(function (lab, c) {
+      var g = mk("g", { "class": "key", tabindex: 0, role: "button", "aria-label": "Key " + lab });
+      mk("rect", { x: 55 + c * 50, y: 26 + r * 50, width: 30, height: 28, rx: 5 }, g);
+      var tx = mk("text", { x: 70 + c * 50, y: 45 + r * 50, "font-size": 14, "font-weight": 700, fill: "#1B2A41", "text-anchor": "middle" }, g); tx.textContent = lab;
+      function press() {
+        keys.forEach(function (k) { k.classList.remove("on"); }); g.classList.add("on");
+        rows.forEach(function (w, k) { w.classList.toggle("on", k === r); }); cols.forEach(function (w, k) { w.classList.toggle("on", k === c); });
+        out.innerHTML = "Row <b>R" + (r + 1) + "</b> (pin " + (r + 2) + ") touches column <b>C" + (c + 1) + "</b> (pin " + (c + 6) + ").<br>keys[" + r + "][" + c + "] = <b>'" + lab + "'</b> → getKey() gives '" + lab + "'";
+      }
+      g.addEventListener("click", press);
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
+      keys.push(g);
+    });
+  });
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KPD = { type: "keypad" };
+  var HEAD = "#include <Keypad.h>\n\nconst byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\n" +
+    "byte rowPins[ROWS] = {2, 3, 4, 5};\nbyte colPins[COLS] = {6, 7, 8, 9};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\n";
+  function K(list, gap) { var t = 300; return list.split("").map(function (k) { var e = [t, k]; t += gap || 200; return e; }); }
+  function L(r) { return r.lines.map(function (l) { return l.trim(); }).filter(function (l) { return l; }); }
+  function seq(r, want, what) { var l = L(r); for (var i = 0; i < want.length; i++) if (l[i] !== want[i]) return (what || "Line " + (i + 1)) + " should be \"" + want[i] + "\" but is \"" + (l[i] === undefined ? "(nothing)" : l[i]) + "\"."; return true; }
+  var LOOP = "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key != NO_KEY) {\n\n  }\n}\n";
+
+  TaskKit.mount(document.getElementById("turn-keys"), {
+    id: "arduino-5-4-turn-keys", kind: "turn",
+    title: "Say which key",
+    html: "<p>For every key pressed, print <code>Key: 5</code> (with the key that was pressed). Press ▶ Run and click the keys under the code.</p>",
+    parts: [KPD],
+    example: "Key: 1\nKey: 5\nKey: #\nKey: D", exampleTitle: "The checker presses 1, 5, #, D. Your output:",
+    starter: HEAD + LOOP,
+    run: { loops: 1, keys: K("15#D"), untilMs: 1300 },
+    hints: ["Inside the if: Serial.print(\"Key: \");", "Then Serial.println(key);"],
+    checks: [
+      { label: "Prints <code>Key: 1</code> and <code>Key: 5</code>", test: function (r) { return seq(r, ["Key: 1", "Key: 5"]); } },
+      { label: "Also the signs: <code>Key: #</code>, <code>Key: D</code>", test: function (r) { var s = seq(r, ["Key: 1", "Key: 5", "Key: #", "Key: D"]); return s === true && L(r).length === 4 || (s === true ? "Found " + L(r).length + " lines (should be 4). Print only when key != NO_KEY." : s); } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-react"), {
+    id: "arduino-5-4-turn-react", kind: "turn",
+    title: "Sort the keys",
+    html: "<p>Print <code>Digit 7</code> for a digit, <code>Letter B</code> for A, B, C or D, <code>Star</code> for * and <code>Hash</code> for #.</p>",
+    parts: [KPD],
+    example: "Digit 7\nLetter B\nStar\nDigit 0\nHash\nLetter D", exampleTitle: "The checker presses 7, B, *, 0, #, D. Your output:",
+    exampleNote: "Letters are in order too: key >= 'A' && key <= 'D'.",
+    starter: HEAD + LOOP,
+    run: { loops: 1, keys: K("7B*0#D"), untilMs: 1700 },
+    hints: ["if (key >= '0' && key <= '9') { Serial.print(\"Digit \"); Serial.println(key); }", "else if (key >= 'A' && key <= 'D') { Serial.print(\"Letter \"); Serial.println(key); }", "else if (key == '*') { ... } else if (key == '#') { ... }"],
+    checks: [
+      { label: "Digits: <code>Digit 7</code>, <code>Digit 0</code>", test: function (r) { var l = L(r); return l[0] === "Digit 7" && l[3] === "Digit 0" || "Lines 1 and 4 are \"" + (l[0] || "") + "\" and \"" + (l[3] || "") + "\"."; } },
+      { label: "Letters: <code>Letter B</code>, <code>Letter D</code>", test: function (r) { var l = L(r); return l[1] === "Letter B" && l[5] === "Letter D" || "Lines 2 and 6 are \"" + (l[1] || "") + "\" and \"" + (l[5] || "") + "\"."; } },
+      { label: "<code>Star</code> and <code>Hash</code>", test: function (r) { var l = L(r); return l[2] === "Star" && l[4] === "Hash" && l.length === 6 || "Lines 3 and 5 are \"" + (l[2] || "") + "\" and \"" + (l[4] || "") + "\" (" + l.length + " lines in total, should be 6)."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-number"), {
+    id: "arduino-5-4-turn-number", kind: "turn",
+    title: "Number entry",
+    html: "<p>Build a number from the digits. <b>#</b> prints <code>Number: 42</code> and starts again from 0. <b>*</b> prints <code>Cleared</code> and starts again from 0.</p>",
+    parts: [KPD],
+    example: "Number: 42\nNumber: 7\nCleared\nNumber: 305", exampleTitle: "The checker presses 4 2 # 7 # 1 2 * 3 0 5 #. Your output:",
+    starter: HEAD + "int number = 0;\n\n" + LOOP,
+    run: { loops: 1, keys: K("42#7#12*305#"), untilMs: 2800 },
+    hints: ["if (key >= '0' && key <= '9') { number = number * 10 + (key - '0'); }", "if (key == '#') { Serial.print(\"Number: \"); Serial.println(number); number = 0; }", "if (key == '*') { Serial.println(\"Cleared\"); number = 0; }"],
+    checks: [
+      { label: "4 2 # → <code>Number: 42</code>", test: function (r) { return L(r)[0] === "Number: 42" || "Line 1 is \"" + (L(r)[0] || "") + "\". Use key - '0' and number * 10."; } },
+      { label: "Starts again: 7 # → <code>Number: 7</code>", test: function (r) { return L(r)[1] === "Number: 7" || "Line 2 is \"" + (L(r)[1] || "") + "\". Set number = 0 after #."; } },
+      { label: "* clears: <code>Cleared</code>, then <code>Number: 305</code>", test: function (r) { return seq(r, ["Number: 42", "Number: 7", "Cleared", "Number: 305"]); } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-remember"), {
+    id: "arduino-5-4-turn-remember", kind: "turn",
+    title: "Backwards",
+    html: "<p>Keep the digits in a list <code>char typed[4]</code>. When 4 digits are in, print them <b>backwards</b> like <code>Backwards: 4321</code>, then start again.</p>",
+    parts: [KPD],
+    example: "Backwards: 4321\nBackwards: 0897", exampleTitle: "The checker presses 1 2 3 4 7 9 8 0. Your output:",
+    exampleNote: "Go through the list from place 3 down to place 0.",
+    starter: HEAD + "char typed[4];\nint count = 0;\n\n" + LOOP,
+    run: { loops: 1, keys: K("12347980"), untilMs: 2000 },
+    hints: ["if (key >= '0' && key <= '9') { typed[count] = key; count++; }", "if (count == 4) { Serial.print(\"Backwards: \"); for (int i = 3; i >= 0; i--) { Serial.print(typed[i]); } Serial.println(); count = 0; }"],
+    checks: [
+      { label: "Uses a list", test: function (r) { return /\w+\s*\[\s*\w+\s*\]\s*=\s*key/.test(r.clean) || "Store each key in the list: typed[count] = key;"; } },
+      { label: "First code: <code>Backwards: 4321</code>", test: function (r) { return L(r)[0] === "Backwards: 4321" || "Line 1 is \"" + (L(r)[0] || "") + "\"."; } },
+      { label: "Starts again: <code>Backwards: 0897</code>", test: function (r) { return L(r)[1] === "Backwards: 0897" && L(r).length === 2 || "Line 2 is \"" + (L(r)[1] || "") + "\" (" + L(r).length + " lines, should be 2). Set count = 0 after printing."; } }
+    ]
+  });
+
+  var TK = [[300, "1"], [500, "2"], [700, "3"], [900, "5"], [1100, "#"], [1500, "1"], [1700, "2"], [1900, "*"],
+            [2300, "1"], [2500, "2"], [2700, "3"], [2900, "4"], [3100, "#"], [6600, "1"], [6800, "2"], [7000, "3"], [7200, "#"]];
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-5-4-test", kind: "project",
+    title: "Code lock",
+    html: "<ul><li>At the start: servo on pin 10 at <b>0°</b> (locked), print <code>Enter code</code>.</li>" +
+      "<li>Digits go into a list (at most 4).</li>" +
+      "<li><b>*</b> prints <code>Cleared</code> and empties the list.</li>" +
+      "<li><b>#</b> checks: exactly 4 digits and all equal to <b>1234</b> → print <code>Open</code>, servo to 90°, wait 3 seconds, servo to 0°, print <code>Locked</code>. Otherwise print <code>Wrong code</code>. Either way the list starts empty again.</li></ul>",
+    parts: [KPD, { type: "servo", pin: 10, label: "door bolt" }],
+    example: "Enter code\nWrong code\nCleared\nOpen\nLocked\nWrong code", exampleTitle: "The checker types 1235#, 12*, 1234#, 123#. Your output:",
+    exampleNote: "123# is wrong too: only 3 digits.",
+    starter: "// Code lock\n#include <Servo.h>\n" + HEAD + "Servo bolt;\nchar secret[4] = {'1', '2', '3', '4'};\nchar typed[4];\nint count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  bolt.attach(10);\n  bolt.write(0);\n\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key != NO_KEY) {\n\n  }\n}\n",
+    run: { loops: 1, keys: TK, untilMs: 7600 },
+    hints: ["Digit: if (count < 4) { typed[count] = key; count++; }", "On #: bool same = (count == 4); then the for loop: if (typed[i] != secret[i]) { same = false; }", "if (same) { Serial.println(\"Open\"); bolt.write(90); delay(3000); bolt.write(0); Serial.println(\"Locked\"); } else { Serial.println(\"Wrong code\"); } count = 0;"],
+    checks: [
+      { label: "Starts locked (0°) and prints <code>Enter code</code>", test: function (r) { return r.servoAt(10, 200) === 0 && L(r)[0] === "Enter code" || "At the start the bolt is at " + (r.servoAt(10, 200) === null ? "no angle" : r.servoAt(10, 200) + "°") + " and line 1 is \"" + (L(r)[0] || "") + "\"."; } },
+      { label: "1235# → <code>Wrong code</code>, 12* → <code>Cleared</code>", test: function (r) { return seq(r, ["Enter code", "Wrong code", "Cleared"]); } },
+      { label: "1234# → <code>Open</code>, bolt at 90° for 3 s", test: function (r) { var s = seq(r, ["Enter code", "Wrong code", "Cleared", "Open"]); if (s !== true) return s; return r.servoAt(10, 3500) === 90 && r.servoAt(10, 5900) === 90 || "After 1234# the bolt is at " + r.servoAt(10, 3500) + "° (3.5 s) and " + r.servoAt(10, 5900) + "° (5.9 s). It should stay at 90° for 3 s."; } },
+      { label: "Then <code>Locked</code> at 0°, and 123# is wrong", test: function (r) { var s = seq(r, ["Enter code", "Wrong code", "Cleared", "Open", "Locked", "Wrong code"]); if (s !== true) return s; return r.servoAt(10, 6500) === 0 && L(r).length === 6 || "After 3 s the bolt should go back to 0° (it is at " + r.servoAt(10, 6500) + "°)."; } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

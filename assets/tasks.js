@@ -15,8 +15,10 @@
    r (given to each test): out, lines (output lines), code, clean (no comments), nostr (no comments, no strings),
    calls { "Serial.println": 2, ... }, funcs [names], ledEvents, ledOn (times the L light went on), warnings, loops.
    parts: [{ type: "led", pin, color, label }, { type: "button", pin }, { type: "sensor", pin, kind: "pot"|"light"|"temp" },
-           { type: "buzzer", pin }, { type: "servo", pin }, { type: "motor", en, in1, in2 }]
-   r also has toneAt(pin, ms), notes(pin) [{ t, f, len }], servoAt(pin, ms), servoEvents, toneEvents.
+           { type: "buzzer", pin }, { type: "servo", pin }, { type: "motor", en, in1, in2 },
+           { type: "lcd" } (16x2 screen), { type: "seg7", pins: { a: 2, b: 3, ... g: 8 } } (common cathode: HIGH = on), { type: "keypad" } (4x4, click keys)]
+   r also has toneAt(pin, ms), notes(pin) [{ t, f, len }], servoAt(pin, ms), servoEvents, toneEvents, lcdAt(ms) ["line 1", "line 2"], lcdEvents.
+   run.keys = [[ms, "5"], ...] presses keypad keys in checks.
    TaskKit.h has helpers: outIs(text), has(text), count(text), uses(name, min), codeHas(regex), comment(). */
 (function () {
   "use strict";
@@ -94,7 +96,7 @@
         runBtn = el.querySelector(".t-run"), live = null, hintN = 0, hl = el.querySelector(".hl");
     ta.value = store(codeKey) || def.starter || "";
     /* parts on the board: LEDs show their brightness, buttons can be held down while the code runs */
-    var partsBox = el.querySelector(".board-parts"), ledEls = {}, btnPins = [], sensorVals = {}, buzzEls = {}, servoEls = {}, motors = [], pinLv = {};
+    var partsBox = el.querySelector(".board-parts"), ledEls = {}, btnPins = [], sensorVals = {}, buzzEls = {}, servoEls = {}, motors = [], pinLv = {}, lcdEl = null, segs = [];
     (def.parts || []).forEach(function (p) {
       if (p.type === "led") {
         var s = document.createElement("span");
@@ -162,6 +164,35 @@
         sv2.querySelector("small").textContent = (p.label || "Servo") + " · pin " + p.pin + " · not attached";
         partsBox.appendChild(sv2);
         servoEls[p.pin] = { el: sv2, label: p.label || "Servo" };
+      } else if (p.type === "lcd") {
+        lcdEl = document.createElement("span");
+        lcdEl.className = "vlcd";
+        lcdEl.innerHTML = '<span class="scr" aria-live="off"><span class="ln"></span><span class="ln"></span></span><small></small>';
+        lcdEl.querySelector("small").textContent = (p.label || "LCD screen 16×2") + " · I2C (SDA A4, SCL A5)";
+        partsBox.appendChild(lcdEl);
+      } else if (p.type === "seg7") {
+        var sg = document.createElement("span");
+        sg.className = "vseg";
+        var SEGP = { a: "M14 6 H46 L40 12 H20 Z", b: "M48 8 V40 L42 36 V14 Z", c: "M48 46 V78 L42 72 V50 Z", d: "M14 80 H46 L40 74 H20 Z", e: "M12 46 V78 L18 72 V50 Z", f: "M12 8 V40 L18 36 V14 Z", g: "M14 43 L20 39 H40 L46 43 L40 47 H20 Z" };
+        sg.innerHTML = '<svg viewBox="0 0 60 88" aria-hidden="true"><rect width="60" height="88" rx="4" fill="#1B2A41"/>' + Object.keys(SEGP).map(function (k) { return '<path data-s="' + k + '" d="' + SEGP[k] + '"/>'; }).join("") + '<circle data-s="dp" cx="54" cy="80" r="3"/></svg><small></small>';
+        sg.querySelector("small").textContent = (p.label || "7-segment") + " · pins " + ["a", "b", "c", "d", "e", "f", "g"].map(function (k) { return p.pins[k]; }).join(", ");
+        partsBox.appendChild(sg);
+        segs.push({ p: p, el: sg });
+      } else if (p.type === "keypad") {
+        var kp = document.createElement("span");
+        kp.className = "vkeypad";
+        var g2 = document.createElement("span"); g2.className = "keys";
+        "123A456B789C*0#D".split("").forEach(function (lab) {
+          var kb = document.createElement("button");
+          kb.type = "button"; kb.textContent = lab; kb.setAttribute("aria-label", "Key " + lab);
+          if (/[A-D]/.test(lab)) kb.className = "abc";
+          kb.addEventListener("click", function () { if (live) live.pressKey(lab); else { msg.className = "task-msg"; msg.textContent = "Press ▶ Run first, then press the keys."; } });
+          g2.appendChild(kb);
+        });
+        kp.appendChild(g2);
+        var ks = document.createElement("small"); ks.textContent = (p.label || "Keypad 4×4") + " · click the keys";
+        kp.appendChild(ks);
+        partsBox.appendChild(kp);
       } else if (p.type === "motor") {
         var mo = document.createElement("span");
         mo.className = "vmotor";
@@ -202,6 +233,15 @@
       setBuzz(pin, f); audioTone(f);
       if (f && dur) setTimeout(function () { if (tok === toneTok) { setBuzz(pin, 0); audioTone(0); } }, dur);
     }
+    function setLcd(lines, light) {
+      if (!lcdEl) return;
+      var ls = lcdEl.querySelectorAll(".ln");
+      for (var i = 0; i < 2; i++) ls[i].textContent = lines && lines[i] !== undefined ? lines[i] : "                ";
+      lcdEl.classList.toggle("lit", !!light);
+    }
+    function updSegs() {
+      segs.forEach(function (sg) { Object.keys(sg.p.pins).forEach(function (k) { var e = sg.el.querySelector('[data-s="' + k + '"]'); if (e) e.classList.toggle("on", (pinLv[sg.p.pins[k]] || 0) > 0); }); });
+    }
     function setServo(pin, angle) {
       var s = servoEls[pin];
       if (!s) return;
@@ -230,13 +270,14 @@
       var s = ledEls[pin];
       if (s) s.style.setProperty("--b", (level / 255).toFixed(2));
       if (motors.length) updMotors();
+      if (segs.length) updSegs();
     }
     function resetParts() {
       pinLv = {}; toneTok++; audioStop();
       Object.keys(ledEls).forEach(function (p) { setLed(+p, 0); });
       Object.keys(buzzEls).forEach(function (p) { setBuzz(+p, 0); });
       Object.keys(servoEls).forEach(function (p) { setServo(+p, null); });
-      updMotors();
+      updMotors(); setLcd(null, false); updSegs();
     }
     /* Serial Plotter: every printed line with numbers adds one point per number (several numbers = several lines) */
     var plot = el.querySelector(".t-plot"), plotBuf = "", plotData = [], PCOL = ["#2563C9", "#D9621E", "#1E8C5A", "#7A4BC2"];
@@ -351,7 +392,7 @@
         buttons: btnPins,
         sensors: Object.keys(sensorVals).map(function (k) { return { pin: +k, value: sensorVals[k] }; }),
         noise: (def.parts || []).reduce(function (o, p) { if (p.type === "sensor" && p.noise) o[p.pin] = p.noise; return o; }, {}),
-        onPin: setLed, onTone: onTone, onServo: setServo,
+        onPin: setLed, onTone: onTone, onServo: setServo, onLcd: setLcd,
         onOut: function (s) { plotFeed(s); out.textContent += s; if (out.textContent.length > 20000) out.textContent = out.textContent.slice(-15000); out.scrollTop = out.scrollHeight; },
         onLed: function (on) { led.classList.toggle("on", on); },
         onNote: function (n) { out.textContent += "[" + n + "]\n"; },
@@ -380,7 +421,7 @@
       function fastOpts(o) {
         o = o || {};
         return { loops: o.loops || run.loops || 3, inputs: o.inputs || run.inputs, inputAtStart: run.inputAtStart, maxMs: run.maxMs,
-          buttons: btnPins, presses: o.presses || run.presses, untilMs: o.untilMs || run.untilMs, analog: o.analog || run.analog };
+          buttons: btnPins, presses: o.presses || run.presses, untilMs: o.untilMs || run.untilMs, analog: o.analog || run.analog, keys: o.keys || run.keys };
       }
       var res = S.runFast(c.prog, fastOpts());
       out.textContent = res.out;
@@ -390,6 +431,8 @@
       motors.forEach(function (m) { [m.p.en, m.p.in1, m.p.in2].forEach(function (pn) { setLed(pn, res.levelAt(pn, res.time)); }); });
       Object.keys(buzzEls).forEach(function (p) { setBuzz(+p, res.toneAt(+p, res.time)); });
       Object.keys(servoEls).forEach(function (p) { setServo(+p, res.servoAt(+p, res.time)); });
+      segs.forEach(function (sg) { Object.keys(sg.p.pins).forEach(function (k) { setLed(sg.p.pins[k], res.levelAt(sg.p.pins[k], res.time)); }); });
+      if (lcdEl) { var le = res.lcdEvents[res.lcdEvents.length - 1]; setLcd(le ? le.lines : null, le ? le.light : false); }
       if (res.warnings.indexOf("serial") >= 0) out.textContent += "[Nothing is shown: Serial.begin(9600); is missing in setup().]\n";
       var last = res.ledEvents.filter(function (e) { return e.pin === 13; }).pop();
       led.classList.toggle("on", !!(last && last.v));
@@ -401,7 +444,8 @@
         ledOn: res.ledEvents.filter(function (e) { return e.pin === 13 && e.v; }).length,
         warnings: res.warnings, loops: res.loops, stuck: res.stuck, time: res.time, modes: res.modes,
         levelAt: res.levelAt, onCount: res.onCount, pinEvents: res.pinEvents,
-        toneAt: res.toneAt, notes: res.notes, servoAt: res.servoAt, servoEvents: res.servoEvents, toneEvents: res.toneEvents
+        toneAt: res.toneAt, notes: res.notes, servoAt: res.servoAt, servoEvents: res.servoEvents, toneEvents: res.toneEvents,
+        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents
       };
       /* run the student's code again with a change (e.g. another value), to test other cases */
       r.rerun = function (change, opts) {

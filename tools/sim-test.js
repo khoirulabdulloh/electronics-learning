@@ -80,3 +80,30 @@ tn("servoNoInclude", `Servo s;\nvoid setup(){ s.attach(9); } void loop(){}`);
 tn("servoTypo", `#include <Servo.h>\nServo myServo;\nvoid setup(){ myservo.attach(9); } void loop(){}`);
 tn("servoNoAttach", `#include <Servo.h>\nServo s;\nvoid setup(){ s.write(9); } void loop(){}`);
 tn("servoRange", `#include <Servo.h>\nServo s;\nvoid setup(){ s.attach(9); s.write(200);} void loop(){}`);
+// Part 5: lists, LCD, keypad
+function tl(name, src, opts) {
+  const c = S.compile(src);
+  if (!c.ok) { console.log(name, "COMPILE ERR line", c.error.line, ":", c.error.msg); return; }
+  const r = S.runFast(c.prog, opts || {});
+  const l = r.lcdAt(r.time);
+  console.log(name, JSON.stringify(r.out).slice(0, 100), r.error ? "ERR " + r.error.line + " " + r.error.msg : "", r.warnings.join(","), l ? "lcd=" + JSON.stringify(l) : "");
+}
+tl("array", `int pins[] = {2, 3, 4}; int n[3]; void setup(){ Serial.begin(9600); for (int i = 0; i < 3; i++) { n[i] = pins[i] * 2; Serial.print(n[i]); Serial.print(" "); } n[1]++; n[2] += 10; Serial.println(n[1]); Serial.println(n[2]); } void loop(){}`);
+tl("array2d", `char keys[2][3] = { {'a','b','c'}, {'d','e','f'} }; void setup(){ Serial.begin(9600); Serial.println(keys[1][2]); } void loop(){}`);
+tl("bounds", `int a[3] = {1,2,3}; void setup(){ Serial.begin(9600); Serial.println(a[3]); } void loop(){}`);
+tl("binary", `byte d[2] = {B00111111, B00000110}; void setup(){ Serial.begin(9600); Serial.println(d[0]); Serial.println(d[1]); } void loop(){}`);
+tl("charstr", `char code[] = "1234"; void setup(){ Serial.begin(9600); Serial.println(code); Serial.println(code[1]); } void loop(){}`);
+tl("arrmath", `int a[3]; void setup(){ Serial.begin(9600); Serial.println(a + 1); } void loop(){}`);
+tl("lcd", `#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup(){ lcd.init(); lcd.backlight(); lcd.setCursor(0, 0); lcd.print("Hello!"); lcd.setCursor(0, 1); lcd.print(3.14159, 1); } void loop(){}`);
+tl("lcdNoInit", `#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup(){ lcd.print("Hi"); } void loop(){}`);
+tl("lcdNoInclude", `LiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup(){ lcd.init(); } void loop(){}`);
+tl("lcdTypo", `#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup(){ lcd.init(); lcd.setcursor(0,0); } void loop(){}`);
+tl("lcdRow", `#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup(){ lcd.init(); lcd.setCursor(1, 5); } void loop(){}`);
+tl("adafruit", `#include <Adafruit_LiquidCrystal.h>\nAdafruit_LiquidCrystal lcd_1(0);\nvoid setup(){ lcd_1.begin(16, 2); lcd_1.setBacklight(1); lcd_1.print("Tinkercad"); } void loop(){}`);
+tl("keypad", `#include <Keypad.h>
+const byte ROWS = 4; const byte COLS = 4;
+char keys[ROWS][COLS] = { {'1','2','3','A'}, {'4','5','6','B'}, {'7','8','9','C'}, {'*','0','#','D'} };
+byte rowPins[ROWS] = {9, 8, 7, 6}; byte colPins[COLS] = {5, 4, 3, 2};
+Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+void setup(){ Serial.begin(9600); }
+void loop(){ char key = keypad.getKey(); if (key != NO_KEY) { Serial.println(key); } }`, {keys: [[100, "1"], [300, "#"], [500, "D"]], untilMs: 800, loops: 5});

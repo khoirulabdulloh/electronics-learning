@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>7-Segment Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .seg-lab { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .seg-lab svg.big { width: 150px; height: auto; flex: none; }
+  .seg-lab svg.big path { cursor: pointer; fill: #3A2626; transition: fill .15s; }
+  .seg-lab svg.big path.on { fill: #FF3B30; }
+  .seg-lab svg.big path:focus { outline: none; stroke: var(--amp); stroke-width: 2; }
+  .seg-lab .side { flex: 1 1 220px; min-width: 0; }
+  .kv { font-family: Consolas, monospace; font-size: 1rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; overflow-wrap: anywhere; }
+  .kv b { color: var(--amp); }
+  .listbox { display: flex; gap: 4px; flex-wrap: wrap; margin: 8px 0; }
+  .listbox span { display: inline-flex; flex-direction: column; align-items: center; border: 1.5px solid var(--line); border-radius: 8px; padding: 4px 8px; background: #fff; font-family: Consolas, monospace; min-width: 38px; }
+  .listbox span small { font-size: 0.7rem; color: #4A5A72; }
+  .listbox span b { font-size: 1.05rem; }
+  .listbox span.hi { border-color: var(--amp); background: #FFF4E5; }
+  .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 5</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 5.2</span>
+      <h1>7-segment display</h1>
+      <p>Seven small LED bars make every digit from 0 to 9, like on a microwave or a scoreboard. You learn <mark>lists</mark> (arrays) to keep the code short, and you build an electronic dice.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="270" fill="#fff"/>
+        <rect x="20" y="20" width="100" height="236" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="40" y="214" font-size="14" font-weight="700" fill="#00878F">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">D7</text><text x="114" y="68">D8</text><text x="114" y="92">D4</text><text x="114" y="116">D3</text><text x="114" y="140">D2</text><text x="114" y="164">D6</text><text x="114" y="188">D5</text><text x="114" y="240">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C2185B"/><path d="M120 64 H270" stroke="#8C6D3A"/><path d="M120 88 H270" stroke="#1E8C5A"/><path d="M120 112 H270" stroke="#2563C9"/><path d="M120 136 H270" stroke="#7A4BC2"/><path d="M120 160 H270" stroke="#D9621E"/><path d="M120 184 H270" stroke="#D4A400"/><path d="M120 236 H170 M220 236 H270" stroke="#1B2A41"/></g>
+        <rect x="170" y="228" width="50" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <text x="195" y="222" font-size="11" fill="#1B2A41" text-anchor="middle">220 Ω</text>
+        <rect x="270" y="20" width="170" height="236" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="11" fill="#1B2A41"><text x="278" y="44">a</text><text x="278" y="68">b</text><text x="278" y="92">c</text><text x="278" y="116">d</text><text x="278" y="140">e</text><text x="278" y="164">f</text><text x="278" y="188">g</text><text x="278" y="240">COM (−)</text></g>
+        <rect x="326" y="40" width="100" height="160" rx="6" fill="#1B2A41"/>
+        <g fill="#FF3B30"><rect x="350" y="54" width="52" height="9" rx="3"/><rect x="404" y="64" width="9" height="46" rx="3"/><rect x="404" y="122" width="9" height="46" rx="3"/><rect x="350" y="169" width="52" height="9" rx="3"/><rect x="350" y="111" width="52" height="9" rx="3"/></g>
+        <g fill="#4A2E2E"><rect x="339" y="122" width="9" height="46" rx="3"/><rect x="339" y="64" width="9" height="46" rx="3"/></g>
+        <g font-size="10" fill="#B8C2CF" text-anchor="middle"><text x="376" y="51">a</text><text x="420" y="90">b</text><text x="420" y="148">c</text><text x="376" y="192">d</text><text x="332" y="148">e</text><text x="332" y="90">f</text><text x="376" y="108">g</text></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: seven LEDs in one</a></li>
+      <li><a href="#lists">2. Lists (arrays)</a></li>
+      <li><a href="#digits">3. Every digit</a></li>
+      <li><a href="#counter">4. A press counter</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>1-digit 7-segment display</b><span>Common cathode (often marked 5161AS). In Tinkercad: "7 Segment Display", set to Cathode.</span></div>
+      <div><b>220 Ω resistor + 10 wires</b><span>Plus the push button from Lesson 2.4 for Part 4 and the test project.</span></div>
+      <div><b>No library</b><span>Only <code>digitalWrite</code>, which you already know.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Segment</strong> – one of the 7 LED bars, named a to g</li>
+      <li><strong>Common cathode</strong> – the minus legs of all 7 LEDs are joined in one pin (COM). HIGH on a segment pin = that bar lights up</li>
+      <li><strong>dp</strong> – decimal point, the small dot at the bottom right</li>
+      <li><strong>List (array)</strong> – one name for many values in a row, like <code>segPins</code></li>
+      <li><strong>Index</strong> – the place number in a list. The first place is index <b>0</b></li>
+      <li><strong>2D list</strong> – a list of lists, like a table with rows and columns</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: seven LEDs in one</h2>
+    <p class="lead">The display is <mark>seven LEDs</mark> in one case. Each bar has its own pin. All the minus legs meet in the <b>COM</b> pin, which goes through one 220 Ω resistor to GND.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D7 to a, D8 to b, D4 to c, D3 to d, D2 to e, D6 to f, D5 to g; COM through a 220 ohm resistor to GND">
+        <rect width="460" height="270" fill="#fff"/>
+        <rect x="20" y="20" width="100" height="236" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="40" y="214" font-size="14" font-weight="700" fill="#00878F">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">D7</text><text x="114" y="68">D8</text><text x="114" y="92">D4</text><text x="114" y="116">D3</text><text x="114" y="140">D2</text><text x="114" y="164">D6</text><text x="114" y="188">D5</text><text x="114" y="240">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C2185B"/><path d="M120 64 H270" stroke="#8C6D3A"/><path d="M120 88 H270" stroke="#1E8C5A"/><path d="M120 112 H270" stroke="#2563C9"/><path d="M120 136 H270" stroke="#7A4BC2"/><path d="M120 160 H270" stroke="#D9621E"/><path d="M120 184 H270" stroke="#D4A400"/><path d="M120 236 H170 M220 236 H270" stroke="#1B2A41"/></g>
+        <rect x="170" y="228" width="50" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <text x="195" y="222" font-size="11" fill="#1B2A41" text-anchor="middle">220 Ω</text>
+        <rect x="270" y="20" width="170" height="236" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="11" fill="#1B2A41"><text x="278" y="44">a</text><text x="278" y="68">b</text><text x="278" y="92">c</text><text x="278" y="116">d</text><text x="278" y="140">e</text><text x="278" y="164">f</text><text x="278" y="188">g</text><text x="278" y="240">COM (−)</text></g>
+        <rect x="326" y="40" width="100" height="160" rx="6" fill="#1B2A41"/>
+        <g fill="#FF3B30"><rect x="350" y="54" width="52" height="9" rx="3"/><rect x="404" y="64" width="9" height="46" rx="3"/><rect x="404" y="122" width="9" height="46" rx="3"/><rect x="350" y="169" width="52" height="9" rx="3"/><rect x="350" y="111" width="52" height="9" rx="3"/></g>
+        <g fill="#4A2E2E"><rect x="339" y="122" width="9" height="46" rx="3"/><rect x="339" y="64" width="9" height="46" rx="3"/></g>
+        <g font-size="10" fill="#B8C2CF" text-anchor="middle"><text x="376" y="51">a</text><text x="420" y="90">b</text><text x="420" y="148">c</text><text x="376" y="192">d</text><text x="332" y="148">e</text><text x="332" y="90">f</text><text x="376" y="108">g</text></g>
+      </svg>
+      <figcaption>Schematic. Each segment pin goes to one board pin. COM goes through the resistor to GND. Here a, b, c, d and g are on: the digit 3.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring52" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: display across the middle gap in columns 14 to 18; D5 to 14a, D6 to 15a, D7 to 17a, D8 to 18a; D2 to 14j, D3 to 15i, D4 to 17h; 220 ohm resistor from 16a to the top minus rail; board GND to the top minus rail"></svg>
+      <figcaption>Wiring diagram. The display sits across the middle gap, the dot at the bottom right. The wires to the bottom pins go down a free column first. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins52" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pins 2 to 8 to the segments, GND to the minus rail"></svg>
+      <figcaption>Pin map: digital pins <b>2 to 8</b> go to the seven segments, <b>GND</b> (top row) to the − rail. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Board pin</th><th>Colour</th><th>Breadboard</th><th>Segment</th></tr></thead><tbody>
+      <tr><td>2</td><td>purple</td><td>column 14, row j</td><td>e (bottom pin)</td></tr>
+      <tr><td>3</td><td>blue</td><td>column 15, row i</td><td>d (bottom pin)</td></tr>
+      <tr><td>4</td><td>green</td><td>column 17, row h</td><td>c (bottom pin)</td></tr>
+      <tr><td>5</td><td>yellow</td><td>column 14, row a</td><td>g (top pin)</td></tr>
+      <tr><td>6</td><td>orange</td><td>column 15, row a</td><td>f (top pin)</td></tr>
+      <tr><td>7</td><td>pink</td><td>column 17, row a</td><td>a (top pin)</td></tr>
+      <tr><td>8</td><td>brown</td><td>column 18, row a</td><td>b (top pin)</td></tr>
+      <tr><td>GND</td><td>black</td><td>top − rail</td><td>COM through the 220 Ω resistor (16a to − rail)</td></tr>
+    </tbody></table></div>
+    <h3>In Tinkercad</h3>
+    <ol class="steps">
+      <li>Drag in a <b>7 Segment Display</b>. In its settings, choose <b>Cathode</b>.</li>
+      <li>Hover over each pin to see its name (A to G, COM, DP). Wire them like the table.</li>
+      <li>Connect one COM pin through a 220 Ω resistor to GND.</li>
+    </ol>
+<pre data-hl>
+// Lesson 5.2 - show the digit 1
+void setup() {
+  for (int pin = 2; pin &lt;= 8; pin++) {
+    pinMode(pin, OUTPUT);          // pins 2 ... 8 are outputs
+  }
+  digitalWrite(8, HIGH);           // segment b
+  digitalWrite(4, HIGH);           // segment c
+}
+
+void loop() {
+}
+</pre>
+    <div class="note"><strong>One resistor for all</strong><p>With one resistor on COM, the digit 1 (2 bars) looks a little brighter than 8 (7 bars). That is fine for learning. In real products each segment gets its own resistor.</p></div>
+    <div id="turn-letter"></div>
+  </section>
+
+  <section class="part" id="lists">
+    <span class="part-num">Part 2</span>
+    <h2>Lists (arrays)</h2>
+    <p class="lead">Pin numbers 7, 8, 4, 3 … are hard to remember. A <mark>list</mark> keeps them in order a, b, c, d, e, f, g under one name.</p>
+<pre data-hl>
+int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g
+
+segPins[0]    // = 7, segment a (the first place is 0!)
+segPins[6]    // = 5, segment g (the last place is 6)
+</pre>
+    <div class="lab">
+      <h3>Try it: walk through the list</h3>
+      <div class="listbox" id="lb" aria-live="polite"></div>
+      <div class="kv" id="lbOut">Press "Next index".</div>
+      <div class="row-btns"><button type="button" class="btn" id="lbNext">Next index</button><button type="button" class="btn" id="lbReset">Start again</button></div>
+    </div>
+    <p>A <code>for</code> loop goes through the list. This turns every segment off, then lights them one by one:</p>
+<pre data-hl>
+int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int i = 0; i &lt; 7; i++) {
+    digitalWrite(segPins[i], HIGH);   // segment number i on
+    delay(300);
+    digitalWrite(segPins[i], LOW);    // and off again
+  }
+}
+</pre>
+    <div id="turn-snake"></div>
+  </section>
+
+  <section class="part" id="digits">
+    <span class="part-num">Part 3</span>
+    <h2>Every digit</h2>
+    <p class="lead">Each digit is a pattern of 7 ones and zeros (1 = on). Put the 10 patterns in a <mark>2D list</mark>: one row per digit, one column per segment.</p>
+    <div class="lab seg-lab">
+      <svg class="big" viewBox="0 0 60 88" role="group" aria-label="Click the segments to switch them on or off" id="segSvg">
+        <rect width="60" height="88" rx="4" fill="#1B2A41"/>
+      </svg>
+      <div class="side">
+        <h3>Try it: click the bars</h3>
+        <div class="kv" id="segOut" aria-live="polite"></div>
+        <div class="row-btns" id="digBtns" role="group" aria-label="Show a digit"></div>
+      </div>
+    </div>
+<pre data-hl>
+int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g
+int digits[10][7] = {
+  {1, 1, 1, 1, 1, 1, 0},   // 0
+  {0, 1, 1, 0, 0, 0, 0},   // 1
+  {1, 1, 0, 1, 1, 0, 1},   // 2
+  {1, 1, 1, 1, 0, 0, 1},   // 3
+  {0, 1, 1, 0, 0, 1, 1},   // 4
+  {1, 0, 1, 1, 0, 1, 1},   // 5
+  {1, 0, 1, 1, 1, 1, 1},   // 6
+  {1, 1, 1, 0, 0, 0, 0},   // 7
+  {1, 1, 1, 1, 1, 1, 1},   // 8
+  {1, 1, 1, 1, 0, 1, 1}    // 9
+};
+
+void showDigit(int n) {
+  for (int i = 0; i &lt; 7; i++) {
+    digitalWrite(segPins[i], digits[n][i]);   // row n, column i
+  }
+}
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int n = 0; n &lt;= 9; n++) {
+    showDigit(n);              // 0, 1, 2 ... 9
+    delay(1000);
+  }
+}
+</pre>
+    <p><code>digits[n][i]</code> means: row <b>n</b> (which digit), column <b>i</b> (which segment). 1 works like HIGH, 0 like LOW.</p>
+    <div id="turn-count"></div>
+  </section>
+
+  <section class="part" id="counter">
+    <span class="part-num">Part 4</span>
+    <h2>A press counter</h2>
+    <p class="lead">Add the push button on <mark>pin 9</mark> (other leg to GND, <code>INPUT_PULLUP</code>, Lesson 2.4). Each press adds 1 on the display.</p>
+    <figure class="wide">
+      <svg id="wiring52b" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the display as in Part 1, plus a push button in 20e and 22e; D9 to 20a; 22a to the top minus rail"></svg>
+      <figcaption>Wiring with the button: D9 → 20a, 22a → − rail. The rest is the same as Part 1. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <p>Count a press only once: remember the last reading and react when it changes from HIGH to LOW.</p>
+<pre data-hl>
+int last = HIGH;
+
+void loop() {
+  int now = digitalRead(9);
+  if (last == HIGH &amp;&amp; now == LOW) {   // just pressed
+    // add 1 here
+  }
+  last = now;
+  delay(10);
+}
+</pre>
+    <div id="turn-press"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: electronic dice</h2>
+    <p class="lead">Press the button and the display <mark>rolls</mark>: random digits flash fast, then it stops on a number from 1 to 6. Same wiring as Part 4.</p>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-2"></span></p>
+    <ul class="checklist" data-key="arduino-5-2">
+      <li><label><input type="checkbox"><span><span class="q">Nothing lights up.</span><span class="fix">Check the resistor from COM to the − rail and the GND wire. Is your display common cathode? A common anode display needs COM on 5V and LOW to light.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The digits look wrong (like a 2 that looks like a 5).</span><span class="fix">Two segment wires are swapped. Light the segments one by one (Part 2) and check that they go a, b, c, d, e, f, g.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">One bar never lights.</span><span class="fix">Its wire is in the wrong row, or the pin is not set to OUTPUT. Check that the for loop runs to <code>i &lt; 7</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The display shows random bars or is very dim.</span><span class="fix">You are reading outside the list, for example <code>digits[10]</code>. Rows go from 0 to 9.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">One press counts 5 or more.</span><span class="fix">Only count when the button changes from HIGH to LOW, and add a short <code>delay(10)</code> (Lesson 2.5).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The dice always gives the same numbers after a reset.</span><span class="fix">Add <code>randomSeed(analogRead(A5));</code> in setup(). A free pin gives a different start each time.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. Which segments make the digit 7?</summary><div class="answer">a, b and c.</div></details>
+    <details><summary>2. <code>int x[4] = {5, 9, 2, 8};</code> What is <code>x[2]</code>?</summary><div class="answer">2. The places are 0, 1, 2, 3, so x[2] is the third value.</div></details>
+    <details><summary>3. Why do we use a list for the pins?</summary><div class="answer">So a for loop can go through all 7 pins with a few lines, in the order a to g.</div></details>
+    <details><summary>4. In <code>digits[3][6]</code>, what do 3 and 6 mean?</summary><div class="answer">Row 3 (the digit 3), column 6 (segment g).</div></details>
+    <details><summary>5. What does "common cathode" mean?</summary><div class="answer">All the minus legs are joined in COM. COM goes to GND and HIGH lights a segment.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>int segPins[7] = {7, 8, 4, 3, 2, 6, 5};</code></td><td>A list of 7 values</td></tr>
+        <tr><td><code>segPins[0]</code></td><td>The first value (index 0)</td></tr>
+        <tr><td><code>int digits[10][7] = { {…}, … };</code></td><td>2D list: 10 rows, 7 columns</td></tr>
+        <tr><td><code>digits[n][i]</code></td><td>Row n, column i</td></tr>
+        <tr><td><code>for (int i = 0; i &lt; 7; i++)</code></td><td>Go through every place of the list</td></tr>
+        <tr><td><code>random(1, 7)</code></td><td>A random number from 1 to 6</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="5-1-lcd-screen.html"><small>&larr; Previous lesson</small>5.1 LCD screen</a>
+    <a class="next" href="5-3-joystick.html"><small>Next lesson &rarr;</small>5.3 Joystick</a>
+  </nav>
+  <footer>Arduino · Part 5 · Lesson 5.2</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var W = [ { from: "D2", to: "14j", via: 9, color: "#7A4BC2", lane: 0 }, { from: "D3", to: "15i", via: 10, color: "#2563C9", lane: 1 }, { from: "D4", to: "17h", via: 11, color: "#1E8C5A", lane: 2 },
+            { from: "D5", to: "14a", color: "#D4A400", lane: 3 }, { from: "D6", to: "15a", color: "#D9621E", lane: 4 }, { from: "D7", to: "17a", color: "#C2185B", lane: 5 }, { from: "D8", to: "18a", color: "#8C6D3A", lane: 6 } ];
+  var P = [ { type: "seg7", col: 14, on: "bc" }, { type: "res", from: "16a", to: "T-16", ohm: 220 } ];
+  Circuit.wiring(document.getElementById("wiring52"), { uno: { x: 20, y: 120 }, bb: { x: 330, y: 110 }, parts: P,
+    wires: W.concat([ { from: "GND", to: "T-26", color: "#1B2A41", lane: 8 } ]) });
+  Circuit.wiring(document.getElementById("wiring52b"), { uno: { x: 20, y: 120 }, bb: { x: 330, y: 110 },
+    parts: [ { type: "seg7", col: 14, on: "abcdg" }, P[1], { type: "button", a: "20e", b: "22e", label: "S1" } ],
+    wires: W.concat([ { from: "D9", to: "20a", color: "#00878F", lane: 7 }, { from: "22a", to: "T-22", color: "#1B2A41" }, { from: "GND", to: "T-26", color: "#1B2A41", lane: 8 } ]) });
+  Circuit.pinmap(document.getElementById("pins52"), { y: 130, pins: [
+    { pin: "GND", text: "− rail (COM)", color: "#1B2A41" }, { pin: "D8", text: "b", color: "#8C6D3A" }, { pin: "D7", text: "a", color: "#C2185B" },
+    { pin: "D6", text: "f", color: "#D9621E" }, { pin: "D5", text: "g", color: "#D4A400" }, { pin: "D4", text: "c", color: "#1E8C5A" },
+    { pin: "D3", text: "d", color: "#2563C9" }, { pin: "D2", text: "e", color: "#7A4BC2" } ] });
+
+  /* list walk */
+  var PINS = [7, 8, 4, 3, 2, 6, 5], NAMES = "abcdefg", lb = document.getElementById("lb"), lbOut = document.getElementById("lbOut"), idx = -1;
+  PINS.forEach(function (p, i) { var s = document.createElement("span"); s.innerHTML = "<small>[" + i + "]</small><b>" + p + "</b><small>" + NAMES[i] + "</small>"; lb.appendChild(s); });
+  function lbShow() {
+    [].forEach.call(lb.children, function (s, i) { s.classList.toggle("hi", i === idx); });
+    lbOut.innerHTML = idx < 0 ? "Press \"Next index\"." : "i = <b>" + idx + "</b> → segPins[" + idx + "] = <b>" + PINS[idx] + "</b> → digitalWrite(" + PINS[idx] + ", HIGH) lights segment <b>" + NAMES[idx] + "</b>" + (idx === 6 ? "<br>i = 7 would be outside the list, so the loop stops at i &lt; 7." : "");
+  }
+  document.getElementById("lbNext").addEventListener("click", function () { idx = (idx + 1) % 7; lbShow(); });
+  document.getElementById("lbReset").addEventListener("click", function () { idx = -1; lbShow(); });
+
+  /* segment clicker */
+  var SEGP = { a: "M14 6 H46 L40 12 H20 Z", b: "M48 8 V40 L42 36 V14 Z", c: "M48 46 V78 L42 72 V50 Z", d: "M14 80 H46 L40 74 H20 Z", e: "M12 46 V78 L18 72 V50 Z", f: "M12 8 V40 L18 36 V14 Z", g: "M14 43 L20 39 H40 L46 43 L40 47 H20 Z" };
+  var DIG = ["1111110", "0110000", "1101101", "1111001", "0110011", "1011011", "1011111", "1110000", "1111111", "1111011"];
+  var svg = document.getElementById("segSvg"), out = document.getElementById("segOut"), state = "1111001", els = {};
+  NAMES.split("").forEach(function (k, i) {
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", SEGP[k]); p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", "Segment " + k);
+    function tog() { state = state.slice(0, i) + (state[i] === "1" ? "0" : "1") + state.slice(i + 1); draw(); }
+    p.addEventListener("click", tog);
+    p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
+    svg.appendChild(p); els[k] = p;
+  });
+  function draw() {
+    NAMES.split("").forEach(function (k, i) { els[k].classList.toggle("on", state[i] === "1"); els[k].setAttribute("aria-pressed", state[i] === "1"); });
+    var d = DIG.indexOf(state);
+    out.innerHTML = "a b c d e f g<br>{" + state.split("").join(", ") + "}<br>" + (d >= 0 ? "This is the digit <b>" + d + "</b>: row " + d + " of the list." : "Not a digit. Can you make a letter?");
+  }
+  var db = document.getElementById("digBtns");
+  DIG.forEach(function (s, d) { var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = d; b.setAttribute("aria-label", "Show " + d); b.addEventListener("click", function () { state = s; draw(); }); db.appendChild(b); });
+  draw();
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SEGPINS = { a: 7, b: 8, c: 4, d: 3, e: 2, f: 6, g: 5 };
+  var SEG = { type: "seg7", pins: SEGPINS };
+  var BTN = { type: "button", pin: 9, label: "button" };
+  var DIG = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
+  function segs(r, t) { if (t === undefined) t = r.time; return "abcdefg".split("").filter(function (k) { return r.levelAt(SEGPINS[k], t) > 0; }).join(""); }
+  function digitAt(r, t) { return DIG.indexOf(segs(r, t)); }
+  function look(r, t) { var s = segs(r, t), d = DIG.indexOf(s); return s ? "segments " + s + (d >= 0 ? " (the digit " + d + ")" : "") : "nothing"; }
+  function presses(list) { return list.map(function (p) { return { pin: 9, at: p[0], dur: p[1] }; }); }
+  var LIST = "int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g\n";
+  var TABLE = "int digits[10][7] = {\n  {1, 1, 1, 1, 1, 1, 0},   // 0\n  {0, 1, 1, 0, 0, 0, 0},   // 1\n  {1, 1, 0, 1, 1, 0, 1},   // 2\n  {1, 1, 1, 1, 0, 0, 1},   // 3\n  {0, 1, 1, 0, 0, 1, 1},   // 4\n" +
+    "  {1, 0, 1, 1, 0, 1, 1},   // 5\n  {1, 0, 1, 1, 1, 1, 1},   // 6\n  {1, 1, 1, 0, 0, 0, 0},   // 7\n  {1, 1, 1, 1, 1, 1, 1},   // 8\n  {1, 1, 1, 1, 0, 1, 1}    // 9\n};\n\n";
+  var SHOW = "void showDigit(int n) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(segPins[i], digits[n][i]);\n  }\n}\n\n";
+  var SETUP = "  for (int i = 0; i < 7; i++) {\n    pinMode(segPins[i], OUTPUT);\n  }\n";
+  function usesList(r) { return /\w+\s*\[\s*\d*\s*\]\s*=\s*\{/.test(r.clean) || "Keep the pins in a list: int segPins[7] = {...};"; }
+
+  TaskKit.mount(document.getElementById("turn-letter"), {
+    id: "arduino-5-2-turn-letter", kind: "turn",
+    title: "Show the letter H",
+    html: "<p>Light the segments that make a capital <b>H</b>. Look at the picture of the segments: which 5 bars do you need?</p>",
+    parts: [SEG],
+    example: " |   |\n |___|\n |   |\n |   |", exampleTitle: "Your display should show an H:",
+    exampleNote: "H uses the two sides on the left (f, e), the two sides on the right (b, c) and the middle bar (g).",
+    starter: "void setup() {\n  for (int pin = 2; pin <= 8; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 2 },
+    hints: ["H = segments b, c, e, f, g.", "b = pin 8, c = pin 4, e = pin 2, f = pin 6, g = pin 5. digitalWrite(8, HIGH); and so on."],
+    checks: [
+      { label: "Right side on (b and c)", test: function (r) { var s = segs(r); return /b/.test(s) && /c/.test(s) || "The display shows " + look(r) + ". b is pin 8, c is pin 4."; } },
+      { label: "Left side on (e and f)", test: function (r) { var s = segs(r); return /e/.test(s) && /f/.test(s) || "The display shows " + look(r) + ". e is pin 2, f is pin 6."; } },
+      { label: "Middle bar on (g), top and bottom off", test: function (r) { return segs(r) === "bcefg" || "The display shows " + look(r) + ". H needs exactly b, c, e, f and g."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-snake"), {
+    id: "arduino-5-2-turn-snake", kind: "turn",
+    title: "Running circle",
+    html: "<p>Make a light run around the edge: <b>a, b, c, d, e, f</b>, then again from a. Only <b>one</b> segment is on at a time, each for <b>200 ms</b>. The middle bar g stays off. Use the list.</p>",
+    parts: [SEG],
+    example: "a → b → c → d → e → f → a → b → ...", exampleTitle: "The light runs around like this (200 ms each):",
+    exampleNote: "Segment f is index 5 in the list. Which number must the loop stop before, so g (index 6) is skipped?",
+    starter: LIST + "\nvoid setup() {\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 1, untilMs: 1500 },
+    hints: ["for (int i = 0; i < 6; i++) { ... }", "Inside: digitalWrite(segPins[i], HIGH); delay(200); digitalWrite(segPins[i], LOW);"],
+    checks: [
+      { label: "Uses the list of pins", test: usesList },
+      { label: "Starts with a, then b, then c", test: function (r) { return segs(r, 100) === "a" && segs(r, 300) === "b" && segs(r, 500) === "c" || "At 100 / 300 / 500 ms the display shows " + look(r, 100) + " / " + look(r, 300) + " / " + look(r, 500) + "."; } },
+      { label: "Then d, e, f (one at a time)", test: function (r) { return segs(r, 700) === "d" && segs(r, 900) === "e" && segs(r, 1100) === "f" || "At 700 / 900 / 1100 ms the display shows " + look(r, 700) + " / " + look(r, 900) + " / " + look(r, 1100) + "."; } },
+      { label: "Skips g and starts again at a", test: function (r) { return segs(r, 1300) === "a" || "At 1300 ms the display shows " + look(r, 1300) + ". After f it must go back to a."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-count"), {
+    id: "arduino-5-2-turn-count", kind: "turn",
+    title: "Countdown",
+    html: "<p>Count <b>down</b> from 9 to 0, one digit per second, with <code>showDigit()</code>. After 0, start again at 9.</p>",
+    parts: [SEG],
+    example: "9 → 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1 → 0 → 9 → ...", exampleTitle: "Your display shows (1 second each):",
+    starter: LIST + TABLE + SHOW + "void setup() {\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 1, untilMs: 11000 },
+    hints: ["for (int n = 9; n >= 0; n--) { ... }", "Inside: showDigit(n); delay(1000);"],
+    checks: [
+      { label: "Starts at 9, then 8", test: function (r) { return digitAt(r, 500) === 9 && digitAt(r, 1500) === 8 || "At 0.5 s and 1.5 s the display shows " + look(r, 500) + " and " + look(r, 1500) + "."; } },
+      { label: "Reaches 0 after 9 seconds", test: function (r) { return digitAt(r, 9500) === 0 || "At 9.5 s the display shows " + look(r, 9500) + "."; } },
+      { label: "Starts again at 9", test: function (r) { return digitAt(r, 10500) === 9 || "At 10.5 s the display shows " + look(r, 10500) + "."; } },
+      { label: "Uses <code>showDigit()</code>", test: function (r) { return (r.calls.showDigit || 0) >= 10 || /showDigit\s*\(\s*\w+\s*\)\s*;/.test(r.clean) || "Call showDigit(n); for each digit."; } }
+    ]
+  });
+
+  var PR = presses([[500, 150], [900, 150], [1300, 150], [1700, 150], [2100, 150], [2500, 150], [2900, 150], [3300, 150], [3700, 150], [4100, 150], [4500, 150]]);
+  TaskKit.mount(document.getElementById("turn-press"), {
+    id: "arduino-5-2-turn-press", kind: "turn",
+    title: "Count the presses",
+    html: "<p>Start at <b>0</b> on the display. Each press of the button on pin 9 adds 1. After 9 comes 0 again. Also print <code>Count: 3</code> and so on to the Serial Monitor. Press ▶ Run and click the button.</p>",
+    parts: [SEG, BTN],
+    example: "Count: 1\nCount: 2\nCount: 3\n...\nCount: 9\nCount: 0\nCount: 1", exampleTitle: "The checker presses 11 times. Your Serial Monitor shows:",
+    exampleNote: "The display shows the same number as the last line.",
+    starter: LIST + TABLE + SHOW + "int count = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(9, INPUT_PULLUP);\n" + SETUP + "  showDigit(count);\n}\n\nvoid loop() {\n  int now = digitalRead(9);\n\n  last = now;\n  delay(10);\n}\n",
+    run: { loops: 5, presses: PR, untilMs: 5000 },
+    hints: ["if (last == HIGH && now == LOW) { count = count + 1; ... }", "if (count > 9) { count = 0; }", "Then showDigit(count); Serial.print(\"Count: \"); Serial.println(count);"],
+    checks: [
+      { label: "Shows 0 at the start", test: function (r) { return digitAt(r, 300) === 0 || "Before the first press the display shows " + look(r, 300) + "."; } },
+      { label: "3 presses: shows 3", test: function (r) { return digitAt(r, 1600) === 3 || "After 3 presses the display shows " + look(r, 1600) + ". Count only when the button changes from HIGH to LOW."; } },
+      { label: "After 9 comes 0", test: function (r) { return digitAt(r, 4400) === 0 && digitAt(r, 4900) === 1 || "After 10 presses the display shows " + look(r, 4400) + " (should be 0), after 11: " + look(r, 4900) + "."; } },
+      { label: "Prints <code>Count: 1</code> … once per press", test: function (r) { var c = r.lines.filter(function (l) { return /^Count: \d$/.test(l.trim()); }); return c.length === 11 && c[9].trim() === "Count: 0" || "Found " + c.length + " lines like \"Count: 1\" (should be 11, the 10th is Count: 0)."; } }
+    ]
+  });
+
+  var DP = presses([[1000, 100], [4000, 100], [7000, 100]]);
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-5-2-test", kind: "project",
+    title: "Electronic dice",
+    html: "<ul><li>At the start, show only the middle bar (<b>g</b>): a dash <code>-</code>.</li>" +
+      "<li>When the button on pin 9 is pressed: <b>roll</b>, showing at least 8 random digits fast (about 80 ms each).</li>" +
+      "<li>Then stop on a random number from <b>1 to 6</b> (<code>random(1, 7)</code>) and print <code>You rolled: 4</code>.</li>" +
+      "<li>The number stays until the next press. The whole roll takes less than 2 seconds.</li></ul>",
+    parts: [SEG, BTN],
+    example: "You rolled: 4\nYou rolled: 1\nYou rolled: 6", exampleTitle: "The checker presses 3 times. Your Serial Monitor shows something like this (your numbers are random):",
+    exampleNote: "The display must show the same number as the line you print.",
+    starter: "// Electronic dice\n" + LIST + TABLE + SHOW + "int last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(9, INPUT_PULLUP);\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 5, presses: DP, untilMs: 9500 },
+    hints: ["The dash: turn all segments off, then digitalWrite(segPins[6], HIGH);", "Roll: for (int i = 0; i < 10; i++) { showDigit(random(0, 10)); delay(80); }", "int n = random(1, 7); showDigit(n); Serial.print(\"You rolled: \"); Serial.println(n);"],
+    checks: [
+      { label: "Shows a dash (only g) at the start", test: function (r) { return segs(r, 900) === "g" || "Before the first press the display shows " + look(r, 900) + "."; } },
+      { label: "Rolls: at least 8 changes after a press", test: function (r) { var n = 0, prev = segs(r, 1000); for (var t = 1020; t <= 2500; t += 10) { var s = segs(r, t); if (s !== prev) { n++; prev = s; } } return n >= 8 || "After the press the display changed only " + n + " times. Show random digits fast in a loop."; } },
+      { label: "Prints <code>You rolled: N</code> once per press, N from 1 to 6", test: function (r) { var c = r.lines.filter(function (l) { return /^You rolled: \d+$/.test(l.trim()); }); return c.length === 3 && c.every(function (l) { var n = +l.trim().slice(12); return n >= 1 && n <= 6; }) || "Found " + c.length + " lines \"You rolled: N\" with N from 1 to 6 (should be 3)." + (r.lines.length ? " First line: \"" + r.lines[0] + "\"." : ""); } },
+      { label: "The display shows the rolled number", test: function (r) { var c = r.lines.filter(function (l) { return /^You rolled: \d+$/.test(l.trim()); }).map(function (l) { return +l.trim().slice(12); }); if (c.length < 3) return "Print the result first."; var at = [3500, 6500, 9400]; for (var i = 0; i < 3; i++) if (digitAt(r, at[i]) !== c[i]) return "Roll " + (i + 1) + ": you printed " + c[i] + " but the display shows " + look(r, at[i]) + "."; return true; } },
+      { label: "Uses <code>random()</code>", test: function (r) { return /random\s*\(/.test(r.clean) || "Use random(1, 7) for the dice."; } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

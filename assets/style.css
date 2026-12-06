@@ -374,3 +374,19 @@ figure.wide figcaption { position: sticky; left: 0; }
 .vservo .arm { transform-origin: 60px 70px; transform-box: view-box; transition: transform .3s ease-out; }
 .vmotor svg { width: 64px; height: 64px; }
 @media (prefers-reduced-motion: reduce) { .vbuzz.on i::before, .vbuzz.on i::after { animation: none; opacity: 1; } .vservo .arm { transition: none; } }
+
+/* Part 5 task parts: LCD, 7-segment, keypad */
+.vlcd, .vseg, .vkeypad { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.vlcd { flex: 1 1 260px; max-width: 100%; }
+.vlcd .scr { display: flex; flex-direction: column; background: #3E5C2E; border: 6px solid #1B2A41; border-radius: 6px; padding: 6px 8px; max-width: 100%; overflow-x: auto; }
+.vlcd.lit .scr { background: #8ED14F; }
+.vlcd .ln { font-family: Consolas, "Courier New", monospace; font-size: 1.05rem; line-height: 1.35; white-space: pre; color: #1E2A12; letter-spacing: 1px;
+  background-image: linear-gradient(90deg, rgba(0,0,0,.08) 0 calc(100% - 1px), transparent 0); }
+.vlcd small, .vseg small, .vkeypad small { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); text-align: center; }
+.vseg svg { width: 52px; height: 76px; }
+.vseg path, .vseg circle { fill: #3B2326; }
+.vseg .on { fill: #FF4A3D; }
+.vkeypad .keys { display: grid; grid-template-columns: repeat(4, 40px); gap: 5px; padding: 8px; background: #1B2A41; border-radius: 8px; }
+.vkeypad .keys button { height: 36px; border: 0; border-radius: 6px; background: #E9EDF2; font: inherit; font-weight: 800; cursor: pointer; }
+.vkeypad .keys button.abc { background: #F2C230; }
+.vkeypad .keys button:active { transform: translateY(2px); background: var(--amp); color: #fff; }

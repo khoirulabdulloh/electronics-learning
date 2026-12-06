@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Joystick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .joy-lab { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .pad { position: relative; width: 200px; height: 200px; flex: none; border-radius: 16px; background: #1B2A41; touch-action: none; cursor: grab; }
+  .pad:focus-visible { outline: 3px solid var(--amp); outline-offset: 3px; }
+  .pad .zone { position: absolute; left: 67.7px; top: 67.7px; width: 61px; height: 61px; border: 2px dashed #4A5A72; border-radius: 6px; }
+  .pad .knob { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4A5A72, #0F1726); border: 3px solid #8C99AB; left: 50%; top: 50%; }
+  .pad small { position: absolute; color: #B8C2CF; font-size: 0.7rem; }
+  .joy-lab .side { flex: 1 1 220px; min-width: 0; }
+  .kv { font-family: Consolas, monospace; font-size: 1rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
+  .kv b { color: var(--amp); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 5</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 5.3</span>
+      <h1>Joystick</h1>
+      <p>A joystick is <mark>two knobs and a button</mark> in one: left–right, up–down, and a click when you push it down. You read it with what you already know, and steer a servo with it.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="240" fill="#fff"/>
+        <rect x="20" y="20" width="100" height="200" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="214" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">5V</text><text x="114" y="84">A0</text><text x="114" y="124">A1</text><text x="114" y="164">D2</text><text x="114" y="194">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C62F2F"/><path d="M120 80 H270" stroke="#7A4BC2"/><path d="M120 120 H270" stroke="#2563C9"/><path d="M120 160 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
+        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="195" y="72">left – right</text><text x="195" y="112">up – down</text><text x="195" y="152">click</text></g>
+        <rect x="270" y="20" width="170" height="200" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="10" fill="#1B2A41"><text x="278" y="44">+5V</text><text x="278" y="84">VRx</text><text x="278" y="124">VRy</text><text x="278" y="164">SW</text><text x="278" y="194">GND</text></g>
+        <rect x="330" y="60" width="96" height="96" rx="10" fill="#1B2A41"/>
+        <circle cx="378" cy="108" r="30" fill="#0F1726" stroke="#4A5A72" stroke-width="2"/>
+        <circle cx="388" cy="100" r="17" fill="#2B3A52" stroke="#8C99AB" stroke-width="3"/>
+        <text x="378" y="180" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">Joystick</text>
+        <text x="378" y="196" font-size="11" fill="#4A5A72" text-anchor="middle">module</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: read X and Y</a></li>
+      <li><a href="#dirs">2. Which way?</a></li>
+      <li><a href="#click">3. The click button</a></li>
+      <li><a href="#steer">4. Steer a servo</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>Joystick module</b><span>5 pins: GND, +5V, VRx, VRy, SW. Tinkercad has no joystick: use <b>two knobs</b> and a <b>push button</b> instead (see Part 1).</span></div>
+      <div><b>Servo + jumper wires</b><span>The servo from Lesson 4.3 for Part 4 and the test project.</span></div>
+      <div><b>No new library</b><span>Only <code>analogRead</code>, <code>digitalRead</code> and <code>Servo</code>.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Axis</strong> – one direction of movement: X is left–right, Y is up–down</li>
+      <li><strong>VRx, VRy</strong> – the two knobs inside the joystick. Each gives 0 … 1023, about 512 in the middle</li>
+      <li><strong>SW</strong> – switch: the button you press by pushing the stick down</li>
+      <li><strong>Dead zone</strong> – a range around the middle that counts as "not moved", because the stick never rests at exactly 512</li>
+      <li><strong>char</strong> – a variable that holds one letter, like <code>'L'</code> (single quotes)</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: read X and Y</h2>
+    <p class="lead">Each axis is a knob, just like in Lesson 3.1. <mark>VRx goes to A0</mark>, <mark>VRy to A1</mark>, SW to pin 2.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to +5V, A0 to VRx, A1 to VRy, D2 to SW, GND to GND of the joystick module">
+        <rect width="460" height="240" fill="#fff"/>
+        <rect x="20" y="20" width="100" height="200" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="214" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">5V</text><text x="114" y="84">A0</text><text x="114" y="124">A1</text><text x="114" y="164">D2</text><text x="114" y="194">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C62F2F"/><path d="M120 80 H270" stroke="#7A4BC2"/><path d="M120 120 H270" stroke="#2563C9"/><path d="M120 160 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
+        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="195" y="72">left – right</text><text x="195" y="112">up – down</text><text x="195" y="152">click</text></g>
+        <rect x="270" y="20" width="170" height="200" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="10" fill="#1B2A41"><text x="278" y="44">+5V</text><text x="278" y="84">VRx</text><text x="278" y="124">VRy</text><text x="278" y="164">SW</text><text x="278" y="194">GND</text></g>
+        <rect x="330" y="60" width="96" height="96" rx="10" fill="#1B2A41"/>
+        <circle cx="378" cy="108" r="30" fill="#0F1726" stroke="#4A5A72" stroke-width="2"/>
+        <circle cx="388" cy="100" r="17" fill="#2B3A52" stroke="#8C99AB" stroke-width="3"/>
+        <text x="378" y="180" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">Joystick</text>
+        <text x="378" y="196" font-size="11" fill="#4A5A72" text-anchor="middle">module</text>
+      </svg>
+      <figcaption>Schematic. Two analog wires (X, Y), one digital wire (click), and power.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring53" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: joystick plug in 6g to 10g (SW, VRy, VRx, +5V, GND); D2 to 6f; A1 to 7j; A0 to 8j; 9j to the bottom plus rail; 10j to the bottom minus rail; board GND and 5V to the bottom rails"></svg>
+      <figcaption>Wiring diagram. The joystick cable plugs into row g. You can also use female–male wires straight to the board. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins53" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: D2 on the top header; 5V, GND, A0 and A1 on the bottom header"></svg>
+      <figcaption>Pin map: <b>D2</b> on the top row; <b>5V, GND, A0, A1</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Joystick pin</th><th>Colour</th><th>Breadboard</th><th>Board</th></tr></thead><tbody>
+      <tr><td>SW</td><td>green</td><td>column 6 (6f)</td><td>D2</td></tr>
+      <tr><td>VRy</td><td>blue</td><td>column 7 (7j)</td><td>A1</td></tr>
+      <tr><td>VRx</td><td>purple</td><td>column 8 (8j)</td><td>A0</td></tr>
+      <tr><td>+5V</td><td>red</td><td>column 9 → bottom + rail</td><td>5V</td></tr>
+      <tr><td>GND</td><td>black</td><td>column 10 → bottom − rail</td><td>GND</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>In Tinkercad</strong><p>There is no joystick. Use two <b>potentiometers</b>: the middle leg of the first to A0 (X), of the second to A1 (Y), outer legs to 5V and GND. Add a <b>push button</b> from pin 2 to GND for SW. The code is the same.</p></div>
+    <div class="lab joy-lab">
+      <div class="pad" id="pad" tabindex="0" role="slider" aria-label="Joystick: drag, or use the arrow keys" aria-valuetext="X 512, Y 512">
+        <div class="zone"></div><div class="knob" id="knob"></div>
+        <small style="left:6px;top:92px">left</small><small style="right:6px;top:92px">right</small><small style="left:88px;top:4px">up</small><small style="left:80px;bottom:4px">down</small>
+      </div>
+      <div class="side">
+        <h3>Try it: move the stick</h3>
+        <div class="kv" id="joyOut" aria-live="polite"></div>
+        <p>Drag the stick (or click it and use the arrow keys). Let go and it springs back to the middle. The dashed box is the dead zone: 300 to 700.</p>
+      </div>
+    </div>
+<pre data-hl>
+// Lesson 5.3 - read the joystick
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int x = analogRead(A0);    // 0 = left, 1023 = right
+  int y = analogRead(A1);    // 0 = up,   1023 = down
+  Serial.print("X: ");
+  Serial.print(x);
+  Serial.print(" Y: ");
+  Serial.println(y);
+  delay(200);
+}
+</pre>
+    <p>On some joysticks up gives 1023 instead of 0. Move yours and look at the numbers: then you know.</p>
+    <div id="turn-read"></div>
+  </section>
+
+  <section class="part" id="dirs">
+    <span class="part-num">Part 2</span>
+    <h2>Which way?</h2>
+    <p class="lead">Turn the numbers into a direction. Below 300 or above 700 counts as moved; in between is the <mark>dead zone</mark>, the middle.</p>
+<pre data-hl>
+char dir = 'C';                 // C = center
+if (x &lt; 300) {
+  dir = 'L';                    // left
+} else if (x &gt; 700) {
+  dir = 'R';                    // right
+} else if (y &lt; 300) {
+  dir = 'U';                    // up
+} else if (y &gt; 700) {
+  dir = 'D';                    // down
+}
+</pre>
+    <p>Printing the direction 5 times a second fills the screen. Better: keep the last direction in a variable and print only when it <b>changes</b>.</p>
+<pre data-hl>
+char lastDir = ' ';             // nothing yet
+
+// ... in loop(), after you know dir:
+if (dir != lastDir) {
+  Serial.println(dir);          // prints L, R, U, D or C
+  lastDir = dir;
+}
+</pre>
+    <div id="turn-dirs"></div>
+  </section>
+
+  <section class="part" id="click">
+    <span class="part-num">Part 3</span>
+    <h2>The click button</h2>
+    <p class="lead">Push the stick down and it clicks. SW connects to GND when pressed, so use <code>INPUT_PULLUP</code>: <mark>LOW = pressed</mark>, like the button in Lesson 2.4.</p>
+<pre data-hl>
+int last = HIGH;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(2, INPUT_PULLUP);
+}
+
+void loop() {
+  int now = digitalRead(2);
+  if (last == HIGH &amp;&amp; now == LOW) {
+    Serial.println("Click!");   // once per press
+  }
+  last = now;
+  delay(10);
+}
+</pre>
+    <div id="turn-click"></div>
+  </section>
+
+  <section class="part" id="steer">
+    <span class="part-num">Part 4</span>
+    <h2>Steer a servo</h2>
+    <p class="lead">Add the servo from Lesson 4.3 on <mark>pin 9</mark>. <code>map()</code> turns the stick position 0 … 1023 into an angle 0 … 180.</p>
+    <figure class="wide">
+      <svg id="wiring53b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the joystick as in Part 1, plus the servo plug in 14c to 16c of the top half; D9 to 16a; 14a to the top minus rail; 15a to the top plus rail; rails joined at the left"></svg>
+      <figcaption>Wiring with the servo (top half): brown to − rail, red to + rail, orange (signal) to D9. The two short wires on the left join the top and bottom rails. On a phone, swipe sideways.</figcaption>
+    </figure>
+<pre data-hl>
+#include &lt;Servo.h&gt;
+Servo arm;
+
+void setup() {
+  arm.attach(9);
+}
+
+void loop() {
+  int x = analogRead(A0);
+  int angle = map(x, 0, 1023, 0, 180);
+  arm.write(angle);             // the arm follows the stick
+  delay(20);
+}
+</pre>
+    <p>Here the servo follows the stick: let go and it goes back to 90°. In the test project the stick sets the <b>speed</b> instead, so the arm stays where you leave it.</p>
+    <div id="turn-steer"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: crane arm</h2>
+    <p class="lead">A crane that stays where you leave it: push the stick right and the arm <mark>turns slowly</mark> one way, push it left and it turns back, let go and it stops. Click to send it home to 90°. Same wiring as Part 4.</p>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-3"></span></p>
+    <ul class="checklist" data-key="arduino-5-3">
+      <li><label><input type="checkbox"><span><span class="q">X and Y are always 0 or always 1023.</span><span class="fix">Check +5V and GND of the joystick. Without power the knobs give nothing useful.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">Left and right are swapped (or up and down).</span><span class="fix">Your joystick is turned the other way. Swap the directions in the code, or turn the module.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">X changes when I move up and down.</span><span class="fix">VRx and VRy are swapped. VRx goes to A0, VRy to A1.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The click is random or always pressed.</span><span class="fix">Use <code>pinMode(2, INPUT_PULLUP);</code>. Without it the pin floats.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The direction flickers between C and L.</span><span class="fix">The stick is near 300. Make the dead zone a little wider, for example 250 and 750.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The servo shakes or the board resets.</span><span class="fix">Check the rail bridges and GND. A servo needs a good 5V connection.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. What does a joystick give when nobody touches it?</summary><div class="answer">About 512 on both X and Y (the middle of 0 … 1023), plus SW = HIGH (not pressed).</div></details>
+    <details><summary>2. Why do we need a dead zone?</summary><div class="answer">The stick never rests at exactly 512. Without a dead zone a tiny wobble would count as a move.</div></details>
+    <details><summary>3. What is the difference between <code>'L'</code> and <code>"L"</code>?</summary><div class="answer"><code>'L'</code> is one letter (a char). <code>"L"</code> is text. A <code>char</code> variable takes single quotes.</div></details>
+    <details><summary>4. What does <code>map(1023, 0, 1023, 0, 180)</code> give?</summary><div class="answer">180.</div></details>
+    <details><summary>5. Why print only when the direction changes?</summary><div class="answer">So the Serial Monitor shows each move once instead of 5 lines every second.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>analogRead(A0)</code> / <code>analogRead(A1)</code></td><td>X / Y: 0 … 1023, middle ≈ 512</td></tr>
+        <tr><td><code>pinMode(2, INPUT_PULLUP);</code></td><td>Click button: LOW = pressed</td></tr>
+        <tr><td><code>char dir = 'C';</code></td><td>A variable for one letter</td></tr>
+        <tr><td><code>if (dir != lastDir)</code></td><td>Only when it changes</td></tr>
+        <tr><td><code>map(x, 0, 1023, 0, 180)</code></td><td>Stick to angle</td></tr>
+        <tr><td><code>constrain(a, 0, 180)</code></td><td>Keep a value between 0 and 180</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="5-2-seven-segment.html"><small>&larr; Previous lesson</small>5.2 7-segment display</a>
+    <a class="next" href="5-4-keypad.html"><small>Next lesson &rarr;</small>5.4 Keypad</a>
+  </nav>
+  <footer>Arduino · Part 5 · Lesson 5.3</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var JOY = { type: "module", kind: "joystick", col: 6, row: "g", pins: ["SW", "VRy", "VRx", "+5V", "GND"], colors: ["#1E8C5A", "#2563C9", "#7A4BC2", "#C62F2F", "#1B2A41"], at: [376, 150], cableY: 20 };
+  var JW = [ { from: "D2", to: "6f", color: "#1E8C5A", lane: 0 }, { from: "9j", to: "B+9", color: "#C62F2F" }, { from: "10j", to: "B-10", color: "#1B2A41" },
+             { from: "A1", to: "7j", color: "#2563C9", lane: 0 }, { from: "A0", to: "8j", color: "#7A4BC2", lane: 1 } ];
+  Circuit.wiring(document.getElementById("wiring53"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: [JOY],
+    wires: JW.concat([ { from: "GND2", to: "B-19", color: "#1B2A41", lane: 2 }, { from: "5V", to: "B+20", color: "#C62F2F", lane: 3 } ]) });
+  Circuit.wiring(document.getElementById("wiring53b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
+    parts: [JOY, { type: "servo", col: 14, row: "c", at: [380, -10] }],
+    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" } ].concat(JW, [ { from: "D9", to: "16a", color: "#E8792B", lane: 1 },
+      { from: "14a", to: "T-14", color: "#1B2A41" }, { from: "15a", to: "T+15", color: "#C62F2F" },
+      { from: "GND2", to: "B-19", color: "#1B2A41", lane: 2 }, { from: "5V", to: "B+20", color: "#C62F2F", lane: 3 } ]) });
+  Circuit.pinmap(document.getElementById("pins53"), { y: 80, pins: [ { pin: "D2", text: "joystick SW (click)", color: "#1E8C5A" },
+    { pin: "5V", text: "+ rail → joystick +5V", color: "#C62F2F" }, { pin: "GND2", text: "− rail → joystick GND", color: "#1B2A41" },
+    { pin: "A0", text: "VRx (left–right)", color: "#7A4BC2" }, { pin: "A1", text: "VRy (up–down)", color: "#2563C9" } ] });
+
+  /* joystick pad */
+  var pad = document.getElementById("pad"), knob = document.getElementById("knob"), out = document.getElementById("joyOut");
+  var jx = 512, jy = 512, drag = false;
+  function dir() { return jx < 300 ? "L" : jx > 700 ? "R" : jy < 300 ? "U" : jy > 700 ? "D" : "C"; }
+  var WORD = { L: "left", R: "right", U: "up", D: "down", C: "center (dead zone)" };
+  function draw() {
+    knob.style.left = (22 + jx / 1023 * 156) + "px"; knob.style.top = (22 + jy / 1023 * 156) + "px";
+    var d = dir();
+    out.innerHTML = "analogRead(A0) → x = <b>" + jx + "</b><br>analogRead(A1) → y = <b>" + jy + "</b><br>dir = <b>'" + d + "'</b> – " + WORD[d];
+    pad.setAttribute("aria-valuetext", "X " + jx + ", Y " + jy + ", " + WORD[d]);
+  }
+  function setFrom(e) {
+    var r = pad.getBoundingClientRect();
+    var px = Math.max(22, Math.min(178, e.clientX - r.left)), py = Math.max(22, Math.min(178, e.clientY - r.top));
+    jx = Math.round((px - 22) / 156 * 1023); jy = Math.round((py - 22) / 156 * 1023); draw();
+  }
+  function home() { jx = 512; jy = 512; draw(); }
+  pad.addEventListener("pointerdown", function (e) { drag = true; try { pad.setPointerCapture(e.pointerId); } catch (x) {} setFrom(e); });
+  pad.addEventListener("pointermove", function (e) { if (drag) setFrom(e); });
+  pad.addEventListener("pointerup", function () { drag = false; home(); });
+  pad.addEventListener("pointercancel", function () { drag = false; home(); });
+  pad.addEventListener("keydown", function (e) {
+    var k = { ArrowLeft: [0, 512], ArrowRight: [1023, 512], ArrowUp: [512, 0], ArrowDown: [512, 1023] }[e.key];
+    if (k) { e.preventDefault(); jx = k[0]; jy = k[1]; draw(); }
+  });
+  pad.addEventListener("keyup", function (e) { if (/^Arrow/.test(e.key)) home(); });
+  draw();
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var JX = { type: "sensor", pin: 14, kind: "pot", label: "joystick X (VRx)" };
+  var JY = { type: "sensor", pin: 15, kind: "pot", label: "joystick Y (VRy)" };
+  var SW = { type: "button", pin: 2, label: "joystick click (SW)" };
+  var SV = { type: "servo", pin: 9, label: "crane arm" };
+  function presses(list) { return list.map(function (p) { return { pin: 2, at: p[0], dur: p[1] }; }); }
+  function L(r) { return r.lines.map(function (l) { return l.trim(); }).filter(function (l) { return l; }); }
+  function ang(r, t) { var a = r.servoAt(9, t); return a === null ? "not moved" : a + "°"; }
+  var READ = "  int x = analogRead(A0);\n  int y = analogRead(A1);\n";
+
+  TaskKit.mount(document.getElementById("turn-read"), {
+    id: "arduino-5-3-turn-read", kind: "turn",
+    title: "X and Y on one line",
+    html: "<p>Every 200 ms print X and Y on <b>one line</b>, like <code>X: 512 Y: 498</code>. Press ▶ Run and move the two sliders.</p>",
+    parts: [JX, JY],
+    example: "X: 512 Y: 512\nX: 512 Y: 512\nX: 0 Y: 1023\nX: 0 Y: 1023\n...\nX: 1023 Y: 200", exampleTitle: "The checker moves the stick. Your output looks like this:",
+    exampleNote: "Middle, then down-left (X 0, Y 1023), then right and a bit up (X 1023, Y 200).",
+    starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n" + READ + "\n  delay(200);\n}\n",
+    run: { loops: 1, analog: { A0: [[0, 512], [500, 0], [1000, 1023]], A1: [[0, 512], [500, 1023], [1000, 200]] }, untilMs: 1300 },
+    hints: ["Serial.print(\"X: \"); Serial.print(x);", "Serial.print(\" Y: \"); Serial.println(y);"],
+    checks: [
+      { label: "Middle: <code>X: 512 Y: 512</code>", test: function (r) { return L(r).some(function (l) { return /^X:\s*512[\s,]+Y:\s*512$/.test(l); }) || "No line like \"X: 512 Y: 512\". First line: \"" + (L(r)[0] || "") + "\"."; } },
+      { label: "Down-left: <code>X: 0 Y: 1023</code>", test: function (r) { return L(r).some(function (l) { return /^X:\s*0[\s,]+Y:\s*1023$/.test(l); }) || "No line like \"X: 0 Y: 1023\". Is y read from A1?"; } },
+      { label: "Right: <code>X: 1023 Y: 200</code>", test: function (r) { return L(r).some(function (l) { return /^X:\s*1023[\s,]+Y:\s*200$/.test(l); }) || "No line like \"X: 1023 Y: 200\"."; } },
+      { label: "One line every 200 ms", test: function (r) { var n = L(r).length; return n >= 6 && n <= 8 || "Found " + n + " lines in 1.3 s (should be about 7). Use println only once per loop."; } }
+    ]
+  });
+
+  var DX = [[0, 512], [400, 100], [800, 512], [1200, 900], [1600, 512]], DY = [[0, 512], [2000, 100], [2400, 512], [2800, 950], [3200, 512]];
+  TaskKit.mount(document.getElementById("turn-dirs"), {
+    id: "arduino-5-3-turn-dirs", kind: "turn",
+    title: "Say the direction",
+    html: "<p>Every 50 ms, work out the direction with the dead zone (below 300 / above 700). Print the <b>whole word</b> <code>LEFT</code>, <code>RIGHT</code>, <code>UP</code>, <code>DOWN</code> or <code>CENTER</code>, but <b>only when it changes</b>.</p>",
+    parts: [JX, JY],
+    example: "CENTER\nLEFT\nCENTER\nRIGHT\nCENTER\nUP\nCENTER\nDOWN\nCENTER", exampleTitle: "The checker moves left, right, up, down. Your output is exactly:",
+    exampleNote: "9 lines, no line twice in a row.",
+    starter: "char lastDir = ' ';\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n" + READ + "  char dir = 'C';\n\n  delay(50);\n}\n",
+    run: { loops: 1, analog: { A0: DX, A1: DY }, untilMs: 3600 },
+    hints: ["if (x < 300) { dir = 'L'; } else if (x > 700) { dir = 'R'; } else if (y < 300) { dir = 'U'; } else if (y > 700) { dir = 'D'; }", "if (dir != lastDir) { ... lastDir = dir; }", "Inside: if (dir == 'L') { Serial.println(\"LEFT\"); } and so on for each letter."],
+    checks: [
+      { label: "Left and right", test: function (r) { var l = L(r); return l.slice(0, 5).join(",") === "CENTER,LEFT,CENTER,RIGHT,CENTER" || "The first lines are: " + (l.slice(0, 5).join(", ") || "nothing") + "."; } },
+      { label: "Up and down", test: function (r) { var l = L(r); return l.slice(5, 9).join(",") === "UP,CENTER,DOWN,CENTER" || "After the first 5 lines: " + (l.slice(5, 9).join(", ") || "nothing") + ". Up is a small Y (below 300)."; } },
+      { label: "Only when it changes (9 lines in total)", test: function (r) { var n = L(r).length; return n === 9 || "Found " + n + " lines. Print only when dir is not the same as lastDir."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-click"), {
+    id: "arduino-5-3-turn-click", kind: "turn",
+    title: "Count the clicks",
+    html: "<p>Each click of the stick prints the number of clicks so far: <code>Clicks: 1</code>, <code>Clicks: 2</code> … Once per press, even if the press is long.</p>",
+    parts: [SW],
+    example: "Clicks: 1\nClicks: 2\nClicks: 3", exampleTitle: "The checker clicks 3 times (the second click is long). Your output:",
+    starter: "int clicks = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int now = digitalRead(2);\n\n  last = now;\n  delay(10);\n}\n",
+    run: { loops: 5, presses: presses([[300, 100], [700, 500], [1500, 100]]), untilMs: 1900 },
+    hints: ["if (last == HIGH && now == LOW) { ... }", "clicks = clicks + 1; Serial.print(\"Clicks: \"); Serial.println(clicks);"],
+    checks: [
+      { label: "First click: <code>Clicks: 1</code>", test: function (r) { return L(r)[0] === "Clicks: 1" || "The first line is \"" + (L(r)[0] || "") + "\"."; } },
+      { label: "Exactly 3 lines, up to <code>Clicks: 3</code>", test: function (r) { var l = L(r); return l.length === 3 && l[2] === "Clicks: 3" || "Found " + l.length + " lines" + (l.length ? ", the last is \"" + l[l.length - 1] + "\"" : "") + ". Count only when now is LOW and last was HIGH."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-steer"), {
+    id: "arduino-5-3-turn-steer", kind: "turn",
+    title: "Up and down steering",
+    html: "<p>Steer the servo with the <b>Y axis</b> (A1) instead of X. Stick up (0) = <b>180°</b>, stick down (1023) = <b>0°</b>. Update every 20 ms.</p>",
+    parts: [JY, SV],
+    example: "Y = 0    → 180°\nY = 512  → 90°\nY = 1023 → 0°", exampleTitle: "The servo arm should go to:",
+    exampleNote: "map() can count backwards: map(y, 0, 1023, 180, 0).",
+    starter: "#include <Servo.h>\nServo arm;\n\nvoid setup() {\n  arm.attach(9);\n}\n\nvoid loop() {\n\n  delay(20);\n}\n",
+    run: { loops: 1, analog: { A1: [[0, 0], [500, 512], [1000, 1023]] }, untilMs: 1400 },
+    hints: ["int y = analogRead(A1);", "int angle = map(y, 0, 1023, 180, 0); arm.write(angle);"],
+    checks: [
+      { label: "Stick up: 180°", test: function (r) { return r.servoAt(9, 400) === 180 || "With Y = 0 the arm is at " + ang(r, 400) + "."; } },
+      { label: "Middle: 90°", test: function (r) { var a = r.servoAt(9, 900); return a !== null && Math.abs(a - 90) <= 1 || "With Y = 512 the arm is at " + ang(r, 900) + "."; } },
+      { label: "Stick down: 0°", test: function (r) { return r.servoAt(9, 1350) === 0 || "With Y = 1023 the arm is at " + ang(r, 1350) + "."; } }
+    ]
+  });
+
+  var TX = [[0, 512], [1000, 1023], [2000, 512], [3000, 0], [4500, 512]];
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-5-3-test", kind: "project",
+    title: "Crane arm",
+    html: "<ul><li>The arm starts at <b>90°</b>.</li>" +
+      "<li>Every <b>20 ms</b>: <code>angle = angle + map(x, 0, 1023, -3, 3);</code> so the stick sets the speed (stick in the middle = 0 = stop).</li>" +
+      "<li>Keep the angle from 0 to 180 (<code>constrain</code>).</li>" +
+      "<li>A click (pin 2) sends the arm back to 90° and prints <code>Center</code>.</li></ul>",
+    parts: [JX, SW, SV],
+    example: "  0.0 s  stick middle  →  90° (stays)\n  1.0 s  stick right   →  turns up, stops at 180°\n  3.0 s  stick left    →  turns down, stops at 0°\n  5.0 s  click         →  90°, prints Center", exampleTitle: "What the checker does and what your arm should do:",
+    exampleNote: "Right at full speed: +3° every 20 ms, so from 90° to 180° takes 0.6 s.",
+    starter: "// Crane arm\n#include <Servo.h>\nServo arm;\nint angle = 90;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  arm.attach(9);\n  arm.write(angle);\n}\n\nvoid loop() {\n  int x = analogRead(A0);\n\n  delay(20);\n}\n",
+    run: { loops: 1, analog: { A0: TX }, presses: presses([[5000, 100]]), untilMs: 5600 },
+    hints: ["angle = angle + map(x, 0, 1023, -3, 3);", "angle = constrain(angle, 0, 180); arm.write(angle);", "The click: if (last == HIGH && now == LOW) { angle = 90; Serial.println(\"Center\"); }"],
+    checks: [
+      { label: "Starts at 90° and stays when the stick is in the middle", test: function (r) { return r.servoAt(9, 900) === 90 || "At 0.9 s the arm is at " + ang(r, 900) + "."; } },
+      { label: "Stick right: turns slowly up to 180°", test: function (r) { var a = r.servoAt(9, 1300); return a !== null && a >= 120 && a <= 150 && r.servoAt(9, 1950) === 180 || "0.3 s after pushing right the arm is at " + ang(r, 1300) + " (should be about 135°), at 1.95 s at " + ang(r, 1950) + " (should be 180°)."; } },
+      { label: "Stick left: turns down to 0° and stays in range", test: function (r) { var a = r.servoAt(9, 3400); return a !== null && a >= 105 && a <= 135 && r.servoAt(9, 4450) === 0 && r.warnings.indexOf("servoRange") < 0 || "At 3.4 s the arm is at " + ang(r, 3400) + " (about 120°), at 4.45 s at " + ang(r, 4450) + " (0°)." + (r.warnings.indexOf("servoRange") >= 0 ? " The angle went outside 0 … 180: use constrain." : ""); } },
+      { label: "Click: back to 90° and <code>Center</code>", test: function (r) { return r.servoAt(9, 5500) === 90 && L(r).indexOf("Center") >= 0 || "After the click the arm is at " + ang(r, 5500) + (L(r).indexOf("Center") >= 0 ? "." : " and \"Center\" was not printed."); } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>
