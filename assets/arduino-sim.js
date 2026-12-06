@@ -4,7 +4,7 @@
    if/else, for, while, do-while, break/continue, functions with parameters and return,
    Serial.begin/print/println/available/read/peek/parseInt/parseFloat, delay, millis, pinMode,
    digitalWrite/digitalRead (pin 13 = L light), analogRead (noise), random/randomSeed,
-   abs/min/max/constrain/map/sq/sqrt/pow.
+   abs/min/max/constrain/map/sq/sqrt/pow, tone/noTone (buzzer), Servo objects (#include <Servo.h>, attach/write/read/detach).
    Error messages are written for beginners.
 
    API:  ArduinoSim.compile(src) -> { ok, prog } | { ok:false, error:{ line, msg } }
@@ -89,7 +89,7 @@
 
   /* ---------------- parser ---------------- */
   var TYPEWORDS = ["int", "long", "float", "double", "bool", "boolean", "char", "byte", "void", "unsigned", "signed", "const", "short", "word", "static", "volatile"];
-  function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; }
+  function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; this.servos = {}; }
   Parser.prototype = {
     peek: function (k) { return this.toks[this.p + (k || 0)]; },
     next: function () { return this.toks[this.p++]; },
@@ -128,6 +128,18 @@
       var globals = [], funcs = {};
       while (this.peek().t !== "eof") {
         var t = this.peek();
+        if (t.t === "id" && t.v === "Servo") {                      // Servo myServo;  (an object from the Servo library)
+          this.next();
+          do {
+            var sn = this.next();
+            if (sn.t !== "id") throw new SimError(t.line, "A name is missing after Servo, for example: Servo myServo;");
+            if (this.is("(")) throw new SimError(sn.line, "Write the servo without ( ): Servo " + sn.v + ";");
+            if (this.servos[sn.v]) throw new SimError(sn.line, "There are two servos called " + sn.v + ". Give each servo its own name.");
+            this.servos[sn.v] = sn.line;
+          } while (this.accept(","));
+          this.expect(";");
+          continue;
+        }
         if (t.t === "id" && t.v === "String") throw new SimError(t.line, "String variables are not used in this course yet. Print text directly with Serial.print(\"...\").");
         if (!this.isType()) {
           if (t.t === "id") {
@@ -165,7 +177,7 @@
       }
       if (!funcs.setup) throw new SimError(1, "Your sketch needs a setup() function: void setup() { ... }");
       if (!funcs.loop) throw new SimError(1, "Your sketch needs a loop() function: void loop() { ... } (it can be empty).");
-      return { globals: globals, funcs: funcs, calls: this.calls };
+      return { globals: globals, funcs: funcs, calls: this.calls, servos: this.servos };
     },
     declRest: function (ty) {
       if (ty.t === "void") throw new SimError(ty.line, "A variable cannot have the type void.");
@@ -197,6 +209,7 @@
       if (t.t === "op" && t.v === "{") return this.block();
       if (t.t === "op" && t.v === ";") { this.next(); return { k: "empty", line: t.line }; }
       if (t.t === "id") {
+        if (t.v === "Servo" && this.peek(1).t === "id") throw new SimError(t.line, "Make the servo at the top of the sketch, outside setup() and loop(): Servo " + this.peek(1).v + ";");
         if (this.isType()) {
           var ty = this.type();
           if (this.is("(", 1) && this.peek().t === "id") throw new SimError(t.line, "A function cannot be made inside another function. Close the first one with } before you start a new one.");
@@ -396,6 +409,8 @@
     this.out = ""; this.inBuf = "";
     this.serialOn = false; this.warned = {};
     this.pins = {}; this.modes = {}; this.ledEvents = []; this.warnings = []; this.pwm = {};
+    this.toneEvents = [];                                   // { t, pin, f (0 = silent), dur (ms or 0 = until noTone) }
+    this.servoEvents = []; this.servoObj = {};              // servoEvents: { t, pin, angle }; servoObj[name] = { pin, angle }
     /* buttons: pins with a push button connected. Live: this.buttons[pin] = true while pressed.
        Checks: opts.presses = [{ pin, at (ms), dur (ms), bounce (true = contacts bounce for 4 ms) }]
        Buttons are wired from the pin to GND (as in the course): INPUT_PULLUP reads pressed = LOW. */
@@ -658,8 +673,9 @@
       for (i = 0; i < e.args.length; i++) args.push(yield* this.eval(e.args[i], sc));
       var n = e.name, L = e.line, self = this;
       function need(k) { if (args.length < k) throw new SimError(L, n + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); for (var j = 0; j < args.length; j++) self.num(args[j], L, n); }
+      if (e.obj && this.prog.servos && this.prog.servos[e.obj]) return this.servoCall(e.obj, n.slice(e.obj.length + 1), args, L);
       if (e.obj) {
-        if (e.obj !== "Serial") throw new SimError(L, "'" + e.obj + "' is not known. Did you mean 'Serial'?");
+        if (e.obj !== "Serial") throw new SimError(L, objMsg(e.obj, this.prog));
         var m = n.slice(7);
         if (SERIAL.indexOf(m) < 0) { var nm = suggest(m, SERIAL); throw new SimError(L, "Serial." + m + " is not known." + (nm ? " Did you mean Serial." + nm + "?" : "")); }
         switch (m) {
@@ -766,10 +782,58 @@
         case "log": need(1); if (args[0].v <= 0) throw new SimError(L, "log() needs a number bigger than 0."); return V("float", Math.log(args[0].v));
         case "exp": need(1); return V("float", Math.exp(args[0].v));
         case "round": need(1); return V("long", Math.round(args[0].v));
-        case "tone": case "noTone": return undefined;
+        case "tone": {
+          need(2);
+          var tp = args[0].v, tf = Math.round(args[1].v), td = args.length > 2 ? Math.max(0, args[2].v) : 0;
+          if (tf < 31) throw new SimError(L, "tone needs a frequency of 31 Hz or more (you gave " + tf + ").");
+          this.toneEvents.push({ t: this.time, pin: tp, f: tf, dur: td });
+          if (this.opts.onTone) this.opts.onTone(tp, tf, td);
+          return undefined;                                          // tone() does not wait: the code goes on at once
+        }
+        case "noTone": {
+          need(1);
+          this.toneEvents.push({ t: this.time, pin: args[0].v, f: 0, dur: 0 });
+          if (this.opts.onTone) this.opts.onTone(args[0].v, 0, 0);
+          return undefined;
+        }
       }
+    },
+    servoCall: function (name, m, args, L) {
+      var self = this, sv = this.servoObj[name] || (this.servoObj[name] = { pin: null, angle: 90 });   // a new servo starts at 90°
+      function need(k) { if (args.length < k) throw new SimError(L, name + "." + m + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); args.forEach(function (a) { self.num(a, L, name + "." + m); }); }
+      function move() {
+        self.servoEvents.push({ t: self.time, pin: sv.pin, angle: sv.angle });
+        if (self.opts.onServo) self.opts.onServo(sv.pin, sv.angle);
+      }
+      switch (m) {
+        case "attach": need(1); sv.pin = args[0].v; move(); return undefined;
+        case "write": {
+          need(1);
+          var a = args[0].v;
+          if (a > 180 || a < 0) {
+            if (!this.warned["sva" + name]) { this.warned["sva" + name] = true; this.warnings.push("servoRange"); if (this.opts.onNote) this.opts.onNote("A servo turns from 0 to 180 degrees. " + a + " is outside, so it stops at " + (a < 0 ? 0 : 180) + "."); }
+            a = a < 0 ? 0 : 180;
+          }
+          sv.angle = Math.round(a);
+          if (sv.pin === null) {
+            if (!this.warned["svp" + name]) { this.warned["svp" + name] = true; this.warnings.push("servoAttach"); if (this.opts.onNote) this.opts.onNote(name + " does not move: " + name + ".attach(pin); is missing in setup()."); }
+            return undefined;
+          }
+          move(); return undefined;
+        }
+        case "read": return V("int", sv.angle);
+        case "attached": return V("bool", sv.pin !== null);
+        case "detach": sv.pin = null; return undefined;
+      }
+      throw new SimError(L, name + "." + m + " is not known. A servo has attach, write, read and detach.");
     }
   };
+  function objMsg(obj, prog) {
+    var sv = Object.keys(prog.servos || {}), near = suggest(obj, sv.concat(["Serial"]));
+    if (near) return "'" + obj + "' is not known. Did you mean '" + near + "'? (Capital letters matter.)";
+    if (/servo/i.test(obj)) return "'" + obj + "' is not known. Make the servo first, at the top: Servo " + obj + ";";
+    return "'" + obj + "' is not known. Did you mean 'Serial'?";
+  }
 
   /* ---------------- static check: names (finds typos even in code that does not run) ---------------- */
   function resolve(prog) {
@@ -793,8 +857,11 @@
         case "cast": case "un": ex(e.e, st); break;
         case "bin": ex(e.a, st); ex(e.b, st); break;
         case "call":
-          if (e.obj) {
-            if (e.obj !== "Serial") throw new SimError(e.line, "'" + e.obj + "' is not known. Did you mean 'Serial'?");
+          if (e.obj && prog.servos[e.obj]) {
+            var sm2 = e.name.slice(e.obj.length + 1);
+            if (["attach", "write", "read", "detach", "attached"].indexOf(sm2) < 0) throw new SimError(e.line, e.name + " is not known. A servo has attach, write, read and detach." + (/^Write|^Attach/.test(sm2) ? " (Use small letters.)" : ""));
+          } else if (e.obj) {
+            if (e.obj !== "Serial") throw new SimError(e.line, objMsg(e.obj, prog));
             var m = e.name.slice(7);
             if (SERIAL.indexOf(m) < 0) { var nm = suggest(m, SERIAL); throw new SimError(e.line, "Serial." + m + " is not known." + (nm ? " Did you mean Serial." + nm + "?" : "")); }
           } else if (!funcs[e.name] && BUILTINS.indexOf(e.name) < 0) {
@@ -833,6 +900,8 @@
       var p = new Parser(lex(src));
       var prog = p.program();
       resolve(prog);
+      var svn = Object.keys(prog.servos);
+      if (svn.length && !/^[ \t]*#\s*include\s*<Servo\.h>/m.test(src)) throw new SimError(prog.servos[svn[0]], "Servo is part of the Servo library. Add this line at the very top: #include <Servo.h>");
       prog.src = src;
       return { ok: true, prog: prog };
     } catch (e) {
@@ -871,7 +940,25 @@
       }
     } catch (e) { res.error = errOf(e); }
     res.out = m.out; res.loops = loops; res.time = m.time; res.ledEvents = m.ledEvents; res.warnings = m.warnings; res.steps = m.steps;
-    res.pins = m.pins; res.pwm = m.pwm; res.modes = m.modes;
+    res.pins = m.pins; res.pwm = m.pwm; res.modes = m.modes; res.toneEvents = m.toneEvents; res.servoEvents = m.servoEvents;
+    /* frequency on a pin at time t (0 = silent); a tone with a duration stops by itself */
+    res.toneAt = function (pin, t) {
+      var f = 0;
+      m.toneEvents.forEach(function (e) { if (e.pin === pin && e.t <= t) f = e.f && e.dur && t >= e.t + e.dur ? 0 : e.f; });
+      return f;
+    };
+    /* list of sounds on a pin: [{ t, f, len }] (len = how long it really sounded, ms) */
+    res.notes = function (pin, endT) {
+      var ev = m.toneEvents.filter(function (e) { return e.pin === pin; }), list = [], end = endT !== undefined ? endT : m.time;
+      ev.forEach(function (e, i) {
+        if (!e.f) return;
+        var stop = i + 1 < ev.length ? ev[i + 1].t : end;
+        if (e.dur) stop = Math.min(stop, e.t + e.dur);
+        if (stop > e.t) list.push({ t: e.t, f: e.f, len: stop - e.t });
+      });
+      return list;
+    };
+    res.servoAt = function (pin, t) { var a = null; m.servoEvents.forEach(function (e) { if (e.pin === pin && e.t <= t) a = e.angle; }); return a; };
     /* helpers for checks */
     res.pinEvents = function (pin) { return m.ledEvents.filter(function (e) { return e.pin === pin; }); };
     res.levelAt = function (pin, t) { var v = 0; m.ledEvents.forEach(function (e) { if (e.pin === pin && e.t <= t) v = e.level !== undefined ? e.level : (e.v ? 255 : 0); }); return v; };
@@ -882,7 +969,7 @@
   /* Real-time run: delays are real (up to a speed factor), output streamed. */
   function runLive(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
+    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
     var gen = m.run(), stopped = false, timer = null, quietLoops = 0, started = Date.now(), maxSec = o.maxSeconds || 120;
     function finish(err, why) { stopped = true; clearTimeout(timer); if (o.onEnd) o.onEnd(err ? errOf(err) : null, why); }
     function step() {

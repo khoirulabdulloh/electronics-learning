@@ -14,6 +14,9 @@
 
    r (given to each test): out, lines (output lines), code, clean (no comments), nostr (no comments, no strings),
    calls { "Serial.println": 2, ... }, funcs [names], ledEvents, ledOn (times the L light went on), warnings, loops.
+   parts: [{ type: "led", pin, color, label }, { type: "button", pin }, { type: "sensor", pin, kind: "pot"|"light"|"temp" },
+           { type: "buzzer", pin }, { type: "servo", pin }, { type: "motor", en, in1, in2 }]
+   r also has toneAt(pin, ms), notes(pin) [{ t, f, len }], servoAt(pin, ms), servoEvents, toneEvents.
    TaskKit.h has helpers: outIs(text), has(text), count(text), uses(name, min), codeHas(regex), comment(). */
 (function () {
   "use strict";
@@ -91,7 +94,7 @@
         runBtn = el.querySelector(".t-run"), live = null, hintN = 0, hl = el.querySelector(".hl");
     ta.value = store(codeKey) || def.starter || "";
     /* parts on the board: LEDs show their brightness, buttons can be held down while the code runs */
-    var partsBox = el.querySelector(".board-parts"), ledEls = {}, btnPins = [], sensorVals = {};
+    var partsBox = el.querySelector(".board-parts"), ledEls = {}, btnPins = [], sensorVals = {}, buzzEls = {}, servoEls = {}, motors = [], pinLv = {};
     (def.parts || []).forEach(function (p) {
       if (p.type === "led") {
         var s = document.createElement("span");
@@ -140,13 +143,101 @@
         inp.addEventListener("input", show);
         partsBox.appendChild(w);
         show();
+      } else if (p.type === "buzzer") {
+        var bz = document.createElement("span");
+        bz.className = "vbuzz";
+        bz.innerHTML = '<i><b></b></i><small></small><span class="bf">silent</span><button type="button" class="snd" aria-pressed="true">🔊 Sound on</button>';
+        bz.querySelector("small").textContent = (p.label || "Buzzer") + " · pin " + p.pin;
+        var sb = bz.querySelector(".snd");
+        sb.addEventListener("click", function () { soundOn = !soundOn; sb.setAttribute("aria-pressed", soundOn); sb.textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off"; if (!soundOn) audioStop(); });
+        partsBox.appendChild(bz);
+        buzzEls[p.pin] = bz;
+      } else if (p.type === "servo") {
+        var sv2 = document.createElement("span");
+        sv2.className = "vservo";
+        sv2.innerHTML = '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M14 70 A46 46 0 0 1 106 70" fill="none" stroke="#C9C2B3" stroke-width="2" stroke-dasharray="3 4"/>' +
+          '<text x="104" y="78" font-size="8" fill="#8A8270" text-anchor="middle">0°</text><text x="60" y="12" font-size="8" fill="#8A8270" text-anchor="middle">90°</text><text x="16" y="78" font-size="8" fill="#8A8270" text-anchor="middle">180°</text>' +
+          '<rect x="38" y="58" width="44" height="22" rx="3" fill="#2563C9" stroke="#1B2A41" stroke-width="1.5"/>' +
+          '<g class="arm"><path d="M60 66 L98 63 a3 3 0 0 1 0 6 L60 74 Z" fill="#F4F1EA" stroke="#1B2A41" stroke-width="1.5"/></g><circle cx="60" cy="70" r="5" fill="#F4F1EA" stroke="#1B2A41" stroke-width="1.5"/></svg><small></small>';
+        sv2.querySelector("small").textContent = (p.label || "Servo") + " · pin " + p.pin + " · not attached";
+        partsBox.appendChild(sv2);
+        servoEls[p.pin] = { el: sv2, label: p.label || "Servo" };
+      } else if (p.type === "motor") {
+        var mo = document.createElement("span");
+        mo.className = "vmotor";
+        mo.innerHTML = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#E9EDF2" stroke="#1B2A41" stroke-width="2"/><g class="fan">' +
+          [0, 120, 240].map(function (a) { return '<path d="M40 40 C30 30 32 10 40 6 C50 10 50 30 40 40 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="1.5" transform="rotate(' + a + ' 40 40)"/>'; }).join("") +
+          '</g><circle cx="40" cy="40" r="6" fill="#1B2A41"/></svg><small></small><span class="mf">stopped</span>';
+        mo.querySelector("small").textContent = (p.label || "Motor") + " · EN " + p.en + ", IN1 " + p.in1 + ", IN2 " + p.in2;
+        partsBox.appendChild(mo);
+        motors.push({ p: p, el: mo, fan: mo.querySelector(".fan"), angle: 0, vel: 0 });
       }
     });
+    /* sound for the buzzer (Web Audio), quiet square wave like a real piezo */
+    var soundOn = true, actx = null, osc = null, gain = null, toneTok = 0;
+    function audioStop() { if (osc) { try { osc.stop(); } catch (e) {} osc = null; } }
+    function audioTone(f) {
+      if (!soundOn || !f) { audioStop(); return; }
+      try {
+        if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+        if (actx.state === "suspended") actx.resume();
+        if (!osc) {
+          gain = actx.createGain(); gain.gain.value = 0.04; gain.connect(actx.destination);
+          osc = actx.createOscillator(); osc.type = "square"; osc.connect(gain); osc.start();
+        }
+        osc.frequency.setValueAtTime(f, actx.currentTime);
+      } catch (e) { /* no sound in this browser */ }
+    }
+    var NOTE = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    function noteName(f) { var n = Math.round(12 * Math.log2(f / 440)) + 57, exact = 440 * Math.pow(2, (n - 57) / 12); return Math.abs(f - exact) / exact < 0.01 ? " (" + NOTE[(n % 12 + 12) % 12] + Math.floor(n / 12) + ")" : ""; }
+    function setBuzz(pin, f) {
+      var bz = buzzEls[pin];
+      if (!bz) return;
+      bz.classList.toggle("on", !!f);
+      bz.querySelector(".bf").textContent = f ? f + " Hz" + noteName(f) : "silent";
+    }
+    function onTone(pin, f, dur) {
+      if (!buzzEls[pin]) return;
+      var tok = ++toneTok;
+      setBuzz(pin, f); audioTone(f);
+      if (f && dur) setTimeout(function () { if (tok === toneTok) { setBuzz(pin, 0); audioTone(0); } }, dur);
+    }
+    function setServo(pin, angle) {
+      var s = servoEls[pin];
+      if (!s) return;
+      var txt = s.el.querySelector("small");
+      if (angle === null || angle === undefined) { txt.textContent = s.label + " · pin " + pin + " · not attached"; return; }
+      s.el.querySelector(".arm").style.transform = "rotate(" + (-angle) + "deg)";
+      txt.textContent = s.label + " · pin " + pin + " · " + angle + "°";
+    }
+    function motorState(m) {
+      var en = pinLv[m.p.en] || 0, a = pinLv[m.p.in1] ? 1 : 0, b = pinLv[m.p.in2] ? 1 : 0;
+      var dir = a === b ? 0 : a ? 1 : -1, speed = dir ? en / 255 : 0;
+      return { dir: dir, speed: speed, text: !dir || !en ? "stopped" : (dir > 0 ? "forward ↻" : "backward ↺") + " · speed " + Math.round(speed * 100) + "%" };
+    }
+    function updMotors() {
+      motors.forEach(function (m) { var st = motorState(m); m.vel = st.dir * st.speed; m.el.querySelector(".mf").textContent = st.text; m.el.classList.toggle("on", !!m.vel); });
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, lastFrame = 0;
+    function spin(ts) {
+      var dt = lastFrame ? Math.min(0.05, (ts - lastFrame) / 1000) : 0; lastFrame = ts;
+      motors.forEach(function (m) { if (!reduce && m.vel) { m.angle = (m.angle + m.vel * 900 * dt) % 360; m.fan.setAttribute("transform", "rotate(" + m.angle.toFixed(1) + " 40 40)"); } });
+      if (motors.length && el.isConnected) requestAnimationFrame(spin);
+    }
+    if (motors.length) requestAnimationFrame(spin);
     function setLed(pin, level) {
+      pinLv[pin] = level;
       var s = ledEls[pin];
       if (s) s.style.setProperty("--b", (level / 255).toFixed(2));
+      if (motors.length) updMotors();
     }
-    function resetParts() { Object.keys(ledEls).forEach(function (p) { setLed(+p, 0); }); }
+    function resetParts() {
+      pinLv = {}; toneTok++; audioStop();
+      Object.keys(ledEls).forEach(function (p) { setLed(+p, 0); });
+      Object.keys(buzzEls).forEach(function (p) { setBuzz(+p, 0); });
+      Object.keys(servoEls).forEach(function (p) { setServo(+p, null); });
+      updMotors();
+    }
     /* Serial Plotter: every printed line with numbers adds one point per number (several numbers = several lines) */
     var plot = el.querySelector(".t-plot"), plotBuf = "", plotData = [], PCOL = ["#2563C9", "#D9621E", "#1E8C5A", "#7A4BC2"];
     function plotReset() { plotBuf = ""; plotData = []; plotDraw(); }
@@ -232,6 +323,7 @@
     });
     function stopLive() {
       if (live) { live.stop(); live = null; }
+      toneTok++; audioStop();
       runBtn.textContent = "▶ Run"; runBtn.className = "btn go t-run";
     }
     function showError(err) {
@@ -259,12 +351,12 @@
         buttons: btnPins,
         sensors: Object.keys(sensorVals).map(function (k) { return { pin: +k, value: sensorVals[k] }; }),
         noise: (def.parts || []).reduce(function (o, p) { if (p.type === "sensor" && p.noise) o[p.pin] = p.noise; return o; }, {}),
-        onPin: setLed,
+        onPin: setLed, onTone: onTone, onServo: setServo,
         onOut: function (s) { plotFeed(s); out.textContent += s; if (out.textContent.length > 20000) out.textContent = out.textContent.slice(-15000); out.scrollTop = out.scrollHeight; },
         onLed: function (on) { led.classList.toggle("on", on); },
         onNote: function (n) { out.textContent += "[" + n + "]\n"; },
         onEnd: function (err, why) {
-          live = null; runBtn.textContent = "▶ Run"; runBtn.className = "btn go t-run";
+          live = null; runBtn.textContent = "▶ Run"; runBtn.className = "btn go t-run"; toneTok++; audioStop();
           if (err) showError(err);
           else if (why === "time") { msg.className = "task-msg"; msg.textContent = "Stopped after 2 minutes."; }
         }
@@ -295,6 +387,9 @@
       plotReset(); plotFeed(res.out + "\n");
       resetParts();
       Object.keys(ledEls).forEach(function (p) { setLed(+p, res.levelAt(+p, res.time)); });
+      motors.forEach(function (m) { [m.p.en, m.p.in1, m.p.in2].forEach(function (pn) { setLed(pn, res.levelAt(pn, res.time)); }); });
+      Object.keys(buzzEls).forEach(function (p) { setBuzz(+p, res.toneAt(+p, res.time)); });
+      Object.keys(servoEls).forEach(function (p) { setServo(+p, res.servoAt(+p, res.time)); });
       if (res.warnings.indexOf("serial") >= 0) out.textContent += "[Nothing is shown: Serial.begin(9600); is missing in setup().]\n";
       var last = res.ledEvents.filter(function (e) { return e.pin === 13; }).pop();
       led.classList.toggle("on", !!(last && last.v));
@@ -305,7 +400,8 @@
         calls: c.prog.calls, funcs: Object.keys(c.prog.funcs), ledEvents: res.ledEvents,
         ledOn: res.ledEvents.filter(function (e) { return e.pin === 13 && e.v; }).length,
         warnings: res.warnings, loops: res.loops, stuck: res.stuck, time: res.time, modes: res.modes,
-        levelAt: res.levelAt, onCount: res.onCount, pinEvents: res.pinEvents
+        levelAt: res.levelAt, onCount: res.onCount, pinEvents: res.pinEvents,
+        toneAt: res.toneAt, notes: res.notes, servoAt: res.servoAt, servoEvents: res.servoEvents, toneEvents: res.toneEvents
       };
       /* run the student's code again with a change (e.g. another value), to test other cases */
       r.rerun = function (change, opts) {

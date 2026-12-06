@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Servo Motor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .sv-lab { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: center; }
+  .sv-lab input[type=range] { width: 100%; accent-color: var(--amp); }
+  .kv { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+  .kv b { color: var(--amp); }
+  #svArm { transform-origin: 110px 120px; transform-box: view-box; transition: transform .25s ease-out; }
+  @media (prefers-reduced-motion: reduce) { #svArm { transition: none; } }
+  @media (max-width: 760px) { .sv-lab { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 4</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 4.3</span>
+      <h1>Servo motor</h1>
+      <p>A <mark>servo</mark> is a motor that turns to an exact angle, from 0° to 180°, and stays there. You tell it the angle with one line of code.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="230" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="124" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">9</text><text x="114" y="124">5V</text><text x="114" y="199">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 60 H290" stroke="#E8792B"/><path d="M120 120 H290" stroke="#C62F2F"/><path d="M120 195 H250 V150 H290" stroke="#7A4B1C"/></g>
+        <rect x="290" y="40" width="110" height="130" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <circle cx="345" cy="95" r="24" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <text x="345" y="101" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
+        <text x="345" y="150" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">SERVO</text>
+        <g font-size="10" fill="#4A5A72"><text x="296" y="56">signal</text><text x="296" y="116">+</text><text x="296" y="146">−</text></g>
+        <text x="200" y="52" font-size="10" fill="#E8792B" text-anchor="middle" font-weight="700">orange</text>
+        <text x="200" y="112" font-size="10" fill="#C62F2F" text-anchor="middle" font-weight="700">red</text>
+        <text x="200" y="187" font-size="10" fill="#7A4B1C" text-anchor="middle" font-weight="700">brown</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build the servo circuit</a></li>
+      <li><a href="#angles">2. Angles and pulses</a></li>
+      <li><a href="#sweep">3. Sweep slowly</a></li>
+      <li><a href="#knob">4. The knob turns the servo</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>1 micro servo</b><span>A small blue box with a white arm and 3 wires. In Tinkercad: "Micro Servo".</span></div>
+      <div><b>3 male–male wires</b><span>Push them into the servo plug, or plug it into the breadboard.</span></div>
+      <div><b>Knob + push button</b><span>From <a href="3-1-turn-a-knob.html">Lesson 3.1</a> and <a href="2-4-push-button.html">Lesson 2.4</a>, for Part 4 and the test project.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Servo</strong> – a motor with gears and a sensor inside. It turns to the angle you ask for and holds it</li>
+      <li><strong>Angle</strong> – how far something is turned, in degrees (°). A servo goes from 0° to 180°</li>
+      <li><strong>Library</strong> – ready-made code you can use. <code>#include &lt;Servo.h&gt;</code> adds the servo library</li>
+      <li><strong>Object</strong> – a named thing from a library, like <code>Servo myServo;</code>. You give it commands with a dot: <code>myServo.write(90)</code></li>
+      <li><strong>attach</strong> – tells the servo object which pin it is on</li>
+      <li><strong>Pulse</strong> – a short HIGH on the pin. Its length tells the servo the angle</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build the servo circuit</h2>
+    <p class="lead">A servo has three wires: <mark>brown = GND</mark>, <mark>red = 5V</mark>, <mark>orange = signal</mark> (to pin 9). Inside are a small motor, gears, and a sensor that checks the angle.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:560px">
+      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 9 to the servo signal wire, 5V to the red wire, GND to the brown wire">
+        <rect width="440" height="230" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="124" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">9</text><text x="114" y="124">5V</text><text x="114" y="199">GND</text></g>
+        <g stroke-width="3" fill="none"><path d="M120 60 H290" stroke="#E8792B"/><path d="M120 120 H290" stroke="#C62F2F"/><path d="M120 195 H250 V150 H290" stroke="#7A4B1C"/></g>
+        <rect x="290" y="40" width="110" height="130" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <circle cx="345" cy="95" r="24" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <text x="345" y="101" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
+        <text x="345" y="150" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">SERVO</text>
+        <g font-size="10" fill="#4A5A72"><text x="296" y="56">signal</text><text x="296" y="116">+</text><text x="296" y="146">−</text></g>
+        <text x="200" y="52" font-size="10" fill="#E8792B" text-anchor="middle" font-weight="700">orange</text>
+        <text x="200" y="112" font-size="10" fill="#C62F2F" text-anchor="middle" font-weight="700">red</text>
+        <text x="200" y="187" font-size="10" fill="#7A4B1C" text-anchor="middle" font-weight="700">brown</text>
+      </svg>
+      <figcaption>Schematic. The box with M is the servo (a motor with gears and electronics inside). The wire colours are the ones on the servo cable.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring43" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: servo plug in 10g (brown), 11g (red), 12g (orange); pin 9 to 12f; 10j to the bottom minus rail; 11j to the bottom plus rail; board GND and 5V to the bottom rails"></svg>
+      <figcaption>Wiring diagram. The servo plug sits in row g, columns 10–12 (brown, red, orange). On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins43" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 9 on the top header; 5V and GND on the bottom header"></svg>
+      <figcaption>Pin map: pin 9 is on the <b>top</b> row, 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
+      <tr><td>1</td><td>orange</td><td>board pin 9</td><td>column 12, row f (servo signal)</td></tr>
+      <tr><td>2</td><td>black</td><td>column 10, row j (servo brown)</td><td>bottom − rail</td></tr>
+      <tr><td>3</td><td>red</td><td>column 11, row j (servo red)</td><td>bottom + rail</td></tr>
+      <tr><td>4</td><td>black</td><td>board GND</td><td>bottom − rail</td></tr>
+      <tr><td>5</td><td>red</td><td>board 5V</td><td>bottom + rail</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>Power</strong><p>One micro servo can run from the board's 5V. Two or more servos, or a big servo, need their own battery pack (with its − joined to GND), or the board may restart.</p></div>
+    <h3>In Tinkercad</h3>
+    <ol class="steps">
+      <li>In <span class="ui">Components</span>, search for <b>Micro Servo</b> and drag it next to the board.</li>
+      <li>Hover over its three wire ends: wire <b>Signal</b> to pin 9, <b>Power</b> to 5V (+ rail) and <b>Ground</b> to GND (− rail).</li>
+      <li>Paste the code, click <span class="ui">Start Simulation</span> and watch the arm turn.</li>
+    </ol>
+<pre data-hl>
+// Lesson 4.3 - first servo
+#include &lt;Servo.h&gt;        // add the servo library
+
+Servo myServo;            // make a servo object called myServo
+
+void setup() {
+  myServo.attach(9);      // the servo signal is on pin 9
+}
+
+void loop() {
+  myServo.write(0);       // turn to 0 degrees
+  delay(1000);
+  myServo.write(180);     // turn to 180 degrees
+  delay(1000);
+}
+</pre>
+    <div class="note"><strong>Give it time</strong><p><code>write()</code> does not wait for the arm. A micro servo needs about 0.3 s to turn 180°, so always add a <code>delay()</code> before the next angle.</p></div>
+    <div id="turn-wave"></div>
+  </section>
+
+  <section class="part" id="angles">
+    <span class="part-num">Part 2</span>
+    <h2>Angles and pulses</h2>
+    <p class="lead">How does one wire tell the servo an angle? Pin 9 sends a short <mark>pulse</mark> 50 times per second. A <b>short</b> pulse means 0°, a <b>long</b> pulse means 180°. The library makes the pulses for you.</p>
+    <div class="lab">
+      <h3>Try it: choose an angle</h3>
+      <div class="sv-lab">
+        <svg class="diagram" viewBox="0 0 220 150" role="img" aria-label="The servo arm at the chosen angle">
+          <rect width="220" height="150" fill="#fff"/>
+          <path d="M30 120 A80 80 0 0 1 190 120" fill="none" stroke="#C9C2B3" stroke-width="2" stroke-dasharray="4 5"/>
+          <g font-size="11" fill="#4A5A72" text-anchor="middle"><text x="196" y="138">0°</text><text x="110" y="30">90°</text><text x="24" y="138">180°</text></g>
+          <rect x="70" y="106" width="80" height="40" rx="4" fill="#2563C9" stroke="#1B2A41" stroke-width="2"/>
+          <g id="svArm"><path d="M110 112 L178 116 a4 4 0 0 1 0 8 L110 128 Z" fill="#F4F1EA" stroke="#1B2A41" stroke-width="2"/></g>
+          <circle cx="110" cy="120" r="8" fill="#F4F1EA" stroke="#1B2A41" stroke-width="2"/>
+        </svg>
+        <div>
+          <label for="svSel"><b>Angle:</b></label>
+          <input type="range" id="svSel" min="0" max="180" value="90">
+          <div class="kv" id="svOut" aria-live="polite"></div>
+          <svg viewBox="0 0 320 70" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="The signal on pin 9: one pulse every 20 milliseconds"><rect width="320" height="70" fill="#fff"/><path id="svPulse" d="" fill="none" stroke="#E8792B" stroke-width="2.5"/><g font-size="10" fill="#4A5A72"><text x="10" y="66">0 ms</text><text x="150" y="66" text-anchor="middle">20 ms</text><text x="290" y="66" text-anchor="middle">40 ms</text></g></svg>
+        </div>
+      </div>
+    </div>
+<pre data-hl>
+myServo.write(90);            // turn to 90 degrees (the middle)
+int now = myServo.read();     // which angle did I ask for last? (90)
+</pre>
+    <div id="turn-angles"></div>
+  </section>
+
+  <section class="part" id="sweep">
+    <span class="part-num">Part 3</span>
+    <h2>Sweep slowly</h2>
+    <p class="lead">A jump from 0° to 180° is fast and jerky. To move <mark>slowly and smoothly</mark>, go in small steps with a <code>for</code> loop and a short delay.</p>
+<pre data-hl>
+for (int angle = 0; angle <= 180; angle = angle + 1) {
+  myServo.write(angle);
+  delay(15);        // 181 steps × 15 ms ≈ 2.7 seconds
+}
+</pre>
+    <p>A bigger step or a shorter delay makes it faster. Use the same idea to go back: start at 180 and count down.</p>
+    <div id="turn-sweep"></div>
+  </section>
+
+  <section class="part" id="knob">
+    <span class="part-num">Part 4</span>
+    <h2>The knob turns the servo</h2>
+    <p class="lead">Add the knob from Lesson 3.1 on <mark>A0</mark>. <code>map()</code> changes the reading 0–1023 into an angle 0–180. Turn the knob, and the servo follows.</p>
+    <figure class="wide">
+      <svg id="wiring43b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: knob in columns 3 to 5 of the bottom half on A0, servo plug in columns 10 to 12, pin 9 to 12f, rails to 5V and GND"></svg>
+      <figcaption>Wiring: knob (columns 3–5) and servo plug (columns 10–12) share the bottom rails. Pin map: A0 → knob middle leg; pin 9 → servo signal; 5V and GND → rails.</figcaption>
+    </figure>
+<pre data-hl>
+void loop() {
+  int value = analogRead(A0);                // 0 ... 1023
+  int angle = map(value, 0, 1023, 0, 180);   // 0 ... 180
+  myServo.write(angle);
+  delay(15);
+}
+</pre>
+    <div id="turn-knob"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: automatic gate</h2>
+    <p class="lead">A car park gate: press the button, the gate (servo arm) <mark>opens slowly</mark>, waits 3 seconds, and closes again.</p>
+    <figure class="wide">
+      <svg id="wiring43c" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: button across the gap in columns 3 and 5 on pin 2, servo plug in the bottom half on pin 9"></svg>
+      <figcaption>Wiring for the test project: button on pin 2 (top half) and the servo on pin 9 (bottom half). Pin map: pin 2 → button; pin 9 → servo signal; GND (top) → top − rail; 5V and GND (bottom) → bottom rails.</figcaption>
+    </figure>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-3"></span></p>
+    <ul class="checklist" data-key="arduino-4-3">
+      <li><label><input type="checkbox"><span><span class="q">"Servo does not name a type".</span><span class="fix">Add <code>#include &lt;Servo.h&gt;</code> as the very first line.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The servo does not move.</span><span class="fix">Check <code>myServo.attach(9);</code> in setup(), the orange wire on pin 9, and red/brown on 5V/GND.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">It only goes to the last angle.</span><span class="fix">Add a <code>delay()</code> after each <code>write()</code>: the arm needs time to move.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The servo shakes or the board restarts.</span><span class="fix">The servo takes too much current. Use one micro servo only, or give servos their own battery pack.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">It buzzes at 0° or 180°.</span><span class="fix">Some servos cannot reach the very end. Use 5° to 175° instead.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The arm points the wrong way.</span><span class="fix">Pull the arm off, turn the servo to 90°, and push the arm back on pointing straight up.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. Which wire of the servo goes to pin 9?</summary><div class="answer">The orange (signal) wire.</div></details>
+    <details><summary>2. What angles can a servo turn to?</summary><div class="answer">0° to 180°.</div></details>
+    <details><summary>3. What does <code>myServo.attach(9)</code> do?</summary><div class="answer">It tells the servo object that its signal wire is on pin 9.</div></details>
+    <details><summary>4. What does <code>map(512, 0, 1023, 0, 180)</code> give?</summary><div class="answer">90 (the middle).</div></details>
+    <details><summary>5. How do you make the servo move slowly from 0° to 90°?</summary><div class="answer">A for loop that writes 0, 1, 2 … 90 with a short delay after each step.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>#include &lt;Servo.h&gt;</code></td><td>First line: add the servo library</td></tr>
+        <tr><td><code>Servo myServo;</code></td><td>Make a servo object (above setup)</td></tr>
+        <tr><td><code>myServo.attach(9);</code></td><td>In setup: signal on pin 9</td></tr>
+        <tr><td><code>myServo.write(angle);</code></td><td>Turn to 0 … 180 degrees</td></tr>
+        <tr><td><code>map(v, 0, 1023, 0, 180)</code></td><td>Knob reading → angle</td></tr>
+        <tr><td>Wires</td><td>brown GND · red 5V · orange signal</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="4-2-play-a-tune.html"><small>&larr; Previous lesson</small>4.2 Play a tune</a>
+    <a class="next" href="4-4-dc-motor.html"><small>Next lesson &rarr;</small>4.4 DC motor</a>
+  </nav>
+  <footer>Arduino · Part 4 · Lesson 4.3</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SV = [ { type: "servo", col: 10, row: "g", at: [380, 120] } ];
+  var SW = [ { from: "10j", to: "B-10", color: "#1B2A41", n: 2, badge: [468, 268] }, { from: "11j", to: "B+11", color: "#C62F2F", n: 3, badge: [510, 262] } ];
+  Circuit.wiring(document.getElementById("wiring43"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: SV,
+    wires: [ { from: "D9", to: "12f", color: "#E8792B", lane: 0, n: 1 } ].concat(SW, [ { from: "GND2", to: "B-4", color: "#1B2A41", lane: 0, n: 4, badge: [250, 316] }, { from: "5V", to: "B+5", color: "#C62F2F", lane: 1, n: 5, badge: [330, 325] } ]) });
+  Circuit.pinmap(document.getElementById("pins43"), { y: 80, pins: [ { pin: "D9", text: "servo signal (orange)", color: "#E8792B" }, { pin: "5V", text: "+ rail → servo red", color: "#C62F2F" }, { pin: "GND2", text: "− rail → servo brown", color: "#1B2A41" } ] });
+  var KNOB = [ { type: "pot", legs: ["3h", "4h", "5h"], label: "R1 knob", pins: ["5V", "A0", "GND"] } ];
+  function plain(ws) { return ws.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }); }
+  Circuit.wiring(document.getElementById("wiring43b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: SV.concat(KNOB),
+    wires: [ { from: "D9", to: "12f", color: "#E8792B", lane: 0 } ].concat(plain(SW), [ { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
+      { from: "A0", to: "4j", color: "#7A4BC2", lane: 0 }, { from: "GND2", to: "B-16", color: "#1B2A41", lane: 1 }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 2 } ]) });
+  Circuit.wiring(document.getElementById("wiring43c"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: SV.concat([ { type: "button", a: "3e", b: "5e", label: "S1" } ]),
+    wires: [ { from: "D2", to: "3a", color: "#2563C9", lane: 0 }, { from: "5a", to: "T-5", color: "#1B2A41" }, { from: "D9", to: "12f", color: "#E8792B", lane: 1 }, { from: "GND", to: "T-20", color: "#1B2A41", lane: 2 } ]
+      .concat(plain(SW), [ { from: "GND2", to: "B-4", color: "#1B2A41", lane: 0 }, { from: "5V", to: "B+5", color: "#C62F2F", lane: 1 } ]) });
+
+  /* angle lab */
+  var sel = document.getElementById("svSel");
+  function upd() {
+    var a = +sel.value, us = Math.round(544 + a * (2400 - 544) / 180), w = us / 1000 * 7, d = "M10 50";
+    document.getElementById("svArm").style.transform = "rotate(" + (-a) + "deg)";
+    for (var k = 0; k < 2; k++) { var x0 = 10 + k * 140; d += " H" + x0 + " V14 H" + (x0 + w).toFixed(1) + " V50"; }
+    d += " H310";
+    document.getElementById("svPulse").setAttribute("d", d);
+    document.getElementById("svOut").innerHTML = "myServo.write(<b>" + a + "</b>);<br>pulse: <b>" + (us / 1000).toFixed(2) + " ms</b> HIGH, every 20 ms";
+  }
+  sel.addEventListener("input", upd); upd();
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var h = TaskKit.h;
+  var SERVO = { type: "servo", pin: 9, label: "servo" };
+  var HEAD = "#include <Servo.h>\n\nServo myServo;\n\n";
+  function angles(r, from, to) { return r.servoEvents.filter(function (e) { return e.pin === 9 && e.t >= (from || 0) && e.t < (to === undefined ? 1e9 : to); }).map(function (e) { return e.angle; }); }
+  function attached(r) { return r.servoEvents.some(function (e) { return e.pin === 9; }) || "The servo never moves on pin 9. Is myServo.attach(9); in setup()?"; }
+
+  TaskKit.mount(document.getElementById("turn-wave"), {
+    id: "arduino-4-3-turn-wave", kind: "turn",
+    title: "Wave hello",
+    html: "<p>Make the servo wave: <b>45°</b>, wait 500 ms, <b>135°</b>, wait 500 ms, again and again.</p>",
+    parts: [SERVO],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the arm swings between 45° and 135°, twice per second.",
+    starter: HEAD + "void setup() {\n  myServo.attach(9);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 3 },
+    hints: ["myServo.write(45); delay(500);", "myServo.write(135); delay(500);"],
+    checks: [
+      { label: "The servo is attached to pin 9", test: attached },
+      { label: "Goes to 45°, then 135°, again and again", test: function (r) { return [250, 1250, 2250].every(function (t) { return r.servoAt(9, t) === 45; }) && [750, 1750, 2750].every(function (t) { return r.servoAt(9, t) === 135; }) || "Angles you wrote: " + angles(r).slice(0, 8).join(", "); } },
+      { label: "Waits 500 ms at each angle", test: function (r) { var ev = r.servoEvents.filter(function (e) { return e.angle === 135; }); return ev.length >= 2 && Math.abs(ev[1].t - ev[0].t - 1000) <= 3 || "One full wave (45 → 135 → 45) should take 1000 ms."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-angles"), {
+    id: "arduino-4-3-turn-angles", kind: "turn",
+    title: "Three positions",
+    html: "<p>Turn to <b>0°, 90° and 180°</b>, one after another. Stay 1 second at each. Print the angle like <code>Angle: 90</code> each time. Tip: print <code>myServo.read()</code>.</p>",
+    parts: [SERVO],
+    example: "Angle: 0\nAngle: 90\nAngle: 180", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    starter: HEAD + "void setup() {\n  Serial.begin(9600);\n  myServo.attach(9);\n}\n\nvoid loop() {\n  myServo.write(0);\n  Serial.print(\"Angle: \");\n  Serial.println(myServo.read());\n  delay(1000);\n\n}\n",
+    run: { loops: 1 },
+    hints: ["Copy the four lines twice and change 0 to 90, then 180."],
+    checks: [
+      { label: "Prints <code>Angle: 0</code>, <code>Angle: 90</code>, <code>Angle: 180</code>", test: h.outIs("Angle: 0\nAngle: 90\nAngle: 180") },
+      { label: "The servo is at 0°, 90°, 180°, 1 second each", test: function (r) { return r.servoAt(9, 500) === 0 && r.servoAt(9, 1500) === 90 && r.servoAt(9, 2500) === 180 && r.time >= 2990 || "Angles you wrote: " + angles(r).join(", "); } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-sweep"), {
+    id: "arduino-4-3-turn-sweep", kind: "turn",
+    title: "Step by step",
+    html: "<p>Go from <b>0° to 180° in steps of 10°</b>, waiting <b>100 ms</b> at each step, and print each angle. Then come back from 180° to 0° the same way (without printing).</p>",
+    parts: [SERVO],
+    example: "0\n10\n20\n...\n170\n180", exampleTitle: "Your Serial Monitor should show (19 numbers, then it repeats):",
+    starter: HEAD + "void setup() {\n  Serial.begin(9600);\n  myServo.attach(9);\n}\n\nvoid loop() {\n  // up\n\n  // back down\n\n}\n",
+    run: { loops: 1 },
+    hints: ["for (int angle = 0; angle <= 180; angle = angle + 10) { myServo.write(angle); Serial.println(angle); delay(100); }", "Back: for (int angle = 180; angle >= 0; angle = angle - 10) { myServo.write(angle); delay(100); }"],
+    checks: [
+      { label: "Prints 0, 10, 20 … 180", test: function (r) { var want = []; for (var a = 0; a <= 180; a += 10) want.push(a); return r.lines.join() === want.join() || "Got: " + r.lines.slice(0, 6).join(", ") + " …"; } },
+      { label: "Moves up in steps of 10°, 100 ms each", test: function (r) { var ev = r.servoEvents.filter(function (e) { return e.pin === 9; }).slice(1), up = ev.slice(0, 19); return up.length === 19 && up.every(function (e, i) { return e.angle === i * 10 && Math.abs(e.t - i * 100) <= 2; }) || "Angles you wrote: " + angles(r).slice(1, 8).join(", ") + " …"; } },
+      { label: "Comes back down to 0°", test: function (r) { var a = angles(r).slice(1), top = a.indexOf(180), down = a.slice(top + 1); if (down[0] === 180) down = down.slice(1); return top > 0 && down.length >= 18 && down[down.length - 1] === 0 && down.every(function (x, i) { return i === 0 || x < down[i - 1]; }) || "After 180°, go back down step by step to 0°."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-knob"), {
+    id: "arduino-4-3-turn-knob", kind: "turn",
+    title: "Knob control",
+    html: "<p>The servo follows the knob on A0: knob 0 → <b>0°</b>, knob 1023 → <b>180°</b>. Update it every 15 ms. Press ▶ Run and move the knob slider.</p>",
+    parts: [{ type: "sensor", pin: 14, kind: "pot", label: "knob" }, SERVO],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: turn the knob, and the servo arm turns with it.",
+    starter: HEAD + "void setup() {\n  myServo.attach(9);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 5, analog: { A0: [[0, 0], [300, 512], [600, 1023]] }, untilMs: 900 },
+    hints: ["int angle = map(analogRead(A0), 0, 1023, 0, 180);", "myServo.write(angle); delay(15);"],
+    checks: [
+      { label: "Knob 0 → 0°", test: function (r) { return r.servoAt(9, 250) === 0 || "At knob 0 the servo is at " + r.servoAt(9, 250) + "°."; } },
+      { label: "Knob 512 → 90°", test: function (r) { return r.servoAt(9, 550) === 90 || "At knob 512 the servo is at " + r.servoAt(9, 550) + "°."; } },
+      { label: "Knob 1023 → 180°", test: function (r) { return r.servoAt(9, 880) === 180 || "At knob 1023 the servo is at " + r.servoAt(9, 880) + "°."; } },
+      { label: "Updates about every 15 ms", test: function (r) { var ev = r.servoEvents.filter(function (e) { return e.pin === 9; }); return ev.length >= 40 && ev.length <= 70 || "You wrote the angle " + ev.length + " times in 0.9 s. Use delay(15)."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-4-3-test", kind: "project",
+    title: "Automatic gate",
+    html: "<p>The gate starts <b>closed (0°)</b>. When the button on pin 2 is pressed:</p>" +
+      "<ol><li>Print <code>Opening</code>, then open slowly: from 0° to 90° in steps of 5°, <code>delay(20)</code> per step.</li>" +
+      "<li>Print <code>Open</code> and wait <b>3 seconds</b>.</li>" +
+      "<li>Print <code>Closing</code>, then close slowly the same way (90° to 0°).</li>" +
+      "<li>Print <code>Closed</code>.</li></ol>",
+    parts: [{ type: "button", pin: 2, label: "button" }, SERVO],
+    example: "Opening\nOpen\nClosing\nClosed", exampleTitle: "When the checker presses the button once, the Serial Monitor shows exactly:",
+    starter: "// Automatic gate\n" + HEAD + "const int button = 2;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(button, INPUT_PULLUP);\n  myServo.attach(9);\n  myServo.write(0);   // closed\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 5, presses: [{ pin: 2, at: 500, dur: 200 }], untilMs: 6500 },
+    hints: ["if (digitalRead(button) == LOW) { ... }", "for (int a = 0; a <= 90; a = a + 5) { myServo.write(a); delay(20); }", "Serial.println(\"Open\"); delay(3000); then the same loop backwards."],
+    checks: [
+      { label: "Prints Opening, Open, Closing, Closed", test: function (r) { return h.outIs("Opening\nOpen\nClosing\nClosed")(r) || "Got: " + (r.lines.join(" / ") || "(nothing)"); } },
+      { label: "Closed (0°) before the button is pressed", test: function (r) { return r.servoAt(9, 450) === 0 || "Before the press the gate is at " + r.servoAt(9, 450) + "°. Write 0 in setup()."; } },
+      { label: "Opens slowly in steps of 5° to 90°", test: function (r) { var a = angles(r, 500, 1200); return a.length >= 18 && a[a.length - 1] === 90 && a.every(function (x, i) { return i === 0 || x - a[i - 1] === 5; }) || "Angles while opening: " + a.slice(0, 8).join(", ") + (a.length > 8 ? " …" : ""); } },
+      { label: "Stays open for 3 seconds", test: function (r) { return r.servoAt(9, 1000) === 90 && r.servoAt(9, 3800) === 90 || "The gate should be at 90° from about 0.9 s to 3.8 s."; } },
+      { label: "Closes slowly back to 0°", test: function (r) { var a = angles(r, 3800, 6500); return a.length >= 18 && a[a.length - 1] === 0 && r.servoAt(9, 6400) === 0 && a.every(function (x, i) { return i === 0 || a[i - 1] - x === 5; }) || "Angles while closing: " + a.slice(0, 8).join(", ") + (a.length > 8 ? " …" : ""); } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

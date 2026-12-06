@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Play a Tune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .piano { display: flex; gap: 6px; flex-wrap: wrap; }
+  .piano button { flex: 1 1 60px; min-width: 60px; height: 110px; border: 2px solid #1B2A41; border-radius: 0 0 10px 10px; background: #fff; font: inherit; font-weight: 700;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 8px; cursor: pointer; box-shadow: 0 4px 0 #1B2A41; }
+  .piano button small { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); }
+  .piano button.down { transform: translateY(3px); box-shadow: 0 1px 0 #1B2A41; background: #FFF1E6; }
+  .kv { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+  .kv b { color: var(--amp); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 4</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 4.2</span>
+      <h1>Play a tune</h1>
+      <p>Music is just <mark>notes</mark>, and every note is a frequency. With a small function you play melodies, and with a push button you build a doorbell.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="240" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="104" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="128">8</text><text x="114" y="209">GND</text></g>
+        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
+        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H200"/><path d="M256 60 H390 V205 H120"/><path d="M120 124 H280 V140"/><path d="M280 180 V205"/></g>
+        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
+        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
+        <text x="228" y="82" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
+        <path d="M280 140 V180" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M280 140 A20 20 0 0 1 280 180 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M310 150 q6 10 0 20"/><path d="M319 144 q10 16 0 32"/></g>
+        <text x="270" y="138" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
+        <text x="330" y="158" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
+        <text x="330" y="174" font-size="11" fill="#4A5A72">buzzer</text>
+        <circle cx="280" cy="205" r="4" fill="#1B2A41"/>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: buzzer + button</a></li>
+      <li><a href="#notes">2. Notes are numbers</a></li>
+      <li><a href="#function">3. A note() function</a></li>
+      <li><a href="#tempo">4. Tempo: one number for the speed</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>Buzzer circuit</b><span>From <a href="4-1-buzzer-beeps.html">Lesson 4.1</a> (passive buzzer on pin 8).</span></div>
+      <div><b>1 push button</b><span>Like in <a href="2-4-push-button.html">Lesson 2.4</a>, on pin 2.</span></div>
+      <div><b>Breadboard + 5 jumper wires</b><span>In Tinkercad: "Piezo" and "Pushbutton".</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Note</strong> – one musical sound, like C, D or E. Each note has its own frequency</li>
+      <li><strong>Octave</strong> – the same note, higher. One octave up = double the frequency</li>
+      <li><strong>Melody</strong> – notes played one after another: a tune</li>
+      <li><strong>Beat</strong> – the basic time step of music, like the tick of a clock</li>
+      <li><strong>Tempo</strong> – how fast the beats come. Short beat = fast music</li>
+      <li><strong>Rest</strong> – a silence in music, also counted in beats</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: buzzer + button</h2>
+    <p class="lead">Keep the buzzer from Lesson 4.1 on <mark>pin 8</mark>. Add a push button across the middle gap: one side to <mark>pin 2</mark>, the other side to GND. The button uses <code>INPUT_PULLUP</code>, so pressed = LOW.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:560px">
+      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 2 through push button S1 to GND; pin 8 to the plus leg of buzzer BZ1, the other leg to GND">
+        <rect width="440" height="240" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="104" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="128">8</text><text x="114" y="209">GND</text></g>
+        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
+        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H200"/><path d="M256 60 H390 V205 H120"/><path d="M120 124 H280 V140"/><path d="M280 180 V205"/></g>
+        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
+        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
+        <text x="228" y="82" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
+        <path d="M280 140 V180" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M280 140 A20 20 0 0 1 280 180 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M310 150 q6 10 0 20"/><path d="M319 144 q10 16 0 32"/></g>
+        <text x="270" y="138" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
+        <text x="330" y="158" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
+        <text x="330" y="174" font-size="11" fill="#4A5A72">buzzer</text>
+        <circle cx="280" cy="205" r="4" fill="#1B2A41"/>
+      </svg>
+      <figcaption>Schematic. The button and the buzzer both end at GND. The dot shows where the wires join.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring42" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: button across the gap in columns 3 and 5; pin 2 to 3a; 5a to the top minus rail; buzzer plus leg in 16e, other leg in 19e; pin 8 to 16a; 19a to the minus rail; board GND to the minus rail"></svg>
+      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins42" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: GND, pin 8 and pin 2 on the top header"></svg>
+      <figcaption>Pin map: GND, pin 8 and pin 2 are all on the <b>top</b> row of the board. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
+      <tr><td>1</td><td>blue</td><td>board pin 2</td><td>column 3, row a (button)</td></tr>
+      <tr><td>2</td><td>black</td><td>column 5, row a (button)</td><td>top − rail</td></tr>
+      <tr><td>3</td><td>orange</td><td>board pin 8</td><td>column 16, row a (buzzer + leg)</td></tr>
+      <tr><td>4</td><td>black</td><td>column 19, row a (buzzer short leg)</td><td>top − rail</td></tr>
+      <tr><td>5</td><td>black</td><td>board GND</td><td>top − rail</td></tr>
+    </tbody></table></div>
+    <h3>In Tinkercad</h3>
+    <ol class="steps">
+      <li>Start from your Lesson 4.1 circuit (Piezo on pin 8), or build it again.</li>
+      <li>Add a <b>Pushbutton</b> across the middle gap. Wire one leg to pin 2 and the leg on the same side, other column, to the − rail.</li>
+      <li>Paste the code, <span class="ui">Start Simulation</span>, and <b>click the button</b> to press it.</li>
+    </ol>
+<pre data-hl>
+// Lesson 4.2 - beep while the button is pressed
+const int buzzer = 8;
+const int button = 2;
+
+void setup() {
+  pinMode(button, INPUT_PULLUP);   // not pressed = HIGH, pressed = LOW
+}
+
+void loop() {
+  if (digitalRead(button) == LOW) {
+    tone(buzzer, 440);
+  } else {
+    noTone(buzzer);
+  }
+}
+</pre>
+    <div id="turn-button"></div>
+  </section>
+
+  <section class="part" id="notes">
+    <span class="part-num">Part 2</span>
+    <h2>Notes are numbers</h2>
+    <p class="lead">Each musical note is a <mark>frequency</mark>. Here are the white piano keys from middle C. The last C is one octave up: <b>double</b> the first one.</p>
+    <div class="lab">
+      <h3>Try it: play the keys</h3>
+      <div class="piano" id="piano"></div>
+      <div class="kv" id="pianoOut" aria-live="polite">Click a key.</div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Note</th><th>C4</th><th>D4</th><th>E4</th><th>F4</th><th>G4</th><th>A4</th><th>B4</th><th>C5</th></tr></thead><tbody>
+      <tr><td>Frequency (Hz)</td><td>262</td><td>294</td><td>330</td><td>349</td><td>392</td><td>440</td><td>494</td><td>523</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>Why the 4 and 5?</strong><p>The number is the octave. C4 is "middle C" on a piano. C5 is the next C up, and it has double the frequency (262 × 2 ≈ 523).</p></div>
+    <div id="turn-scale"></div>
+  </section>
+
+  <section class="part" id="function">
+    <span class="part-num">Part 3</span>
+    <h2>A note() function</h2>
+    <p class="lead">A melody has many notes. Instead of writing four lines for each note, make your own <mark>function</mark> (like in <a href="1-6-your-own-functions.html">Lesson 1.6</a>) that plays one note.</p>
+<pre data-hl>
+// play one note: f = frequency, ms = how long
+void note(int f, int ms) {
+  tone(buzzer, f);
+  delay(ms * 9 / 10);   // sound for 90% of the time
+  noTone(buzzer);
+  delay(ms / 10);       // a short silence, so two equal notes sound separate
+}
+
+void loop() {
+  note(262, 400);   // C
+  note(262, 400);   // C again: you hear two notes, not one long one
+  note(392, 800);   // G, twice as long
+  delay(1000);
+}
+</pre>
+    <div class="note"><strong>Why the short silence?</strong><p>Without it, two equal notes in a row melt into one long note. The small gap at the end (10% of the time) makes each note sound on its own.</p></div>
+    <div id="turn-twinkle"></div>
+  </section>
+
+  <section class="part" id="tempo">
+    <span class="part-num">Part 4</span>
+    <h2>Tempo: one number for the speed</h2>
+    <p class="lead">Write every length as a number of beats: <code>beat</code>, <code>beat * 2</code>. Then <mark>one number changes the speed</mark> of the whole song.</p>
+<pre data-hl>
+int beat = 300;   // milliseconds per beat. Smaller = faster
+
+void loop() {
+  note(330, beat);       // E, one beat
+  note(392, beat);       // G, one beat
+  note(523, beat * 2);   // C5, two beats
+  delay(beat * 4);       // a rest of 4 beats
+}
+</pre>
+    <div id="turn-tempo"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: doorbell</h2>
+    <p class="lead">When someone presses the button, the doorbell plays <mark>ding-dong</mark>, once. Use the circuit from Part 1.</p>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-2"></span></p>
+    <ul class="checklist" data-key="arduino-4-2">
+      <li><label><input type="checkbox"><span><span class="q">The tune sounds wrong or flat.</span><span class="fix">Check every frequency in the table. One wrong digit makes a wrong note.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">Two equal notes sound like one long note.</span><span class="fix">Add the short silence at the end of <code>note()</code>: <code>noTone(buzzer); delay(ms / 10);</code></span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The song is too fast or too slow.</span><span class="fix">Change only <code>beat</code>. If it does not change everything, some notes still use a fixed number instead of <code>beat</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The doorbell plays again and again while I hold the button.</span><span class="fix">Play only when the button <b>changes</b> from not pressed to pressed (remember the last state, like in Lesson 2.4).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The doorbell plays by itself.</span><span class="fix">Use <code>pinMode(button, INPUT_PULLUP)</code>, and check that pressed means <code>LOW</code>.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. A4 is 440 Hz. What is A5, one octave higher?</summary><div class="answer">880 Hz (double).</div></details>
+    <details><summary>2. Why does <code>note()</code> end with a short silence?</summary><div class="answer">So two equal notes in a row sound like two notes, not one long note.</div></details>
+    <details><summary>3. <code>beat</code> is 300. How long is <code>note(392, beat * 2)</code>?</summary><div class="answer">600 ms.</div></details>
+    <details><summary>4. You want the song twice as fast. What do you change?</summary><div class="answer">Make <code>beat</code> half as big, for example 300 → 150.</div></details>
+    <details><summary>5. With INPUT_PULLUP, what does <code>digitalRead</code> give when the button is pressed?</summary><div class="answer">LOW (0).</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td>C4 D4 E4 F4 G4 A4 B4 C5</td><td>262 294 330 349 392 440 494 523 Hz</td></tr>
+        <tr><td><code>void note(int f, int ms)</code></td><td>Your function: tone, delay, noTone, short delay</td></tr>
+        <tr><td><code>int beat = 300;</code></td><td>One number for the speed of the song</td></tr>
+        <tr><td><code>delay(beat * 2)</code></td><td>A rest of two beats</td></tr>
+        <tr><td>Button pressed?</td><td><code>digitalRead(button) == LOW</code> (with INPUT_PULLUP)</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="4-1-buzzer-beeps.html"><small>&larr; Previous lesson</small>4.1 Buzzer: beeps and alarms</a>
+    <a class="next" href="4-3-servo-motor.html"><small>Next lesson &rarr;</small>4.3 Servo motor</a>
+  </nav>
+  <footer>Arduino · Part 4 · Lesson 4.2</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  Circuit.wiring(document.getElementById("wiring42"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 },
+    parts: [ { type: "button", a: "3e", b: "5e", label: "S1" }, { type: "buzzer", plus: "16e", minus: "19e", label: "BZ1 buzzer" } ],
+    wires: [ { from: "D2", to: "3a", color: "#2563C9", lane: 0, n: 1 }, { from: "5a", to: "T-5", color: "#1B2A41", n: 2 },
+             { from: "D8", to: "16a", color: "#D9621E", lane: 1, n: 3 }, { from: "19a", to: "T-19", color: "#1B2A41", n: 4 },
+             { from: "GND", to: "T-28", color: "#1B2A41", lane: 2, n: 5 } ] });
+  Circuit.pinmap(document.getElementById("pins42"), { y: 120, pins: [ { pin: "GND", text: "− rail (button + buzzer)", color: "#1B2A41" }, { pin: "D8", text: "buzzer + leg", color: "#D9621E" }, { pin: "D2", text: "button S1 (INPUT_PULLUP)", color: "#2563C9" } ] });
+
+  var actx = null;
+  function play(f, ms) {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var g = actx.createGain(), o = actx.createOscillator(), t = actx.currentTime;
+      g.gain.value = 0.04; o.type = "square"; o.frequency.value = f;
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + ms / 1000);
+    } catch (e) { /* no sound in this browser */ }
+  }
+  var KEYS = [["C4", 262], ["D4", 294], ["E4", 330], ["F4", 349], ["G4", 392], ["A4", 440], ["B4", 494], ["C5", 523]];
+  var piano = document.getElementById("piano"), out = document.getElementById("pianoOut");
+  KEYS.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = k[0] + "<small>" + k[1] + " Hz</small>";
+    b.setAttribute("aria-label", "Play " + k[0] + ", " + k[1] + " hertz");
+    b.addEventListener("click", function () {
+      play(k[1], 400);
+      b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 200);
+      out.innerHTML = "tone(buzzer, <b>" + k[1] + "</b>);   // " + k[0];
+    });
+    piano.appendChild(b);
+  });
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var h = TaskKit.h;
+  var BUZ = { type: "buzzer", pin: 8, label: "buzzer" }, BTN = { type: "button", pin: 2, label: "button" };
+  function near(a, b, tol) { return Math.abs(a - b) <= (tol || 2); }
+  function freqs(n) { return n.map(function (x) { return x.f; }); }
+  function list(n) { return n.slice(0, 8).map(function (x) { return x.f + " Hz (" + Math.round(x.len) + " ms)"; }).join(", ") || "no sound"; }
+  var NOTE_FN = "const int buzzer = 8;\n\nvoid note(int f, int ms) {\n  tone(buzzer, f);\n  delay(ms * 9 / 10);\n  noTone(buzzer);\n  delay(ms / 10);\n}\n\n";
+
+  TaskKit.mount(document.getElementById("turn-button"), {
+    id: "arduino-4-2-turn-button", kind: "turn",
+    title: "Two-sound button",
+    html: "<p>When the button is <b>pressed</b>, play <b>880 Hz</b>. When it is <b>not pressed</b>, play a quiet low hum of <b>220 Hz</b>. Hold the button while it runs to try it.</p>",
+    parts: [BTN, BUZ],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: a low hum, and a high sound while you hold the button.",
+    starter: "const int buzzer = 8;\nconst int button = 2;\n\nvoid setup() {\n  pinMode(button, INPUT_PULLUP);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 5, presses: [{ pin: 2, at: 300, dur: 400 }], untilMs: 1000 },
+    hints: ["if (digitalRead(button) == LOW) { ... } else { ... }", "Pressed: tone(buzzer, 880); not pressed: tone(buzzer, 220);"],
+    checks: [
+      { label: "Not pressed: 220 Hz", test: function (r) { return r.toneAt(8, 150) === 220 && r.toneAt(8, 900) === 220 || "Not pressed, the buzzer plays " + (r.toneAt(8, 150) || "nothing") + "."; } },
+      { label: "Pressed: 880 Hz", test: function (r) { return r.toneAt(8, 500) === 880 || "While pressed, the buzzer plays " + (r.toneAt(8, 500) || "nothing") + ". Pressed = LOW."; } },
+      { label: "Button is <code>INPUT_PULLUP</code>", test: function (r) { return r.modes[2] === 2 || "pinMode(button, INPUT_PULLUP);"; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-scale"), {
+    id: "arduino-4-2-turn-scale", kind: "turn",
+    title: "Play the scale",
+    html: "<p>Play all 8 notes from C4 up to C5 (see the table). Each note: <code>tone(buzzer, f, 200);</code> then <code>delay(250);</code>. Print the note name when it starts. After C5, wait 1 second.</p>",
+    parts: [BUZ],
+    example: "C4\nD4\nE4\nF4\nG4\nA4\nB4\nC5", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    starter: "const int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(\"C4\");\n  tone(buzzer, 262, 200);\n  delay(250);\n\n}\n",
+    run: { loops: 1 },
+    hints: ["Copy the three lines 7 times and change the name and the number.", "D4 294, E4 330, F4 349, G4 392, A4 440, B4 494, C5 523. At the end: delay(1000);"],
+    checks: [
+      { label: "Prints C4 … C5, one per line", test: h.outIs("C4\nD4\nE4\nF4\nG4\nA4\nB4\nC5") },
+      { label: "Plays 262, 294, 330, 349, 392, 440, 494, 523 Hz", test: function (r) { var f = freqs(r.notes(8)), W = [262, 294, 330, 349, 392, 440, 494, 523]; return f.join() === W.join() || "Your notes: " + f.join(", "); } },
+      { label: "Each note 200 ms, one every 250 ms", test: function (r) { var n = r.notes(8); return n.length === 8 && n.every(function (x, i) { return near(x.len, 200) && near(x.t, i * 250); }) || "Your sounds: " + list(n); } },
+      { label: "1 second of silence at the end", test: function (r) { return r.time >= 2990 && r.toneAt(8, 2900) === 0 || "Add delay(1000); after the last note."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-twinkle"), {
+    id: "arduino-4-2-turn-twinkle", kind: "turn",
+    title: "Twinkle, twinkle",
+    html: "<p>Use <code>note()</code> to play the start of <i>Twinkle, Twinkle, Little Star</i>: <b>C C G G A A G</b>. Every note is 400 ms, but the last G is <b>800 ms</b>. Then wait 1 second.</p>",
+    parts: [BUZ],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: you hear the tune, and every note sounds on its own.",
+    exampleNote: "C = 262, G = 392, A = 440. Seven notes: 262, 262, 392, 392, 440, 440, 392.",
+    starter: NOTE_FN + "void setup() {\n}\n\nvoid loop() {\n  note(262, 400);\n\n}\n",
+    run: { loops: 1 },
+    hints: ["note(262, 400); note(262, 400); note(392, 400); …", "The last one is note(392, 800); then delay(1000);"],
+    checks: [
+      { label: "Plays C C G G A A G (262 262 392 392 440 440 392)", test: function (r) { var f = freqs(r.notes(8)); return f.join() === "262,262,392,392,440,440,392" || "Your notes: " + f.join(", ") + (f.length < 7 ? ". Two equal notes need a silence between them: keep noTone in note()." : ""); } },
+      { label: "The last G is twice as long", test: function (r) { var n = r.notes(8); return n.length === 7 && near(n[6].len, 720, 3) && near(n[0].len, 360, 3) || "Your sounds: " + list(n); } },
+      { label: "Uses your <code>note()</code> function", test: function (r) { return (r.calls.note || 0) >= 7 || "Call note(...) once for each of the 7 notes."; } }
+    ]
+  });
+
+  var ODE = [330, 330, 349, 392, 392, 349, 330, 294, 262, 262, 294, 330, 330, 294, 294];
+  TaskKit.mount(document.getElementById("turn-tempo"), {
+    id: "arduino-4-2-turn-tempo", kind: "turn",
+    title: "Ode to Joy, any speed",
+    html: "<p>Play this tune by Beethoven with <code>int beat = 300;</code>. All notes are <b>1 beat</b>, the last D is <b>2 beats</b>. Then a rest of 4 beats. Use only <code>beat</code> for the lengths: the checker changes it to 150 and the song must get twice as fast.</p>" +
+      "<p><b>E E F G &nbsp; G F E D &nbsp; C C D E &nbsp; E D D</b> (C 262, D 294, E 330, F 349, G 392)</p>",
+    parts: [BUZ],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: you hear the tune. With beat = 150 it is twice as fast.",
+    starter: NOTE_FN + "int beat = 300;\n\nvoid setup() {\n}\n\nvoid loop() {\n  note(330, beat);\n  note(330, beat);\n\n}\n",
+    run: { loops: 1 },
+    hints: ["The 15 notes: 330 330 349 392 392 349 330 294 262 262 294 330 330 294 294.", "The last one: note(294, beat * 2); then delay(beat * 4);", "Never write 300 inside loop(): always beat."],
+    checks: [
+      { label: "Plays the 15 notes in the right order", test: function (r) { var f = freqs(r.notes(8)); return f.join() === ODE.join() || "Your notes: " + f.join(", "); } },
+      { label: "Each note 1 beat, the last D 2 beats", test: function (r) { var n = r.notes(8); return n.length === 15 && n.slice(0, 14).every(function (x) { return near(x.len, 270, 3); }) && near(n[14].len, 540, 3) || "Your sounds: " + list(n) + " …"; } },
+      { label: "With <code>beat = 150</code> the whole song is twice as fast", test: function (r) { var rr = r.rerun(h.setVar("beat", 150)); if (rr.missing) return "Keep the line int beat = 300;"; if (rr.error) return rr.error.msg; return near(rr.time * 2, r.time, 12) && r.time > 5900 || "With beat = 150 the song takes " + Math.round(rr.time) + " ms instead of about " + Math.round(r.time / 2) + " ms. Use beat for every length and the rest."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-4-2-test", kind: "project",
+    title: "Doorbell",
+    html: "<p>When the button on pin 2 is <b>pressed</b> (the moment it changes from not pressed to pressed):</p>" +
+      "<ol><li>Print <code>Ding dong!</code></li><li>Play <b>659 Hz for 400 ms</b> (ding), then <b>523 Hz for 600 ms</b> (dong). Use <code>note()</code>.</li></ol>" +
+      "<p>Holding the button down must play it <b>only once</b>. No sound when nobody presses.</p>",
+    parts: [BTN, BUZ],
+    example: "Ding dong!\nDing dong!", exampleTitle: "When the checker presses the button twice (once long, once short), the Serial Monitor shows exactly:",
+    exampleNote: "Remember the last state of the button: int last = HIGH; Play when now == LOW and last == HIGH.",
+    starter: "// Doorbell\n" + NOTE_FN.replace("const int buzzer = 8;\n", "const int buzzer = 8;\nconst int button = 2;\n") + "void setup() {\n  Serial.begin(9600);\n  pinMode(button, INPUT_PULLUP);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 5, presses: [{ pin: 2, at: 500, dur: 1600 }, { pin: 2, at: 3000, dur: 150 }], untilMs: 5000 },
+    hints: ["int last = HIGH; (at the top). In loop: int now = digitalRead(button);", "if (now == LOW && last == HIGH) { Serial.println(\"Ding dong!\"); note(659, 400); note(523, 600); }", "At the end of loop: last = now; delay(10);"],
+    checks: [
+      { label: "Prints <code>Ding dong!</code> exactly twice", test: function (r) { return h.outIs("Ding dong!\nDing dong!")(r) || "Got " + r.lines.length + " line(s): " + r.lines.slice(0, 4).join(" / "); } },
+      { label: "Silent before the first press", test: function (r) { return r.notes(8).every(function (x) { return x.t >= 500; }) || "The buzzer plays before anyone presses. Pressed = LOW."; } },
+      { label: "Ding (659 Hz) then dong (523 Hz), right after the press", test: function (r) { var n = r.notes(8); return n.length >= 2 && n[0].f === 659 && n[1].f === 523 && n[0].t < 560 && near(n[0].len, 360, 3) && near(n[1].len, 540, 3) || "Your first sounds: " + list(n); } },
+      { label: "Holding the button plays it only once", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t < 2900; }); return n.length === 2 || "While the button was held for 1.6 s you played " + n.length + " sounds. Play only when it changes to pressed."; } },
+      { label: "A second press plays it again", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t >= 2900; }); return n.length === 2 && n[0].f === 659 || "After the second press: " + list(n); } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

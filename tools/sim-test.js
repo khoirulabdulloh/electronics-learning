@@ -66,3 +66,17 @@ tb("pot", `void setup(){ Serial.begin(9600);} void loop(){ int v = analogRead(A0
 tb("potMap", `void setup(){ pinMode(9, OUTPUT);} void loop(){ analogWrite(9, map(analogRead(A0), 0, 1023, 0, 255)); delay(10);}`, {loops:2, analog:{A0:512}}, r => "level9=" + r.levelAt(9, r.time));
 tb("tmp36", `void setup(){ Serial.begin(9600);} void loop(){ int raw = analogRead(A1); float v = raw * 5.0 / 1023; float c = (v - 0.5) * 100; Serial.println(c); delay(500);}`, {loops:1, analog:{A1:153}});
 tb("pin0", `void setup(){ Serial.begin(9600);} void loop(){ Serial.println(analogRead(0)); delay(100);}`, {loops:1, analog:{A0:777}});
+// Part 4: sound and motion
+function tn(name, src, opts) {
+  const c = S.compile(src);
+  if (!c.ok) { console.log(name, "COMPILE ERR line", c.error.line, ":", c.error.msg); return; }
+  const r = S.runFast(c.prog, opts || {});
+  console.log(name, r.error ? "ERR " + r.error.line + " " + r.error.msg : "", r.warnings.join(","), "notes=" + JSON.stringify(r.notes(8)).slice(0, 120), "servo=" + JSON.stringify(r.servoEvents).slice(0, 120));
+}
+tn("tone", `void setup(){} void loop(){ tone(8, 440); delay(200); noTone(8); delay(300); tone(8, 880, 100); delay(500);}`, {loops:1});
+tn("toneLow", `void setup(){ tone(8, 10); } void loop(){}`);
+tn("servo", `#include <Servo.h>\nServo s;\nvoid setup(){ s.attach(9); } void loop(){ s.write(0); delay(500); s.write(180); delay(500); }`, {loops:1});
+tn("servoNoInclude", `Servo s;\nvoid setup(){ s.attach(9); } void loop(){}`);
+tn("servoTypo", `#include <Servo.h>\nServo myServo;\nvoid setup(){ myservo.attach(9); } void loop(){}`);
+tn("servoNoAttach", `#include <Servo.h>\nServo s;\nvoid setup(){ s.write(9); } void loop(){}`);
+tn("servoRange", `#include <Servo.h>\nServo s;\nvoid setup(){ s.attach(9); s.write(200);} void loop(){}`);

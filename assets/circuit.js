@@ -7,7 +7,11 @@
        bb:  { x: 330, y: 50, cols: 30 },            // breadboard position
        parts: [ { type: "res", from: "3c", to: "7c", ohm: 220, label: "R1" },
                 { type: "led", anode: "7e", cathode: "8e", color: "#E2412E", label: "LED1" },
-                { type: "button", a: "4e", b: "6e", label: "S1" } ],   // button across the gap: legs in a/b columns, rows e and f
+                { type: "button", a: "4e", b: "6e", label: "S1" },     // button across the gap: legs in a/b columns, rows e and f
+                { type: "buzzer", plus: "10e", minus: "12e", label: "BZ1" },
+                { type: "servo", col: 20, row: "c", at: [480, 60] },   // 3-pin plug in columns 20-22 (GND, +5V, signal); body at [x, y] from the breadboard corner
+                { type: "l293d", col: 8 },                              // chip across the gap, notch on the right: pins 8…1 in row e (cols 8…15), pins 9…16 in row f
+                { type: "motor", a: "13c", b: "10d", at: [480, 80] } ], // two leads into holes; body to the right of the breadboard
        wires: [ { from: "D9", to: "3a", color: "#D9621E", lane: 1, n: 1 },  // n = number badge
                 { from: "8a", to: "T-8", color: "#1B2A41", n: 2 },
                 { from: "GND", to: "T-28", color: "#1B2A41", lane: 0, n: 3 } ]
@@ -200,6 +204,60 @@
       el("circle", { cx: (tl[0] + br[0]) / 2, cy: (tl[1] + br[1]) / 2, r: Math.min(br[0] - tl[0], br[1] - tl[1]) / 2 - 1, fill: "#1B2A41" }, g);
       [ca2 + "e", cb + "e", ca2 + "f", cb + "f"].forEach(function (n) { var q = H(n); el("circle", { cx: q[0], cy: q[1], r: 2.8, fill: "#8C99AB" }, g); });
       if (p.label) el("text", { x: br[0] + 10, y: (tl[1] + br[1]) / 2 + 3, "font-size": 8, "font-weight": 700, fill: "#1B2A41", "paint-order": "stroke", stroke: "#F4F1EA", "stroke-width": 3 }, g, p.label);
+    } else if (p.type === "buzzer") {
+      var bp = H(p.plus), bm = H(p.minus), bx = (bp[0] + bm[0]) / 2, bup = p.up !== false ? -1 : 1, bcy = bp[1] + bup * 18;
+      el("path", { d: "M" + bp[0] + " " + bp[1] + " L" + (bx - 4) + " " + bcy, stroke: "#8C99AB", "stroke-width": 2.5 }, g);
+      el("path", { d: "M" + bm[0] + " " + bm[1] + " L" + (bx + 4) + " " + bcy, stroke: "#8C99AB", "stroke-width": 2.5 }, g);
+      el("circle", { cx: bx, cy: bcy, r: 13, fill: "#1B2A41", stroke: "#000", "stroke-width": 1.5 }, g);
+      el("circle", { cx: bx, cy: bcy, r: 3.5, fill: "#3B4656" }, g);
+      el("text", { x: bx - 7, y: bcy - 3, "font-size": 8, "font-weight": 800, fill: "#fff", "text-anchor": "middle" }, g, "+");
+      [bp, bm].forEach(function (q) { el("circle", { cx: q[0], cy: q[1], r: 2.8, fill: "#8C99AB" }, g); });
+      el("text", { x: bp[0] - 4, y: bp[1] + bup * -6 + 3, "font-size": 9, "font-weight": 800, fill: "#C62F2F", "text-anchor": "end", "paint-order": "stroke", stroke: "#F4F1EA", "stroke-width": 3 }, g, "+");
+      if (p.label) el("text", { x: bx + 17, y: bcy + 3, "font-size": 8, "font-weight": 700, fill: "#1B2A41", "paint-order": "stroke", stroke: "#F4F1EA", "stroke-width": 3 }, g, p.label);
+    } else if (p.type === "servo") {
+      /* 3-pin plug in one row (brown GND, red +5V, orange signal), ribbon cable to the servo body */
+      var sc = p.col, sr = p.row || "c", h0 = H(sc + sr), h2 = H((sc + 2) + sr), sb = [ox + p.at[0], oy + p.at[1]];
+      var SC = ["#7A4B1C", "#C62F2F", "#E8792B"];
+      var down = sb[1] + 30 > h0[1];
+      SC.forEach(function (c, i) {
+        var y1 = h0[1] - 5 + i * 5, y2 = sb[1] + 30 + i * 5, xb = sb[0] - 10 - (down ? i : 2 - i) * 5;
+        el("path", { d: "M" + h2[0] + " " + y1 + " H" + xb + " V" + y2 + " H" + sb[0], stroke: c, "stroke-width": 3, fill: "none" }, g);
+      });
+      el("rect", { x: h0[0] - 6, y: h0[1] - 9, width: h2[0] - h0[0] + 18, height: 18, rx: 2, fill: "#1B2A41" }, g);
+      [0, 1, 2].forEach(function (i) { var q = H((sc + i) + sr); el("circle", { cx: q[0], cy: q[1], r: 2.8, fill: "#8C99AB" }, g); });
+      el("rect", { x: sb[0], y: sb[1], width: 70, height: 84, rx: 4, fill: "#2563C9", stroke: "#1B2A41", "stroke-width": 1.5 }, g);
+      el("rect", { x: sb[0] - 8, y: sb[1] + 14, width: 86, height: 8, rx: 2, fill: "#2563C9", stroke: "#1B2A41", "stroke-width": 1.5 }, g);
+      el("circle", { cx: sb[0] + 35, cy: sb[1] + 52, r: 11, fill: "#F4F1EA", stroke: "#1B2A41", "stroke-width": 1.5 }, g);
+      el("path", { d: "M" + (sb[0] + 31) + " " + (sb[1] + 52) + " L" + (sb[0] + 33) + " " + (sb[1] + 20) + " a2 2 0 0 1 4 0 L" + (sb[0] + 39) + " " + (sb[1] + 52) + " Z", fill: "#F4F1EA", stroke: "#1B2A41", "stroke-width": 1.5 }, g);
+      el("circle", { cx: sb[0] + 35, cy: sb[1] + 52, r: 3.5, fill: "#8C99AB" }, g);
+      el("text", { x: sb[0] + 35, y: sb[1] + 78, "font-size": 8, "font-weight": 700, fill: "#fff", "text-anchor": "middle" }, g, p.label || "SERVO");
+      ["GND", "5V", "SIG"].forEach(function (t, i) { var q = H((sc + i) + sr); el("text", { x: q[0], y: q[1] + 18, "font-size": 6.5, "font-weight": 700, fill: "#5C4A2A", "text-anchor": "middle", "paint-order": "stroke", stroke: "#F4F1EA", "stroke-width": 3 }, g, t); });
+    } else if (p.type === "l293d") {
+      /* motor driver chip across the gap, notch on the RIGHT: pin 1 top right; pins 1…8 along row e (right to left), 9…16 along row f (left to right) */
+      var c0 = p.col, e0 = H(c0 + "e"), f7 = H((c0 + 7) + "f");
+      el("rect", { x: e0[0] - 7, y: e0[1] - 4, width: f7[0] - e0[0] + 14, height: f7[1] - e0[1] + 8, rx: 2, fill: "#1B2A41" }, g);
+      el("path", { d: "M" + (f7[0] + 7) + " " + ((e0[1] + f7[1]) / 2 - 6) + " a6 6 0 0 0 0 12", fill: "#3B4656" }, g);
+      el("circle", { cx: f7[0] - 1, cy: e0[1] + 6, r: 2, fill: "#8C99AB" }, g);
+      el("text", { x: (e0[0] + f7[0]) / 2, y: (e0[1] + f7[1]) / 2 + 3.5, "font-size": 9, "font-weight": 700, fill: "#B8C2CF", "text-anchor": "middle", "letter-spacing": 1 }, g, p.label || "L293D");
+      for (var k2 = 0; k2 < 8; k2++) {
+        var qe = H((c0 + k2) + "e"), qf = H((c0 + k2) + "f");
+        el("rect", { x: qe[0] - 2.5, y: qe[1] - 7, width: 5, height: 5, fill: "#B8C2CF" }, g);
+        el("rect", { x: qf[0] - 2.5, y: qf[1] + 2, width: 5, height: 5, fill: "#B8C2CF" }, g);
+        el("text", { x: qe[0], y: qe[1] + 6, "font-size": 5.5, fill: "#B8C2CF", "text-anchor": "middle" }, g, String(8 - k2));
+        el("text", { x: qf[0], y: qf[1] - 1, "font-size": 5.5, fill: "#B8C2CF", "text-anchor": "middle" }, g, String(9 + k2));
+      }
+    } else if (p.type === "motor") {
+      var mb = [ox + p.at[0], oy + p.at[1]], MC = ["#C62F2F", "#1B2A41"];
+      [p.a, p.b].forEach(function (hn, i) {
+        var q = H(hn), sy = mb[1] + 20 + i * 14;
+        el("path", { d: "M" + mb[0] + " " + sy + " H" + (mb[0] - 14 - i * 8) + " V" + q[1] + " H" + q[0], stroke: MC[i], "stroke-width": 2.5, fill: "none" }, g);
+        el("circle", { cx: q[0], cy: q[1], r: 2.8, fill: "#8C99AB" }, g);
+      });
+      el("rect", { x: mb[0], y: mb[1], width: 56, height: 54, rx: 10, fill: "#C5CCD6", stroke: "#1B2A41", "stroke-width": 1.5 }, g);
+      el("rect", { x: mb[0] + 56, y: mb[1] + 21, width: 14, height: 12, fill: "#AEB6C2", stroke: "#1B2A41", "stroke-width": 1.2 }, g);
+      el("rect", { x: mb[0] + 70, y: mb[1] + 25, width: 10, height: 4, fill: "#8C99AB" }, g);
+      el("text", { x: mb[0] + 28, y: mb[1] + 31, "font-size": 11, "font-weight": 800, fill: "#1B2A41", "text-anchor": "middle" }, g, "M");
+      if (p.label) el("text", { x: mb[0] + 28, y: mb[1] + 68, "font-size": 8, "font-weight": 700, fill: "#1B2A41", "text-anchor": "middle" }, g, p.label);
     }
   }
 

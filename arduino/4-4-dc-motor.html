@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>DC Motor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .hb-lab { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: center; }
+  .hb-lab input[type=range] { width: 100%; accent-color: var(--amp); }
+  .kv { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+  .kv b { color: var(--amp); }
+  .hb-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  table.truth td, table.truth th { text-align: center; }
+  table.truth tr.on td { background: #FFF1E6; font-weight: 700; }
+  @media (max-width: 760px) { .hb-lab { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 4</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 4.4</span>
+      <h1>DC motor</h1>
+      <p>A <mark>DC motor</mark> spins round and round, like a fan. It needs more power than a pin can give, so a <mark>motor driver chip</mark> switches the power for you. Then you choose the direction and the speed.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="260" fill="#fff"/>
+        <rect x="20" y="20" width="100" height="220" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="140" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">~10</text><text x="114" y="84">9</text><text x="114" y="114">8</text><text x="114" y="174">5V</text><text x="114" y="224">GND</text></g>
+        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H220"/><path d="M120 80 H220"/><path d="M120 110 H220"/><path d="M120 170 H220"/><path d="M120 220 H220"/><path d="M330 90 H400 V94"/><path d="M330 150 H400 V146"/></g>
+        <rect x="220" y="30" width="110" height="205" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="10" fill="#1B2A41"><text x="226" y="54">1 EN</text><text x="226" y="84">2 IN1</text><text x="226" y="114">7 IN2</text><text x="226" y="174">8,16 VCC</text><text x="226" y="224">4,5 GND</text>
+          <text x="324" y="94" text-anchor="end">OUT1 3</text><text x="324" y="154" text-anchor="end">OUT2 6</text></g>
+        <text x="275" y="134" font-size="13" font-weight="800" fill="#1B2A41" text-anchor="middle">L293D</text>
+        <circle cx="400" cy="120" r="26" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <text x="400" y="127" font-size="18" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
+        <text x="434" y="124" font-size="11" fill="#4A5A72">motor</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build the motor circuit</a></li>
+      <li><a href="#direction">2. Forward and backward</a></li>
+      <li><a href="#speed">3. Control the speed</a></li>
+      <li><a href="#functions">4. Motor functions</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>1 small DC motor</b><span>With a fan blade if you have one. In Tinkercad: "DC Motor".</span></div>
+      <div><b>1 motor driver L293D</b><span>A chip with 16 legs. In Tinkercad: "H-bridge Motor Driver".</span></div>
+      <div><b>Breadboard + about 12 wires</b><span>The TMP36 from <a href="3-3-temperature-sensor.html">Lesson 3.3</a> for the test project.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>DC motor</strong> – a motor that spins when current flows through it. Swap the two wires and it spins the other way</li>
+      <li><strong>Current</strong> – how much electricity flows. A pin gives about 20 mA; a small motor needs 100–250 mA</li>
+      <li><strong>Motor driver</strong> – a chip that switches big current for the motor, controlled by small signals from the pins</li>
+      <li><strong>H-bridge</strong> – four switches around the motor. Closing two of them sends current one way or the other</li>
+      <li><strong>EN (enable)</strong> – the "on" input of the driver. PWM on EN controls the speed</li>
+      <li><strong>IN1 / IN2</strong> – the direction inputs of the driver</li>
+    </ul>
+    <div class="note warn"><strong>Never connect a motor straight to a pin</strong><p>The motor pulls far more current than a pin can give, and when it stops it sends back voltage spikes. Both can break the board. Always use a driver like the L293D (it has protection diodes inside).</p></div>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build the motor circuit</h2>
+    <p class="lead">The L293D sits <mark>across the middle gap</mark> with its half-moon notch on the right. Three pins control it: <b>pin 10 → EN</b> (speed), <b>pin 9 → IN1</b> and <b>pin 8 → IN2</b> (direction). The motor connects to OUT1 and OUT2.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:620px">
+      <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 10 to L293D pin 1 EN, pin 9 to pin 2 IN1, pin 8 to pin 7 IN2, 5V to pins 8 and 16, GND to pins 4 and 5; L293D pins 3 and 6 to the motor">
+        <rect width="480" height="260" fill="#fff"/>
+        <rect x="20" y="20" width="100" height="220" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="140" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">~10</text><text x="114" y="84">9</text><text x="114" y="114">8</text><text x="114" y="174">5V</text><text x="114" y="224">GND</text></g>
+        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H220"/><path d="M120 80 H220"/><path d="M120 110 H220"/><path d="M120 170 H220"/><path d="M120 220 H220"/><path d="M330 90 H400 V94"/><path d="M330 150 H400 V146"/></g>
+        <rect x="220" y="30" width="110" height="205" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="10" fill="#1B2A41"><text x="226" y="54">1 EN</text><text x="226" y="84">2 IN1</text><text x="226" y="114">7 IN2</text><text x="226" y="174">8,16 VCC</text><text x="226" y="224">4,5 GND</text>
+          <text x="324" y="94" text-anchor="end">OUT1 3</text><text x="324" y="154" text-anchor="end">OUT2 6</text></g>
+        <text x="275" y="134" font-size="13" font-weight="800" fill="#1B2A41" text-anchor="middle">L293D</text>
+        <circle cx="400" cy="120" r="26" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <text x="400" y="127" font-size="18" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
+        <text x="434" y="124" font-size="11" fill="#4A5A72">motor</text>
+      </svg>
+      <figcaption>Schematic. The numbers are the leg numbers of the L293D. Pin 16 powers the chip, pin 8 powers the motor.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring44" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: L293D across the gap in columns 8 to 15, notch on the right; pin 10 to 15a, pin 9 to 14a, pin 8 to 9a; 8a to the top plus rail; 11a to the top minus rail; 11j to the bottom minus rail; 15j to the bottom plus rail; motor wires in 13c and 10d; the top and bottom rails joined at the left end; board GND and 5V to the bottom rails"></svg>
+      <figcaption>Wiring diagram. The chip's leg 1 is top right (next to the notch); the small numbers on the chip are its leg numbers. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins44" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pins 10, 9 and 8 on the top header; 5V and GND on the bottom header"></svg>
+      <figcaption>Pin map: pins 10, 9, 8 on the <b>top</b> row; 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
+      <tr><td>1</td><td>purple</td><td>board pin 10</td><td>column 15, row a (chip leg 1, EN)</td></tr>
+      <tr><td>2</td><td>blue</td><td>board pin 9</td><td>column 14, row a (chip leg 2, IN1)</td></tr>
+      <tr><td>3</td><td>green</td><td>board pin 8</td><td>column 9, row a (chip leg 7, IN2)</td></tr>
+      <tr><td>4</td><td>red</td><td>column 8, row a (chip leg 8, motor power)</td><td>top + rail</td></tr>
+      <tr><td>5</td><td>black</td><td>column 11, row a (chip leg 5, GND)</td><td>top − rail</td></tr>
+      <tr><td>6</td><td>black</td><td>column 11, row j (chip leg 12, GND)</td><td>bottom − rail</td></tr>
+      <tr><td>7</td><td>red</td><td>column 15, row j (chip leg 16, chip power)</td><td>bottom + rail</td></tr>
+      <tr><td>8, 9</td><td>black, red</td><td>top − rail, top + rail (left end)</td><td>bottom − rail, bottom + rail</td></tr>
+      <tr><td>10, 11</td><td>black, red</td><td>board GND, board 5V</td><td>bottom − rail, bottom + rail</td></tr>
+      <tr><td>motor</td><td>red, black</td><td>motor wires</td><td>column 13, row c (leg 3) and column 10, row d (leg 6)</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>Power for the motor</strong><p>A small kit motor can run from the board's 5V for these tests. For a bigger motor, connect chip leg 8 to a battery pack instead (battery − to GND), so the board does not restart.</p></div>
+    <h3>In Tinkercad</h3>
+    <ol class="steps">
+      <li>Search <b>H-bridge Motor Driver</b> and put it across the middle gap. Hover over its legs to see the names (Enable 1&amp;2, Input 1, Output 1 …).</li>
+      <li>Search <b>DC Motor</b>, place it next to the breadboard and wire its two ends to Output 1 and Output 2.</li>
+      <li>Wire the rest like the table, start the simulation, and watch the motor's speed (rpm) on the motor.</li>
+    </ol>
+<pre data-hl>
+// Lesson 4.4 - motor forward at full speed
+const int enPin = 10;   // EN: on/off and speed (a ~ pin)
+const int in1 = 9;      // IN1: direction
+const int in2 = 8;      // IN2: direction
+
+void setup() {
+  pinMode(enPin, OUTPUT);
+  pinMode(in1, OUTPUT);
+  pinMode(in2, OUTPUT);
+  digitalWrite(in1, HIGH);    // IN1 HIGH + IN2 LOW = forward
+  digitalWrite(in2, LOW);
+  digitalWrite(enPin, HIGH);  // switch the driver on
+}
+
+void loop() {
+}
+</pre>
+    <div id="turn-spin"></div>
+  </section>
+
+  <section class="part" id="direction">
+    <span class="part-num">Part 2</span>
+    <h2>Forward and backward</h2>
+    <p class="lead">Inside the L293D is an <mark>H-bridge</mark>. IN1 and IN2 decide which way the current flows through the motor, and so which way it spins.</p>
+    <div class="lab">
+      <h3>Try it: set IN1, IN2 and EN</h3>
+      <div class="hb-lab">
+        <svg class="diagram" viewBox="0 0 200 200" role="img" aria-label="The motor with a fan">
+          <rect width="200" height="200" fill="#fff"/>
+          <circle cx="100" cy="100" r="80" fill="#E9EDF2" stroke="#1B2A41" stroke-width="3"/>
+          <g id="hbFan"><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2"/><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2" transform="rotate(120 100 100)"/><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2" transform="rotate(240 100 100)"/></g>
+          <circle cx="100" cy="100" r="12" fill="#1B2A41"/>
+        </svg>
+        <div>
+          <div class="hb-row seg" role="group" aria-label="IN1"><button type="button" data-in="1" data-v="1" aria-pressed="true">IN1 HIGH</button><button type="button" data-in="1" data-v="0" aria-pressed="false">IN1 LOW</button></div>
+          <div class="hb-row seg" role="group" aria-label="IN2"><button type="button" data-in="2" data-v="1" aria-pressed="false">IN2 HIGH</button><button type="button" data-in="2" data-v="0" aria-pressed="true">IN2 LOW</button></div>
+          <label for="hbEn"><b>EN (analogWrite 0–255):</b></label>
+          <input type="range" id="hbEn" min="0" max="255" value="255">
+          <div class="kv" id="hbOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll"><table class="truth"><thead><tr><th>IN1</th><th>IN2</th><th>Motor (EN on)</th></tr></thead><tbody id="hbTable">
+      <tr data-k="10"><td>HIGH</td><td>LOW</td><td>forward ↻</td></tr>
+      <tr data-k="01"><td>LOW</td><td>HIGH</td><td>backward ↺</td></tr>
+      <tr data-k="00"><td>LOW</td><td>LOW</td><td>stop</td></tr>
+      <tr data-k="11"><td>HIGH</td><td>HIGH</td><td>stop (brake)</td></tr>
+    </tbody></table></div>
+    <p>EN LOW (or <code>analogWrite(enPin, 0)</code>) also stops the motor, whatever IN1 and IN2 are.</p>
+    <div id="turn-direction"></div>
+  </section>
+
+  <section class="part" id="speed">
+    <span class="part-num">Part 3</span>
+    <h2>Control the speed</h2>
+    <p class="lead">EN is on a <mark>~ pin</mark>, so you can use <code>analogWrite</code> like for dimming an LED in <a href="2-3-dimming-with-pwm.html">Lesson 2.3</a>: 0 = stopped, 255 = full speed.</p>
+<pre data-hl>
+digitalWrite(in1, HIGH);    // forward
+digitalWrite(in2, LOW);
+analogWrite(enPin, 128);    // about half speed
+</pre>
+    <div class="note"><strong>Slow speeds</strong><p>A real motor needs a push to start. Below about 60–80 it may only hum and not turn. That is normal: start at a higher speed, or use 100 and up.</p></div>
+    <div id="turn-speed"></div>
+  </section>
+
+  <section class="part" id="functions">
+    <span class="part-num">Part 4</span>
+    <h2>Motor functions</h2>
+    <p class="lead">Three lines for every move is a lot. Put them in <mark>your own functions</mark>: then <code>forward(200);</code> is all you write.</p>
+<pre data-hl>
+void forward(int speed) {
+  digitalWrite(in1, HIGH);
+  digitalWrite(in2, LOW);
+  analogWrite(enPin, speed);
+}
+
+void stopMotor() {
+  analogWrite(enPin, 0);
+}
+</pre>
+    <div id="turn-functions"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: smart fan</h2>
+    <p class="lead">A fan that switches itself on when it gets warm. Add the <mark>TMP36</mark> from Lesson 3.3 on <b>A0</b> (bottom half, columns 3–5).</p>
+    <figure class="wide">
+      <svg id="wiring44b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the motor circuit, plus the TMP36 in 3h, 4h and 5h with 3j to the plus rail, 5j to the minus rail and A0 to 4j"></svg>
+      <figcaption>Wiring for the test project: the motor circuit from Part 1, plus the TMP36 (flat side to the front) on A0. Pin map: pins 10, 9, 8 → L293D; A0 → TMP36 middle leg; 5V and GND → rails.</figcaption>
+    </figure>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-4"></span></p>
+    <ul class="checklist" data-key="arduino-4-4">
+      <li><label><input type="checkbox"><span><span class="q">The motor does not turn at all.</span><span class="fix">Check EN (pin 10 → leg 1) is HIGH, and that legs 8 and 16 get 5V and legs 4/5 and 12 go to GND. Both rails must be joined (wires 8 and 9).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">It turns the wrong way.</span><span class="fix">Swap IN1 and IN2 in the code, or swap the two motor wires.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">It hums but does not turn.</span><span class="fix">The speed is too low. Use 100 or more in <code>analogWrite</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The board restarts when the motor starts.</span><span class="fix">The motor takes too much current from USB. Power leg 8 from a battery pack (battery − to GND).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The speed does not change.</span><span class="fix">EN must be on a ~ pin (10) and you must use <code>analogWrite</code>, not <code>digitalWrite</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The chip gets hot.</span><span class="fix">Unplug at once and check it is not the wrong way round (notch on the right, leg 1 top right).</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. Why can't you connect a motor straight to a pin?</summary><div class="answer">It needs much more current than a pin can give, and it sends back voltage spikes. Use a motor driver.</div></details>
+    <details><summary>2. IN1 = LOW and IN2 = HIGH. What does the motor do?</summary><div class="answer">It spins backward (if EN is on).</div></details>
+    <details><summary>3. How do you make the motor spin at half speed?</summary><div class="answer"><code>analogWrite(enPin, 128);</code> (EN on a ~ pin).</div></details>
+    <details><summary>4. Name two ways to stop the motor.</summary><div class="answer">EN LOW (analogWrite 0), or IN1 and IN2 the same (both LOW or both HIGH).</div></details>
+    <details><summary>5. Which leg of the L293D is leg 1?</summary><div class="answer">The leg next to the notch. In our wiring the notch is on the right, so leg 1 is top right.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td>Pin 10 → leg 1 (EN)</td><td><code>analogWrite(enPin, 0…255)</code> = speed</td></tr>
+        <tr><td>Pin 9 → leg 2, pin 8 → leg 7</td><td>IN1, IN2 = direction</td></tr>
+        <tr><td>IN1 HIGH, IN2 LOW</td><td>forward</td></tr>
+        <tr><td>IN1 LOW, IN2 HIGH</td><td>backward</td></tr>
+        <tr><td>EN 0, or IN1 = IN2</td><td>stop</td></tr>
+        <tr><td>Legs 3 and 6</td><td>the motor</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="4-3-servo-motor.html"><small>&larr; Previous lesson</small>4.3 Servo motor</a>
+    <a class="next" href="index.html"><small>Part 4 done! &rarr;</small>Back to the Arduino course</a>
+  </nav>
+  <footer>Arduino · Part 4 · Lesson 4.4</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MOT = [ { type: "l293d", col: 8 }, { type: "motor", a: "13c", b: "10d", at: [384, 60], label: "M1 motor" } ];
+  var MW = [ { from: "D10", to: "15a", color: "#7A4BC2", lane: 2, n: 1, badge: [420, 22] }, { from: "D9", to: "14a", color: "#2563C9", lane: 1, n: 2, badge: [480, 31] }, { from: "D8", to: "9a", color: "#1E8C5A", lane: 0, n: 3 },
+             { from: "8a", to: "T+8", color: "#C62F2F", n: 4, badge: [440, 93] }, { from: "11a", to: "T-11", color: "#1B2A41", n: 5 }, { from: "11j", to: "B-11", color: "#1B2A41", n: 6 }, { from: "15j", to: "B+15", color: "#C62F2F", n: 7 },
+             { from: "T-1", to: "B-1", color: "#1B2A41", n: 8, badge: [356, 196] }, { from: "T+2", to: "B+2", color: "#C62F2F", n: 9, badge: [370, 166] } ];
+  Circuit.wiring(document.getElementById("wiring44"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: MOT,
+    wires: MW.concat([ { from: "GND2", to: "B-17", color: "#1B2A41", lane: 0, n: 10, badge: [300, 316] }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 1, n: 11, badge: [460, 325] } ]) });
+  Circuit.pinmap(document.getElementById("pins44"), { y: 80, pins: [ { pin: "D10", text: "L293D leg 1 (EN)", color: "#7A4BC2" }, { pin: "D9", text: "L293D leg 2 (IN1)", color: "#2563C9" }, { pin: "D8", text: "L293D leg 7 (IN2)", color: "#1E8C5A" },
+    { pin: "5V", text: "+ rails → legs 8, 16", color: "#C62F2F" }, { pin: "GND2", text: "− rails → legs 5, 12", color: "#1B2A41" } ] });
+  Circuit.wiring(document.getElementById("wiring44b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
+    parts: MOT.concat([ { type: "tmp36", legs: ["3h", "4h", "5h"], label: "TMP36", pins: ["+", "out", "−"] } ]),
+    wires: MW.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }).concat([ { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
+      { from: "A0", to: "4j", color: "#7A4BC2", lane: 0 }, { from: "GND2", to: "B-17", color: "#1B2A41", lane: 1 }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 2 } ]) });
+
+  /* H-bridge lab */
+  var st = { 1: 1, 2: 0 }, en = document.getElementById("hbEn"), fan = document.getElementById("hbFan"), ang = 0, vel = 0, last = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function upd() {
+    var e = +en.value, dir = st[1] === st[2] ? 0 : st[1] ? 1 : -1;
+    vel = dir * e / 255;
+    document.querySelectorAll("#hbTable tr").forEach(function (tr) { tr.classList.toggle("on", tr.getAttribute("data-k") === "" + st[1] + st[2]); });
+    var txt = !dir ? (st[1] ? "stop (brake)" : "stop") : !e ? "stop (EN is 0)" : (dir > 0 ? "forward ↻" : "backward ↺") + ", speed " + Math.round(e / 2.55) + "%";
+    document.getElementById("hbOut").innerHTML = "digitalWrite(in1, " + (st[1] ? "HIGH" : "LOW") + ");<br>digitalWrite(in2, " + (st[2] ? "HIGH" : "LOW") + ");<br>analogWrite(enPin, " + e + ");<br>→ <b>" + txt + "</b>";
+  }
+  document.querySelectorAll(".hb-row button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-in");
+      st[k] = +b.getAttribute("data-v");
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      upd();
+    });
+  });
+  en.addEventListener("input", upd); upd();
+  function spin(ts) {
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts;
+    if (!reduce && vel) { ang = (ang + vel * 720 * dt) % 360; fan.setAttribute("transform", "rotate(" + ang.toFixed(1) + " 100 100)"); }
+    requestAnimationFrame(spin);
+  }
+  requestAnimationFrame(spin);
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var h = TaskKit.h;
+  var MOTOR = { type: "motor", en: 10, in1: 9, in2: 8, label: "motor" };
+  var PINS = "const int enPin = 10;\nconst int in1 = 9;\nconst int in2 = 8;\n\n";
+  var SETUP = "  pinMode(enPin, OUTPUT);\n  pinMode(in1, OUTPUT);\n  pinMode(in2, OUTPUT);\n";
+  /* the motor at time t: { dir: 1 forward, -1 backward, 0 stopped, speed: 0…255 } */
+  function motorAt(r, t) {
+    var e = r.levelAt(10, t), a = r.levelAt(9, t) > 0, b = r.levelAt(8, t) > 0, dir = a === b || !e ? 0 : a ? 1 : -1;
+    return { dir: dir, speed: dir ? e : 0 };
+  }
+  function show(m) { return !m.dir ? "stopped" : (m.dir > 0 ? "forward" : "backward") + " at " + m.speed; }
+  function outputs(r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || "Add pinMode(…, OUTPUT) for enPin, in1 and in2."; }
+
+  TaskKit.mount(document.getElementById("turn-spin"), {
+    id: "arduino-4-4-turn-spin", kind: "turn",
+    title: "Spin backward",
+    html: "<p>Change the example so the motor spins <b>backward</b> at full speed. Print <code>Backward</code> once.</p>",
+    parts: [MOTOR],
+    example: "Backward", exampleTitle: "Your Serial Monitor should show:", exampleNote: "And the motor spins backward ↺ at full speed.",
+    starter: PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  digitalWrite(enPin, HIGH);\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 3 },
+    hints: ["Backward = IN1 LOW and IN2 HIGH.", "Serial.println(\"Backward\");"],
+    checks: [
+      { label: "Prints <code>Backward</code> once", test: h.outIs("Backward") },
+      { label: "The motor spins backward at full speed", test: function (r) { var m = motorAt(r, r.time); return m.dir === -1 && m.speed === 255 || "The motor is " + show(m) + "."; } },
+      { label: "Pins 8, 9, 10 are outputs", test: outputs }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-direction"), {
+    id: "arduino-4-4-turn-direction", kind: "turn",
+    title: "Forward, stop, backward, stop",
+    html: "<p>With EN always on: <b>forward 2 s</b>, <b>stop 1 s</b>, <b>backward 2 s</b>, <b>stop 1 s</b>, again and again. Print the word each time it changes.</p>",
+    parts: [MOTOR],
+    example: "Forward\nStop\nBackward\nStop", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    starter: PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(enPin, HIGH);\n}\n\nvoid loop() {\n  Serial.println(\"Forward\");\n  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  delay(2000);\n\n}\n",
+    run: { loops: 1 },
+    hints: ["Stop: digitalWrite(in1, LOW); digitalWrite(in2, LOW);", "Backward: in1 LOW, in2 HIGH."],
+    checks: [
+      { label: "Prints Forward, Stop, Backward, Stop", test: h.outIs("Forward\nStop\nBackward\nStop") },
+      { label: "Forward for 2 s", test: function (r) { return motorAt(r, 100).dir === 1 && motorAt(r, 1900).dir === 1 || "At 1 s the motor is " + show(motorAt(r, 1000)) + "."; } },
+      { label: "Stops for 1 s", test: function (r) { return motorAt(r, 2100).dir === 0 && motorAt(r, 2900).dir === 0 || "Between 2 s and 3 s the motor is " + show(motorAt(r, 2500)) + "."; } },
+      { label: "Backward for 2 s, then stops for 1 s", test: function (r) { return motorAt(r, 3100).dir === -1 && motorAt(r, 4900).dir === -1 && motorAt(r, 5500).dir === 0 && r.time >= 5990 || "At 4 s: " + show(motorAt(r, 4000)) + ", at 5.5 s: " + show(motorAt(r, 5500)) + "."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-speed"), {
+    id: "arduino-4-4-turn-speed", kind: "turn",
+    title: "Gearbox",
+    html: "<p>Forward, with four speeds: <b>0, 100, 180, 255</b>, 1 second each. Print <code>Speed: 100</code> and so on each time.</p>",
+    parts: [MOTOR],
+    example: "Speed: 0\nSpeed: 100\nSpeed: 180\nSpeed: 255", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    starter: PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 1 },
+    hints: ["analogWrite(enPin, 100); Serial.println(\"Speed: 100\"); delay(1000);", "Do the same for 0, 180 and 255."],
+    checks: [
+      { label: "Prints Speed: 0, 100, 180, 255", test: h.outIs("Speed: 0\nSpeed: 100\nSpeed: 180\nSpeed: 255") },
+      { label: "The speed is 0, 100, 180, 255, 1 s each", test: function (r) { var s = [500, 1500, 2500, 3500].map(function (t) { return motorAt(r, t).speed; }); return s.join() === "0,100,180,255" && r.time >= 3990 || "Speeds at 0.5, 1.5, 2.5, 3.5 s: " + s.join(", "); } },
+      { label: "Spins forward and uses <code>analogWrite</code>", test: function (r) { return (r.calls.analogWrite || 0) >= 4 && motorAt(r, 2500).dir === 1 || "Use analogWrite(enPin, …) for each speed, with in1 HIGH and in2 LOW."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-functions"), {
+    id: "arduino-4-4-turn-functions", kind: "turn",
+    title: "Three functions",
+    html: "<p>Write <code>forward(int speed)</code>, <code>backward(int speed)</code> and <code>stopMotor()</code>. Then in <code>loop()</code>: forward at 200 for 1.5 s, stop for 0.5 s, backward at 120 for 1.5 s, stop for 0.5 s.</p>",
+    parts: [MOTOR],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: forward fast, pause, backward slower, pause …",
+    starter: PINS + "void forward(int speed) {\n  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  analogWrite(enPin, speed);\n}\n\nvoid stopMotor() {\n  analogWrite(enPin, 0);\n}\n\nvoid setup() {\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 1 },
+    hints: ["backward is like forward, but in1 LOW and in2 HIGH.", "forward(200); delay(1500); stopMotor(); delay(500); backward(120); delay(1500); stopMotor(); delay(500);"],
+    checks: [
+      { label: "Has <code>forward</code>, <code>backward</code> and <code>stopMotor</code>", test: function (r) { var miss = ["forward", "backward", "stopMotor"].filter(function (f) { return r.funcs.indexOf(f) < 0; }); return !miss.length || "Missing: " + miss.join(", "); } },
+      { label: "Forward at 200 for 1.5 s, then stop", test: function (r) { var a = motorAt(r, 750), b = motorAt(r, 1750); return a.dir === 1 && a.speed === 200 && b.dir === 0 || "At 0.75 s: " + show(a) + "; at 1.75 s: " + show(b) + "."; } },
+      { label: "Backward at 120 for 1.5 s, then stop", test: function (r) { var a = motorAt(r, 2750), b = motorAt(r, 3750); return a.dir === -1 && a.speed === 120 && b.dir === 0 && r.time >= 3990 || "At 2.75 s: " + show(a) + "; at 3.75 s: " + show(b) + "."; } },
+      { label: "<code>loop()</code> uses your functions", test: function (r) { return (r.calls.forward || 0) >= 1 && (r.calls.backward || 0) >= 1 && (r.calls.stopMotor || 0) >= 2 || "Call forward(200), backward(120) and stopMotor() in loop()."; } }
+    ]
+  });
+
+  var TEMPS = [[0, 143], [2000, 158], [4000, 174], [6000, 143]];   // about 19.9 °C, 27.2 °C, 35.0 °C, 19.9 °C
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-4-4-test", kind: "project",
+    title: "Smart fan",
+    html: "<p>Every 500 ms, read the TMP36 on A0 and turn it into °C (like Lesson 3.3: <code>volts = value * 5.0 / 1023</code>, <code>tempC = (volts - 0.5) * 100</code>). The fan always spins <b>forward</b>:</p>" +
+      "<div class=\"scroll\"><table><thead><tr><th>Temperature</th><th>Fan (EN)</th><th>Print</th></tr></thead><tbody>" +
+      "<tr><td>below 25 °C</td><td>off (0)</td><td><code>Temp: 19.89 C, fan off</code></td></tr>" +
+      "<tr><td>25 °C to below 30 °C</td><td>half (128)</td><td><code>Temp: 27.22 C, fan half</code></td></tr>" +
+      "<tr><td>30 °C or more</td><td>full (255)</td><td><code>Temp: 35.04 C, fan full</code></td></tr></tbody></table></div>",
+    parts: [{ type: "sensor", pin: 14, kind: "temp", label: "temperature", start: 20 }, MOTOR],
+    example: "Temp: 19.89 C, fan off\n...\nTemp: 27.22 C, fan half\n...\nTemp: 35.04 C, fan full\n...\nTemp: 19.89 C, fan off", exampleTitle: "When the checker warms the sensor up and cools it down again, the Serial Monitor shows (one line every 500 ms):",
+    starter: "// Smart fan\n" + PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(in1, HIGH);   // always forward\n  digitalWrite(in2, LOW);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 3, analog: { A0: TEMPS }, untilMs: 8000 },
+    hints: ["int value = analogRead(A0); float volts = value * 5.0 / 1023; float tempC = (volts - 0.5) * 100;", "if (tempC < 25) { analogWrite(enPin, 0); … } else if (tempC < 30) { analogWrite(enPin, 128); … } else { analogWrite(enPin, 255); … }", "Serial.print(\"Temp: \"); Serial.print(tempC); Serial.print(\" C, fan \"); Serial.println(\"off\"); then delay(500);"],
+    checks: [
+      { label: "Prints the three kinds of line, like <code>Temp: 27.22 C, fan half</code>", test: function (r) { var need = ["Temp: 19.89 C, fan off", "Temp: 27.22 C, fan half", "Temp: 35.04 C, fan full"]; var miss = need.filter(function (s) { return !r.lines.some(function (l) { return l.trim() === s; }); }); return !miss.length || "Missing: " + miss[0] + ". Got: " + r.lines.slice(0, 2).join(" / ") + " …"; } },
+      { label: "One line every 500 ms", test: function (r) { return r.lines.length >= 15 && r.lines.length <= 17 || "There are " + r.lines.length + " lines in 8 seconds (should be about 16)."; } },
+      { label: "Cool (below 25 °C): fan off", test: function (r) { return motorAt(r, 1500).speed === 0 && motorAt(r, 7700).speed === 0 || "At 19.9 °C the fan is " + show(motorAt(r, 1500)) + " (later: " + show(motorAt(r, 7700)) + ")."; } },
+      { label: "Warm (25–30 °C): fan forward at half speed (128)", test: function (r) { var m = motorAt(r, 3700); return m.dir === 1 && m.speed === 128 || "At 27.2 °C the fan is " + show(m) + "."; } },
+      { label: "Hot (30 °C or more): fan forward at full speed (255)", test: function (r) { var m = motorAt(r, 5700); return m.dir === 1 && m.speed === 255 || "At 35.0 °C the fan is " + show(m) + "."; } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

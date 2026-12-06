@@ -2,6 +2,25 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-06
+
+### Added
+- **Arduino Part 4 "Sound and motion"**, four lessons, each with schematic, wiring diagram, pin map, wire table, Tinkercad steps,
+  a "Your turn" task per part and a test project:
+  4.1 Buzzer: beeps and alarms (frequency lab, tone/noTone, tone with a length, siren, parking sensor test project)
+  · 4.2 Play a tune (piano lab, notes as numbers, a note() function, tempo with one variable, doorbell test project)
+  · 4.3 Servo motor (angle and pulse lab, Servo library, slow sweeps, knob control, automatic gate test project)
+  · 4.4 DC motor (H-bridge lab, L293D motor driver, direction, speed with PWM, motor functions, smart fan test project).
+- Simulator: `tone()` / `noTone()` (with or without a length; tone does not wait, like the real board), Servo objects
+  (`#include <Servo.h>`, `Servo myServo;`, attach / write / read / detach, beginner error messages). Checks can use
+  `toneAt`, `notes`, `servoAt` and `servoEvents`.
+- Task boxes: buzzer part (shows the frequency and note, plays the sound with a 🔊 on/off button), servo part (arm moves to the angle)
+  and motor part (fan spins with the direction and speed from EN/IN1/IN2).
+- circuit.js: buzzer, servo (3-pin plug + cable), L293D chip (leg numbers shown) and DC motor drawings.
+
+### Changed
+- Lesson 3.4 now links on to Lesson 4.1.
+
 ## 2026-11-30
 
 ### Added

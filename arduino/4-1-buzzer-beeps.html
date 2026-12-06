@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Buzzer: Beeps and Alarms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .hz-lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: center; }
+  .hz-lab input[type=range] { width: 100%; accent-color: var(--amp); }
+  .kv { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+  .kv b { color: var(--amp); }
+  .wait-lab .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .timeline { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .hz-lab { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 4</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 4.1</span>
+      <h1>Buzzer: beeps and alarms</h1>
+      <p>Your board can make <mark>sound</mark>. A buzzer on pin 8 and one command, <code>tone()</code>, give you beeps, alarms and a siren.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="230" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="124" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">8</text><text x="114" y="199">GND</text></g>
+        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H260 V95"/><path d="M260 145 V195 H120"/></g>
+        <path d="M260 95 V145" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M260 95 A25 25 0 0 1 260 145 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M296 106 q8 14 0 28"/><path d="M306 98 q13 22 0 44"/><path d="M316 90 q18 30 0 60"/></g>
+        <text x="248" y="92" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
+        <text x="336" y="116" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
+        <text x="336" y="132" font-size="11" fill="#4A5A72">buzzer</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build the buzzer circuit</a></li>
+      <li><a href="#pitch">2. High and low sounds</a></li>
+      <li><a href="#length">3. Beeps with a length</a></li>
+      <li><a href="#siren">4. A siren with a for loop</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>1 buzzer</b><span>A small black cylinder with a + mark. In Tinkercad: "Piezo".</span></div>
+      <div><b>Breadboard + 3 jumper wires</b><span>A knob from <a href="3-1-turn-a-knob.html">Lesson 3.1</a> for the test project.</span></div>
+      <div><b>Your ears</b><span>On this page, the task boxes play the sound too. Use the 🔊 button to switch it off.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Sound</strong> – air that shakes (vibrates) very fast. Your ear feels the shaking</li>
+      <li><strong>Frequency</strong> – how many times something shakes in one second</li>
+      <li><strong>Hertz (Hz)</strong> – the unit of frequency. 440 Hz = 440 shakes per second</li>
+      <li><strong>Buzzer</strong> – a small part that clicks a thin metal disc to make sound</li>
+      <li><strong>Pitch</strong> – how high or low a sound is. High frequency = high pitch</li>
+      <li><strong>tone()</strong> – makes a sound of a frequency on a pin. <code>noTone()</code> stops it</li>
+    </ul>
+    <div class="note"><strong>Two kinds of buzzer</strong><p>An <b>active</b> buzzer beeps by itself when it gets 5V: it has only one sound. A <b>passive</b> buzzer needs <code>tone()</code> and can play any pitch. In this lesson we use a <b>passive</b> buzzer (Tinkercad's "Piezo" is passive). If your kit has two buzzers, take the one <b>without</b> a sticker on top and with a green board under it.</p></div>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build the buzzer circuit</h2>
+    <p class="lead">The buzzer has two legs. The <mark>long leg (+)</mark> goes to pin 8, the short leg goes to GND. That is the whole circuit.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:560px">
+      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 8 to the plus leg of buzzer BZ1, the other leg to GND">
+        <rect width="440" height="230" fill="#fff"/>
+        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="70" y="124" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">8</text><text x="114" y="199">GND</text></g>
+        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H260 V95"/><path d="M260 145 V195 H120"/></g>
+        <path d="M260 95 V145" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M260 95 A25 25 0 0 1 260 145 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M296 106 q8 14 0 28"/><path d="M306 98 q13 22 0 44"/><path d="M316 90 q18 30 0 60"/></g>
+        <text x="248" y="92" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
+        <text x="336" y="116" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
+        <text x="336" y="132" font-size="11" fill="#4A5A72">buzzer</text>
+      </svg>
+      <figcaption>Schematic. The half circle is the buzzer; the curved lines show the sound going out. The + leg goes to pin 8.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring41" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: buzzer plus leg in 16e, other leg in 19e; pin 8 to 16a; 19a to the top minus rail; board GND to the top minus rail"></svg>
+      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins41" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 8 and GND on the top header"></svg>
+      <figcaption>Pin map: pin 8 and GND are on the <b>top</b> row of the board. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
+      <tr><td>1</td><td>orange</td><td>board pin 8</td><td>column 16, row a (buzzer + leg)</td></tr>
+      <tr><td>2</td><td>black</td><td>column 19, row a (buzzer short leg)</td><td>top − rail</td></tr>
+      <tr><td>3</td><td>black</td><td>board GND</td><td>top − rail</td></tr>
+    </tbody></table></div>
+    <h3>In Tinkercad</h3>
+    <ol class="steps">
+      <li>In <span class="ui">Components</span>, search for <b>Piezo</b> and drag it onto the breadboard.</li>
+      <li>Hover over its legs: the <b>Positive</b> leg goes to pin 8, the <b>Negative</b> leg to the − rail. Wire GND to the − rail.</li>
+      <li>Paste the code below in the <span class="ui">Code</span> panel (Text mode) and click <span class="ui">Start Simulation</span>. Turn your speakers on: Tinkercad plays the sound.</li>
+    </ol>
+<pre data-hl>
+// Lesson 4.1 - first beep
+const int buzzer = 8;
+
+void setup() {
+}
+
+void loop() {
+  tone(buzzer, 440);    // start a sound: 440 shakes per second
+  delay(500);           // let it sound for half a second
+  noTone(buzzer);       // stop the sound
+  delay(500);           // half a second of silence
+}
+</pre>
+    <div class="note"><strong>No pinMode needed</strong><p><code>tone()</code> sets the pin up by itself. It keeps the sound going until <code>noTone()</code>, while your code goes on with the next line.</p></div>
+    <div id="turn-beep"></div>
+  </section>
+
+  <section class="part" id="pitch">
+    <span class="part-num">Part 2</span>
+    <h2>High and low sounds</h2>
+    <p class="lead">The number in <code>tone(buzzer, 440)</code> is the <mark>frequency</mark>: how many times per second the buzzer disc shakes. A bigger number gives a higher sound.</p>
+    <div class="lab">
+      <h3>Try it: change the frequency</h3>
+      <div class="hz-lab">
+        <svg class="diagram" viewBox="0 0 360 150" role="img" aria-label="The sound wave: more waves in the same time means a higher sound">
+          <rect width="360" height="150" fill="#fff"/>
+          <line x1="10" y1="70" x2="350" y2="70" stroke="#D3DFEC" stroke-width="1.5"/>
+          <path id="hzWave" d="" fill="none" stroke="#D9621E" stroke-width="3"/>
+          <text x="10" y="140" font-size="11" fill="#4A5A72">0 ms</text><text x="350" y="140" font-size="11" fill="#4A5A72" text-anchor="end">10 ms</text>
+        </svg>
+        <div>
+          <label for="hzSel"><b>Frequency:</b></label>
+          <input type="range" id="hzSel" min="100" max="2000" step="10" value="440">
+          <div class="kv" id="hzOut" aria-live="polite"></div>
+          <div class="lab-row" style="margin-top:10px"><button type="button" class="btn go" id="hzPlay">▶ Play 1 second</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="card"><h4>Low sounds</h4><p>100–300 Hz: a hum or a buzz. A big drum is even lower.</p></div>
+      <div class="card"><h4>High sounds</h4><p>1000–4000 Hz: a whistle or an alarm. Buzzers are loudest around 2000–4000 Hz.</p></div>
+    </div>
+<pre data-hl>
+tone(buzzer, 262);   // low
+delay(300);
+tone(buzzer, 523);   // twice the frequency: the same note, but higher
+delay(300);
+noTone(buzzer);
+</pre>
+    <div id="turn-pitch"></div>
+  </section>
+
+  <section class="part" id="length">
+    <span class="part-num">Part 3</span>
+    <h2>Beeps with a length</h2>
+    <p class="lead"><code>tone(buzzer, 880, 100)</code> has a third number: <mark>how long</mark> the sound plays, in milliseconds. It stops by itself, so you do not need <code>noTone()</code>.</p>
+    <p>But careful: <code>tone()</code> <b>does not wait</b>. The board starts the sound and goes straight to the next line. If the next line is another <code>tone()</code>, the first sound is cut off at once. So add a <code>delay()</code> after it.</p>
+    <div class="lab wait-lab">
+      <h3>Try it: with and without delay</h3>
+      <div class="row seg" role="group" aria-label="Choose the code">
+        <button type="button" aria-pressed="true" data-v="with">With delay(200)</button>
+        <button type="button" aria-pressed="false" data-v="without">Without delay</button>
+      </div>
+      <pre class="kv" id="waitCode" style="white-space:pre-wrap"></pre>
+      <svg class="timeline" viewBox="0 0 600 90" role="img" aria-label="Timeline of the sound" id="waitTl"></svg>
+      <p id="waitTxt" aria-live="polite"></p>
+    </div>
+<pre data-hl>
+tone(buzzer, 880, 100);   // beep for 100 ms (the code goes on at once)
+delay(200);               // wait: 100 ms of beep + 100 ms of silence
+tone(buzzer, 880, 100);   // second beep
+delay(800);
+</pre>
+    <div id="turn-length"></div>
+  </section>
+
+  <section class="part" id="siren">
+    <span class="part-num">Part 4</span>
+    <h2>A siren with a for loop</h2>
+    <p class="lead">A siren is a sound that <mark>slides up and down</mark>. Use a <code>for</code> loop to change the frequency a little bit every few milliseconds.</p>
+<pre data-hl>
+// up: 400 Hz to 1200 Hz
+for (int f = 400; f <= 1200; f = f + 20) {
+  tone(buzzer, f);
+  delay(10);
+}
+// down: 1200 Hz to 400 Hz
+for (int f = 1200; f >= 400; f = f - 20) {
+  tone(buzzer, f);
+  delay(10);
+}
+</pre>
+    <p>Each loop has 41 steps of 10 ms, so one slide takes about 0.4 seconds. Make the <code>delay</code> bigger for a slower siren.</p>
+    <div id="turn-siren"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: parking sensor</h2>
+    <p class="lead">Cars beep faster when you get close to a wall. Here the <mark>knob on A0</mark> pretends to be the distance to the wall, from 0 cm to 100 cm.</p>
+    <figure class="wide">
+      <svg id="wiring41b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the buzzer in the top half on pin 8, and the knob from Lesson 3.1 in the bottom half on A0"></svg>
+      <figcaption>Wiring for the test project: buzzer on pin 8 (top half) and the knob on A0 (bottom half). Pin map: pin 8 → buzzer +; A0 → knob middle leg; 5V and GND → rails.</figcaption>
+    </figure>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-1"></span></p>
+    <ul class="checklist" data-key="arduino-4-1">
+      <li><label><input type="checkbox"><span><span class="q">No sound at all.</span><span class="fix">Check the + leg goes to pin 8 and the other leg to GND. In Tinkercad, turn on your computer's sound.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">It only clicks, or plays one sound whatever I write.</span><span class="fix">You may have an <b>active</b> buzzer (with a sticker). Use the passive one, or Tinkercad's Piezo.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The sound never stops.</span><span class="fix"><code>tone(pin, f)</code> with two numbers plays until <code>noTone(pin)</code>. Add <code>noTone</code>, or use a third number for the length.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">I hear only the last beep.</span><span class="fix"><code>tone()</code> does not wait. Put a <code>delay()</code> after each tone.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The sound is very quiet.</span><span class="fix">Try a higher frequency (2000–3000 Hz). Small buzzers are quiet at low frequencies.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">LEDs on pin 3 or 11 stop dimming while a sound plays.</span><span class="fix">That is normal: <code>tone()</code> uses the same timer. Use other ~ pins (5, 6, 9, 10) for LEDs.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. What does 440 Hz mean?</summary><div class="answer">The buzzer shakes 440 times every second.</div></details>
+    <details><summary>2. Which sound is higher: 300 Hz or 1500 Hz?</summary><div class="answer">1500 Hz. A bigger frequency is a higher sound.</div></details>
+    <details><summary>3. How do you stop <code>tone(8, 500);</code>?</summary><div class="answer"><code>noTone(8);</code></div></details>
+    <details><summary>4. Why do you need <code>delay()</code> after <code>tone(8, 880, 100);</code>?</summary><div class="answer">tone() does not wait. Without delay, the next tone starts at once and cuts the first one off.</div></details>
+    <details><summary>5. Which leg of the buzzer goes to the pin?</summary><div class="answer">The long leg, marked +.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>tone(pin, f)</code></td><td>Sound of f Hz until noTone</td></tr>
+        <tr><td><code>tone(pin, f, ms)</code></td><td>Sound for ms milliseconds (does not wait!)</td></tr>
+        <tr><td><code>noTone(pin)</code></td><td>Stop the sound</td></tr>
+        <tr><td>Bigger f</td><td>Higher sound</td></tr>
+        <tr><td>Buzzer wiring</td><td>+ leg → pin 8, other leg → GND</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="3-4-make-readings-useful.html"><small>&larr; Previous lesson</small>3.4 Make readings useful</a>
+    <a class="next" href="4-2-play-a-tune.html"><small>Next lesson &rarr;</small>4.2 Play a tune</a>
+  </nav>
+  <footer>Arduino · Part 4 · Lesson 4.1</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var BZ = [ { type: "buzzer", plus: "16e", minus: "19e", label: "BZ1 buzzer" } ];
+  Circuit.wiring(document.getElementById("wiring41"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: BZ,
+    wires: [ { from: "D8", to: "16a", color: "#D9621E", lane: 0, n: 1 }, { from: "19a", to: "T-19", color: "#1B2A41", n: 2 }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1, n: 3 } ] });
+  Circuit.pinmap(document.getElementById("pins41"), { y: 120, pins: [ { pin: "GND", text: "− rail → buzzer short leg", color: "#1B2A41" }, { pin: "D8", text: "buzzer + leg", color: "#D9621E" } ] });
+  var KNOB = [ { type: "pot", legs: ["3h", "4h", "5h"], label: "R1 10k knob", pins: ["5V", "A0", "GND"] } ];
+  Circuit.wiring(document.getElementById("wiring41b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: BZ.concat(KNOB),
+    wires: [ { from: "D8", to: "16a", color: "#D9621E", lane: 0 }, { from: "19a", to: "T-19", color: "#1B2A41" }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1 },
+             { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
+             { from: "A0", to: "4j", color: "#7A4BC2", lane: 0 }, { from: "GND2", to: "B-11", color: "#1B2A41", lane: 1 }, { from: "5V", to: "B+25", color: "#C62F2F", lane: 2 } ] });
+
+  /* sound for the labs */
+  var actx = null;
+  function play(f, ms) {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      var g = actx.createGain(), o = actx.createOscillator(), t = actx.currentTime;
+      g.gain.value = 0.04; o.type = "square"; o.frequency.value = f;
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + ms / 1000);
+    } catch (e) { /* no sound in this browser */ }
+  }
+  /* frequency lab */
+  var sel = document.getElementById("hzSel");
+  function upd() {
+    var f = +sel.value, cycles = f / 100, d = "";
+    for (var x = 0; x <= 340; x += 1) { var y = 70 - 45 * Math.sin(2 * Math.PI * cycles * x / 340); d += (x ? " L" : "M") + (10 + x) + " " + y.toFixed(1); }
+    document.getElementById("hzWave").setAttribute("d", d);
+    document.getElementById("hzOut").innerHTML = "tone(buzzer, <b>" + f + "</b>);<br>" + Math.round(cycles) + " waves in 10 ms<br>" + (f < 300 ? "A low hum." : f < 900 ? "A middle sound." : "A high sound.");
+  }
+  sel.addEventListener("input", upd); upd();
+  document.getElementById("hzPlay").addEventListener("click", function () { play(+sel.value, 1000); });
+  /* with / without delay */
+  var CODE = { with: "tone(buzzer, 880, 100);\ndelay(200);\ntone(buzzer, 880, 100);\ndelay(800);",
+               without: "tone(buzzer, 880, 100);\ntone(buzzer, 880, 100);\ndelay(800);" };
+  var NS = "http://www.w3.org/2000/svg";
+  function tl(v) {
+    var svg = document.getElementById("waitTl");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    function r(a) { var e = document.createElementNS(NS, a.t); Object.keys(a).forEach(function (k) { if (k !== "t" && k !== "txt") e.setAttribute(k, a[k]); }); if (a.txt) e.textContent = a.txt; svg.appendChild(e); }
+    r({ t: "rect", x: 0, y: 0, width: 600, height: 90, fill: "#fff" });
+    r({ t: "line", x1: 20, y1: 60, x2: 580, y2: 60, stroke: "#8C99AB", "stroke-width": 2 });
+    for (var ms = 0; ms <= 1000; ms += 200) r({ t: "text", x: 20 + ms * 0.56, y: 82, "font-size": 11, fill: "#4A5A72", "text-anchor": "middle", txt: ms + " ms" });
+    var beeps = v === "with" ? [0, 200] : [0];
+    beeps.forEach(function (b) { r({ t: "rect", x: 20 + b * 0.56, y: 24, width: 56, height: 34, rx: 4, fill: "#D9621E" }); r({ t: "text", x: 48 + b * 0.56, y: 46, "font-size": 11, fill: "#fff", "text-anchor": "middle", "font-weight": 700, txt: "beep" }); });
+    document.getElementById("waitCode").textContent = CODE[v];
+    document.getElementById("waitTxt").innerHTML = v === "with" ? "<b>Two beeps.</b> The delay gives the first beep time to play." : "<b>Only one beep!</b> The second tone() starts at the same moment and replaces the first one.";
+    var t0 = 0; beeps.forEach(function (b) { setTimeout(function () { play(880, 100); }, b); t0 = b; });
+  }
+  document.querySelectorAll(".wait-lab .seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".wait-lab .seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      tl(b.getAttribute("data-v"));
+    });
+  });
+  tl("with");
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var h = TaskKit.h;
+  var BUZ = { type: "buzzer", pin: 8, label: "buzzer" };
+  function near(a, b, tol) { return Math.abs(a - b) <= (tol || 2); }
+  function list(n) { return n.slice(0, 8).map(function (x) { return x.f + " Hz for " + Math.round(x.len) + " ms"; }).join(", ") || "no sound"; }
+
+  TaskKit.mount(document.getElementById("turn-beep"), {
+    id: "arduino-4-1-turn-beep", kind: "turn",
+    title: "One beep every second",
+    html: "<p>Every second: a beep of <b>1000 Hz</b> for <b>200 ms</b>, then 800 ms of silence. Print <code>Beep</code> each time. Use <code>tone</code> and <code>noTone</code>.</p>",
+    parts: [BUZ],
+    example: "Beep\nBeep\nBeep", exampleTitle: "Your Serial Monitor should show (one line every second):",
+    exampleNote: "And the buzzer: 1000 Hz for 200 ms, silent for 800 ms, again and again.",
+    starter: "const int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 3 },
+    hints: ["Serial.println(\"Beep\"); tone(buzzer, 1000);", "delay(200); noTone(buzzer); delay(800);"],
+    checks: [
+      { label: "Prints <code>Beep</code> once per loop", test: function (r) { return r.lines.length >= 3 && r.lines.every(function (l) { return l.trim() === "Beep"; }) || "Got: " + r.lines.slice(0, 4).join(" / "); } },
+      { label: "Each beep is 1000 Hz for 200 ms", test: function (r) { var n = r.notes(8); return n.length >= 3 && n.every(function (x) { return x.f === 1000 && near(x.len, 200, 3); }) || "Your sounds: " + list(n); } },
+      { label: "A new beep starts every second", test: function (r) { var n = r.notes(8); return n.length >= 3 && near(n[1].t - n[0].t, 1000, 3) && near(n[2].t - n[1].t, 1000, 3) || "The beeps should start 1000 ms apart (200 + 800)."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-pitch"), {
+    id: "arduino-4-1-turn-pitch", kind: "turn",
+    title: "Up the stairs",
+    html: "<p>Play four sounds, each for <b>300 ms</b>, going up: <b>262, 330, 392, 523 Hz</b>. Print each frequency when it starts. Then be silent for 1 second.</p>",
+    parts: [BUZ],
+    example: "262\n330\n392\n523", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    starter: "const int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(262);\n  tone(buzzer, 262);\n  delay(300);\n\n}\n",
+    run: { loops: 1 },
+    hints: ["Copy the three lines for 262 and change the number: 330, then 392, then 523.", "At the end: noTone(buzzer); delay(1000);"],
+    checks: [
+      { label: "Prints 262, 330, 392, 523", test: h.outIs("262\n330\n392\n523") },
+      { label: "Plays 262, 330, 392, 523 Hz, 300 ms each", test: function (r) { var n = r.notes(8), F = [262, 330, 392, 523]; return n.length === 4 && n.every(function (x, i) { return x.f === F[i] && near(x.len, 300, 3); }) || "Your sounds: " + list(n); } },
+      { label: "Then 1 second of silence", test: function (r) { return r.toneAt(8, 1250) === 0 && r.toneAt(8, 2150) === 0 && r.time >= 2190 || "After the 4th sound, stop it with noTone(buzzer) and wait 1000 ms."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-length"), {
+    id: "arduino-4-1-turn-length", kind: "turn",
+    title: "Beep-beep",
+    html: "<p>Make a doorbell-like <b>beep-beep</b>: two beeps of <b>880 Hz, 100 ms</b> each, starting 200 ms apart, then wait so the next beep-beep starts 1 second later. Use <code>tone</code> with <b>three</b> numbers (no noTone).</p>",
+    parts: [BUZ],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the buzzer goes beep-beep, pause, beep-beep, pause …",
+    exampleNote: "Time line: beep at 0 ms, beep at 200 ms, beep at 1000 ms, beep at 1200 ms, …",
+    starter: "const int buzzer = 8;\n\nvoid setup() {\n}\n\nvoid loop() {\n  tone(buzzer, 880, 100);\n\n}\n",
+    run: { loops: 2 },
+    hints: ["After the first tone(...): delay(200);", "Second tone(buzzer, 880, 100); then delay(800);"],
+    checks: [
+      { label: "Uses <code>tone(buzzer, 880, 100)</code> with three numbers", test: function (r) { return /tone\s*\([^,()]+,\s*880\s*,\s*100\s*\)/.test(r.nostr) || "Write tone(buzzer, 880, 100);"; } },
+      { label: "Two beeps of 100 ms, 200 ms apart", test: function (r) { var n = r.notes(8); return n.length >= 2 && n[0].f === 880 && near(n[0].len, 100) && near(n[1].t - n[0].t, 200) && near(n[1].len, 100) || "Your sounds: " + list(n) + ". Is a delay(200) missing between the beeps?"; } },
+      { label: "The next beep-beep starts after 1 second", test: function (r) { var n = r.notes(8); return n.length >= 4 && near(n[2].t - n[0].t, 1000, 3) && near(n[3].t - n[2].t, 200) || "Wait 800 ms after the second beep."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-siren"), {
+    id: "arduino-4-1-turn-siren", kind: "turn",
+    title: "Police siren",
+    html: "<p>Make the sound slide <b>up from 400 Hz to 1200 Hz</b> and <b>back down to 400 Hz</b>, in steps of 20 Hz, with <code>delay(10)</code> per step. Use two <code>for</code> loops.</p>",
+    parts: [BUZ],
+    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: wooo-iiii-wooo-iiii …",
+    exampleNote: "400, 420, 440 … 1200, then 1200, 1180 … 400, then again.",
+    starter: "const int buzzer = 8;\n\nvoid setup() {\n}\n\nvoid loop() {\n  // up\n\n  // down\n\n}\n",
+    run: { loops: 1 },
+    hints: ["for (int f = 400; f <= 1200; f = f + 20) { tone(buzzer, f); delay(10); }", "The second loop starts at 1200 and uses f >= 400 and f = f - 20."],
+    checks: [
+      { label: "Slides up from 400 to 1200 Hz in steps of 20", test: function (r) { var f = r.notes(8).map(function (x) { return x.f; }), top = f.indexOf(1200); return f[0] === 400 && top >= 40 && f.slice(0, top + 1).every(function (x, i) { return x === 400 + i * 20; }) || "Your first frequencies: " + f.slice(0, 6).join(", ") + " …"; } },
+      { label: "Then slides back down to 400 Hz", test: function (r) { var f = r.notes(8).map(function (x) { return x.f; }), top = f.indexOf(1200); var down = f.slice(top + 1); if (down[0] === 1200) down = down.slice(1); return top > 0 && down.length >= 39 && down[down.length - 1] === 400 && down.every(function (x, i) { return i === 0 || x < down[i - 1]; }) || "After 1200 Hz the sound should go down step by step to 400 Hz."; } },
+      { label: "About 10 ms per step", test: function (r) { var n = r.notes(8); return n.length > 5 && near(n[3].t - n[2].t, 10, 1) || "Use delay(10) inside each loop."; } },
+      { label: "Uses <code>for</code> loops", test: h.codeHas(/\bfor\s*\(/) }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-4-1-test", kind: "project",
+    title: "Parking sensor",
+    html: "<p>The knob on A0 is the distance to the wall: <code>int distance = map(analogRead(A0), 0, 1023, 0, 100);</code> (0 to 100 cm). Each loop:</p>" +
+      "<ul><li>Print it like <code>Distance: 50 cm</code>.</li>" +
+      "<li>If the distance is <b>less than 10</b>: a non-stop sound of 1000 Hz (<code>tone(buzzer, 1000);</code>) and <code>delay(100);</code>.</li>" +
+      "<li>Else: a short beep <code>tone(buzzer, 1000, 50);</code> and wait <code>50 + distance * 10</code> ms. Far away = slow beeps, close = fast beeps.</li></ul>",
+    parts: [{ type: "sensor", pin: 14, kind: "pot", label: "knob = distance" }, BUZ],
+    example: "Distance: 100 cm\nDistance: 100 cm\nDistance: 50 cm\nDistance: 50 cm\n...\nDistance: 4 cm\nDistance: 4 cm", exampleTitle: "When the checker moves the knob from 100 cm to 50 cm to 4 cm, the Serial Monitor shows:",
+    exampleNote: "At 100 cm the beeps are 1050 ms apart, at 50 cm 550 ms, and at 4 cm the sound does not stop.",
+    starter: "// Parking sensor\nconst int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n}\n",
+    run: { loops: 3, analog: { A0: [[0, 1023], [3000, 512], [6000, 45]] }, untilMs: 8000 },
+    hints: ["int distance = map(analogRead(A0), 0, 1023, 0, 100);", "Serial.print(\"Distance: \"); Serial.print(distance); Serial.println(\" cm\");", "if (distance < 10) { tone(buzzer, 1000); delay(100); } else { tone(buzzer, 1000, 50); delay(50 + distance * 10); }"],
+    checks: [
+      { label: "Prints <code>Distance: 100 cm</code>, later <code>Distance: 50 cm</code> and <code>Distance: 4 cm</code>", test: function (r) { return ["Distance: 100 cm", "Distance: 50 cm", "Distance: 4 cm"].every(function (s) { return r.lines.some(function (l) { return l.trim() === s; }); }) || "Got: " + r.lines.slice(0, 3).join(" / ") + " …"; } },
+      { label: "Far (100 cm): beeps of 50 ms, 1050 ms apart", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t < 2900; }); return n.length >= 2 && n.every(function (x) { return x.f === 1000 && near(x.len, 50, 2); }) && near(n[1].t - n[0].t, 1050, 3) || "Between 0 and 3 s: " + list(n); } },
+      { label: "Middle (50 cm): beeps 550 ms apart", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t > 3200 && x.t < 5900; }); return n.length >= 3 && near(n[1].t - n[0].t, 550, 3) && near(n[2].t - n[1].t, 550, 3) || "Between 3 and 6 s the beeps should be 550 ms apart (50 + 50 × 10)."; } },
+      { label: "Very close (4 cm): the sound does not stop", test: function (r) { return [6600, 6800, 7100, 7480, 7900].every(function (t) { return r.toneAt(8, t) === 1000; }) || "Below 10 cm use tone(buzzer, 1000); with two numbers, so it keeps sounding."; } },
+      { label: "Uses <code>map</code> and an <code>if</code> / <code>else</code>", test: function (r) { return (r.calls.map || 0) >= 1 && /\bif\s*\(/.test(r.nostr) && /\belse\b/.test(r.nostr); } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>
