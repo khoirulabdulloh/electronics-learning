@@ -238,7 +238,7 @@ for (int i = 0; i &lt; 4; i++) {
     <h2>Test project: code lock</h2>
     <p class="lead">A door that opens only with the code <mark>1234</mark>. The servo on <b>pin 10</b> is the bolt: 0° = locked, 90° = open.</p>
     <figure class="wide">
-      <svg id="wiring54b" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the keypad as in Part 1, plus the servo plug in 17c to 19c; D10 to 19a; 17a to the top minus rail; 18a to the top plus rail; rails joined at the left; board GND and 5V to the bottom rails"></svg>
+      <svg id="wiring54b" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the keypad as in Part 1, plus the servo plug in 19c to 21c; D10 to 21a; 19a to the top minus rail; 20a to the top plus rail; rails joined at the left; board GND and 5V to the bottom rails"></svg>
       <figcaption>Wiring for the code lock: the keypad (bottom half) and the servo (top half, signal to D10). Board GND and 5V go to the rails. On a phone, swipe sideways.</figcaption>
     </figure>
     <div id="test-project"></div>
@@ -281,7 +281,7 @@ for (int i = 0; i &lt; 4; i++) {
 
   <nav class="pager" aria-label="Next and previous lessons">
     <a href="5-3-joystick.html"><small>&larr; Previous lesson</small>5.3 Joystick</a>
-    <a class="next" href="index.html"><small>Part 5 done! &rarr;</small>Back to the Arduino course</a>
+    <a class="next" href="6-1-reaction-game.html"><small>Next lesson &rarr;</small>6.1 Reaction game</a>
   </nav>
   <footer>Arduino · Part 5 · Lesson 5.4</footer>
 </div>
@@ -295,9 +295,9 @@ for (int i = 0; i &lt; 4; i++) {
   var KW = COL.map(function (c, i) { return { from: "D" + (i + 2), to: (8 + i) + "f", color: c, lane: i }; });
   Circuit.wiring(document.getElementById("wiring54"), { uno: { x: 20, y: 110 }, bb: { x: 330, y: 100, cols: 22 }, parts: [KP], wires: KW });
   Circuit.wiring(document.getElementById("wiring54b"), { uno: { x: 20, y: 110 }, bb: { x: 330, y: 100, cols: 22 },
-    parts: [KP, { type: "servo", col: 17, row: "c", at: [380, -40] }],
-    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" } ].concat(KW, [ { from: "D10", to: "19a", color: "#E8792B", lane: 8 },
-      { from: "17a", to: "T-17", color: "#1B2A41" }, { from: "18a", to: "T+18", color: "#C62F2F" },
+    parts: [KP, { type: "servo", col: 19, row: "c", at: [380, -40] }],
+    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" } ].concat(KW, [ { from: "D10", to: "21a", color: "#E8792B", lane: 8 },
+      { from: "19a", to: "T-19", color: "#1B2A41" }, { from: "20a", to: "T+20", color: "#C62F2F" },
       { from: "GND2", to: "B-4", color: "#1B2A41", lane: 0 }, { from: "5V", to: "B+5", color: "#C62F2F", lane: 1 } ]) });
   var NM = ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"];
   Circuit.pinmap(document.getElementById("pins54"), { y: 130, pins: COL.map(function (c, i) { return { pin: "D" + (i + 2), text: "keypad " + NM[i], color: c }; }) });

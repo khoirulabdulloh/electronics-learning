@@ -2,6 +2,20 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-06 (Part 6)
+
+### Added
+- **Arduino Part 6 "Final projects"**, three project lessons that combine earlier parts, each with schematic, wiring diagram,
+  pin map, wire table, Tinkercad steps, a "Your turn" task per part and a test project:
+  6.1 Reaction game (reaction lab, random wait, millis() stopwatch, catching early presses, best time, game on the LCD)
+  · 6.2 Smart room monitor (room lab, TMP36 + LDR on the LCD, night light, heat alarm with two thresholds, min/max records)
+  · 6.3 Keypad safe (working safe lab, stars, modes, servo bolt, lock-out after three wrong codes, changing the code).
+- Simulator: `digitalRead()` and `millis()` take a tiny bit of time, so `while (digitalRead(2) == HIGH) { }` and
+  `while (millis() - t0 < wait) { }` waits end. Keypad presses during a `delay()` are lost, like on a real keypad.
+
+### Fixed
+- Lesson 5.4 test wiring: the servo plug moved to columns 19–21 (column 18 has no rail hole).
+
 ## 2026-12-06 (Part 5)
 
 ### Added

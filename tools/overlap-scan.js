@@ -35,7 +35,8 @@
     "arduino/2-5-switch-bouncing.html",
     "arduino/3-1-turn-a-knob.html", "arduino/3-2-light-sensor.html", "arduino/3-3-temperature-sensor.html", "arduino/3-4-make-readings-useful.html",
     "arduino/4-1-buzzer-beeps.html", "arduino/4-2-play-a-tune.html", "arduino/4-3-servo-motor.html", "arduino/4-4-dc-motor.html",
-    "arduino/5-1-lcd-screen.html", "arduino/5-2-seven-segment.html", "arduino/5-3-joystick.html", "arduino/5-4-keypad.html"
+    "arduino/5-1-lcd-screen.html", "arduino/5-2-seven-segment.html", "arduino/5-3-joystick.html", "arduino/5-4-keypad.html",
+    "arduino/6-1-reaction-game.html", "arduino/6-2-room-monitor.html", "arduino/6-3-keypad-safe.html"
   ];
   if (window.SCAN_ONLY) PAGES.splice(0, PAGES.length, ...PAGES.filter((p) => p.indexOf(window.SCAN_ONLY) >= 0));   // optional: scan only matching pages
   const WIDTHS = [900, 375];

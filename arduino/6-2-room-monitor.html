@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Smart Room Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .room-lab .ctrl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 420px; }
+  .room-lab label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+  .room-lab input[type=range] { width: 100%; }
+  .room-lab .out { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .room-lab .mini-lcd { display: inline-block; background: #8ED14F; border: 6px solid #1B2A41; border-radius: 6px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 1.05rem; white-space: pre; color: #1E2A12; letter-spacing: 1px; max-width: 100%; overflow-x: auto; }
+  .room-lab .nl { width: 48px; height: 48px; border-radius: 50%; border: 4px solid #1B2A41; background: #F4D03F; flex: none; }
+  .room-lab .bz { font-weight: 700; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--line); background: #fff; }
+  .room-lab .bz.on { border-color: #C62F2F; color: #C62F2F; }
+  .hyst { width: 100%; max-width: 520px; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 6</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 6.2</span>
+      <h1>Smart room monitor</h1>
+      <p>A box for your room that <mark>watches and reacts</mark>: it shows the temperature and the light on a screen, switches on a night light when it gets dark, and beeps when it gets too hot.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="320" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="296" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="140" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D9</text><text x="94" y="164">D8</text><text x="94" y="206">A0</text><text x="94" y="248">A1</text><text x="94" y="304">GND</text></g>
+        <g stroke-width="2.5" fill="none">
+          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
+          <path d="M100 118 H140 M180 118 H220" stroke="#D4A400"/><path d="M244 118 H330 V300" stroke="#1B2A41"/>
+          <path d="M100 160 H206" stroke="#D9621E"/><path d="M234 160 H290 V300" stroke="#1B2A41"/>
+          <path d="M100 202 H200" stroke="#7A4BC2"/><path d="M250 202 H280 V300" stroke="#1B2A41"/><path d="M225 190 V178" stroke="#C62F2F"/>
+          <path d="M100 244 H200 M240 244 H250" stroke="#00878F"/><path d="M150 244 V256" stroke="#00878F"/><path d="M150 284 V300" stroke="#1B2A41"/>
+          <path d="M100 300 H420 V96" stroke="#1B2A41"/>
+        </g>
+        <circle cx="150" cy="244" r="3.5" fill="#00878F"/>
+        <rect x="140" y="110" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="160" y="104" font-size="10" fill="#1B2A41" text-anchor="middle">220 Ω</text>
+        <path d="M222 108 V128 L242 118 Z" fill="#FBE79A" stroke="#1B2A41" stroke-width="2"/><path d="M243 108 V128" stroke="#1B2A41" stroke-width="2.5"/>
+        <g stroke="#D4A400" stroke-width="1.6" fill="#D4A400"><path d="M234 104 L242 94"/><path d="M242 94 l-1 5 l-4 -2 Z"/><path d="M242 106 L250 96"/><path d="M250 96 l-1 5 l-4 -2 Z"/></g>
+        <text x="270" y="112" font-size="10" fill="#1B2A41">night light</text>
+        <circle cx="220" cy="160" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="220" y="165" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="246" y="152" font-size="10" fill="#1B2A41">buzzer</text>
+        <rect x="200" y="190" width="50" height="24" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="225" y="206" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="middle">TMP36</text>
+        <text x="230" y="186" font-size="9" fill="#C62F2F">+5V</text>
+        <rect x="200" y="236" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <g stroke="#1B2A41" stroke-width="1.4" fill="#1B2A41"><path d="M206 222 L214 232"/><path d="M214 232 l-5 -1 l2 -4 Z"/><path d="M218 222 L226 232"/><path d="M226 232 l-5 -1 l2 -4 Z"/></g>
+        <text x="220" y="268" font-size="10" fill="#1B2A41" text-anchor="middle">LDR</text><text x="253" y="248" font-size="9" fill="#C62F2F">+5V</text>
+        <rect x="142" y="256" width="16" height="28" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="164" y="276" font-size="10" fill="#1B2A41">10 kΩ</text>
+        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
+        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">T: 23.5 C</text><text x="351" y="62">L: 57 %</text></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: two sensors, one screen</a></li>
+      <li><a href="#night">2. Night light</a></li>
+      <li><a href="#alarm">3. Heat alarm</a></li>
+      <li><a href="#record">4. Highest and lowest</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>Sensors you know</b><span>TMP36 (Lesson 3.3) and LDR with 10 kΩ (Lesson 3.2).</span></div>
+      <div><b>Outputs you know</b><span>Yellow or white LED + 220 Ω, buzzer (4.1), LCD with I2C board (5.1).</span></div>
+      <div><b>Breadboard + about 16 wires</b><span>Outputs in the top half, sensors in the bottom half.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Monitor</strong> – a device that keeps watching something and shows it</li>
+      <li><strong>Percent (%)</strong> – out of 100. <code>map(value, 0, 1023, 0, 100)</code> turns a reading into 0 … 100 %</li>
+      <li><strong>Hysteresis</strong> – two thresholds instead of one (Lesson 3.4): the alarm goes on at 30 °C but only off below 28 °C, so it does not flicker</li>
+      <li><strong>Record</strong> – the highest or lowest value seen so far</li>
+      <li><strong>Upside-down map</strong> – <code>map(light, 0, 100, 255, 0)</code>: the darker, the brighter the LED</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: two sensors, one screen</h2>
+    <p class="lead">Inputs at the bottom, outputs at the top. Every part is one you already used, so this is about <mark>making them work together</mark>.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D9 through 220 ohm to the night light LED; D8 to the buzzer; A0 to the TMP36 output; A1 to the point between the LDR (to 5V) and 10 kilo-ohm (to GND); SDA, SCL, 5V and GND to the LCD">
+        <rect width="460" height="320" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="296" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="140" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D9</text><text x="94" y="164">D8</text><text x="94" y="206">A0</text><text x="94" y="248">A1</text><text x="94" y="304">GND</text></g>
+        <g stroke-width="2.5" fill="none">
+          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
+          <path d="M100 118 H140 M180 118 H220" stroke="#D4A400"/><path d="M244 118 H330 V300" stroke="#1B2A41"/>
+          <path d="M100 160 H206" stroke="#D9621E"/><path d="M234 160 H290 V300" stroke="#1B2A41"/>
+          <path d="M100 202 H200" stroke="#7A4BC2"/><path d="M250 202 H280 V300" stroke="#1B2A41"/><path d="M225 190 V178" stroke="#C62F2F"/>
+          <path d="M100 244 H200 M240 244 H250" stroke="#00878F"/><path d="M150 244 V256" stroke="#00878F"/><path d="M150 284 V300" stroke="#1B2A41"/>
+          <path d="M100 300 H420 V96" stroke="#1B2A41"/>
+        </g>
+        <circle cx="150" cy="244" r="3.5" fill="#00878F"/>
+        <rect x="140" y="110" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="160" y="104" font-size="10" fill="#1B2A41" text-anchor="middle">220 Ω</text>
+        <path d="M222 108 V128 L242 118 Z" fill="#FBE79A" stroke="#1B2A41" stroke-width="2"/><path d="M243 108 V128" stroke="#1B2A41" stroke-width="2.5"/>
+        <g stroke="#D4A400" stroke-width="1.6" fill="#D4A400"><path d="M234 104 L242 94"/><path d="M242 94 l-1 5 l-4 -2 Z"/><path d="M242 106 L250 96"/><path d="M250 96 l-1 5 l-4 -2 Z"/></g>
+        <text x="270" y="112" font-size="10" fill="#1B2A41">night light</text>
+        <circle cx="220" cy="160" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="220" y="165" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="246" y="152" font-size="10" fill="#1B2A41">buzzer</text>
+        <rect x="200" y="190" width="50" height="24" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="225" y="206" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="middle">TMP36</text>
+        <text x="230" y="186" font-size="9" fill="#C62F2F">+5V</text>
+        <rect x="200" y="236" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <g stroke="#1B2A41" stroke-width="1.4" fill="#1B2A41"><path d="M206 222 L214 232"/><path d="M214 232 l-5 -1 l2 -4 Z"/><path d="M218 222 L226 232"/><path d="M226 232 l-5 -1 l2 -4 Z"/></g>
+        <text x="220" y="268" font-size="10" fill="#1B2A41" text-anchor="middle">LDR</text><text x="253" y="248" font-size="9" fill="#C62F2F">+5V</text>
+        <rect x="142" y="256" width="16" height="28" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="164" y="276" font-size="10" fill="#1B2A41">10 kΩ</text>
+        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
+        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">T: 23.5 C</text><text x="351" y="62">L: 57 %</text></g>
+      </svg>
+      <figcaption>Schematic. Two inputs (TMP36 on A0, LDR divider on A1) and three outputs (LED on D9, buzzer on D8, LCD on I2C). "+5V" means: connect to the 5V rail.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring62" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: top half: buzzer plus 3e, minus 5e, D8 to 3a, 5a to minus rail; D9 to 7a, 220 ohm 7c to 10c, LED long leg 10e, short leg 11e, 11a to minus rail; LCD in 14c to 17c. Bottom half: LDR 3i to 5i, 3j to plus rail, 10 kilo-ohm 5h to 8h, 8j to minus rail, A1 to 5j; TMP36 in 14h 15h 16h, 14j to plus rail, 16j to minus rail, A0 to 15j"></svg>
+      <figcaption>Wiring diagram. Top half: buzzer, night light LED, LCD. Bottom half: LDR with 10 kΩ, TMP36 (flat side to the front). On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins62" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL, SDA, D9, D8 on the top header; 5V, GND, A0, A1 on the bottom header"></svg>
+      <figcaption>Pin map: <b>SCL, SDA, 9, 8</b> on the top row; <b>5V, GND, A0, A1</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Board pin</th><th>Colour</th><th>To</th><th>Part</th></tr></thead><tbody>
+      <tr><td>8</td><td>orange</td><td>3a</td><td>buzzer + (− leg 5e, 5a → − rail)</td></tr>
+      <tr><td>9</td><td>yellow</td><td>7a</td><td>220 Ω (7c–10c) → LED long leg 10e, short leg 11e, 11a → − rail</td></tr>
+      <tr><td>SDA, SCL</td><td>blue, green</td><td>16a, 17a</td><td>LCD (GND 14a → − rail, VCC 15a → + rail)</td></tr>
+      <tr><td>A1</td><td>teal</td><td>5j</td><td>between LDR (3i–5i, 3j → + rail) and 10 kΩ (5h–8h, 8j → − rail)</td></tr>
+      <tr><td>A0</td><td>purple</td><td>15j</td><td>TMP36 middle leg (14j → + rail, 16j → − rail)</td></tr>
+      <tr><td>GND, 5V</td><td>black, red</td><td>bottom − rail, bottom + rail</td><td>power (the two wires on the left join top and bottom rails)</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>In Tinkercad</strong><p>Use <b>Temperature Sensor [TMP36]</b>, <b>Photoresistor</b> + 10 kΩ, a yellow LED + 220 Ω, a <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. Click the sensors while the simulation runs to change the temperature and the light.</p></div>
+<pre data-hl>
+// Lesson 6.2 - two readings on the screen
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+}
+
+void loop() {
+  float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;   // Lesson 3.3
+  int light = map(analogRead(A1), 0, 1023, 0, 100);          // 0 = dark, 100 = bright
+  lcd.clear();
+  lcd.print("Temp: ");
+  lcd.print(tempC, 1);
+  lcd.print(" C");
+  lcd.setCursor(0, 1);
+  lcd.print("Light: ");
+  lcd.print(light);
+  lcd.print(" %");
+  delay(500);
+}
+</pre>
+    <div id="turn-show"></div>
+  </section>
+
+  <section class="part" id="night">
+    <span class="part-num">Part 2</span>
+    <h2>Night light</h2>
+    <p class="lead">The darker the room, the brighter the LED. An <mark>upside-down map</mark> does it in one line: light 0 % gives 255, light 100 % gives 0.</p>
+    <div class="lab room-lab">
+      <h3>Try it: change the room</h3>
+      <div class="ctrl">
+        <label>Temperature: <span id="tVal">24 °C</span><input type="range" id="tIn" min="15" max="35" step="0.5" value="24"></label>
+        <label>Light: <span id="lVal">60 %</span><input type="range" id="lIn" min="0" max="100" value="60"></label>
+      </div>
+      <div class="out">
+        <div class="nl" id="nl" aria-hidden="true"></div>
+        <div class="mini-lcd" id="rLcd" aria-live="polite"></div>
+        <span class="bz" id="bz">buzzer: quiet</span>
+      </div>
+      <p id="rTxt"></p>
+    </div>
+<pre data-hl>
+int brightness = map(light, 0, 100, 255, 0);   // dark room = bright LED
+analogWrite(9, brightness);                     // pin 9 has PWM (~)
+</pre>
+    <div id="turn-night"></div>
+  </section>
+
+  <section class="part" id="alarm">
+    <span class="part-num">Part 3</span>
+    <h2>Heat alarm</h2>
+    <p class="lead">Too hot? Beep! With one threshold the alarm flickers on and off when the temperature sits near it. Use <mark>two thresholds</mark>: on at 30 °C, off below 28 °C.</p>
+    <figure>
+      <svg class="hyst" viewBox="0 0 520 180" role="img" aria-label="Graph: the temperature rises above 30, the alarm turns on; it falls to 29 and the alarm stays on; below 28 it turns off">
+        <rect width="520" height="180" fill="#fff"/>
+        <path d="M40 60 H500" stroke="#C62F2F" stroke-width="1.5" stroke-dasharray="5 4"/><text x="44" y="54" font-size="11" fill="#C62F2F">30 °C: alarm on</text>
+        <path d="M40 92 H500" stroke="#2563C9" stroke-width="1.5" stroke-dasharray="5 4"/><text x="44" y="108" font-size="11" fill="#2563C9">28 °C: alarm off</text>
+        <path d="M40 130 C120 125 150 40 200 40 S260 80 300 76 S360 70 380 110 S450 140 500 136" stroke="#1B2A41" stroke-width="3" fill="none"/>
+        <rect x="178" y="150" width="210" height="16" rx="4" fill="#FFD5D2"/><text x="283" y="162" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="middle">ALARM</text>
+        <text x="300" y="70" font-size="10" fill="#4A5A72" text-anchor="middle">29 °C: still on</text>
+      </svg>
+      <figcaption>The alarm turns on when the line crosses 30 °C and stays on until it falls below 28 °C.</figcaption>
+    </figure>
+<pre data-hl>
+bool alarm = false;                 // outside loop(): it must be remembered
+
+// ... in loop():
+if (tempC &gt;= 30) {
+  alarm = true;
+}
+if (tempC &lt; 28) {
+  alarm = false;
+}
+if (alarm) {
+  tone(8, 2000, 200);               // short high beep
+}
+</pre>
+    <div id="turn-alarm"></div>
+  </section>
+
+  <section class="part" id="record">
+    <span class="part-num">Part 4</span>
+    <h2>Highest and lowest</h2>
+    <p class="lead">What was the hottest moment today? Two variables keep the <mark>records</mark>. Start them "impossible", so the first reading always wins.</p>
+<pre data-hl>
+float maxT = -100;                  // colder than any room
+float minT = 100;                   // hotter than any room
+
+// ... in loop(), after you know tempC:
+if (tempC &gt; maxT) {
+  maxT = tempC;
+}
+if (tempC &lt; minT) {
+  minT = tempC;
+}
+</pre>
+    <div id="turn-record"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: the room monitor</h2>
+    <p class="lead">Everything together, every half second: the screen, the night light and the heat alarm. When the alarm is on, the bottom row says so.</p>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-2"></span></p>
+    <ul class="checklist" data-key="arduino-6-2">
+      <li><label><input type="checkbox"><span><span class="q">The temperature is far off (like −50 or 400).</span><span class="fix">TMP36 turned around: flat side to the front, legs + out − from left to right. Check <code>5.0</code> (not 5) in the formula.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">Light is always 0 % or 100 %.</span><span class="fix">Check the 10 kΩ resistor and that A1 goes to the point between LDR and resistor (5j).</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The night light is bright in a bright room.</span><span class="fix">The map is the wrong way round: <code>map(light, 0, 100, 255, 0)</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The alarm beeps on and off near 30 °C.</span><span class="fix">Use two thresholds (30 on, 28 off) and keep <code>alarm</code> outside loop().</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The screen shows "Light: 50 %%" or other leftovers.</span><span class="fix">Clear the screen before you write, or print spaces after the text.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The max is always 100 and the min always −100.</span><span class="fix">You swapped the start values: maxT starts at −100, minT at 100.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. <code>map(512, 0, 1023, 0, 100)</code> gives …?</summary><div class="answer">50.</div></details>
+    <details><summary>2. The light is 20 %. What does <code>map(20, 0, 100, 255, 0)</code> give?</summary><div class="answer">204: a fairly bright LED, because the room is fairly dark.</div></details>
+    <details><summary>3. The alarm is on and the temperature drops to 29 °C. Is the alarm on or off?</summary><div class="answer">Still on. It only goes off below 28 °C.</div></details>
+    <details><summary>4. Why must <code>alarm</code> be declared above setup(), not inside loop()?</summary><div class="answer">A variable inside loop() starts fresh every round, so it would forget that the alarm was on.</div></details>
+    <details><summary>5. Why does <code>maxT</code> start at −100?</summary><div class="answer">So the first real reading is bigger and becomes the first record.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>(analogRead(A0) * 5.0 / 1023 - 0.5) * 100</code></td><td>TMP36 to °C</td></tr>
+        <tr><td><code>map(analogRead(A1), 0, 1023, 0, 100)</code></td><td>Light in %</td></tr>
+        <tr><td><code>analogWrite(9, map(light, 0, 100, 255, 0))</code></td><td>Night light</td></tr>
+        <tr><td><code>if (t &gt;= 30) alarm = true; if (t &lt; 28) alarm = false;</code></td><td>Alarm with two thresholds</td></tr>
+        <tr><td><code>if (t &gt; maxT) maxT = t;</code></td><td>Keep the record</td></tr>
+        <tr><td><code>lcd.print(tempC, 1)</code></td><td>One decimal on the screen</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="6-1-reaction-game.html"><small>&larr; Previous lesson</small>6.1 Reaction game</a>
+    <a class="next" href="6-3-keypad-safe.html"><small>Next lesson &rarr;</small>6.3 Keypad safe</a>
+  </nav>
+  <footer>Arduino · Part 6 · Lesson 6.2</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  Circuit.wiring(document.getElementById("wiring62"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
+    parts: [ { type: "module", kind: "lcd", col: 14, row: "c", pins: ["GND", "VCC", "SDA", "SCL"], colors: ["#1B2A41", "#C62F2F", "#2563C9", "#1E8C5A"], at: [366, 30], text: ["Temp: 23.5 C", "Light: 57 %"] },
+      { type: "buzzer", plus: "3e", minus: "5e", label: "buzzer" },
+      { type: "res", from: "7c", to: "10c", ohm: 220, label: "R1" }, { type: "led", anode: "10e", cathode: "11e", color: "#F4D03F", label: "LED", up: false },
+      { type: "ldr", from: "3i", to: "5i", label: "LDR" }, { type: "res", from: "5h", to: "8h", ohm: 10000, label: "R2" },
+      { type: "tmp36", legs: ["14h", "15h", "16h"], label: "TMP36", pins: ["+", "out", "−"] } ],
+    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" },
+      { from: "D8", to: "3a", color: "#D9621E", lane: 0 }, { from: "5a", to: "T-5", color: "#1B2A41" },
+      { from: "D9", to: "7a", color: "#D4A400", lane: 1 }, { from: "11a", to: "T-11", color: "#1B2A41" },
+      { from: "SDA", to: "16a", color: "#2563C9", lane: 2 }, { from: "SCL", to: "17a", color: "#1E8C5A", lane: 3 }, { from: "14a", to: "T-14", color: "#1B2A41" }, { from: "15a", to: "T+15", color: "#C62F2F" },
+      { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "8j", to: "B-8", color: "#1B2A41" }, { from: "14j", to: "B+14", color: "#C62F2F" }, { from: "16j", to: "B-16", color: "#1B2A41" },
+      { from: "A1", to: "5j", color: "#00878F", lane: 0 }, { from: "A0", to: "15j", color: "#7A4BC2", lane: 1 },
+      { from: "GND2", to: "B-17", color: "#1B2A41", lane: 2 }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 3 } ] });
+  Circuit.pinmap(document.getElementById("pins62"), { y: 80, pins: [
+    { pin: "SCL", text: "LCD SCL", color: "#1E8C5A" }, { pin: "SDA", text: "LCD SDA", color: "#2563C9" }, { pin: "D9", text: "night light (220 Ω)", color: "#D4A400" }, { pin: "D8", text: "buzzer +", color: "#D9621E" },
+    { pin: "5V", text: "+ rails", color: "#C62F2F" }, { pin: "GND2", text: "− rails", color: "#1B2A41" }, { pin: "A0", text: "TMP36 middle", color: "#7A4BC2" }, { pin: "A1", text: "LDR + 10 kΩ", color: "#00878F" } ] });
+
+  /* room lab */
+  var tIn = document.getElementById("tIn"), lIn = document.getElementById("lIn"), alarm = false;
+  function pad(s) { return (s + "                ").slice(0, 16); }
+  function upd() {
+    var t = +tIn.value, l = +lIn.value, b = Math.round(255 - l * 2.55);
+    if (t >= 30) alarm = true;
+    if (t < 28) alarm = false;
+    document.getElementById("tVal").textContent = t.toFixed(1) + " °C";
+    document.getElementById("lVal").textContent = l + " %";
+    document.getElementById("nl").style.background = "rgba(244, 208, 63, " + (0.12 + b / 255 * 0.88) + ")";
+    document.getElementById("nl").style.boxShadow = b > 20 ? "0 0 " + Math.round(b / 10) + "px #F4D03F" : "none";
+    document.getElementById("rLcd").textContent = pad("Temp: " + t.toFixed(1) + " C") + "\n" + pad(alarm ? "ALARM!" : "Light: " + l + " %");
+    var bz = document.getElementById("bz"); bz.textContent = alarm ? "buzzer: BEEP!" : "buzzer: quiet"; bz.classList.toggle("on", alarm);
+    document.getElementById("rTxt").innerHTML = "brightness = map(" + l + ", 0, 100, 255, 0) = <b>" + b + "</b>. Alarm: <b>" + (alarm ? "on" : "off") + "</b>" + (t >= 28 && t < 30 ? " (between 28 and 30 °C it stays as it was)" : "") + ".";
+  }
+  tIn.addEventListener("input", upd); lIn.addEventListener("input", upd); upd();
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TMP = { type: "sensor", pin: 14, kind: "temp", label: "temperature", start: 24 };
+  var LDR = { type: "sensor", pin: 15, kind: "pot", label: "light reading (A1)", start: 600 };
+  var NL = { type: "led", pin: 9, color: "#F4D03F", label: "night light" };
+  var BZ = { type: "buzzer", pin: 8, label: "buzzer" };
+  var LCD = { type: "lcd" };
+  var HEAD = "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n";
+  var READ = "  float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;\n  int light = map(analogRead(A1), 0, 1023, 0, 100);\n";
+  function pad(s) { return (s + "                ").slice(0, 16); }
+  function scr(r, t) { var l = r.lcdAt(t); return l ? l : ["", ""]; }
+  function show(l) { return "\"" + (l[0] || "").replace(/\s+$/, "") + "\" / \"" + (l[1] || "").replace(/\s+$/, "") + "\""; }
+  function is(r, t, a, b) { var l = scr(r, t); return l[0] === pad(a) && (b === null || l[1] === pad(b)); }
+  function L(r) { return r.lines.map(function (l) { return l.trim(); }).filter(function (l) { return l; }); }
+  function beeps(r, from, to) { return r.toneEvents.filter(function (e) { return e.pin === 8 && e.f === 2000 && e.t >= from && e.t < to; }).length; }
+
+  TaskKit.mount(document.getElementById("turn-show"), {
+    id: "arduino-6-2-turn-show", kind: "turn",
+    title: "Short labels",
+    html: "<p>Show both readings on the <b>top row</b> with short labels, like <code>T:22.8C L:50%</code>, and <code>Room monitor</code> on the bottom row. Update every 500 ms. No leftovers when the numbers get shorter.</p>",
+    parts: [TMP, LDR, LCD],
+    example: "T:22.8C L:50%\nRoom monitor\n\nT:35.0C L:100%\nRoom monitor\n\nT:19.9C L:4%\nRoom monitor", exampleTitle: "The checker changes the room twice. Your screen shows:",
+    exampleNote: "No spaces inside: \"T:\" + temperature + \"C L:\" + light + \"%\".",
+    starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n" + READ + "\n  delay(500);\n}\n",
+    run: { loops: 1, analog: { A0: [[0, 149], [1000, 174], [2000, 143]], A1: [[0, 512], [1000, 1023], [2000, 51]] }, untilMs: 2600 },
+    hints: ["lcd.clear(); lcd.print(\"T:\"); lcd.print(tempC, 1); lcd.print(\"C L:\");", "lcd.print(light); lcd.print(\"%\"); lcd.setCursor(0, 1); lcd.print(\"Room monitor\");"],
+    checks: [
+      { label: "Start: <code>T:22.8C L:50%</code> / <code>Room monitor</code>", test: function (r) { return is(r, 800, "T:22.8C L:50%", "Room monitor") || "At 0.8 s the screen shows " + show(scr(r, 800)) + "."; } },
+      { label: "Hot and bright: <code>T:35.0C L:100%</code>", test: function (r) { return is(r, 1800, "T:35.0C L:100%", null) || "At 1.8 s the screen shows " + show(scr(r, 1800)) + "."; } },
+      { label: "Cool and dark: <code>T:19.9C L:4%</code>, no leftovers", test: function (r) { return is(r, 2500, "T:19.9C L:4%", "Room monitor") || "At 2.5 s the screen shows " + show(scr(r, 2500)) + ". Clear the screen first."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-night"), {
+    id: "arduino-6-2-turn-night", kind: "turn",
+    title: "Only when it is dark",
+    html: "<p>A night light should stay <b>off</b> in daylight. When the light is <b>30 % or more</b>, the LED is off. Below 30 %, use <code>map(light, 0, 30, 255, 0)</code>. Update every 100 ms.</p>",
+    parts: [LDR, NL],
+    example: "light 100 %  →  LED 0 (off)\nlight 30 %   →  LED 0 (off)\nlight 20 %   →  LED 85\nlight 0 %    →  LED 255 (full)", exampleTitle: "The checker darkens the room step by step. Your LED should be:",
+    starter: "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int light = map(analogRead(A1), 0, 1023, 0, 100);\n\n  delay(100);\n}\n",
+    run: { loops: 1, analog: { A1: [[0, 1023], [500, 307], [1000, 205], [1500, 0]] }, untilMs: 1900 },
+    hints: ["if (light >= 30) { analogWrite(9, 0); }", "else { analogWrite(9, map(light, 0, 30, 255, 0)); }"],
+    checks: [
+      { label: "Daylight (100 %, 30 %): LED off", test: function (r) { return r.levelAt(9, 400) === 0 && r.levelAt(9, 900) === 0 || "The LED is at " + r.levelAt(9, 400) + " (100 %) and " + r.levelAt(9, 900) + " (30 %). Both should be 0."; } },
+      { label: "Dusk (20 %): LED at 85", test: function (r) { var v = r.levelAt(9, 1400); return Math.abs(v - 85) <= 1 || "At 20 % light the LED is at " + v + " (should be 85: map(20, 0, 30, 255, 0))."; } },
+      { label: "Dark (0 %): LED full (255)", test: function (r) { return r.levelAt(9, 1850) === 255 || "In the dark the LED is at " + r.levelAt(9, 1850) + "."; } }
+    ]
+  });
+
+  var AT = [[0, 156], [2500, 166], [4500, 162], [6500, 157]];   // about 26.2, 31.1, 29.2, 26.7 °C
+  TaskKit.mount(document.getElementById("turn-alarm"), {
+    id: "arduino-6-2-turn-alarm", kind: "turn",
+    title: "Alarm report",
+    html: "<p>Once per second: decide the alarm with two thresholds (on at <b>30 °C</b>, off below <b>28 °C</b>). If it is on, beep (2000 Hz, 200 ms) and print <code>ALARM</code>, otherwise print <code>OK</code>.</p>",
+    parts: [TMP, BZ],
+    example: "OK\nOK\nOK\nALARM\nALARM\nALARM\nALARM\nOK", exampleTitle: "The checker goes 26 °C → 31 °C → 29 °C → 27 °C. Your output:",
+    exampleNote: "At 29 °C the alarm stays on: it was on before, and 29 is not below 28.",
+    starter: "bool alarm = false;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;\n\n  delay(1000);\n}\n",
+    run: { loops: 1, analog: { A0: AT }, untilMs: 7500 },
+    hints: ["if (tempC >= 30) { alarm = true; } if (tempC < 28) { alarm = false; }", "if (alarm) { tone(8, 2000, 200); Serial.println(\"ALARM\"); } else { Serial.println(\"OK\"); }"],
+    checks: [
+      { label: "26 °C: <code>OK</code>, 31 °C: <code>ALARM</code>", test: function (r) { var l = L(r); return l.slice(0, 5).join(",") === "OK,OK,OK,ALARM,ALARM" || "The first 5 lines are: " + (l.slice(0, 5).join(", ") || "nothing") + "."; } },
+      { label: "29 °C: still <code>ALARM</code> (two thresholds)", test: function (r) { var l = L(r); return l[5] === "ALARM" && l[6] === "ALARM" || "At 29 °C you printed " + (l[5] || "nothing") + " and " + (l[6] || "nothing") + ". Only switch off below 28 °C."; } },
+      { label: "27 °C: back to <code>OK</code>", test: function (r) { var l = L(r); return l[7] === "OK" && l.length === 8 || "Line 8 is " + (l[7] || "nothing") + " (" + l.length + " lines, should be 8)."; } },
+      { label: "Beeps only while the alarm is on", test: function (r) { var n = beeps(r, 0, 9000), off = beeps(r, 0, 2500) + beeps(r, 6600, 9000); return n === 4 && off === 0 || "Found " + n + " beeps at 2000 Hz (should be 4), " + off + " of them while it was OK."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-record"), {
+    id: "arduino-6-2-turn-record", kind: "turn",
+    title: "Today's records",
+    html: "<p>Every 500 ms, update the records and print them with one decimal: <code>Max: 31.1 C Min: 19.9 C</code>.</p>",
+    parts: [TMP],
+    example: "Max: 22.8 C Min: 22.8 C\nMax: 22.8 C Min: 22.8 C\nMax: 31.1 C Min: 22.8 C\nMax: 31.1 C Min: 22.8 C\nMax: 31.1 C Min: 19.9 C\n...\nMax: 31.1 C Min: 19.9 C", exampleTitle: "The checker goes 22.8 → 31.1 → 19.9 → 24.3 °C. Your output:",
+    starter: "float maxT = -100;\nfloat minT = 100;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;\n\n  delay(500);\n}\n",
+    run: { loops: 1, analog: { A0: [[0, 149], [800, 166], [1800, 143], [2800, 152]] }, untilMs: 3800 },
+    hints: ["if (tempC > maxT) { maxT = tempC; } if (tempC < minT) { minT = tempC; }", "Serial.print(\"Max: \"); Serial.print(maxT, 1); Serial.print(\" C Min: \"); Serial.print(minT, 1); Serial.println(\" C\");"],
+    checks: [
+      { label: "First line: both records are the first reading", test: function (r) { return /^Max:\s*22\.8\s*C[\s,]+Min:\s*22\.8\s*C$/.test(L(r)[0] || "") || "Line 1 is \"" + (L(r)[0] || "") + "\" (should be Max: 22.8 C Min: 22.8 C)."; } },
+      { label: "The max goes up to 31.1 and stays", test: function (r) { var l = L(r), last = l[l.length - 1] || ""; return /^Max:\s*31\.1\s*C/.test(last) || "The last line is \"" + last + "\"."; } },
+      { label: "The min goes down to 19.9 and stays", test: function (r) { var l = L(r), last = l[l.length - 1] || ""; return /Min:\s*19\.9\s*C$/.test(last) && l.length >= 7 || "The last line is \"" + last + "\" (" + l.length + " lines)."; } }
+    ]
+  });
+
+  var TA0 = [[0, 156], [2000, 166], [4000, 162], [6000, 157]], TA1 = [[0, 1023], [3000, 205], [5000, 512]];
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-6-2-test", kind: "project",
+    title: "Room monitor",
+    html: "<p>Every <b>500 ms</b>:</p><ul><li>Top row: <code>Temp: 26.2 C</code>.</li>" +
+      "<li>Bottom row: <code>Light: 57 %</code>, or <code>ALARM!</code> while the alarm is on.</li>" +
+      "<li>Night light: <code>analogWrite(9, map(light, 0, 100, 255, 0))</code>.</li>" +
+      "<li>Alarm: on at 30 °C, off below 28 °C. While on, beep (2000 Hz, 200 ms).</li></ul>",
+    parts: [TMP, LDR, NL, BZ, LCD],
+    example: "Temp: 26.2 C\nLight: 100 %\n\nTemp: 31.1 C\nALARM!\n\nTemp: 26.7 C\nLight: 50 %", exampleTitle: "The checker makes the room hot, dark, then normal. Your screen shows (among others):",
+    exampleNote: "While the screen says ALARM! the night light still works.",
+    starter: "// Room monitor\n" + HEAD + "bool alarm = false;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n" + READ + "\n  delay(500);\n}\n",
+    run: { loops: 1, analog: { A0: TA0, A1: TA1 }, untilMs: 7500 },
+    hints: ["analogWrite(9, map(light, 0, 100, 255, 0));", "if (tempC >= 30) alarm = true; if (tempC < 28) alarm = false;", "lcd.clear(); lcd.print(\"Temp: \"); lcd.print(tempC, 1); lcd.print(\" C\"); lcd.setCursor(0, 1);", "if (alarm) { lcd.print(\"ALARM!\"); tone(8, 2000, 200); } else { lcd.print(\"Light: \"); lcd.print(light); lcd.print(\" %\"); }"],
+    checks: [
+      { label: "Normal: <code>Temp: 26.2 C</code> / <code>Light: 100 %</code>", test: function (r) { return is(r, 1000, "Temp: 26.2 C", "Light: 100 %") || "At 1 s the screen shows " + show(scr(r, 1000)) + "."; } },
+      { label: "Hot: <code>ALARM!</code> on the bottom row, with beeps", test: function (r) { return is(r, 2700, "Temp: 31.1 C", "ALARM!") && beeps(r, 2000, 4000) >= 3 && beeps(r, 0, 2000) === 0 || "At 2.7 s the screen shows " + show(scr(r, 2700)) + "; " + beeps(r, 2000, 4000) + " beeps while hot, " + beeps(r, 0, 2000) + " before."; } },
+      { label: "29 °C: alarm stays on", test: function (r) { return is(r, 4700, "Temp: 29.2 C", "ALARM!") || "At 4.7 s (29.2 °C) the screen shows " + show(scr(r, 4700)) + ". The alarm only goes off below 28 °C."; } },
+      { label: "Night light follows the light (0, then 204, then 128)", test: function (r) { var a = r.levelAt(9, 2900), b = r.levelAt(9, 4900), c = r.levelAt(9, 7400); return a === 0 && Math.abs(b - 204) <= 1 && Math.abs(c - 128) <= 1 || "The LED is at " + a + " (bright room), " + b + " (dark, 20 %) and " + c + " (50 %)."; } },
+      { label: "Cool again: <code>Temp: 26.7 C</code> / <code>Light: 50 %</code>, quiet", test: function (r) { return is(r, 7300, "Temp: 26.7 C", "Light: 50 %") && beeps(r, 6600, 9000) === 0 || "At 7.3 s the screen shows " + show(scr(r, 7300)) + (beeps(r, 6600, 9000) ? " and it still beeps." : "."); } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Keypad Safe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .safe-lab .stage { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+  .safe-lab .pad { display: grid; grid-template-columns: repeat(4, 44px); gap: 6px; background: #1B2A41; padding: 10px; border-radius: 12px; flex: none; }
+  .safe-lab .pad button { height: 40px; border: 0; border-radius: 6px; background: #F4F1EA; font: 700 1rem Lexend, sans-serif; cursor: pointer; color: #1B2A41; }
+  .safe-lab .pad button.abc { background: #FFD27A; }
+  .safe-lab .pad button:active { transform: translateY(1px); }
+  .safe-lab .side { flex: 1 1 220px; min-width: 0; }
+  .safe-lab .mini-lcd { display: inline-block; background: #8ED14F; border: 6px solid #1B2A41; border-radius: 6px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 1.05rem; white-space: pre; color: #1E2A12; letter-spacing: 1px; max-width: 100%; overflow-x: auto; }
+  .safe-lab .door { margin-top: 10px; font-weight: 700; }
+  .modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .modes span { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; background: #fff; font-size: 0.92rem; }
+  .modes span.on { border-color: var(--amp); background: #FFF4E5; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 6</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 6.3</span>
+      <h1>Keypad safe</h1>
+      <p>Your biggest project: a <mark>safe with a secret code</mark>. Stars on the screen while you type, a servo bolt, a buzzer, a lock-out for burglars, and a code you can change.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="300" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="276" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="186" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D2–D9</text><text x="94" y="214">D10</text><text x="94" y="250">A0</text><text x="94" y="284">GND</text></g>
+        <g stroke-width="2.5" fill="none">
+          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
+          <path d="M100 112 H230 M100 116 H230 M100 120 H230 M100 124 H230" stroke="#7A4BC2"/><path d="M100 128 H230 M100 132 H230 M100 136 H230 M100 140 H230" stroke="#00878F"/>
+          <path d="M100 210 H230" stroke="#E8792B"/>
+          <path d="M100 246 H196" stroke="#D9621E"/><path d="M224 246 H250 V280" stroke="#1B2A41"/>
+          <path d="M100 280 H420 V96" stroke="#1B2A41"/><path d="M290 226 V280" stroke="#1B2A41"/>
+        </g>
+        <text x="165" y="106" font-size="9" fill="#4A5A72" text-anchor="middle">4 rows + 4 columns</text>
+        <rect x="230" y="100" width="70" height="80" rx="6" fill="#1B2A41"/>
+        <g fill="#F4F1EA"><rect x="238" y="108" width="12" height="12" rx="2"/><rect x="254" y="108" width="12" height="12" rx="2"/><rect x="270" y="108" width="12" height="12" rx="2"/><rect x="238" y="124" width="12" height="12" rx="2"/><rect x="254" y="124" width="12" height="12" rx="2"/><rect x="270" y="124" width="12" height="12" rx="2"/><rect x="238" y="140" width="12" height="12" rx="2"/><rect x="254" y="140" width="12" height="12" rx="2"/><rect x="270" y="140" width="12" height="12" rx="2"/><rect x="238" y="156" width="12" height="12" rx="2"/><rect x="254" y="156" width="12" height="12" rx="2"/><rect x="270" y="156" width="12" height="12" rx="2"/></g>
+        <g fill="#FFD27A"><rect x="286" y="108" width="8" height="12" rx="2"/><rect x="286" y="124" width="8" height="12" rx="2"/><rect x="286" y="140" width="8" height="12" rx="2"/><rect x="286" y="156" width="8" height="12" rx="2"/></g>
+        <text x="265" y="194" font-size="10" fill="#1B2A41" text-anchor="middle">keypad</text>
+        <rect x="230" y="198" width="66" height="28" rx="4" fill="#2563C9" stroke="#1B2A41" stroke-width="2"/><text x="263" y="216" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">servo</text>
+        <path d="M296 212 H320" stroke="#C62F2F" stroke-width="2.5"/><text x="324" y="216" font-size="9" fill="#C62F2F">+5V</text>
+        <circle cx="210" cy="246" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="210" y="251" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="210" y="272" font-size="10" fill="#1B2A41" text-anchor="middle">buzzer</text>
+        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
+        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">Enter code:</text><text x="351" y="62">****</text></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: stars on the screen</a></li>
+      <li><a href="#open">2. Open and close</a></li>
+      <li><a href="#lock">3. Three strikes</a></li>
+      <li><a href="#change">4. Change the code</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>Parts you know</b><span>4×4 keypad (Lesson 5.4), servo (4.3), buzzer (4.1), LCD with I2C board (5.1).</span></div>
+      <div><b>Libraries</b><span>Keypad, LiquidCrystal I2C and Servo (Servo is already in Arduino IDE 2).</span></div>
+      <div><b>Breadboard + about 20 wires</b><span>A box with a lid makes it a real safe: the servo arm is the bolt.</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Mode</strong> – what the project is doing right now: typing the code, open, or typing a new code. One variable <code>mode</code> remembers it</li>
+      <li><strong>Lock-out</strong> – after too many wrong codes the safe stops listening for a while</li>
+      <li><strong>Helper function</strong> – a small function you call from many places, like <code>showStart()</code> (Lesson 1.6)</li>
+      <li><strong>return</strong> – leaves a function at once. In loop(), loop() then simply starts again</li>
+      <li><strong>A0 as a digital pin</strong> – the A pins also work as normal pins, so the buzzer can use A0 when pins 2–10 are full</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: stars on the screen</h2>
+    <p class="lead">Nine wires for keypad and servo, four for the screen, two for the buzzer. Nobody may see the code, so the screen shows a <mark>star for each digit</mark>.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D2 to D9 to the 4 rows and 4 columns of the keypad; D10 to the servo signal; A0 to the buzzer; SDA, SCL, 5V and GND to the LCD">
+        <rect width="460" height="300" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="276" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="186" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D2–D9</text><text x="94" y="214">D10</text><text x="94" y="250">A0</text><text x="94" y="284">GND</text></g>
+        <g stroke-width="2.5" fill="none">
+          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
+          <path d="M100 112 H230 M100 116 H230 M100 120 H230 M100 124 H230" stroke="#7A4BC2"/><path d="M100 128 H230 M100 132 H230 M100 136 H230 M100 140 H230" stroke="#00878F"/>
+          <path d="M100 210 H230" stroke="#E8792B"/>
+          <path d="M100 246 H196" stroke="#D9621E"/><path d="M224 246 H250 V280" stroke="#1B2A41"/>
+          <path d="M100 280 H420 V96" stroke="#1B2A41"/><path d="M290 226 V280" stroke="#1B2A41"/>
+        </g>
+        <text x="165" y="106" font-size="9" fill="#4A5A72" text-anchor="middle">4 rows + 4 columns</text>
+        <rect x="230" y="100" width="70" height="80" rx="6" fill="#1B2A41"/>
+        <g fill="#F4F1EA"><rect x="238" y="108" width="12" height="12" rx="2"/><rect x="254" y="108" width="12" height="12" rx="2"/><rect x="270" y="108" width="12" height="12" rx="2"/><rect x="238" y="124" width="12" height="12" rx="2"/><rect x="254" y="124" width="12" height="12" rx="2"/><rect x="270" y="124" width="12" height="12" rx="2"/><rect x="238" y="140" width="12" height="12" rx="2"/><rect x="254" y="140" width="12" height="12" rx="2"/><rect x="270" y="140" width="12" height="12" rx="2"/><rect x="238" y="156" width="12" height="12" rx="2"/><rect x="254" y="156" width="12" height="12" rx="2"/><rect x="270" y="156" width="12" height="12" rx="2"/></g>
+        <g fill="#FFD27A"><rect x="286" y="108" width="8" height="12" rx="2"/><rect x="286" y="124" width="8" height="12" rx="2"/><rect x="286" y="140" width="8" height="12" rx="2"/><rect x="286" y="156" width="8" height="12" rx="2"/></g>
+        <text x="265" y="194" font-size="10" fill="#1B2A41" text-anchor="middle">keypad</text>
+        <rect x="230" y="198" width="66" height="28" rx="4" fill="#2563C9" stroke="#1B2A41" stroke-width="2"/><text x="263" y="216" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">servo</text>
+        <path d="M296 212 H320" stroke="#C62F2F" stroke-width="2.5"/><text x="324" y="216" font-size="9" fill="#C62F2F">+5V</text>
+        <circle cx="210" cy="246" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="210" y="251" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="210" y="272" font-size="10" fill="#1B2A41" text-anchor="middle">buzzer</text>
+        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
+        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">Enter code:</text><text x="351" y="62">****</text></g>
+      </svg>
+      <figcaption>Schematic. Keypad on D2–D9 (rows 2–5, columns 6–9, as in Lesson 5.4), servo signal on D10, buzzer on A0, LCD on I2C.</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring63" viewBox="0 0 980 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: keypad plug in 8h to 15h, D2 to D9 to 8f to 15f; servo plug in 16c to 18c, 16a to minus rail, 17a to plus rail, D10 to 18a; LCD plug in 19c to 22c, 19a to minus rail, 20a to plus rail, SDA to 21a, SCL to 22a; buzzer plus 3h, minus 5h, A0 to 3j, 5j to the bottom minus rail; board GND and 5V to the bottom rails"></svg>
+      <figcaption>Wiring diagram. Keypad and buzzer in the bottom half, servo and LCD plugs side by side in the top half. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins63" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL, SDA, D10 and D2 to D9 on the top header; 5V, GND and A0 on the bottom header"></svg>
+      <figcaption>Pin map: <b>SCL, SDA, 10, 9 … 2</b> on the top row; <b>5V, GND, A0</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Board pin</th><th>To</th><th>Part</th></tr></thead><tbody>
+      <tr><td>2, 3, 4, 5</td><td>8f, 9f, 10f, 11f</td><td>keypad R1–R4</td></tr>
+      <tr><td>6, 7, 8, 9</td><td>12f, 13f, 14f, 15f</td><td>keypad C1–C4</td></tr>
+      <tr><td>10</td><td>18a</td><td>servo signal (16a → − rail, 17a → + rail)</td></tr>
+      <tr><td>SDA, SCL</td><td>21a, 22a</td><td>LCD (19a → − rail, 20a → + rail)</td></tr>
+      <tr><td>A0</td><td>3j</td><td>buzzer + (− leg 5h, 5j → − rail)</td></tr>
+      <tr><td>GND, 5V</td><td>bottom − rail, bottom + rail</td><td>power (the two wires on the left join top and bottom rails)</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>In Tinkercad</strong><p>Use <b>Keypad 4x4</b>, <b>Micro Servo</b>, <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. The keypad and Servo libraries are built in; for the LCD use the Tinkercad version from Lesson 5.1.</p></div>
+    <p>A helper function puts the start screen up and empties the list. Then every digit adds a star:</p>
+<pre data-hl>
+// Lesson 6.3 - the top of the safe (same keypad lines as Lesson 5.4)
+#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;Keypad.h&gt;
+#include &lt;Servo.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+// ... ROWS, COLS, keys, rowPins, colPins, keypad (Lesson 5.4) ...
+Servo door;
+char secret[4] = {'1', '2', '3', '4'};
+char typed[4];
+int count = 0;
+
+void showStart() {
+  lcd.clear();
+  lcd.print("Enter code:");
+  lcd.setCursor(0, 1);               // the stars go on row 1
+  count = 0;
+}
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  door.attach(10);
+  door.write(0);                     // bolt closed
+  showStart();
+}
+
+void loop() {
+  char key = keypad.getKey();
+  if (key == NO_KEY) {
+    return;                          // no key: start loop() again
+  }
+  tone(A0, 1500, 50);                // a click for every key
+  if (key &gt;= '0' &amp;&amp; key &lt;= '9') {
+    typed[count] = key;
+    count++;
+    lcd.print("*");                  // show a star, not the digit
+  }
+}
+</pre>
+    <div id="turn-stars"></div>
+  </section>
+
+  <section class="part" id="open">
+    <span class="part-num">Part 2</span>
+    <h2>Open and close</h2>
+    <p class="lead">The same key does different jobs: <b>*</b> clears the code while you type, but closes the door when it is open. A <mark>mode</mark> variable tells the program which job it is.</p>
+    <div class="lab safe-lab">
+      <h3>Try it: the finished safe (code 1234)</h3>
+      <div class="stage">
+        <div class="pad" id="sPad" role="group" aria-label="Keypad"></div>
+        <div class="side">
+          <div class="mini-lcd" id="sLcd" aria-live="polite"></div>
+          <div class="modes" id="sModes"><span data-m="0">mode 0: closed, typing</span><span data-m="1">mode 1: open</span><span data-m="2">mode 2: new code</span></div>
+          <div class="door" id="sDoor">Bolt: 0° (closed)</div>
+          <p>Try: 1234#, then * to close. Or A while it is open to set a new code. Three wrong codes lock it for 5 seconds.</p>
+        </div>
+      </div>
+    </div>
+<pre data-hl>
+int mode = 0;                        // 0 = closed (typing), 1 = open
+
+void check() {
+  bool same = (count == 4);
+  for (int i = 0; i &lt; 4; i++) {
+    if (typed[i] != secret[i]) {
+      same = false;
+    }
+  }
+  if (same) {
+    mode = 1;
+    door.write(90);
+    lcd.clear();
+    lcd.print("Open");
+  } else {
+    tone(A0, 200, 300);
+    lcd.clear();
+    lcd.print("Wrong code");
+    delay(1000);
+    showStart();
+  }
+}
+
+// in loop(), after the click:
+if (mode == 0) {
+  // digits → stars, * → showStart(), # → check()
+} else if (mode == 1) {
+  if (key == '*') {                  // close the door again
+    door.write(0);
+    mode = 0;
+    showStart();
+  }
+}
+</pre>
+    <div id="turn-open"></div>
+  </section>
+
+  <section class="part" id="lock">
+    <span class="part-num">Part 3</span>
+    <h2>Three strikes</h2>
+    <p class="lead">A burglar could try codes all night. Count the <mark>wrong tries</mark>: after the third, lock the safe for 5 seconds and show a countdown. A right code sets the count back to 0.</p>
+<pre data-hl>
+int wrong = 0;
+
+// in check(), when the code is wrong:
+wrong++;
+if (wrong &gt;= 3) {
+  lcd.clear();
+  lcd.print("Locked");
+  for (int s = 5; s &gt; 0; s--) {
+    lcd.setCursor(0, 1);
+    lcd.print("Wait ");
+    lcd.print(s);
+    lcd.print(" s");
+    delay(1000);                     // keys pressed now are lost
+  }
+  wrong = 0;
+  showStart();
+}
+</pre>
+    <div id="turn-lock"></div>
+  </section>
+
+  <section class="part" id="change">
+    <span class="part-num">Part 4</span>
+    <h2>Change the code</h2>
+    <p class="lead">Only someone who opened the safe may change the code. While it is open, <b>A</b> starts <mark>mode 2</mark>: the next 4 digits go straight into the <code>secret</code> list.</p>
+<pre data-hl>
+// in mode 1 (open):
+} else if (key == 'A') {
+  mode = 2;
+  count = 0;
+  lcd.clear();
+  lcd.print("New code:");
+  lcd.setCursor(0, 1);
+}
+
+// mode 2: new code
+} else if (mode == 2) {
+  if (key &gt;= '0' &amp;&amp; key &lt;= '9') {
+    secret[count] = key;             // write into the secret list
+    count++;
+    lcd.print("*");
+    if (count == 4) {
+      mode = 1;                      // still open
+      lcd.clear();
+      lcd.print("Saved");
+    }
+  }
+}
+</pre>
+    <div class="note"><strong>Good to know</strong><p>The new code is lost when the power goes off. Real safes keep it in EEPROM, a memory that survives without power. That is a topic for later.</p></div>
+    <div id="turn-change"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: the complete safe</h2>
+    <p class="lead">Put all four parts into one program. Test it like a real user and like a burglar.</p>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-3"></span></p>
+    <ul class="checklist" data-key="arduino-6-3">
+      <li><label><input type="checkbox"><span><span class="q">The stars go on forever (*****…).</span><span class="fix">Only add a digit when <code>count &lt; 4</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The right code says "Wrong code" the second time.</span><span class="fix">Call <code>showStart()</code> (it sets count = 0) after every check and after closing.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">* does not close the door.</span><span class="fix">Check that <code>mode = 1</code> is set when the door opens, and that the mode 1 part looks for '*'.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The servo jitters or the board resets when the servo moves.</span><span class="fix">Check the rail bridges and the 5V and GND wires. Many parts share the 5V rail.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">No click sound.</span><span class="fix">The buzzer is on A0: <code>tone(A0, 1500, 50)</code>. Plus leg to 3h, minus leg to 5h.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">After the lock-out the old keys still count.</span><span class="fix">Keys pressed during <code>delay()</code> are lost on a real keypad, so this should not happen. Check that you call <code>showStart()</code> at the end.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. Why do we show stars and not the digits?</summary><div class="answer">So nobody looking over your shoulder can read the code.</div></details>
+    <details><summary>2. What does <code>mode</code> remember?</summary><div class="answer">What the safe is doing: 0 = closed and typing, 1 = open, 2 = typing a new code.</div></details>
+    <details><summary>3. In <code>loop()</code>, what does <code>return;</code> do when no key was pressed?</summary><div class="answer">It ends this round of loop() at once. loop() then starts again from the top.</div></details>
+    <details><summary>4. Why is A only allowed while the safe is open?</summary><div class="answer">Otherwise anyone could set a new code without knowing the old one.</div></details>
+    <details><summary>5. What happens to a new code when you unplug the board?</summary><div class="answer">It is lost: the variables start again with 1234. EEPROM would keep it.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>if (key == NO_KEY) { return; }</code></td><td>Nothing pressed: try again</td></tr>
+        <tr><td><code>int mode = 0;</code></td><td>Which job the program is doing</td></tr>
+        <tr><td><code>if (mode == 0) { … } else if (mode == 1) { … }</code></td><td>Different jobs per mode</td></tr>
+        <tr><td><code>void showStart() { … }</code></td><td>Helper: start screen + count = 0</td></tr>
+        <tr><td><code>secret[count] = key;</code></td><td>Write into a list</td></tr>
+        <tr><td><code>tone(A0, 1500, 50);</code></td><td>A pins work as normal pins too</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="6-2-room-monitor.html"><small>&larr; Previous lesson</small>6.2 Smart room monitor</a>
+    <a class="next" href="index.html"><small>Course complete! &rarr;</small>Back to the Arduino course</a>
+  </nav>
+  <footer>Arduino · Part 6 · Lesson 6.3</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var COL = ["#2563C9", "#1E8C5A", "#7A4BC2", "#D4A400", "#00878F", "#8C6D3A", "#C2185B", "#8C99AB"];
+  var KW = COL.map(function (c, i) { return { from: "D" + (i + 2), to: (8 + i) + "f", color: c, lane: i }; });
+  Circuit.wiring(document.getElementById("wiring63"), { uno: { x: 20, y: 150 }, bb: { x: 330, y: 140, cols: 22 },
+    parts: [ { type: "module", kind: "keypad", col: 8, row: "h", pins: ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"], colors: COL, at: [356, 130], cableY: 20 },
+      { type: "servo", col: 16, row: "c", at: [380, -120] },
+      { type: "module", kind: "lcd", col: 19, row: "c", pins: ["GND", "VCC", "SDA", "SCL"], colors: ["#1B2A41", "#C62F2F", "#2563C9", "#1E8C5A"], at: [366, 10], text: ["Enter code:", "****"] },
+      { type: "buzzer", plus: "3h", minus: "5h", label: "buzzer" } ],
+    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" } ].concat(KW, [
+      { from: "D10", to: "18a", color: "#E8792B", lane: 8 }, { from: "16a", to: "T-16", color: "#1B2A41" }, { from: "17a", to: "T+17", color: "#C62F2F" },
+      { from: "SDA", to: "21a", color: "#2563C9", lane: 9 }, { from: "SCL", to: "22a", color: "#1E8C5A", lane: 10 }, { from: "19a", to: "T-19", color: "#1B2A41" }, { from: "20a", to: "T+20", color: "#C62F2F" },
+      { from: "A0", to: "3j", color: "#D9621E", lane: 0 }, { from: "5j", to: "B-5", color: "#1B2A41" },
+      { from: "GND2", to: "B-4", color: "#1B2A41", lane: 1 }, { from: "5V", to: "B+5", color: "#C62F2F", lane: 2 } ]) });
+  var NM = ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"];
+  Circuit.pinmap(document.getElementById("pins63"), { y: 130, pins: [ { pin: "SCL", text: "LCD", color: "#1E8C5A" }, { pin: "SDA", text: "LCD", color: "#2563C9" }, { pin: "D10", text: "servo", color: "#E8792B" }]
+    .concat(COL.map(function (c, i) { return { pin: "D" + (i + 2), text: NM[i], color: c }; }))
+    .concat([ { pin: "5V", text: "+ rails", color: "#C62F2F" }, { pin: "GND2", text: "− rails", color: "#1B2A41" }, { pin: "A0", text: "buzzer +", color: "#D9621E" } ]) });
+
+  /* safe lab: the same logic as the finished program */
+  var lcd = document.getElementById("sLcd"), door = document.getElementById("sDoor"), pad = document.getElementById("sPad");
+  var secret = "1234", typed = "", mode = 0, wrong = 0, busy = false, rows = ["", ""];
+  function p16(s) { return (s + "                ").slice(0, 16); }
+  function draw() { lcd.textContent = p16(rows[0]) + "\n" + p16(rows[1]); [].forEach.call(document.querySelectorAll("#sModes span"), function (s) { s.classList.toggle("on", +s.getAttribute("data-m") === mode); }); door.textContent = mode === 0 ? "Bolt: 0° (closed)" : "Bolt: 90° (open)"; }
+  function showStart() { rows = ["Enter code:", ""]; typed = ""; draw(); }
+  function press(k) {
+    if (busy) return;                                   // like delay(): keys are lost
+    if (mode === 0) {
+      if (/[0-9]/.test(k) && typed.length < 4) { typed += k; rows[1] += "*"; draw(); }
+      else if (k === "*") showStart();
+      else if (k === "#") {
+        if (typed === secret) { wrong = 0; mode = 1; rows = ["Open", ""]; draw(); }
+        else {
+          wrong++;
+          if (wrong >= 3) {
+            busy = true; var s = 5; rows = ["Locked", "Wait 5 s"]; draw();
+            var iv = setInterval(function () { s--; if (s > 0) { rows[1] = "Wait " + s + " s"; draw(); } else { clearInterval(iv); wrong = 0; busy = false; showStart(); } }, 1000);
+          } else { busy = true; rows = ["Wrong code", ""]; draw(); setTimeout(function () { busy = false; showStart(); }, 1000); }
+        }
+      }
+    } else if (mode === 1) {
+      if (k === "*") { mode = 0; showStart(); }
+      else if (k === "A") { mode = 2; typed = ""; rows = ["New code:", ""]; draw(); }
+    } else if (mode === 2 && /[0-9]/.test(k)) {
+      typed += k; rows[1] += "*";
+      if (typed.length === 4) { secret = typed; mode = 1; rows = ["Saved", ""]; }
+      draw();
+    }
+  }
+  "123A456B789C*0#D".split("").forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("aria-label", "Key " + k);
+    if (/[A-D]/.test(k)) b.className = "abc";
+    b.addEventListener("click", function () { press(k); });
+    pad.appendChild(b);
+  });
+  showStart();
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var PARTS = [{ type: "keypad" }, { type: "lcd" }, { type: "servo", pin: 10, label: "bolt" }, { type: "buzzer", pin: 14, label: "buzzer (A0)" }];
+  var HEAD = "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <Keypad.h>\n#include <Servo.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n" +
+    "const byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\n" +
+    "byte rowPins[ROWS] = {2, 3, 4, 5};\nbyte colPins[COLS] = {6, 7, 8, 9};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\nServo door;\n" +
+    "char secret[4] = {'1', '2', '3', '4'};\nchar typed[4];\nint count = 0;\n";
+  var SHOW = "\nvoid showStart() {\n  lcd.clear();\n  lcd.print(\"Enter code:\");\n  lcd.setCursor(0, 1);\n  count = 0;\n}\n";
+  var SETUP = "\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  door.attach(10);\n  door.write(0);\n  showStart();\n}\n";
+  var KEY = "  char key = keypad.getKey();\n  if (key == NO_KEY) {\n    return;\n  }\n  tone(A0, 1500, 50);\n";
+  var DIG = "    if (key >= '0' && key <= '9' && count < 4) {\n      typed[count] = key;\n      count++;\n      lcd.print(\"*\");\n    } else if (key == '*') {\n      showStart();\n    } else if (key == '#') {\n      check();\n    }\n";
+  var CMP = "  bool same = (count == 4);\n  for (int i = 0; i < 4; i++) {\n    if (typed[i] != secret[i]) {\n      same = false;\n    }\n  }\n";
+  var CHECK2 = "\nvoid check() {\n" + CMP + "  if (same) {\n    mode = 1;\n    door.write(90);\n    lcd.clear();\n    lcd.print(\"Open\");\n  } else {\n    tone(A0, 200, 300);\n    lcd.clear();\n    lcd.print(\"Wrong code\");\n    delay(1000);\n    showStart();\n  }\n}\n";
+  var CLOSE = "    if (key == '*') {\n      door.write(0);\n      mode = 0;\n      showStart();\n    }\n";
+  var PART2 = HEAD + "int mode = 0;\n" + SHOW + CHECK2 + SETUP + "\nvoid loop() {\n" + KEY + "  if (mode == 0) {\n" + DIG + "  } else if (mode == 1) {\n" + CLOSE + "  }\n}\n";
+  function K(list, start, gap) { var t = start || 300; return list.split("").map(function (k) { var e = [t, k]; t += gap || 200; return e; }); }
+  function pad(s) { return (s + "                ").slice(0, 16); }
+  function scr(r, t) { var l = r.lcdAt(t); return l ? l : ["", ""]; }
+  function show(l) { return "\"" + (l[0] || "").replace(/\s+$/, "") + "\" / \"" + (l[1] || "").replace(/\s+$/, "") + "\""; }
+  function row(r, t, n, text) { return scr(r, t)[n] === pad(text); }
+  function ang(r, t) { var a = r.servoAt(10, t); return a === null ? "no angle" : a + "°"; }
+  function opened(r, from, to) { return r.servoEvents.some(function (e) { return e.pin === 10 && e.angle === 90 && e.t > 50 && e.t >= from && e.t < to; }); }
+
+  TaskKit.mount(document.getElementById("turn-stars"), {
+    id: "arduino-6-3-turn-stars", kind: "turn",
+    title: "Stars, clear and a limit",
+    html: "<p>Finish the typing part: each digit adds a <b>*</b> on row 1, but <b>at most 4</b>. The <b>*</b> key clears the stars (call <code>showStart()</code>). Every key clicks (already done).</p>",
+    parts: PARTS,
+    example: "Enter code:\n**\n\nEnter code:\n\n\nEnter code:\n****", exampleTitle: "The checker types 1 2, then *, then 3 4 5 6 7. Your screen shows:",
+    exampleNote: "The 5th digit (7) is ignored: still 4 stars.",
+    starter: HEAD + SHOW + SETUP + "\nvoid loop() {\n" + KEY + "  if (key >= '0' && key <= '9') {\n    typed[count] = key;\n    count++;\n    lcd.print(\"*\");\n  }\n\n}\n",
+    run: { loops: 1, keys: K("12*34567"), untilMs: 2000 },
+    hints: ["Add && count < 4 to the digit if.", "else if (key == '*') { showStart(); }"],
+    checks: [
+      { label: "Two digits: <code>**</code>", test: function (r) { return row(r, 600, 0, "Enter code:") && row(r, 600, 1, "**") || "After 1 2 the screen shows " + show(scr(r, 600)) + "."; } },
+      { label: "* clears the stars", test: function (r) { return row(r, 800, 1, "") || "After * the screen shows " + show(scr(r, 800)) + ". Call showStart();"; } },
+      { label: "At most 4 stars", test: function (r) { return row(r, 1900, 1, "****") || "After 3 4 5 6 7 the screen shows " + show(scr(r, 1900)) + "."; } },
+      { label: "A click for every key", test: function (r) { var n = r.toneEvents.filter(function (e) { return e.pin === 14 && e.f === 1500; }).length; return n === 8 || "Found " + n + " clicks (should be 8, one per key)."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-open"), {
+    id: "arduino-6-3-turn-open", kind: "turn",
+    title: "Open and close",
+    html: "<p>Write <code>check()</code> and the mode 1 part: the right code opens (servo 90°, <code>Open</code>), a wrong one shows <code>Wrong code</code> with a 200 Hz buzz for 1 s. While open, <b>*</b> closes the door again.</p>",
+    parts: PARTS,
+    example: "Wrong code\n\nEnter code:\n\nOpen\n\nEnter code:", exampleTitle: "The checker types 1235#, then 1234#, then *. The top row of your screen shows:",
+    starter: HEAD + "int mode = 0;   // 0 = closed (typing), 1 = open\n" + SHOW + "\nvoid check() {\n  // compare typed with secret, then open or say wrong\n\n}\n" + SETUP + "\nvoid loop() {\n" + KEY + "  if (mode == 0) {\n" + DIG + "  } else if (mode == 1) {\n    // * closes the door\n\n  }\n}\n",
+    run: { loops: 1, keys: K("1235#").concat(K("1234#", 2300), [[3500, "*"]]), untilMs: 3800 },
+    hints: ["bool same = (count == 4); then the for loop from Lesson 5.4.", "if (same) { mode = 1; door.write(90); lcd.clear(); lcd.print(\"Open\"); } else { tone(A0, 200, 300); lcd.clear(); lcd.print(\"Wrong code\"); delay(1000); showStart(); }", "mode 1: if (key == '*') { door.write(0); mode = 0; showStart(); }"],
+    checks: [
+      { label: "1235# → <code>Wrong code</code> and a 200 Hz buzz", test: function (r) { return row(r, 1500, 0, "Wrong code") && r.toneEvents.some(function (e) { return e.pin === 14 && e.f === 200; }) || "After 1235# the screen shows " + show(scr(r, 1500)) + "."; } },
+      { label: "1 s later: back to <code>Enter code:</code>", test: function (r) { return row(r, 2250, 0, "Enter code:") && row(r, 2250, 1, "") || "At 2.25 s the screen shows " + show(scr(r, 2250)) + "."; } },
+      { label: "1234# → <code>Open</code>, bolt at 90°", test: function (r) { return row(r, 3300, 0, "Open") && r.servoAt(10, 3300) === 90 || "After 1234# the screen shows " + show(scr(r, 3300)) + " and the bolt is at " + ang(r, 3300) + "."; } },
+      { label: "* closes: bolt at 0°, <code>Enter code:</code>", test: function (r) { return row(r, 3700, 0, "Enter code:") && r.servoAt(10, 3700) === 0 || "After * the screen shows " + show(scr(r, 3700)) + " and the bolt is at " + ang(r, 3700) + "."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-lock"), {
+    id: "arduino-6-3-turn-lock", kind: "turn",
+    title: "Lock out the burglar",
+    html: "<p>Add the lock-out to <code>check()</code>: the <b>third</b> wrong code in a row shows <code>Locked</code> and counts down <code>Wait 5 s</code> … <code>Wait 1 s</code> on row 1. Keys pressed during the countdown do nothing. A right code sets the count back to 0.</p>",
+    parts: PARTS,
+    example: "Wrong code\nWrong code\nLocked / Wait 5 s\nLocked / Wait 4 s\n...\nLocked / Wait 1 s\nEnter code:\nOpen\nEnter code:\nWrong code", exampleTitle: "The checker types 0# three times, tries 1234# during the countdown, then 1234# after it, closes with * and types 0# once more:",
+    exampleNote: "The 1234# during the countdown must not open the safe.",
+    starter: PART2.replace("int mode = 0;\n", "int mode = 0;\nint wrong = 0;\n"),
+    run: { loops: 1, keys: K("0#").concat(K("0#", 1700), K("0#", 3100), K("1234#", 4000), K("1234#", 8600), [[9800, "*"]], K("0#", 10200)), untilMs: 11000 },
+    hints: ["In the else part of check(): wrong++; then if (wrong >= 3) { ... } else { the old Wrong code part }", "Countdown: for (int s = 5; s > 0; s--) { lcd.setCursor(0, 1); lcd.print(\"Wait \"); lcd.print(s); lcd.print(\" s\"); delay(1000); }", "After the countdown: wrong = 0; showStart();  And in the if (same) part: wrong = 0;"],
+    checks: [
+      { label: "Third wrong code: <code>Locked</code>", test: function (r) { return row(r, 3600, 0, "Locked") || "After the third wrong code the screen shows " + show(scr(r, 3600)) + "."; } },
+      { label: "Countdown: <code>Wait 4 s</code> … <code>Wait 1 s</code>", test: function (r) { return row(r, 4500, 1, "Wait 4 s") && row(r, 7900, 1, "Wait 1 s") || "At 4.5 s the screen shows " + show(scr(r, 4500)) + ", at 7.9 s " + show(scr(r, 7900)) + "."; } },
+      { label: "Keys during the countdown do nothing", test: function (r) { return !opened(r, 0, 8500) || "The safe opened during the lock-out!"; } },
+      { label: "After the countdown 1234# opens", test: function (r) { return row(r, 9600, 0, "Open") && r.servoAt(10, 9600) === 90 || "At 9.6 s the screen shows " + show(scr(r, 9600)) + " and the bolt is at " + ang(r, 9600) + "."; } },
+      { label: "The count starts again: one wrong code is just <code>Wrong code</code>", test: function (r) { return row(r, 10700, 0, "Wrong code") || "After closing and one wrong code the screen shows " + show(scr(r, 10700)) + ". Set wrong = 0 after the lock-out and after a right code."; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-change"), {
+    id: "arduino-6-3-turn-change", kind: "turn",
+    title: "A new secret",
+    html: "<p>Add mode 2. While open, <b>A</b> shows <code>New code:</code>; the next 4 digits show as stars and become the new secret; then show <code>Saved</code> (the door stays open). After closing, only the new code opens.</p>",
+    parts: PARTS,
+    example: "Open\nNew code: / ****\nSaved\nEnter code:\nOpen", exampleTitle: "The checker opens with 1234, sets 4321, closes, and opens with 4321. The screen shows:",
+    starter: PART2.replace("    if (key == '*') {\n      door.write(0);\n      mode = 0;\n      showStart();\n    }\n  }\n}\n", "    if (key == '*') {\n      door.write(0);\n      mode = 0;\n      showStart();\n    }\n    // A: start a new code (mode 2)\n\n  }\n  // mode 2: the next 4 digits are the new secret\n\n}\n"),
+    run: { loops: 1, keys: K("1234#").concat([[1300, "A"]], K("4321", 1500), [[2500, "*"]], K("4321#", 2900)), untilMs: 4000 },
+    hints: ["In mode 1: else if (key == 'A') { mode = 2; count = 0; lcd.clear(); lcd.print(\"New code:\"); lcd.setCursor(0, 1); }", "else if (mode == 2) { if (key >= '0' && key <= '9') { secret[count] = key; count++; lcd.print(\"*\"); ... } }", "if (count == 4) { mode = 1; lcd.clear(); lcd.print(\"Saved\"); }"],
+    checks: [
+      { label: "A → <code>New code:</code>", test: function (r) { return row(r, 1400, 0, "New code:") || "After A the screen shows " + show(scr(r, 1400)) + "."; } },
+      { label: "Stars while typing the new code", test: function (r) { return row(r, 1800, 1, "**") || "After 4 3 the screen shows " + show(scr(r, 1800)) + "."; } },
+      { label: "4 digits → <code>Saved</code>, door still open", test: function (r) { return row(r, 2300, 0, "Saved") && r.servoAt(10, 2300) === 90 || "After the 4th digit the screen shows " + show(scr(r, 2300)) + " and the bolt is at " + ang(r, 2300) + "."; } },
+      { label: "The new code 4321 opens the safe", test: function (r) { return row(r, 3900, 0, "Open") && r.servoAt(10, 3900) === 90 || "After 4321# the screen shows " + show(scr(r, 3900)) + "."; } }
+    ]
+  });
+
+  var TK = K("12*", 300).concat(K("1234#", 1100), [[2300, "A"]], K("9876", 2500), [[4500, "*"]], K("1234#", 4900), K("9876#", 7000), [[8200, "*"]],
+    K("0#", 8600), K("0#", 10000), K("0#", 11400), K("9876#", 12000));
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-6-3-test", kind: "project",
+    title: "Keypad safe",
+    html: "<ul><li>Start: bolt 0°, <code>Enter code:</code>, a click (1500 Hz, 50 ms) for every key.</li>" +
+      "<li>Typing: up to 4 stars on row 1; <b>*</b> clears; <b>#</b> checks.</li>" +
+      "<li>Right code: bolt 90°, <code>Open</code>. While open: <b>*</b> closes, <b>A</b> sets a new 4-digit code (<code>New code:</code>, stars, then <code>Saved</code>).</li>" +
+      "<li>Wrong code: <code>Wrong code</code> + 200 Hz buzz for 1 s. The third wrong code in a row: <code>Locked</code> with <code>Wait 5 s</code> … <code>Wait 1 s</code>.</li></ul>",
+    parts: PARTS,
+    example: "Enter code: / **\nOpen\nNew code: / ****\nSaved\nEnter code:\nWrong code      (the old code no longer works)\nOpen            (the new code works)\nWrong code, Wrong code, Locked / Wait 5 s ...", exampleTitle: "The checker uses the safe like this. Your screen shows:",
+    starter: "// Keypad safe\n" + HEAD + "int mode = 0;\nint wrong = 0;\n" + SHOW + SETUP + "\nvoid loop() {\n" + KEY + "\n}\n",
+    run: { loops: 1, keys: TK, untilMs: 17300 },
+    hints: ["Start from your Part 2 program, then add Part 3 (wrong, Locked) and Part 4 (mode 2).", "check() resets wrong = 0 when the code is right.", "loop(): if (mode == 0) { ... } else if (mode == 1) { * and A } else if (mode == 2) { new digits }"],
+    checks: [
+      { label: "Stars and clear", test: function (r) { return row(r, 600, 0, "Enter code:") && row(r, 600, 1, "**") && row(r, 900, 1, "") || "At 0.6 s the screen shows " + show(scr(r, 600)) + ", at 0.9 s " + show(scr(r, 900)) + "."; } },
+      { label: "1234# opens (bolt 90°)", test: function (r) { return row(r, 2200, 0, "Open") && r.servoAt(10, 2200) === 90 || "After 1234# the screen shows " + show(scr(r, 2200)) + ", bolt " + ang(r, 2200) + "."; } },
+      { label: "A + 9876 → <code>Saved</code>, * closes", test: function (r) { return row(r, 2400, 0, "New code:") && row(r, 3300, 0, "Saved") && row(r, 4700, 0, "Enter code:") && r.servoAt(10, 4700) === 0 || "At 2.4 s: " + show(scr(r, 2400)) + ", 3.3 s: " + show(scr(r, 3300)) + ", 4.7 s: " + show(scr(r, 4700)) + " (bolt " + ang(r, 4700) + ")."; } },
+      { label: "Old code is wrong now, new code opens", test: function (r) { return row(r, 6000, 0, "Wrong code") && !opened(r, 4600, 6900) && row(r, 8000, 0, "Open") && r.servoAt(10, 8000) === 90 || "At 6 s (old code): " + show(scr(r, 6000)) + ", at 8 s (new code): " + show(scr(r, 8000)) + "."; } },
+      { label: "Three wrong codes: <code>Locked</code> + countdown, keys ignored", test: function (r) { return row(r, 13100, 0, "Locked") && row(r, 13100, 1, "Wait 4 s") && !opened(r, 8300, 17300) || "At 13.1 s the screen shows " + show(scr(r, 13100)) + (opened(r, 8300, 17300) ? " and the safe opened during the lock-out!" : "."); } },
+      { label: "Back to <code>Enter code:</code> after the lock-out", test: function (r) { return row(r, 17000, 0, "Enter code:") && r.servoAt(10, 17000) === 0 || "At 17 s the screen shows " + show(scr(r, 17000)) + "."; } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>

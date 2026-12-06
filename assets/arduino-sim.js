@@ -673,6 +673,7 @@
       if (o.kind === "keypad") {
         /* getKey: the next key press (once per press), or NO_KEY (0) */
         var label = null;
+        while (this.keyScript.length && this.keyScript[0].at + 100 < this.time) this.keyScript.shift();   // a press lasts about 100 ms: pressed during a delay() = missed, like a real keypad
         if (this.keyScript.length && this.keyScript[0].at <= this.time) label = this.keyScript.shift().key;
         else if (this.keyQueue.length) label = this.keyQueue.shift();
         if (label === null) return V("char", 0);
@@ -912,7 +913,7 @@
           if (args[0].v < 0) throw new SimError(L, "delay needs a positive number of milliseconds.");
           this.time += args[0].v; yield { delay: args[0].v }; return undefined;
         case "delayMicroseconds": need(1); return undefined;
-        case "millis": return V("ulong", this.time);
+        case "millis": this.time += 0.02; return V("ulong", Math.floor(this.time));   // a tiny cost, so a while (millis() ...) wait can end
         case "micros": return V("ulong", this.time * 1000);
         case "pinMode": need(2); this.modes[args[0].v] = args[1].v; return undefined;
         case "digitalWrite": {
@@ -930,6 +931,7 @@
         }
         case "digitalRead": {
           need(1);
+          this.time += 0.05;                                         // a tiny cost, so a while (digitalRead(...)) wait can end
           var rp = args[0].v, md = this.modes[rp];
           if (md === 1) return V("int", this.pins[rp] || 0);              // reading an output pin: its own value
           var pressed = this.buttonAt(rp);

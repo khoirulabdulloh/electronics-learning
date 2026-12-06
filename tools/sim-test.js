@@ -107,3 +107,6 @@ byte rowPins[ROWS] = {9, 8, 7, 6}; byte colPins[COLS] = {5, 4, 3, 2};
 Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
 void setup(){ Serial.begin(9600); }
 void loop(){ char key = keypad.getKey(); if (key != NO_KEY) { Serial.println(key); } }`, {keys: [[100, "1"], [300, "#"], [500, "D"]], untilMs: 800, loops: 5});
+// Part 6: busy-wait loops must end
+t("busyWait", `void setup(){ Serial.begin(9600); pinMode(2, INPUT_PULLUP); unsigned long s = millis(); while (digitalRead(2) == HIGH) { } Serial.println(millis() - s); unsigned long t0 = millis(); while (millis() - t0 < 500) { } Serial.println(millis() - t0); }
+void loop(){}`, {presses: [{pin: 2, at: 1200, dur: 100}], untilMs: 2000, loops: 1});

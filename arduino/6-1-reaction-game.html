@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Reaction Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .rx-lab .stage { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .rx-led { width: 64px; height: 64px; border-radius: 50%; background: #5A2A2A; border: 4px solid #1B2A41; flex: none; transition: background .05s; }
+  .rx-led.on { background: #FF3B30; box-shadow: 0 0 24px #FF3B30; }
+  .rx-btn { width: 120px; height: 120px; border-radius: 50%; border: 6px solid #1B2A41; background: #4A5A72; color: #fff; font: 700 1.1rem Lexend, sans-serif; cursor: pointer; flex: none; }
+  .rx-btn:active { background: #1B2A41; }
+  .rx-lab .mini-lcd { display: inline-block; background: #8ED14F; border: 6px solid #1B2A41; border-radius: 6px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 1.05rem; white-space: pre; color: #1E2A12; letter-spacing: 1px; max-width: 100%; overflow-x: auto; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+  .flow span { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; background: #fff; font-size: 0.92rem; }
+  .flow b { color: var(--amp); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+    <span class="crumb">Arduino · Part 6</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num">Lesson 6.1</span>
+      <h1>Reaction game</h1>
+      <p>How fast are you? A light comes on at a <mark>random moment</mark>, you hit the button, and the screen shows your time in milliseconds. Your first full project: LED, button, buzzer and LCD together.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="460" height="280" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="250" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="152" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="44">5V</text><text x="94" y="68">SDA</text><text x="94" y="92">SCL</text><text x="94" y="124">D9</text><text x="94" y="186">D8</text><text x="94" y="220">D2</text><text x="94" y="254">GND</text></g>
+        <g stroke-width="2.5" fill="none">
+          <path d="M100 40 H310" stroke="#C62F2F"/><path d="M100 64 H310" stroke="#2563C9"/><path d="M100 88 H310" stroke="#1E8C5A"/>
+          <path d="M100 120 H140 M180 120 H220" stroke="#D4A400"/><path d="M244 120 H330 V250" stroke="#1B2A41"/>
+          <path d="M100 182 H206" stroke="#D9621E"/><path d="M234 182 H290 V250" stroke="#1B2A41"/>
+          <path d="M100 216 H176" stroke="#00878F"/><path d="M210 216 H250 V250" stroke="#1B2A41"/>
+          <path d="M100 250 H420 V100" stroke="#1B2A41"/>
+        </g>
+        <rect x="140" y="112" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <text x="160" y="106" font-size="10" fill="#1B2A41" text-anchor="middle">220 Ω</text>
+        <path d="M222 110 V130 L242 120 Z" fill="#FFB3AE" stroke="#1B2A41" stroke-width="2"/><path d="M243 110 V130" stroke="#1B2A41" stroke-width="2.5"/>
+        <g stroke="#E2412E" stroke-width="1.6" fill="#E2412E"><path d="M234 106 L242 96"/><path d="M242 96 l-1 5 l-4 -2 Z"/><path d="M242 108 L250 98"/><path d="M250 98 l-1 5 l-4 -2 Z"/></g>
+        <text x="232" y="146" font-size="10" fill="#1B2A41" text-anchor="middle">LED</text>
+        <circle cx="220" cy="182" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="220" y="187" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text>
+        <text x="220" y="163" font-size="10" fill="#1B2A41" text-anchor="middle">buzzer</text>
+        <circle cx="178" cy="216" r="3" fill="#1B2A41"/><circle cx="208" cy="216" r="3" fill="#1B2A41"/><path d="M174 204 H212 M193 204 V196" stroke="#1B2A41" stroke-width="2.5"/>
+        <text x="193" y="236" font-size="10" fill="#1B2A41" text-anchor="middle">button</text>
+        <rect x="310" y="22" width="130" height="78" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="9" fill="#1B2A41"><text x="316" y="44">VCC</text><text x="316" y="68">SDA</text><text x="316" y="92">SCL</text><text x="406" y="94">GND</text></g>
+        <rect x="346" y="34" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
+        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="50">Time:312</text><text x="351" y="66">Best:280</text></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson parts">
+    <ul class="toc">
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#build">1. Build: wait for it</a></li>
+      <li><a href="#measure">2. Measure with millis()</a></li>
+      <li><a href="#cheat">3. No cheating</a></li>
+      <li><a href="#best">4. Best time</a></li>
+      <li><a href="#test">Test project</a></li>
+      <li><a href="#help">If it does not work</a></li>
+      <li><a href="#practice">Practice</a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="start">
+    <span class="part-num">Start here</span>
+    <h2>What you need</h2>
+    <div class="need">
+      <div><b>Parts you know</b><span>Red LED + 220 Ω (Lesson 2.1), push button (2.4), buzzer (4.1), LCD with I2C board (5.1).</span></div>
+      <div><b>Breadboard + about 14 wires</b><span>The LCD sits in the top right, the rest on the left.</span></div>
+      <div><b>A friend</b><span>Games are more fun with a second player. Who is faster?</span></div>
+    </div>
+    <h3>Word bank</h3>
+    <ul class="words">
+      <li><strong>Reaction time</strong> – the time between seeing a signal and doing something. For most people about 200–300 ms</li>
+      <li><strong>millis()</strong> – the number of milliseconds since the board started (Lesson 2.5). Like a stopwatch that never stops</li>
+      <li><strong>unsigned long</strong> – a box for very big whole numbers (up to about 4 billion), the right type for millis()</li>
+      <li><strong>while loop</strong> – repeats its block as long as something is true. <code>while (digitalRead(2) == HIGH) { }</code> waits for a press</li>
+      <li><strong>Random</strong> – a number you cannot guess: <code>random(1000, 3000)</code> gives 1000 … 2999</li>
+    </ul>
+  </section>
+
+  <section class="part" id="build">
+    <span class="part-num">Part 1</span>
+    <h2>Build: wait for it</h2>
+    <p class="lead">Everything you need is on one breadboard. The game starts with a <mark>random wait</mark>, so nobody can guess when the light comes on.</p>
+    <h3>1. Schematic</h3>
+    <figure style="max-width:580px">
+      <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D9 through 220 ohm to the LED; D8 to the buzzer; D2 to the button; all to GND. 5V, SDA, SCL and GND to the LCD">
+        <rect width="460" height="280" fill="#fff"/>
+        <rect x="20" y="16" width="80" height="250" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="60" y="152" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
+        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="44">5V</text><text x="94" y="68">SDA</text><text x="94" y="92">SCL</text><text x="94" y="124">D9</text><text x="94" y="186">D8</text><text x="94" y="220">D2</text><text x="94" y="254">GND</text></g>
+        <g stroke-width="2.5" fill="none">
+          <path d="M100 40 H310" stroke="#C62F2F"/><path d="M100 64 H310" stroke="#2563C9"/><path d="M100 88 H310" stroke="#1E8C5A"/>
+          <path d="M100 120 H140 M180 120 H220" stroke="#D4A400"/><path d="M244 120 H330 V250" stroke="#1B2A41"/>
+          <path d="M100 182 H206" stroke="#D9621E"/><path d="M234 182 H290 V250" stroke="#1B2A41"/>
+          <path d="M100 216 H176" stroke="#00878F"/><path d="M210 216 H250 V250" stroke="#1B2A41"/>
+          <path d="M100 250 H420 V100" stroke="#1B2A41"/>
+        </g>
+        <rect x="140" y="112" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <text x="160" y="106" font-size="10" fill="#1B2A41" text-anchor="middle">220 Ω</text>
+        <path d="M222 110 V130 L242 120 Z" fill="#FFB3AE" stroke="#1B2A41" stroke-width="2"/><path d="M243 110 V130" stroke="#1B2A41" stroke-width="2.5"/>
+        <g stroke="#E2412E" stroke-width="1.6" fill="#E2412E"><path d="M234 106 L242 96"/><path d="M242 96 l-1 5 l-4 -2 Z"/><path d="M242 108 L250 98"/><path d="M250 98 l-1 5 l-4 -2 Z"/></g>
+        <text x="232" y="146" font-size="10" fill="#1B2A41" text-anchor="middle">LED</text>
+        <circle cx="220" cy="182" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="220" y="187" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text>
+        <text x="220" y="163" font-size="10" fill="#1B2A41" text-anchor="middle">buzzer</text>
+        <circle cx="178" cy="216" r="3" fill="#1B2A41"/><circle cx="208" cy="216" r="3" fill="#1B2A41"/><path d="M174 204 H212 M193 204 V196" stroke="#1B2A41" stroke-width="2.5"/>
+        <text x="193" y="236" font-size="10" fill="#1B2A41" text-anchor="middle">button</text>
+        <rect x="310" y="22" width="130" height="78" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <g font-size="9" fill="#1B2A41"><text x="316" y="44">VCC</text><text x="316" y="68">SDA</text><text x="316" y="92">SCL</text><text x="406" y="94">GND</text></g>
+        <rect x="346" y="34" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
+        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="50">Time:312</text><text x="351" y="66">Best:280</text></g>
+      </svg>
+      <figcaption>Schematic. Four small circuits share one GND: LED with resistor (D9), buzzer (D8), button (D2) and the LCD (I2C).</figcaption>
+    </figure>
+    <h3>2. Wiring on the breadboard</h3>
+    <figure class="wide">
+      <svg id="wiring61" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: button in 3e and 5e, D2 to 3a, 5a to the top minus rail; buzzer plus in 6h, minus in 9h, D8 down column 6 to 6j, 9j to the bottom minus rail; D9 to 8a, 220 ohm from 8c to 11c, LED long leg 11e, short leg 12e, 12a to the top minus rail (hole 13); LCD in 14c to 17c as in Lesson 5.1"></svg>
+      <figcaption>Wiring diagram. Left to right: button, buzzer (bottom half), LED with resistor, LCD. The two short wires on the left join the top and bottom rails. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <h3>3. Pin map</h3>
+    <figure class="wide">
+      <svg id="pins61" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL, SDA, D9, D8, D2 on the top header; 5V and GND on the bottom header"></svg>
+      <figcaption>Pin map: <b>SCL, SDA, 9, 8, 2</b> on the top row, <b>5V, GND</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+    </figure>
+    <div class="scroll"><table><thead><tr><th>Board pin</th><th>Colour</th><th>To</th><th>Part</th></tr></thead><tbody>
+      <tr><td>2</td><td>teal</td><td>3a</td><td>button (other leg 5a → − rail)</td></tr>
+      <tr><td>8</td><td>orange</td><td>down column 6 to 6j</td><td>buzzer + (− leg 9h, 9j → − rail)</td></tr>
+      <tr><td>9</td><td>yellow</td><td>8a</td><td>220 Ω (8c–11c) → LED long leg 11e, short leg 12e, 12a → − rail</td></tr>
+      <tr><td>SDA, SCL</td><td>blue, green</td><td>16a, 17a</td><td>LCD (GND 14a → − rail, VCC 15a → + rail)</td></tr>
+      <tr><td>GND, 5V</td><td>black, red</td><td>bottom − rail, bottom + rail</td><td>power for everything</td></tr>
+    </tbody></table></div>
+    <div class="note"><strong>In Tinkercad</strong><p>Use a red LED, a 220 Ω resistor, a <b>Pushbutton</b>, a <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. Wire them like the table. For the LCD use the Tinkercad library from Lesson 5.1.</p></div>
+<pre data-hl>
+// Lesson 6.1 - wait for it
+void setup() {
+  Serial.begin(9600);
+  pinMode(9, OUTPUT);              // LED
+  pinMode(2, INPUT_PULLUP);        // button: LOW = pressed
+  Serial.println("Get ready...");
+  delay(random(2000, 5000));       // 2 to 5 seconds, nobody knows
+  digitalWrite(9, HIGH);
+  tone(8, 1000, 100);              // short beep
+  Serial.println("Go!");
+}
+
+void loop() {
+}
+</pre>
+    <div id="turn-wait"></div>
+  </section>
+
+  <section class="part" id="measure">
+    <span class="part-num">Part 2</span>
+    <h2>Measure with millis()</h2>
+    <p class="lead">Read the stopwatch when the light comes on and again when the button is pressed. The <mark>difference</mark> is your reaction time.</p>
+    <div class="lab rx-lab">
+      <h3>Try it: test your reaction</h3>
+      <div class="stage">
+        <div class="rx-led" id="rxLed" aria-hidden="true"></div>
+        <button type="button" class="rx-btn" id="rxBtn">Start</button>
+        <div class="mini-lcd" id="rxLcd" aria-live="polite">Press Start
+                </div>
+      </div>
+      <p id="rxTxt">Press Start, wait for the red light, then press as fast as you can.</p>
+    </div>
+<pre data-hl>
+unsigned long start = millis();       // the light is on: read the stopwatch
+while (digitalRead(2) == HIGH) {      // wait here until the button is pressed
+}
+unsigned long time = millis() - start;
+Serial.print("Time: ");
+Serial.print(time);
+Serial.println(" ms");
+</pre>
+    <p>The empty <code>{ }</code> means: do nothing, just check again. The loop ends the moment the button reads LOW.</p>
+    <div id="turn-measure"></div>
+  </section>
+
+  <section class="part" id="cheat">
+    <span class="part-num">Part 3</span>
+    <h2>No cheating</h2>
+    <p class="lead">Some players press early and hope. With <code>delay()</code> the board cannot see that. Wait with a <mark>millis() loop</mark> instead and check the button while you wait. <code>&amp;&amp; early == false</code> stops the wait the moment someone cheats.</p>
+<pre data-hl>
+unsigned long wait = random(1000, 3000);
+unsigned long t0 = millis();
+bool early = false;
+while (millis() - t0 &lt; wait &amp;&amp; early == false) {   // wait, but stop at once if...
+  if (digitalRead(2) == LOW) {        // ...the button is pressed during the wait!
+    early = true;
+  }
+}
+if (early) {
+  Serial.println("Too soon!");
+  tone(8, 200, 300);                  // low "wrong" buzz
+} else {
+  // light on, beep, measure (Part 2)
+}
+</pre>
+    <div class="flow" aria-label="The steps of one round"><span>Get ready…</span>→<span>random wait <b>(pressed? Too soon!)</b></span>→<span>light + beep</span>→<span>measure</span>→<span>show time</span></div>
+    <div id="turn-cheat"></div>
+  </section>
+
+  <section class="part" id="best">
+    <span class="part-num">Part 4</span>
+    <h2>Best time</h2>
+    <p class="lead">Move the round into <code>loop()</code> so the game goes on and on. A variable outside loop() remembers the <mark>best (smallest) time</mark>.</p>
+<pre data-hl>
+unsigned long best = 99999;           // bigger than any real time
+
+// ... after you know time:
+if (time &lt; best) {
+  best = time;                        // a new record!
+}
+Serial.print("Best: ");
+Serial.print(best);
+Serial.println(" ms");
+delay(2000);                          // a short break before the next round
+</pre>
+    <div id="turn-best"></div>
+  </section>
+
+  <section class="part" id="test">
+    <span class="part-num">Test project</span>
+    <h2>Test project: reaction game on the LCD</h2>
+    <p class="lead">Put it all together. No computer needed to play: the <mark>LCD</mark> tells the player what to do and shows the times.</p>
+    <div id="test-project"></div>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num">If it does not work</span>
+    <h2>Checklist</h2>
+    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-1"></span></p>
+    <ul class="checklist" data-key="arduino-6-1">
+      <li><label><input type="checkbox"><span><span class="q">Every time is 0 ms.</span><span class="fix">The button was still held from the start press. Wait until it is released first: <code>while (digitalRead(2) == LOW) { }</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">It always says "Too soon!".</span><span class="fix">Same reason: the start press is still down when the wait begins. Wait for the release, or add <code>delay(200)</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The light comes on after the same time every round.</span><span class="fix">Add <code>randomSeed(analogRead(A3));</code> in setup(). A free analog pin gives a different start each time.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">Times look strange or negative.</span><span class="fix">Use <code>unsigned long</code> for everything that holds millis(), not int.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The LED never lights.</span><span class="fix">Long leg to the resistor side (11e), short leg to 12e. Check <code>pinMode(9, OUTPUT)</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span><span class="q">The LCD shows nothing.</span><span class="fix">See Lesson 5.1: contrast knob, address 0x27 or 0x3F, <code>lcd.init()</code> and <code>lcd.backlight()</code>.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="part" id="practice">
+    <span class="part-num">Practice</span>
+    <h2>Check yourself</h2>
+    <details><summary>1. The light came on at millis() = 5200. The button was pressed at 5460. What is the reaction time?</summary><div class="answer">260 ms.</div></details>
+    <details><summary>2. Why is <code>delay()</code> not good for the waiting part?</summary><div class="answer">During delay() the board does nothing, so it cannot see an early press.</div></details>
+    <details><summary>3. Why does <code>best</code> start at 99999 and not at 0?</summary><div class="answer">The first real time must be smaller than best so it becomes the first record. Starting at 0, no time would ever be smaller.</div></details>
+    <details><summary>4. What does <code>while (digitalRead(2) == HIGH) { }</code> do?</summary><div class="answer">It waits until the button is pressed (the pin goes LOW).</div></details>
+    <details><summary>5. Which type do you use for millis() values?</summary><div class="answer"><code>unsigned long</code>.</div></details>
+    <h3>Cheat sheet</h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>unsigned long t = millis();</code></td><td>Read the stopwatch</td></tr>
+        <tr><td><code>millis() - start</code></td><td>Time since start</td></tr>
+        <tr><td><code>while (digitalRead(2) == HIGH) { }</code></td><td>Wait for a press</td></tr>
+        <tr><td><code>while (millis() - t0 &lt; wait) { … }</code></td><td>Wait, but keep checking things</td></tr>
+        <tr><td><code>random(1000, 3000)</code></td><td>1000 … 2999</td></tr>
+        <tr><td><code>if (time &lt; best) best = time;</code></td><td>Keep the record</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous lessons">
+    <a href="5-4-keypad.html"><small>&larr; Previous lesson</small>5.4 Keypad</a>
+    <a class="next" href="6-2-room-monitor.html"><small>Next lesson &rarr;</small>6.2 Smart room monitor</a>
+  </nav>
+  <footer>Arduino · Part 6 · Lesson 6.1</footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script>
+(function () {
+  "use strict";
+  Circuit.wiring(document.getElementById("wiring61"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
+    parts: [ { type: "module", kind: "lcd", col: 14, row: "c", pins: ["GND", "VCC", "SDA", "SCL"], colors: ["#1B2A41", "#C62F2F", "#2563C9", "#1E8C5A"], at: [366, 30], text: ["Time: 312 ms", "Best: 280 ms"] },
+      { type: "button", a: "3e", b: "5e" }, { type: "buzzer", plus: "6h", minus: "9h", label: "buzzer", up: false },
+      { type: "res", from: "8c", to: "11c", ohm: 220, label: "R1" }, { type: "led", anode: "11e", cathode: "12e", color: "#E2412E", label: "LED", up: false } ],
+    wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" },
+      { from: "D2", to: "3a", color: "#00878F", lane: 0 }, { from: "5a", to: "T-5", color: "#1B2A41" },
+      { from: "D8", to: "6j", via: 6, color: "#D9621E", lane: 1 }, { from: "9j", to: "B-9", color: "#1B2A41" },
+      { from: "D9", to: "8a", color: "#D4A400", lane: 2 }, { from: "12a", to: "T-13", color: "#1B2A41" },
+      { from: "SDA", to: "16a", color: "#2563C9", lane: 3 }, { from: "SCL", to: "17a", color: "#1E8C5A", lane: 4 }, { from: "14a", to: "T-14", color: "#1B2A41" }, { from: "15a", to: "T+15", color: "#C62F2F" },
+      { from: "GND2", to: "B-17", color: "#1B2A41", lane: 0 }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 1 } ] });
+  Circuit.pinmap(document.getElementById("pins61"), { y: 80, pins: [
+    { pin: "SCL", text: "LCD SCL", color: "#1E8C5A" }, { pin: "SDA", text: "LCD SDA", color: "#2563C9" }, { pin: "D9", text: "LED (220 Ω)", color: "#D4A400" },
+    { pin: "D8", text: "buzzer +", color: "#D9621E" }, { pin: "D2", text: "button", color: "#00878F" },
+    { pin: "5V", text: "+ rails", color: "#C62F2F" }, { pin: "GND2", text: "− rails", color: "#1B2A41" } ] });
+
+  /* reaction lab */
+  var led = document.getElementById("rxLed"), btn = document.getElementById("rxBtn"), lcd = document.getElementById("rxLcd"), txt = document.getElementById("rxTxt");
+  var state = "idle", t0 = 0, timer = null, best = null;
+  function pad(s) { return (s + "                ").slice(0, 16); }
+  function show(a, b) { lcd.textContent = pad(a) + "\n" + pad(b); }
+  btn.addEventListener("click", function () {
+    if (state === "idle") {
+      state = "wait"; btn.textContent = "Wait…"; show("Get ready...", ""); txt.textContent = "Wait for the light. Do not press yet!";
+      timer = setTimeout(function () { state = "go"; led.classList.add("on"); btn.textContent = "PRESS!"; show("GO!", ""); t0 = performance.now(); }, 1000 + Math.random() * 2000);
+    } else if (state === "wait") {
+      clearTimeout(timer); state = "idle"; btn.textContent = "Start"; show("Too soon!", "Press Start"); txt.textContent = "You pressed before the light. In the code: early = true.";
+    } else if (state === "go") {
+      var t = Math.round(performance.now() - t0); led.classList.remove("on"); state = "idle"; btn.textContent = "Start";
+      if (best === null || t < best) best = t;
+      show("Time: " + t + " ms", "Best: " + best + " ms"); txt.textContent = "millis() - start = " + t + ". Press Start to try again.";
+    }
+  });
+  show("Press Start", "");
+})();
+</script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var LED = { type: "led", pin: 9, color: "#E2412E", label: "red LED" };
+  var BTN = { type: "button", pin: 2, label: "button" };
+  var BZ = { type: "buzzer", pin: 8, label: "buzzer" };
+  function presses(list) { return list.map(function (p) { return { pin: 2, at: p[0], dur: p[1] }; }); }
+  function L(r) { return r.lines.map(function (l) { return l.trim(); }).filter(function (l) { return l; }); }
+  function ons(r) { var res = [], last = 0; r.ledEvents.forEach(function (e) { if (e.pin !== 9) return; var v = e.level !== undefined ? e.level : (e.v ? 255 : 0); if (v > 0 && last === 0) res.push(e.t); last = v; }); return res; }
+  function times(r, word) { var re = new RegExp("^" + word + ":\\s*(\\d+)\\s*ms$"); return L(r).map(function (l) { var m = re.exec(l); return m ? +m[1] : null; }).filter(function (x) { return x !== null; }); }
+  function near(a, b) { return Math.abs(a - b) <= 5; }
+  var SET = "  Serial.begin(9600);\n  pinMode(9, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n";
+
+  TaskKit.mount(document.getElementById("turn-wait"), {
+    id: "arduino-6-1-turn-wait", kind: "turn",
+    title: "Shorter random wait",
+    html: "<p>Print <code>Get ready...</code>, wait a random time from <b>1 to 3 seconds</b>, then switch the LED on, beep at <b>1000 Hz</b> for 100 ms and print <code>Go!</code>. All in setup().</p>",
+    parts: [LED, BZ],
+    example: "Get ready...\nGo!", exampleTitle: "Your output (Go! comes 1 to 3 seconds later):",
+    exampleNote: "random(1000, 3000) gives a number from 1000 to 2999.",
+    starter: "void setup() {\n" + SET + "\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 1, untilMs: 3500 },
+    hints: ["Serial.println(\"Get ready...\"); delay(random(1000, 3000));", "digitalWrite(9, HIGH); tone(8, 1000, 100); Serial.println(\"Go!\");"],
+    checks: [
+      { label: "Prints <code>Get ready...</code> then <code>Go!</code>", test: function (r) { var l = L(r); return l[0] === "Get ready..." && l[1] === "Go!" && l.length === 2 || "Your output: " + (l.join(" / ") || "nothing") + "."; } },
+      { label: "The LED comes on after 1 to 3 seconds", test: function (r) { var o = ons(r); return o.length === 1 && o[0] >= 1000 && o[0] <= 3000 || (o.length ? "The LED came on at " + Math.round(o[0]) + " ms." : "The LED never came on.") ; } },
+      { label: "Beep at 1000 Hz when the LED comes on", test: function (r) { var o = ons(r); if (!o.length) return "Switch the LED on first."; return r.toneAt(8, o[0] + 20) === 1000 || "No 1000 Hz tone on pin 8 right after the LED came on."; } },
+      { label: "Uses <code>random()</code>", test: function (r) { return /random\s*\(/.test(r.clean) || "The wait must be random: random(1000, 3000)."; } }
+    ]
+  });
+
+  var WAIT = "  Serial.println(\"Get ready...\");\n  delay(random(1000, 3000));\n  digitalWrite(9, HIGH);\n  tone(8, 1000, 100);\n";
+  TaskKit.mount(document.getElementById("turn-measure"), {
+    id: "arduino-6-1-turn-measure", kind: "turn",
+    title: "Your time",
+    html: "<p>After the light comes on, measure until the button is pressed. Then switch the LED <b>off</b> and print <code>Time: 312 ms</code>.</p>",
+    parts: [LED, BZ, BTN],
+    example: "Get ready...\nTime: 1337 ms", exampleTitle: "The checker presses at 4.0 s. Your output looks like this (the number depends on when the light came on):",
+    starter: "void setup() {\n" + SET + WAIT + "\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 1, presses: presses([[4000, 150]]), untilMs: 4500 },
+    hints: ["unsigned long start = millis(); while (digitalRead(2) == HIGH) { }", "unsigned long time = millis() - start; digitalWrite(9, LOW);", "Serial.print(\"Time: \"); Serial.print(time); Serial.println(\" ms\");"],
+    checks: [
+      { label: "Prints <code>Time: … ms</code>", test: function (r) { return times(r, "Time").length === 1 || "No line like \"Time: 312 ms\". Your output: " + (L(r).join(" / ") || "nothing") + "."; } },
+      { label: "The time is right (press time − light time)", test: function (r) { var o = ons(r), t = times(r, "Time"); if (!o.length || !t.length) return "Light the LED and print the time first."; var want = Math.round(4000 - o[0]); return near(t[0], want) || "You printed " + t[0] + " ms, but the light came on at " + Math.round(o[0]) + " ms and the press was at 4000 ms: " + want + " ms."; } },
+      { label: "The LED goes off after the press", test: function (r) { return r.levelAt(9, 4300) === 0 && ons(r).length === 1 || "The LED is still on after the press. Add digitalWrite(9, LOW);"; } }
+    ]
+  });
+
+  TaskKit.mount(document.getElementById("turn-cheat"), {
+    id: "arduino-6-1-turn-cheat", kind: "turn",
+    title: "Catch the cheater",
+    html: "<p>Wait 1 to 3 seconds with a <code>millis()</code> loop. If the button is pressed during the wait: <b>at once</b> print <code>Too soon!</code>, buzz at <b>200 Hz</b> and do <b>not</b> switch the LED on. Otherwise: LED on, beep, <code>Go!</code>.</p>",
+    parts: [LED, BZ, BTN],
+    example: "Get ready...\nToo soon!", exampleTitle: "The checker cheats: it presses at 0.5 s. Your output:",
+    exampleNote: "The light must stay off, and the buzzer gives a low buzz.",
+    starter: "void setup() {\n" + SET + "  Serial.println(\"Get ready...\");\n  unsigned long wait = random(1000, 3000);\n  unsigned long t0 = millis();\n  bool early = false;\n\n}\n\nvoid loop() {\n}\n",
+    run: { loops: 1, presses: presses([[500, 150]]), untilMs: 3600 },
+    hints: ["while (millis() - t0 < wait && early == false) { if (digitalRead(2) == LOW) { early = true; } }", "if (early) { Serial.println(\"Too soon!\"); tone(8, 200, 300); }", "else { digitalWrite(9, HIGH); tone(8, 1000, 100); Serial.println(\"Go!\"); }"],
+    checks: [
+      { label: "Prints <code>Too soon!</code> (and not Go!)", test: function (r) { var l = L(r); return l.indexOf("Too soon!") >= 0 && l.indexOf("Go!") < 0 || "Your output: " + (l.join(" / ") || "nothing") + "."; } },
+      { label: "Waits the full random time first", test: function (r) { return /while\s*\(\s*millis\s*\(\s*\)/.test(r.clean) || "Use while (millis() - t0 < wait) { ... } so the board can check the button while it waits."; } },
+      { label: "Low buzz (200 Hz) right after the press", test: function (r) { var e = r.toneEvents.filter(function (e) { return e.pin === 8 && e.f === 200; })[0]; return e && e.t < 700 || (e ? "The buzz came at " + Math.round(e.t) + " ms, but the press was at 500 ms. Stop the wait at once: && early == false." : "No 200 Hz tone on pin 8."); } },
+      { label: "The LED stays off", test: function (r) { return ons(r).length === 0 || "The LED came on, but the player cheated!"; } }
+    ]
+  });
+
+  var ROUND = "  Serial.println(\"Get ready...\");\n  delay(random(1000, 3000));\n  digitalWrite(9, HIGH);\n  tone(8, 1000, 100);\n  unsigned long start = millis();\n  while (digitalRead(2) == HIGH) {\n  }\n  unsigned long time = millis() - start;\n  digitalWrite(9, LOW);\n  Serial.print(\"Time: \");\n  Serial.print(time);\n  Serial.println(\" ms\");\n";
+  var BP = presses([[3500, 150], [9000, 150], [14500, 150]]);
+  TaskKit.mount(document.getElementById("turn-best"), {
+    id: "arduino-6-1-turn-best", kind: "turn",
+    title: "Keep the record",
+    html: "<p>The round is already in loop(). After each time, keep the best (smallest) time and print <code>Best: 280 ms</code>. Then wait <b>2 seconds</b> before the next round.</p>",
+    parts: [LED, BZ, BTN],
+    example: "Get ready...\nTime: 1200 ms\nBest: 1200 ms\nGet ready...\nTime: 900 ms\nBest: 900 ms\nGet ready...\nTime: 1500 ms\nBest: 900 ms", exampleTitle: "The checker plays 3 rounds. Your output looks like this (your numbers will differ):",
+    exampleNote: "Best only changes when the new time is smaller.",
+    starter: "unsigned long best = 99999;\n\nvoid setup() {\n" + SET + "}\n\nvoid loop() {\n" + ROUND + "\n}\n",
+    run: { loops: 1, presses: BP, untilMs: 15500 },
+    hints: ["if (time < best) { best = time; }", "Serial.print(\"Best: \"); Serial.print(best); Serial.println(\" ms\");", "delay(2000); at the end of loop()."],
+    checks: [
+      { label: "3 rounds with a <code>Time</code> and a <code>Best</code> each", test: function (r) { var t = times(r, "Time"), b = times(r, "Best"); return t.length >= 3 && b.length >= 3 || "Found " + t.length + " Time lines and " + b.length + " Best lines (should be 3 each). Did you add delay(2000)?"; } },
+      { label: "Best is always the smallest time so far", test: function (r) { var t = times(r, "Time"), b = times(r, "Best"); if (t.length < 3 || b.length < 3) return "Print Time and Best first."; var m = 1e9; for (var i = 0; i < 3; i++) { m = Math.min(m, t[i]); if (b[i] !== m) return "After round " + (i + 1) + " the times are " + t.slice(0, i + 1).join(", ") + " but Best is " + b[i] + "."; } return true; } },
+      { label: "Rounds start 2 s after the last press", test: function (r) { var o = ons(r); return o.length >= 2 && o[1] > 6500 || "The second light came on at " + (o[1] ? Math.round(o[1]) + " ms" : "never") + ". Wait 2 s, then a random 1–3 s."; } }
+    ]
+  });
+
+  var LCDHEAD = "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n";
+  function pad(s) { return (s + "                ").slice(0, 16); }
+  function scr(r, t) { var l = r.lcdAt(t); return l ? l : ["", ""]; }
+  function show(l) { return "\"" + (l[0] || "").replace(/\s+$/, "") + "\" / \"" + (l[1] || "").replace(/\s+$/, "") + "\""; }
+  function lcdNum(r, t, row, word) { var m = new RegExp("^" + word + ":\\s*(\\d+)\\s*ms\\s*$").exec(scr(r, t)[row]); return m ? +m[1] : null; }
+  var TP = presses([[500, 100], [800, 100], [3500, 100], [7000, 100], [10000, 100], [13500, 100]]);
+  TaskKit.mount(document.getElementById("test-project"), {
+    id: "arduino-6-1-test", kind: "project",
+    title: "Reaction game",
+    html: "<ul><li>Top row <code>Press to start</code>. Wait for a press, then for the release.</li>" +
+      "<li>Show <code>Get ready...</code> and wait 1 to 3 s (random) with a millis() loop (Part 3).</li>" +
+      "<li>Pressed during the wait: at once show <code>Too soon!</code>, buzz 200 Hz, wait 2 s, back to the start.</li>" +
+      "<li>Otherwise: LED on, beep 1000 Hz, show <code>GO!</code>, measure until the press, LED off.</li>" +
+      "<li>Show <code>Time: 312 ms</code> on the top row and <code>Best: 280 ms</code> on the bottom row for 2 s, then back to the start.</li></ul>",
+    parts: [LED, BZ, BTN, { type: "lcd" }],
+    example: "Press to start\n\nToo soon!\n\nTime: 2150 ms\nBest: 2150 ms\n\nTime: 1700 ms\nBest: 1700 ms", exampleTitle: "The checker starts, cheats once, then plays 2 rounds. Your screen shows (numbers differ):",
+    exampleNote: "Clear the screen (lcd.clear()) before each new text, so no old letters stay.",
+    starter: "// Reaction game\n" + LCDHEAD + "unsigned long best = 99999;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  pinMode(9, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  lcd.clear();\n  lcd.print(\"Press to start\");\n\n}\n",
+    run: { loops: 1, presses: TP, untilMs: 15800 },
+    hints: ["Start: while (digitalRead(2) == HIGH) { } then while (digitalRead(2) == LOW) { } (press, then release).", "Wait like Part 3 with early = true; if (early) { lcd.clear(); lcd.print(\"Too soon!\"); tone(8, 200, 300); delay(2000); return; }", "return; inside loop() ends this round and loop() starts again from the top.", "After the press: if (time < best) best = time; lcd.clear(); lcd.print(\"Time: \"); lcd.print(time); lcd.print(\" ms\"); lcd.setCursor(0, 1); ... delay(2000);"],
+    checks: [
+      { label: "Shows <code>Press to start</code>", test: function (r) { return scr(r, 300)[0] === pad("Press to start") || "At the start the screen shows " + show(scr(r, 300)) + "."; } },
+      { label: "Early press: <code>Too soon!</code> and a 200 Hz buzz, no light", test: function (r) { return scr(r, 1500)[0] === pad("Too soon!") && r.toneAt(8, 850) === 200 && ons(r).every(function (t) { return t > 2500; }) || "After the early press the screen shows " + show(scr(r, 1500)) + (r.toneAt(8, 850) === 200 ? "." : " and there is no 200 Hz buzz.") + " Did you wait for the release of the start press?"; } },
+      { label: "Back to <code>Press to start</code> 2 s later", test: function (r) { return scr(r, 3300)[0] === pad("Press to start") || "At 3.3 s the screen shows " + show(scr(r, 3300)) + "."; } },
+      { label: "Round 1: right time on the top row", test: function (r) { var o = ons(r).filter(function (t) { return t > 3500 && t < 7000; }); var t = lcdNum(r, 7500, 0, "Time"); if (!o.length) return "The light did not come on between 3.5 s and 7 s."; var want = Math.round(7000 - o[0]); return t !== null && near(t, want) || "At 7.5 s the screen shows " + show(scr(r, 7500)) + " (should be Time: " + want + " ms)."; } },
+      { label: "Round 2: time and best on the bottom row", test: function (r) { var o1 = ons(r).filter(function (t) { return t > 3500 && t < 7000; }), o2 = ons(r).filter(function (t) { return t > 10000 && t < 13500; }); if (!o1.length || !o2.length) return "The light should come on in both rounds."; var a = Math.round(7000 - o1[0]), b = Math.round(13500 - o2[0]), t = lcdNum(r, 14000, 0, "Time"), be = lcdNum(r, 14000, 1, "Best"); return t !== null && near(t, b) && be !== null && near(be, Math.min(a, b)) || "At 14 s the screen shows " + show(scr(r, 14000)) + " (should be Time: " + b + " ms / Best: " + Math.min(a, b) + " ms)."; } },
+      { label: "Beep and LED for each round", test: function (r) { var o = ons(r); return o.length === 2 && o.every(function (t) { return r.toneAt(8, t + 20) === 1000; }) && r.levelAt(9, 7300) === 0 || "Found " + o.length + " lights (should be 2), each with a 1000 Hz beep, and off after the press."; } }
+    ]
+  });
+})();
+</script>
+</body>
+</html>
