@@ -3,7 +3,7 @@
 Hands-on electronics lessons for beginners (about Grade 7), in simple English.
 Pictures, animations you can click, and step-by-step projects. Every project also works in the free Tinkercad simulator.
 
-**Open the site:** https://skillshub-electronics.github.io/electronics-learning/
+**Open the site:** https://khoirulabdulloh.github.io/electronics-learning/
 
 ## For students
 1. Open the link above (phone, tablet or computer).

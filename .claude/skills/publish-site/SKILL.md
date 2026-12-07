@@ -5,8 +5,8 @@ description: Publish changes of the Electronics Learning site to GitHub Pages - 
 
 # Publish the site
 
-Repo: `SkillsHUB-Electronics/electronics-learning` (public), branch `main`, GitHub Pages from `/`.
-Live: https://skillshub-electronics.github.io/electronics-learning/
+Repo: `khoirulabdulloh/electronics-learning` (public), branch `main`, GitHub Pages from `/`.
+Live: https://khoirulabdulloh.github.io/electronics-learning/
 `gh` is logged in as SkillsHUB-Electronics on the user's PC.
 
 ## 1. Before you commit
@@ -26,7 +26,7 @@ Pushing to `main` publishes to students at once: only push work the user asked f
 ## 3. Verify live
 Wait for the build, then check the pages you changed:
 ```
-gh api repos/SkillsHUB-Electronics/electronics-learning/pages/builds/latest --jq '.status+" "+.commit[0:7]'
+gh api repos/khoirulabdulloh/electronics-learning/pages/builds/latest --jq '.status+" "+.commit[0:7]'
 ```
 Repeat every ~10 s until it says `built <your commit>` (usually under a minute). Then open the changed pages on the live URL
 (add `?v=N` to skip the cache) and check they load and work.

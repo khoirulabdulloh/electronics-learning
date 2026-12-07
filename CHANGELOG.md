@@ -88,7 +88,7 @@ All notable changes to the Electronics Learning site. Newest first.
 - `templates/lesson-template.html`: skeleton for new lessons with every required section.
 - `tools/check_site.py` (missing links/anchors, unlinked web addresses, TODO, menu vs parts) and `tools/overlap-scan.js` (layout check at 900 px and 375 px).
 - Repo housekeeping: `CLAUDE.md` (conventions and workflow), this changelog, a longer `README.md`, `.gitignore`, `.gitattributes`, a friendly `404.html` page and a site icon.
-- Site published on GitHub Pages: https://skillshub-electronics.github.io/electronics-learning/
+- Site published on GitHub Pages: https://khoirulabdulloh.github.io/electronics-learning/
 - Dashboard (`index.html`) with course cards: Basic electronics, Arduino, ARM (coming soon).
 - **Basic electronics** course page (`basics/index.html`) with Lesson 1 (basic electronics), Lesson 2 (resistors in series and parallel) and the Capacitor lab.
 - **Arduino** course, Part 0 "Getting ready":

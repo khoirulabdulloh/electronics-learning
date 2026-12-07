@@ -1,7 +1,7 @@
 # CLAUDE.md - Electronics Learning (student website)
 
 Static website of hands-on electronics lessons for beginners (about Grade 7). Published with GitHub Pages:
-https://skillshub-electronics.github.io/electronics-learning/ (repo `SkillsHUB-Electronics/electronics-learning`, branch `main`, folder `/`).
+https://khoirulabdulloh.github.io/electronics-learning/ (repo `khoirulabdulloh/electronics-learning`, branch `main`, folder `/`).
 
 ## Working with the user
 - The user writes **Indonesian**: reply in Indonesian. All page text, code, comments and docs are in **English**.
