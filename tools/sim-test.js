@@ -110,3 +110,36 @@ void loop(){ char key = keypad.getKey(); if (key != NO_KEY) { Serial.println(key
 // Part 6: busy-wait loops must end
 t("busyWait", `void setup(){ Serial.begin(9600); pinMode(2, INPUT_PULLUP); unsigned long s = millis(); while (digitalRead(2) == HIGH) { } Serial.println(millis() - s); unsigned long t0 = millis(); while (millis() - t0 < 500) { } Serial.println(millis() - t0); }
 void loop(){}`, {presses: [{pin: 2, at: 1200, dur: 100}], untilMs: 2000, loops: 1});
+// Embedded patterns: bit operators, fixed-size types, bit helpers, Wire + virtual I2C devices
+function ti(name, src, opts, show) {
+  const c = S.compile(src);
+  if (!c.ok) { console.log(name, "COMPILE ERR line", c.error.line, ":", c.error.msg); return; }
+  const r = S.runFast(c.prog, opts || {});
+  console.log(name, JSON.stringify(r.out).slice(0, 220), r.error ? "ERR " + r.error.line + " " + r.error.msg : "", r.warnings.join(","), show ? show(r) : "");
+}
+ti("bitops", `void setup(){ Serial.begin(9600); uint8_t r = 0b00000000; r |= (1 << 3); r |= 0x01; Serial.println(r, BIN); r &= ~(1 << 0); Serial.println(r, BIN); r ^= 0xFF; Serial.println(r, BIN); r <<= 1; Serial.println(r); r >>= 4; Serial.println(r, HEX); uint16_t w = 0x1234; Serial.println(highByte(w), HEX); Serial.println(lowByte(w), HEX); } void loop(){}`);
+ti("bithelpers", `byte reg = 0; void setup(){ Serial.begin(9600); bitSet(reg, 7); bitSet(reg, 1); Serial.println(reg, BIN); bitClear(reg, 7); Serial.println(reg); bitWrite(reg, 4, 1); Serial.println(bitRead(reg, 4)); Serial.println(reg, HEX); Serial.println(bit(5)); } void loop(){}`);
+ti("bcd", `void setup(){ Serial.begin(9600); byte b = 0x59; int v = (b >> 4) * 10 + (b & 0x0F); Serial.println(v); byte back = ((v / 10) << 4) | (v % 10); Serial.println(back, HEX); } void loop(){}`);
+ti("scan", `#include <Wire.h>
+void setup(){ Serial.begin(9600); Wire.begin(); for (byte a = 1; a < 127; a++) { Wire.beginTransmission(a); if (Wire.endTransmission() == 0) { Serial.print("Found 0x"); Serial.println(a, HEX); } } }
+void loop(){}`, { i2c: [{ type: "tca9535", addr: 0x20 }, { type: "ds3231", addr: 0x68 }] });
+ti("noWireInclude", `void setup(){ Wire.begin(); } void loop(){}`);
+ti("noWireBegin", `#include <Wire.h>\nvoid setup(){ Wire.beginTransmission(0x20); } void loop(){}`);
+ti("addr8bit", `#include <Wire.h>\nvoid setup(){ Wire.begin(); Wire.beginTransmission(0xD0); } void loop(){}`);
+ti("wireTypo", `#include <Wire.h>\nvoid setup(){ Wire.begin(); Wire.begintransmission(0x20); } void loop(){}`);
+ti("tca", `#include <Wire.h>
+void writeReg(byte reg, byte v){ Wire.beginTransmission(0x20); Wire.write(reg); Wire.write(v); Wire.endTransmission(); }
+byte readReg(byte reg){ Wire.beginTransmission(0x20); Wire.write(reg); Wire.endTransmission(); Wire.requestFrom(0x20, 1); return Wire.read(); }
+void setup(){ Serial.begin(9600); Wire.begin(); writeReg(0x06, 0x00); writeReg(0x02, 0b10100101); Serial.println(readReg(0x00), BIN); Serial.println(readReg(0x01), BIN); }
+void loop(){}`, { i2c: [{ type: "tca9535", addr: 0x20, in1: 0b11111101 }] }, r => { const d = r.i2cDev(0x20); return "regs=" + d.regs.map(x => x.toString(16)).join(",") + " p0=" + d.pins(0).toString(2) + " log=" + r.i2cLog.length; });
+ti("rtc", `#include <Wire.h>
+byte bcd2dec(byte b){ return (b >> 4) * 10 + (b & 0x0F); }
+void setup(){ Serial.begin(9600); Wire.begin(); }
+void loop(){ Wire.beginTransmission(0x68); Wire.write(0x00); Wire.endTransmission(); Wire.requestFrom(0x68, 3); byte s = bcd2dec(Wire.read()); byte m = bcd2dec(Wire.read()); byte h = bcd2dec(Wire.read()); Serial.print(h); Serial.print(":"); Serial.print(m); Serial.print(":"); Serial.println(s); delay(5000); }`,
+  { i2c: [{ type: "ds3231", addr: 0x68, time: "2026-12-31 23:59:50" }], loops: 3 }, r => "regs=" + r.i2cDev(0x68).regs.slice(0, 7).map(x => x.toString(16)).join(","));
+ti("rtcSet", `#include <Wire.h>
+byte dec2bcd(byte v){ return ((v / 10) << 4) | (v % 10); }
+void setup(){ Serial.begin(9600); Wire.begin(); Wire.beginTransmission(0x68); Wire.write(0x00); Wire.write(dec2bcd(30)); Wire.write(dec2bcd(15)); Wire.write(dec2bcd(7)); Wire.endTransmission();
+ Wire.beginTransmission(0x68); Wire.write(0x11); Wire.endTransmission(); Wire.requestFrom(0x68, 2); int8_t msb = Wire.read(); byte lsb = Wire.read(); float t = msb + (lsb >> 6) * 0.25; Serial.println(t); }
+void loop(){}`, { i2c: [{ type: "ds3231" }], loops: 1, untilMs: 2500 }, r => "regs=" + r.i2cDev(0x68).regs.slice(0, 3).map(x => x.toString(16)).join(","));
+ti("nack", `#include <Wire.h>\nvoid setup(){ Serial.begin(9600); Wire.begin(); Wire.beginTransmission(0x21); Serial.println(Wire.endTransmission()); Serial.println(Wire.requestFrom(0x21, 1)); Serial.println(Wire.read()); } void loop(){}`, { i2c: [{ type: "tca9535" }] });

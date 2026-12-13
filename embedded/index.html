@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="أنماط الأنظمة المدمجة" data-title-id="Pola embedded">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Embedded patterns</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .seven { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .seven li { counter-increment: s; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
+  .seven li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .levels div { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+  .levels div.basic { border-color: var(--farad); } .levels div.mid { border-color: var(--volt); } .levels div.adv { border-color: var(--ohm); }
+  .levels p { margin: 4px 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a>
+    <span class="crumb">Embedded patterns</span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Course · level 2</span><span lang="ar">دورة · المستوى 2</span><span lang="id">Kursus · level 2</span></span>
+      <h1>Embedded patterns</h1>
+      <p lang="en">The same few patterns come back in every chip and every competition task: bits in registers, talking over I2C, state machines, code that never waits, and later the STM32. Learn the pattern once. <mark>Then a new chip is only a new datasheet.</mark></p>
+      <p lang="ar">نفس الأنماط القليلة تتكرر في كل شريحة وفي كل مهمة مسابقة: البتات في السجلات، والتحدث عبر I2C، وآلات الحالة، وكود لا ينتظر أبداً، ثم شرائح STM32 لاحقاً. تعلّم النمط مرة واحدة. <mark>بعدها تصبح الشريحة الجديدة مجرد datasheet جديدة.</mark></p>
+      <p lang="id">Beberapa pola yang sama muncul lagi di setiap chip dan setiap soal lomba: bit di register, bicara lewat I2C, state machine, kode yang tidak pernah menunggu, lalu STM32. Pelajari polanya sekali. <mark>Setelah itu chip baru hanyalah datasheet baru.</mark></p>
+      <p lang="en">Start after the <a href="../arduino/index.html">Arduino course</a> (level 1), Parts 1–2 at least.</p>
+      <p lang="ar">ابدأ بعد <a href="../arduino/index.html">دورة Arduino</a> (المستوى 1)، الأجزاء 1–2 على الأقل.</p>
+      <p lang="id">Mulai setelah <a href="../arduino/index.html">kursus Arduino</a> (level 1), minimal Part 1–2.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="300" height="180" rx="12" fill="#17212F"/>
+        <g font-family="Consolas, monospace" font-size="13" font-weight="700">
+          <text x="38" y="52" fill="#FF9E64">reg <tspan fill="#E6EDF3">|=</tspan> <tspan fill="#E0AF68">(1 &lt;&lt; 3)</tspan>;</text>
+          <text x="38" y="80" fill="#7DCFFF">Wire<tspan fill="#E6EDF3">.beginTransmission(</tspan><tspan fill="#E0AF68">0x68</tspan><tspan fill="#E6EDF3">);</tspan></text>
+          <text x="38" y="108" fill="#E6EDF3">s = <tspan fill="#7DCFFF">bcdToDec</tspan>(<tspan fill="#E0AF68">0x59</tspan>);  <tspan fill="#8B98A9">// 59</tspan></text>
+          <text x="38" y="136" fill="#8B98A9">// state: IDLE -&gt; READY -&gt; RUN</text>
+          <text x="38" y="164" fill="#8B98A9">// HAL_I2C_Mem_Read(...)</text>
+        </g>
+        <g transform="translate(262,150)"><rect width="44" height="34" rx="4" fill="#5B3A8C"/><g fill="#D9B54A"><rect x="4" y="-6" width="4" height="6"/><rect x="14" y="-6" width="4" height="6"/><rect x="24" y="-6" width="4" height="6"/><rect x="34" y="-6" width="4" height="6"/></g></g>
+      </svg>
+    </div>
+  </header>
+
+  <section class="part" id="modules">
+    <span class="part-num"><span lang="en">Modules</span><span lang="ar">الوحدات</span><span lang="id">Modul</span></span>
+    <h2><span lang="en">Do the modules in order</span><span lang="ar">ادرس الوحدات بالترتيب</span><span lang="id">Kerjakan modul secara berurutan</span></h2>
+    <div class="lessons">
+      <a class="lesson-card" href="1-bits-and-registers.html"><b><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></b><h4><span lang="en">Bits and registers</span><span lang="ar">البتات والسجلات</span><span lang="id">Bit dan register</span></h4><p lang="en">Hex, binary, masks, shifts, bit-fields and BCD. Set, clear, toggle and read one bit.</p><p lang="ar">الـ hex والـ binary والأقنعة والإزاحة والـ bit-fields والـ BCD. تشغيل بت واحد وإطفاؤه وقلبه وقراءته.</p><p lang="id">Hex, biner, mask, shift, bit-field dan BCD. Set, clear, toggle dan baca satu bit.</p></a>
+      <a class="lesson-card" href="2-i2c-without-a-library.html"><b><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></b><h4><span lang="en">Talk to chips with I2C</span><span lang="ar">التحدث مع الشرائح عبر I2C</span><span lang="id">Bicara dengan chip lewat I2C</span></h4><p lang="en">Wire without a chip library: scan the bus, write and read drawers, IO expander TCA9535, clock DS3231 in BCD.</p><p lang="ar">مكتبة Wire بدون مكتبة للشريحة: مسح الناقل، الكتابة والقراءة في الأدراج، موسِّع المنافذ TCA9535، الساعة DS3231 بصيغة BCD.</p><p lang="id">Wire tanpa library chip: scan bus, tulis dan baca laci, IO expander TCA9535, jam DS3231 dalam BCD.</p></a>
+      <div class="lesson-card soon"><b><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></b><h4><span lang="en">State machines</span><span lang="ar">آلات الحالة</span><span lang="id">State machine</span></h4><p lang="en">Coming soon. States, events and a transition table.</p><p lang="ar">قريباً. الحالات والأحداث وجدول الانتقالات.</p><p lang="id">Segera. State, event dan tabel transisi.</p></div>
+      <div class="lesson-card soon"><b><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></b><h4><span lang="en">Code that never waits</span><span lang="ar">كود لا ينتظر</span><span lang="id">Kode yang tidak menunggu</span></h4><p lang="en">Coming soon. millis() timing and interrupts.</p><p lang="ar">قريباً. التوقيت بـ millis() والمقاطعات (interrupts).</p><p lang="id">Segera. Timing dengan millis() dan interrupt.</p></div>
+      <div class="lesson-card soon"><b><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></b><h4>STM32 HAL</h4><p lang="en">Coming soon. The same patterns on a 32-bit chip.</p><p lang="ar">قريباً. نفس الأنماط على شريحة 32 بت.</p><p lang="id">Segera. Pola yang sama di chip 32-bit.</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="how">
+    <span class="part-num"><span lang="en">How it works</span><span lang="ar">كيف تعمل</span><span lang="id">Cara kerjanya</span></span>
+    <h2><span lang="en">Every module has the same 7 steps</span><span lang="ar">كل وحدة فيها نفس الخطوات السبع</span><span lang="id">Setiap modul punya 7 langkah yang sama</span></h2>
+    <ol class="seven" lang="en"><li>Why it matters</li><li>New words</li><li>Try it first</li><li>Understand the pattern</li><li>Your turn (checked on the page)</li><li>Level up</li><li>If it does not work</li></ol>
+    <ol class="seven" lang="ar"><li>لماذا هذا مهم</li><li>كلمات جديدة</li><li>جرّب أولاً</li><li>افهم النمط</li><li>دورك (يُفحص في الصفحة)</li><li>ارتقِ مستوى</li><li>إذا لم يعمل</li></ol>
+    <ol class="seven" lang="id"><li>Kenapa penting</li><li>Kata baru</li><li>Coba dulu</li><li>Pahami polanya</li><li>Giliran kamu (dicek di halaman)</li><li>Naik level</li><li>Kalau tidak jalan</li></ol>
+    <h3><span lang="en">Three levels in "Level up"</span><span lang="ar">ثلاثة مستويات في "ارتقِ مستوى"</span><span lang="id">Tiga level di "Naik level"</span></h3>
+    <div class="levels" lang="en">
+      <div class="basic"><span class="tag basic">Basic</span><p>Middle school. Small steps, lots of help.</p></div>
+      <div class="mid"><span class="tag mid">Intermediate</span><p>Vocational school. Read a datasheet table and use it.</p></div>
+      <div class="adv"><span class="tag adv">Advanced</span><p>University and competitions. Tricky cases, like in a real task.</p></div>
+    </div>
+    <div class="levels" lang="ar">
+      <div class="basic"><span class="tag basic">أساسي</span><p>المرحلة المتوسطة. خطوات صغيرة ومساعدة كثيرة.</p></div>
+      <div class="mid"><span class="tag mid">متوسط</span><p>المدرسة المهنية. اقرأ جدولاً من الـ datasheet واستخدمه.</p></div>
+      <div class="adv"><span class="tag adv">متقدم</span><p>الجامعة والمسابقات. حالات صعبة، مثل مهمة حقيقية.</p></div>
+    </div>
+    <div class="levels" lang="id">
+      <div class="basic"><span class="tag basic">Dasar</span><p>SMP. Langkah kecil, banyak bantuan.</p></div>
+      <div class="mid"><span class="tag mid">Menengah</span><p>SMK. Baca tabel datasheet dan pakai.</p></div>
+      <div class="adv"><span class="tag adv">Lanjut</span><p>Kuliah dan lomba. Kasus sulit, seperti soal sungguhan.</p></div>
+    </div>
+    <p class="note" lang="en"><strong>Languages</strong>Choose English, العربية or Indonesia at the top. Code and technical words stay in English, like in datasheets.</p>
+    <p class="note" lang="ar"><strong>اللغات</strong>اختر English أو العربية أو Indonesia في الأعلى. الكود والمصطلحات التقنية تبقى بالإنجليزية، كما في الـ datasheet.</p>
+    <p class="note" lang="id"><strong>Bahasa</strong>Pilih English, العربية atau Indonesia di atas. Kode dan istilah teknis tetap bahasa Inggris, seperti di datasheet.</p>
+  </section>
+  <footer>Embedded patterns · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+</body>
+</html>

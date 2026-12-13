@@ -13,7 +13,7 @@
                 { type: "l293d", col: 8 },                              // chip across the gap, notch on the right: pins 8…1 in row e (cols 8…15), pins 9…16 in row f
                 { type: "motor", a: "13c", b: "10d", at: [480, 80] },  // two leads into holes; body to the right of the breadboard
                 { type: "seg7", col: 14 },                              // 7-segment display across the gap, columns 14-18: top pins g f COM a b, bottom pins e d COM c dp
-                { type: "module", kind: "lcd" | "keypad" | "joystick", col: 14, row: "c", pins: ["GND", "VCC", "SDA", "SCL"], at: [380, 40], text: ["Hello", ""] } ],
+                { type: "module", kind: "lcd" | "keypad" | "joystick" | "ioexp" | "rtc", col: 14, row: "c", pins: ["GND", "VCC", "SDA", "SCL"], at: [380, 40], text: ["Hello", ""] } ],
                                                                          // a module with a row of pins plugged into the breadboard and a cable to its body
        wires: also { from: "D2", to: "14j", via: 9 }: from a top pin, go down in column 9 and then along the target row (to reach the bottom half without crossing)
        wires: [ { from: "D9", to: "3a", color: "#D9621E", lane: 1, n: 1 },  // n = number badge
@@ -298,6 +298,25 @@
           el("rect", { x: kx, y: ky, width: 21, height: 25, rx: 3, fill: /[A-D]/.test(k) ? "#F2C230" : "#E9EDF2" }, g);
           el("text", { x: kx + 10.5, y: ky + 17, "font-size": 11, "font-weight": 800, fill: "#1B2A41", "text-anchor": "middle" }, g, k);
         });
+      } else if (p.kind === "ioexp" || p.kind === "rtc") {
+        /* I2C modules: "ioexp" = 16-bit IO expander board (TCA9535 class), "rtc" = DS3231 clock board with a coin cell */
+        var io = p.kind === "ioexp", bw = 150, bh = 84;
+        el("rect", { x: bx2, y: by2, width: bw, height: bh, rx: 5, fill: io ? "#5B3A8C" : "#1E4F9A", stroke: io ? "#33205A" : "#0F2B57", "stroke-width": 1.5 }, g);
+        el("rect", { x: bx2 + 12, y: by2 + 24, width: io ? 44 : 40, height: io ? 30 : 34, rx: 2, fill: "#1B1F27" }, g);
+        el("text", { x: bx2 + 34, y: by2 + 43, "font-size": 7, "font-weight": 700, fill: "#C9CFD8", "text-anchor": "middle" }, g, io ? "TCA9535" : "DS3231");
+        el("text", { x: bx2 + bw / 2, y: by2 + 14, "font-size": 8, "font-weight": 800, fill: "#fff", "text-anchor": "middle" }, g, p.label || (io ? "IO expander · 0x20" : "RTC clock · 0x68"));
+        if (io) {
+          ["P0", "P1"].forEach(function (nm, r) {
+            el("text", { x: bx2 + 66, y: by2 + 38 + r * 24, "font-size": 7, "font-weight": 700, fill: "#E6DDF5" }, g, nm);
+            for (var k = 0; k < 8; k++) el("rect", { x: bx2 + 80 + k * 8, y: by2 + 31 + r * 24, width: 5, height: 9, fill: "#D9B54A" }, g);
+          });
+          el("text", { x: bx2 + 34, y: by2 + 72, "font-size": 6.5, "font-weight": 700, fill: "#E6DDF5", "text-anchor": "middle" }, g, "A2 A1 A0 = GND");
+        } else {
+          el("circle", { cx: bx2 + 104, cy: by2 + 46, r: 26, fill: "#C9CFD8", stroke: "#8C99AB", "stroke-width": 2 }, g);
+          el("text", { x: bx2 + 104, y: by2 + 49, "font-size": 8, "font-weight": 800, fill: "#4A5A72", "text-anchor": "middle" }, g, "CR2032");
+          el("rect", { x: bx2 + 14, y: by2 + 64, width: 26, height: 12, rx: 1, fill: "#1B1F27" }, g);
+          el("text", { x: bx2 + 27, y: by2 + 72.5, "font-size": 5.5, fill: "#C9CFD8", "text-anchor": "middle" }, g, "24C32");
+        }
       } else if (p.kind === "joystick") {
         el("rect", { x: bx2, y: by2, width: 74, height: 74, rx: 5, fill: "#1E3F8A", stroke: "#0F1F45", "stroke-width": 1.5 }, g);
         el("circle", { cx: bx2 + 37, cy: by2 + 37, r: 27, fill: "#2A2F38" }, g);

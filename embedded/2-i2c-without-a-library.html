@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="التحدث مع الشرائح عبر I2C" data-title-id="Bicara dengan chip lewat I2C">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Talk to chips with I2C</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .buslab .bubble { min-height: 4.6em; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; margin: 10px 0 0; font-size: 1.05rem; }
+  .buslab .bubble b { display: block; color: var(--amp); }
+  .buslab .bubble code { white-space: nowrap; }
+  .buslab .who { font-weight: 700; color: var(--ink-soft); font-size: 0.9rem; }
+  .regmap td:first-child, .regmap td:nth-child(2) { font-family: Consolas, monospace; font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Talk to chips with I2C</span><span lang="ar">التحدث مع الشرائح عبر I2C</span><span lang="id">Bicara dengan chip lewat I2C</span></h1>
+      <p lang="en">Two wires connect many chips. You call a chip by its number, then ask about one of its drawers. You do it yourself, without a library for the chip. <mark>Then any new chip is just a new map of drawers.</mark></p>
+      <p lang="ar">سلكان يربطان شرائح كثيرة. تنادي الشريحة برقمها، ثم تسأل عن أحد أدراجها. تفعل ذلك بنفسك، بدون مكتبة خاصة بالشريحة. <mark>عندها تصبح أي شريحة جديدة مجرد خريطة أدراج جديدة.</mark></p>
+      <p lang="id">Dua kabel menghubungkan banyak chip. Kamu memanggil chip dengan nomornya, lalu bertanya tentang salah satu lacinya. Kamu melakukannya sendiri, tanpa library khusus chip. <mark>Jadi chip baru apa pun hanyalah peta laci yang baru.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="60" width="78" height="100" rx="8" fill="#00878F"/><text x="51" y="116" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">UNO</text>
+        <path d="M90 92 H326" stroke="#2563C9" stroke-width="4"/><path d="M90 128 H326" stroke="#1E8C5A" stroke-width="4"/>
+        <text x="100" y="86" font-size="11" font-weight="800" fill="#2563C9">SDA</text><text x="100" y="146" font-size="11" font-weight="800" fill="#1E8C5A">SCL</text>
+        <rect x="150" y="160" width="74" height="48" rx="6" fill="#5B3A8C"/><text x="187" y="182" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">0x20</text><text x="187" y="198" font-size="9" fill="#E6DDF5" text-anchor="middle">IO expander</text>
+        <rect x="244" y="160" width="74" height="48" rx="6" fill="#1E4F9A"/><text x="281" y="182" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">0x68</text><text x="281" y="198" font-size="9" fill="#CFE0FF" text-anchor="middle">RTC clock</text>
+        <path d="M172 92 V160 M202 128 V160 M266 92 V160 M296 128 V160" stroke="#1B2A41" stroke-width="2"/>
+        <g font-size="12" font-weight="700">
+          <rect x="100" y="12" width="150" height="40" rx="10" fill="#FFF8D6" stroke="#1B2A41" stroke-width="1.5"/>
+          <text x="175" y="37" text-anchor="middle" fill="#1B2A41" lang="en">0x68, drawer 0x00?</text>
+          <text x="175" y="37" text-anchor="middle" fill="#1B2A41" lang="ar">0x68، الدرج 0x00؟</text>
+          <text x="175" y="37" text-anchor="middle" fill="#1B2A41" lang="id">0x68, laci 0x00?</text>
+          <rect x="262" y="12" width="70" height="40" rx="10" fill="#E3F4EB" stroke="#1B2A41" stroke-width="1.5"/>
+          <text x="297" y="37" text-anchor="middle" fill="#1B2A41">0x45</text>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">A clock, a temperature sensor, a screen and 16 extra pins can all share the same two wires. This is I2C.</p>
+    <p class="lead" lang="ar">الساعة وحسّاس الحرارة والشاشة و 16 طرفاً إضافياً يمكن أن تشترك كلها في نفس السلكين. هذا هو I2C.</p>
+    <p class="lead" lang="id">Jam, sensor suhu, layar, dan 16 pin tambahan bisa memakai dua kabel yang sama. Inilah I2C.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Few wires</b><span>Only SDA and SCL (plus power). Up to 100 chips on one bus.</span></div>
+      <div><b>Same steps for every chip</b><span>Call the number, choose the drawer, write or read. Only the map changes.</span></div>
+      <div><b>No library? No problem</b><span>A new chip at a competition often has no ready library. You only need the datasheet.</span></div>
+      <div><b>Clocks use BCD</b><span>The clock chip stores time in BCD drawers. You learned BCD in Module 1.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>أسلاك قليلة</b><span>فقط SDA و SCL (مع الطاقة). حتى 100 شريحة على ناقل واحد.</span></div>
+      <div><b>نفس الخطوات لكل شريحة</b><span>نادِ الرقم، اختر الدرج، اكتب أو اقرأ. الخريطة فقط تتغير.</span></div>
+      <div><b>لا توجد مكتبة؟ لا مشكلة</b><span>الشريحة الجديدة في المسابقة غالباً ليس لها مكتبة جاهزة. تحتاج فقط إلى الـ datasheet.</span></div>
+      <div><b>الساعات تستخدم BCD</b><span>شريحة الساعة تحفظ الوقت في أدراج بصيغة BCD. تعلمت BCD في الوحدة 1.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Kabel sedikit</b><span>Hanya SDA dan SCL (plus daya). Sampai 100 chip dalam satu bus.</span></div>
+      <div><b>Langkah sama untuk semua chip</b><span>Panggil nomornya, pilih lacinya, tulis atau baca. Hanya petanya yang berubah.</span></div>
+      <div><b>Tidak ada library? Tidak masalah</b><span>Chip baru di lomba sering tidak punya library siap pakai. Kamu cukup butuh datasheet.</span></div>
+      <div><b>Jam memakai BCD</b><span>Chip jam menyimpan waktu di laci dalam BCD. Kamu sudah belajar BCD di Modul 1.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>The checker has a virtual TCA9535 and DS3231. You can do every task here.</span></div>
+      <div><b>Real kit (optional)</b><span>Arduino Uno, breadboard, DS3231 clock module, TCA9535 IO expander module, 4 LEDs, 4 × 330 Ω, 2 buttons, 2 × 10 kΩ, wires.</span></div>
+      <div><b>Module 1</b><span>Masks, shifts and BCD. You need <code>bcdToDec</code> again.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>في الفاحص شريحتان افتراضيتان TCA9535 و DS3231. يمكنك حل كل المهام هنا.</span></div>
+      <div><b>عدة حقيقية (اختياري)</b><span>Arduino Uno، لوحة توصيل، وحدة ساعة DS3231، وحدة توسيع منافذ TCA9535، 4 مصابيح LED، 4 مقاومات 330 Ω، زرّان، مقاومتان 10 kΩ، أسلاك.</span></div>
+      <div><b>الوحدة 1</b><span>الأقنعة والإزاحة والـ BCD. ستحتاج <code>bcdToDec</code> مرة أخرى.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Pemeriksa punya TCA9535 dan DS3231 virtual. Semua tugas bisa dikerjakan di sini.</span></div>
+      <div><b>Kit asli (boleh tidak ada)</b><span>Arduino Uno, breadboard, modul jam DS3231, modul IO expander TCA9535, 4 LED, 4 × 330 Ω, 2 tombol, 2 × 10 kΩ, kabel.</span></div>
+      <div><b>Modul 1</b><span>Mask, shift dan BCD. Kamu akan memakai <code>bcdToDec</code> lagi.</span></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <div class="note" lang="en"><strong>Our picture for I2C</strong>The Arduino is the teacher. The chips are students. The teacher calls a student by <b>roll number</b> (the address). Then the teacher asks: "What is in your <b>drawer number 0x00</b>?" Only the student with that number answers.</div>
+    <div class="note" lang="ar"><strong>الصورة التي نستخدمها لـ I2C</strong>الـ Arduino هو المعلم. الشرائح هي الطلاب. المعلم ينادي الطالب <b>برقمه في الكشف</b> (العنوان address). ثم يسأل: "ماذا يوجد في <b>درجك رقم 0x00</b>؟" يجيب فقط الطالب صاحب هذا الرقم.</div>
+    <div class="note" lang="id"><strong>Gambaran kita untuk I2C</strong>Arduino adalah guru. Chip-chip adalah murid. Guru memanggil murid dengan <b>nomor absen</b> (alamat/address). Lalu guru bertanya: "Apa isi <b>laci nomor 0x00</b> kamu?" Hanya murid dengan nomor itu yang menjawab.</div>
+    <h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>I2C</strong> – a way for chips to talk over 2 wires (say "I-squared-C")</li>
+      <li><strong>SDA</strong> – the data wire: the bits travel here</li>
+      <li><strong>SCL</strong> – the clock wire: one pulse for each bit</li>
+      <li><strong>controller</strong> – the chip that starts every talk (the Arduino)</li>
+      <li><strong>target</strong> – a chip that answers (clock, expander, sensor)</li>
+      <li><strong>address</strong> – the roll number of a target, 7 bits: 0x00 to 0x7F</li>
+      <li><strong>ACK / NACK</strong> – "yes, I heard you" / "no answer"</li>
+      <li><strong>register pointer</strong> – the drawer number the chip has open now</li>
+      <li><strong>pull-up resistor</strong> – pulls SDA and SCL up to 5V when nobody talks</li>
+      <li><strong>register map</strong> – the table in the datasheet: drawer number, name, meaning</li>
+      <li><strong>Wire</strong> – the Arduino library that moves the bytes on the bus</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>I2C</strong> – طريقة لتتحدث الشرائح عبر سلكين (تُنطق "آي سكوير سي")</li>
+      <li><strong>SDA</strong> – سلك البيانات: تمر عليه البتات</li>
+      <li><strong>SCL</strong> – سلك الساعة: نبضة واحدة لكل بت</li>
+      <li><strong>controller</strong> – الشريحة التي تبدأ كل حديث (الـ Arduino)</li>
+      <li><strong>target</strong> – الشريحة التي تجيب (الساعة، الموسِّع، الحسّاس)</li>
+      <li><strong>address</strong> – رقم الطالب في الكشف، 7 بتات: من 0x00 إلى 0x7F</li>
+      <li><strong>ACK / NACK</strong> – "نعم، سمعتك" / "لا يوجد رد"</li>
+      <li><strong>register pointer</strong> – رقم الدرج المفتوح الآن في الشريحة</li>
+      <li><strong>pull-up resistor</strong> – مقاومة ترفع SDA و SCL إلى 5V عندما لا يتكلم أحد</li>
+      <li><strong>register map</strong> – الجدول في الـ datasheet: رقم الدرج، اسمه، معناه</li>
+      <li><strong>Wire</strong> – مكتبة Arduino التي تنقل البايتات على الناقل</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>I2C</strong> – cara chip berbicara lewat 2 kabel (dibaca "I-squared-C" atau "I-two-C")</li>
+      <li><strong>SDA</strong> – kabel data: bit-bit lewat di sini</li>
+      <li><strong>SCL</strong> – kabel clock: satu pulsa untuk setiap bit</li>
+      <li><strong>controller</strong> – chip yang memulai setiap percakapan (Arduino)</li>
+      <li><strong>target</strong> – chip yang menjawab (jam, expander, sensor)</li>
+      <li><strong>address</strong> – nomor absen target, 7 bit: 0x00 sampai 0x7F</li>
+      <li><strong>ACK / NACK</strong> – "ya, aku dengar" / "tidak ada jawaban"</li>
+      <li><strong>register pointer</strong> – nomor laci yang sedang dibuka chip</li>
+      <li><strong>resistor pull-up</strong> – menarik SDA dan SCL ke 5V saat tidak ada yang bicara</li>
+      <li><strong>register map</strong> – tabel di datasheet: nomor laci, nama, artinya</li>
+      <li><strong>Wire</strong> – library Arduino yang mengirim byte di bus</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Listen to the bus. The Arduino asks the clock chip for the seconds. Press Next and watch each byte.</p>
+    <p class="lead" lang="ar">استمع إلى الناقل. الـ Arduino يسأل شريحة الساعة عن الثواني. اضغط التالي وراقب كل بايت.</p>
+    <p class="lead" lang="id">Dengarkan bus-nya. Arduino menanyakan detik ke chip jam. Tekan Lanjut dan lihat setiap byte.</p>
+    <div class="lab buslab">
+      <h3><span lang="en">Try it: listen to the I2C bus</span><span lang="ar">جرّب: استمع إلى ناقل I2C</span><span lang="id">Coba: dengarkan bus I2C</span></h3>
+      <div class="lab-row" style="margin-top:0">
+        <span class="seg" role="group" aria-label="Story">
+          <button type="button" id="storyRead" aria-pressed="true"><span lang="en">Read the seconds</span><span lang="ar">قراءة الثواني</span><span lang="id">Baca detik</span></button>
+          <button type="button" id="storyWrong" aria-pressed="false"><span lang="en">Call a wrong number</span><span lang="ar">نداء رقم خطأ</span><span lang="id">Panggil nomor salah</span></button>
+        </span>
+      </div>
+      <svg id="bus" class="diagram" viewBox="0 0 720 250" role="img" aria-label="The I2C bus: the Arduino, the SDA and SCL wires with the bits of the current byte, and two chips at 0x20 and 0x68." data-label-ar="ناقل I2C: الـ Arduino وسلكا SDA و SCL مع بتات البايت الحالي، وشريحتان على 0x20 و 0x68." data-label-id="Bus I2C: Arduino, kabel SDA dan SCL dengan bit dari byte saat ini, dan dua chip di 0x20 dan 0x68." style="margin-top:12px"></svg>
+      <div class="bubble" id="busSay" aria-live="polite"></div>
+      <div class="oplab"><div class="codeline" id="busCode"></div></div>
+      <div class="lab-row">
+        <button type="button" class="btn" id="busBack"></button>
+        <button type="button" class="btn primary" id="busNext"></button>
+        <button type="button" class="btn" id="busReset"></button>
+        <span class="p-count" id="busCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+
+    <h3><span lang="en">A. Build the circuit</span><span lang="ar">أ. ابنِ الدائرة</span><span lang="id">A. Rakit rangkaiannya</span></h3>
+    <h3 style="font-size:1.05rem"><span lang="en">1. Schematic</span><span lang="ar">1. المخطط</span><span lang="id">1. Skema</span></h3>
+    <figure class="wide">
+      <svg viewBox="0 0 760 430" font-family="Lexend, sans-serif" role="img" aria-label="Schematic: Arduino SDA (A4) and SCL (A5) go to the bus with 4.7 kilo-ohm pull-ups to 5V. U2 TCA9535 at 0x20 with A0, A1, A2 to GND; P0.0 to P0.3 each through 330 ohm to an LED to GND; P1.0 and P1.1 each to a button to GND with 10 kilo-ohm pull-ups. U3 DS3231 at 0x68 on the same bus." data-label-ar="المخطط: SDA (A4) و SCL (A5) من الـ Arduino إلى الناقل مع مقاومتي رفع 4.7 كيلو أوم إلى 5V. U2 TCA9535 على 0x20 وأطراف A0 و A1 و A2 إلى GND؛ P0.0 إلى P0.3 كل منها عبر 330 أوم إلى LED ثم GND؛ P1.0 و P1.1 كل منهما إلى زر ثم GND مع مقاومات رفع 10 كيلو أوم. U3 DS3231 على 0x68 على نفس الناقل." data-label-id="Skema: SDA (A4) dan SCL (A5) Arduino ke bus dengan pull-up 4,7 kilo-ohm ke 5V. U2 TCA9535 di 0x20 dengan A0, A1, A2 ke GND; P0.0 sampai P0.3 masing-masing lewat 330 ohm ke LED lalu GND; P1.0 dan P1.1 masing-masing ke tombol lalu GND dengan pull-up 10 kilo-ohm. U3 DS3231 di 0x68 di bus yang sama.">
+<rect width="760" height="430" fill="#fff"/>
+        <path d="M160 40 L500 40" stroke="#C62F2F" stroke-width="2.5" fill="none"/>
+        <text x="505" y="44" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="start">5V</text>
+        <path d="M165 400 L610 400" stroke="#1B2A41" stroke-width="2.5" fill="none"/>
+        <text x="615" y="404" font-size="11" font-weight="700" fill="#1B2A41" text-anchor="start">GND</text>
+        <rect x="20" y="70" width="130" height="260" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
+        <text x="85" y="92" font-size="12" font-weight="800" fill="#00878F" text-anchor="middle">Arduino Uno</text>
+        <text x="142" y="114" font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end">SDA (A4)</text>
+        <text x="142" y="154" font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end">SCL (A5)</text>
+        <text x="142" y="254" font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end">5V</text>
+        <text x="142" y="304" font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end">GND</text>
+        <path d="M150 250 L160 250 L160 40" stroke="#C62F2F" stroke-width="2" fill="none"/>
+        <circle cx="160" cy="40" r="3.5" fill="#1B2A41"/>
+        <path d="M150 300 L165 300 L165 400" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="165" cy="400" r="3.5" fill="#1B2A41"/>
+        <path d="M150 110 L300 110" stroke="#2563C9" stroke-width="2.5" fill="none"/>
+        <path d="M150 150 L300 150" stroke="#1E8C5A" stroke-width="2.5" fill="none"/>
+        <text x="175" y="104" font-size="10" font-weight="700" fill="#2563C9" text-anchor="start">SDA</text>
+        <text x="175" y="144" font-size="10" font-weight="700" fill="#1E8C5A" text-anchor="start">SCL</text>
+        <path d="M205 40 L205 64.0" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M205 86.0 L205 110" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="199" y="64.0" width="12" height="22" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="215" y="73.0" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="start">R5</text>
+        <text x="215" y="85.0" font-size="10" font-weight="600" fill="#4A5A72" text-anchor="start">4.7k</text>
+        <circle cx="205" cy="40" r="3.5" fill="#1B2A41"/>
+        <circle cx="205" cy="110" r="3.5" fill="#1B2A41"/>
+        <path d="M250 40 L250 61" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M250 83 L250 150" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="244" y="61" width="12" height="22" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="260" y="70" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="start">R6</text>
+        <text x="260" y="82" font-size="10" font-weight="600" fill="#4A5A72" text-anchor="start">4.7k</text>
+        <circle cx="250" cy="40" r="3.5" fill="#1B2A41"/>
+        <circle cx="250" cy="150" r="3.5" fill="#1B2A41"/>
+        <rect x="300" y="90" width="150" height="230" rx="4" fill="#F0EAFA" stroke="#5B3A8C" stroke-width="2"/>
+        <text x="375" y="170" font-size="11" font-weight="800" fill="#5B3A8C" text-anchor="middle">U2 TCA9535</text>
+        <text x="375" y="184" font-size="11" font-weight="800" fill="#5B3A8C" text-anchor="middle">0x20</text>
+        <text x="306" y="114" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">SDA</text>
+        <text x="306" y="154" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">SCL</text>
+        <text x="306" y="219" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">A0</text>
+        <text x="306" y="239" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">A1</text>
+        <text x="306" y="259" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">A2</text>
+        <path d="M340 40 L340 90" stroke="#C62F2F" stroke-width="2" fill="none"/>
+        <text x="344" y="102" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">VCC</text>
+        <circle cx="340" cy="40" r="3.5" fill="#1B2A41"/>
+        <path d="M360 320 L360 400" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <text x="364" y="316" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="start">GND</text>
+        <circle cx="360" cy="400" r="3.5" fill="#1B2A41"/>
+        <path d="M300 215 L285 215" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M300 235 L285 235" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M300 255 L285 255" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M285 215 L285 400" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="285" cy="235" r="3.5" fill="#1B2A41"/>
+        <circle cx="285" cy="255" r="3.5" fill="#1B2A41"/>
+        <circle cx="285" cy="400" r="3.5" fill="#1B2A41"/>
+        <text x="444" y="114" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="end">P0.0</text>
+        <path d="M450 110 L468.5 110" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M496.5 110 L515 110" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="468.5" y="104" width="28" height="12" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="482.5" y="101" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">R1 330</text>
+        <path d="M515 110 L530 110" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M530 102 L530 118 L546 110 Z" fill="#FFD6D0" stroke="#1B2A41" stroke-width="2"/>
+        <path d="M546 102 L546 118" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M534 101 L541 93" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M541 93 L536 94 L540 98 Z" fill="#1B2A41"/>
+        <path d="M540 101 L547 93" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M547 93 L542 94 L546 98 Z" fill="#1B2A41"/>
+        <text x="572" y="105" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">LED1</text>
+        <path d="M546 110 L600 110" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <text x="444" y="146" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="end">P0.1</text>
+        <path d="M450 142 L468.5 142" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M496.5 142 L515 142" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="468.5" y="136" width="28" height="12" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="482.5" y="133" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">R2 330</text>
+        <path d="M515 142 L530 142" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M530 134 L530 150 L546 142 Z" fill="#FFD6D0" stroke="#1B2A41" stroke-width="2"/>
+        <path d="M546 134 L546 150" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M534 133 L541 125" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M541 125 L536 126 L540 130 Z" fill="#1B2A41"/>
+        <path d="M540 133 L547 125" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M547 125 L542 126 L546 130 Z" fill="#1B2A41"/>
+        <text x="572" y="137" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">LED2</text>
+        <path d="M546 142 L600 142" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="600" cy="142" r="3.5" fill="#1B2A41"/>
+        <text x="444" y="178" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="end">P0.2</text>
+        <path d="M450 174 L468.5 174" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M496.5 174 L515 174" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="468.5" y="168" width="28" height="12" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="482.5" y="165" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">R3 330</text>
+        <path d="M515 174 L530 174" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M530 166 L530 182 L546 174 Z" fill="#FFD6D0" stroke="#1B2A41" stroke-width="2"/>
+        <path d="M546 166 L546 182" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M534 165 L541 157" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M541 157 L536 158 L540 162 Z" fill="#1B2A41"/>
+        <path d="M540 165 L547 157" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M547 157 L542 158 L546 162 Z" fill="#1B2A41"/>
+        <text x="572" y="169" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">LED3</text>
+        <path d="M546 174 L600 174" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="600" cy="174" r="3.5" fill="#1B2A41"/>
+        <text x="444" y="210" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="end">P0.3</text>
+        <path d="M450 206 L468.5 206" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M496.5 206 L515 206" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="468.5" y="200" width="28" height="12" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="482.5" y="197" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">R4 330</text>
+        <path d="M515 206 L530 206" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M530 198 L530 214 L546 206 Z" fill="#FFD6D0" stroke="#1B2A41" stroke-width="2"/>
+        <path d="M546 198 L546 214" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M534 197 L541 189" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M541 189 L536 190 L540 194 Z" fill="#1B2A41"/>
+        <path d="M540 197 L547 189" stroke="#1B2A41" stroke-width="1.5" fill="none"/>
+        <path d="M547 189 L542 190 L546 194 Z" fill="#1B2A41"/>
+        <text x="572" y="201" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">LED4</text>
+        <path d="M546 206 L600 206" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="600" cy="206" r="3.5" fill="#1B2A41"/>
+        <path d="M600 110 L600 400" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="600" cy="400" r="3.5" fill="#1B2A41"/>
+        <text x="444" y="259" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="end">P1.0</text>
+        <path d="M450 255 L540 255" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M462 222 L478 222" stroke="#1B2A41" stroke-width="2.5" fill="none"/>
+        <text x="470" y="218" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">5V</text>
+        <path d="M470 222 L470 227.5" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M470 249.5 L470 255" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="464" y="227.5" width="12" height="22" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="480" y="236.5" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="start">R7</text>
+        <text x="480" y="248.5" font-size="10" font-weight="600" fill="#4A5A72" text-anchor="start">10k</text>
+        <circle cx="470" cy="255" r="3.5" fill="#1B2A41"/>
+        <path d="M540 255 L548 255" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M592 255 L600 255" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="548" cy="255" r="2.5" fill="#fff" stroke="#1B2A41" stroke-width="1.5"/><circle cx="592" cy="255" r="2.5" fill="#fff" stroke="#1B2A41" stroke-width="1.5"/>
+        <path d="M546 246 L594 246" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M570.0 246 L570.0 240" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <text x="570.0" y="270" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">S1</text>
+        <circle cx="600" cy="255" r="3.5" fill="#1B2A41"/>
+        <text x="444" y="304" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="end">P1.1</text>
+        <path d="M450 300 L540 300" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M492 266 L508 266" stroke="#1B2A41" stroke-width="2.5" fill="none"/>
+        <text x="500" y="262" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">5V</text>
+        <path d="M500 266 L500 272.0" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M500 294.0 L500 300" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <rect x="494" y="272.0" width="12" height="22" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <text x="510" y="281.0" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="start">R8</text>
+        <text x="510" y="293.0" font-size="10" font-weight="600" fill="#4A5A72" text-anchor="start">10k</text>
+        <circle cx="500" cy="300" r="3.5" fill="#1B2A41"/>
+        <path d="M540 300 L548 300" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M592 300 L600 300" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="548" cy="300" r="2.5" fill="#fff" stroke="#1B2A41" stroke-width="1.5"/><circle cx="592" cy="300" r="2.5" fill="#fff" stroke="#1B2A41" stroke-width="1.5"/>
+        <path d="M546 291 L594 291" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <path d="M570.0 291 L570.0 285" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <text x="570.0" y="315" font-size="9" font-weight="700" fill="#1B2A41" text-anchor="middle">S2</text>
+        <circle cx="600" cy="300" r="3.5" fill="#1B2A41"/>
+        <rect x="180" y="220" width="95" height="105" rx="4" fill="#E6EFFC" stroke="#1E4F9A" stroke-width="2"/>
+        <text x="227" y="290" font-size="10" font-weight="800" fill="#1E4F9A" text-anchor="middle">U3 DS3231</text>
+        <text x="227" y="304" font-size="10" font-weight="800" fill="#1E4F9A" text-anchor="middle">0x68</text>
+        <path d="M225 220 L225 150" stroke="#1E8C5A" stroke-width="2.5" fill="none"/>
+        <circle cx="225" cy="150" r="3.5" fill="#1B2A41"/>
+        <text x="225" y="234" font-size="8" font-weight="700" fill="#1B2A41" text-anchor="middle">SCL</text>
+        <path d="M262 220 L262 110" stroke="#2563C9" stroke-width="2.5" fill="none"/>
+        <circle cx="262" cy="110" r="3.5" fill="#1B2A41"/>
+        <text x="262" y="234" font-size="8" font-weight="700" fill="#1B2A41" text-anchor="middle">SDA</text>
+        <path d="M180 250 L160 250" stroke="#C62F2F" stroke-width="2" fill="none"/>
+        <circle cx="160" cy="250" r="3.5" fill="#1B2A41"/>
+        <text x="184" y="254" font-size="8" font-weight="700" fill="#1B2A41" text-anchor="start">VCC</text>
+        <path d="M227 325 L227 400" stroke="#1B2A41" stroke-width="2" fill="none"/>
+        <circle cx="227" cy="400" r="3.5" fill="#1B2A41"/>
+        <text x="231" y="336" font-size="8" font-weight="700" fill="#1B2A41" text-anchor="start">GND</text>
+        <rect x="236" y="250" width="30" height="20" rx="3" fill="#fff" stroke="#1E4F9A"/>
+        <text x="251" y="264" font-size="8" font-weight="700" fill="#1E4F9A" text-anchor="middle">BAT</text>
+      </svg>
+      <figcaption lang="en">Schematic. Most modules already have the 4.7 kΩ pull-ups (R5, R6) on the board. On a phone, swipe sideways.</figcaption>
+      <figcaption lang="ar">المخطط. معظم الوحدات فيها مقاومات الرفع 4.7 kΩ (R5 و R6) على اللوحة. على الهاتف، اسحب إلى الجانب.</figcaption>
+      <figcaption lang="id">Skema. Kebanyakan modul sudah punya pull-up 4,7 kΩ (R5, R6) di papannya. Di HP, geser ke samping.</figcaption>
+    </figure>
+    <h3 style="font-size:1.05rem"><span lang="en">2. Wiring on the breadboard</span><span lang="ar">2. التوصيل على لوحة التجارب</span><span lang="id">2. Rangkaian di breadboard</span></h3>
+    <figure class="wide">
+      <svg id="wiring2" viewBox="0 0 980 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: IO expander plug in 14c to 17c and clock plug in 14h to 17h (GND, VCC, SDA, SCL). Four short jumpers join each column across the gap (14d-14g to 17d-17g). Arduino SDA to 16a, SCL to 17a. 14a to the top minus rail, 15a to the top plus rail. Rails joined at the left. Arduino GND and 5V to the bottom rails." data-label-ar="التوصيل: قابس موسِّع المنافذ في 14c إلى 17c وقابس الساعة في 14h إلى 17h (GND و VCC و SDA و SCL). أربعة أسلاك قصيرة تصل كل عمود عبر الفجوة (14d-14g إلى 17d-17g). SDA من الـ Arduino إلى 16a و SCL إلى 17a. 14a إلى خط السالب العلوي و 15a إلى خط الموجب العلوي. الخطوط موصولة على اليسار. GND و 5V من الـ Arduino إلى الخطوط السفلية." data-label-id="Rangkaian: colokan IO expander di 14c sampai 17c dan colokan jam di 14h sampai 17h (GND, VCC, SDA, SCL). Empat jumper pendek menyambung tiap kolom melewati celah (14d-14g sampai 17d-17g). SDA Arduino ke 16a, SCL ke 17a. 14a ke rel minus atas, 15a ke rel plus atas. Rel disambung di kiri. GND dan 5V Arduino ke rel bawah."></svg>
+      <figcaption lang="en">The I2C bus on the breadboard. The LEDs and buttons on the expander pins are in the schematic. On a phone, swipe sideways.</figcaption>
+      <figcaption lang="ar">ناقل I2C على لوحة التجارب. المصابيح والأزرار على أطراف الموسِّع موجودة في المخطط. على الهاتف، اسحب إلى الجانب.</figcaption>
+      <figcaption lang="id">Bus I2C di breadboard. LED dan tombol di pin expander ada di skema. Di HP, geser ke samping.</figcaption>
+    </figure>
+    <h3 style="font-size:1.05rem"><span lang="en">3. Pin map</span><span lang="ar">3. خريطة الأطراف</span><span lang="id">3. Peta pin</span></h3>
+    <figure class="wide">
+      <svg id="pins2" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SDA and SCL on the top header (the same signals as A4 and A5); 5V and GND on the bottom header." data-label-ar="خريطة الأطراف: SDA و SCL في الصف العلوي (نفس إشارات A4 و A5)؛ 5V و GND في الصف السفلي." data-label-id="Peta pin: SDA dan SCL di header atas (sinyal yang sama dengan A4 dan A5); 5V dan GND di header bawah."></svg>
+    </figure>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th lang="en">From</th><th lang="ar">من</th><th lang="id">Dari</th><th lang="en">To</th><th lang="ar">إلى</th><th lang="id">Ke</th><th lang="en">What</th><th lang="ar">ماذا</th><th lang="id">Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>SDA</td><td>16a</td><td>SDA (data)</td></tr>
+          <tr><td>2</td><td>SCL</td><td>17a</td><td>SCL (clock)</td></tr>
+          <tr><td>3, 4</td><td>14a · 15a</td><td>T− · T+</td><td>GND · VCC</td></tr>
+          <tr><td>5, 6</td><td>GND · 5V</td><td>B− · B+</td><td><span lang="en">power from the board</span><span lang="ar">الطاقة من اللوحة</span><span lang="id">daya dari papan</span></td></tr>
+          <tr><td>7, 8</td><td>T− · T+</td><td>B− · B+</td><td><span lang="en">join the rails</span><span lang="ar">وصل الخطوط</span><span lang="id">menyambung rel</span></td></tr>
+          <tr><td>9–12</td><td>14d–17d</td><td>14g–17g</td><td><span lang="en">the clock module joins the bus</span><span lang="ar">وحدة الساعة تنضم إلى الناقل</span><span lang="id">modul jam ikut tersambung ke bus</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn" lang="en"><strong>Tinkercad?</strong>Tinkercad has no TCA9535 and no DS3231. Do the tasks on this page or with a real kit. You can still try the scanner in Tinkercad with the "LCD 16 x 2 (I2C)": it finds the address of the screen.</div>
+    <div class="note warn" lang="ar"><strong>Tinkercad؟</strong>لا يوجد في Tinkercad شريحة TCA9535 ولا DS3231. حلّ المهام في هذه الصفحة أو بعدة حقيقية. يمكنك تجربة الماسح (scanner) في Tinkercad مع "LCD 16 x 2 (I2C)": سيجد عنوان الشاشة.</div>
+    <div class="note warn" lang="id"><strong>Tinkercad?</strong>Tinkercad tidak punya TCA9535 dan DS3231. Kerjakan tugasnya di halaman ini atau dengan kit asli. Kamu tetap bisa mencoba scanner di Tinkercad dengan "LCD 16 x 2 (I2C)": scanner akan menemukan alamat layarnya.</div>
+
+    <h3><span lang="en">B. Three code patterns</span><span lang="ar">ب. ثلاثة أنماط في الكود</span><span lang="id">B. Tiga pola kode</span></h3>
+    <p lang="en"><b>1. Is anybody there?</b> Call a number. <code>endTransmission()</code> gives <code>0</code> when a chip says ACK, and <code>2</code> when nobody answers.</p>
+    <p lang="ar"><b>1. هل يوجد أحد؟</b> نادِ رقماً. <code>endTransmission()</code> تعطي <code>0</code> عندما تقول الشريحة ACK، وتعطي <code>2</code> عندما لا يجيب أحد.</p>
+    <p lang="id"><b>1. Ada orang?</b> Panggil sebuah nomor. <code>endTransmission()</code> menghasilkan <code>0</code> kalau chip menjawab ACK, dan <code>2</code> kalau tidak ada yang menjawab.</p>
+<pre data-hl>
+Wire.beginTransmission(0x68);
+if (Wire.endTransmission() == 0) {
+  Serial.println("0x68 is here");
+}
+</pre>
+    <p lang="en"><b>2. Write a drawer.</b> Send the drawer number, then the value. Wire collects the bytes and sends them all at <code>endTransmission()</code>.</p>
+    <p lang="ar"><b>2. الكتابة في درج.</b> أرسل رقم الدرج، ثم القيمة. مكتبة Wire تجمع البايتات وترسلها كلها عند <code>endTransmission()</code>.</p>
+    <p lang="id"><b>2. Menulis laci.</b> Kirim nomor laci, lalu nilainya. Wire mengumpulkan byte-byte dan mengirim semuanya saat <code>endTransmission()</code>.</p>
+<pre data-hl>
+void writeReg(byte addr, byte reg, byte value) {
+  Wire.beginTransmission(addr);   // call the roll number
+  Wire.write(reg);                // which drawer
+  Wire.write(value);              // what to put in
+  Wire.endTransmission();         // send it all
+}
+</pre>
+    <p lang="en"><b>3. Read a drawer.</b> First tell the chip which drawer to open. Then ask for bytes. The chip moves to the next drawer after each byte.</p>
+    <p lang="ar"><b>3. القراءة من درج.</b> أولاً أخبر الشريحة أي درج تفتح. ثم اطلب البايتات. الشريحة تنتقل إلى الدرج التالي بعد كل بايت.</p>
+    <p lang="id"><b>3. Membaca laci.</b> Pertama beri tahu chip laci mana yang dibuka. Lalu minta byte-nya. Chip pindah ke laci berikutnya setelah setiap byte.</p>
+<pre data-hl>
+byte readReg(byte addr, byte reg) {
+  Wire.beginTransmission(addr);
+  Wire.write(reg);                // open this drawer
+  Wire.endTransmission();
+  Wire.requestFrom(addr, 1);      // "please tell me 1 byte"
+  return Wire.read();
+}
+</pre>
+
+    <h3><span lang="en">C. The IO expander TCA9535 (0x20)</span><span lang="ar">ج. موسِّع المنافذ TCA9535 (0x20)</span><span lang="id">C. IO expander TCA9535 (0x20)</span></h3>
+    <p lang="en">It gives you 16 extra pins in two ports. This is its register map. It comes from the datasheet.</p>
+    <p lang="ar">يعطيك 16 طرفاً إضافياً في منفذين. هذه خريطة سجلاته. وهي من الـ datasheet.</p>
+    <p lang="id">Chip ini memberi 16 pin tambahan dalam dua port. Ini register map-nya. Diambil dari datasheet.</p>
+    <div class="scroll"><table class="regmap">
+      <thead><tr><th lang="en">Drawer</th><th lang="ar">الدرج</th><th lang="id">Laci</th><th lang="en">Name</th><th lang="ar">الاسم</th><th lang="id">Nama</th><th lang="en">Meaning</th><th lang="ar">المعنى</th><th lang="id">Arti</th></tr></thead>
+      <tbody>
+        <tr><td>0x00 · 0x01</td><td>Input 0 · 1</td><td><span lang="en">the levels on the pins of port 0 / port 1 (read only)</span><span lang="ar">مستويات الأطراف في المنفذ 0 / المنفذ 1 (للقراءة فقط)</span><span lang="id">level pin di port 0 / port 1 (hanya dibaca)</span></td></tr>
+        <tr><td>0x02 · 0x03</td><td>Output 0 · 1</td><td><span lang="en">1 = pin HIGH, 0 = pin LOW (only for output pins)</span><span lang="ar">1 = الطرف HIGH و 0 = الطرف LOW (لأطراف الإخراج فقط)</span><span lang="id">1 = pin HIGH, 0 = pin LOW (hanya untuk pin output)</span></td></tr>
+        <tr><td>0x04 · 0x05</td><td>Polarity 0 · 1</td><td><span lang="en">1 = turn the input bit around</span><span lang="ar">1 = اعكس بت الإدخال</span><span lang="id">1 = balik bit input</span></td></tr>
+        <tr><td>0x06 · 0x07</td><td>Config 0 · 1</td><td><span lang="en">1 = input, 0 = output. <b>At power-on all are 1 (inputs).</b></span><span lang="ar">1 = إدخال و 0 = إخراج. <b>عند التشغيل كلها 1 (إدخال).</b></span><span lang="id">1 = input, 0 = output. <b>Saat dinyalakan semuanya 1 (input).</b></span></td></tr>
+      </tbody>
+    </table></div>
+<pre data-hl>
+writeReg(0x20, 0x06, 0x00);         // port 0: all 8 pins are outputs
+writeReg(0x20, 0x02, 0b00000101);   // LED on P0.0 and P0.2
+byte buttons = readReg(0x20, 0x01); // port 1: a pressed button reads 0
+if ((buttons & (1 << 0)) == 0) {
+  Serial.println("S1 pressed");
+}
+</pre>
+
+    <h3><span lang="en">D. The clock DS3231 (0x68)</span><span lang="ar">د. الساعة DS3231 (0x68)</span><span lang="id">D. Jam DS3231 (0x68)</span></h3>
+    <p lang="en">The time is in drawers 0x00 to 0x06, in BCD. Ask for 3 bytes from drawer 0x00 and you get seconds, minutes and hours.</p>
+    <p lang="ar">الوقت موجود في الأدراج من 0x00 إلى 0x06، بصيغة BCD. اطلب 3 بايتات من الدرج 0x00 فتحصل على الثواني والدقائق والساعات.</p>
+    <p lang="id">Waktu ada di laci 0x00 sampai 0x06, dalam BCD. Minta 3 byte dari laci 0x00, kamu dapat detik, menit dan jam.</p>
+    <div class="scroll"><table class="regmap">
+      <thead><tr><th lang="en">Drawer</th><th lang="ar">الدرج</th><th lang="id">Laci</th><th lang="en">Name</th><th lang="ar">الاسم</th><th lang="id">Nama</th><th lang="en">Meaning</th><th lang="ar">المعنى</th><th lang="id">Arti</th></tr></thead>
+      <tbody>
+        <tr><td>0x00</td><td>Seconds</td><td>BCD 00–59</td></tr>
+        <tr><td>0x01</td><td>Minutes</td><td>BCD 00–59</td></tr>
+        <tr><td>0x02</td><td>Hours</td><td><span lang="en">BCD 00–23 (bit 6 = 0). Bit 6 = 1 means 12-hour mode.</span><span lang="ar">BCD من 00 إلى 23 (البت 6 = 0). البت 6 = 1 يعني نظام 12 ساعة.</span><span lang="id">BCD 00–23 (bit 6 = 0). Bit 6 = 1 artinya mode 12 jam.</span></td></tr>
+        <tr><td>0x03 · 0x04</td><td>Day · Date</td><td><span lang="en">day of the week 1–7 · day of the month (BCD)</span><span lang="ar">يوم الأسبوع 1–7 · يوم الشهر (BCD)</span><span lang="id">hari dalam minggu 1–7 · tanggal (BCD)</span></td></tr>
+        <tr><td>0x05 · 0x06</td><td>Month · Year</td><td>BCD · BCD 00–99</td></tr>
+        <tr><td>0x0F</td><td>Status</td><td><span lang="en">bit 7 = OSF: 1 = the clock stopped once, the time may be wrong</span><span lang="ar">البت 7 = OSF: القيمة 1 تعني أن الساعة توقفت مرة، وقد يكون الوقت خطأ</span><span lang="id">bit 7 = OSF: 1 = jam pernah berhenti, waktunya mungkin salah</span></td></tr>
+        <tr><td>0x11 · 0x12</td><td>Temp MSB · LSB</td><td><span lang="en">temperature: whole degrees · bits 7–6 = quarter degrees</span><span lang="ar">الحرارة: الدرجات الكاملة · البتات 7–6 = أرباع الدرجة</span><span lang="id">suhu: derajat bulat · bit 7–6 = seperempat derajat</span></td></tr>
+      </tbody>
+    </table></div>
+<pre data-hl>
+Wire.beginTransmission(0x68);
+Wire.write(0x00);                    // open drawer 0x00 (seconds)
+Wire.endTransmission();
+Wire.requestFrom(0x68, 3);           // seconds, minutes, hours
+byte s = bcdToDec(Wire.read());
+byte m = bcdToDec(Wire.read());
+byte h = bcdToDec(Wire.read() & 0x3F);   // keep only the hour bits
+</pre>
+
+    <h3><span lang="en">Cheat sheet</span><span lang="ar">ورقة الملخص</span><span lang="id">Ringkasan</span></h3>
+    <div class="scroll"><table class="cheat"><tbody>
+      <tr><td><code>#include &lt;Wire.h&gt;</code> · <code>Wire.begin();</code></td><td><span lang="en">once, at the top and in setup()</span><span lang="ar">مرة واحدة، في الأعلى وفي setup()</span><span lang="id">sekali, di atas dan di setup()</span></td></tr>
+      <tr><td><code>beginTransmission</code> → <code>write</code> → <code>endTransmission</code></td><td><span lang="en">write: address, drawer, value(s)</span><span lang="ar">الكتابة: العنوان، الدرج، القيمة (أو القيم)</span><span lang="id">tulis: alamat, laci, nilai</span></td></tr>
+      <tr><td><code>endTransmission()</code></td><td><span lang="en">0 = OK · 2 = no chip at this address · 3 = the chip refused the data</span><span lang="ar">0 = تم · 2 = لا توجد شريحة على هذا العنوان · 3 = الشريحة رفضت البيانات</span><span lang="id">0 = OK · 2 = tidak ada chip di alamat ini · 3 = chip menolak data</span></td></tr>
+      <tr><td><code>requestFrom(addr, n)</code> → <code>read()</code></td><td><span lang="en">read n bytes from the open drawer on</span><span lang="ar">قراءة n بايت بدءاً من الدرج المفتوح</span><span lang="id">baca n byte mulai dari laci yang terbuka</span></td></tr>
+      <tr><td>0x20 · 0x68 · 0x57</td><td><span lang="en">TCA9535 (A2..A0 = GND) · DS3231 · EEPROM on many DS3231 boards</span><span lang="ar">TCA9535 (A2..A0 = GND) · DS3231 · ذاكرة EEPROM في كثير من لوحات DS3231</span><span lang="id">TCA9535 (A2..A0 = GND) · DS3231 · EEPROM di banyak papan DS3231</span></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">The grey panel in each task is the bus. It shows every chip with its drawers, and the last bytes on the wires.</p>
+    <p class="lead" lang="ar">اللوحة الرمادية في كل مهمة هي الناقل. تعرض كل شريحة مع أدراجها، وآخر البايتات على الأسلاك.</p>
+    <p class="lead" lang="id">Panel abu-abu di setiap tugas adalah bus-nya. Panel ini menampilkan setiap chip dengan lacinya, dan byte terakhir di kabel.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Blink 8 LEDs with one byte (middle school)</span><span lang="ar">اجعل 8 مصابيح تومض ببايت واحد (المرحلة المتوسطة)</span><span lang="id">Kedipkan 8 LED dengan satu byte (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A button through the expander (vocational school)</span><span lang="ar">زر عبر موسِّع المنافذ (المدرسة المهنية)</span><span lang="id">Tombol lewat expander (SMK)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Click switch <b>0</b> in the Port 1 row of the panel while the code runs. A pressed button reads 0.</p>
+        <p lang="ar">انقر على المفتاح <b>0</b> في صف Port 1 في اللوحة أثناء تشغيل الكود. الزر المضغوط يُقرأ 0.</p>
+        <p lang="id">Klik saklar <b>0</b> di baris Port 1 pada panel saat kode berjalan. Tombol yang ditekan terbaca 0.</p>
+        <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Set the clock, check OSF, read the temperature (university and competitions)</span><span lang="ar">اضبط الساعة، افحص OSF، اقرأ الحرارة (الجامعة والمسابقات)</span><span lang="id">Atur jam, cek OSF, baca suhu (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">On an STM32 the HAL does the same three steps in one call. It wants the 8-bit address (<code>0x68 &lt;&lt; 1</code>):</p>
+        <p lang="ar">في STM32 تقوم مكتبة HAL بنفس الخطوات الثلاث في استدعاء واحد. وهي تريد العنوان بـ 8 بتات (<code>0x68 &lt;&lt; 1</code>):</p>
+        <p lang="id">Di STM32, HAL melakukan tiga langkah yang sama dalam satu panggilan. HAL butuh alamat 8-bit (<code>0x68 &lt;&lt; 1</code>):</p>
+<pre data-hl>
+HAL_I2C_Mem_Read(&hi2c1, 0x68 << 1, 0x00, I2C_MEMADD_SIZE_8BIT, buf, 3, 100);
+</pre>
+        <div id="l3"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Start at the top: first the scanner, then the drawers.</span><span lang="ar">ابدأ من الأعلى: أولاً الماسح، ثم الأدراج.</span><span lang="id">Mulai dari atas: scanner dulu, lalu laci-lacinya.</span> <span class="check-progress" data-for="embedded-2"></span></p>
+    <ul class="checklist" data-key="embedded-2">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The scanner finds nothing?</span><span class="fix">Check power and GND first. Then SDA to SDA and SCL to SCL (not swapped). On an Uno, SDA = A4 and SCL = A5.</span></span><span lang="ar"><span class="q">الماسح لا يجد شيئاً؟</span><span class="fix">افحص الطاقة و GND أولاً. ثم SDA إلى SDA و SCL إلى SCL (غير معكوسين). في Uno يكون SDA = A4 و SCL = A5.</span></span><span lang="id"><span class="q">Scanner tidak menemukan apa-apa?</span><span class="fix">Cek daya dan GND dulu. Lalu SDA ke SDA dan SCL ke SCL (tidak tertukar). Di Uno, SDA = A4 dan SCL = A5.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The code hangs at the first Wire command?</span><span class="fix">No pull-ups on SDA and SCL, or a wire is loose. Use 4.7 kΩ to 5V (most modules have them).</span></span><span lang="ar"><span class="q">الكود يتوقف عند أول أمر Wire؟</span><span class="fix">لا توجد مقاومات رفع على SDA و SCL، أو سلك غير مثبّت. استخدم 4.7 kΩ إلى 5V (معظم الوحدات فيها).</span></span><span lang="id"><span class="q">Kode macet di perintah Wire pertama?</span><span class="fix">Tidak ada pull-up di SDA dan SCL, atau ada kabel lepas. Pakai 4,7 kΩ ke 5V (kebanyakan modul sudah punya).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q"><code>endTransmission()</code> gives 2?</span><span class="fix">Wrong address. Use the address from the scanner. 0xD0 is the 8-bit form of 0x68: Wire wants 0x68. For the TCA9535 check pins A2, A1, A0.</span></span><span lang="ar"><span class="q"><code>endTransmission()</code> تعطي 2؟</span><span class="fix">العنوان خطأ. استخدم العنوان من الماسح. 0xD0 هو الشكل ذو 8 بتات للعنوان 0x68: مكتبة Wire تريد 0x68. في TCA9535 افحص الأطراف A2 و A1 و A0.</span></span><span lang="id"><span class="q"><code>endTransmission()</code> menghasilkan 2?</span><span class="fix">Alamat salah. Pakai alamat dari scanner. 0xD0 adalah bentuk 8-bit dari 0x68: Wire butuh 0x68. Untuk TCA9535 cek pin A2, A1, A0.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The scanner also shows 0x57?</span><span class="fix">That is fine. Many DS3231 boards have a small memory chip (EEPROM) at 0x57.</span></span><span lang="ar"><span class="q">الماسح يُظهر 0x57 أيضاً؟</span><span class="fix">هذا طبيعي. كثير من لوحات DS3231 فيها شريحة ذاكرة صغيرة (EEPROM) على 0x57.</span></span><span lang="id"><span class="q">Scanner juga menampilkan 0x57?</span><span class="fix">Itu normal. Banyak papan DS3231 punya chip memori kecil (EEPROM) di 0x57.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q"><code>Wire.read()</code> gives -1 or 255?</span><span class="fix">You did not call <code>requestFrom</code>, or you read more bytes than you asked for.</span></span><span lang="ar"><span class="q"><code>Wire.read()</code> تعطي -1 أو 255؟</span><span class="fix">لم تستدعِ <code>requestFrom</code>، أو قرأت بايتات أكثر مما طلبت.</span></span><span lang="id"><span class="q"><code>Wire.read()</code> menghasilkan -1 atau 255?</span><span class="fix">Kamu belum memanggil <code>requestFrom</code>, atau membaca lebih banyak byte dari yang diminta.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The expander LEDs stay off?</span><span class="fix">At power-on all pins are inputs. Write 0x00 into drawer 0x06 first. Check the LED direction.</span></span><span lang="ar"><span class="q">مصابيح الموسِّع تبقى مطفأة؟</span><span class="fix">عند التشغيل كل الأطراف إدخال. اكتب 0x00 في الدرج 0x06 أولاً. افحص اتجاه الـ LED.</span></span><span lang="id"><span class="q">LED di expander tetap mati?</span><span class="fix">Saat dinyalakan semua pin adalah input. Tulis 0x00 ke laci 0x06 dulu. Cek arah LED.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The time looks wrong, like 89 seconds?</span><span class="fix">The drawers are BCD. Use <code>bcdToDec()</code>. For the hours use <code>&amp; 0x3F</code> first.</span></span><span lang="ar"><span class="q">الوقت يبدو خطأ، مثل 89 ثانية؟</span><span class="fix">الأدراج بصيغة BCD. استخدم <code>bcdToDec()</code>. للساعات استخدم <code>&amp; 0x3F</code> أولاً.</span></span><span lang="id"><span class="q">Waktunya aneh, misalnya 89 detik?</span><span class="fix">Lacinya BCD. Pakai <code>bcdToDec()</code>. Untuk jam pakai <code>&amp; 0x3F</code> dulu.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The clock forgets the time without USB?</span><span class="fix">Check the coin cell. If bit 7 of drawer 0x0F (OSF) is 1, set the time again and clear the bit.</span></span><span lang="ar"><span class="q">الساعة تنسى الوقت بدون USB؟</span><span class="fix">افحص البطارية الصغيرة. إذا كان البت 7 في الدرج 0x0F (OSF) يساوي 1، اضبط الوقت مرة أخرى وامسح البت.</span></span><span lang="id"><span class="q">Jam lupa waktunya tanpa USB?</span><span class="fix">Cek baterai koin. Kalau bit 7 di laci 0x0F (OSF) bernilai 1, atur ulang waktunya dan hapus bit itu.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-bits-and-registers.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Bits and registers</span><span lang="ar">1. البتات والسجلات</span><span lang="id">1. Bit dan register</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to the course &rarr;</span><span lang="ar">العودة إلى الدورة &larr;</span><span lang="id">Kembali ke kursus &rarr;</span></small><span lang="en">Next: state machines (coming soon)</span><span lang="ar">التالي: آلات الحالة (قريباً)</span><span lang="id">Berikutnya: state machine (segera)</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/circuit.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="2-i2c-without-a-library.js"></script>
+</body>
+</html>

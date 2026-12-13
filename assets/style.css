@@ -390,3 +390,109 @@ figure.wide figcaption { position: sticky; left: 0; }
 .vkeypad .keys button { height: 36px; border: 0; border-radius: 6px; background: #E9EDF2; font: inherit; font-weight: 800; cursor: pointer; }
 .vkeypad .keys button.abc { background: #F2C230; }
 .vkeypad .keys button:active { transform: translateY(2px); background: var(--amp); color: #fff; }
+
+/* ---------- languages (assets/i18n.js): picker, draft note, right-to-left for Arabic ---------- */
+.lang-pick { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.lang-pick a { font-size: 0.88rem; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 12px; background: #fff; color: var(--ink); text-decoration: none; }
+.lang-pick a[aria-current] { background: var(--ink); color: #fff; }
+.draft-note { margin: 10px 0 0; max-width: none; font-size: 0.88rem; color: #6B5A00; background: #FFF8D6; border: 1.5px dashed #C9A800; border-radius: 10px; padding: 4px 12px; }
+html[lang="ar"] body { font-family: "Noto Sans Arabic", "Lexend", "Segoe UI", Tahoma, sans-serif; line-height: 1.85; }
+html[lang="ar"] svg { font-family: "Lexend", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; line-height: normal; }
+html[lang="ar"] svg text { unicode-bidi: plaintext; }
+html[lang="ar"] .hero h1, html[lang="ar"] h2 { letter-spacing: 0; line-height: 1.35; }
+/* code, drawings and monitors always read left to right */
+[dir="rtl"] pre, [dir="rtl"] .codebox, [dir="rtl"] .editor, [dir="rtl"] .want, [dir="rtl"] svg, [dir="rtl"] .ltr, [dir="rtl"] .i2c-regs, [dir="rtl"] .bitrow, [dir="rtl"] .readout, [dir="rtl"] select { direction: ltr; }
+[dir="rtl"] .codebox pre, [dir="rtl"] .want, [dir="rtl"] .player-mon pre { text-align: left; }
+code, kbd { unicode-bidi: isolate; }
+[dir="rtl"] code { direction: ltr; }
+[dir="rtl"] .note { border-left: 0; border-right: 6px solid var(--marker); border-radius: 12px 0 0 12px; }
+[dir="rtl"] .note.warn { border-right-color: var(--amp); }
+[dir="rtl"] .note.danger { border-right-color: var(--red); }
+[dir="rtl"] .steps > li { padding: 6px 44px 6px 0; }
+[dir="rtl"] .steps > li::before { left: auto; right: 0; }
+[dir="rtl"] summary { padding: 12px 16px 12px 150px; }
+[dir="rtl"] summary::after { right: auto; left: 14px; }
+@media (max-width: 520px) { [dir="rtl"] summary { padding-left: 16px; } }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="rtl"] .i2c-regs th, [dir="rtl"] .i2c-regs td { text-align: left; }
+[dir="rtl"] .pager a.next { text-align: left; }
+[dir="rtl"] .partnav .btn.primary { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .mini-title b { margin-right: 0; margin-left: 8px; }
+[dir="rtl"] .seg button + button { border-left: 0; border-right: 1.5px solid var(--ink); }
+[dir="rtl"] .task-msg.bad, [dir="rtl"] .task-msg.good { border-left: 0; border-right-width: 6px; border-right-style: solid; border-radius: 10px 0 0 10px; }
+[dir="rtl"] .task-msg.bad { border-right-color: var(--red); }
+[dir="rtl"] .task-msg.good { border-right-color: var(--farad); }
+[dir="rtl"] .task-req .why { padding-left: 0; padding-right: 2.2em; }
+[dir="rtl"] .lesson-card .done-tag { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] figure.wide figcaption { left: auto; right: 0; }
+html[lang="ar"] summary::after { content: "عرض الإجابة"; }
+html[lang="ar"] details[open] summary::after { content: "إخفاء الإجابة"; }
+html[lang="id"] summary::after { content: "Lihat jawaban"; }
+html[lang="id"] details[open] summary::after { content: "Tutup jawaban"; }
+
+/* ---------- Embedded patterns course ---------- */
+/* "Level up" boxes: Basic / Intermediate / Advanced */
+details.level { border-width: 2px; }
+details.level > summary { font-weight: 700; font-size: 1.08rem; }
+details.level > summary::after { content: "Open"; }
+details.level[open] > summary::after { content: "Close"; }
+html[lang="ar"] details.level > summary::after { content: "فتح"; }
+html[lang="ar"] details.level[open] > summary::after { content: "إغلاق"; }
+html[lang="id"] details.level > summary::after { content: "Buka"; }
+html[lang="id"] details.level[open] > summary::after { content: "Tutup"; }
+details.level.basic { border-color: var(--farad); }
+details.level.mid { border-color: var(--volt); }
+details.level.adv { border-color: var(--ohm); }
+details.level .lvl-body { padding: 0 16px 14px; }
+.tag { display: inline-block; font-size: 0.8rem; font-weight: 700; border-radius: 8px; padding: 0 8px; color: #fff; background: var(--ink-soft); margin-inline-end: 6px; }
+.tag.basic { background: var(--farad); } .tag.mid { background: var(--volt); } .tag.adv { background: var(--ohm); }
+/* "Why it matters" cards */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+.why-grid div { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #FBFDFF; }
+.why-grid b { display: block; }
+.why-grid span { font-size: 0.95rem; color: var(--ink-soft); }
+/* the byte "drawer" with 8 switches */
+.bitlab { display: grid; gap: 12px; }
+.bitrow { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: center; }
+.bitrow button { font: inherit; width: 52px; min-width: 0; flex: 0 1 52px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0 4px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
+.bitrow button b { font-family: Consolas, monospace; font-size: 1.5rem; line-height: 1.1; }
+.bitrow button small { font-size: 0.72rem; color: var(--ink-soft); font-weight: 600; }
+.bitrow button[aria-pressed="true"] { background: var(--marker); }
+.bitrow button.hl { outline: 3px solid var(--amp); outline-offset: 1px; }
+.bitrow.ro button { cursor: default; }
+.bitrow.mask button[aria-pressed="true"] { background: var(--volt-bg); border-color: var(--volt); }
+.bitrow .gap { width: 10px; flex: none; }
+.readout { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.readout span { font-family: Consolas, monospace; font-weight: 700; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 12px; }
+.readout span i { unicode-bidi: isolate; font-style: normal; font-family: "Lexend", sans-serif; font-weight: 600; font-size: 0.8rem; color: var(--ink-soft); margin-inline-end: 6px; }
+.oplab select, .oplab input { font: inherit; padding: 5px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
+.oplab .codeline { font-family: Consolas, monospace; font-weight: 700; background: #17212F; color: #E6EDF3; border-radius: 10px; padding: 8px 12px; direction: ltr; text-align: left; overflow-x: auto; white-space: pre; }
+@media (max-width: 520px) { .bitrow { gap: 3px; } .bitrow button { flex-basis: 40px; } .bitrow button b { font-size: 1.15rem; } .bitrow .gap { width: 4px; } }
+.bitlab > * { min-width: 0; } .bitrow { min-width: 0; } .bitrow button { overflow: hidden; }
+/* I2C panel in task boxes (tasks.js) */
+.i2c-panel { margin: 0 0 12px; padding: 12px; background: #F1F5FA; border: 1.5px solid #9AA7B8; border-radius: 12px; }
+.i2c-title { display: block; margin-bottom: 8px; }
+.i2c-devs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 10px; }
+.i2c-dev { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; overflow-x: auto; }
+.i2c-dev > b { display: block; font-size: 0.95rem; }
+.i2c-extra small { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); margin-top: 4px; }
+.i2c-leds, .i2c-sw { display: flex; flex-wrap: wrap; gap: 4px; direction: ltr; }
+@media (max-width: 520px) { .i2c-panel { padding: 8px; } .i2c-dev { padding: 6px 7px; } .i2c-leds i, .i2c-sw button { width: 20px; height: 20px; } .i2c-leds, .i2c-sw { gap: 2px; } .i2c-leds i em, .i2c-sw button em { font-size: 0.62rem; } }
+.i2c-leds i, .i2c-sw button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1B2A41; background: #3B4656; display: grid; place-items: center; padding: 0; }
+.i2c-leds i em, .i2c-sw button em { font-style: normal; font-size: 0.7rem; font-weight: 700; color: #fff; }
+.i2c-leds i.on { background: #E2412E; box-shadow: 0 0 10px 2px rgba(226, 65, 46, 0.7); }
+.i2c-leds i.in { background: #C9CFD8; border-style: dashed; }
+.i2c-leds i.in em { color: var(--ink-soft); }
+.i2c-sw button { border-radius: 6px; background: #B8C2CF; cursor: pointer; }
+.i2c-sw button em { color: var(--ink); }
+.i2c-sw button[aria-pressed="true"] { background: var(--amp); }
+.i2c-sw button[aria-pressed="true"] em { color: #fff; }
+.i2c-clock { display: inline-block; font-family: Consolas, monospace; font-weight: 800; font-size: 1.1rem; background: #17212F; color: #9ECE6A; border-radius: 8px; padding: 2px 10px; direction: ltr; }
+.i2c-regs { min-width: 0; font-family: Consolas, monospace; font-size: 0.82rem; margin-top: 6px; }
+.i2c-regs th, .i2c-regs td { padding: 2px 6px; }
+.i2c-regs th { font-family: "Lexend", sans-serif; }
+.i2c-regs tr.ptr td { background: #FFF4B8; }
+.i2c-log { margin-top: 10px; }
+.i2c-log small { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
+.i2c-log pre { margin: 2px 0 0; background: #17212F; color: #E6EDF3; border-radius: 8px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 0.85rem; min-height: 2.4em; max-height: 11em; overflow: auto; direction: ltr; text-align: left; white-space: pre; }
+.oplab .codeline:empty { display: none; }

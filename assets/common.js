@@ -4,8 +4,13 @@
    - .checklist    : "if it does not work" ticks, remembered in this browser if possible
    - pre[data-hl]  : simple Arduino code colouring + Copy button
 */
+/* Translated pages (assets/i18n.js): keep only the chosen language before anything else runs. */
+if (window.I18N) window.I18N.apply();
+var EL_TR = window.I18N ? window.I18N.ui : function (s, v) { return v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] !== undefined ? v[k] : m; }) : s; };
+
 (function () {
   "use strict";
+  var tr = EL_TR;
 
   /* ---------- step-through ---------- */
   document.querySelectorAll(".stepper").forEach(function (st) {
@@ -17,8 +22,8 @@
     head.innerHTML =
       '<span class="stepper-count" aria-live="polite"></span>' +
       '<span class="dotsnav" aria-hidden="true"></span>' +
-      '<span><button type="button" class="btn back">&larr; Back</button> ' +
-      '<button type="button" class="btn primary next">Next &rarr;</button></span>';
+      '<span><button type="button" class="btn back">' + tr("← Back") + '</button> ' +
+      '<button type="button" class="btn primary next">' + tr("Next →") + '</button></span>';
     var h = st.querySelector(":scope > h3");
     st.insertBefore(head, h ? h.nextSibling : st.firstChild);
     var dots = head.querySelector(".dotsnav");
@@ -27,7 +32,7 @@
     function show() {
       frames.forEach(function (f, k) { f.classList.toggle("on", k === i); });
       dots.querySelectorAll("i").forEach(function (d, k) { d.classList.toggle("on", k === i); });
-      head.querySelector(".stepper-count").textContent = "Step " + (i + 1) + " of " + frames.length;
+      head.querySelector(".stepper-count").textContent = tr("Step {i} of {n}", { i: i + 1, n: frames.length });
       back.disabled = i === 0;
       next.disabled = i === frames.length - 1;
     }
@@ -83,7 +88,7 @@
         b.closest("li").classList.toggle("done", b.checked);
         if (b.checked) { n++; state[k] = 1; }
       });
-      if (out) out.textContent = n + " of " + boxes.length + " checked";
+      if (out) out.textContent = tr("{n} of {m} checked", { n: n, m: boxes.length });
       store(key, JSON.stringify(state));
     }
     boxes.forEach(function (b, k) {
@@ -193,9 +198,9 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "copy";
-    btn.textContent = "Copy";
+    btn.textContent = tr("Copy");
     btn.addEventListener("click", function () {
-      function done(ok) { btn.textContent = ok ? "Copied!" : "Select and copy"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+      function done(ok) { btn.textContent = ok ? tr("Copied!") : tr("Select and copy"); setTimeout(function () { btn.textContent = tr("Copy"); }, 1600); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(src).then(function () { done(true); }, function () { done(false); });
       } else { done(false); }
@@ -210,6 +215,7 @@
    Sections with data-os="win" / "mac" are skipped when the student picked the other system. */
 (function () {
   "use strict";
+  var tr = EL_TR;
   var toc = document.querySelector("nav .toc");
   var all = Array.prototype.slice.call(document.querySelectorAll("section.part[id]"));
   if (!toc || all.length < 2) return;
@@ -244,13 +250,13 @@
   var sa = document.createElement("button");
   sa.type = "button";
   sa.className = "showall-btn";
-  sa.textContent = "Show all parts";
+  sa.textContent = tr("Show all parts");
   var tb = document.querySelector(".topbar");
   if (tb) tb.appendChild(sa);
   sa.addEventListener("click", function () {
     var on = !document.body.classList.contains("showall");
     document.body.classList.toggle("showall", on);
-    sa.textContent = on ? "One part at a time" : "Show all parts";
+    sa.textContent = on ? tr("One part at a time") : tr("Show all parts");
     if (!on) show(cur, true);
   });
 
@@ -269,7 +275,7 @@
   all.forEach(function (sec) {
     var d = document.createElement("div");
     d.className = "partnav";
-    d.innerHTML = '<button type="button" class="btn back">&larr; Back</button><button type="button" class="btn primary next"></button>';
+    d.innerHTML = '<button type="button" class="btn back">' + tr("← Back") + '</button><button type="button" class="btn primary next"></button>';
     sec.appendChild(d);
     d.querySelector(".back").addEventListener("click", function () { go(step(sec, -1)); });
     d.querySelector(".next").addEventListener("click", function () {
@@ -304,11 +310,11 @@
       if (a) a.textContent = k + ". " + title(s);
     });
     prog.querySelector(".t").textContent = title(sec);
-    prog.querySelector(".n").textContent = "Part " + (i + 1) + " of " + l.length;
+    prog.querySelector(".n").textContent = tr("Part {i} of {n}", { i: i + 1, n: l.length });
     prog.querySelector(".fill").style.width = Math.round((i + 1) / l.length * 100) + "%";
     var pn = sec.querySelector(".partnav"), nx = step(sec, 1);
     pn.querySelector(".back").style.visibility = i === 0 ? "hidden" : "visible";
-    pn.querySelector(".next").textContent = nx ? "Next: " + title(nx) + " →" : (nextLesson ? "Next lesson →" : "Finished ✓");
+    pn.querySelector(".next").textContent = nx ? tr("Next: {t} →", { t: title(nx) }) : (nextLesson ? tr("Next lesson →") : tr("Finished ✓"));
     store(partKey, sec.id);
     if (scroll) {
       var top = i === 0 ? 0 : mini.getBoundingClientRect().top + window.scrollY - 10;
@@ -353,7 +359,7 @@
     if (done === "done") {
       a.classList.add("done");
       var b = a.querySelector("b");
-      if (b) b.insertAdjacentHTML("afterend", '<span class="done-tag">✓ Done</span>');
+      if (b) b.insertAdjacentHTML("afterend", '<span class="done-tag">' + EL_TR("✓ Done") + '</span>');
     }
   });
 })();

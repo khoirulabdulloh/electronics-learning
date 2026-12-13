@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="البتات والسجلات" data-title-id="Bit dan register">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Bits and registers</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .nib { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 12px 0; direction: ltr; }
+  .nib span { border: 1.5px solid var(--line); border-radius: 8px; background: #fff; text-align: center; font-family: Consolas, monospace; font-size: 0.9rem; padding: 4px 0; }
+  .nib span b { display: block; font-size: 1.1rem; color: var(--ohm); }
+  @media (max-width: 560px) { .nib { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .goal { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal span { border: 1.5px dashed var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 600; font-size: 0.95rem; background: #fff; }
+  .goal span.ok { border-style: solid; border-color: var(--farad); background: var(--farad-bg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Bits and registers</span><span lang="ar">البتات والسجلات (bits and registers)</span><span lang="id">Bit dan register</span></h1>
+      <p lang="en">Inside a chip there are small numbered drawers. Each drawer holds 8 switches. You will read and change one switch at a time with code. <mark>Every chip, in every year, works this way.</mark></p>
+      <p lang="ar">داخل كل شريحة إلكترونية أدراج صغيرة مرقّمة. كل درج فيه 8 مفاتيح. ستتعلم قراءة مفتاح واحد وتغييره بالكود. <mark>كل الشرائح، في كل سنة، تعمل بهذه الطريقة.</mark></p>
+      <p lang="id">Di dalam chip ada laci-laci kecil bernomor. Setiap laci berisi 8 saklar. Kamu akan membaca dan mengubah satu saklar dengan kode. <mark>Semua chip, setiap tahun, bekerja dengan cara ini.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="150" height="184" rx="10" fill="#1B2A41"/>
+        <g fill="#9AA7B8"><rect x="4" y="34" width="10" height="5"/><rect x="4" y="58" width="10" height="5"/><rect x="4" y="82" width="10" height="5"/><rect x="4" y="106" width="10" height="5"/><rect x="4" y="130" width="10" height="5"/><rect x="4" y="154" width="10" height="5"/><rect x="4" y="178" width="10" height="5"/></g>
+        <g font-family="Consolas, monospace" font-size="12" font-weight="700">
+          <rect x="30" y="32" width="118" height="30" rx="4" fill="#3B4F6B"/><text x="40" y="52" fill="#E6EDF3">0x00</text><circle cx="130" cy="47" r="4" fill="#B8C2CF"/>
+          <rect x="30" y="70" width="118" height="30" rx="4" fill="#3B4F6B"/><text x="40" y="90" fill="#E6EDF3">0x01</text><circle cx="130" cy="85" r="4" fill="#B8C2CF"/>
+          <rect x="30" y="108" width="118" height="30" rx="4" fill="#FFE45C"/><text x="40" y="128" fill="#1B2A41">0x02</text><circle cx="130" cy="123" r="4" fill="#1B2A41"/>
+          <rect x="30" y="146" width="118" height="30" rx="4" fill="#3B4F6B"/><text x="40" y="166" fill="#E6EDF3">0x03</text><circle cx="130" cy="161" r="4" fill="#B8C2CF"/>
+        </g>
+        <path d="M148 123 L186 80 M148 123 L186 168" stroke="#FFE45C" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="186" y="80" width="146" height="88" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="16" text-anchor="middle">
+          <g transform="translate(196,96)">
+            <rect x="0" y="0" width="14" height="30" rx="3" fill="#FFE45C" stroke="#1B2A41"/><text x="7" y="21">1</text>
+            <rect x="16" y="0" width="14" height="30" rx="3" fill="#fff" stroke="#1B2A41"/><text x="23" y="21">0</text>
+            <rect x="32" y="0" width="14" height="30" rx="3" fill="#FFE45C" stroke="#1B2A41"/><text x="39" y="21">1</text>
+            <rect x="48" y="0" width="14" height="30" rx="3" fill="#FFE45C" stroke="#1B2A41"/><text x="55" y="21">1</text>
+            <rect x="66" y="0" width="14" height="30" rx="3" fill="#fff" stroke="#1B2A41"/><text x="73" y="21">0</text>
+            <rect x="82" y="0" width="14" height="30" rx="3" fill="#fff" stroke="#1B2A41"/><text x="89" y="21">0</text>
+            <rect x="98" y="0" width="14" height="30" rx="3" fill="#fff" stroke="#1B2A41"/><text x="105" y="21">0</text>
+            <rect x="114" y="0" width="14" height="30" rx="3" fill="#FFE45C" stroke="#1B2A41"/><text x="121" y="21">1</text>
+          </g>
+        </g>
+        <g font-family="Consolas, monospace" font-size="9" fill="#4A5A72" text-anchor="middle"><text x="203" y="138">7</text><text x="219" y="138">6</text><text x="235" y="138">5</text><text x="251" y="138">4</text><text x="269" y="138">3</text><text x="285" y="138">2</text><text x="301" y="138">1</text><text x="317" y="138">0</text></g>
+        <text x="259" y="158" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#7A4BC2" text-anchor="middle">0xB1 = 177</text>
+        <text x="259" y="40" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle" lang="en">drawer 0x02 = 8 switches</text>
+        <text x="259" y="40" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle" lang="ar">الدرج 0x02 = 8 مفاتيح</text>
+        <text x="259" y="40" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle" lang="id">laci 0x02 = 8 saklar</text>
+        <text x="89" y="196" font-size="11" font-weight="700" fill="#B8C2CF" text-anchor="middle">CHIP</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">A washing machine, a car and a phone have many small chips. You talk to a chip by putting numbers into its drawers.</p>
+    <p class="lead" lang="ar">في الغسالة والسيارة والهاتف شرائح صغيرة كثيرة. أنت تتحدث مع الشريحة عندما تضع أرقاماً في أدراجها.</p>
+    <p class="lead" lang="id">Mesin cuci, mobil, dan HP punya banyak chip kecil. Kamu "berbicara" dengan chip dengan menaruh angka di laci-lacinya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Read a sensor</b><span>A clock chip keeps the time in drawers. Read the drawer and you know the time.</span></div>
+      <div><b>Switch many things</b><span>One drawer = 8 switches. One number can turn 8 lights on or off.</span></div>
+      <div><b>Same on every chip</b><span>Arduino, STM32, any new chip at a competition: the same 4 tricks.</span></div>
+      <div><b>Read a datasheet</b><span>A datasheet is the map of the drawers. After this module you can read that map.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>قراءة حسّاس</b><span>شريحة الساعة تحفظ الوقت في أدراج. اقرأ الدرج فتعرف الوقت.</span></div>
+      <div><b>تشغيل أشياء كثيرة</b><span>درج واحد = 8 مفاتيح. رقم واحد يشغّل أو يطفئ 8 مصابيح.</span></div>
+      <div><b>نفس الشيء في كل شريحة</b><span>Arduino و STM32 وأي شريحة جديدة في المسابقة: نفس الحيل الأربع.</span></div>
+      <div><b>قراءة الـ datasheet</b><span>الـ datasheet هي خريطة الأدراج. بعد هذه الوحدة تستطيع قراءة هذه الخريطة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Membaca sensor</b><span>Chip jam menyimpan waktu di laci. Baca lacinya, kamu tahu jamnya.</span></div>
+      <div><b>Menyalakan banyak hal</b><span>Satu laci = 8 saklar. Satu angka bisa menyalakan atau mematikan 8 lampu.</span></div>
+      <div><b>Sama di semua chip</b><span>Arduino, STM32, chip baru apa pun di lomba: 4 trik yang sama.</span></div>
+      <div><b>Membaca datasheet</b><span>Datasheet adalah peta laci-laci. Setelah modul ini kamu bisa membaca peta itu.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>All tasks run and are checked here.</span></div>
+      <div><b>Arduino board (optional)</b><span>Uno or Nano with USB cable. No wiring in this module.</span></div>
+      <div><b>Arduino IDE 2</b><span>Only if you use a board. Open the Serial Monitor at 9600 baud.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>كل المهام تعمل وتُفحص هنا.</span></div>
+      <div><b>لوحة Arduino (اختياري)</b><span>Uno أو Nano مع كابل USB. لا توجد أسلاك في هذه الوحدة.</span></div>
+      <div><b>Arduino IDE 2</b><span>فقط إذا استخدمت لوحة. افتح Serial Monitor على 9600 baud.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Semua tugas jalan dan dicek di sini.</span></div>
+      <div><b>Papan Arduino (boleh tidak ada)</b><span>Uno atau Nano dengan kabel USB. Modul ini tanpa rangkaian.</span></div>
+      <div><b>Arduino IDE 2</b><span>Hanya kalau pakai papan. Buka Serial Monitor di 9600 baud.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>You know <code>Serial.println()</code>, variables, <code>if</code> and <code>for</code> from the <a href="../arduino/index.html">Arduino course</a> (Parts 1–2).</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>يجب أن تعرف <code>Serial.println()</code> والمتغيرات و <code>if</code> و <code>for</code> من <a href="../arduino/index.html">دورة Arduino</a> (الأجزاء 1–2).</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kamu sudah kenal <code>Serial.println()</code>, variabel, <code>if</code> dan <code>for</code> dari <a href="../arduino/index.html">kursus Arduino</a> (Part 1–2).</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:720px">
+      <svg viewBox="0 0 640 230" role="img" aria-label="One byte: 8 bits numbered 7 to 0. Bit 7 is worth 128, bit 0 is worth 1. The left half and the right half are each one hex digit." data-label-ar="بايت واحد: 8 بتات مرقمة من 7 إلى 0. قيمة البت 7 هي 128 وقيمة البت 0 هي 1. كل نصف يساوي رقماً واحداً بنظام hex." data-label-id="Satu byte: 8 bit bernomor 7 sampai 0. Bit 7 bernilai 128, bit 0 bernilai 1. Setiap setengah adalah satu digit hex.">
+        <rect width="640" height="230" fill="#fff"/>
+        <g font-family="Consolas, monospace" text-anchor="middle">
+          <g font-size="13" fill="#4A5A72"><text x="72" y="34">bit 7</text><text x="140" y="34">bit 6</text><text x="208" y="34">bit 5</text><text x="276" y="34">bit 4</text><text x="364" y="34">bit 3</text><text x="432" y="34">bit 2</text><text x="500" y="34">bit 1</text><text x="568" y="34">bit 0</text></g>
+          <g font-size="28" font-weight="800">
+            <rect x="44" y="44" width="56" height="56" rx="8" fill="#FFE45C" stroke="#1B2A41" stroke-width="2"/><text x="72" y="82">1</text>
+            <rect x="112" y="44" width="56" height="56" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="140" y="82">0</text>
+            <rect x="180" y="44" width="56" height="56" rx="8" fill="#FFE45C" stroke="#1B2A41" stroke-width="2"/><text x="208" y="82">1</text>
+            <rect x="248" y="44" width="56" height="56" rx="8" fill="#FFE45C" stroke="#1B2A41" stroke-width="2"/><text x="276" y="82">1</text>
+            <rect x="336" y="44" width="56" height="56" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="364" y="82">0</text>
+            <rect x="404" y="44" width="56" height="56" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="432" y="82">0</text>
+            <rect x="472" y="44" width="56" height="56" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="500" y="82">0</text>
+            <rect x="540" y="44" width="56" height="56" rx="8" fill="#FFE45C" stroke="#1B2A41" stroke-width="2"/><text x="568" y="82">1</text>
+          </g>
+          <g font-size="14" fill="#7A4BC2" font-weight="700"><text x="72" y="122">128</text><text x="140" y="122">64</text><text x="208" y="122">32</text><text x="276" y="122">16</text><text x="364" y="122">8</text><text x="432" y="122">4</text><text x="500" y="122">2</text><text x="568" y="122">1</text></g>
+          <path d="M44 140 H304" stroke="#2563C9" stroke-width="3"/><path d="M336 140 H596" stroke="#2563C9" stroke-width="3"/>
+          <text x="174" y="164" font-size="18" font-weight="800" fill="#2563C9">1011 = B</text><text x="466" y="164" font-size="18" font-weight="800" fill="#2563C9">0001 = 1</text>
+          <text x="320" y="204" font-size="20" font-weight="800" fill="#1B2A41">0b10110001 = 0xB1 = 128+32+16+1 = 177</text>
+        </g>
+        <text x="44" y="222" font-size="12" font-weight="700" fill="#D9621E">MSB</text><text x="596" y="222" font-size="12" font-weight="700" fill="#D9621E" text-anchor="end">LSB</text>
+      </svg>
+      <figcaption lang="en">One byte. Bit 0 is on the right. Each bit to the left is worth 2× more.</figcaption>
+      <figcaption lang="ar">بايت واحد. البت 0 على اليمين. كل بت إلى اليسار قيمته ضعف التي قبله.</figcaption>
+      <figcaption lang="id">Satu byte. Bit 0 ada di kanan. Setiap bit ke kiri nilainya 2× lebih besar.</figcaption>
+    </figure>
+    <div class="note" lang="en"><strong>Our picture for this course</strong>A <b>register</b> is a <b>numbered drawer inside the chip</b>. Each drawer holds 8 switches (bits). The drawer number is its <b>address</b>, for example 0x02.</div>
+    <div class="note" lang="ar"><strong>الصورة التي نستخدمها في هذه الدورة</strong>الـ <b>register</b> هو <b>درج مرقّم داخل الشريحة</b>. كل درج فيه 8 مفاتيح (bits). رقم الدرج هو <b>عنوانه</b> (address)، مثلاً 0x02.</div>
+    <div class="note" lang="id"><strong>Gambaran kita di kursus ini</strong><b>Register</b> adalah <b>laci bernomor di dalam chip</b>. Setiap laci berisi 8 saklar (bit). Nomor laci disebut <b>alamat</b> (address), misalnya 0x02.</div>
+    <h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>bit</strong> – one switch: 0 (off) or 1 (on)</li>
+      <li><strong>byte</strong> – 8 bits together, a number from 0 to 255</li>
+      <li><strong>binary</strong> – writing a number with only 0 and 1. In code: <code>0b10110001</code></li>
+      <li><strong>hex</strong> – writing a number with 0–9 and A–F. One hex digit = 4 bits. In code: <code>0xB1</code></li>
+      <li><strong>register</strong> – a numbered drawer in a chip (8, 16 or 32 bits)</li>
+      <li><strong>mask</strong> – a number that says <i>which</i> bits you want to touch</li>
+      <li><strong>shift</strong> – move all bits left (<code>&lt;&lt;</code>) or right (<code>&gt;&gt;</code>)</li>
+      <li><strong>bit-field</strong> – a few bits side by side that make one small number</li>
+      <li><strong>BCD</strong> – each half of the byte holds one decimal digit: 59 is stored as <code>0x59</code></li>
+      <li><strong>MSB / LSB</strong> – the biggest bit (bit 7) / the smallest bit (bit 0)</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>bit</strong> – مفتاح واحد: 0 (مطفأ) أو 1 (يعمل)</li>
+      <li><strong>byte</strong> – 8 بتات معاً، رقم من 0 إلى 255</li>
+      <li><strong>binary</strong> – كتابة الرقم بـ 0 و 1 فقط. في الكود: <code>0b10110001</code></li>
+      <li><strong>hex</strong> – كتابة الرقم بـ 0–9 و A–F. رقم hex واحد = 4 بتات. في الكود: <code>0xB1</code></li>
+      <li><strong>register</strong> – درج مرقّم داخل الشريحة (8 أو 16 أو 32 بت)</li>
+      <li><strong>mask</strong> – رقم يحدد <i>أي</i> البتات تريد أن تغيّر</li>
+      <li><strong>shift</strong> – تحريك كل البتات إلى اليسار (<code>&lt;&lt;</code>) أو اليمين (<code>&gt;&gt;</code>)</li>
+      <li><strong>bit-field</strong> – عدة بتات متجاورة تصنع رقماً صغيراً واحداً</li>
+      <li><strong>BCD</strong> – كل نصف من البايت يحمل رقماً عشرياً واحداً: 59 تُحفظ هكذا <code>0x59</code></li>
+      <li><strong>MSB / LSB</strong> – أكبر بت (البت 7) / أصغر بت (البت 0)</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>bit</strong> – satu saklar: 0 (mati) atau 1 (nyala)</li>
+      <li><strong>byte</strong> – 8 bit bersama, angka 0 sampai 255</li>
+      <li><strong>biner</strong> (binary) – menulis angka hanya dengan 0 dan 1. Di kode: <code>0b10110001</code></li>
+      <li><strong>hex</strong> – menulis angka dengan 0–9 dan A–F. Satu digit hex = 4 bit. Di kode: <code>0xB1</code></li>
+      <li><strong>register</strong> – laci bernomor di dalam chip (8, 16 atau 32 bit)</li>
+      <li><strong>mask</strong> – angka yang menunjukkan bit <i>mana</i> yang mau kamu ubah</li>
+      <li><strong>shift</strong> – menggeser semua bit ke kiri (<code>&lt;&lt;</code>) atau ke kanan (<code>&gt;&gt;</code>)</li>
+      <li><strong>bit-field</strong> – beberapa bit bersebelahan yang membentuk satu angka kecil</li>
+      <li><strong>BCD</strong> – setiap setengah byte berisi satu digit desimal: 59 disimpan sebagai <code>0x59</code></li>
+      <li><strong>MSB / LSB</strong> – bit terbesar (bit 7) / bit terkecil (bit 0)</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Play first. The rules come in Step 4.</p>
+    <p class="lead" lang="ar">العب أولاً. القواعد في الخطوة 4.</p>
+    <p class="lead" lang="id">Main dulu. Aturannya ada di Langkah 4.</p>
+
+    <div class="lab">
+      <h3><span lang="en">Try it: the drawer with 8 switches</span><span lang="ar">جرّب: الدرج ذو المفاتيح الثمانية</span><span lang="id">Coba: laci dengan 8 saklar</span></h3>
+      <p lang="en">Click a switch to turn it on or off. Watch the number in three ways.</p>
+      <p lang="ar">انقر على مفتاح لتشغيله أو إطفائه. راقب الرقم بثلاث طرق.</p>
+      <p lang="id">Klik saklar untuk menyalakan atau mematikan. Lihat angkanya dalam tiga cara.</p>
+      <div class="bitlab">
+        <div class="bitrow" id="drawer"></div>
+        <div class="readout" id="drawerOut"></div>
+        <div class="oplab"><div class="codeline" id="drawerCode"></div></div>
+        <p style="margin:0"><b lang="en">Can you make these?</b><b lang="ar">هل تستطيع أن تصنع هذه الأرقام؟</b><b lang="id">Bisakah kamu membuat angka ini?</b></p>
+        <div class="goal" id="goals"></div>
+        <div class="lab-row">
+          <button type="button" class="btn" id="dClear"><span lang="en">All off</span><span lang="ar">إطفاء الكل</span><span lang="id">Matikan semua</span></button>
+          <button type="button" class="btn" id="dAll"><span lang="en">All on</span><span lang="ar">تشغيل الكل</span><span lang="id">Nyalakan semua</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab">
+      <h3><span lang="en">Try it: the mask tool</span><span lang="ar">جرّب: أداة القناع (mask)</span><span lang="id">Coba: alat mask</span></h3>
+      <p lang="en">The top row is the drawer. The blue row is the mask: it chooses the bits. Pick what to do and look at the result.</p>
+      <p lang="ar">الصف العلوي هو الدرج. الصف الأزرق هو القناع (mask): يختار البتات. اختر العملية وانظر إلى النتيجة.</p>
+      <p lang="id">Baris atas adalah laci. Baris biru adalah mask: memilih bit-bitnya. Pilih operasi dan lihat hasilnya.</p>
+      <div class="bitlab oplab">
+        <div class="readout"><span><i lang="en">drawer</i><i lang="ar">الدرج</i><i lang="id">laci</i><b id="regHex">0x00</b></span></div>
+        <div class="bitrow" id="reg"></div>
+        <div class="readout"><span><i>mask</i><b id="maskHex">0x00</b></span></div>
+        <div class="bitrow mask" id="mask"></div>
+        <div class="lab-row" style="justify-content:center">
+          <label><span lang="en">What to do:</span><span lang="ar">العملية:</span><span lang="id">Operasi:</span>
+            <select id="op">
+              <option value="set">|= (set)</option>
+              <option value="clear">&amp;= ~ (clear)</option>
+              <option value="toggle">^= (toggle)</option>
+              <option value="read">&amp; (read)</option>
+              <option value="shl">&lt;&lt;= 1 (shift left)</option>
+              <option value="shr">&gt;&gt;= 1 (shift right)</option>
+            </select>
+          </label>
+          <button type="button" class="btn primary" id="doOp"><span lang="en">Do it</span><span lang="ar">نفّذ</span><span lang="id">Jalankan</span></button>
+        </div>
+        <div class="codeline" id="opCode"></div>
+        <p id="opNote" style="margin:0;min-height:3em" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+
+    <h3><span lang="en">A. Hex is a short way to write bits</span><span lang="ar">أ. الـ hex طريقة قصيرة لكتابة البتات</span><span lang="id">A. Hex adalah cara singkat menulis bit</span></h3>
+    <p lang="en">Cut the byte in two halves of 4 bits. Each half becomes one hex digit.</p>
+    <p lang="ar">اقسم البايت إلى نصفين، كل نصف 4 بتات. كل نصف يصبح رقم hex واحداً.</p>
+    <p lang="id">Potong byte menjadi dua bagian, masing-masing 4 bit. Setiap bagian menjadi satu digit hex.</p>
+    <div class="nib" aria-label="hex digits 0 to F">
+      <span><b>0</b>0000</span><span><b>1</b>0001</span><span><b>2</b>0010</span><span><b>3</b>0011</span><span><b>4</b>0100</span><span><b>5</b>0101</span><span><b>6</b>0110</span><span><b>7</b>0111</span>
+      <span><b>8</b>1000</span><span><b>9</b>1001</span><span><b>A</b>1010</span><span><b>B</b>1011</span><span><b>C</b>1100</span><span><b>D</b>1101</span><span><b>E</b>1110</span><span><b>F</b>1111</span>
+    </div>
+
+    <h3><span lang="en">B. The four tricks</span><span lang="ar">ب. الحيل الأربع</span><span lang="id">B. Empat trik</span></h3>
+    <p lang="en">First make a mask with a shift: <code>(1 &lt;&lt; 3)</code> is <code>0b00001000</code>. Only bit 3 is 1.</p>
+    <p lang="ar">أولاً اصنع القناع باستخدام shift: <code>(1 &lt;&lt; 3)</code> يساوي <code>0b00001000</code>. البت 3 فقط يساوي 1.</p>
+    <p lang="id">Pertama buat mask dengan shift: <code>(1 &lt;&lt; 3)</code> sama dengan <code>0b00001000</code>. Hanya bit 3 yang 1.</p>
+    <div class="scroll">
+      <table class="cheat">
+        <thead><tr><th lang="en">Goal</th><th lang="ar">الهدف</th><th lang="id">Tujuan</th><th lang="en">Code</th><th lang="ar">الكود</th><th lang="id">Kode</th><th lang="en">Before → after</th><th lang="ar">قبل ← بعد</th><th lang="id">Sebelum → sesudah</th></tr></thead>
+        <tbody>
+          <tr><td><span lang="en">Set bit 3 (turn on)</span><span lang="ar">تشغيل البت 3 (set)</span><span lang="id">Nyalakan bit 3 (set)</span></td><td><code>reg |= (1 &lt;&lt; 3);</code></td><td class="ltr"><code>0000 0001 → 0000 1001</code></td></tr>
+          <tr><td><span lang="en">Clear bit 3 (turn off)</span><span lang="ar">إطفاء البت 3 (clear)</span><span lang="id">Matikan bit 3 (clear)</span></td><td><code>reg &amp;= ~(1 &lt;&lt; 3);</code></td><td class="ltr"><code>0000 1001 → 0000 0001</code></td></tr>
+          <tr><td><span lang="en">Toggle bit 3 (flip)</span><span lang="ar">قلب البت 3 (toggle)</span><span lang="id">Balik bit 3 (toggle)</span></td><td><code>reg ^= (1 &lt;&lt; 3);</code></td><td class="ltr"><code>0000 0001 → 0000 1001</code></td></tr>
+          <tr><td><span lang="en">Read bit 3</span><span lang="ar">قراءة البت 3</span><span lang="id">Baca bit 3</span></td><td><code>(reg &gt;&gt; 3) &amp; 1</code></td><td class="ltr"><code>0000 1001 → 1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note warn" lang="en"><strong>Why not just <code>reg = 8;</code>?</strong>The <code>=</code> sign replaces all 8 switches. The other 7 switches would change too. <code>|=</code>, <code>&amp;=</code> and <code>^=</code> change only the bits in the mask.</p>
+    <p class="note warn" lang="ar"><strong>لماذا لا نكتب <code>reg = 8;</code> فقط؟</strong>العلامة <code>=</code> تستبدل المفاتيح الثمانية كلها. المفاتيح السبعة الأخرى ستتغير أيضاً. أما <code>|=</code> و <code>&amp;=</code> و <code>^=</code> فتغيّر البتات الموجودة في القناع فقط.</p>
+    <p class="note warn" lang="id"><strong>Kenapa tidak <code>reg = 8;</code> saja?</strong>Tanda <code>=</code> mengganti semua 8 saklar. 7 saklar yang lain ikut berubah. <code>|=</code>, <code>&amp;=</code> dan <code>^=</code> hanya mengubah bit yang ada di mask.</p>
+
+    <h3><span lang="en">C. Bit-field: a small number inside a drawer</span><span lang="ar">ج. الـ bit-field: رقم صغير داخل الدرج</span><span lang="id">C. Bit-field: angka kecil di dalam laci</span></h3>
+    <p lang="en">Some drawers hold several settings. Here bits 5, 4 and 3 hold a <b>speed</b> from 0 to 7.</p>
+    <p lang="ar">بعض الأدراج تحمل عدة إعدادات. هنا البتات 5 و 4 و 3 تحمل <b>السرعة</b> من 0 إلى 7.</p>
+    <p lang="id">Beberapa laci berisi beberapa pengaturan. Di sini bit 5, 4 dan 3 berisi <b>kecepatan</b> dari 0 sampai 7.</p>
+    <figure style="max-width:640px">
+      <svg viewBox="0 0 600 150" role="img" aria-label="Register 0b10110010: bits 7 and 6 = mode 2, bits 5 to 3 = speed 6, bits 2 to 0 = channel 2." data-label-ar="السجل 0b10110010: البتان 7 و 6 = الوضع 2، البتات 5 إلى 3 = السرعة 6، البتات 2 إلى 0 = القناة 2." data-label-id="Register 0b10110010: bit 7 dan 6 = mode 2, bit 5 sampai 3 = speed 6, bit 2 sampai 0 = channel 2.">
+        <rect width="600" height="150" fill="#fff"/>
+        <rect x="40" y="20" width="132" height="54" rx="8" fill="#E3F4EB" stroke="#1E8C5A" stroke-width="2"/>
+        <rect x="178" y="20" width="198" height="54" rx="8" fill="#E6EFFC" stroke="#2563C9" stroke-width="2"/>
+        <rect x="382" y="20" width="198" height="54" rx="8" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2"/>
+        <g font-family="Consolas, monospace" font-size="26" font-weight="800" text-anchor="middle"><text x="73" y="57">1</text><text x="139" y="57">0</text><text x="211" y="57">1</text><text x="277" y="57">1</text><text x="343" y="57">0</text><text x="415" y="57">0</text><text x="481" y="57">1</text><text x="547" y="57">0</text></g>
+        <g font-family="Consolas, monospace" font-size="11" fill="#4A5A72" text-anchor="middle"><text x="73" y="90">7</text><text x="139" y="90">6</text><text x="211" y="90">5</text><text x="277" y="90">4</text><text x="343" y="90">3</text><text x="415" y="90">2</text><text x="481" y="90">1</text><text x="547" y="90">0</text></g>
+        <g font-family="Consolas, monospace" font-size="15" font-weight="800" text-anchor="middle">
+          <text x="106" y="118" fill="#1E8C5A">mode = 0b10 = 2</text><text x="277" y="118" fill="#2563C9">speed = 0b110 = 6</text><text x="481" y="118" fill="#7A4BC2">channel = 0b010 = 2</text>
+          <text x="277" y="142" fill="#2563C9" font-size="13">(reg &gt;&gt; 3) &amp; 0b111</text>
+        </g>
+      </svg>
+    </figure>
+<pre data-hl>
+byte reg = 0b10110010;
+byte speed = (reg >> 3) & 0b111;      // read the field: 6
+
+// write the field: clear its 3 bits, then put the new value in
+byte newSpeed = 3;
+reg = (reg & ~(0b111 << 3)) | (newSpeed << 3);   // reg = 0b10011010
+</pre>
+
+    <h3><span lang="en">D. BCD: how clock chips store time</span><span lang="ar">د. الـ BCD: كيف تحفظ شرائح الساعة الوقت</span><span lang="id">D. BCD: cara chip jam menyimpan waktu</span></h3>
+    <p lang="en">A clock chip shows 59 seconds as <code>0x59</code>. The left half is the tens (5). The right half is the ones (9).</p>
+    <p lang="ar">شريحة الساعة تحفظ 59 ثانية على شكل <code>0x59</code>. النصف الأيسر هو العشرات (5). النصف الأيمن هو الآحاد (9).</p>
+    <p lang="id">Chip jam menyimpan 59 detik sebagai <code>0x59</code>. Setengah kiri adalah puluhan (5). Setengah kanan adalah satuan (9).</p>
+    <p class="note danger" lang="en"><strong>Trap!</strong><code>Serial.println(0x59)</code> prints <b>89</b>, not 59. You must change BCD into a normal number first.</p>
+    <p class="note danger" lang="ar"><strong>انتبه!</strong><code>Serial.println(0x59)</code> يطبع <b>89</b> وليس 59. يجب أن تحوّل الـ BCD إلى رقم عادي أولاً.</p>
+    <p class="note danger" lang="id"><strong>Jebakan!</strong><code>Serial.println(0x59)</code> mencetak <b>89</b>, bukan 59. Ubah BCD menjadi angka biasa dulu.</p>
+<pre data-hl>
+byte bcdToDec(byte b) {
+  return (b >> 4) * 10 + (b & 0x0F);   // 0x59 -> 5 * 10 + 9 = 59
+}
+
+byte decToBcd(byte v) {
+  return ((v / 10) << 4) | (v % 10);   // 59 -> 0x50 | 0x09 = 0x59
+}
+</pre>
+
+    <h3><span lang="en">E. Print bits and hex</span><span lang="ar">هـ. طباعة البتات والـ hex</span><span lang="id">E. Mencetak bit dan hex</span></h3>
+<pre data-hl>
+void setup() {
+  Serial.begin(9600);
+  byte drawer = 0xB1;
+  Serial.println(drawer);        // 177
+  Serial.println(drawer, HEX);   // B1
+  Serial.println(drawer, BIN);   // 10110001
+}
+
+void loop() {
+}
+</pre>
+    <p lang="en"><code>BIN</code> and <code>HEX</code> do not print zeros at the front: 5 prints as <code>101</code>, not <code>00000101</code>.</p>
+    <p lang="ar"><code>BIN</code> و <code>HEX</code> لا تطبعان الأصفار في البداية: 5 تُطبع <code>101</code> وليس <code>00000101</code>.</p>
+    <p lang="id"><code>BIN</code> dan <code>HEX</code> tidak mencetak nol di depan: 5 dicetak <code>101</code>, bukan <code>00000101</code>.</p>
+
+    <h3><span lang="en">Cheat sheet</span><span lang="ar">ورقة الملخص</span><span lang="id">Ringkasan</span></h3>
+    <div class="scroll">
+      <table class="cheat"><tbody>
+        <tr><td><code>0b1011</code> · <code>0xB</code> · <code>11</code></td><td><span lang="en">the same number: binary, hex, decimal</span><span lang="ar">نفس الرقم: binary و hex و decimal</span><span lang="id">angka yang sama: biner, hex, desimal</span></td></tr>
+        <tr><td><code>1 &lt;&lt; n</code></td><td><span lang="en">mask with only bit n</span><span lang="ar">قناع فيه البت n فقط</span><span lang="id">mask dengan bit n saja</span></td></tr>
+        <tr><td><code>|=</code> · <code>&amp;= ~</code> · <code>^=</code></td><td>set · clear · toggle</td></tr>
+        <tr><td><code>(x &gt;&gt; n) &amp; 1</code></td><td><span lang="en">read bit n (also <code>bitRead(x, n)</code>)</span><span lang="ar">قراءة البت n (أو <code>bitRead(x, n)</code>)</span><span lang="id">baca bit n (atau <code>bitRead(x, n)</code>)</span></td></tr>
+        <tr><td><code>(x &gt;&gt; s) &amp; m</code></td><td><span lang="en">read a bit-field</span><span lang="ar">قراءة bit-field</span><span lang="id">baca bit-field</span></td></tr>
+        <tr><td><code>(b &gt;&gt; 4) * 10 + (b &amp; 0x0F)</code></td><td>BCD → decimal</td></tr>
+        <tr><td><code>uint8_t</code> · <code>uint16_t</code> · <code>uint32_t</code></td><td><span lang="en">numbers with exactly 8, 16, 32 bits (used on every chip)</span><span lang="ar">أرقام بحجم 8 أو 16 أو 32 بت بالضبط (تُستخدم في كل الشرائح)</span><span lang="id">angka dengan tepat 8, 16, 32 bit (dipakai di semua chip)</span></td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Write the code here. Press <span class="ui">✓ Check my code</span>. The page checks it at once. You can also copy it to your board.</p>
+    <p class="lead" lang="ar">اكتب الكود هنا. اضغط <span class="ui">✓ افحص الكود</span>. الصفحة تفحصه فوراً. يمكنك أيضاً نسخه إلى لوحتك.</p>
+    <p class="lead" lang="id">Tulis kodenya di sini. Tekan <span class="ui">✓ Cek kode saya</span>. Halaman langsung mengeceknya. Kamu juga bisa menyalinnya ke papan.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Count in binary (middle school)</span><span lang="ar">العدّ بالـ binary (المرحلة المتوسطة)</span><span lang="id">Menghitung dalam biner (SMP)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Print 0 to 15 with 4 bits each, with the zeros at the front. Use <code>bitRead(n, b)</code> for bits 3, 2, 1, 0.</p>
+        <p lang="ar">اطبع الأرقام من 0 إلى 15، كل رقم بـ 4 بتات، مع الأصفار في البداية. استخدم <code>bitRead(n, b)</code> للبتات 3 و 2 و 1 و 0.</p>
+        <p lang="id">Cetak 0 sampai 15, masing-masing 4 bit, dengan nol di depan. Pakai <code>bitRead(n, b)</code> untuk bit 3, 2, 1, 0.</p>
+        <div id="l1"></div>
+      </div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Settings drawer with bit-fields (vocational school)</span><span lang="ar">درج الإعدادات بالـ bit-fields (المدرسة المهنية)</span><span lang="id">Laci pengaturan dengan bit-field (SMK)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Datasheets show bit-fields in a table like this. Read the table, then write the code.</p>
+        <p lang="ar">الـ datasheet تعرض الـ bit-fields في جدول مثل هذا. اقرأ الجدول ثم اكتب الكود.</p>
+        <p lang="id">Datasheet menampilkan bit-field dalam tabel seperti ini. Baca tabelnya, lalu tulis kodenya.</p>
+        <div class="scroll"><table class="ltr" style="min-width:420px"><thead><tr><th>Bit</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr></thead>
+          <tbody><tr><th>Name</th><td colspan="2" style="text-align:center;background:#E3F4EB">MODE[1:0]</td><td colspan="3" style="text-align:center;background:#E6EFFC">SPEED[2:0]</td><td colspan="3" style="text-align:center;background:#F0EAFA">CH[2:0]</td></tr></tbody></table></div>
+        <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Reverse the bits (university and competitions)</span><span lang="ar">اعكس ترتيب البتات (الجامعة والمسابقات)</span><span lang="id">Membalik urutan bit (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Competition tasks often ask for bit tricks: reverse the order of bits, count the 1s, pack two values in one byte. On an STM32 the same patterns write real hardware registers: <code>GPIOA-&gt;ODR |= (1 &lt;&lt; 5);</code> turns on pin PA5.</p>
+        <p lang="ar">مهام المسابقات تطلب غالباً حيل البتات: عكس ترتيب البتات، عدّ الآحاد، وضع قيمتين في بايت واحد. في شريحة STM32 نفس الأنماط تكتب في سجلات العتاد الحقيقية: <code>GPIOA-&gt;ODR |= (1 &lt;&lt; 5);</code> يشغّل الطرف PA5.</p>
+        <p lang="id">Soal lomba sering meminta trik bit: membalik urutan bit, menghitung angka 1, menyimpan dua nilai dalam satu byte. Di STM32 pola yang sama menulis register hardware sungguhan: <code>GPIOA-&gt;ODR |= (1 &lt;&lt; 5);</code> menyalakan pin PA5.</p>
+        <div id="l3"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="embedded-1"></span></p>
+    <ul class="checklist" data-key="embedded-1">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A time shows 89 instead of 59?</span><span class="fix">The value is BCD. Change it with <code>(b &gt;&gt; 4) * 10 + (b &amp; 0x0F)</code> before you print it.</span></span><span lang="ar"><span class="q">الوقت يظهر 89 بدلاً من 59؟</span><span class="fix">القيمة بصيغة BCD. حوّلها بـ <code>(b &gt;&gt; 4) * 10 + (b &amp; 0x0F)</code> قبل الطباعة.</span></span><span lang="id"><span class="q">Waktu tampil 89, bukan 59?</span><span class="fix">Nilainya BCD. Ubah dengan <code>(b &gt;&gt; 4) * 10 + (b &amp; 0x0F)</code> sebelum dicetak.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Other bits changed too?</span><span class="fix">You used <code>=</code>. Use <code>|=</code>, <code>&amp;= ~</code> or <code>^=</code> with a mask.</span></span><span lang="ar"><span class="q">تغيّرت بتات أخرى أيضاً؟</span><span class="fix">استخدمت <code>=</code>. استخدم <code>|=</code> أو <code>&amp;= ~</code> أو <code>^=</code> مع قناع.</span></span><span lang="id"><span class="q">Bit lain ikut berubah?</span><span class="fix">Kamu memakai <code>=</code>. Pakai <code>|=</code>, <code>&amp;= ~</code> atau <code>^=</code> dengan mask.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Clearing a bit turned the others off?</span><span class="fix">You forgot the <code>~</code>. Write <code>reg &amp;= ~(1 &lt;&lt; n);</code></span></span><span lang="ar"><span class="q">مسح بت واحد أطفأ البتات الأخرى؟</span><span class="fix">نسيت <code>~</code>. اكتب <code>reg &amp;= ~(1 &lt;&lt; n);</code></span></span><span lang="id"><span class="q">Mematikan satu bit malah mematikan yang lain?</span><span class="fix">Kamu lupa <code>~</code>. Tulis <code>reg &amp;= ~(1 &lt;&lt; n);</code></span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The wrong bit changed?</span><span class="fix">Bits are counted from 0, starting on the right. Bit 0 is the right-most bit.</span></span><span lang="ar"><span class="q">تغيّر البت الخطأ؟</span><span class="fix">البتات تُعدّ من 0 وتبدأ من اليمين. البت 0 هو أقصى اليمين.</span></span><span lang="id"><span class="q">Bit yang salah berubah?</span><span class="fix">Bit dihitung dari 0, mulai dari kanan. Bit 0 adalah bit paling kanan.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The binary print is too short?</span><span class="fix"><code>Serial.print(x, BIN)</code> leaves out the zeros at the front. Print them yourself, bit by bit.</span></span><span lang="ar"><span class="q">الطباعة بالـ binary قصيرة جداً؟</span><span class="fix"><code>Serial.print(x, BIN)</code> لا يطبع الأصفار في البداية. اطبعها بنفسك بتاً بعد بت.</span></span><span lang="id"><span class="q">Cetakan biner terlalu pendek?</span><span class="fix"><code>Serial.print(x, BIN)</code> tidak mencetak nol di depan. Cetak sendiri, bit demi bit.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Used <code>&amp;&amp;</code> or <code>||</code>?</span><span class="fix">Those are for true/false. For bits use one sign: <code>&amp;</code>, <code>|</code>. And <code>^</code> is XOR, not "to the power of".</span></span><span lang="ar"><span class="q">استخدمت <code>&amp;&amp;</code> أو <code>||</code>؟</span><span class="fix">هذه للصح والخطأ (true/false). للبتات استخدم علامة واحدة: <code>&amp;</code> و <code>|</code>. و <code>^</code> تعني XOR وليست "الأس".</span></span><span lang="id"><span class="q">Memakai <code>&amp;&amp;</code> atau <code>||</code>?</span><span class="fix">Itu untuk benar/salah. Untuk bit pakai satu tanda: <code>&amp;</code>, <code>|</code>. Dan <code>^</code> adalah XOR, bukan "pangkat".</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A big mask is wrong (bit 15 or more)?</span><span class="fix">On an Uno, <code>1 &lt;&lt; 15</code> is a 16-bit <code>int</code> and becomes negative. Write <code>1UL &lt;&lt; n</code>.</span></span><span lang="ar"><span class="q">القناع الكبير خطأ (البت 15 أو أكثر)؟</span><span class="fix">في لوحة Uno، <code>1 &lt;&lt; 15</code> هو <code>int</code> بحجم 16 بت ويصبح سالباً. اكتب <code>1UL &lt;&lt; n</code>.</span></span><span lang="id"><span class="q">Mask besar salah (bit 15 ke atas)?</span><span class="fix">Di Uno, <code>1 &lt;&lt; 15</code> adalah <code>int</code> 16 bit dan menjadi negatif. Tulis <code>1UL &lt;&lt; n</code>.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Course</span><span lang="ar">&rarr; الدورة</span><span lang="id">&larr; Kursus</span></small>Embedded patterns</a>
+    <a class="next" href="2-i2c-without-a-library.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. Talk to chips with I2C</span><span lang="ar">2. التحدث مع الشرائح عبر I2C</span><span lang="id">2. Bicara dengan chip lewat I2C</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="1-bits-and-registers.js"></script>
+</body>
+</html>

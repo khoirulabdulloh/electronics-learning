@@ -36,7 +36,10 @@
     "arduino/3-1-turn-a-knob.html", "arduino/3-2-light-sensor.html", "arduino/3-3-temperature-sensor.html", "arduino/3-4-make-readings-useful.html",
     "arduino/4-1-buzzer-beeps.html", "arduino/4-2-play-a-tune.html", "arduino/4-3-servo-motor.html", "arduino/4-4-dc-motor.html",
     "arduino/5-1-lcd-screen.html", "arduino/5-2-seven-segment.html", "arduino/5-3-joystick.html", "arduino/5-4-keypad.html",
-    "arduino/6-1-reaction-game.html", "arduino/6-2-room-monitor.html", "arduino/6-3-keypad-safe.html"
+    "arduino/6-1-reaction-game.html", "arduino/6-2-room-monitor.html", "arduino/6-3-keypad-safe.html",
+    "embedded/index.html", "embedded/1-bits-and-registers.html", "embedded/2-i2c-without-a-library.html",
+    "embedded/index.html?lang=ar", "embedded/1-bits-and-registers.html?lang=ar", "embedded/2-i2c-without-a-library.html?lang=ar",
+    "embedded/index.html?lang=id", "embedded/1-bits-and-registers.html?lang=id", "embedded/2-i2c-without-a-library.html?lang=id"
   ];
   if (window.SCAN_ONLY) PAGES.splice(0, PAGES.length, ...PAGES.filter((p) => p.indexOf(window.SCAN_ONLY) >= 0));   // optional: scan only matching pages
   const WIDTHS = [900, 375];
@@ -47,7 +50,7 @@
     for (const p of PAGES) {
       const f = document.createElement("iframe");
       f.style.cssText = "position:fixed;left:0;top:0;width:" + w + "px;height:900px;opacity:0;pointer-events:none";
-      f.src = root + p + "?scan=" + Math.random();
+      f.src = root + p + (p.indexOf("?") >= 0 ? "&" : "?") + "scan=" + Math.random();
       document.body.appendChild(f);
       await new Promise((r) => (f.onload = r));
       await wait(700);
@@ -74,8 +77,11 @@
         if (after.position !== "absolute") return;
         const r = s.getBoundingClientRect(), range = d.createRange();
         range.selectNodeContents(s);
-        const right = Math.max(...[...range.getClientRects()].map((x) => x.right));
-        if (right > r.right - parseFloat(after.right) - parseFloat(after.width) - 4) report.push(tag + ': "Show answer" covers "' + s.textContent.trim().slice(0, 30) + '"');
+        const rects = [...range.getClientRects()];
+        const rtl = win.getComputedStyle(s).direction === "rtl";
+        const hit = rtl ? Math.min(...rects.map((x) => x.left)) < r.left + parseFloat(after.left) + parseFloat(after.width) + 4
+                        : Math.max(...rects.map((x) => x.right)) > r.right - parseFloat(after.right) - parseFloat(after.width) - 4;
+        if (hit) report.push(tag + ': "Show answer" covers "' + s.textContent.trim().slice(0, 30) + '"');
       });
       // HTML: any floated or absolutely placed element (badge, tag, button) that covers text in its parent
       d.querySelectorAll(".wrap *").forEach((e) => {

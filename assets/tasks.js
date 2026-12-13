@@ -23,6 +23,10 @@
 (function () {
   "use strict";
   var S = window.ArduinoSim;
+  /* texts: def fields may be plain text or { en, ar, id } (translated pages, assets/i18n.js) */
+  var tr = window.EL_TR || function (x) { return x; };
+  function L(x) { return window.I18N ? window.I18N.t(x) : (x && typeof x === "object" && x.en !== undefined ? x.en : x); }
+  function hex2(v) { return (v < 16 ? "0" : "") + v.toString(16).toUpperCase(); }
   function store(k, v) {
     try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
   }
@@ -62,33 +66,34 @@
     el.classList.add("taskbox");
     if (isProject) el.classList.add("project");
     el.innerHTML =
-      '<div class="task-head"><span class="task-kind">' + (isProject ? "Test project" : "Your turn") + '</span>' +
+      '<div class="task-head"><span class="task-kind">' + (isProject ? tr("Test project") : tr("Your turn")) + '</span>' +
       '<h3></h3><span class="task-state" aria-live="polite"></span></div>' +
       '<div class="task-text"></div>' +
-      (def.example ? '<div class="task-example"><b>' + (def.exampleTitle || "Your output should look like this (example):") + '</b><pre class="want"></pre>' + (def.exampleNote ? '<p class="note-small"></p>' : "") + "</div>" : "") +
-      '<div class="task-req"><b>Your code must:</b><ul></ul></div>' +
+      (def.example ? '<div class="task-example"><b>' + (L(def.exampleTitle) || tr("Your output should look like this (example):")) + '</b><pre class="want"></pre>' + (def.exampleNote ? '<p class="note-small"></p>' : "") + "</div>" : "") +
+      '<div class="task-req"><b>' + tr("Your code must:") + '</b><ul></ul></div>' + (def.i2c ? '<div class="i2c-panel" aria-label="I2C"></div>' : "") +
       '<div class="editor"><pre class="gutter" aria-hidden="true"></pre><div class="code-wrap"><pre class="hl" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code"></textarea></div></div>' +
       '<div class="lab-row">' +
-      '<button type="button" class="btn go t-run">▶ Run</button>' +
-      '<button type="button" class="btn primary t-check">✓ Check my code</button>' +
-      '<button type="button" class="btn t-hint">💡 Hint</button>' +
-      '<button type="button" class="btn t-reset">⟲ Start again</button></div>' +
+      '<button type="button" class="btn go t-run">' + tr("▶ Run") + '</button>' +
+      '<button type="button" class="btn primary t-check">' + tr("✓ Check my code") + '</button>' +
+      '<button type="button" class="btn t-hint">' + tr("💡 Hint") + '</button>' +
+      '<button type="button" class="btn t-reset">' + tr("⟲ Start again") + '</button></div>' +
       '<div class="task-msg" aria-live="polite"></div>' + (def.parts ? '<div class="board-parts" aria-label="Parts connected to the board"></div>' : "") +
-      '<div class="player-mon"><div class="bar"><span>' + (def.plotter ? '<span class="seg mini" role="group" aria-label="Show"><button type="button" class="t-v-mon" aria-pressed="true">Serial Monitor</button><button type="button" class="t-v-plot" aria-pressed="false">Serial Plotter</button></span>' : 'Serial Monitor') + '</span><span class="player-led" title="L light">L</span></div>' +
+      '<div class="player-mon"><div class="bar"><span>' + (def.plotter ? '<span class="seg mini" role="group" aria-label="Show"><button type="button" class="t-v-mon" aria-pressed="true">Serial Monitor</button><button type="button" class="t-v-plot" aria-pressed="false">Serial Plotter</button></span>' : tr("Serial Monitor")) + '</span><span class="player-led" title="L light">L</span></div>' +
       '<pre class="t-out"></pre>' + (def.plotter ? '<canvas class="t-plot" width="720" height="240" hidden aria-label="Serial Plotter graph of the numbers printed"></canvas>' : '') +
-      (def.input ? '<form class="sendrow"><input class="t-in" autocomplete="off" placeholder="Type here while it runs" aria-label="Type to the board"><button class="btn" type="submit">Send</button></form>' : "") +
+      (def.input ? '<form class="sendrow"><input class="t-in" autocomplete="off" placeholder="' + tr("Type here while it runs") + '" aria-label="Type to the board"><button class="btn" type="submit">' + tr("Send") + '</button></form>' : "") +
       "</div>";
-    el.querySelector("h3").textContent = def.title;
-    el.querySelector(".task-text").innerHTML = def.html || "";
+    el.querySelector("h3").textContent = L(def.title);
+    el.querySelector(".task-text").innerHTML = L(def.html) || "";
+    if (window.I18N && window.I18N.lang === "ar") { window.I18N.isolate(el.querySelector("h3")); window.I18N.isolate(el.querySelector(".task-text")); }
     if (def.example) {
-      el.querySelector(".task-example .want").textContent = def.example;
-      if (def.exampleNote) el.querySelector(".task-example .note-small").innerHTML = def.exampleNote;
+      el.querySelector(".task-example .want").textContent = L(def.example);
+      if (def.exampleNote) el.querySelector(".task-example .note-small").innerHTML = L(def.exampleNote);
     }
     var ul = el.querySelector(".task-req ul");
     def.checks.forEach(function (c) {
       var li = document.createElement("li");
       li.innerHTML = '<span class="mark">○</span><span class="lbl"></span><span class="why"></span>';
-      li.querySelector(".lbl").innerHTML = c.label;
+      li.querySelector(".lbl").innerHTML = L(c.label);
       ul.appendChild(li);
     });
     var ta = el.querySelector("textarea"), gut = el.querySelector(".gutter"), out = el.querySelector(".t-out"),
@@ -186,7 +191,7 @@
           var kb = document.createElement("button");
           kb.type = "button"; kb.textContent = lab; kb.setAttribute("aria-label", "Key " + lab);
           if (/[A-D]/.test(lab)) kb.className = "abc";
-          kb.addEventListener("click", function () { if (live) live.pressKey(lab); else { msg.className = "task-msg"; msg.textContent = "Press ▶ Run first, then press the keys."; } });
+          kb.addEventListener("click", function () { if (live) live.pressKey(lab); else { msg.className = "task-msg"; msg.textContent = tr("Press ▶ Run first, then press the keys."); } });
           g2.appendChild(kb);
         });
         kp.appendChild(g2);
@@ -330,6 +335,91 @@
       bMon.addEventListener("click", function () { view(false); });
       bPlot.addEventListener("click", function () { view(true); });
     }
+    /* I2C panel: every virtual device with its registers ("drawers"), LEDs/switches of the TCA9535, the clock of the DS3231, and a bus log */
+    var i2cBox = el.querySelector(".i2c-panel"), i2cIn = {};
+    function i2cSpec() {
+      return (def.i2c || []).map(function (d) {
+        var c = Object.assign({}, d), a = c.addr !== undefined ? c.addr : 0x20;
+        if (c.type === "tca9535" && i2cIn[a] !== undefined) c.in1 = i2cIn[a];
+        return c;
+      });
+    }
+    function i2cReset() {
+      if (!i2cBox) return;
+      i2cBox.innerHTML = '<b class="i2c-title">' + tr("I2C bus") + ' · SDA A4 · SCL A5</b><div class="i2c-devs"></div><div class="i2c-log"><small>' + tr("Bus log (newest at the bottom)") + '</small><pre aria-live="off"></pre></div>';
+      i2cBox.querySelector(".i2c-log pre").textContent = tr("nothing on the bus yet");
+      i2cBox.setAttribute("data-empty", "1");
+      i2cSpec().forEach(function (d) { i2cDraw(S.makeI2cDevice(d)); });
+    }
+    function i2cLogLine(e) {
+      if (!i2cBox) return;
+      var pre = i2cBox.querySelector(".i2c-log pre");
+      if (i2cBox.getAttribute("data-empty")) { pre.textContent = ""; i2cBox.removeAttribute("data-empty"); }
+      var line = (e.rw === "W" ? "W → 0x" : "R ← 0x") + hex2(e.addr) + "  " + (e.ack ? (e.bytes.map(hex2).join(" ") || "(—)") : tr("no answer (NACK)"));
+      var lines = (pre.textContent ? pre.textContent.split("\n") : []).concat([line]).slice(-8);
+      pre.textContent = lines.join("\n");
+    }
+    function i2cDraw(dev) {
+      if (!i2cBox || !dev) return;
+      var box = i2cBox.querySelector('.i2c-dev[data-addr="' + dev.addr + '"]');
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "i2c-dev";
+        box.setAttribute("data-addr", dev.addr);
+        var name = dev.type === "tca9535" ? "TCA9535 IO expander" : dev.type === "ds3231" ? "DS3231 RTC" : "I2C device";
+        box.innerHTML = '<b></b><div class="i2c-extra"></div><table class="i2c-regs"><thead><tr><th>' + tr("Drawer") + '</th><th>hex</th><th>bin</th></tr></thead><tbody></tbody></table>';
+        box.querySelector("b").textContent = name + " · 0x" + hex2(dev.addr);
+        i2cBox.querySelector(".i2c-devs").appendChild(box);
+        var ex = box.querySelector(".i2c-extra");
+        if (dev.type === "tca9535") {
+          ex.innerHTML = '<small>' + tr("Port 0 pins (LEDs)") + '</small><span class="i2c-leds"></span><small>' + tr("Port 1 pins (switches, click to press)") + '</small><span class="i2c-sw"></span>';
+          for (var k = 7; k >= 0; k--) {
+            var li = document.createElement("i"); li.setAttribute("data-b", k); li.title = "P0." + k;
+            li.innerHTML = "<em>" + k + "</em>";
+            ex.querySelector(".i2c-leds").appendChild(li);
+            (function (bitN) {
+              var sw = document.createElement("button"); sw.type = "button"; sw.setAttribute("data-b", bitN); sw.setAttribute("aria-label", "P1." + bitN); sw.setAttribute("aria-pressed", "false");
+              sw.innerHTML = "<em>" + bitN + "</em>";
+              var a = dev.addr;
+              if (i2cIn[a] !== undefined && !(i2cIn[a] & (1 << bitN))) sw.setAttribute("aria-pressed", "true");
+              sw.addEventListener("click", function () {
+                var cur = i2cIn[a] !== undefined ? i2cIn[a] : 0xFF;
+                cur ^= (1 << bitN); i2cIn[a] = cur;
+                sw.setAttribute("aria-pressed", cur & (1 << bitN) ? "false" : "true");
+                if (live) live.setI2cInput(a, 1, cur);
+              });
+              ex.querySelector(".i2c-sw").appendChild(sw);
+            })(k);
+          }
+        } else if (dev.type === "ds3231") {
+          ex.innerHTML = '<small>' + tr("Clock") + '</small><span class="i2c-clock"></span>';
+        }
+      }
+      var NAMES = dev.type === "tca9535" ? ["Input 0", "Input 1", "Output 0", "Output 1", "Polarity 0", "Polarity 1", "Config 0", "Config 1"]
+        : dev.type === "ds3231" ? { 0: "Seconds", 1: "Minutes", 2: "Hours", 3: "Day", 4: "Date", 5: "Month", 6: "Year", 14: "Control", 15: "Status", 17: "Temp MSB", 18: "Temp LSB" } : null;
+      var rows = "";
+      dev.regs.forEach(function (v, r) {
+        if (NAMES && !NAMES[r]) return;
+        var bin = ("0000000" + v.toString(2)).slice(-8);
+        rows += '<tr' + (r === dev.ptr ? ' class="ptr"' : "") + '><td>0x' + hex2(r) + (NAMES ? " " + NAMES[r] : "") + '</td><td>0x' + hex2(v) + '</td><td>' + bin.slice(0, 4) + " " + bin.slice(4) + '</td></tr>';
+      });
+      box.querySelector("tbody").innerHTML = rows;
+      if (dev.type === "tca9535") {
+        var p0 = dev.pins(0), cfg0 = dev.regs[6];
+        box.querySelectorAll(".i2c-leds i").forEach(function (li) { var b = +li.getAttribute("data-b"); li.classList.toggle("on", !(cfg0 & (1 << b)) && !!(p0 & (1 << b))); li.classList.toggle("in", !!(cfg0 & (1 << b))); });
+      } else if (dev.type === "ds3231") {
+        var R = dev.regs, hh = R[2] & 0x40 ? hex2(R[2] & 0x1F) : hex2(R[2] & 0x3F), ap = R[2] & 0x40 ? (R[2] & 0x20 ? " PM" : " AM") : "";
+        box.querySelector(".i2c-clock").textContent = hh + ":" + hex2(R[1]) + ":" + hex2(R[0]) + ap + "  20" + hex2(R[6]) + "-" + hex2(R[5] & 0x1F) + "-" + hex2(R[4]);
+      }
+    }
+    var i2cTimer = null;
+    function i2cShow(e, devs) {
+      if (e) i2cLogLine(e);
+      if (!i2cTimer) i2cTimer = setTimeout(function () { i2cTimer = null; Object.keys(devs).forEach(function (a) { var d = devs[a]; if (d.sync && live) d.sync(live.machine.time); i2cDraw(d); }); }, 60);
+    }
+    /* the clock keeps running while the code runs */
+    if (def.i2c) setInterval(function () { if (live && el.isConnected) { var m = live.machine; Object.keys(m.i2cDevs).forEach(function (a) { var d = m.i2cDevs[a]; if (d.type === "ds3231") { d.sync(m.time); i2cDraw(d); } }); } }, 500);
+    i2cReset();
     resetParts();
     function gutter(errLine) {
       var n = ta.value.split("\n").length, s = "";
@@ -342,7 +432,7 @@
     }
     function fit() { ta.rows = Math.min(Math.max(ta.value.split("\n").length + 1, 6), 28); }
     function showDone(done) {
-      state.textContent = done ? "✓ Done" : "";
+      state.textContent = done ? tr("✓ Done") : "";
       el.classList.toggle("done", !!done);
     }
     showDone(store(key) === "done");
@@ -365,12 +455,12 @@
     function stopLive() {
       if (live) { live.stop(); live = null; }
       toneTok++; audioStop();
-      runBtn.textContent = "▶ Run"; runBtn.className = "btn go t-run";
+      runBtn.textContent = tr("▶ Run"); runBtn.className = "btn go t-run";
     }
     function showError(err) {
       gutter(err.line);
       msg.className = "task-msg bad";
-      msg.innerHTML = "<b>" + (err.line ? "Line " + err.line + ": " : "") + "</b>" + esc(err.msg);
+      msg.innerHTML = "<b>" + (err.line ? tr("Line {n}: ", { n: err.line }) : "") + "</b>" + esc(err.msg);
     }
     function marks(results) {
       ul.querySelectorAll("li").forEach(function (li, i) {
@@ -381,25 +471,26 @@
       });
     }
     runBtn.addEventListener("click", function () {
-      if (live) { stopLive(); msg.className = "task-msg"; msg.textContent = "Stopped."; return; }
+      if (live) { stopLive(); msg.className = "task-msg"; msg.textContent = tr("Stopped."); return; }
       var c = S.compile(ta.value);
-      out.textContent = ""; led.classList.remove("on"); marks(null); resetParts(); plotReset();
+      out.textContent = ""; led.classList.remove("on"); marks(null); resetParts(); plotReset(); i2cReset();
       if (!c.ok) { showError(c.error); return; }
       gutter();
-      msg.className = "task-msg"; msg.textContent = "Running… press Stop to end." + (def.input ? " Type in the box below the Serial Monitor." : "") + (btnPins.length ? " Hold a button down to press it." : "");
-      runBtn.textContent = "■ Stop"; runBtn.className = "btn stop t-run";
+      msg.className = "task-msg"; msg.textContent = tr("Running… press Stop to end.") + (def.input ? tr(" Type in the box below the Serial Monitor.") : "") + (btnPins.length ? tr(" Hold a button down to press it.") : "");
+      runBtn.textContent = tr("■ Stop"); runBtn.className = "btn stop t-run";
       live = S.runLive(c.prog, {
         buttons: btnPins,
         sensors: Object.keys(sensorVals).map(function (k) { return { pin: +k, value: sensorVals[k] }; }),
         noise: (def.parts || []).reduce(function (o, p) { if (p.type === "sensor" && p.noise) o[p.pin] = p.noise; return o; }, {}),
         onPin: setLed, onTone: onTone, onServo: setServo, onLcd: setLcd,
+        i2c: i2cSpec(), onI2c: i2cShow,
         onOut: function (s) { plotFeed(s); out.textContent += s; if (out.textContent.length > 20000) out.textContent = out.textContent.slice(-15000); out.scrollTop = out.scrollHeight; },
         onLed: function (on) { led.classList.toggle("on", on); },
         onNote: function (n) { out.textContent += "[" + n + "]\n"; },
         onEnd: function (err, why) {
-          live = null; runBtn.textContent = "▶ Run"; runBtn.className = "btn go t-run"; toneTok++; audioStop();
+          live = null; runBtn.textContent = tr("▶ Run"); runBtn.className = "btn go t-run"; toneTok++; audioStop();
           if (err) showError(err);
-          else if (why === "time") { msg.className = "task-msg"; msg.textContent = "Stopped after 2 minutes."; }
+          else if (why === "time") { msg.className = "task-msg"; msg.textContent = tr("Stopped after 2 minutes."); }
         }
       });
     });
@@ -408,7 +499,7 @@
       e.preventDefault();
       var inp = el.querySelector(".t-in");
       if (live && inp.value !== "") { live.send(inp.value + "\n"); out.textContent += "> " + inp.value + "\n"; }
-      else if (!live) { msg.className = "task-msg"; msg.textContent = "Press ▶ Run first, then type."; }
+      else if (!live) { msg.className = "task-msg"; msg.textContent = tr("Press ▶ Run first, then type."); }
       inp.value = ""; inp.focus();
     });
     el.querySelector(".t-check").addEventListener("click", function () {
@@ -421,7 +512,8 @@
       function fastOpts(o) {
         o = o || {};
         return { loops: o.loops || run.loops || 3, inputs: o.inputs || run.inputs, inputAtStart: run.inputAtStart, maxMs: run.maxMs,
-          buttons: btnPins, presses: o.presses || run.presses, untilMs: o.untilMs || run.untilMs, analog: o.analog || run.analog, keys: o.keys || run.keys };
+          buttons: btnPins, presses: o.presses || run.presses, untilMs: o.untilMs || run.untilMs, analog: o.analog || run.analog, keys: o.keys || run.keys,
+          i2c: o.i2c || run.i2c || def.i2c };
       }
       var res = S.runFast(c.prog, fastOpts());
       out.textContent = res.out;
@@ -433,7 +525,8 @@
       Object.keys(servoEls).forEach(function (p) { setServo(+p, res.servoAt(+p, res.time)); });
       segs.forEach(function (sg) { Object.keys(sg.p.pins).forEach(function (k) { setLed(sg.p.pins[k], res.levelAt(sg.p.pins[k], res.time)); }); });
       if (lcdEl) { var le = res.lcdEvents[res.lcdEvents.length - 1]; setLcd(le ? le.lines : null, le ? le.light : false); }
-      if (res.warnings.indexOf("serial") >= 0) out.textContent += "[Nothing is shown: Serial.begin(9600); is missing in setup().]\n";
+      if (res.warnings.indexOf("serial") >= 0) out.textContent += tr("[Nothing is shown: Serial.begin(9600); is missing in setup().]") + "\n";
+      if (def.i2c) { i2cReset(); res.i2cLog.slice(-8).forEach(function (e) { i2cLogLine(e); }); (run.i2c || def.i2c).forEach(function (d) { i2cDraw(res.i2cDev(d.addr !== undefined ? d.addr : (d.type === "ds3231" ? 0x68 : 0x20))); }); }
       var last = res.ledEvents.filter(function (e) { return e.pin === 13; }).pop();
       led.classList.toggle("on", !!(last && last.v));
       if (res.error) { showError(res.error); marks(def.checks.map(function () { return false; })); return; }
@@ -445,7 +538,7 @@
         warnings: res.warnings, loops: res.loops, stuck: res.stuck, time: res.time, modes: res.modes,
         levelAt: res.levelAt, onCount: res.onCount, pinEvents: res.pinEvents,
         toneAt: res.toneAt, notes: res.notes, servoAt: res.servoAt, servoEvents: res.servoEvents, toneEvents: res.toneEvents,
-        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents
+        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents, i2cLog: res.i2cLog, i2cDev: res.i2cDev
       };
       /* run the student's code again with a change (e.g. another value), to test other cases */
       r.rerun = function (change, opts) {
@@ -462,33 +555,33 @@
       };
       r.ledLast = last ? last.v : 0;
       var results = def.checks.map(function (ch) {
-        try { var v = ch.test(r); return v === true ? true : (typeof v === "string" ? v : false); } catch (e) { return false; }
+        try { var v = ch.test(r); if (v && typeof v === "object") v = L(v); return v === true ? true : (typeof v === "string" ? v : false); } catch (e) { return false; }
       });
       marks(results);
       var ok = results.every(function (x) { return x === true; });
       if (res.stuck) {
         msg.className = "task-msg bad";
-        msg.innerHTML = "<b>Your code never finishes.</b> Is there an endless loop (a while or for that never stops)?";
+        msg.innerHTML = "<b>" + tr("Your code never finishes.") + "</b> " + tr("Is there an endless loop (a while or for that never stops)?");
       } else if (ok) {
         msg.className = "task-msg good";
-        msg.innerHTML = isProject ? "<b>🎉 Test project passed!</b> This lesson is marked as done. Great work!" : "<b>✓ Well done!</b> Everything is correct. Try it in Tinkercad or on your board too.";
+        msg.innerHTML = isProject ? "<b>" + tr("🎉 Test project passed!") + "</b> " + tr("This lesson is marked as done. Great work!") : "<b>" + tr("✓ Well done!") + "</b> " + tr("Everything is correct. Try it in Tinkercad or on your board too.");
         store(key, "done");
         if (isProject) store("arduino-module:lesson-done:" + page(), "done");
         showDone(true);
       } else {
         var n = results.filter(function (x) { return x !== true; }).length;
         msg.className = "task-msg bad";
-        msg.innerHTML = "<b>Not yet: " + n + " thing" + (n > 1 ? "s" : "") + " to fix.</b> Look at the ✗ marks above. Compare your output with what the task asks.";
+        msg.innerHTML = "<b>" + tr(n > 1 ? "Not yet: {n} things to fix." : "Not yet: {n} thing to fix.", { n: n }) + "</b> " + tr("Look at the ✗ marks above. Compare your output with what the task asks.");
       }
     });
     el.querySelector(".t-hint").addEventListener("click", function () {
       var hs = def.hints || [];
       msg.className = "task-msg";
-      msg.innerHTML = hs.length ? "<b>Hint " + (hintN % hs.length + 1) + " of " + hs.length + ":</b> " + hs[hintN % hs.length] : "No hints for this task.";
+      msg.innerHTML = hs.length ? "<b>" + tr("Hint {i} of {n}:", { i: hintN % hs.length + 1, n: hs.length }) + "</b> " + L(hs[hintN % hs.length]) : tr("No hints for this task.");
       hintN++;
     });
     el.querySelector(".t-reset").addEventListener("click", function () {
-      if (ta.value !== (def.starter || "") && !window.confirm("Start again? Your code in this box will be replaced by the starting code.")) return;
+      if (ta.value !== (def.starter || "") && !window.confirm(tr("Start again? Your code in this box will be replaced by the starting code."))) return;
       stopLive();
       ta.value = def.starter || ""; store(codeKey, ta.value);
       out.textContent = ""; msg.className = "task-msg"; msg.textContent = ""; marks(null); gutter(); fit();

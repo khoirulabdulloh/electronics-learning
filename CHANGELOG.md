@@ -2,6 +2,25 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-13 (Embedded patterns)
+
+### Added
+- **New course "Embedded patterns"** (`embedded/`), level 2 after Arduino, in **three languages**: English, Arabic
+  (right to left) and Indonesian. Code and technical terms stay English. Arabic and Indonesian are drafts until a
+  native speaker checks them (the page says so). Every module has the same 7 steps: Why it matters, New words,
+  Try it first, See the pattern, Your turn (auto-checked), Level up (Basic / Middle / Advanced) and If it does not work.
+  - Module 1 **Bits and registers**: drawer lab with 8 switches (DEC/HEX/BIN), mask tool (AND, OR, XOR, NOT, shift),
+    hex nibbles, the four tricks (set, clear, toggle, test), bit-fields, BCD. 6 tasks incl. test project "BCD clock".
+  - Module 2 **I2C without a library**: "listen to the bus" lab (START, address, ACK/NACK, STOP), schematic,
+    breadboard wiring, pin map, scanner, register write/read, IO expander (TCA9535) and RTC DS3231 with BCD.
+    6 tasks incl. test project "Read the clock chip yourself".
+- `assets/i18n.js`: language picker, `?lang=` links, right-to-left layout, translated buttons and task texts.
+- Simulator: `&= |= ^= <<= >>=`, `uint8_t`/`int8_t`/..., `bitRead/bitSet/bitClear/bitWrite/bit/highByte/lowByte`,
+  `Wire` library with virtual I2C chips (TCA9535 IO expander, DS3231 clock, generic register chip) and a bus log;
+  tasks show an I2C panel (chips, drawers, LEDs, switches, clock, last bytes on the wire).
+- `assets/circuit.js`: IO expander and RTC modules.
+- Dashboard: Embedded patterns is Course 3, ARM is Course 4.
+
 ## 2026-12-06 (Part 6)
 
 ### Added

@@ -6,7 +6,9 @@
    digitalWrite/digitalRead (pin 13 = L light), analogRead (noise), random/randomSeed,
    abs/min/max/constrain/map/sq/sqrt/pow, tone/noTone (buzzer), Servo objects (#include <Servo.h>, attach/write/read/detach),
    lists (arrays, 1 or 2 dimensions, char arrays from "text"), B01010101 constants,
-   LCD objects (LiquidCrystal_I2C, Adafruit_LiquidCrystal, LiquidCrystal) and Keypad objects (Keypad.h, getKey).
+   LCD objects (LiquidCrystal_I2C, Adafruit_LiquidCrystal, LiquidCrystal) and Keypad objects (Keypad.h, getKey),
+   bit operators (& | ^ ~ << >> and &= |= ^= <<= >>=), uint8_t/uint16_t/uint32_t types, bitRead/bitSet/bitClear/bitWrite/bit/highByte/lowByte,
+   the Wire library (I2C) with virtual devices (TCA9535 IO expander, DS3231 clock, plain register device): opts.i2c.
    Error messages are written for beginners.
 
    API:  ArduinoSim.compile(src) -> { ok, prog } | { ok:false, error:{ line, msg } }
@@ -18,7 +20,8 @@
   function SimError(line, msg) { this.line = line; this.msg = msg; }
 
   /* ---------------- lexer ---------------- */
-  var TWO = ["==", "!=", "<=", ">=", "&&", "||", "++", "--", "+=", "-=", "*=", "/=", "%=", "<<", ">>"];
+  var TWO = ["==", "!=", "<=", ">=", "&&", "||", "++", "--", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<", ">>"];
+  var THREE = ["<<=", ">>="];
   var ONE = "+-*/%<>=!(){}[];,.&|^~?:";
   function lex(src) {
     var toks = [], i = 0, line = 1, n = src.length;
@@ -80,6 +83,8 @@
         else toks.push({ t: "id", v: id, line: line });
         i += id.length; continue;
       }
+      var three = src.substr(i, 3);
+      if (THREE.indexOf(three) >= 0) { toks.push({ t: "op", v: three, line: line }); i += 3; continue; }
       var two = src.substr(i, 2);
       if (TWO.indexOf(two) >= 0) { toks.push({ t: "op", v: two, line: line }); i += 2; continue; }
       if (ONE.indexOf(c) >= 0) { toks.push({ t: "op", v: c, line: line }); i++; continue; }
@@ -91,7 +96,8 @@
   }
 
   /* ---------------- parser ---------------- */
-  var TYPEWORDS = ["int", "long", "float", "double", "bool", "boolean", "char", "byte", "void", "unsigned", "signed", "const", "short", "word", "static", "volatile"];
+  var TYPEWORDS = ["int", "long", "float", "double", "bool", "boolean", "char", "byte", "void", "unsigned", "signed", "const", "short", "word", "static", "volatile",
+    "uint8_t", "int8_t", "uint16_t", "int16_t", "uint32_t", "int32_t"];
   var OBJTYPES = { LiquidCrystal_I2C: "lcd", Adafruit_LiquidCrystal: "lcd", LiquidCrystal: "lcd", Keypad: "keypad" };
   var OBJMETHODS = {
     lcd: ["init", "begin", "backlight", "noBacklight", "setBacklight", "clear", "home", "setCursor", "print", "write", "display", "noDisplay", "cursor", "noCursor", "blink", "noBlink"],
@@ -126,7 +132,8 @@
         else base = w;
       }
       if (!base) base = "int";
-      var map = { int: "int", short: "int", long: "long", float: "float", double: "float", bool: "bool", boolean: "bool", char: "char", byte: "byte", void: "void", word: "uint" };
+      var map = { int: "int", short: "int", long: "long", float: "float", double: "float", bool: "bool", boolean: "bool", char: "char", byte: "byte", void: "void", word: "uint",
+        uint8_t: "byte", int8_t: "char", uint16_t: "uint", int16_t: "int", uint32_t: "ulong", int32_t: "long" };
       var t = map[base];
       if (u && t === "int") t = "uint";
       if (u && t === "long") t = "ulong";
@@ -313,7 +320,7 @@
     expr: function () { return this.assign(); },
     assign: function () {
       var left = this.ternary(), t = this.peek();
-      if (t.t === "op" && ["=", "+=", "-=", "*=", "/=", "%="].indexOf(t.v) >= 0) {
+      if (t.t === "op" && ["=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="].indexOf(t.v) >= 0) {
         if (left.k !== "var" && left.k !== "index") throw new SimError(t.line, "The left side of " + t.v + " must be a variable name.");
         this.next();
         return { k: "assign", op: t.v, name: left.name, idx: left.idx || null, e: this.assign(), line: t.line };
@@ -448,8 +455,97 @@
     LED_BUILTIN: V("int", 13), A0: V("int", 14), A1: V("int", 15), A2: V("int", 16), A3: V("int", 17), A4: V("int", 18), A5: V("int", 19),
     "true": V("bool", 1), "false": V("bool", 0), PI: V("float", Math.PI), NO_KEY: V("char", 0), DEC: V("int", 10), HEX: V("int", 16), OCT: V("int", 8), BIN: V("int", 2) };
   var BUILTINS = ["delay", "delayMicroseconds", "millis", "micros", "pinMode", "digitalWrite", "digitalRead", "analogRead", "analogWrite",
-    "random", "randomSeed", "abs", "min", "max", "constrain", "map", "sq", "sqrt", "pow", "log", "exp", "round", "tone", "noTone", "makeKeymap"];
+    "random", "randomSeed", "abs", "min", "max", "constrain", "map", "sq", "sqrt", "pow", "log", "exp", "round", "tone", "noTone", "makeKeymap",
+    "bitRead", "bitSet", "bitClear", "bitWrite", "bit", "highByte", "lowByte"];
+  var WIRE = ["begin", "beginTransmission", "write", "endTransmission", "requestFrom", "available", "read", "setClock", "end"];
   var SERIAL = ["begin", "print", "println", "available", "read", "peek", "parseInt", "parseFloat", "flush", "end", "write"];
+
+  /* ---------------- virtual I2C devices ----------------
+     Every device has numbered registers ("drawers") and a register pointer.
+     A write sends [register, data, data, ...]; a read gives data from the pointer on.
+     "tca9535": 16-bit IO expander (default 0x20). Registers 0/1 input port 0/1, 2/3 output, 4/5 polarity, 6/7 configuration (1 = input).
+                The pointer moves inside a register pair (0 <-> 1, 2 <-> 3, ...), like the real chip. spec.in1 / spec.in0 = levels on the input pins
+                (a number, or [[ms, value], ...] for checks); not connected = 1 (pull-up).
+     "ds3231":  real-time clock (default 0x68). Registers 0x00-0x06 seconds, minutes, hours, day, date, month, year in BCD; 0x0E control,
+                0x0F status (bit 7 OSF), 0x11/0x12 temperature. spec.time = "2026-12-13 09:41:50", spec.dow (1-7), spec.temp (deg C, 0.25 steps).
+     "regs":    plain device with spec.regs = [...] (pointer counts up). */
+  function bcd(n) { return Math.floor(n / 10) * 16 + n % 10; }
+  function unbcd(b) { return (b >> 4) * 10 + (b & 15); }
+  function makeI2cDevice(spec) {
+    var d = { type: spec.type, addr: spec.addr, ptr: 0, regs: [] }, i;
+    function scripted(v, t) {
+      if (typeof v === "number") return v;
+      if (!v || !v.length) return 0xFF;
+      var x = v[0][1];
+      for (var k = 0; k < v.length; k++) if (v[k][0] <= t) x = v[k][1];
+      return x;
+    }
+    if (spec.type === "tca9535") {
+      if (d.addr === undefined) d.addr = 0x20;
+      d.regs = [0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0xFF, 0xFF];
+      d.ext = [spec.in0 !== undefined ? spec.in0 : 0xFF, spec.in1 !== undefined ? spec.in1 : 0xFF];
+      d.setInput = function (port, v) { d.ext[port] = v & 255; d.update(d.t || 0); };
+      d.pins = function (port) { var cfg = d.regs[6 + port], o = d.regs[2 + port], e = scripted(d.ext[port], d.t || 0); return ((o & ~cfg) | (e & cfg)) & 255; };
+      d.update = function (t) { d.t = t; for (var p = 0; p < 2; p++) d.regs[p] = (d.pins(p) ^ d.regs[4 + p]) & 255; };
+      d.sync = d.update;
+      d.write = function (bytes, t) {
+        if (!bytes.length) return;
+        d.ptr = bytes[0] & 7;
+        for (var k = 1; k < bytes.length; k++) { if (d.ptr > 1) d.regs[d.ptr] = bytes[k]; d.ptr ^= 1; }
+        d.update(t);
+      };
+      d.read = function (n, t) { d.update(t); var out = []; for (var k = 0; k < n; k++) { out.push(d.regs[d.ptr]); d.ptr ^= 1; } return out; };
+      return d;
+    }
+    if (spec.type === "ds3231") {
+      if (d.addr === undefined) d.addr = 0x68;
+      var tm = /(\d+)-(\d+)-(\d+)[ T](\d+):(\d+):(\d+)/.exec(spec.time || "2026-12-13 09:41:50");
+      for (i = 0; i < 19; i++) d.regs.push(0);
+      d.regs[0] = bcd(+tm[6]); d.regs[1] = bcd(+tm[5]); d.regs[2] = bcd(+tm[4]);
+      d.regs[3] = spec.dow || 7; d.regs[4] = bcd(+tm[3]); d.regs[5] = bcd(+tm[2]); d.regs[6] = bcd(+tm[1] % 100);
+      d.regs[0x0E] = 0x1C; d.regs[0x0F] = spec.osf === false ? 0x08 : 0x88;
+      var tq = Math.round((spec.temp !== undefined ? spec.temp : 23.25) * 4);
+      d.regs[0x11] = (tq >> 2) & 255; d.regs[0x12] = (tq & 3) << 6;
+      d.last = 0;
+      var dim = function () { var mo = unbcd(d.regs[5] & 0x1F), y = 2000 + unbcd(d.regs[6]); return [31, (y % 4 === 0 ? 29 : 28), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][(mo - 1 + 12) % 12]; };
+      d.tick = function () {
+        var s = unbcd(d.regs[0]) + 1; if (s < 60) { d.regs[0] = bcd(s); return; } d.regs[0] = 0;
+        var mi = unbcd(d.regs[1]) + 1; if (mi < 60) { d.regs[1] = bcd(mi); return; } d.regs[1] = 0;
+        var hr = d.regs[2];
+        if (hr & 0x40) {                                     // 12-hour mode: bit 5 = PM, hours 1-12
+          var h12 = unbcd(hr & 0x1F), pm = hr & 0x20;
+          if (h12 === 11) { pm ^= 0x20; h12 = 12; if (pm) { d.regs[2] = 0x40 | pm | bcd(12); return; } }
+          else if (h12 === 12) h12 = 1; else h12++;
+          d.regs[2] = 0x40 | pm | bcd(h12);
+          if (!(h12 === 12 && !pm)) return;
+        } else {
+          var h = unbcd(hr & 0x3F) + 1; if (h < 24) { d.regs[2] = bcd(h); return; } d.regs[2] = 0;
+        }
+        d.regs[3] = d.regs[3] % 7 + 1;
+        var dt = unbcd(d.regs[4]) + 1; if (dt <= dim()) { d.regs[4] = bcd(dt); return; } d.regs[4] = 1;
+        var mo = unbcd(d.regs[5] & 0x1F) + 1, cen = d.regs[5] & 0x80; if (mo <= 12) { d.regs[5] = cen | bcd(mo); return; } d.regs[5] = 1;
+        var yr = unbcd(d.regs[6]) + 1; if (yr <= 99) { d.regs[6] = bcd(yr); return; } d.regs[6] = 0; d.regs[5] = (cen ^ 0x80) | 1;
+      };
+      d.sync = function (t) { var n = 0; while (d.last + 1000 <= t && n < 100000) { d.tick(); d.last += 1000; n++; } if (n >= 100000) d.last = t; };
+      d.write = function (bytes, t) {
+        if (!bytes.length) return;
+        d.ptr = bytes[0] % 19;
+        for (var k = 1; k < bytes.length; k++) {
+          var r = d.ptr, v = bytes[k];
+          if (r === 0) d.last = t;                            // writing the seconds restarts the count of the second
+          if (r === 0x0F) v = (v & 0x08) | (d.regs[0x0F] & v & 0x83);   // OSF and the alarm flags can only be cleared (write 0)
+          if (r !== 0x11 && r !== 0x12) d.regs[r] = v & 255;           // the temperature registers are read-only
+          d.ptr = (d.ptr + 1) % 19;
+        }
+      };
+      d.read = function (n, t) { d.sync(t); var out = []; for (var k = 0; k < n; k++) { out.push(d.regs[d.ptr]); d.ptr = (d.ptr + 1) % 19; } return out; };
+      return d;
+    }
+    d.regs = (spec.regs || [0]).slice();
+    d.write = function (bytes) { if (!bytes.length) return; d.ptr = bytes[0] % d.regs.length; for (var k = 1; k < bytes.length; k++) { d.regs[d.ptr] = bytes[k]; d.ptr = (d.ptr + 1) % d.regs.length; } };
+    d.read = function (n) { var out = []; for (var k = 0; k < n; k++) { out.push(d.regs[d.ptr]); d.ptr = (d.ptr + 1) % d.regs.length; } return out; };
+    return d;
+  }
 
   function Signal(kind, val) { this.kind = kind; this.val = val; }
 
@@ -482,6 +578,11 @@
     this.rng = mulberry(this.opts.seed || 12345);
     this.nrng = mulberry(777);
     this.globals = { vars: {}, parent: null };
+    /* I2C bus (Wire library) with virtual devices: opts.i2c = [{ type: "tca9535" | "ds3231" | "regs", addr, ... }] */
+    this.wire = { on: false, tx: null, rx: [] };
+    this.i2cLog = [];                                       // { t, addr, rw: "W" | "R", bytes: [...], ack }
+    this.i2cDevs = {};
+    (this.opts.i2c || []).forEach(function (d) { var dev = makeI2cDevice(d); this.i2cDevs[dev.addr] = dev; }, this);
   }
   Machine.prototype = {
     analogAt: function (pin) {
@@ -773,13 +874,13 @@
           if (e.idx) {
             var cp = yield* this.cell(tgt, e.idx, sc, e.line), cv2 = yield* this.eval(e.e, sc);
             this.num(cv2, e.line, "=");
-            if (e.op !== "=") cv2 = this.arith(e.op[0], { t: tgt.t, v: tgt.data[cp] }, cv2, e.line);
+            if (e.op !== "=") cv2 = this.arith(e.op.slice(0, -1), { t: tgt.t, v: tgt.data[cp] }, cv2, e.line);
             tgt.data[cp] = wrap(tgt.t, cv2.v);
             return { t: tgt.t, v: tgt.data[cp] };
           }
           var val = yield* this.eval(e.e, sc);
           this.num(val, e.line, "=");
-          if (e.op !== "=") val = this.arith(e.op[0], { t: tgt.t, v: tgt.v }, val, e.line);
+          if (e.op !== "=") val = this.arith(e.op.slice(0, -1), { t: tgt.t, v: tgt.v }, val, e.line);
           tgt.v = wrap(tgt.t, val.v);
           return { t: tgt.t, v: tgt.v };
         }
@@ -872,12 +973,24 @@
     },
     callExpr: function* (e, sc) {
       var args = [], i;
+      if (!e.obj && (e.name === "bitSet" || e.name === "bitClear" || e.name === "bitWrite")) {
+        /* bitSet(x, n) changes the variable x itself (it is a macro on a real board) */
+        var need0 = e.name === "bitWrite" ? 3 : 2, tgtN = e.args[0];
+        if (e.args.length !== need0) throw new SimError(e.line, e.name + " needs " + need0 + " values in ( ): " + (need0 === 3 ? "bitWrite(x, n, value)" : e.name + "(x, n)") + ".");
+        if (tgtN.k !== "var" && tgtN.k !== "index") throw new SimError(e.line, "The first value of " + e.name + " must be a variable, because " + e.name + " changes it.");
+        var cur = this.num(yield* this.eval(tgtN, sc), e.line), bn = this.num(yield* this.eval(e.args[1], sc), e.line).v;
+        var setIt = e.name === "bitSet" ? 1 : e.name === "bitClear" ? 0 : (this.num(yield* this.eval(e.args[2], sc), e.line).v ? 1 : 0);
+        var mask = Math.pow(2, bn), nv = setIt ? (cur.v | mask) : (cur.v & ~mask);
+        if (bn >= 31) nv = setIt ? cur.v + (Math.floor(cur.v / mask) % 2 ? 0 : mask) : cur.v - (Math.floor(cur.v / mask) % 2 ? mask : 0);
+        return yield* this.eval({ k: "assign", op: "=", name: tgtN.name, idx: tgtN.idx || null, e: { k: "num", v: nv, nt: "long" }, line: e.line }, sc);
+      }
       for (i = 0; i < e.args.length; i++) args.push(yield* this.eval(e.args[i], sc));
       var n = e.name, L = e.line, self = this;
       function need(k) { if (args.length < k) throw new SimError(L, n + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); for (var j = 0; j < args.length; j++) self.num(args[j], L, n); }
       if (e.obj && this.prog.servos && this.prog.servos[e.obj]) return this.servoCall(e.obj, n.slice(e.obj.length + 1), args, L);
       if (e.obj && this.prog.objs && this.prog.objs[e.obj]) return this.objCall(e.obj, n.slice(e.obj.length + 1), args, L);
       if (n === "makeKeymap") { if (!args[0] || args[0].t !== "arr") throw new SimError(L, "makeKeymap needs the name of your keys list: makeKeymap(keys)"); return args[0]; }
+      if (e.obj === "Wire") return yield* this.wireCall(n.slice(5), args, L);
       if (e.obj) {
         if (e.obj !== "Serial") throw new SimError(L, objMsg(e.obj, this.prog));
         var m = n.slice(7);
@@ -987,6 +1100,10 @@
         case "log": need(1); if (args[0].v <= 0) throw new SimError(L, "log() needs a number bigger than 0."); return V("float", Math.log(args[0].v));
         case "exp": need(1); return V("float", Math.exp(args[0].v));
         case "round": need(1); return V("long", Math.round(args[0].v));
+        case "bitRead": need(2); return V("int", Math.floor(args[0].v / Math.pow(2, args[1].v)) % 2 ? 1 : 0);
+        case "bit": need(1); return V("ulong", Math.pow(2, args[0].v));
+        case "highByte": need(1); return V("byte", Math.floor((args[0].v < 0 ? args[0].v + 65536 : args[0].v) / 256));
+        case "lowByte": need(1); return V("byte", args[0].v);
         case "tone": {
           need(2);
           var tp = args[0].v, tf = Math.round(args[1].v), td = args.length > 2 ? Math.max(0, args[2].v) : 0;
@@ -1002,6 +1119,59 @@
           return undefined;
         }
       }
+    },
+    wireCall: function* (m, args, L) {
+      var w = this.wire, self = this;
+      function need(k) { if (args.length < k) throw new SimError(L, "Wire." + m + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); args.forEach(function (a) { self.num(a, L, "Wire." + m); }); }
+      function addr(v) {
+        if (v > 127 && v < 256) throw new SimError(L, "0x" + v.toString(16).toUpperCase() + " is an 8-bit address (with the read/write bit). Wire uses the 7-bit address: 0x" + (v >> 1).toString(16).toUpperCase() + " (shift it right by 1).");
+        if (v < 0 || v > 127) throw new SimError(L, "An I2C address is a 7-bit number: 0x00 to 0x7F (0 to 127).");
+        return v;
+      }
+      function started() { if (!w.on) throw new SimError(L, "Wire.begin(); is missing in setup(). Call it once before you use the I2C bus."); }
+      function busTime(nBytes) { self.time += (nBytes + 1) * 0.09; }   // 100 kHz: about 0.09 ms per byte (9 clock pulses)
+      function ev(e) { self.i2cLog.push(e); if (self.i2cLog.length > 2000) self.i2cLog.shift(); if (self.opts.onI2c) self.opts.onI2c(e, self.i2cDevs); }
+      switch (m) {
+        case "begin": w.on = true; return undefined;
+        case "setClock": case "end": return undefined;
+        case "beginTransmission":
+          need(1); started();
+          if (w.tx && !this.warned.wireEnd) { this.warned.wireEnd = true; this.warnings.push("wireEnd"); if (this.opts.onNote) this.opts.onNote("Wire.endTransmission(); is missing: the bytes before this beginTransmission were never sent."); }
+          w.tx = { addr: addr(args[0].v), bytes: [] };
+          return undefined;
+        case "write":
+          need(1); started();
+          if (!w.tx) throw new SimError(L, "Wire.write() needs Wire.beginTransmission(address); before it.");
+          if (w.tx.bytes.length >= 32) throw new SimError(L, "Wire can send at most 32 bytes in one transmission.");
+          w.tx.bytes.push(((Math.trunc(args[0].v) % 256) + 256) % 256);
+          return V("int", 1);
+        case "endTransmission": {
+          started();
+          if (!w.tx) throw new SimError(L, "Wire.endTransmission() needs Wire.beginTransmission(address); first.");
+          var tx = w.tx, dev = this.i2cDevs[tx.addr];
+          w.tx = null;
+          busTime(tx.bytes.length);
+          if (!dev) { ev({ t: this.time, addr: tx.addr, rw: "W", bytes: tx.bytes, ack: false }); return V("byte", 2); }   // 2 = nobody answered the address (NACK)
+          if (dev.sync) dev.sync(this.time);
+          dev.write(tx.bytes, this.time);
+          ev({ t: this.time, addr: tx.addr, rw: "W", bytes: tx.bytes, ack: true });
+          return V("byte", 0);
+        }
+        case "requestFrom": {
+          need(2); started();
+          var ra = addr(args[0].v), cnt = Math.max(0, Math.min(32, Math.trunc(args[1].v))), d2 = this.i2cDevs[ra];
+          if (w.tx && !this.warned.wireEnd) { this.warned.wireEnd = true; this.warnings.push("wireEnd"); if (this.opts.onNote) this.opts.onNote("Wire.endTransmission(); is missing before Wire.requestFrom: the register number was never sent."); }
+          busTime(cnt);
+          if (!d2) { w.rx = []; ev({ t: this.time, addr: ra, rw: "R", bytes: [], ack: false }); return V("byte", 0); }
+          if (d2.sync) d2.sync(this.time);
+          w.rx = d2.read(cnt, this.time);
+          ev({ t: this.time, addr: ra, rw: "R", bytes: w.rx.slice(), ack: true });
+          return V("byte", w.rx.length);
+        }
+        case "available": return V("int", w.rx.length);
+        case "read": return V("int", w.rx.length ? w.rx.shift() : -1);
+      }
+      throw new SimError(L, "Wire." + m + " is not known.");
     },
     servoCall: function (name, m, args, L) {
       var self = this, sv = this.servoObj[name] || (this.servoObj[name] = { pin: null, angle: 90 });   // a new servo starts at 90°
@@ -1034,7 +1204,7 @@
     }
   };
   function objMsg(obj, prog) {
-    var sv = Object.keys(prog.servos || {}).concat(Object.keys(prog.objs || {})), near = suggest(obj, sv.concat(["Serial"]));
+    var sv = Object.keys(prog.servos || {}).concat(Object.keys(prog.objs || {})), near = suggest(obj, sv.concat(["Serial", "Wire"]));
     if (near) return "'" + obj + "' is not known. Did you mean '" + near + "'? (Capital letters matter.)";
     if (/servo/i.test(obj)) return "'" + obj + "' is not known. Make the servo first, at the top: Servo " + obj + ";";
     if (/lcd/i.test(obj)) return "'" + obj + "' is not known. Make the screen first, at the top: LiquidCrystal_I2C " + obj + "(0x27, 16, 2);";
@@ -1070,6 +1240,9 @@
           } else if (e.obj && prog.servos[e.obj]) {
             var sm2 = e.name.slice(e.obj.length + 1);
             if (["attach", "write", "read", "detach", "attached"].indexOf(sm2) < 0) throw new SimError(e.line, e.name + " is not known. A servo has attach, write, read and detach." + (/^Write|^Attach/.test(sm2) ? " (Use small letters.)" : ""));
+          } else if (e.obj === "Wire") {
+            var wm = e.name.slice(5);
+            if (WIRE.indexOf(wm) < 0) { var wn = suggest(wm, WIRE); throw new SimError(e.line, "Wire." + wm + " is not known." + (wn ? " Did you mean Wire." + wn + "? (Capital letters matter.)" : "")); }
           } else if (e.obj) {
             if (e.obj !== "Serial") throw new SimError(e.line, objMsg(e.obj, prog));
             var m = e.name.slice(7);
@@ -1117,6 +1290,10 @@
         var lib = OBJLIB[prog.objs[n].type];
         if (!new RegExp("^[ \\t]*#\\s*include\\s*[<\"]" + lib.replace(".", "\\.") + "[>\"]", "m").test(src)) throw new SimError(prog.objs[n].line, prog.objs[n].type + " comes from a library. Add this line at the very top: #include <" + lib + ">");
       });
+      if (Object.keys(prog.calls).some(function (k) { return /^Wire\./.test(k); }) && !/^[ \t]*#\s*include\s*<Wire\.h>/m.test(src)) {
+        var wl = 1; src.split("\n").some(function (ln, i) { if (/\bWire\./.test(ln)) { wl = i + 1; return true; } return false; });
+        throw new SimError(wl, "Wire is the I2C library. Add this line at the very top: #include <Wire.h>");
+      }
       if (svn.length && !/^[ \t]*#\s*include\s*<Servo\.h>/m.test(src)) throw new SimError(prog.servos[svn[0]], "Servo is part of the Servo library. Add this line at the very top: #include <Servo.h>");
       prog.src = src;
       return { ok: true, prog: prog };
@@ -1135,7 +1312,7 @@
   /* Fast run for checking: virtual time, inputs typed one after another. */
   function runFast(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { seed: o.seed, buttons: o.buttons, presses: o.presses, analog: o.analog, sensors: o.sensors, keys: o.keys });
+    var m = new Machine(prog, { seed: o.seed, buttons: o.buttons, presses: o.presses, analog: o.analog, sensors: o.sensors, keys: o.keys, i2c: o.i2c });
     var gen = m.run(), loops = 0, maxLoops = o.loops || 5, maxSteps = o.maxSteps || 300000 + (o.untilMs || 0) * 200, maxMs = o.maxMs || Math.max(120000, (o.untilMs || 0) + 1000);
     var until = o.untilMs || 0;
     var inputs = (o.inputs || []).slice(), lastIn = -1e9, res = { error: null, timedOut: false, stuck: false };
@@ -1175,6 +1352,9 @@
       return list;
     };
     res.lcdEvents = m.lcdEvents;
+    res.i2cLog = m.i2cLog;
+    /* a virtual I2C device after the run: { type, addr, regs: [...] } (regs as they are at the end) */
+    res.i2cDev = function (a) { var d = m.i2cDevs[a]; if (d && d.sync) d.sync(m.time); return d || null; };
     /* the screen at time t: ["line 1", "line 2"] (trailing spaces kept), or null if nothing was shown yet */
     res.lcdAt = function (t) { var l = null; m.lcdEvents.forEach(function (e) { if (e.t <= t) l = e.lines; }); return l; };
     res.servoAt = function (pin, t) { var a = null; m.servoEvents.forEach(function (e) { if (e.pin === pin && e.t <= t) a = e.angle; }); return a; };
@@ -1188,7 +1368,7 @@
   /* Real-time run: delays are real (up to a speed factor), output streamed. */
   function runLive(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, onLcd: o.onLcd, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
+    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, onLcd: o.onLcd, onI2c: o.onI2c, i2c: o.i2c, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
     var gen = m.run(), stopped = false, timer = null, quietLoops = 0, started = Date.now(), maxSec = o.maxSeconds || 120;
     function finish(err, why) { stopped = true; clearTimeout(timer); if (o.onEnd) o.onEnd(err ? errOf(err) : null, why); }
     function step() {
@@ -1214,6 +1394,7 @@
       setButton: function (pin, pressed) { m.buttons[pin] = !!pressed; },
       setAnalog: function (pin, value) { m.analog[pin] = value; },
       pressKey: function (label) { m.keyQueue.push(label); },
+      setI2cInput: function (addr, port, value) { var d = m.i2cDevs[addr]; if (d && d.setInput) { d.setInput(port, value); if (o.onI2c) o.onI2c(null, m.i2cDevs); } },
       machine: m
     };
   }
@@ -1223,5 +1404,5 @@
   }
   function stripStrings(src) { return stripComments(src).replace(/"(?:[^"\\\n]|\\.)*"/g, '""'); }
 
-  window.ArduinoSim = { compile: compile, runFast: runFast, runLive: runLive, stripComments: stripComments, stripStrings: stripStrings };
+  window.ArduinoSim = { makeI2cDevice: makeI2cDevice, compile: compile, runFast: runFast, runLive: runLive, stripComments: stripComments, stripStrings: stripStrings };
 })();
