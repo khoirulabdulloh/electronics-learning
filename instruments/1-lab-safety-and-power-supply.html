@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="السلامة في المختبر ومزوّد الطاقة" data-title-id="Keselamatan lab dan power supply">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Lab safety and the power supply</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></a></span>
+    <span class="crumb"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Lab safety and the power supply</span><span lang="ar">السلامة في المختبر ومزوّد الطاقة</span><span lang="id">Keselamatan lab dan power supply</span></h1>
+      <p lang="en">A bench power supply can give a lot of current. Set two numbers before you switch it on: the voltage and the current limit. <mark>The current limit protects your circuit, and you.</mark></p>
+      <p lang="ar">مزوّد الطاقة المخبري يستطيع إعطاء تيار كبير. اضبط رقمين قبل التشغيل: الجهد وحد التيار. <mark>حد التيار يحمي دائرتك ويحميك أنت.</mark></p>
+      <p lang="id">Power supply lab bisa memberi arus yang besar. Atur dua angka sebelum menyalakannya: tegangan dan batas arus. <mark>Batas arus melindungi rangkaianmu, dan dirimu.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="30" width="312" height="160" rx="14" fill="#2B3442"/><rect x="32" y="52" width="120" height="46" rx="6" fill="#0B1220"/><text x="140" y="86" font-family="Consolas, monospace" font-size="28" font-weight="700" fill="#FF5C5C" text-anchor="end">05.00</text><rect x="170" y="52" width="120" height="46" rx="6" fill="#0B1220"/><text x="278" y="86" font-family="Consolas, monospace" font-size="28" font-weight="700" fill="#5CE07A" text-anchor="end">0.020</text><text x="92" y="116" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="middle">V</text><text x="230" y="116" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="middle">A</text><circle cx="92" cy="150" r="20" fill="#11161D" stroke="#9AA7B8" stroke-width="3"/><path d="M92 150 L104 136" stroke="#E6EDF3" stroke-width="4" stroke-linecap="round"/><circle cx="230" cy="150" r="20" fill="#11161D" stroke="#9AA7B8" stroke-width="3"/><path d="M230 150 L216 138" stroke="#E6EDF3" stroke-width="4" stroke-linecap="round"/><circle cx="290" cy="150" r="11" fill="#E2412E"/><circle cx="314" cy="150" r="0"/><rect x="150" y="134" width="36" height="18" rx="4" fill="#FFE45C"/><text x="168" y="147" font-size="11" font-weight="800" fill="#1B2A41" text-anchor="middle">CC</text></svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">Every circuit in the lab gets its power from a bench power supply. One wrong number can burn a part in less than a second.</p>
+    <p class="lead" lang="ar">كل دائرة في المختبر تأخذ طاقتها من مزوّد طاقة مخبري. رقم واحد خطأ قد يحرق قطعة في أقل من ثانية.</p>
+    <p class="lead" lang="id">Setiap rangkaian di lab mendapat daya dari power supply. Satu angka yang salah bisa membakar komponen dalam waktu kurang dari satu detik.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Save your parts</b><span>A current limit stops a wrong wire from burning a chip.</span></div>
+      <div><b>Find mistakes fast</b><span>The CC light tells you: "Something takes too much current."</span></div>
+      <div><b>Stay safe</b><span>In this course we use at most 15 V. We never work on mains (wall sockets).</span></div>
+      <div><b>Competitions</b><span>Judges watch how you power up a board. A safe power-up is part of the score.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>احمِ قطعك</b><span>حد التيار يمنع سلكاً خطأ من حرق شريحة.</span></div>
+      <div><b>اكتشف الأخطاء بسرعة</b><span>ضوء CC يخبرك: "شيء ما يأخذ تياراً كبيراً جداً".</span></div>
+      <div><b>ابقَ آمناً</b><span>في هذه الدورة نستخدم 15 V على الأكثر. لا نعمل أبداً على كهرباء البيت (المقابس في الجدار).</span></div>
+      <div><b>المسابقات</b><span>الحكّام يراقبون كيف تشغّل اللوحة. التشغيل الآمن جزء من الدرجة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Selamatkan komponen</b><span>Batas arus mencegah kabel yang salah membakar chip.</span></div>
+      <div><b>Cepat menemukan kesalahan</b><span>Lampu CC memberi tahu: "Ada yang mengambil arus terlalu besar."</span></div>
+      <div><b>Tetap aman</b><span>Di kursus ini kita memakai paling tinggi 15 V. Kita tidak pernah bekerja di listrik PLN (stop kontak dinding).</span></div>
+      <div><b>Lomba</b><span>Juri melihat cara kamu menyalakan papan. Menyalakan dengan aman ikut dinilai.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>The power supply on this page works like a real one.</span></div>
+      <div><b>Bench power supply (lab)</b><span>One output, 0–30 V, with a current limit knob.</span></div>
+      <div><b>LED, 330 Ω resistor, wires</b><span>For the lab part. A breadboard helps.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>مزوّد الطاقة في هذه الصفحة يعمل مثل الحقيقي.</span></div>
+      <div><b>مزوّد طاقة مخبري (للمختبر)</b><span>مخرج واحد، 0–30 V، مع مقبض لحد التيار.</span></div>
+      <div><b>LED ومقاومة 330 Ω وأسلاك</b><span>للجزء العملي. لوحة التجارب (breadboard) تساعد.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Power supply di halaman ini bekerja seperti yang asli.</span></div>
+      <div><b>Power supply lab</b><span>Satu output, 0–30 V, dengan knob batas arus.</span></div>
+      <div><b>LED, resistor 330 Ω, kabel</b><span>Untuk praktik di lab. Breadboard akan membantu.</span></div>
+    </div>
+    <p class="note danger" lang="en"><strong>Lab rule</strong>Never open a device that plugs into the wall. Never touch mains wires. Ask your teacher if you are not sure.</p>
+    <p class="note danger" lang="ar"><strong>قاعدة المختبر</strong>لا تفتح أبداً جهازاً يوصل بالجدار. لا تلمس أبداً أسلاك كهرباء البيت. اسأل معلمك إذا لم تكن متأكداً.</p>
+    <p class="note danger" lang="id"><strong>Aturan lab</strong>Jangan pernah membuka alat yang dicolok ke dinding. Jangan pernah menyentuh kabel listrik PLN. Tanya gurumu kalau ragu.</p>
+  </section>
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">These words are printed on most power supplies.</p>
+    <p class="lead" lang="ar">هذه الكلمات مكتوبة على معظم مزوّدات الطاقة.</p>
+    <p class="lead" lang="id">Kata-kata ini tertulis di kebanyakan power supply.</p>
+    <ul class="words" lang="en">
+      <li><strong>Bench power supply</strong> – a box that gives a voltage you choose, like an adjustable battery.</li>
+      <li><strong>Voltage (V)</strong> – the "push" on the electrons. You set it with the V knob.</li>
+      <li><strong>Current limit (A)</strong> – the biggest current the supply will give. If the circuit wants more, it gets only this much.</li>
+      <li><strong>CV</strong> – constant voltage. Normal state: the voltage is what you set.</li>
+      <li><strong>CC</strong> – constant current. The limit is reached. The supply lowers the voltage to keep the current at the limit.</li>
+      <li><strong>Short circuit</strong> – + and − touch, with almost no resistance between them.</li>
+      <li><strong>ESD</strong> – electrostatic discharge. A small spark from your body. You may not feel it, but it can kill a chip.</li>
+      <li><strong>Discharge</strong> – empty a charged capacitor through a resistor before you touch it.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>مزوّد طاقة مخبري (bench power supply)</strong> – صندوق يعطي الجهد الذي تختاره، مثل بطارية قابلة للضبط.</li>
+      <li><strong>الجهد (V)</strong> – "الدفع" على الإلكترونات. تضبطه بمقبض V.</li>
+      <li><strong>حد التيار (A)</strong> – أكبر تيار يعطيه المزوّد. إذا طلبت الدائرة أكثر، تأخذ هذا المقدار فقط.</li>
+      <li><strong>CV</strong> – جهد ثابت. الحالة العادية: الجهد هو ما ضبطته.</li>
+      <li><strong>CC</strong> – تيار ثابت. وصلنا إلى الحد. المزوّد يخفض الجهد ليبقى التيار عند الحد.</li>
+      <li><strong>دائرة قصر (short circuit)</strong> – الموجب والسالب يتلامسان، تقريباً بدون مقاومة بينهما.</li>
+      <li><strong>ESD</strong> – تفريغ كهرباء ساكنة. شرارة صغيرة من جسمك. قد لا تشعر بها، لكنها تقتل الشريحة.</li>
+      <li><strong>التفريغ (discharge)</strong> – أفرغ المكثف المشحون عبر مقاومة قبل أن تلمسه.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Power supply lab</strong> – kotak yang memberi tegangan pilihanmu, seperti baterai yang bisa diatur.</li>
+      <li><strong>Tegangan (V)</strong> – "dorongan" pada elektron. Kamu atur dengan knob V.</li>
+      <li><strong>Batas arus (A)</strong> – arus paling besar yang diberikan power supply. Kalau rangkaian minta lebih, ia hanya dapat sebanyak ini.</li>
+      <li><strong>CV</strong> – constant voltage, tegangan tetap. Keadaan normal: tegangan sama dengan yang kamu atur.</li>
+      <li><strong>CC</strong> – constant current, arus tetap. Batas tercapai. Power supply menurunkan tegangan supaya arus tetap di batas.</li>
+      <li><strong>Korsleting (short circuit)</strong> – + dan − bersentuhan, hampir tanpa hambatan di antaranya.</li>
+      <li><strong>ESD</strong> – lompatan listrik statis. Percikan kecil dari tubuhmu. Mungkin tidak terasa, tapi bisa merusak chip.</li>
+      <li><strong>Discharge (mengosongkan)</strong> – kosongkan kapasitor yang bermuatan lewat resistor sebelum kamu menyentuhnya.</li>
+    </ul>
+  </section>
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Play with the supply. Try each thing in the list. Nothing here can hurt you.</p>
+    <p class="lead" lang="ar">جرّب المزوّد. جرّب كل شيء في القائمة. لا شيء هنا يمكن أن يؤذيك.</p>
+    <p class="lead" lang="id">Mainkan power supply ini. Coba setiap hal di daftar. Tidak ada yang berbahaya di sini.</p>
+    <div class="lab">
+      <ol class="steps" lang="en">
+        <li>Choose <b>LED + 330 Ω</b>. Press OUTPUT. The LED lights. The lamp shows <b>CV</b>.</li>
+        <li>Press OUTPUT again (off). Choose <b>LED alone</b>. Set the current limit to 0.02 A. Press OUTPUT. The lamp shows <b>CC</b> and the LED is safe.</li>
+        <li>Now try <b>LED alone</b> with a limit of 1 A. What happens?</li>
+        <li>Choose <b>Short circuit</b> with a limit of 1 A, then with 0.05 A. Watch the wire.</li>
+      </ol>
+      <ol class="steps" lang="ar">
+        <li>اختر <b>LED + 330 Ω</b>. اضغط OUTPUT. يضيء الـ LED. المصباح يعرض <b>CV</b>.</li>
+        <li>اضغط OUTPUT مرة أخرى (إيقاف). اختر <b>LED وحده</b>. اضبط حد التيار على 0.02 A. اضغط OUTPUT. المصباح يعرض <b>CC</b> والـ LED في أمان.</li>
+        <li>جرّب الآن <b>LED وحده</b> مع حد 1 A. ماذا يحدث؟</li>
+        <li>اختر <b>دائرة قصر</b> مع حد 1 A، ثم مع 0.05 A. راقب السلك.</li>
+      </ol>
+      <ol class="steps" lang="id">
+        <li>Pilih <b>LED + 330 Ω</b>. Tekan OUTPUT. LED menyala. Lampu menunjukkan <b>CV</b>.</li>
+        <li>Tekan OUTPUT lagi (mati). Pilih <b>LED saja</b>. Atur batas arus 0.02 A. Tekan OUTPUT. Lampu menunjukkan <b>CC</b> dan LED aman.</li>
+        <li>Sekarang coba <b>LED saja</b> dengan batas 1 A. Apa yang terjadi?</li>
+        <li>Pilih <b>Korsleting</b> dengan batas 1 A, lalu dengan 0.05 A. Perhatikan kabelnya.</li>
+      </ol>
+      <div id="psuTry"></div>
+      <p class="note" lang="en"><strong>Look</strong>When the output is OFF, the displays show the numbers you set (a little dim). When it is ON, they show what really comes out.</p>
+      <p class="note" lang="ar"><strong>لاحظ</strong>عندما يكون المخرج OFF، تعرض الشاشتان الأرقام التي ضبطتها (باهتة قليلاً). عندما يكون ON، تعرضان ما يخرج فعلاً.</p>
+      <p class="note" lang="id"><strong>Perhatikan</strong>Saat output OFF, layar menunjukkan angka yang kamu atur (agak redup). Saat ON, layar menunjukkan yang benar-benar keluar.</p>
+    </div>
+  </section>
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">Use the same 5 steps every time you power a circuit. Say them in your head: <b>off, volts, limit, connect, on</b>.</p>
+    <p class="lead" lang="ar">استخدم نفس الخطوات الخمس كلما شغّلت دائرة. قلها في رأسك: <b>إيقاف، جهد، حد، توصيل، تشغيل</b>.</p>
+    <p class="lead" lang="id">Pakai 5 langkah yang sama setiap kali menyalakan rangkaian. Ucapkan dalam hati: <b>mati, volt, batas, sambung, nyala</b>.</p>
+    <ol class="steps" lang="en">
+      <li><b>Off.</b> The output is OFF before you connect anything.</li>
+      <li><b>Volts.</b> Set the voltage the circuit needs (read it in the task or on the schematic).</li>
+      <li><b>Limit.</b> Set the current limit a little above the current you expect: about <b>1.5 to 2 times</b>.</li>
+      <li><b>Connect.</b> Red wire to + of the circuit, black wire to − (GND). Check twice.</li>
+      <li><b>On.</b> Press OUTPUT and look at the lamp at once. <b>CV</b> = good. <b>CC</b> = something takes too much current: switch off and look for the mistake.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li><b>إيقاف.</b> المخرج OFF قبل أن توصل أي شيء.</li>
+      <li><b>جهد.</b> اضبط الجهد الذي تحتاجه الدائرة (اقرأه في المهمة أو في المخطط).</li>
+      <li><b>حد.</b> اضبط حد التيار أعلى قليلاً من التيار المتوقع: حوالي <b>1.5 إلى 2 مرة</b>.</li>
+      <li><b>توصيل.</b> السلك الأحمر إلى + الدائرة، والأسود إلى − (GND). افحص مرتين.</li>
+      <li><b>تشغيل.</b> اضغط OUTPUT وانظر إلى المصباح فوراً. <b>CV</b> = جيد. <b>CC</b> = شيء يأخذ تياراً كبيراً: أطفئ وابحث عن الخطأ.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li><b>Mati.</b> Output OFF sebelum kamu menyambung apa pun.</li>
+      <li><b>Volt.</b> Atur tegangan yang dibutuhkan rangkaian (baca di soal atau di skema).</li>
+      <li><b>Batas.</b> Atur batas arus sedikit di atas arus yang kamu perkirakan: sekitar <b>1,5 sampai 2 kali</b>.</li>
+      <li><b>Sambung.</b> Kabel merah ke + rangkaian, kabel hitam ke − (GND). Cek dua kali.</li>
+      <li><b>Nyala.</b> Tekan OUTPUT dan langsung lihat lampunya. <b>CV</b> = bagus. <b>CC</b> = ada yang mengambil arus terlalu besar: matikan dan cari kesalahannya.</li>
+    </ol>
+    <h3><span lang="en">How big should the limit be?</span><span lang="ar">كم يجب أن يكون الحد؟</span><span lang="id">Berapa besar batasnya?</span></h3>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Circuit</span><span lang="ar">الدائرة</span><span lang="id">Rangkaian</span></th><th><span lang="en">Expected current</span><span lang="ar">التيار المتوقع</span><span lang="id">Arus perkiraan</span></th><th><span lang="en">Good limit</span><span lang="ar">حد مناسب</span><span lang="id">Batas yang baik</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">One LED with resistor, 5 V</span><span lang="ar">LED واحد مع مقاومة، 5 V</span><span lang="id">Satu LED dengan resistor, 5 V</span></td><td>10 mA</td><td>0.02 A</td></tr>
+        <tr><td><span lang="en">Op-amp board, ±12 V</span><span lang="ar">لوحة op-amp، ±12 V</span><span lang="id">Papan op-amp, ±12 V</span></td><td>30 mA</td><td>0.05 A</td></tr>
+        <tr><td><span lang="en">Microcontroller board, 5 V</span><span lang="ar">لوحة متحكم دقيق، 5 V</span><span lang="id">Papan mikrokontroler, 5 V</span></td><td>60 mA</td><td>0.10 A</td></tr>
+        <tr><td><span lang="en">Small DC motor, 6 V</span><span lang="ar">محرك DC صغير، 6 V</span><span lang="id">Motor DC kecil, 6 V</span></td><td>250 mA</td><td>0.50 A</td></tr>
+      </tbody></table></div>
+    <h3><span lang="en">Three more safety habits</span><span lang="ar">ثلاث عادات أمان أخرى</span><span lang="id">Tiga kebiasaan aman lainnya</span></h3>
+    <div class="why-grid" lang="en">
+      <div><b>ESD</b><span>Wear the wrist strap and work on the ESD mat. Hold chips by the body, not by the legs.</span></div>
+      <div><b>Capacitors</b><span>A big capacitor can stay charged after power off. Discharge it with a 100 Ω–1 kΩ resistor, then measure that it is 0 V.</span></div>
+      <div><b>Meter rating</b><span>Meters and probes have a CAT rating and a maximum voltage (standard IEC 61010). Use only rated, undamaged leads.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>ESD</b><span>البس سوار المعصم واعمل على سجادة ESD. أمسك الشرائح من جسمها، لا من أرجلها.</span></div>
+      <div><b>المكثفات</b><span>المكثف الكبير قد يبقى مشحوناً بعد فصل الكهرباء. فرّغه بمقاومة 100 Ω–1 kΩ، ثم قِس أنه 0 V.</span></div>
+      <div><b>تصنيف الجهاز</b><span>أجهزة القياس والمجسات لها تصنيف CAT وجهد أقصى (المعيار IEC 61010). استخدم فقط أسلاكاً مصنّفة وسليمة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>ESD</b><span>Pakai gelang antistatis dan bekerja di atas matras ESD. Pegang chip di badannya, bukan di kakinya.</span></div>
+      <div><b>Kapasitor</b><span>Kapasitor besar bisa tetap bermuatan setelah daya mati. Kosongkan dengan resistor 100 Ω–1 kΩ, lalu ukur bahwa tegangannya 0 V.</span></div>
+      <div><b>Rating alat ukur</b><span>Meter dan probe punya rating CAT dan tegangan maksimum (standar IEC 61010). Pakai hanya kabel yang ber-rating dan tidak rusak.</span></div>
+    </div>
+  </section>
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Do the tasks on the page. The page checks your settings and your answers.</p>
+    <p class="lead" lang="ar">نفّذ المهام في الصفحة. الصفحة تفحص إعداداتك وإجاباتك.</p>
+    <p class="lead" lang="id">Kerjakan tugas di halaman ini. Halaman akan mengecek pengaturan dan jawabanmu.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Put the 5 steps in order (middle school)</span><span lang="ar">رتّب الخطوات الخمس (المرحلة المتوسطة)</span><span lang="id">Urutkan 5 langkah (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Choose the limit from Ohm's law (vocational school)</span><span lang="ar">اختر الحد من قانون أوم (المدرسة المهنية)</span><span lang="id">Pilih batas arus dari hukum Ohm (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Power in a resistor (university and competitions)</span><span lang="ar">القدرة في المقاومة (الجامعة والمسابقات)</span><span lang="id">Daya pada resistor (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">A resistor turns power into heat: <code>P = V × I = V² / R</code>. Pick a resistor that can take <b>at least 2 times</b> that power.</p>
+        <p lang="ar">المقاومة تحوّل القدرة إلى حرارة: <code>P = V × I = V² / R</code>. اختر مقاومة تتحمل <b>ضعفي</b> هذه القدرة على الأقل.</p>
+        <p lang="id">Resistor mengubah daya menjadi panas: <code>P = V × I = V² / R</code>. Pilih resistor yang tahan <b>minimal 2 kali</b> daya itu.</p>
+        <div id="l3"></div>
+      </div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with a real supply)</span><span lang="ar">ورقة عمل المختبر (مع مزوّد حقيقي)</span><span lang="id">Job sheet lab (dengan power supply asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Goal: power an LED with a 330 Ω resistor from 5.0 V, limit 0.02 A. Time: 10 minutes.</li>
+      <li>Your teacher watches the 5 steps. A missed step = start again.</li>
+      <li>Write in your answer sheet: set voltage, set limit, current shown, CV or CC.</li>
+      <li>Pass: all 5 steps in order, LED lights, CV lamp, current between 8 and 10 mA.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>الهدف: تشغيل LED مع مقاومة 330 Ω من 5.0 V، والحد 0.02 A. الوقت: 10 دقائق.</li>
+      <li>المعلم يراقب الخطوات الخمس. خطوة ناقصة = ابدأ من جديد.</li>
+      <li>اكتب في ورقة الإجابة: الجهد المضبوط، الحد المضبوط، التيار المعروض، CV أو CC.</li>
+      <li>النجاح: الخطوات الخمس بالترتيب، الـ LED يضيء، مصباح CV، التيار بين 8 و 10 mA.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Tujuan: menyalakan LED dengan resistor 330 Ω dari 5,0 V, batas 0,02 A. Waktu: 10 menit.</li>
+      <li>Guru melihat 5 langkahmu. Ada langkah terlewat = mulai lagi.</li>
+      <li>Tulis di lembar jawaban: tegangan yang diatur, batas yang diatur, arus yang tampil, CV atau CC.</li>
+      <li>Lulus: 5 langkah berurutan, LED menyala, lampu CV, arus antara 8 dan 10 mA.</li>
+    </ol>
+  </section>
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="instruments-1"></span></p>
+    <ul class="checklist" data-key="instruments-1">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The display shows 0.00 V?</span><span class="fix">The output is OFF, or the voltage knob is at 0. Press OUTPUT.</span></span><span lang="ar"><span class="q">الشاشة تعرض 0.00 V؟</span><span class="fix">المخرج OFF، أو مقبض الجهد على 0. اضغط OUTPUT.</span></span><span lang="id"><span class="q">Layar menunjukkan 0.00 V?</span><span class="fix">Output OFF, atau knob tegangan di 0. Tekan OUTPUT.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The CC lamp is on and the voltage is low?</span><span class="fix">The circuit wants more current than the limit. Switch off. Look for a short, a part the wrong way round, or a missing resistor.</span></span><span lang="ar"><span class="q">مصباح CC مضيء والجهد منخفض؟</span><span class="fix">الدائرة تطلب تياراً أكبر من الحد. أطفئ. ابحث عن قصر، أو قطعة مقلوبة، أو مقاومة ناقصة.</span></span><span lang="id"><span class="q">Lampu CC menyala dan tegangan rendah?</span><span class="fix">Rangkaian minta arus lebih dari batas. Matikan. Cari korsleting, komponen terbalik, atau resistor yang hilang.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">CC lamp, but the circuit is correct?</span><span class="fix">The limit may be too small. Check the expected current, then set 1.5–2 times that.</span></span><span lang="ar"><span class="q">مصباح CC لكن الدائرة صحيحة؟</span><span class="fix">قد يكون الحد صغيراً جداً. احسب التيار المتوقع، ثم اضبط 1.5–2 مرة منه.</span></span><span lang="id"><span class="q">Lampu CC, padahal rangkaian benar?</span><span class="fix">Batasnya mungkin terlalu kecil. Hitung arus perkiraan, lalu atur 1,5–2 kali dari itu.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Nothing works and the current is 0?</span><span class="fix">Open circuit: a loose wire, or the black wire is not on GND.</span></span><span lang="ar"><span class="q">لا شيء يعمل والتيار 0؟</span><span class="fix">دائرة مفتوحة: سلك غير مثبّت، أو السلك الأسود ليس على GND.</span></span><span lang="id"><span class="q">Tidak ada yang jalan dan arusnya 0?</span><span class="fix">Rangkaian terbuka: kabel longgar, atau kabel hitam tidak di GND.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A part got hot?</span><span class="fix">Switch off at once. Do not touch it until it is cool. Check its power rating.</span></span><span lang="ar"><span class="q">قطعة أصبحت ساخنة؟</span><span class="fix">أطفئ فوراً. لا تلمسها حتى تبرد. افحص تصنيف القدرة لها.</span></span><span lang="id"><span class="q">Ada komponen yang panas?</span><span class="fix">Segera matikan. Jangan sentuh sampai dingin. Cek rating dayanya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">You need + and − (like ±12 V)?</span><span class="fix">Use two outputs in series. The middle point is GND. Ask your teacher to check the wiring the first time.</span></span><span lang="ar"><span class="q">تحتاج + و − (مثل ±12 V)؟</span><span class="fix">استخدم مخرجين على التوالي. النقطة الوسطى هي GND. اطلب من المعلم فحص التوصيل في المرة الأولى.</span></span><span lang="id"><span class="q">Butuh + dan − (seperti ±12 V)?</span><span class="fix">Pakai dua output yang diseri. Titik tengahnya GND. Minta guru mengecek sambungan pada percobaan pertama.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Course</span><span lang="ar">&rarr; الدورة</span><span lang="id">&larr; Kursus</span></small><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></a>
+    <a class="next" href="2-multimeter.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. The multimeter</span><span lang="ar">2. جهاز القياس المتعدد</span><span lang="id">2. Multimeter</span></a>
+  </nav>
+  <footer><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="1-lab-safety-and-power-supply.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="أجهزة القياس وإثبات القياس" data-title-id="Instrumen dan bukti ukur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Instruments and measurement evidence</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .seven { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .seven li { counter-increment: s; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
+  .seven li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .levels div { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+  .levels div.basic { border-color: var(--farad); } .levels div.mid { border-color: var(--volt); } .levels div.adv { border-color: var(--ohm); }
+  .levels p { margin: 4px 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a>
+    <span class="crumb"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Course · measuring</span><span lang="ar">دورة · القياس</span><span lang="id">Kursus · mengukur</span></span>
+      <h1><span lang="en">Instruments and measurement evidence</span><span lang="ar">أجهزة القياس وإثبات القياس</span><span lang="id">Instrumen dan bukti ukur</span></h1>
+      <p lang="en">Power supply, multimeter and oscilloscope: set them up safely, measure the right way, and save evidence that a judge accepts. <mark>Every instrument on these pages works like the real one, and every task is checked on the page.</mark></p>
+      <p lang="ar">مزوّد الطاقة وجهاز القياس المتعدد وراسم الإشارة: جهّزها بأمان، وقِس بالطريقة الصحيحة، واحفظ إثباتاً يقبله الحَكَم. <mark>كل جهاز في هذه الصفحات يعمل مثل الحقيقي، وكل مهمة تُفحص في الصفحة.</mark></p>
+      <p lang="id">Power supply, multimeter dan osiloskop: atur dengan aman, ukur dengan cara yang benar, dan simpan bukti yang diterima juri. <mark>Setiap alat di halaman ini bekerja seperti aslinya, dan setiap tugas dicek di halaman.</mark></p>
+      <p lang="en">Start after <a href="../basics/index.html">Basic electronics</a> (volts, amps, ohms). No board or lab needed for the page tasks.</p>
+      <p lang="ar">ابدأ بعد <a href="../basics/index.html">أساسيات الإلكترونيات</a> (الفولت والأمبير والأوم). لا تحتاج لوحة أو مختبراً لمهام الصفحة.</p>
+      <p lang="id">Mulai setelah <a href="../basics/index.html">Dasar elektronika</a> (volt, ampere, ohm). Tugas di halaman tidak butuh papan atau lab.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="30" width="200" height="150" rx="12" fill="#2B3442"/><rect x="22" y="42" width="140" height="110" rx="6" fill="#0B1220"/>
+        <path d="M22 120 C 40 60, 60 60, 78 97 S 116 134, 134 97 S 152 60, 162 80" stroke="#F5D90A" stroke-width="3" fill="none"/>
+        <g fill="#11161D" stroke="#9AA7B8" stroke-width="2"><circle cx="186" cy="62" r="11"/><circle cx="186" cy="100" r="11"/><circle cx="186" cy="138" r="11"/></g>
+        <rect x="230" y="70" width="96" height="140" rx="14" fill="#E8A317"/><rect x="238" y="78" width="80" height="124" rx="9" fill="#2B3442"/><rect x="246" y="86" width="64" height="28" rx="3" fill="#B9C9A7"/>
+        <text x="304" y="106" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#11161D" text-anchor="end">4.98</text>
+        <circle cx="278" cy="148" r="18" fill="#11161D" stroke="#9AA7B8" stroke-width="2"/><path d="M278 148 L288 134" stroke="#E6EDF3" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="262" cy="188" r="6" fill="#11161D" stroke="#9AA7B8" stroke-width="2"/><circle cx="294" cy="188" r="6" fill="#E2412E"/>
+      </svg>
+    </div>
+  </header>
+
+  <section class="part" id="modules">
+    <span class="part-num"><span lang="en">Modules</span><span lang="ar">الوحدات</span><span lang="id">Modul</span></span>
+    <h2><span lang="en">Do the modules in order</span><span lang="ar">ادرس الوحدات بالترتيب</span><span lang="id">Kerjakan modul secara berurutan</span></h2>
+    <div class="lessons">
+      <a class="lesson-card" href="1-lab-safety-and-power-supply.html"><b><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></b><h4><span lang="en">Lab safety and the power supply</span><span lang="ar">السلامة في المختبر ومزوّد الطاقة</span><span lang="id">Keselamatan lab dan power supply</span></h4><p lang="en">Voltage and current limit, CV and CC, the 5 power-up steps, ESD and capacitors.</p><p lang="ar">الجهد وحد التيار، CV و CC، خطوات التشغيل الخمس، ESD والمكثفات.</p><p lang="id">Tegangan dan batas arus, CV dan CC, 5 langkah menyalakan, ESD dan kapasitor.</p></a>
+      <a class="lesson-card" href="2-multimeter.html"><b><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></b><h4><span lang="en">The multimeter</span><span lang="ar">جهاز القياس المتعدد</span><span lang="id">Multimeter</span></h4><p lang="en">Volts across, amps in series, ohms with the power off, diode test, the fuse.</p><p lang="ar">الجهد على التوازي، الأمبير على التوالي، الأوم والكهرباء مفصولة، اختبار الدايود، المصهر.</p><p lang="id">Volt paralel, ampere seri, ohm saat daya mati, tes dioda, sekring.</p></a>
+      <a class="lesson-card" href="3-oscilloscope-show-a-signal.html"><b><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></b><h4><span lang="en">Oscilloscope 1: show a signal</span><span lang="ar">راسم الإشارة 1: اعرض إشارة</span><span lang="id">Osiloskop 1: tampilkan sinyal</span></h4><p lang="en">Probe ×10, V/div, time/div, trigger, AC coupling: make any signal stand still.</p><p lang="ar">المجس ×10، V/div، time/div، الزناد، ربط AC: اجعل أي إشارة ثابتة.</p><p lang="id">Probe ×10, V/div, time/div, trigger, kopling AC: buat sinyal apa pun diam.</p></a>
+      <a class="lesson-card" href="4-oscilloscope-measure.html"><b><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></b><h4><span lang="en">Oscilloscope 2: measure</span><span lang="ar">راسم الإشارة 2: القياس</span><span lang="id">Osiloskop 2: mengukur</span></h4><p lang="en">Cursors and Measure: frequency, Vpp, duty, rise time, phase, error in %.</p><p lang="ar">المؤشرات والقياس: التردد، Vpp، نسبة التشغيل، زمن الصعود، الطور، الخطأ بالـ %.</p><p lang="id">Cursor dan Measure: frekuensi, Vpp, duty, rise time, fase, galat dalam %.</p></a>
+      <div class="lesson-card soon"><b><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></b><h4><span lang="en">Function generator</span><span lang="ar">مولّد الدوال</span><span lang="id">Function generator</span></h4><p lang="en">Coming soon. Shape, frequency, amplitude, offset, duty, 50 Ω vs high-Z.</p><p lang="ar">قريباً. الشكل، التردد، السعة، الإزاحة، نسبة التشغيل، 50 Ω مقابل high-Z.</p><p lang="id">Segera. Bentuk, frekuensi, amplitudo, offset, duty, 50 Ω vs high-Z.</p></div>
+      <a class="lesson-card" href="6-measurement-evidence.html"><b><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></b><h4><span lang="en">Measurement evidence</span><span lang="ar">إثبات القياس</span><span lang="id">Bukti ukur</span></h4><p lang="en">Captures a judge accepts, file names, units and prefixes, expected vs measured, meter accuracy.</p><p lang="ar">لقطات يقبلها الحَكَم، أسماء الملفات، الوحدات والبادئات، المتوقع مقابل المقاس، دقة الجهاز.</p><p lang="id">Capture yang diterima juri, nama file, satuan dan awalan, perkiraan vs ukur, akurasi meter.</p></a>
+    </div>
+  </section>
+
+  <section class="part" id="how">
+    <span class="part-num"><span lang="en">How it works</span><span lang="ar">كيف تعمل</span><span lang="id">Cara kerjanya</span></span>
+    <h2><span lang="en">Every module has the same 7 steps</span><span lang="ar">كل وحدة فيها نفس الخطوات السبع</span><span lang="id">Setiap modul punya 7 langkah yang sama</span></h2>
+    <ol class="seven" lang="en"><li>Why it matters</li><li>New words</li><li>Try it first</li><li>Understand the pattern</li><li>Your turn (checked on the page)</li><li>Level up</li><li>If it does not work</li></ol>
+    <ol class="seven" lang="ar"><li>لماذا هذا مهم</li><li>كلمات جديدة</li><li>جرّب أولاً</li><li>افهم النمط</li><li>دورك (يُفحص في الصفحة)</li><li>ارتقِ مستوى</li><li>إذا لم يعمل</li></ol>
+    <ol class="seven" lang="id"><li>Kenapa penting</li><li>Kata baru</li><li>Coba dulu</li><li>Pahami polanya</li><li>Giliran kamu (dicek di halaman)</li><li>Naik level</li><li>Kalau tidak jalan</li></ol>
+    <h3><span lang="en">Three levels in "Level up"</span><span lang="ar">ثلاثة مستويات في "ارتقِ مستوى"</span><span lang="id">Tiga level di "Naik level"</span></h3>
+    <div class="levels" lang="en">
+      <div class="basic"><span class="tag basic">Basic</span><p>Middle school. Small steps, lots of help.</p></div>
+      <div class="mid"><span class="tag mid">Intermediate</span><p>Vocational school. Calculate the values yourself, then measure.</p></div>
+      <div class="adv"><span class="tag adv">Advanced</span><p>University and competitions. Tricky cases, like in a real task.</p></div>
+    </div>
+    <div class="levels" lang="ar">
+      <div class="basic"><span class="tag basic">أساسي</span><p>المرحلة المتوسطة. خطوات صغيرة ومساعدة كثيرة.</p></div>
+      <div class="mid"><span class="tag mid">متوسط</span><p>المدرسة المهنية. احسب القيم بنفسك ثم قِس.</p></div>
+      <div class="adv"><span class="tag adv">متقدم</span><p>الجامعة والمسابقات. حالات صعبة، مثل مهمة حقيقية.</p></div>
+    </div>
+    <div class="levels" lang="id">
+      <div class="basic"><span class="tag basic">Dasar</span><p>SMP. Langkah kecil, banyak bantuan.</p></div>
+      <div class="mid"><span class="tag mid">Menengah</span><p>SMK. Hitung nilainya sendiri, lalu ukur.</p></div>
+      <div class="adv"><span class="tag adv">Lanjut</span><p>Kuliah dan lomba. Kasus sulit, seperti soal sungguhan.</p></div>
+    </div>
+    <p class="note" lang="en"><strong>Real instruments</strong>Every module has a lab job sheet in "Level up". Do it with real instruments when your lab has them. Safety: at most 15 V, never mains.</p>
+    <p class="note" lang="ar"><strong>أجهزة حقيقية</strong>كل وحدة فيها ورقة عمل للمختبر في "ارتقِ مستوى". نفّذها بأجهزة حقيقية إذا كانت في مختبرك. السلامة: 15 V على الأكثر، ولا كهرباء البيت أبداً.</p>
+    <p class="note" lang="id"><strong>Alat sungguhan</strong>Setiap modul punya job sheet lab di "Naik level". Kerjakan dengan alat sungguhan kalau lab-mu punya. Keselamatan: paling tinggi 15 V, tidak pernah listrik PLN.</p>
+    <p class="note" lang="en"><strong>Languages</strong>Choose English, العربية or Indonesia at the top. Code and technical words stay in English, like in datasheets.</p>
+    <p class="note" lang="ar"><strong>اللغات</strong>اختر English أو العربية أو Indonesia في الأعلى. الكود والمصطلحات التقنية تبقى بالإنجليزية، كما في الـ datasheet.</p>
+    <p class="note" lang="id"><strong>Bahasa</strong>Pilih English, العربية atau Indonesia di atas. Kode dan istilah teknis tetap bahasa Inggris, seperti di datasheet.</p>
+  </section>
+  <footer><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+</body>
+</html>

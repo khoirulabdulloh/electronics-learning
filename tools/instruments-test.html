@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instruments test</title>
+<script src="../assets/i18n.js"></script>
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><div class="wrap">
+<div class="topbar"><a href="../index.html">Home</a></div>
+<h1>Instruments test page</h1>
+<p>Test page for <code>assets/instruments.js</code>: oscilloscope, multimeter, power supply.</p>
+<div id="sc"></div>
+<div id="dm"><svg viewBox="0 0 400 240"><rect width="400" height="240" fill="#fff"/>
+<path d="M60 40 H340 V200 H60 Z" stroke="#1B2A41" stroke-width="3" fill="none"/>
+<g class="tp" data-tp="TP1"><circle cx="60" cy="40" r="9"/></g><g class="tp" data-tp="TP2"><circle cx="200" cy="40" r="9"/></g>
+<g class="tp" data-tp="TP3"><circle cx="340" cy="120" r="9"/></g><g class="tp" data-tp="GND"><circle cx="60" cy="200" r="9"/></g></svg></div>
+<div id="ps"></div>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script>
+var s = Instr.scope(document.getElementById("sc"), { channels: [{ sig: { shape: "square", freq: 1000, vpp: 5, offset: 2.5, duty: 0.3, rise: 2e-6 }, probe: 10 }, { sig: { shape: "sine", freq: 1000, vpp: 2 } }],
+  start: { ch: [{ vdiv: 1, probe: 10 }, { vdiv: 0.5 }], tdiv: 2e-4, trig: { level: 1 }, meas: ["freq", "vpp", "duty", "rise"] }, show: ["vert","horiz","trig","meas","cur","run","save","label"] });
+var d = Instr.dmm(document.getElementById("dm"), { circuit: { v: { TP1: 9, TP2: 4.5, TP3: 2, GND: 0 }, r: [["TP1", "TP2", 1000]], d: [["TP2", "TP3", 0.62]], links: { J1: { a: "TP2", b: "TP3", i: 0.0045 } }, canPower: true } });
+var p = Instr.psu(document.getElementById("ps"), { loads: [{ id: "none", kind: "none", label: "Nothing" }, { id: "led", kind: "led", r: 330, vf: 2, label: "LED + 330 Ω" }, { id: "short", kind: "short", label: "Short" }], vset: 12, ilim: 1 });
+</script>
+</body></html>

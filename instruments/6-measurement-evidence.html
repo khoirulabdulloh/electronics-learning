@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="إثبات القياس" data-title-id="Bukti ukur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Measurement evidence</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.goal { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .goal span { border: 1.5px dashed var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 600; font-size: 0.92rem; background: #fff; } .goal span.ok { border-style: solid; border-color: var(--farad); background: var(--farad-bg); } .part code { overflow-wrap: anywhere; }</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></a></span>
+    <span class="crumb"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+      <h1><span lang="en">Measurement evidence</span><span lang="ar">إثبات القياس</span><span lang="id">Bukti ukur</span></h1>
+      <p lang="en">The judge was not next to you. The judge only sees your files and your answer sheet. <mark>No evidence, no points. Good evidence can be checked by someone else, without you.</mark></p>
+      <p lang="ar">الحَكَم لم يكن بجانبك. الحَكَم يرى فقط ملفاتك وورقة إجابتك. <mark>بدون إثبات لا توجد نقاط. الإثبات الجيد يستطيع شخص آخر فحصه بدونك.</mark></p>
+      <p lang="id">Juri tidak ada di sebelahmu. Juri hanya melihat file dan lembar jawabanmu. <mark>Tanpa bukti, tanpa poin. Bukti yang baik bisa dicek orang lain tanpa kamu.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="236" height="122" rx="8" fill="#0B1220"/><text x="18" y="26" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#F5D90A">CH1 TP3 2V/div DC ×10  200µs/div</text><path d="M10 100 H36 V44 H80 V100 H116 V44 H160 V100 H196 V44 H240" stroke="#F5D90A" stroke-width="3" fill="none"/><text x="18" y="122" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#F5D90A">Freq(1) 1.500 kHz  Vpp(1) 9.000 V</text><rect x="110" y="142" width="222" height="72" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/><g font-family="Consolas, monospace" font-size="11" fill="#1B2A41"><text x="120" y="162" font-weight="700">A4_T3_C07_TP3.png</text><text x="120" y="182">f  1.00 kHz → 1.046 kHz</text><text x="120" y="202">error 4.6 %   OK</text></g><circle cx="294" cy="60" r="30" fill="#1E8C5A"/><path d="M280 60 l10 10 l18 -20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">At WorldSkills 2024, the electronics measurement tasks gave many points only for evidence: a scope picture with the measurement on the screen, saved with the right file name.</p>
+    <p class="lead" lang="ar">في WorldSkills 2024، مهام القياس في الإلكترونيات أعطت نقاطاً كثيرة للإثبات فقط: صورة راسم الإشارة مع القياس على الشاشة، محفوظة باسم الملف الصحيح.</p>
+    <p class="lead" lang="id">Di WorldSkills 2024, tugas pengukuran elektronika memberi banyak poin hanya untuk bukti: gambar osiloskop dengan hasil ukur di layar, disimpan dengan nama file yang benar.</p>
+    <div class="why-grid" lang="en">
+      <div><b>A judge checks fast</b><span>One look: the right point, the right settings, the number with its unit.</span></div>
+      <div><b>A wrong name is a lost file</b><span>The judge looks for A4_T3_C07.png. "scope1.png" may never be found.</span></div>
+      <div><b>Numbers need units</b><span>"4.7" can be 4.7 V, 4.7 mA or 4.7 kΩ. Without a unit it is worth nothing.</span></div>
+      <div><b>Compare with the plan</b><span>Expected value, measured value, error in %: this shows you understand the circuit.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>الحَكَم يفحص بسرعة</b><span>نظرة واحدة: النقطة الصحيحة، والإعدادات الصحيحة، والرقم مع وحدته.</span></div>
+      <div><b>الاسم الخطأ ملف ضائع</b><span>الحَكَم يبحث عن A4_T3_C07.png. أما "scope1.png" فقد لا يُعثر عليه أبداً.</span></div>
+      <div><b>الأرقام تحتاج وحدات</b><span>"4.7" قد تكون 4.7 V أو 4.7 mA أو 4.7 kΩ. بدون وحدة لا قيمة لها.</span></div>
+      <div><b>قارن مع الخطة</b><span>القيمة المتوقعة، والقيمة المقاسة، والخطأ بالـ %: هذا يُظهر أنك تفهم الدائرة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Juri mengecek dengan cepat</b><span>Sekali lihat: titik yang benar, pengaturan yang benar, angka dengan satuannya.</span></div>
+      <div><b>Nama salah = file hilang</b><span>Juri mencari A4_T3_C07.png. "scope1.png" mungkin tidak pernah ditemukan.</span></div>
+      <div><b>Angka butuh satuan</b><span>"4.7" bisa 4,7 V, 4,7 mA atau 4,7 kΩ. Tanpa satuan tidak bernilai.</span></div>
+      <div><b>Bandingkan dengan rencana</b><span>Nilai perkiraan, nilai ukur, galat dalam %: ini menunjukkan kamu paham rangkaiannya.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>You can set up a scope and use Measure (<a href="3-oscilloscope-show-a-signal.html">module 3</a>, <a href="4-oscilloscope-measure.html">module 4</a>) and a multimeter (<a href="2-multimeter.html">module 2</a>).</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>تستطيع ضبط راسم الإشارة واستخدام القياس (<a href="3-oscilloscope-show-a-signal.html">الوحدة 3</a>، <a href="4-oscilloscope-measure.html">الوحدة 4</a>) وجهاز القياس المتعدد (<a href="2-multimeter.html">الوحدة 2</a>).</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kamu bisa mengatur osiloskop dan memakai Measure (<a href="3-oscilloscope-show-a-signal.html">modul 3</a>, <a href="4-oscilloscope-measure.html">modul 4</a>) dan multimeter (<a href="2-multimeter.html">modul 2</a>).</p>
+  </section>
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <ul class="words" lang="en">
+      <li><strong>Evidence</strong> – a file or a written value that proves what you measured.</li>
+      <li><strong>Capture</strong> – a saved picture of the scope screen (screenshot), with the settings and numbers on it.</li>
+      <li><strong>Channel label</strong> – a short name on the screen that says where the probe is, like "TP3".</li>
+      <li><strong>File name pattern</strong> – the way the task tells you to name files, for example <code>Module_Task_Competitor_Point.png</code>.</li>
+      <li><strong>Prefix</strong> – a letter before the unit that means ×1000 or ÷1000: k, M, m, µ, n.</li>
+      <li><strong>Expected value</strong> – the value you calculated or read in the task before you measured.</li>
+      <li><strong>Tolerance</strong> – how far the measured value may be from the expected one, for example ±5 %.</li>
+      <li><strong>Accuracy</strong> – how exact the instrument is, from its datasheet, like ±(0.5 % + 3 digits).</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الإثبات (evidence)</strong> – ملف أو قيمة مكتوبة تُثبت ما قِسته.</li>
+      <li><strong>اللقطة (capture)</strong> – صورة محفوظة لشاشة الراسم (screenshot)، فيها الإعدادات والأرقام.</li>
+      <li><strong>اسم القناة (label)</strong> – اسم قصير على الشاشة يقول أين المجس، مثل "TP3".</li>
+      <li><strong>نمط اسم الملف</strong> – الطريقة التي تطلبها المهمة لتسمية الملفات، مثلاً <code>Module_Task_Competitor_Point.png</code>.</li>
+      <li><strong>البادئة (prefix)</strong> – حرف قبل الوحدة يعني ×1000 أو ÷1000: ‏k و M و m و µ و n.</li>
+      <li><strong>القيمة المتوقعة</strong> – القيمة التي حسبتها أو قرأتها في المهمة قبل القياس.</li>
+      <li><strong>التفاوت المسموح (tolerance)</strong> – كم يمكن أن تبتعد القيمة المقاسة عن المتوقعة، مثلاً ±5 %.</li>
+      <li><strong>الدقة (accuracy)</strong> – مدى دقة الجهاز، من الـ datasheet الخاصة به، مثل ±(0.5 % + 3 digits).</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Bukti (evidence)</strong> – file atau nilai tertulis yang membuktikan apa yang kamu ukur.</li>
+      <li><strong>Capture</strong> – gambar layar osiloskop yang disimpan (screenshot), lengkap dengan pengaturan dan angkanya.</li>
+      <li><strong>Label kanal</strong> – nama pendek di layar yang menyebut posisi probe, seperti "TP3".</li>
+      <li><strong>Pola nama file</strong> – cara penamaan file yang diminta soal, misalnya <code>Module_Task_Competitor_Point.png</code>.</li>
+      <li><strong>Awalan (prefix)</strong> – huruf sebelum satuan yang berarti ×1000 atau ÷1000: k, M, m, µ, n.</li>
+      <li><strong>Nilai perkiraan</strong> – nilai yang kamu hitung atau baca di soal sebelum mengukur.</li>
+      <li><strong>Toleransi</strong> – seberapa jauh nilai ukur boleh berbeda dari perkiraan, misalnya ±5 %.</li>
+      <li><strong>Akurasi</strong> – seberapa tepat alat ukur, dari datasheet-nya, seperti ±(0,5 % + 3 digit).</li>
+    </ul>
+    <div class="scroll"><table class="ltr" style="min-width:420px">
+      <thead><tr><th>Prefix</th><th>×</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>M (mega)</td><td>1 000 000</td><td>4.7 MΩ = 4 700 000 Ω</td></tr>
+        <tr><td>k (kilo)</td><td>1 000</td><td>1.5 kHz = 1 500 Hz</td></tr>
+        <tr><td>m (milli)</td><td>0.001</td><td>4.7 mA = 0.0047 A</td></tr>
+        <tr><td>µ (micro)</td><td>0.000 001</td><td>22 µF = 0.000 022 F</td></tr>
+        <tr><td>n (nano)</td><td>0.000 000 001</td><td>250 ns = 0.000 000 25 s</td></tr>
+      </tbody></table></div>
+  </section>
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Make a capture that a judge would accept. Each rule turns green when your screen meets it. Then press Save picture: the file is really saved on your computer.</p>
+    <p class="lead" lang="ar">اصنع لقطة يقبلها الحَكَم. كل قاعدة تصبح خضراء عندما تحققها شاشتك. ثم اضغط حفظ الصورة: الملف يُحفظ فعلاً على حاسوبك.</p>
+    <p class="lead" lang="id">Buat capture yang akan diterima juri. Setiap aturan menjadi hijau saat layarmu memenuhinya. Lalu tekan Simpan gambar: file benar-benar tersimpan di komputermu.</p>
+    <div class="lab">
+      <div class="goal" id="goals"></div>
+      <div id="scopeTry"></div>
+    </div>
+  </section>
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">Before you save, check the six rules. Say them in this order: <b>point, settings, steady, number, name, unit</b>.</p>
+    <p class="lead" lang="ar">قبل الحفظ، افحص القواعد الست. قلها بهذا الترتيب: <b>النقطة، الإعدادات، الثبات، الرقم، الاسم، الوحدة</b>.</p>
+    <p class="lead" lang="id">Sebelum menyimpan, cek enam aturan. Ucapkan dengan urutan ini: <b>titik, pengaturan, stabil, angka, nama, satuan</b>.</p>
+    <ol class="steps" lang="en">
+      <li><b>Point.</b> The channel label says where the probe is (TP3, OUT, VCC…).</li>
+      <li><b>Settings.</b> V/div, time/div, coupling and probe are visible on the capture.</li>
+      <li><b>Steady.</b> Triggered, 4–8 squares tall, not cut off. Press Stop so the picture does not change.</li>
+      <li><b>Number.</b> The value the task asks for is on the screen: Measure or cursors.</li>
+      <li><b>Name.</b> The file name follows the task's pattern exactly: letters, numbers, _ and .png.</li>
+      <li><b>Unit.</b> On the answer sheet: value, prefix and unit, next to the expected value and the error in %.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li><b>النقطة.</b> اسم القناة يقول أين المجس (TP3، OUT، VCC…).</li>
+      <li><b>الإعدادات.</b> ‏V/div و time/div والربط والمجس ظاهرة في اللقطة.</li>
+      <li><b>الثبات.</b> تم الزناد، والارتفاع 4–8 مربعات، وغير مقطوعة. اضغط Stop حتى لا تتغير الصورة.</li>
+      <li><b>الرقم.</b> القيمة التي تطلبها المهمة على الشاشة: القياس أو المؤشرات.</li>
+      <li><b>الاسم.</b> اسم الملف يتبع نمط المهمة بالضبط: حروف وأرقام و _ و ‎.png.</li>
+      <li><b>الوحدة.</b> في ورقة الإجابة: القيمة والبادئة والوحدة، بجانب القيمة المتوقعة والخطأ بالـ %.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li><b>Titik.</b> Label kanal menyebut posisi probe (TP3, OUT, VCC…).</li>
+      <li><b>Pengaturan.</b> V/div, time/div, kopling dan probe terlihat di capture.</li>
+      <li><b>Stabil.</b> Ter-trigger, tinggi 4–8 kotak, tidak terpotong. Tekan Stop supaya gambar tidak berubah.</li>
+      <li><b>Angka.</b> Nilai yang diminta soal ada di layar: Measure atau cursor.</li>
+      <li><b>Nama.</b> Nama file persis mengikuti pola soal: huruf, angka, _ dan .png.</li>
+      <li><b>Satuan.</b> Di lembar jawaban: nilai, awalan dan satuan, di sebelah nilai perkiraan dan galat dalam %.</li>
+    </ol>
+    <h3><span lang="en">An answer sheet line</span><span lang="ar">سطر في ورقة الإجابة</span><span lang="id">Satu baris lembar jawaban</span></h3>
+    <pre class="want">Point | Value | Expected | Measured  | Error | OK?  | Evidence file
+TP3   | f     | 1.00 kHz | 1.046 kHz | 4.6 % | yes  | A4_T3_C07_TP3.png
+TP3   | Vpp   | 9.0 V    | 8.72 V    | 3.1 % | yes  | A4_T3_C07_TP3.png</pre>
+    <p class="note" lang="en"><strong>Use the task's words</strong>Every year the task gives its own file pattern and answer sheet. Use exactly that one. The pattern on this page is only for practice.</p>
+    <p class="note" lang="ar"><strong>استخدم كلمات المهمة</strong>كل سنة تعطي المهمة نمط ملفات وورقة إجابة خاصين بها. استخدمهما بالضبط. النمط في هذه الصفحة للتدريب فقط.</p>
+    <p class="note" lang="id"><strong>Pakai kata-kata soal</strong>Setiap tahun soal memberi pola file dan lembar jawaban sendiri. Pakai persis yang itu. Pola di halaman ini hanya untuk latihan.</p>
+  </section>
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Practice pattern for file names in this course: <code>Module_Task_Competitor_Point.png</code>, for example <code>A4_T3_C07_TP3.png</code>.</p>
+    <p class="lead" lang="ar">نمط التدريب لأسماء الملفات في هذه الدورة: <code>Module_Task_Competitor_Point.png</code>، مثلاً <code>A4_T3_C07_TP3.png</code>.</p>
+    <p class="lead" lang="id">Pola latihan nama file di kursus ini: <code>Module_Task_Competitor_Point.png</code>, misalnya <code>A4_T3_C07_TP3.png</code>.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Good or bad evidence? (middle school)</span><span lang="ar">إثبات جيد أم سيئ؟ (المرحلة المتوسطة)</span><span lang="id">Bukti baik atau buruk? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Name a whole set of files (vocational school)</span><span lang="ar">سمِّ مجموعة كاملة من الملفات (المدرسة المهنية)</span><span lang="id">Beri nama satu set file (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">How exact is your meter? (university and competitions)</span><span lang="ar">ما دقة جهازك؟ (الجامعة والمسابقات)</span><span lang="id">Seberapa tepat meter-mu? (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">A datasheet says: DC volts, 6.000 V range, accuracy ±(0.5 % + 3 digits). "1 digit" is the last digit on the display: here 0.001 V. So for a reading R: <code>± (0.005 × R + 3 × 0.001 V)</code>. This idea comes from the guide to measurement uncertainty (JCGM 100, "GUM"), in a very simple form.</p>
+        <p lang="ar">الـ datasheet تقول: جهد مستمر، مدى 6.000 V، الدقة ±(0.5 % + 3 digits). "digit واحد" هو آخر رقم على الشاشة: هنا 0.001 V. إذن لقراءة R: <code>± (0.005 × R + 3 × 0.001 V)</code>. هذه الفكرة من دليل عدم اليقين في القياس (JCGM 100، "GUM") بشكل مبسّط جداً.</p>
+        <p lang="id">Datasheet menyebut: volt DC, range 6.000 V, akurasi ±(0,5 % + 3 digit). "1 digit" adalah digit terakhir di layar: di sini 0,001 V. Jadi untuk bacaan R: <code>± (0.005 × R + 3 × 0.001 V)</code>. Ide ini dari panduan ketidakpastian pengukuran (JCGM 100, "GUM"), dalam bentuk sangat sederhana.</p>
+        <div id="l3"></div>
+      </div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real instruments)</span><span lang="ar">ورقة عمل المختبر (مع أجهزة حقيقية)</span><span lang="id">Job sheet lab (dengan alat asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Your teacher gives a board with three test points and a task number. Time: 20 minutes.</li>
+      <li>For each point: one capture with label, measurement and the right file name (on a USB stick or the shared folder), and one line on the answer sheet.</li>
+      <li>Pass: all files found by name, every capture follows the six rules, every value has a unit and an error in %.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>المعلم يعطيك لوحة فيها ثلاث نقاط اختبار ورقم مهمة. الوقت: 20 دقيقة.</li>
+      <li>لكل نقطة: لقطة واحدة مع اسم القناة والقياس واسم الملف الصحيح (على ذاكرة USB أو المجلد المشترك)، وسطر واحد في ورقة الإجابة.</li>
+      <li>النجاح: كل الملفات موجودة بالاسم، وكل لقطة تتبع القواعد الست، وكل قيمة لها وحدة وخطأ بالـ %.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Guru memberi papan dengan tiga titik uji dan nomor tugas. Waktu: 20 menit.</li>
+      <li>Untuk setiap titik: satu capture dengan label, hasil ukur dan nama file yang benar (di flashdisk atau folder bersama), dan satu baris di lembar jawaban.</li>
+      <li>Lulus: semua file ditemukan berdasarkan nama, setiap capture memenuhi enam aturan, setiap nilai punya satuan dan galat dalam %.</li>
+    </ol>
+  </section>
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="instruments-6"></span></p>
+    <ul class="checklist" data-key="instruments-6">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The capture has no number on it?</span><span class="fix">Turn on Measure (or cursors) before you save.</span></span><span lang="ar"><span class="q">اللقطة بدون رقم؟</span><span class="fix">شغّل القياس (أو المؤشرات) قبل الحفظ.</span></span><span lang="id"><span class="q">Capture tidak ada angkanya?</span><span class="fix">Nyalakan Measure (atau cursor) sebelum menyimpan.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Saved twice with the same name?</span><span class="fix">The second file may replace the first. Check the folder after saving.</span></span><span lang="ar"><span class="q">حفظت مرتين بنفس الاسم؟</span><span class="fix">الملف الثاني قد يستبدل الأول. افحص المجلد بعد الحفظ.</span></span><span lang="id"><span class="q">Menyimpan dua kali dengan nama yang sama?</span><span class="fix">File kedua bisa menimpa yang pertama. Cek folder setelah menyimpan.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The file name has spaces or capital letters that differ?</span><span class="fix">Copy the pattern from the task letter by letter. <code>a4_t3</code> is not <code>A4_T3</code>.</span></span><span lang="ar"><span class="q">اسم الملف فيه مسافات أو حروف كبيرة مختلفة؟</span><span class="fix">انسخ النمط من المهمة حرفاً بحرف. <code>a4_t3</code> ليس <code>A4_T3</code>.</span></span><span lang="id"><span class="q">Nama file berisi spasi atau huruf besar yang berbeda?</span><span class="fix">Salin pola dari soal huruf demi huruf. <code>a4_t3</code> tidak sama dengan <code>A4_T3</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The capture shows "?" for the value?</span><span class="fix">Fix the screen (2–5 waves, not cut off) and save again.</span></span><span lang="ar"><span class="q">اللقطة تعرض "?" للقيمة؟</span><span class="fix">أصلح الشاشة (2–5 موجات، غير مقطوعة) واحفظ من جديد.</span></span><span lang="id"><span class="q">Capture menunjukkan "?" untuk nilainya?</span><span class="fix">Perbaiki layar (2–5 gelombang, tidak terpotong) dan simpan lagi.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The error is more than the tolerance?</span><span class="fix">Check the expected value first (a calculation mistake?), then the setup (probe ×10?), then the circuit.</span></span><span lang="ar"><span class="q">الخطأ أكبر من التفاوت المسموح؟</span><span class="fix">افحص القيمة المتوقعة أولاً (خطأ في الحساب؟)، ثم الإعداد (المجس ×10؟)، ثم الدائرة.</span></span><span lang="id"><span class="q">Galat lebih besar dari toleransi?</span><span class="fix">Cek nilai perkiraan dulu (salah hitung?), lalu pengaturan (probe ×10?), lalu rangkaiannya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Too many digits, like 1.04617 kHz?</span><span class="fix">Write the digits the instrument shows. Do not add digits from a calculator.</span></span><span lang="ar"><span class="q">أرقام كثيرة جداً، مثل 1.04617 kHz؟</span><span class="fix">اكتب الأرقام التي يعرضها الجهاز. لا تضف أرقاماً من الآلة الحاسبة.</span></span><span lang="id"><span class="q">Terlalu banyak digit, seperti 1,04617 kHz?</span><span class="fix">Tulis digit yang ditunjukkan alat. Jangan menambah digit dari kalkulator.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-oscilloscope-measure.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. Oscilloscope: measure</span><span lang="ar">4. راسم الإشارة: القياس</span><span lang="id">4. Osiloskop: mengukur</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to &rarr;</span><span lang="ar">عودة إلى &larr;</span><span lang="id">Kembali ke &rarr;</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+  </nav>
+  <footer><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="6-measurement-evidence.js"></script>
+</body>
+</html>

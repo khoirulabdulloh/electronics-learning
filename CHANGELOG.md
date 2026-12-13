@@ -2,6 +2,29 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-13 (Instruments)
+
+### Added
+- **New course "Instruments and measurement evidence"** (`instruments/`), in English, Arabic and Indonesian, with the
+  same 7 steps as Embedded patterns. Every task is checked on the page; every module also has a lab job sheet.
+  - Module 1 **Lab safety and the power supply**: power supply on the page (voltage, current limit, CV/CC, LED, short
+    circuit), the 5 power-up steps, ESD, capacitors, meter ratings. Tasks: safe LED power-up, LED without resistor
+    protected by CC, safety quiz; level up: step order, limit from Ohm's law, resistor power.
+  - Module 2 **The multimeter**: meter with dial, sockets, fuse and a test circuit with test points and a link J1.
+    Tasks: battery voltage, R1 with the power off, LED current in series; level up: diode test, Kirchhoff, I = V/R.
+  - Module 3 **Oscilloscope 1: show a signal**: V/div, time/div, position, coupling, probe ×1/×10, trigger
+    (edge, level, Auto/Normal). Tasks: PWM standing still, ripple with AC coupling, falling-edge trigger; level up:
+    read the screen, the ×10 trap, two channels and gain.
+  - Module 4 **Oscilloscope 2: measure**: Measure (Freq, Period, Vpp, Vmax, Vmin, Vavg, Duty, Rise) that shows "?"
+    or "<" when the screen is not good enough, time and voltage cursors. Tasks: frequency with cursors, PWM values,
+    rise time; level up: T to f, 555 error in %, phase shift.
+  - Module 6 **Measurement evidence**: six rules for a capture, channel label, Stop, Save picture with a file name,
+    prefixes, expected vs measured with error in %, meter accuracy ±(% + digits).
+  - Module 5 (function generator) is a "coming soon" card.
+- `assets/instruments.js`: oscilloscope, multimeter, power supply and answer tasks (`Instr.task`); test page
+  `tools/instruments-test.html`. New UI words in `assets/i18n.js`, styles in `assets/style.css`.
+- Dashboard: Instruments is Course 2 (Arduino 3, Embedded patterns 4, ARM 5).
+
 ## 2026-12-13 (Embedded patterns)
 
 ### Added

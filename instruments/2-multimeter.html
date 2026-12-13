@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="جهاز القياس المتعدد" data-title-id="Multimeter">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The multimeter</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.goal { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .goal span { border: 1.5px dashed var(--ink); border-radius: 999px; padding: 2px 12px; font-weight: 600; font-size: 0.92rem; background: #fff; } .goal span.ok { border-style: solid; border-color: var(--farad); background: var(--farad-bg); }</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></a></span>
+    <span class="crumb"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">The multimeter</span><span lang="ar">جهاز القياس المتعدد</span><span lang="id">Multimeter</span></h1>
+      <p lang="en">One meter, three questions: how much push (volts), how much flow (amps), how much blocking (ohms). <mark>Volts: touch two points. Amps: open the circuit and let the current go through the meter.</mark></p>
+      <p lang="ar">جهاز واحد وثلاثة أسئلة: كم الدفع (فولت)، كم التدفق (أمبير)، كم الإعاقة (أوم). <mark>الفولت: المس نقطتين. الأمبير: افتح الدائرة واجعل التيار يمر عبر الجهاز.</mark></p>
+      <p lang="id">Satu meter, tiga pertanyaan: seberapa kuat dorongan (volt), seberapa besar aliran (ampere), seberapa besar hambatan (ohm). <mark>Volt: sentuh dua titik. Ampere: buka rangkaian dan biarkan arus lewat meter.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="8" width="120" height="204" rx="14" fill="#E8A317"/><rect x="118" y="16" width="104" height="188" rx="10" fill="#2B3442"/><rect x="126" y="26" width="88" height="40" rx="4" fill="#B9C9A7"/><text x="206" y="56" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#11161D" text-anchor="end">9.00</text><circle cx="170" cy="118" r="26" fill="#11161D" stroke="#9AA7B8" stroke-width="3"/><path d="M170 118 L184 98" stroke="#E6EDF3" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="182" r="8" fill="#11161D" stroke="#9AA7B8" stroke-width="3"/><circle cx="190" cy="182" r="8" fill="#E2412E" stroke="#E2412E" stroke-width="3"/><path d="M190 190 C 230 230, 280 200, 300 150" stroke="#E2412E" stroke-width="5" fill="none"/><path d="M150 190 C 110 230, 60 200, 40 150" stroke="#11161D" stroke-width="5" fill="none"/><rect x="292" y="110" width="16" height="44" rx="4" fill="#E2412E"/><rect x="32" y="110" width="16" height="44" rx="4" fill="#11161D"/><path d="M300 110 V90 M40 110 V90" stroke="#9AA7B8" stroke-width="3"/></svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">The multimeter is the tool you use most. In fault finding, the first question is always: "What voltage is here, and what should it be?"</p>
+    <p class="lead" lang="ar">جهاز القياس المتعدد هو الأداة التي تستخدمها أكثر من غيرها. في البحث عن الأعطال، السؤال الأول دائماً: "ما الجهد هنا، وكم يجب أن يكون؟"</p>
+    <p class="lead" lang="id">Multimeter adalah alat yang paling sering kamu pakai. Saat mencari kerusakan, pertanyaan pertama selalu: "Berapa tegangan di sini, dan seharusnya berapa?"</p>
+    <div class="why-grid" lang="en">
+      <div><b>Check the power</b><span>Is 5 V really 5 V? Is the battery empty?</span></div>
+      <div><b>Check a part</b><span>Is this resistor 1 kΩ? Is this diode good?</span></div>
+      <div><b>Find a broken wire</b><span>The beep test tells you if two points are connected.</span></div>
+      <div><b>Competitions</b><span>Many points are "measure and write the value with the unit".</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>افحص التغذية</b><span>هل 5 V فعلاً 5 V؟ هل البطارية فارغة؟</span></div>
+      <div><b>افحص قطعة</b><span>هل هذه المقاومة 1 kΩ؟ هل هذا الدايود سليم؟</span></div>
+      <div><b>اعثر على سلك مقطوع</b><span>اختبار الصفير يخبرك إذا كانت نقطتان موصولتين.</span></div>
+      <div><b>المسابقات</b><span>نقاط كثيرة هي "قِس واكتب القيمة مع الوحدة".</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Cek catu daya</b><span>Apakah 5 V benar-benar 5 V? Apakah baterainya habis?</span></div>
+      <div><b>Cek komponen</b><span>Apakah resistor ini 1 kΩ? Apakah dioda ini bagus?</span></div>
+      <div><b>Cari kabel putus</b><span>Tes bunyi (beep) memberi tahu apakah dua titik tersambung.</span></div>
+      <div><b>Lomba</b><span>Banyak poin berbentuk "ukur dan tulis nilainya dengan satuan".</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>A meter and a small circuit to measure.</span></div>
+      <div><b>Digital multimeter (lab)</b><span>Any meter with V, A, Ω and a diode/beep position.</span></div>
+      <div><b>9 V battery, 1 kΩ, red LED</b><span>The same circuit as on this page.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>جهاز قياس ودائرة صغيرة للقياس.</span></div>
+      <div><b>جهاز قياس رقمي (للمختبر)</b><span>أي جهاز فيه V و A و Ω ووضع الدايود/الصفير.</span></div>
+      <div><b>بطارية 9 V، مقاومة 1 kΩ، LED أحمر</b><span>نفس الدائرة التي في هذه الصفحة.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Sebuah meter dan rangkaian kecil untuk diukur.</span></div>
+      <div><b>Multimeter digital (lab)</b><span>Meter apa saja dengan V, A, Ω dan posisi dioda/beep.</span></div>
+      <div><b>Baterai 9 V, 1 kΩ, LED merah</b><span>Rangkaian yang sama dengan di halaman ini.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="1-lab-safety-and-power-supply.html">module 1</a> first. You should know volts, amps and ohms from <a href="../basics/index.html">Basic electronics</a>.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ادرس <a href="1-lab-safety-and-power-supply.html">الوحدة 1</a> أولاً. يجب أن تعرف الفولت والأمبير والأوم من <a href="../basics/index.html">أساسيات الإلكترونيات</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="1-lab-safety-and-power-supply.html">modul 1</a> dulu. Kamu sudah kenal volt, ampere dan ohm dari <a href="../basics/index.html">Dasar elektronika</a>.</p>
+  </section>
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the meter on the next screen while you read.</p>
+    <p class="lead" lang="ar">انظر إلى الجهاز في الشاشة التالية وأنت تقرأ.</p>
+    <p class="lead" lang="id">Lihat meter di layar berikutnya sambil membaca.</p>
+    <ul class="words" lang="en">
+      <li><strong>Dial</strong> – the round switch. It chooses what you measure: V⎓ (DC volts), V~ (AC volts), Ω, diode/beep, A⎓.</li>
+      <li><strong>COM</strong> – the common socket. The black lead always goes here.</li>
+      <li><strong>VΩ socket</strong> – the red lead goes here for volts, ohms and the diode test.</li>
+      <li><strong>mA and 10A sockets</strong> – the red lead goes here only for current. Inside, they are like a wire.</li>
+      <li><strong>Fuse</strong> – a thin wire inside the meter. It melts when too much current flows, to protect the meter.</li>
+      <li><strong>Across (in parallel)</strong> – the probes touch two points of the circuit. Used for volts.</li>
+      <li><strong>In series</strong> – you open the circuit and the meter closes the gap. All the current goes through it. Used for amps.</li>
+      <li><strong>OL</strong> – "over limit". The value is too big for the meter, or nothing is connected (Ω).</li>
+      <li><strong>Auto-range</strong> – the meter picks mV, V, kΩ… by itself. Always read the unit on the display.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>القرص (dial)</strong> – المفتاح الدائري. يختار ما تقيسه: V⎓ (جهد مستمر)، V~ (جهد متناوب)، Ω، دايود/صفير، A⎓.</li>
+      <li><strong>COM</strong> – المقبس المشترك. السلك الأسود يذهب إليه دائماً.</li>
+      <li><strong>مقبس VΩ</strong> – السلك الأحمر يذهب إليه للجهد والأوم واختبار الدايود.</li>
+      <li><strong>مقبسا mA و 10A</strong> – السلك الأحمر يذهب إليهما للتيار فقط. من الداخل هما مثل سلك.</li>
+      <li><strong>المصهر (fuse)</strong> – سلك رفيع داخل الجهاز. يذوب عندما يمر تيار كبير جداً، ليحمي الجهاز.</li>
+      <li><strong>على التوازي (across)</strong> – المجسان يلمسان نقطتين في الدائرة. يُستخدم للجهد.</li>
+      <li><strong>على التوالي (in series)</strong> – تفتح الدائرة والجهاز يغلق الفتحة. كل التيار يمر فيه. يُستخدم للأمبير.</li>
+      <li><strong>OL</strong> – "فوق الحد". القيمة كبيرة جداً على الجهاز، أو لا يوجد شيء موصول (Ω).</li>
+      <li><strong>اختيار المدى التلقائي (auto-range)</strong> – الجهاز يختار mV أو V أو kΩ… بنفسه. اقرأ دائماً الوحدة على الشاشة.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Dial (sakelar putar)</strong> – memilih apa yang diukur: V⎓ (volt DC), V~ (volt AC), Ω, dioda/beep, A⎓.</li>
+      <li><strong>COM</strong> – soket bersama. Kabel hitam selalu di sini.</li>
+      <li><strong>Soket VΩ</strong> – kabel merah di sini untuk volt, ohm dan tes dioda.</li>
+      <li><strong>Soket mA dan 10A</strong> – kabel merah di sini hanya untuk arus. Di dalamnya, soket ini seperti kabel.</li>
+      <li><strong>Sekring (fuse)</strong> – kawat tipis di dalam meter. Ia meleleh kalau arus terlalu besar, untuk melindungi meter.</li>
+      <li><strong>Paralel (across)</strong> – probe menyentuh dua titik rangkaian. Dipakai untuk volt.</li>
+      <li><strong>Seri (in series)</strong> – kamu membuka rangkaian dan meter menutup celahnya. Semua arus lewat meter. Dipakai untuk ampere.</li>
+      <li><strong>OL</strong> – "over limit". Nilainya terlalu besar untuk meter, atau tidak ada yang tersambung (Ω).</li>
+      <li><strong>Auto-range</strong> – meter memilih mV, V, kΩ… sendiri. Selalu baca satuannya di layar.</li>
+    </ul>
+  </section>
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Click the dial to choose a mode. Click a socket for the red lead. Then choose a probe and click a yellow test point (TP).</p>
+    <p class="lead" lang="ar">انقر على القرص لاختيار الوضع. انقر على مقبس للسلك الأحمر. ثم اختر مجساً وانقر على نقطة اختبار صفراء (TP).</p>
+    <p class="lead" lang="id">Klik dial untuk memilih mode. Klik soket untuk kabel merah. Lalu pilih probe dan klik titik uji kuning (TP).</p>
+    <div class="lab">
+      <h3><span lang="en">Find these four things</span><span lang="ar">اعثر على هذه الأشياء الأربعة</span><span lang="id">Temukan empat hal ini</span></h3>
+      <div class="goal" id="goals"></div>
+      <div id="dmmTry"></div>
+      <p class="note" lang="en"><strong>It is OK to break it here</strong>If the fuse blows, read the message, then press "Change the fuse". On a real meter a new fuse costs money and time.</p>
+      <p class="note" lang="ar"><strong>لا بأس أن تكسره هنا</strong>إذا احترق المصهر، اقرأ الرسالة ثم اضغط "غيّر المصهر". في الجهاز الحقيقي المصهر الجديد يكلّف مالاً ووقتاً.</p>
+      <p class="note" lang="id"><strong>Boleh rusak di sini</strong>Kalau sekring putus, baca pesannya, lalu tekan "Ganti sekring". Di meter asli, sekring baru butuh biaya dan waktu.</p>
+    </div>
+  </section>
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">Before you touch the circuit, ask three questions: <b>What do I measure? Where is the red lead? Is the power on or off?</b></p>
+    <p class="lead" lang="ar">قبل أن تلمس الدائرة، اسأل ثلاثة أسئلة: <b>ماذا أقيس؟ أين السلك الأحمر؟ هل الكهرباء موصولة أم مفصولة؟</b></p>
+    <p class="lead" lang="id">Sebelum menyentuh rangkaian, ajukan tiga pertanyaan: <b>Apa yang saya ukur? Di mana kabel merah? Daya menyala atau mati?</b></p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">To measure</span><span lang="ar">لقياس</span><span lang="id">Untuk mengukur</span></th><th><span lang="en">Dial</span><span lang="ar">القرص</span><span lang="id">Dial</span></th><th><span lang="en">Red lead</span><span lang="ar">السلك الأحمر</span><span lang="id">Kabel merah</span></th><th><span lang="en">Probes</span><span lang="ar">المجسات</span><span lang="id">Probe</span></th><th><span lang="en">Power</span><span lang="ar">الكهرباء</span><span lang="id">Daya</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Voltage</span><span lang="ar">الجهد</span><span lang="id">Tegangan</span></td><td>V⎓ / V~</td><td>VΩ</td><td><span lang="en">across: red on the point, black on GND</span><span lang="ar">على التوازي: الأحمر على النقطة والأسود على GND</span><span lang="id">paralel: merah di titik, hitam di GND</span></td><td>ON</td></tr>
+        <tr><td><span lang="en">Resistance</span><span lang="ar">المقاومة</span><span lang="id">Hambatan</span></td><td>Ω</td><td>VΩ</td><td><span lang="en">across the part</span><span lang="ar">على طرفي القطعة</span><span lang="id">di kedua kaki komponen</span></td><td><b>OFF</b></td></tr>
+        <tr><td><span lang="en">Diode / beep</span><span lang="ar">دايود / صفير</span><span lang="id">Dioda / beep</span></td><td>▷| •))</td><td>VΩ</td><td><span lang="en">red on anode, black on cathode</span><span lang="ar">الأحمر على المصعد والأسود على المهبط</span><span lang="id">merah di anoda, hitam di katoda</span></td><td><b>OFF</b></td></tr>
+        <tr><td><span lang="en">Current</span><span lang="ar">التيار</span><span lang="id">Arus</span></td><td>A⎓</td><td>mA <span lang="en">(or 10A)</span><span lang="ar">(أو 10A)</span><span lang="id">(atau 10A)</span></td><td><span lang="en">in series: open the circuit, red where the current comes in</span><span lang="ar">على التوالي: افتح الدائرة، الأحمر حيث يدخل التيار</span><span lang="id">seri: buka rangkaian, merah di sisi arus masuk</span></td><td>ON</td></tr>
+      </tbody></table></div>
+    <p class="note warn" lang="en"><strong>The most common mistake</strong>The red lead stays in mA after a current measurement. The next voltage measurement makes a short circuit and blows the fuse. After measuring current, move the red lead back to VΩ at once.</p>
+    <p class="note warn" lang="ar"><strong>الخطأ الأكثر شيوعاً</strong>يبقى السلك الأحمر في mA بعد قياس التيار. قياس الجهد التالي يصنع دائرة قصر ويحرق المصهر. بعد قياس التيار، أرجع السلك الأحمر إلى VΩ فوراً.</p>
+    <p class="note warn" lang="id"><strong>Kesalahan paling sering</strong>Kabel merah tertinggal di mA setelah mengukur arus. Pengukuran tegangan berikutnya membuat korsleting dan memutus sekring. Setelah mengukur arus, langsung kembalikan kabel merah ke VΩ.</p>
+    <h3><span lang="en">Write the value the right way</span><span lang="ar">اكتب القيمة بالطريقة الصحيحة</span><span lang="id">Tulis nilainya dengan benar</span></h3>
+    <p lang="en">Copy all digits from the display, then the unit: <code>4.982 V</code>, <code>7.05 mA</code>, <code>1.000 kΩ</code>. A number without a unit gets no points.</p>
+    <p lang="ar">انسخ كل الأرقام من الشاشة، ثم الوحدة: <code>4.982 V</code>، <code>7.05 mA</code>، <code>1.000 kΩ</code>. الرقم بدون وحدة لا يأخذ نقاطاً.</p>
+    <p lang="id">Salin semua angka dari layar, lalu satuannya: <code>4.982 V</code>, <code>7.05 mA</code>, <code>1.000 kΩ</code>. Angka tanpa satuan tidak mendapat poin.</p>
+  </section>
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Each task has its own meter. Set it up, measure, then type what the display shows.</p>
+    <p class="lead" lang="ar">لكل مهمة جهازها الخاص. جهّزه وقِس ثم اكتب ما تعرضه الشاشة.</p>
+    <p class="lead" lang="id">Setiap tugas punya meter sendiri. Siapkan, ukur, lalu ketik yang tampil di layar.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Test the LED with the diode test (middle school)</span><span lang="ar">افحص الـ LED باختبار الدايود (المرحلة المتوسطة)</span><span lang="id">Tes LED dengan tes dioda (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">The voltages add up (vocational school)</span><span lang="ar">الجهود تُجمع (المدرسة المهنية)</span><span lang="id">Tegangan dijumlahkan (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Current without opening the circuit (university and competitions)</span><span lang="ar">التيار بدون فتح الدائرة (الجامعة والمسابقات)</span><span lang="id">Arus tanpa membuka rangkaian (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with a real meter)</span><span lang="ar">ورقة عمل المختبر (مع جهاز حقيقي)</span><span lang="id">Job sheet lab (dengan meter asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Build the circuit: 9 V battery, 1 kΩ, red LED. Time: 20 minutes.</li>
+      <li>Measure and write with units: battery voltage, voltage on R1, voltage on the LED, R1 (power off), LED current (in series).</li>
+      <li>Pass: every value has a unit, the voltages add up within 2 %, and the fuse is still good.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>ابنِ الدائرة: بطارية 9 V، مقاومة 1 kΩ، LED أحمر. الوقت: 20 دقيقة.</li>
+      <li>قِس واكتب مع الوحدات: جهد البطارية، الجهد على R1، الجهد على الـ LED، قيمة R1 (الكهرباء مفصولة)، تيار الـ LED (على التوالي).</li>
+      <li>النجاح: كل قيمة لها وحدة، والجهود مجموعها صحيح بفرق أقل من 2 %، والمصهر ما زال سليماً.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Rakit rangkaian: baterai 9 V, 1 kΩ, LED merah. Waktu: 20 menit.</li>
+      <li>Ukur dan tulis dengan satuan: tegangan baterai, tegangan di R1, tegangan di LED, R1 (daya mati), arus LED (seri).</li>
+      <li>Lulus: semua nilai bersatuan, jumlah tegangan cocok dalam 2 %, dan sekring masih bagus.</li>
+    </ol>
+  </section>
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="instruments-2"></span></p>
+    <ul class="checklist" data-key="instruments-2">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The display shows 0.000 in A mode?</span><span class="fix">Check the fuse. Is the red lead in mA (not VΩ)? Is the circuit really open, with the meter in the gap?</span></span><span lang="ar"><span class="q">الشاشة تعرض 0.000 في وضع A؟</span><span class="fix">افحص المصهر. هل السلك الأحمر في mA (وليس VΩ)؟ هل الدائرة مفتوحة فعلاً والجهاز في الفتحة؟</span></span><span lang="id"><span class="q">Layar menunjukkan 0.000 di mode A?</span><span class="fix">Cek sekring. Apakah kabel merah di mA (bukan VΩ)? Apakah rangkaian benar-benar terbuka, dengan meter di celahnya?</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The number has a minus sign?</span><span class="fix">The probes are the wrong way round. Red goes to the higher voltage (or where current comes in).</span></span><span lang="ar"><span class="q">الرقم فيه إشارة سالب؟</span><span class="fix">المجسان مقلوبان. الأحمر إلى الجهد الأعلى (أو حيث يدخل التيار).</span></span><span lang="id"><span class="q">Angkanya bertanda minus?</span><span class="fix">Probe terbalik. Merah ke tegangan yang lebih tinggi (atau tempat arus masuk).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Ω shows a strange, jumping value?</span><span class="fix">The power is still on. Switch it off. Big capacitors: discharge them first.</span></span><span lang="ar"><span class="q">الأوم يعرض قيمة غريبة تقفز؟</span><span class="fix">الكهرباء ما زالت موصولة. افصلها. المكثفات الكبيرة: فرّغها أولاً.</span></span><span lang="id"><span class="q">Ω menunjukkan nilai aneh yang melompat?</span><span class="fix">Daya masih menyala. Matikan. Kapasitor besar: kosongkan dulu.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A resistor in the circuit reads less than its colour code?</span><span class="fix">Other parts are in parallel with it. Lift one leg of the resistor and measure again.</span></span><span lang="ar"><span class="q">مقاومة في الدائرة تقرأ أقل من كود ألوانها؟</span><span class="fix">قطع أخرى موصولة معها على التوازي. ارفع رِجلاً واحدة منها وقِس من جديد.</span></span><span lang="id"><span class="q">Resistor di rangkaian terbaca lebih kecil dari kode warnanya?</span><span class="fix">Ada komponen lain yang paralel dengannya. Angkat satu kaki resistor dan ukur lagi.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">V~ shows 0 on a battery?</span><span class="fix">A battery is DC. Use V⎓.</span></span><span lang="ar"><span class="q">V~ يعرض 0 على البطارية؟</span><span class="fix">البطارية جهد مستمر (DC). استخدم V⎓.</span></span><span lang="id"><span class="q">V~ menunjukkan 0 pada baterai?</span><span class="fix">Baterai itu DC. Pakai V⎓.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The meter shows OL?</span><span class="fix">In Ω: nothing connects the two points (open). In V or A: the value is bigger than the range.</span></span><span lang="ar"><span class="q">الجهاز يعرض OL؟</span><span class="fix">في Ω: لا شيء يصل النقطتين (مفتوح). في V أو A: القيمة أكبر من المدى.</span></span><span lang="id"><span class="q">Meter menunjukkan OL?</span><span class="fix">Di Ω: tidak ada yang menyambung kedua titik (terbuka). Di V atau A: nilainya lebih besar dari jangkauan.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-lab-safety-and-power-supply.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Lab safety and the power supply</span><span lang="ar">1. السلامة ومزوّد الطاقة</span><span lang="id">1. Keselamatan dan power supply</span></a>
+    <a class="next" href="3-oscilloscope-show-a-signal.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. Oscilloscope: show a signal</span><span lang="ar">3. راسم الإشارة: اعرض إشارة</span><span lang="id">3. Osiloskop: tampilkan sinyal</span></a>
+  </nav>
+  <footer><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="2-multimeter.js"></script>
+</body>
+</html>

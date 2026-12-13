@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="راسم الإشارة 2: القياس" data-title-id="Osiloskop 2: mengukur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Oscilloscope 2: measure</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></a></span>
+    <span class="crumb"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">Oscilloscope 2: measure</span><span lang="ar">راسم الإشارة 2: القياس</span><span lang="id">Osiloskop 2: mengukur</span></h1>
+      <p lang="en">A picture is not enough. You need numbers: frequency, Vpp, duty cycle, rise time. <mark>Cursors are your ruler. Measure buttons are fast, but you must check that they are right.</mark></p>
+      <p lang="ar">الصورة لا تكفي. تحتاج إلى أرقام: التردد، Vpp، نسبة التشغيل، زمن الصعود. <mark>المؤشرات هي مسطرتك. أزرار القياس سريعة، لكن يجب أن تتأكد أنها صحيحة.</mark></p>
+      <p lang="id">Gambar saja tidak cukup. Kamu butuh angka: frekuensi, Vpp, duty cycle, rise time. <mark>Cursor adalah penggarismu. Tombol Measure cepat, tapi kamu harus memastikan hasilnya benar.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="312" height="192" rx="12" fill="#0B1220"/><g stroke="rgba(160,180,200,0.3)"><path d="M45 14 V178 M76 14 V178 M107 14 V178 M138 14 V178 M169 14 V178 M200 14 V178 M231 14 V178 M262 14 V178 M293 14 V178 M14 34 H326 M14 54 H326 M14 74 H326 M14 94 H326 M14 114 H326 M14 134 H326 M14 154 H326"/></g><path d="M14 134 H40 L46 54 H90 L96 134 H140 L146 54 H190 L196 134 H240 L246 54 H290 L296 134 H326" stroke="#F5D90A" stroke-width="3" fill="none"/><g stroke-dasharray="6 4" stroke-width="2"><path d="M43 14 V178" stroke="#9DFF8A"/><path d="M143 14 V178" stroke="#FF7AC6"/></g><text x="24" y="196" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#9DFF8A">ΔT 1.000 ms   1/ΔT 1.000 kHz</text></svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">In a task you write numbers on an answer sheet, and a judge checks them. A wrong setting gives a wrong number, even when the picture looks nice.</p>
+    <p class="lead" lang="ar">في المهمة تكتب أرقاماً في ورقة الإجابة، والحَكَم يفحصها. الإعداد الخطأ يعطي رقماً خطأ، حتى لو كانت الصورة جميلة.</p>
+    <p class="lead" lang="id">Dalam tugas kamu menulis angka di lembar jawaban, dan juri mengeceknya. Pengaturan yang salah memberi angka yang salah, walaupun gambarnya terlihat bagus.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Check a design</b><span>You calculated 1 kHz. Is it really 1 kHz?</span></div>
+      <div><b>Compare signals</b><span>Gain, delay and phase between input and output.</span></div>
+      <div><b>Error below 5 %</b><span>Many tasks accept a measured value only if it is close to the expected one.</span></div>
+      <div><b>Trust, but check</b><span>An automatic number can be wrong. You learn when to believe it.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>افحص التصميم</b><span>حسبت 1 kHz. هل هو فعلاً 1 kHz؟</span></div>
+      <div><b>قارن الإشارات</b><span>الكسب والتأخير والطور بين الدخل والخرج.</span></div>
+      <div><b>خطأ أقل من 5 %</b><span>مهام كثيرة تقبل القيمة المقاسة فقط إذا كانت قريبة من المتوقعة.</span></div>
+      <div><b>ثق، لكن افحص</b><span>الرقم التلقائي قد يكون خطأ. ستتعلم متى تصدّقه.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Cek desain</b><span>Kamu menghitung 1 kHz. Apakah benar 1 kHz?</span></div>
+      <div><b>Bandingkan sinyal</b><span>Penguatan, delay dan fase antara input dan output.</span></div>
+      <div><b>Galat di bawah 5 %</b><span>Banyak tugas hanya menerima nilai ukur yang dekat dengan nilai perkiraan.</span></div>
+      <div><b>Percaya, tapi cek</b><span>Angka otomatis bisa salah. Kamu belajar kapan bisa mempercayainya.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>You can make a signal stand still (<a href="3-oscilloscope-show-a-signal.html">module 3</a>).</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>تستطيع أن تجعل الإشارة ثابتة (<a href="3-oscilloscope-show-a-signal.html">الوحدة 3</a>).</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kamu bisa membuat sinyal diam (<a href="3-oscilloscope-show-a-signal.html">modul 3</a>).</p>
+  </section>
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <figure style="max-width:720px">
+      <svg viewBox="0 0 640 240" role="img" aria-label="A pulse wave with labels: Vpp from bottom to top, period T from one rising edge to the next, high time, and rise time from 10 % to 90 %." data-label-ar="موجة نبضات مع أسماء: Vpp من الأسفل إلى الأعلى، الدور T من حافة صاعدة إلى التالية، زمن الارتفاع، وزمن الصعود من 10 % إلى 90 %." data-label-id="Gelombang pulsa dengan label: Vpp dari bawah ke atas, periode T dari satu tepi naik ke tepi naik berikutnya, waktu tinggi, dan rise time dari 10 % ke 90 %.">
+        <rect width="640" height="240" fill="#fff"/>
+        <path d="M40 170 H110 L124 60 H220 L226 170 H340 L354 60 H450 L456 170 H600" stroke="#1B2A41" stroke-width="3" fill="none"/>
+        <g stroke="#C62F2F" stroke-width="2" fill="none"><path d="M70 60 V170 M64 60 H76 M64 170 H76"/><path d="M117 200 H347 M117 194 V206 M347 194 V206"/><path d="M117 38 H223 M117 32 V44 M223 32 V44"/></g>
+        <g stroke="#2563C9" stroke-width="2" stroke-dasharray="4 3"><path d="M100 159 H140 M100 71 H140"/></g>
+        <g font-size="14" font-weight="700" fill="#C62F2F"><text x="20" y="120">Vpp</text><text x="232" y="224" text-anchor="middle" lang="en">period T</text><text x="232" y="224" text-anchor="middle" lang="ar">الدور T</text><text x="232" y="224" text-anchor="middle" lang="id">periode T</text><text x="170" y="28" text-anchor="middle" lang="en">high time</text><text x="170" y="28" text-anchor="middle" lang="ar">زمن الارتفاع</text><text x="170" y="28" text-anchor="middle" lang="id">waktu tinggi</text></g>
+        <g font-size="13" font-weight="700" fill="#2563C9"><text x="146" y="163">10 %</text><text x="146" y="75">90 %</text></g>
+        <g font-size="14" fill="#1B2A41"><text x="480" y="80">Duty = high time ÷ T</text><text x="480" y="104">f = 1 ÷ T</text><text x="480" y="128" lang="en">Rise = 10 % → 90 %</text><text x="480" y="128" lang="ar">الصعود = 10 % ← 90 %</text><text x="480" y="128" lang="id">Rise = 10 % → 90 %</text></g>
+      </svg>
+    </figure>
+    <ul class="words" lang="en">
+      <li><strong>Vpp</strong> – peak-to-peak voltage: from the lowest point to the highest point.</li>
+      <li><strong>Frequency (f)</strong> – how many waves per second, in hertz (Hz). f = 1 / T.</li>
+      <li><strong>Duty cycle</strong> – how much of the period the signal is high, in %. 25 % = high for a quarter of the time.</li>
+      <li><strong>Rise time</strong> – how long an edge takes to go from 10 % to 90 % of the way up.</li>
+      <li><strong>Cursor</strong> – a line you move on the screen. Two time cursors give ΔT. Two voltage cursors give ΔV.</li>
+      <li><strong>Measure</strong> – buttons that make the scope calculate a value for you (Freq, Vpp, Duty, Rise…).</li>
+      <li><strong>Error (%)</strong> – how far the measured value is from the expected value: |measured − expected| ÷ expected × 100.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>Vpp</strong> – الجهد من القمة إلى القمة: من أدنى نقطة إلى أعلى نقطة.</li>
+      <li><strong>التردد (f)</strong> – كم موجة في الثانية، بالهرتز (Hz). f = 1 / T.</li>
+      <li><strong>نسبة التشغيل (duty cycle)</strong> – أي جزء من الدور تكون فيه الإشارة مرتفعة، بالـ %. ‏25 % = مرتفعة ربع الوقت.</li>
+      <li><strong>زمن الصعود (rise time)</strong> – الزمن الذي تحتاجه الحافة لتصعد من 10 % إلى 90 %.</li>
+      <li><strong>المؤشر (cursor)</strong> – خط تحرّكه على الشاشة. مؤشرا الزمن يعطيان ΔT. مؤشرا الجهد يعطيان ΔV.</li>
+      <li><strong>القياس (Measure)</strong> – أزرار تجعل الجهاز يحسب قيمة لك (Freq، Vpp، Duty، Rise…).</li>
+      <li><strong>الخطأ (%)</strong> – بُعد القيمة المقاسة عن المتوقعة: |المقاسة − المتوقعة| ÷ المتوقعة × 100.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Vpp</strong> – tegangan puncak ke puncak: dari titik terendah ke titik tertinggi.</li>
+      <li><strong>Frekuensi (f)</strong> – berapa gelombang per detik, dalam hertz (Hz). f = 1 / T.</li>
+      <li><strong>Duty cycle</strong> – berapa bagian dari periode sinyal tinggi, dalam %. 25 % = tinggi seperempat waktu.</li>
+      <li><strong>Rise time</strong> – berapa lama tepi naik dari 10 % ke 90 %.</li>
+      <li><strong>Cursor</strong> – garis yang kamu geser di layar. Dua cursor waktu memberi ΔT. Dua cursor tegangan memberi ΔV.</li>
+      <li><strong>Measure</strong> – tombol yang membuat osiloskop menghitung nilai untukmu (Freq, Vpp, Duty, Rise…).</li>
+      <li><strong>Galat (%)</strong> – seberapa jauh nilai ukur dari nilai perkiraan: |ukur − perkiraan| ÷ perkiraan × 100.</li>
+    </ul>
+  </section>
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">A PWM signal: 2 kHz, 25 % duty, 0 to 5 V. Turn on Freq, Vpp, Duty and Rise. Then change time/div and watch which numbers become "?" or "&lt;".</p>
+    <p class="lead" lang="ar">إشارة PWM: ‏2 kHz، نسبة تشغيل 25 %، من 0 إلى 5 V. شغّل Freq و Vpp و Duty و Rise. ثم غيّر time/div وراقب أي الأرقام تصبح "?" أو "&lt;".</p>
+    <p class="lead" lang="id">Sinyal PWM: 2 kHz, duty 25 %, 0 sampai 5 V. Nyalakan Freq, Vpp, Duty dan Rise. Lalu ubah time/div dan lihat angka mana yang jadi "?" atau "&lt;".</p>
+    <div class="lab">
+      <div id="scopeTry"></div>
+    </div>
+    <div class="why-grid" lang="en">
+      <div><b>"?" for Freq</b><span>Less than one full wave on the screen. The scope cannot know the period.</span></div>
+      <div><b>"?" for Vpp</b><span>The wave is cut off at the top or bottom. The real top is not on the screen.</span></div>
+      <div><b>"&lt;" for Rise</b><span>The edge is too fast for this time/div. Zoom in on the edge.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>"?" للتردد</b><span>أقل من موجة كاملة على الشاشة. الجهاز لا يستطيع معرفة الدور.</span></div>
+      <div><b>"?" لـ Vpp</b><span>الموجة مقطوعة من الأعلى أو الأسفل. القمة الحقيقية ليست على الشاشة.</span></div>
+      <div><b>"&lt;" لزمن الصعود</b><span>الحافة أسرع من هذا الـ time/div. كبّر على الحافة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>"?" untuk Freq</b><span>Kurang dari satu gelombang penuh di layar. Osiloskop tidak bisa tahu periodenya.</span></div>
+      <div><b>"?" untuk Vpp</b><span>Gelombang terpotong di atas atau bawah. Puncak aslinya tidak ada di layar.</span></div>
+      <div><b>"&lt;" untuk Rise</b><span>Tepinya terlalu cepat untuk time/div ini. Perbesar pada tepi itu.</span></div>
+    </div>
+  </section>
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">Use the right tool for each number, and check it with a second way.</p>
+    <p class="lead" lang="ar">استخدم الأداة الصحيحة لكل رقم، وافحصه بطريقة ثانية.</p>
+    <p class="lead" lang="id">Pakai alat yang tepat untuk setiap angka, dan cek dengan cara kedua.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Value</span><span lang="ar">القيمة</span><span lang="id">Nilai</span></th><th><span lang="en">Screen setup</span><span lang="ar">إعداد الشاشة</span><span lang="id">Pengaturan layar</span></th><th><span lang="en">Tool</span><span lang="ar">الأداة</span><span lang="id">Alat</span></th><th><span lang="en">Second check</span><span lang="ar">الفحص الثاني</span><span lang="id">Cek kedua</span></th></tr></thead>
+      <tbody>
+        <tr><td>f, T</td><td><span lang="en">2–5 waves</span><span lang="ar">2–5 موجات</span><span lang="id">2–5 gelombang</span></td><td>Measure Freq</td><td><span lang="en">time cursors on two rising edges: 1/ΔT</span><span lang="ar">مؤشرا الزمن على حافتين صاعدتين: 1/ΔT</span><span lang="id">cursor waktu di dua tepi naik: 1/ΔT</span></td></tr>
+        <tr><td>Vpp</td><td><span lang="en">4–8 squares tall, not cut off</span><span lang="ar">ارتفاع 4–8 مربعات، غير مقطوعة</span><span lang="id">tinggi 4–8 kotak, tidak terpotong</span></td><td>Measure Vpp</td><td><span lang="en">voltage cursors on bottom and top: ΔV</span><span lang="ar">مؤشرا الجهد على الأسفل والأعلى: ΔV</span><span lang="id">cursor tegangan di bawah dan atas: ΔV</span></td></tr>
+        <tr><td>Duty</td><td><span lang="en">2–5 waves</span><span lang="ar">2–5 موجات</span><span lang="id">2–5 gelombang</span></td><td>Measure Duty</td><td><span lang="en">high time ÷ T with time cursors</span><span lang="ar">زمن الارتفاع ÷ T بمؤشري الزمن</span><span lang="id">waktu tinggi ÷ T dengan cursor waktu</span></td></tr>
+        <tr><td>Rise</td><td><span lang="en">zoom in: the edge is at least half a square wide</span><span lang="ar">كبّر: عرض الحافة نصف مربع على الأقل</span><span lang="id">perbesar: tepi minimal setengah kotak lebarnya</span></td><td>Measure Rise</td><td><span lang="en">voltage cursors at 10 % and 90 %, time cursors on the crossings</span><span lang="ar">مؤشرا الجهد عند 10 % و 90 %، ومؤشرا الزمن على نقاط التقاطع</span><span lang="id">cursor tegangan di 10 % dan 90 %, cursor waktu di titik potongnya</span></td></tr>
+      </tbody></table></div>
+    <h3><span lang="en">Is it close enough? The error in %</span><span lang="ar">هل هي قريبة بما يكفي؟ الخطأ بالـ %</span><span lang="id">Cukup dekat? Galat dalam %</span></h3>
+    <pre class="want">error % = |measured − expected| ÷ expected × 100
+example: |1.046 kHz − 1.000 kHz| ÷ 1.000 kHz × 100 = 4.6 %   → below 5 %: OK</pre>
+  </section>
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Each task has its own scope. Type your answers with units (kHz, µs, V, %).</p>
+    <p class="lead" lang="ar">لكل مهمة راسمها الخاص. اكتب إجاباتك مع الوحدات (kHz، µs، V، %).</p>
+    <p class="lead" lang="id">Setiap tugas punya osiloskop sendiri. Ketik jawaban dengan satuan (kHz, µs, V, %).</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">From period to frequency (middle school)</span><span lang="ar">من الدور إلى التردد (المرحلة المتوسطة)</span><span lang="id">Dari periode ke frekuensi (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Is the 555 timer within 5 %? (vocational school)</span><span lang="ar">هل مؤقّت 555 ضمن 5 %؟ (المدرسة المهنية)</span><span lang="id">Apakah timer 555 dalam 5 %? (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Phase shift with cursors (university and competitions)</span><span lang="ar">فرق الطور بالمؤشرات (الجامعة والمسابقات)</span><span lang="id">Beda fase dengan cursor (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Phase = ΔT ÷ T × 360°. ΔT is the time from a rising zero crossing of CH1 to the next rising zero crossing of CH2.</p>
+        <p lang="ar">الطور = ΔT ÷ T × 360°. ‏ΔT هو الزمن من عبور صاعد للصفر في CH1 إلى العبور الصاعد التالي في CH2.</p>
+        <p lang="id">Fase = ΔT ÷ T × 360°. ΔT adalah waktu dari titik nol naik CH1 ke titik nol naik berikutnya di CH2.</p>
+        <div id="l3"></div>
+      </div>
+    </details>
+  </section>
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="instruments-4"></span></p>
+    <ul class="checklist" data-key="instruments-4">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Freq shows "?"</span><span class="fix">Show at least one full wave (better 2–5). The wave must be at least half a square tall.</span></span><span lang="ar"><span class="q">التردد يعرض "?"</span><span class="fix">اعرض موجة كاملة على الأقل (الأفضل 2–5). يجب أن يكون ارتفاع الموجة نصف مربع على الأقل.</span></span><span lang="id"><span class="q">Freq menunjukkan "?"</span><span class="fix">Tampilkan minimal satu gelombang penuh (lebih baik 2–5). Tinggi gelombang minimal setengah kotak.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Vpp shows "?"</span><span class="fix">The wave is cut off. Make V/div bigger or move the ground marker.</span></span><span lang="ar"><span class="q">Vpp يعرض "?"</span><span class="fix">الموجة مقطوعة. كبّر V/div أو حرّك علامة الأرضي.</span></span><span lang="id"><span class="q">Vpp menunjukkan "?"</span><span class="fix">Gelombang terpotong. Perbesar V/div atau geser tanda ground.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Rise shows "&lt; …"</span><span class="fix">Zoom in: make time/div smaller until the edge is at least half a square wide.</span></span><span lang="ar"><span class="q">زمن الصعود يعرض "&lt; …"</span><span class="fix">كبّر: صغّر time/div حتى يصبح عرض الحافة نصف مربع على الأقل.</span></span><span lang="id"><span class="q">Rise menunjukkan "&lt; …"</span><span class="fix">Perbesar: perkecil time/div sampai lebar tepi minimal setengah kotak.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Cursor ΔT is a little off?</span><span class="fix">Put both cursors on the same kind of point (two rising edges at the same height). Use a smaller time/div for more exact cursors.</span></span><span lang="ar"><span class="q">ΔT للمؤشر مختلف قليلاً؟</span><span class="fix">ضع المؤشرين على نفس نوع النقطة (حافتان صاعدتان عند نفس الارتفاع). استخدم time/div أصغر لمؤشرات أدق.</span></span><span lang="id"><span class="q">ΔT cursor sedikit meleset?</span><span class="fix">Letakkan kedua cursor di jenis titik yang sama (dua tepi naik di tinggi yang sama). Pakai time/div lebih kecil agar cursor lebih tepat.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Vpp is 10 times wrong?</span><span class="fix">Probe ×10 vs scope ×1. Match them.</span></span><span lang="ar"><span class="q">Vpp خطأ بعشر مرات؟</span><span class="fix">المجس ×10 والجهاز ×1. اجعلهما متطابقين.</span></span><span lang="id"><span class="q">Vpp salah 10 kali?</span><span class="fix">Probe ×10 vs osiloskop ×1. Samakan.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The number jumps all the time?</span><span class="fix">The signal is noisy or not triggered. Trigger first. Press Stop to freeze one picture.</span></span><span lang="ar"><span class="q">الرقم يقفز طوال الوقت؟</span><span class="fix">الإشارة فيها ضجيج أو لم يتم الزناد. اضبط الزناد أولاً. اضغط Stop لتجميد صورة واحدة.</span></span><span lang="id"><span class="q">Angkanya melompat terus?</span><span class="fix">Sinyal ber-noise atau belum ter-trigger. Trigger dulu. Tekan Stop untuk membekukan satu gambar.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-oscilloscope-show-a-signal.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. Oscilloscope: show a signal</span><span lang="ar">3. راسم الإشارة: اعرض إشارة</span><span lang="id">3. Osiloskop: tampilkan sinyal</span></a>
+    <a class="next" href="6-measurement-evidence.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">6. Measurement evidence</span><span lang="ar">6. إثبات القياس</span><span lang="id">6. Bukti ukur</span></a>
+  </nav>
+  <footer><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="4-oscilloscope-measure.js"></script>
+</body>
+</html>

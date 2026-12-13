@@ -90,6 +90,16 @@
       "Port 0 pins (LEDs)": "منافذ Port 0 (مصابيح LED)",
       "Port 1 pins (switches, click to press)": "منافذ Port 1 (مفاتيح، انقر للضغط)",
       "Clock": "الساعة",
+      "On": "تشغيل", "Off": "إيقاف", "Position": "الموضع", "Coupling": "الربط", "Probe": "المجس", "Label": "الاسم",
+      "Horizontal": "الأفقي", "Trigger": "الزناد", "Source": "المصدر", "Edge": "الحافة", "Rising": "صاعدة", "Falling": "هابطة",
+      "Level": "المستوى", "Mode": "الوضع", "Measure": "القياس", "Cursors": "المؤشرات", "Time": "الزمن", "Voltage": "الجهد",
+      "File name": "اسم الملف", "Save picture": "حفظ الصورة", "Place": "ضع", "Red probe": "المجس الأحمر", "Black probe": "المجس الأسود",
+      "Change the fuse": "غيّر المصهر", "Power: ON": "الكهرباء: موصولة", "Power: OFF": "الكهرباء: مفصولة", "closed": "مغلق", "open": "مفتوح",
+      "Current limit": "حد التيار", "Connected to the output": "الموصول بالمخرج", "⟲ New LED": "⟲ LED جديد",
+      "Your answer should look like this (example):": "يجب أن تبدو إجابتك هكذا (مثال):", "To pass:": "للنجاح:",
+      "✓ Check my answer": "✓ افحص إجابتي", "– choose –": "– اختر –",
+      "Everything is correct. Now try it with a real instrument.": "كل شيء صحيح. جرّب الآن مع جهاز حقيقي.",
+      "Look at the ✗ marks above.": "انظر إلى علامات ✗ في الأعلى.",
       "Errors from the code checker are in simple English.": "رسائل الخطأ من فاحص الكود مكتوبة بالإنجليزية البسيطة."
     },
     id: {
@@ -139,6 +149,16 @@
       "Port 0 pins (LEDs)": "Pin Port 0 (LED)",
       "Port 1 pins (switches, click to press)": "Pin Port 1 (saklar, klik untuk menekan)",
       "Clock": "Jam",
+      "On": "Nyala", "Off": "Mati", "Position": "Posisi", "Coupling": "Kopling", "Probe": "Probe", "Label": "Label",
+      "Horizontal": "Horizontal", "Trigger": "Trigger", "Source": "Sumber", "Edge": "Tepi", "Rising": "Naik", "Falling": "Turun",
+      "Level": "Level", "Mode": "Mode", "Measure": "Ukur", "Cursors": "Cursor", "Time": "Waktu", "Voltage": "Tegangan",
+      "File name": "Nama file", "Save picture": "Simpan gambar", "Place": "Pasang", "Red probe": "Probe merah", "Black probe": "Probe hitam",
+      "Change the fuse": "Ganti sekring", "Power: ON": "Daya: NYALA", "Power: OFF": "Daya: MATI", "closed": "tertutup", "open": "terbuka",
+      "Current limit": "Batas arus", "Connected to the output": "Terhubung ke output", "⟲ New LED": "⟲ LED baru",
+      "Your answer should look like this (example):": "Jawaban kamu harus seperti ini (contoh):", "To pass:": "Supaya lulus:",
+      "✓ Check my answer": "✓ Cek jawaban saya", "– choose –": "– pilih –",
+      "Everything is correct. Now try it with a real instrument.": "Semua benar. Sekarang coba dengan alat ukur sungguhan.",
+      "Look at the ✗ marks above.": "Lihat tanda ✗ di atas.",
       "Errors from the code checker are in simple English.": "Pesan error dari pemeriksa kode memakai bahasa Inggris sederhana."
     }
   };

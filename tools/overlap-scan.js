@@ -39,7 +39,8 @@
     "arduino/6-1-reaction-game.html", "arduino/6-2-room-monitor.html", "arduino/6-3-keypad-safe.html",
     "embedded/index.html", "embedded/1-bits-and-registers.html", "embedded/2-i2c-without-a-library.html",
     "embedded/index.html?lang=ar", "embedded/1-bits-and-registers.html?lang=ar", "embedded/2-i2c-without-a-library.html?lang=ar",
-    "embedded/index.html?lang=id", "embedded/1-bits-and-registers.html?lang=id", "embedded/2-i2c-without-a-library.html?lang=id"
+    "embedded/index.html?lang=id", "embedded/1-bits-and-registers.html?lang=id", "embedded/2-i2c-without-a-library.html?lang=id",
+    "instruments/index.html", "instruments/1-lab-safety-and-power-supply.html", "instruments/2-multimeter.html", "instruments/3-oscilloscope-show-a-signal.html", "instruments/4-oscilloscope-measure.html", "instruments/6-measurement-evidence.html", "instruments/index.html?lang=ar", "instruments/1-lab-safety-and-power-supply.html?lang=ar", "instruments/2-multimeter.html?lang=ar", "instruments/3-oscilloscope-show-a-signal.html?lang=ar", "instruments/4-oscilloscope-measure.html?lang=ar", "instruments/6-measurement-evidence.html?lang=ar", "instruments/index.html?lang=id", "instruments/1-lab-safety-and-power-supply.html?lang=id", "instruments/2-multimeter.html?lang=id", "instruments/3-oscilloscope-show-a-signal.html?lang=id", "instruments/4-oscilloscope-measure.html?lang=id", "instruments/6-measurement-evidence.html?lang=id"
   ];
   if (window.SCAN_ONLY) PAGES.splice(0, PAGES.length, ...PAGES.filter((p) => p.indexOf(window.SCAN_ONLY) >= 0));   // optional: scan only matching pages
   const WIDTHS = [900, 375];

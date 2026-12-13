@@ -23,11 +23,12 @@ You do not need a GitHub account or any download to use the lessons.
 | Folder | Course | Status |
 |---|---|---|
 | `basics/` | Basic electronics: quantities, units, resistors, capacitor lab | Lessons 1–2 + capacitor lab |
+| `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, evidence | Modules 1, 2, 3, 4, 6 done; 5 function generator planned |
 | `arduino/` | Arduino: from installing the IDE to final projects | Parts 0–6 done (complete) |
 | `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library | Modules 1–2 done; 3 state machines, 4 code that never waits, 5 STM32 HAL planned |
 | `arm/` | ARM microcontrollers | Coming soon |
 
-Embedded patterns: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
+Instruments and Embedded patterns: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
 
 Arduino plan: Part 0 getting ready · 1 code basics (Serial Monitor) · 2 light and switches · 3 sensors · 4 sound and motion · 5 displays and inputs · 6 final projects.
 
@@ -43,6 +44,7 @@ index.html        dashboard
 404.html          "page not found" page
 assets/           shared style.css, common.js, icon.svg
 basics/           Basic electronics course
+instruments/      Instruments course (3 languages; instruments on the page: assets/instruments.js)
 arduino/          Arduino course
 embedded/         Embedded patterns course (3 languages, assets/i18n.js)
 templates/        lesson-template.html (start of every new lesson)

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="راسم الإشارة 1: اعرض إشارة" data-title-id="Osiloskop 1: tampilkan sinyal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Oscilloscope 1: show a signal</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span></a></span>
+    <span class="crumb"><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">Oscilloscope 1: show a signal</span><span lang="ar">راسم الإشارة 1: اعرض إشارة</span><span lang="id">Osiloskop 1: tampilkan sinyal</span></h1>
+      <p lang="en">A multimeter gives one number. An oscilloscope draws a picture: voltage going up and down over time. <mark>Five settings make any signal stand still on the screen.</mark></p>
+      <p lang="ar">جهاز القياس المتعدد يعطي رقماً واحداً. راسم الإشارة يرسم صورة: الجهد يصعد وينزل مع الزمن. <mark>خمسة إعدادات تجعل أي إشارة ثابتة على الشاشة.</mark></p>
+      <p lang="id">Multimeter memberi satu angka. Osiloskop menggambar: tegangan naik turun terhadap waktu. <mark>Lima pengaturan membuat sinyal apa pun diam di layar.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="320" height="192" rx="14" fill="#2B3442"/><rect x="24" y="28" width="200" height="160" rx="6" fill="#0B1220"/><g stroke="rgba(160,180,200,0.3)"><path d="M44 28 V188 M64 28 V188 M84 28 V188 M104 28 V188 M124 28 V188 M144 28 V188 M164 28 V188 M184 28 V188 M204 28 V188 M24 48 H224 M24 68 H224 M24 88 H224 M24 108 H224 M24 128 H224 M24 148 H224 M24 168 H224"/></g><path d="M24 148 H44 V68 H84 V148 H124 V68 H164 V148 H204 V68 H224" stroke="#F5D90A" stroke-width="3" fill="none"/><path d="M124 28 l-6 0 l6 9 l6 -9 z" fill="#FF9E3D"/><g fill="#11161D" stroke="#9AA7B8" stroke-width="3"><circle cx="258" cy="62" r="16"/><circle cx="300" cy="62" r="16"/><circle cx="258" cy="118" r="16"/><circle cx="300" cy="118" r="16"/></g><g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#E6EDF3" text-anchor="middle"><text x="258" y="92">V/div</text><text x="300" y="92">s/div</text><text x="258" y="148">POS</text><text x="300" y="148">TRIG</text></g><circle cx="258" cy="176" r="9" fill="#F5D90A"/><circle cx="300" cy="176" r="9" fill="#36C5F0"/></svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">Many signals change too fast for a multimeter: PWM, clocks, audio, data. The meter shows a strange average. The oscilloscope shows the real shape.</p>
+    <p class="lead" lang="ar">إشارات كثيرة تتغير بسرعة أكبر من قدرة جهاز القياس: PWM والساعات والصوت والبيانات. الجهاز يعرض متوسطاً غريباً. راسم الإشارة يعرض الشكل الحقيقي.</p>
+    <p class="lead" lang="id">Banyak sinyal berubah terlalu cepat untuk multimeter: PWM, clock, audio, data. Meter menunjukkan rata-rata yang aneh. Osiloskop menunjukkan bentuk aslinya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>See the shape</b><span>Square, sine, triangle, spikes, noise: you see it at once.</span></div>
+      <div><b>See timing</b><span>How long is the pulse? Which signal comes first?</span></div>
+      <div><b>Find faults</b><span>No clock? Ripple on the supply? The screen tells you.</span></div>
+      <div><b>Competitions</b><span>Many points are a screenshot of a signal with the right settings.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>شاهد الشكل</b><span>مربعة، جيبية، مثلثة، نبضات، ضجيج: تراها فوراً.</span></div>
+      <div><b>شاهد التوقيت</b><span>كم طول النبضة؟ أي إشارة تأتي أولاً؟</span></div>
+      <div><b>اعثر على الأعطال</b><span>لا توجد ساعة؟ تموّج على التغذية؟ الشاشة تخبرك.</span></div>
+      <div><b>المسابقات</b><span>نقاط كثيرة هي صورة شاشة لإشارة بالإعدادات الصحيحة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Lihat bentuknya</b><span>Kotak, sinus, segitiga, lonjakan, noise: langsung terlihat.</span></div>
+      <div><b>Lihat waktunya</b><span>Berapa lama pulsanya? Sinyal mana yang duluan?</span></div>
+      <div><b>Temukan kerusakan</b><span>Clock tidak ada? Ada ripple di catu daya? Layar memberi tahu.</span></div>
+      <div><b>Lomba</b><span>Banyak poin berupa screenshot sinyal dengan pengaturan yang benar.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>The scope here has the same knobs as a real one.</span></div>
+      <div><b>Oscilloscope (lab)</b><span>2 channels, with ×10 probes.</span></div>
+      <div><b>A signal</b><span>The probe-check output on the scope, a function generator, or an Arduino with PWM.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>راسم الإشارة هنا له نفس مقابض الحقيقي.</span></div>
+      <div><b>راسم إشارة (للمختبر)</b><span>قناتان، مع مجسات ×10.</span></div>
+      <div><b>إشارة</b><span>مخرج فحص المجس في الجهاز، أو مولّد دوال، أو Arduino مع PWM.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Osiloskop di sini punya knob yang sama dengan yang asli.</span></div>
+      <div><b>Osiloskop (lab)</b><span>2 kanal, dengan probe ×10.</span></div>
+      <div><b>Sebuah sinyal</b><span>Output probe-check di osiloskop, function generator, atau Arduino dengan PWM.</span></div>
+    </div>
+  </section>
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Think of the screen as a graph on squared paper. Up is volts. Right is time.</p>
+    <p class="lead" lang="ar">فكّر في الشاشة كرسم بياني على ورق مربعات. الأعلى هو الفولت. اليمين هو الزمن.</p>
+    <p class="lead" lang="id">Bayangkan layar sebagai grafik di kertas kotak-kotak. Ke atas adalah volt. Ke kanan adalah waktu.</p>
+    <figure style="max-width:720px">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Scope screen with 10 squares across and 8 up. One square up is V/div, one square across is time/div. The trigger mark is at the top in the middle." data-label-ar="شاشة الراسم فيها 10 مربعات عرضاً و 8 طولاً. المربع للأعلى هو V/div والمربع للعرض هو time/div. علامة الزناد في الأعلى في الوسط." data-label-id="Layar osiloskop dengan 10 kotak mendatar dan 8 tegak. Satu kotak ke atas adalah V/div, satu kotak mendatar adalah time/div. Tanda trigger ada di atas tengah.">
+        <rect width="640" height="300" fill="#fff"/>
+        <rect x="40" y="20" width="400" height="260" fill="#0B1220"/>
+        <g stroke="rgba(160,180,200,0.3)"><path d="M80 20 V280 M120 20 V280 M160 20 V280 M200 20 V280 M240 20 V280 M280 20 V280 M320 20 V280 M360 20 V280 M400 20 V280 M40 52.5 H440 M40 85 H440 M40 117.5 H440 M40 150 H440 M40 182.5 H440 M40 215 H440 M40 247.5 H440"/></g>
+        <path d="M40 215 H80 V85 H160 V215 H240 V85 H320 V215 H400 V85 H440" stroke="#F5D90A" stroke-width="3" fill="none"/>
+        <path d="M240 20 l-8 0 l8 12 l8 -12 z" fill="#FF9E3D"/>
+        <path d="M40 215 l-14 -8 v16 z" fill="#F5D90A"/>
+        <g stroke="#FF5C8A" stroke-width="3" fill="none"><path d="M452 85 V117.5 M446 85 H458 M446 117.5 H458"/><path d="M80 292 H120 M80 286 V298 M120 286 V298"/></g>
+        <g font-size="14" font-weight="700" fill="#1B2A41">
+          <text x="466" y="94" lang="en">1 square up</text><text x="466" y="94" lang="ar">مربع واحد للأعلى</text><text x="466" y="94" lang="id">1 kotak ke atas</text>
+          <text x="466" y="124" fill="#C62F2F">= V/div</text>
+          <text x="466" y="194" lang="en">ground marker</text><text x="466" y="194" lang="ar">علامة الأرضي</text><text x="466" y="194" lang="id">tanda ground</text>
+          <text x="466" y="224" fill="#C62F2F">0 V</text>
+          <text x="466" y="34" lang="en">trigger point</text><text x="466" y="34" lang="ar">نقطة الزناد</text><text x="466" y="34" lang="id">titik trigger</text>
+          <text x="132" y="296" fill="#C62F2F">= time/div</text>
+        </g>
+        <path d="M462 210 H30" stroke="#9AA7B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M462 30 H252" stroke="#9AA7B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+      </svg>
+    </figure>
+    <ul class="words" lang="en">
+      <li><strong>Division (div)</strong> – one square of the grid. The screen is 10 squares wide and 8 squares tall.</li>
+      <li><strong>V/div</strong> – how many volts one square up is worth. Smaller V/div = taller picture.</li>
+      <li><strong>Time/div</strong> – how much time one square across is worth. Smaller time/div = you zoom in on time.</li>
+      <li><strong>Period (T)</strong> – the time for one full wave. Frequency f = 1 / T.</li>
+      <li><strong>Trigger</strong> – the start line. The scope starts drawing each time the signal crosses the trigger level in the chosen direction. Then the picture stands still.</li>
+      <li><strong>Coupling DC / AC</strong> – DC shows the whole signal. AC removes the steady part, so you can zoom in on small changes (ripple).</li>
+      <li><strong>Probe ×10</strong> – the probe makes the signal 10 times smaller. Set ×10 on the scope too, then the numbers are right.</li>
+      <li><strong>Ground marker</strong> – the small arrow on the left. It shows where 0 V is.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>القسم (div)</strong> – مربع واحد من الشبكة. عرض الشاشة 10 مربعات وارتفاعها 8 مربعات.</li>
+      <li><strong>V/div</strong> – كم فولت يساوي مربع واحد للأعلى. V/div أصغر = صورة أطول.</li>
+      <li><strong>Time/div</strong> – كم زمناً يساوي مربع واحد عرضاً. time/div أصغر = تكبير على الزمن.</li>
+      <li><strong>الدور (T)</strong> – زمن موجة كاملة واحدة. التردد f = 1 / T.</li>
+      <li><strong>الزناد (trigger)</strong> – خط البداية. الجهاز يبدأ الرسم كل مرة تعبر الإشارة مستوى الزناد في الاتجاه المختار. عندها تثبت الصورة.</li>
+      <li><strong>الربط DC / AC</strong> – DC يعرض الإشارة كلها. AC يحذف الجزء الثابت، لتكبّر على التغيرات الصغيرة (التموّج).</li>
+      <li><strong>المجس ×10</strong> – المجس يصغّر الإشارة 10 مرات. اضبط ×10 في الجهاز أيضاً، فتصبح الأرقام صحيحة.</li>
+      <li><strong>علامة الأرضي</strong> – السهم الصغير على اليسار. يُظهر مكان 0 V.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Divisi (div)</strong> – satu kotak di grid. Layar lebarnya 10 kotak dan tingginya 8 kotak.</li>
+      <li><strong>V/div</strong> – berapa volt untuk satu kotak ke atas. V/div lebih kecil = gambar lebih tinggi.</li>
+      <li><strong>Time/div</strong> – berapa waktu untuk satu kotak mendatar. Time/div lebih kecil = memperbesar waktu.</li>
+      <li><strong>Periode (T)</strong> – waktu untuk satu gelombang penuh. Frekuensi f = 1 / T.</li>
+      <li><strong>Trigger</strong> – garis start. Osiloskop mulai menggambar setiap kali sinyal melewati level trigger ke arah yang dipilih. Maka gambarnya diam.</li>
+      <li><strong>Kopling DC / AC</strong> – DC menampilkan seluruh sinyal. AC membuang bagian tetapnya, supaya kamu bisa memperbesar perubahan kecil (ripple).</li>
+      <li><strong>Probe ×10</strong> – probe membuat sinyal 10 kali lebih kecil. Atur ×10 juga di osiloskop, maka angkanya benar.</li>
+      <li><strong>Tanda ground</strong> – panah kecil di kiri. Menunjukkan di mana 0 V.</li>
+    </ul>
+  </section>
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">This scope shows a 1 kHz square wave, 0 to 5 V, through a ×10 probe. But the settings are bad: the picture runs and is too small. Play with the knobs until it stands still.</p>
+    <p class="lead" lang="ar">هذا الراسم يعرض موجة مربعة 1 kHz، من 0 إلى 5 V، عبر مجس ×10. لكن الإعدادات سيئة: الصورة تجري وهي صغيرة جداً. العب بالمقابض حتى تثبت.</p>
+    <p class="lead" lang="id">Osiloskop ini menampilkan gelombang kotak 1 kHz, 0 sampai 5 V, lewat probe ×10. Tapi pengaturannya buruk: gambarnya berlari dan terlalu kecil. Mainkan knob sampai gambarnya diam.</p>
+    <div class="lab">
+      <div id="scopeTry"></div>
+      <p class="note" lang="en"><strong>Watch the top right</strong><b>Auto</b> (orange) = the scope draws without a trigger: the picture runs. <b>Trig'd</b> (green) = triggered: the picture stands still.</p>
+      <p class="note" lang="ar"><strong>راقب أعلى اليمين</strong><b>Auto</b> (برتقالي) = الجهاز يرسم بدون زناد: الصورة تجري. <b>Trig'd</b> (أخضر) = تم الزناد: الصورة ثابتة.</p>
+      <p class="note" lang="id"><strong>Lihat kanan atas</strong><b>Auto</b> (oranye) = osiloskop menggambar tanpa trigger: gambarnya berlari. <b>Trig'd</b> (hijau) = ter-trigger: gambarnya diam.</p>
+    </div>
+  </section>
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">Do the same five settings, in the same order, every time. Then any signal stands still.</p>
+    <p class="lead" lang="ar">اضبط نفس الإعدادات الخمسة، بنفس الترتيب، كل مرة. عندها تثبت أي إشارة.</p>
+    <p class="lead" lang="id">Lakukan lima pengaturan yang sama, dengan urutan yang sama, setiap kali. Maka sinyal apa pun akan diam.</p>
+    <ol class="steps" lang="en">
+      <li><b>Probe.</b> Look at the switch on the probe (×1 or ×10). Set the same on the scope.</li>
+      <li><b>Coupling and zero.</b> Choose DC. Put the ground marker on a line you can see (often 2–3 squares below the middle).</li>
+      <li><b>V/div.</b> The wave should be <b>4 to 8 squares</b> tall. Start with V/div ≈ Vpp ÷ 6, then go to the next 1-2-5 step.</li>
+      <li><b>Time/div.</b> You want <b>2 to 5 waves</b> across. Time/div ≈ period × 3 ÷ 10.</li>
+      <li><b>Trigger.</b> Source = the channel you look at. Edge = rising. Level = the middle of the wave. Check: Trig'd.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li><b>المجس.</b> انظر إلى المفتاح على المجس (×1 أو ×10). اضبط نفس الشيء في الجهاز.</li>
+      <li><b>الربط والصفر.</b> اختر DC. ضع علامة الأرضي على خط تراه (غالباً 2–3 مربعات تحت الوسط).</li>
+      <li><b>V/div.</b> يجب أن يكون ارتفاع الموجة <b>4 إلى 8 مربعات</b>. ابدأ بـ V/div ≈ Vpp ÷ 6، ثم اذهب إلى خطوة 1-2-5 التالية.</li>
+      <li><b>Time/div.</b> تريد <b>2 إلى 5 موجات</b> عرضاً. Time/div ≈ الدور × 3 ÷ 10.</li>
+      <li><b>الزناد.</b> المصدر = القناة التي تنظر إليها. الحافة = صاعدة. المستوى = وسط الموجة. افحص: Trig'd.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li><b>Probe.</b> Lihat sakelar di probe (×1 atau ×10). Atur yang sama di osiloskop.</li>
+      <li><b>Kopling dan nol.</b> Pilih DC. Letakkan tanda ground di garis yang terlihat (sering 2–3 kotak di bawah tengah).</li>
+      <li><b>V/div.</b> Gelombang harus setinggi <b>4 sampai 8 kotak</b>. Mulai dengan V/div ≈ Vpp ÷ 6, lalu pilih langkah 1-2-5 berikutnya.</li>
+      <li><b>Time/div.</b> Kamu ingin <b>2 sampai 5 gelombang</b> mendatar. Time/div ≈ periode × 3 ÷ 10.</li>
+      <li><b>Trigger.</b> Sumber = kanal yang kamu lihat. Tepi = naik. Level = tengah gelombang. Cek: Trig'd.</li>
+    </ol>
+    <h3><span lang="en">Example: a 5 V, 1 kHz square wave</span><span lang="ar">مثال: موجة مربعة 5 V و 1 kHz</span><span lang="id">Contoh: gelombang kotak 5 V, 1 kHz</span></h3>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Setting</span><span lang="ar">الإعداد</span><span lang="id">Pengaturan</span></th><th><span lang="en">Work it out</span><span lang="ar">الحساب</span><span lang="id">Hitungan</span></th><th><span lang="en">Choose</span><span lang="ar">الاختيار</span><span lang="id">Pilih</span></th></tr></thead>
+      <tbody>
+        <tr><td>V/div</td><td>5 V ÷ 6 = 0.83 V</td><td>1 V <span lang="en">(5 squares tall)</span><span lang="ar">(ارتفاع 5 مربعات)</span><span lang="id">(tinggi 5 kotak)</span></td></tr>
+        <tr><td>Time/div</td><td>T = 1 / 1000 Hz = 1 ms; 1 ms × 3 ÷ 10 = 0.3 ms</td><td>200 µs <span lang="en">(2 waves)</span><span lang="ar">(موجتان)</span><span lang="id">(2 gelombang)</span> <span lang="en">or</span><span lang="ar">أو</span><span lang="id">atau</span> 500 µs <span lang="en">(5 waves)</span><span lang="ar">(5 موجات)</span><span lang="id">(5 gelombang)</span></td></tr>
+        <tr><td><span lang="en">Trigger level</span><span lang="ar">مستوى الزناد</span><span lang="id">Level trigger</span></td><td>(0 V + 5 V) ÷ 2</td><td>2.5 V</td></tr>
+      </tbody></table></div>
+    <p class="note" lang="en"><strong>The 1-2-5 steps</strong>Scope knobs jump like this: 1, 2, 5, 10, 20, 50, 100, 200, 500… Always go to the next bigger step, so the wave fits.</p>
+    <p class="note" lang="ar"><strong>خطوات 1-2-5</strong>مقابض الراسم تقفز هكذا: 1، 2، 5، 10، 20، 50، 100، 200، 500… اذهب دائماً إلى الخطوة الأكبر التالية لتتسع الموجة.</p>
+    <p class="note" lang="id"><strong>Langkah 1-2-5</strong>Knob osiloskop melompat seperti ini: 1, 2, 5, 10, 20, 50, 100, 200, 500… Selalu pilih langkah lebih besar berikutnya, supaya gelombangnya muat.</p>
+  </section>
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Each task has its own scope with a new signal. The page checks the settings when you press Check.</p>
+    <p class="lead" lang="ar">لكل مهمة راسم خاص بإشارة جديدة. الصفحة تفحص الإعدادات عندما تضغط افحص.</p>
+    <p class="lead" lang="id">Setiap tugas punya osiloskop sendiri dengan sinyal baru. Halaman mengecek pengaturan saat kamu menekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Count the squares (middle school)</span><span lang="ar">عُدّ المربعات (المرحلة المتوسطة)</span><span lang="id">Hitung kotaknya (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">The ×10 trap (vocational school)</span><span lang="ar">فخ ×10 (المدرسة المهنية)</span><span lang="id">Jebakan ×10 (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Two channels: input and output (university and competitions)</span><span lang="ar">قناتان: الدخل والخرج (الجامعة والمسابقات)</span><span lang="id">Dua kanal: input dan output (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with a real scope)</span><span lang="ar">ورقة عمل المختبر (مع راسم حقيقي)</span><span lang="id">Job sheet lab (dengan osiloskop asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Connect a ×10 probe to the scope's probe-check output (often 1 kHz, a few volts). Time: 5 minutes, no Autoset button.</li>
+      <li>Do the five settings. Show your teacher: Trig'd, 4–8 squares tall, 2–5 waves.</li>
+      <li>If the corners of the square wave are round or spiky, turn the small screw on the probe until they are square (probe compensation).</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>صِل مجس ×10 بمخرج فحص المجس في الراسم (غالباً 1 kHz وبضعة فولتات). الوقت: 5 دقائق، بدون زر Autoset.</li>
+      <li>اضبط الإعدادات الخمسة. أرِ معلمك: Trig'd، ارتفاع 4–8 مربعات، 2–5 موجات.</li>
+      <li>إذا كانت زوايا الموجة المربعة مدوّرة أو مدبّبة، أدر البرغي الصغير في المجس حتى تصبح مربعة (معايرة المجس).</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Sambungkan probe ×10 ke output probe-check osiloskop (biasanya 1 kHz, beberapa volt). Waktu: 5 menit, tanpa tombol Autoset.</li>
+      <li>Lakukan lima pengaturan. Tunjukkan ke guru: Trig'd, tinggi 4–8 kotak, 2–5 gelombang.</li>
+      <li>Kalau sudut gelombang kotak membulat atau runcing, putar sekrup kecil di probe sampai siku (kompensasi probe).</li>
+    </ol>
+  </section>
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="instruments-3"></span></p>
+    <ul class="checklist" data-key="instruments-3">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The picture runs or jumps?</span><span class="fix">The trigger level is outside the wave, or the source is the wrong channel. Put the level in the middle of the wave.</span></span><span lang="ar"><span class="q">الصورة تجري أو تقفز؟</span><span class="fix">مستوى الزناد خارج الموجة، أو المصدر هو القناة الخطأ. ضع المستوى في وسط الموجة.</span></span><span lang="id"><span class="q">Gambarnya berlari atau melompat?</span><span class="fix">Level trigger di luar gelombang, atau sumbernya kanal yang salah. Letakkan level di tengah gelombang.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Only a flat line?</span><span class="fix">Coupling on GND? V/div much too big? Is the probe on the right point and its ground clip on GND?</span></span><span lang="ar"><span class="q">خط مستقيم فقط؟</span><span class="fix">الربط على GND؟ V/div كبير جداً؟ هل المجس على النقطة الصحيحة ومشبك الأرضي على GND؟</span></span><span lang="id"><span class="q">Hanya garis datar?</span><span class="fix">Kopling di GND? V/div terlalu besar? Apakah probe di titik yang benar dan klip ground-nya di GND?</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The wave goes off the top or bottom?</span><span class="fix">Make V/div bigger, or move the ground marker. A cut-off wave gives wrong numbers.</span></span><span lang="ar"><span class="q">الموجة تخرج من الأعلى أو الأسفل؟</span><span class="fix">كبّر V/div، أو حرّك علامة الأرضي. الموجة المقطوعة تعطي أرقاماً خاطئة.</span></span><span lang="id"><span class="q">Gelombang keluar dari atas atau bawah?</span><span class="fix">Perbesar V/div, atau geser tanda ground. Gelombang yang terpotong memberi angka salah.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The voltage is 10 times too small or too big?</span><span class="fix">The probe switch and the scope setting are different (×1 vs ×10).</span></span><span lang="ar"><span class="q">الجهد أصغر أو أكبر 10 مرات؟</span><span class="fix">مفتاح المجس وإعداد الجهاز مختلفان (×1 مقابل ×10).</span></span><span lang="id"><span class="q">Tegangannya 10 kali terlalu kecil atau besar?</span><span class="fix">Sakelar probe dan pengaturan osiloskop berbeda (×1 vs ×10).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A thick band instead of a line?</span><span class="fix">Time/div is too big: hundreds of waves are squeezed together. Make time/div smaller.</span></span><span lang="ar"><span class="q">شريط عريض بدلاً من خط؟</span><span class="fix">Time/div كبير جداً: مئات الموجات مضغوطة معاً. صغّر time/div.</span></span><span lang="id"><span class="q">Pita tebal, bukan garis?</span><span class="fix">Time/div terlalu besar: ratusan gelombang terjepit. Perkecil time/div.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Small ripple on a big DC voltage is invisible?</span><span class="fix">Use AC coupling, then a small V/div.</span></span><span lang="ar"><span class="q">التموّج الصغير على جهد DC كبير لا يُرى؟</span><span class="fix">استخدم ربط AC، ثم V/div صغيراً.</span></span><span lang="id"><span class="q">Ripple kecil di atas tegangan DC besar tidak terlihat?</span><span class="fix">Pakai kopling AC, lalu V/div kecil.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Mains-powered circuit?</span><span class="fix">Stop. The probe ground clip is connected to earth. Never use it on mains circuits in this course.</span></span><span lang="ar"><span class="q">دائرة تعمل بكهرباء البيت؟</span><span class="fix">توقف. مشبك أرضي المجس موصول بالأرض. لا تستخدمه أبداً على دوائر كهرباء البيت في هذه الدورة.</span></span><span lang="id"><span class="q">Rangkaian bertegangan PLN?</span><span class="fix">Berhenti. Klip ground probe tersambung ke arde. Jangan pernah dipakai di rangkaian PLN dalam kursus ini.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-multimeter.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. The multimeter</span><span lang="ar">2. جهاز القياس المتعدد</span><span lang="id">2. Multimeter</span></a>
+    <a class="next" href="4-oscilloscope-measure.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. Oscilloscope: measure</span><span lang="ar">4. راسم الإشارة: القياس</span><span lang="id">4. Osiloskop: mengukur</span></a>
+  </nav>
+  <footer><span lang="en">Instruments</span><span lang="ar">أجهزة القياس</span><span lang="id">Instrumen</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="3-oscilloscope-show-a-signal.js"></script>
+</body>
+</html>
