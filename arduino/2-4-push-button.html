@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="زر الضغط" data-title-id="Tombol tekan" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Push Button</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .pu-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: center; }
   .pu-read { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 5.5em; white-space: pre-wrap; }
@@ -17,166 +18,309 @@
   .bigpress.down { background: var(--amp); color: #fff; }
   @media (max-width: 760px) { .pu-grid { grid-template-columns: 1fr; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 2</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 2.4</span>
-      <h1>Push button</h1>
-      <p>Now the board <mark>listens</mark>. You connect a push button, read it with <code>digitalRead</code>, and make the LED react when someone presses it.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="240" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="130" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
-        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
-        <g stroke="#1B2A41" stroke-width="3" fill="none">
-          <path d="M120 60 H200"/><path d="M256 60 H380 V205 H120"/>
-          <path d="M120 150 H170"/><path d="M220 150 H290"/><path d="M314 150 H380"/>
-        </g>
-        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
-        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
-        <text x="228" y="80" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
-        <rect x="170" y="140" width="50" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="195" y="132" font-size="11" fill="#4A5A72" text-anchor="middle">R1 220 Ω</text>
-        <path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 136 l10 -10" fill="none"/><path d="M308 122 L300 124 L306 130 Z" stroke="none"/><path d="M305 136 l10 -10" fill="none"/><path d="M319 122 L311 124 L317 130 Z" stroke="none"/></g><line x1="314" y1="136" x2="314" y2="164" stroke="#1B2A41" stroke-width="3"/>
-        <text x="302" y="182" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="middle">LED</text>
-        <circle cx="380" cy="150" r="4" fill="#1B2A41"/>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#pullup">1. Inside the button</a></li>
-      <li><a href="#build">2. Build the circuit</a></li>
-      <li><a href="#read">3. Read the button</a></li>
-      <li><a href="#count">4. Count the presses</a></li>
-      <li><a href="#tinkercad">5. In Tinkercad</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 push button</b><span>The small square button with 4 legs.</span></div>
-      <div><b>LED + 220 Ω</b><span>On pin 9, from <a href="2-1-first-led-circuit.html">Lesson 2.1</a>.</span></div>
-      <div><b>Breadboard + 5 jumper wires</b><span>No extra resistor for the button: the board has one inside.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Input</strong> – a pin that reads, instead of giving power</li>
-      <li><strong>digitalRead</strong> – reads a pin: HIGH (1) or LOW (0)</li>
-      <li><strong>Pull-up resistor</strong> – a resistor that keeps the pin HIGH when the button is not pressed</li>
-      <li><strong>INPUT_PULLUP</strong> – switches on the pull-up resistor inside the board</li>
-      <li><strong>Floating</strong> – an input that is not connected to anything: it reads random values</li>
-      <li><strong>State change</strong> – the moment the button goes from not pressed to pressed</li>
-    </ul>
-  </section>
-
-  <section class="part" id="pullup">
-    <span class="part-num">Part 1</span>
-    <h2>Inside the button, and the pull-up</h2>
-    <p class="lead">A push button connects its two sides only <mark>while you press it</mark>. We connect one side to the pin and the other side to GND. Pressed = the pin is joined to GND = <b>LOW</b>.</p>
-    <p>But when nobody presses, the pin is connected to nothing: it is <b>floating</b> and reads random values. <code>INPUT_PULLUP</code> fixes this: a resistor inside the board <mark>pulls the pin up to HIGH</mark> when the button is not pressed.</p>
-    <div class="lab">
-      <h3>Try it: what does the pin read?</h3>
-      <div class="seg" role="group" aria-label="Pin mode">
-        <button type="button" aria-pressed="false" data-mode="INPUT">pinMode(2, INPUT)</button>
-        <button type="button" aria-pressed="true" data-mode="INPUT_PULLUP">pinMode(2, INPUT_PULLUP)</button>
-      </div>
-      <div class="pu-grid" style="margin-top:12px">
-        <svg class="diagram" viewBox="0 0 360 200" role="img" aria-label="Pin 2 with an optional pull-up resistor to 5 V and a button to GND">
-          <rect width="360" height="200" fill="#fff"/>
-          <rect x="20" y="40" width="110" height="130" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-          <text x="75" y="186" font-size="12" fill="#00878F" text-anchor="middle" font-weight="700">inside the board</text>
-          <g id="puRes"><line x1="100" y1="50" x2="100" y2="66" stroke="#1B2A41" stroke-width="3"/><rect x="92" y="66" width="16" height="34" fill="#fff" stroke="#1B2A41" stroke-width="3"/><line x1="100" y1="100" x2="100" y2="110" stroke="#1B2A41" stroke-width="3"/>
-            <text x="86" y="48" font-size="11" fill="#C62F2F" text-anchor="end" font-weight="700">5V</text><text x="86" y="88" font-size="10" fill="#4A5A72" text-anchor="end">pull-up</text></g>
-          <line x1="100" y1="110" x2="130" y2="110" stroke="#1B2A41" stroke-width="3"/>
-          <text x="40" y="114" font-size="12" font-weight="700" fill="#1B2A41">pin 2</text>
-          <line x1="130" y1="110" x2="200" y2="110" stroke="#1B2A41" stroke-width="3"/>
-          <circle cx="200" cy="110" r="4" fill="#1B2A41"/><circle cx="260" cy="110" r="4" fill="#1B2A41"/>
-          <line id="puLever" x1="200" y1="110" x2="256" y2="88" stroke="#1B2A41" stroke-width="3"/>
-          <text x="230" y="78" font-size="11" fill="#4A5A72" text-anchor="middle">button</text>
-          <line x1="260" y1="110" x2="320" y2="110" stroke="#1B2A41" stroke-width="3"/><line x1="320" y1="110" x2="320" y2="140" stroke="#1B2A41" stroke-width="3"/>
-          <line x1="304" y1="140" x2="336" y2="140" stroke="#1B2A41" stroke-width="3"/><line x1="310" y1="147" x2="330" y2="147" stroke="#1B2A41" stroke-width="3"/><line x1="316" y1="154" x2="324" y2="154" stroke="#1B2A41" stroke-width="3"/>
-          <text x="320" y="172" font-size="11" fill="#2563C9" text-anchor="middle" font-weight="700">GND</text>
-        </svg>
-        <div>
-          <button type="button" class="bigpress" id="puBtn">Hold to press the button</button>
-          <div class="pu-read" id="puRead" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-    <div class="note"><strong>Remember</strong><p>With <code>INPUT_PULLUP</code>: <mark>not pressed = HIGH, pressed = LOW</mark>. It feels upside down, but it is the easiest way: no extra resistor needed.</p></div>
-    <div id="turn-pullup"></div>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 2</span>
-    <h2>Build the circuit</h2>
-    <p class="lead">Keep the LED from Lesson 2.1 on pin 9. Put the button <mark>across the middle gap</mark>, then wire one side to pin 2 and the other side to GND.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 2 through push button S1 to GND, with the internal pull-up; pin 9 through 220 ohm resistor to the LED and GND">
-        <rect width="440" height="240" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="130" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
-        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
-        <g stroke="#1B2A41" stroke-width="3" fill="none">
-          <path d="M120 60 H200"/><path d="M256 60 H380 V205 H120"/>
-          <path d="M120 150 H170"/><path d="M220 150 H290"/><path d="M314 150 H380"/>
-        </g>
-        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
-        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
-        <text x="228" y="80" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
-        <rect x="170" y="140" width="50" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="195" y="132" font-size="11" fill="#4A5A72" text-anchor="middle">R1 220 Ω</text>
-        <path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 136 l10 -10" fill="none"/><path d="M308 122 L300 124 L306 130 Z" stroke="none"/><path d="M305 136 l10 -10" fill="none"/><path d="M319 122 L311 124 L317 130 Z" stroke="none"/></g><line x1="314" y1="136" x2="314" y2="164" stroke="#1B2A41" stroke-width="3"/>
-        <text x="302" y="182" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="middle">LED</text>
-        <circle cx="380" cy="150" r="4" fill="#1B2A41"/>
-      </svg>
-      <figcaption>Schematic. The button joins pin 2 to GND only while it is pressed.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring24" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring on the breadboard: button across the middle gap with legs in columns 3 and 5; pin 2 to 3a; black wire 5a to the minus rail; pin 9 to 12a, resistor 12c to 16c, LED long leg 16e, short leg 17e; black wire 17a to the minus rail; GND to the minus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The button sits across the middle gap: its left legs are in column 3, its right legs in column 5.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins24" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 2 button, pin 9 LED circuit, GND minus rail"></svg>
-      <figcaption>Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>blue</td><td>board pin 2</td><td>column 3, row a (button, left side)</td></tr>
-      <tr><td>2</td><td>black</td><td>column 5, row a (button, right side)</td><td>− rail</td></tr>
-      <tr><td>3</td><td>orange</td><td>board pin 9</td><td>column 12, row a (resistor 12c – 16c, LED long leg 16e)</td></tr>
-      <tr><td>4</td><td>black</td><td>column 17, row a (LED short leg 17e)</td><td>− rail</td></tr>
-      <tr><td>5</td><td>black</td><td>board GND</td><td>− rail</td></tr>
-    </tbody></table></div>
-    <div id="turn-build"></div>
-  </section>
-
-  <section class="part" id="read">
-    <span class="part-num">Part 3</span>
-    <h2>Read the button</h2>
-    <p class="lead"><code>digitalRead(2)</code> gives <b>LOW</b> while the button is pressed. Use it in an <code>if</code> to switch the LED.</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 2</span>
+<span class="crumb" lang="ar">Arduino · الجزء 2</span>
+<span class="crumb" lang="id">Arduino · Bagian 2</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 2.4</span>
+<span class="part-num" lang="ar">الدرس 2.4</span>
+<span class="part-num" lang="id">Pelajaran 2.4</span>
+<h1 lang="en">Push button</h1>
+<h1 lang="ar">زر الضغط</h1>
+<h1 lang="id">Tombol tekan</h1>
+<p lang="en">Now the board <mark>listens</mark>. You connect a push button, read it with <code>digitalRead</code>, and make the LED react when someone presses it.</p>
+<p lang="ar">الآن <mark>تستمع</mark> اللوحة. توصل زر ضغط، وتقرأه بـ <code>digitalRead</code>، وتجعل الـ LED يتفاعل عندما يضغط أحد عليه.</p>
+<p lang="id">Sekarang papan <mark>mendengarkan</mark>. Kamu memasang tombol tekan, membacanya dengan <code>digitalRead</code>, dan membuat LED bereaksi saat seseorang menekannya.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="440"></rect>
+<rect fill="#E0F3F4" height="190" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="130">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="70" y="78">(INPUT_PULLUP)</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M120 60 H200"></path><path d="M256 60 H380 V205 H120"></path>
+<path d="M120 150 H170"></path><path d="M220 150 H290"></path><path d="M314 150 H380"></path>
+</g>
+<circle cx="200" cy="60" fill="#1B2A41" r="4"></circle><circle cx="256" cy="60" fill="#1B2A41" r="4"></circle>
+<line stroke="#1B2A41" stroke-width="3" x1="196" x2="260" y1="44" y2="44"></line><line stroke="#1B2A41" stroke-width="3" x1="228" x2="228" y1="44" y2="32"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="228" y="80">S1 button</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="228" y="80">الزر S1</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="228" y="80">tombol S1</text>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="50" x="170" y="140"></rect>
+<text fill="#4A5A72" font-size="11" text-anchor="middle" x="195" y="132">R1 220 Ω</text>
+<path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 136 l10 -10" fill="none"></path><path d="M308 122 L300 124 L306 130 Z" stroke="none"></path><path d="M305 136 l10 -10" fill="none"></path><path d="M319 122 L311 124 L317 130 Z" stroke="none"></path></g><line stroke="#1B2A41" stroke-width="3" x1="314" x2="314" y1="136" y2="164"></line>
+<text fill="#C62F2F" font-size="11" font-weight="700" text-anchor="middle" x="302" y="182">LED</text>
+<circle cx="380" cy="150" fill="#1B2A41" r="4"></circle>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#pullup" lang="en">1. Inside the button</a>
+<a href="#pullup" lang="ar">1. داخل الزر</a>
+<a href="#pullup" lang="id">1. Di dalam tombol</a></li>
+<li><a href="#build" lang="en">2. Build the circuit</a>
+<a href="#build" lang="ar">2. ابنِ الدارة</a>
+<a href="#build" lang="id">2. Rangkai sirkuitnya</a></li>
+<li><a href="#read" lang="en">3. Read the button</a>
+<a href="#read" lang="ar">3. اقرأ الزر</a>
+<a href="#read" lang="id">3. Baca tombolnya</a></li>
+<li><a href="#count" lang="en">4. Count the presses</a>
+<a href="#count" lang="ar">4. عدّ الضغطات</a>
+<a href="#count" lang="id">4. Hitung tekanannya</a></li>
+<li><a href="#tinkercad" lang="en">5. In Tinkercad</a>
+<a href="#tinkercad" lang="ar">5. في Tinkercad</a>
+<a href="#tinkercad" lang="id">5. Di Tinkercad</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 push button</b>
+<b lang="ar">زر ضغط واحد</b>
+<b lang="id">1 tombol tekan</b><span lang="en">The small square button with 4 legs.</span>
+<span lang="ar">الزر الصغير المربع بأربع أرجل.</span>
+<span lang="id">Tombol kecil persegi dengan 4 kaki.</span></div>
+<div><b lang="en">LED + 220 Ω</b>
+<b lang="ar">LED + 220 Ω</b>
+<b lang="id">LED + 220 Ω</b><span lang="en">On pin 9, from <a href="2-1-first-led-circuit.html">Lesson 2.1</a>.</span>
+<span lang="ar">على الدبوس 9، من <a href="2-1-first-led-circuit.html">الدرس 2.1</a>.</span>
+<span lang="id">Di pin 9, dari <a href="2-1-first-led-circuit.html">Pelajaran 2.1</a>.</span></div>
+<div><b lang="en">Breadboard + 5 jumper wires</b>
+<b lang="ar">لوحة تجارب + 5 أسلاك توصيل</b>
+<b lang="id">Breadboard + 5 kabel jumper</b><span lang="en">No extra resistor for the button: the board has one inside.</span>
+<span lang="ar">لا حاجة لمقاومة إضافية للزر: في اللوحة واحدة بداخلها.</span>
+<span lang="id">Tidak perlu resistor tambahan untuk tombol: papan sudah punya satu di dalamnya.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Input</strong> – a pin that reads, instead of giving power</li>
+<li lang="ar"><strong>الدخل (Input)</strong> – دبوس يقرأ بدلاً من أن يعطي طاقة</li>
+<li lang="id"><strong>Input</strong> – pin yang membaca, bukan memberi daya</li>
+<li lang="en"><strong>digitalRead</strong> – reads a pin: HIGH (1) or LOW (0)</li>
+<li lang="ar"><strong>digitalRead</strong> – تقرأ دبوساً: HIGH (1) أو LOW (0)</li>
+<li lang="id"><strong>digitalRead</strong> – membaca pin: HIGH (1) atau LOW (0)</li>
+<li lang="en"><strong>Pull-up resistor</strong> – a resistor that keeps the pin HIGH when the button is not pressed</li>
+<li lang="ar"><strong>مقاومة الرفع (Pull-up)</strong> – مقاومة تُبقي الدبوس HIGH عندما لا يُضغط الزر</li>
+<li lang="id"><strong>Resistor pull-up</strong> – resistor yang menjaga pin tetap HIGH saat tombol tidak ditekan</li>
+<li lang="en"><strong>INPUT_PULLUP</strong> – switches on the pull-up resistor inside the board</li>
+<li lang="ar"><strong>INPUT_PULLUP</strong> – تشغّل مقاومة الرفع الموجودة داخل اللوحة</li>
+<li lang="id"><strong>INPUT_PULLUP</strong> – menyalakan resistor pull-up di dalam papan</li>
+<li lang="en"><strong>Floating</strong> – an input that is not connected to anything: it reads random values</li>
+<li lang="ar"><strong>عائم (Floating)</strong> – دخل غير موصول بأي شيء: يقرأ قيماً عشوائية</li>
+<li lang="id"><strong>Mengambang (Floating)</strong> – input yang tidak terhubung ke apa pun: membaca nilai acak</li>
+<li lang="en"><strong>State change</strong> – the moment the button goes from not pressed to pressed</li>
+<li lang="ar"><strong>تغيّر الحالة</strong> – اللحظة التي ينتقل فيها الزر من غير مضغوط إلى مضغوط</li>
+<li lang="id"><strong>Perubahan keadaan</strong> – saat tombol berubah dari tidak ditekan menjadi ditekan</li>
+</ul>
+</section>
+<section class="part" id="pullup">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Inside the button, and the pull-up</h2>
+<h2 lang="ar">داخل الزر، ومقاومة الرفع</h2>
+<h2 lang="id">Di dalam tombol, dan pull-up</h2>
+<p class="lead" lang="en">A push button connects its two sides only <mark>while you press it</mark>. We connect one side to the pin and the other side to GND. Pressed = the pin is joined to GND = <b>LOW</b>.</p>
+<p class="lead" lang="ar">يوصّل زر الضغط جانبيه <mark>فقط أثناء الضغط عليه</mark>. نوصل جانباً بالدبوس والجانب الآخر بـ GND. مضغوط = الدبوس موصول بـ GND = <b>LOW</b>.</p>
+<p class="lead" lang="id">Tombol tekan menghubungkan kedua sisinya <mark>hanya saat kamu menekannya</mark>. Satu sisi kita sambung ke pin, sisi lain ke GND. Ditekan = pin terhubung ke GND = <b>LOW</b>.</p>
+<p lang="en">But when nobody presses, the pin is connected to nothing: it is <b>floating</b> and reads random values. <code>INPUT_PULLUP</code> fixes this: a resistor inside the board <mark>pulls the pin up to HIGH</mark> when the button is not pressed.</p>
+<p lang="ar">لكن عندما لا يضغط أحد، لا يتصل الدبوس بأي شيء: يكون <b>عائماً</b> ويقرأ قيماً عشوائية. يحل <code>INPUT_PULLUP</code> هذا: مقاومة داخل اللوحة <mark>ترفع الدبوس إلى HIGH</mark> عندما لا يُضغط الزر.</p>
+<p lang="id">Tetapi saat tidak ada yang menekan, pin tidak terhubung ke apa pun: ia <b>mengambang</b> dan membaca nilai acak. <code>INPUT_PULLUP</code> memperbaikinya: resistor di dalam papan <mark>menarik pin ke HIGH</mark> saat tombol tidak ditekan.</p>
+<div class="lab">
+<h3 lang="en">Try it: what does the pin read?</h3>
+<h3 lang="ar">جرّب: ماذا يقرأ الدبوس؟</h3>
+<h3 lang="id">Coba: apa yang dibaca pin?</h3>
+<div aria-label="Pin mode" class="seg" data-label-ar="وضع الدبوس" data-label-id="Mode pin" role="group">
+<button aria-pressed="false" data-mode="INPUT" type="button">pinMode(2, INPUT)</button>
+<button aria-pressed="true" data-mode="INPUT_PULLUP" type="button">pinMode(2, INPUT_PULLUP)</button>
+</div>
+<div class="pu-grid" style="margin-top:12px">
+<svg aria-label="Pin 2 with an optional pull-up resistor to 5 V and a button to GND" class="diagram" data-label-ar="الدبوس 2 مع مقاومة رفع اختيارية إلى 5 V وزر إلى GND" data-label-id="Pin 2 dengan resistor pull-up opsional ke 5 V dan tombol ke GND" role="img" viewbox="0 0 360 200">
+<rect fill="#fff" height="200" width="360"></rect>
+<rect fill="#E0F3F4" height="130" rx="8" stroke="#00878F" stroke-width="2" width="110" x="20" y="40"></rect>
+<text fill="#00878F" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="75" y="186">inside the board</text>
+<text fill="#00878F" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="75" y="186">داخل اللوحة</text>
+<text fill="#00878F" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="75" y="186">di dalam papan</text>
+<g id="puRes"><line stroke="#1B2A41" stroke-width="3" x1="100" x2="100" y1="50" y2="66"></line><rect fill="#fff" height="34" stroke="#1B2A41" stroke-width="3" width="16" x="92" y="66"></rect><line stroke="#1B2A41" stroke-width="3" x1="100" x2="100" y1="100" y2="110"></line>
+<text fill="#C62F2F" font-size="11" font-weight="700" text-anchor="end" x="86" y="48">5V</text><text fill="#4A5A72" font-size="10" lang="en" text-anchor="end" x="86" y="88">pull-up</text>
+<text fill="#4A5A72" font-size="10" lang="ar" text-anchor="end" x="86" y="88">رفع (pull-up)</text>
+<text fill="#4A5A72" font-size="10" lang="id" text-anchor="end" x="86" y="88">pull-up</text></g>
+<line stroke="#1B2A41" stroke-width="3" x1="100" x2="130" y1="110" y2="110"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" x="40" y="114">pin 2</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" x="40" y="114">الدبوس 2</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" x="40" y="114">pin 2</text>
+<line stroke="#1B2A41" stroke-width="3" x1="130" x2="200" y1="110" y2="110"></line>
+<circle cx="200" cy="110" fill="#1B2A41" r="4"></circle><circle cx="260" cy="110" fill="#1B2A41" r="4"></circle>
+<line id="puLever" stroke="#1B2A41" stroke-width="3" x1="200" x2="256" y1="110" y2="88"></line>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="230" y="78">button</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="230" y="78">الزر</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="230" y="78">tombol</text>
+<line stroke="#1B2A41" stroke-width="3" x1="260" x2="320" y1="110" y2="110"></line><line stroke="#1B2A41" stroke-width="3" x1="320" x2="320" y1="110" y2="140"></line>
+<line stroke="#1B2A41" stroke-width="3" x1="304" x2="336" y1="140" y2="140"></line><line stroke="#1B2A41" stroke-width="3" x1="310" x2="330" y1="147" y2="147"></line><line stroke="#1B2A41" stroke-width="3" x1="316" x2="324" y1="154" y2="154"></line>
+<text fill="#2563C9" font-size="11" font-weight="700" text-anchor="middle" x="320" y="172">GND</text>
+</svg>
+<div>
+<button class="bigpress" id="puBtn" lang="en" type="button">Hold to press the button</button>
+<button class="bigpress" id="puBtn" lang="ar" type="button">اضغط باستمرار لضغط الزر</button>
+<button class="bigpress" id="puBtn" lang="id" type="button">Tahan untuk menekan tombol</button>
+<div aria-live="polite" class="pu-read" id="puRead"></div>
+</div>
+</div>
+</div>
+<div class="note"><strong lang="en">Remember</strong>
+<strong lang="ar">تذكّر</strong>
+<strong lang="id">Ingat</strong><p lang="en">With <code>INPUT_PULLUP</code>: <mark>not pressed = HIGH, pressed = LOW</mark>. It feels upside down, but it is the easiest way: no extra resistor needed.</p>
+<p lang="ar">مع <code>INPUT_PULLUP</code>: <mark>غير مضغوط = HIGH، مضغوط = LOW</mark>. يبدو معكوساً، لكنه أسهل طريقة: لا حاجة لمقاومة إضافية.</p>
+<p lang="id">Dengan <code>INPUT_PULLUP</code>: <mark>tidak ditekan = HIGH, ditekan = LOW</mark>. Terasa terbalik, tetapi ini cara termudah: tanpa resistor tambahan.</p></div>
+<div id="turn-pullup"></div>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Build the circuit</h2>
+<h2 lang="ar">ابنِ الدارة</h2>
+<h2 lang="id">Rangkai sirkuitnya</h2>
+<p class="lead" lang="en">Keep the LED from Lesson 2.1 on pin 9. Put the button <mark>across the middle gap</mark>, then wire one side to pin 2 and the other side to GND.</p>
+<p class="lead" lang="ar">أبقِ الـ LED من الدرس 2.1 على الدبوس 9. ضع الزر <mark>عبر الفجوة الوسطى</mark>، ثم صِل جانباً بالدبوس 2 والجانب الآخر بـ GND.</p>
+<p class="lead" lang="id">Biarkan LED dari Pelajaran 2.1 di pin 9. Pasang tombol <mark>melintasi celah tengah</mark>, lalu sambungkan satu sisi ke pin 2 dan sisi lain ke GND.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: pin 2 through push button S1 to GND, with the internal pull-up; pin 9 through 220 ohm resistor to the LED and GND" data-label-ar="مخطط: الدبوس 2 عبر زر الضغط S1 إلى GND، مع مقاومة الرفع الداخلية؛ والدبوس 9 عبر مقاومة 220 أوم إلى الـ LED و GND" data-label-id="Skema: pin 2 lewat tombol tekan S1 ke GND, dengan pull-up internal; pin 9 lewat resistor 220 ohm ke LED dan GND" role="img" viewbox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="440"></rect>
+<rect fill="#E0F3F4" height="190" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="130">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="70" y="78">(INPUT_PULLUP)</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M120 60 H200"></path><path d="M256 60 H380 V205 H120"></path>
+<path d="M120 150 H170"></path><path d="M220 150 H290"></path><path d="M314 150 H380"></path>
+</g>
+<circle cx="200" cy="60" fill="#1B2A41" r="4"></circle><circle cx="256" cy="60" fill="#1B2A41" r="4"></circle>
+<line stroke="#1B2A41" stroke-width="3" x1="196" x2="260" y1="44" y2="44"></line><line stroke="#1B2A41" stroke-width="3" x1="228" x2="228" y1="44" y2="32"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="228" y="80">S1 button</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="228" y="80">الزر S1</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="228" y="80">tombol S1</text>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="50" x="170" y="140"></rect>
+<text fill="#4A5A72" font-size="11" text-anchor="middle" x="195" y="132">R1 220 Ω</text>
+<path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 136 l10 -10" fill="none"></path><path d="M308 122 L300 124 L306 130 Z" stroke="none"></path><path d="M305 136 l10 -10" fill="none"></path><path d="M319 122 L311 124 L317 130 Z" stroke="none"></path></g><line stroke="#1B2A41" stroke-width="3" x1="314" x2="314" y1="136" y2="164"></line>
+<text fill="#C62F2F" font-size="11" font-weight="700" text-anchor="middle" x="302" y="182">LED</text>
+<circle cx="380" cy="150" fill="#1B2A41" r="4"></circle>
+</svg>
+<figcaption lang="en">Schematic. The button joins pin 2 to GND only while it is pressed.</figcaption>
+<figcaption lang="ar">المخطط. يوصل الزر الدبوس 2 بـ GND فقط أثناء الضغط عليه.</figcaption>
+<figcaption lang="id">Skema. Tombol menghubungkan pin 2 ke GND hanya saat ditekan.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring on the breadboard: button across the middle gap with legs in columns 3 and 5; pin 2 to 3a; black wire 5a to the minus rail; pin 9 to 12a, resistor 12c to 16c, LED long leg 16e, short leg 17e; black wire 17a to the minus rail; GND to the minus rail" data-label-ar="التوصيل على لوحة التجارب: الزر عبر الفجوة الوسطى بأرجل في العمودين 3 و5؛ الدبوس 2 إلى 3a؛ سلك أسود 5a إلى سكة السالب؛ الدبوس 9 إلى 12a، مقاومة 12c إلى 16c، الساق الطويلة للـ LED 16e والقصيرة 17e؛ سلك أسود 17a إلى سكة السالب؛ و GND إلى سكة السالب" data-label-id="Pengkabelan di breadboard: tombol melintasi celah tengah dengan kaki di kolom 3 dan 5; pin 2 ke 3a; kabel hitam 5a ke rel minus; pin 9 ke 12a, resistor 12c ke 16c, kaki panjang LED 16e, kaki pendek 17e; kabel hitam 17a ke rel minus; GND ke rel minus" id="wiring24" role="img" viewbox="0 0 800 330" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The button sits across the middle gap: its left legs are in column 3, its right legs in column 5.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم. الزر عبر الفجوة الوسطى: أرجله اليسرى في العمود 3 واليمنى في العمود 5.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya. Tombol melintasi celah tengah: kaki kiri di kolom 3, kaki kanan di kolom 5.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pin 2 button, pin 9 LED circuit, GND minus rail" data-label-ar="خريطة الدبابيس: الدبوس 2 الزر، والدبوس 9 دارة الـ LED، و GND سكة السالب" data-label-id="Peta pin: pin 2 tombol, pin 9 rangkaian LED, GND rel minus" id="pins24" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: أي دبوس في اللوحة نستخدمه وبماذا يتصل. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Peta pin: pin mana di papan yang dipakai dan ke mana ia terhubung. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board pin 2</td>
+<td lang="ar">دبوس اللوحة 2</td>
+<td lang="id">pin papan 2</td><td lang="en">column 3, row a (button, left side)</td>
+<td lang="ar">العمود 3، الصف a (الزر، الجانب الأيسر)</td>
+<td lang="id">kolom 3, baris a (tombol, sisi kiri)</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 5, row a (button, right side)</td>
+<td lang="ar">العمود 5، الصف a (الزر، الجانب الأيمن)</td>
+<td lang="id">kolom 5, baris a (tombol, sisi kanan)</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>3</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 9</td>
+<td lang="ar">دبوس اللوحة 9</td>
+<td lang="id">pin papan 9</td><td lang="en">column 12, row a (resistor 12c – 16c, LED long leg 16e)</td>
+<td lang="ar">العمود 12، الصف a (المقاومة 12c – 16c، الساق الطويلة للـ LED 16e)</td>
+<td lang="id">kolom 12, baris a (resistor 12c – 16c, kaki panjang LED 16e)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 17, row a (LED short leg 17e)</td>
+<td lang="ar">العمود 17، الصف a (الساق القصيرة للـ LED 17e)</td>
+<td lang="id">kolom 17, baris a (kaki pendek LED 17e)</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>5</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+</tbody></table></div>
+<div id="turn-build"></div>
+</section>
+<section class="part" id="read">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Read the button</h2>
+<h2 lang="ar">اقرأ الزر</h2>
+<h2 lang="id">Baca tombolnya</h2>
+<p class="lead" lang="en"><code>digitalRead(2)</code> gives <b>LOW</b> while the button is pressed. Use it in an <code>if</code> to switch the LED.</p>
+<p class="lead" lang="ar">تعطي <code>digitalRead(2)</code> القيمة <b>LOW</b> أثناء الضغط على الزر. استخدمها في <code>if</code> لتشغيل الـ LED.</p>
+<p class="lead" lang="id"><code>digitalRead(2)</code> memberi <b>LOW</b> saat tombol ditekan. Pakai di dalam <code>if</code> untuk menyalakan LED.</p>
+<pre data-hl="">
 // Lesson 2.4 - the button lights the LED
 const int buttonPin = 2;
 const int ledPin = 9;
@@ -194,15 +338,22 @@ void loop() {
   }
 }
 </pre>
-    <p>The LED is on <b>only while</b> you hold the button. Try it with ▶ Run and the button in the task below.</p>
-    <div id="turn-read"></div>
-  </section>
-
-  <section class="part" id="count">
-    <span class="part-num">Part 4</span>
-    <h2>Count the presses</h2>
-    <p class="lead">To count, you need the <mark>moment</mark> the button goes down, not the whole time it is held. Remember the last reading and compare: <b>last was HIGH and now it is LOW</b> = a new press.</p>
-<pre data-hl>
+<p lang="en">The LED is on <b>only while</b> you hold the button. Try it with ▶ Run and the button in the task below.</p>
+<p lang="ar">يضيء الـ LED <b>فقط أثناء</b> إبقائك الزر مضغوطاً. جرّبه بـ ▶ Run والزر في المهمة أدناه.</p>
+<p lang="id">LED menyala <b>hanya saat</b> kamu menahan tombol. Coba dengan ▶ Run dan tombol di tugas di bawah.</p>
+<div id="turn-read"></div>
+</section>
+<section class="part" id="count">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Count the presses</h2>
+<h2 lang="ar">عدّ الضغطات</h2>
+<h2 lang="id">Hitung tekanannya</h2>
+<p class="lead" lang="en">To count, you need the <mark>moment</mark> the button goes down, not the whole time it is held. Remember the last reading and compare: <b>last was HIGH and now it is LOW</b> = a new press.</p>
+<p class="lead" lang="ar">للعدّ تحتاج <mark>لحظة</mark> نزول الزر، لا كل مدة إبقائه مضغوطاً. تذكّر القراءة الأخيرة وقارن: <b>الأخيرة كانت HIGH والآن LOW</b> = ضغطة جديدة.</p>
+<p class="lead" lang="id">Untuk menghitung, kamu butuh <mark>saat</mark> tombol turun, bukan seluruh waktu ia ditahan. Ingat bacaan terakhir lalu bandingkan: <b>tadi HIGH dan sekarang LOW</b> = tekanan baru.</p>
+<pre data-hl="">
 // Lesson 2.4 - count presses
 const int buttonPin = 2;
 int presses = 0;
@@ -215,7 +366,7 @@ void setup() {
 
 void loop() {
   int now = digitalRead(buttonPin);
-  if (last == HIGH && now == LOW) {   // it just went down
+  if (last == HIGH &amp;&amp; now == LOW) {   // it just went down
     presses = presses + 1;
     Serial.print("Presses: ");
     Serial.println(presses);
@@ -223,67 +374,154 @@ void loop() {
   last = now;                         // remember for next time
 }
 </pre>
-    <div class="note warn"><strong>On a real board it may count too many</strong>One press can sometimes count 2 or 3 times. That is called <b>bouncing</b>, and Lesson 2.5 shows why and how to fix it. The checker here uses a perfect button.</div>
-    <div id="turn-count"></div>
-  </section>
-
-  <section class="part" id="tinkercad">
-    <span class="part-num">Part 5</span>
-    <h2>Build it in Tinkercad</h2>
-    <ol class="steps">
-      <li>Open your Lesson 2.1 circuit (LED + 220 Ω on pin 9).</li>
-      <li>Search <b>Pushbutton</b> and drop it <b>across the middle gap</b> of the breadboard.</li>
-      <li>Wire one left leg to <b>pin 2</b> and one right leg to the <b>−</b> rail (GND). Hover over the legs to see their names.</li>
-      <li>Paste the code and click <span class="ui">Start Simulation</span>. <b>Click and hold</b> the button with the mouse to press it.</li>
-    </ol>
-    <div class="note"><strong>Tinkercad buttons never bounce</strong>A Tinkercad button is perfect. A real button is not: see Lesson 2.5.</div>
-    <div id="turn-tinker"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: on/off switch</h2>
-    <p class="lead">Turn the push button into a light switch. Build it in Tinkercad or on your board, then check it here.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-4"></span></p>
-    <ul class="checklist" data-key="arduino-2-4">
-      <li><label><input type="checkbox"><span><span class="q">The LED is on when NOT pressed.</span><span class="fix">With INPUT_PULLUP, pressed is LOW. Check <code>== LOW</code> in your if.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED flickers by itself.</span><span class="fix">The pin is floating. Use <code>pinMode(buttonPin, INPUT_PULLUP);</code>, not INPUT.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The button does nothing.</span><span class="fix">Turn the button 90°: its legs must sit across the middle gap. The two wires must be on different sides (left and right legs).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED is always on, pressed or not.</span><span class="fix">Both wires are on the same side of the button, so it is always connected. Move one wire to the other side.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The counter counts many times while I hold the button.</span><span class="fix">Count only the change: <code>last == HIGH &amp;&amp; now == LOW</code>, and do not forget <code>last = now;</code> at the end.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">One press counts 2 or 3 times (real board).</span><span class="fix">That is bouncing. See <a href="2-5-switch-bouncing.html">Lesson 2.5</a>.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. With <code>INPUT_PULLUP</code>, what does <code>digitalRead</code> give while the button is pressed?</summary><div class="answer">LOW (0).</div></details>
-    <details><summary>2. Why do we need a pull-up?</summary><div class="answer">Without it, the pin is floating when the button is not pressed and reads random values.</div></details>
-    <details><summary>3. Why must the button sit across the middle gap?</summary><div class="answer">So its left and right sides are in different strips. Otherwise its legs are already connected by the breadboard.</div></details>
-    <details><summary>4. What is a state change?</summary><div class="answer">The moment the reading changes, for example from HIGH (not pressed) to LOW (pressed).</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>pinMode(2, INPUT_PULLUP);</code></td><td>Button input with the pull-up inside</td></tr>
-        <tr><td><code>digitalRead(2) == LOW</code></td><td>Pressed (with INPUT_PULLUP)</td></tr>
-        <tr><td>Wiring</td><td>button across the gap; one side → pin, other side → GND</td></tr>
-        <tr><td>New press</td><td><code>last == HIGH &amp;&amp; now == LOW</code>, then <code>last = now;</code></td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="2-3-dimming-with-pwm.html"><small>&larr; Previous lesson</small>2.3 Dimming with PWM</a>
-    <a class="next" href="2-5-switch-bouncing.html"><small>Next lesson &rarr;</small>2.5 Switch bouncing</a>
-  </nav>
-  <footer>Arduino · Part 2 · Lesson 2.4</footer>
+<div class="note warn" lang="en"><strong>On a real board it may count too many</strong>One press can sometimes count 2 or 3 times. That is called <b>bouncing</b>, and Lesson 2.5 shows why and how to fix it. The checker here uses a perfect button.</div>
+<div class="note warn" lang="ar"><strong>على لوحة حقيقية قد يعدّ أكثر من اللازم</strong>قد تُحسب الضغطة الواحدة 2 أو 3 مرات. يسمى هذا <b>الارتداد (bouncing)</b>، ويشرح الدرس 2.5 سببه وكيف نعالجه. المدقق هنا يستخدم زراً مثالياً.</div>
+<div class="note warn" lang="id"><strong>Di papan asli bisa terhitung terlalu banyak</strong>Satu tekanan kadang terhitung 2 atau 3 kali. Itu disebut <b>bouncing</b>, dan Pelajaran 2.5 menjelaskan sebabnya dan cara memperbaikinya. Pemeriksa di sini memakai tombol yang sempurna.</div>
+<div id="turn-count"></div>
+</section>
+<section class="part" id="tinkercad">
+<span class="part-num" lang="en">Part 5</span>
+<span class="part-num" lang="ar">الجزء 5</span>
+<span class="part-num" lang="id">Bagian 5</span>
+<h2 lang="en">Build it in Tinkercad</h2>
+<h2 lang="ar">ابنِه في Tinkercad</h2>
+<h2 lang="id">Buat di Tinkercad</h2>
+<ol class="steps">
+<li lang="en">Open your Lesson 2.1 circuit (LED + 220 Ω on pin 9).</li>
+<li lang="ar">افتح دارة الدرس 2.1 (LED + 220 Ω على الدبوس 9).</li>
+<li lang="id">Buka rangkaian Pelajaran 2.1 (LED + 220 Ω di pin 9).</li>
+<li lang="en">Search <b>Pushbutton</b> and drop it <b>across the middle gap</b> of the breadboard.</li>
+<li lang="ar">ابحث عن <b>Pushbutton</b> وأسقطه <b>عبر الفجوة الوسطى</b> للوحة التجارب.</li>
+<li lang="id">Cari <b>Pushbutton</b> dan letakkan <b>melintasi celah tengah</b> breadboard.</li>
+<li lang="en">Wire one left leg to <b>pin 2</b> and one right leg to the <b>−</b> rail (GND). Hover over the legs to see their names.</li>
+<li lang="ar">صِل رجلاً يسرى بـ <b>الدبوس 2</b> ورجلاً يمنى بسكة <b>−</b> (GND). مرّر المؤشر فوق الأرجل لترى أسماءها.</li>
+<li lang="id">Sambungkan satu kaki kiri ke <b>pin 2</b> dan satu kaki kanan ke rel <b>−</b> (GND). Arahkan kursor ke kaki untuk melihat namanya.</li>
+<li lang="en">Paste the code and click <span class="ui">Start Simulation</span>. <b>Click and hold</b> the button with the mouse to press it.</li>
+<li lang="ar">الصق الكود وانقر <span class="ui">Start Simulation</span>. <b>انقر مع الاستمرار</b> على الزر بالفأرة لضغطه.</li>
+<li lang="id">Tempel kodenya dan klik <span class="ui">Start Simulation</span>. <b>Klik dan tahan</b> tombol dengan mouse untuk menekannya.</li>
+</ol>
+<div class="note" lang="en"><strong>Tinkercad buttons never bounce</strong>A Tinkercad button is perfect. A real button is not: see Lesson 2.5.</div>
+<div class="note" lang="ar"><strong>أزرار Tinkercad لا ترتد أبداً</strong>زر Tinkercad مثالي. أما الزر الحقيقي فلا: انظر الدرس 2.5.</div>
+<div class="note" lang="id"><strong>Tombol Tinkercad tidak pernah bouncing</strong>Tombol Tinkercad itu sempurna. Tombol asli tidak: lihat Pelajaran 2.5.</div>
+<div id="turn-tinker"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: on/off switch</h2>
+<h2 lang="ar">مشروع الاختبار: مفتاح تشغيل/إيقاف</h2>
+<h2 lang="id">Proyek uji: saklar hidup/mati</h2>
+<p class="lead" lang="en">Turn the push button into a light switch. Build it in Tinkercad or on your board, then check it here.</p>
+<p class="lead" lang="ar">حوّل زر الضغط إلى مفتاح إضاءة. ابنِه في Tinkercad أو على لوحتك، ثم تحقق منه هنا.</p>
+<p class="lead" lang="id">Ubah tombol tekan menjadi saklar lampu. Buat di Tinkercad atau di papanmu, lalu periksa di sini.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-4"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-2-4"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-2-4"></span></p>
+<ul class="checklist" data-key="arduino-2-4">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED is on when NOT pressed.</span>
+<span class="q" lang="ar">يضيء الـ LED عندما لا يُضغط الزر.</span>
+<span class="q" lang="id">LED menyala saat TIDAK ditekan.</span><span class="fix" lang="en">With INPUT_PULLUP, pressed is LOW. Check <code>== LOW</code> in your if.</span>
+<span class="fix" lang="ar">مع INPUT_PULLUP يكون المضغوط LOW. تحقق من <code>== LOW</code> في if.</span>
+<span class="fix" lang="id">Dengan INPUT_PULLUP, ditekan itu LOW. Periksa <code>== LOW</code> di if-mu.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED flickers by itself.</span>
+<span class="q" lang="ar">يومض الـ LED من تلقاء نفسه.</span>
+<span class="q" lang="id">LED berkedip sendiri.</span><span class="fix" lang="en">The pin is floating. Use <code>pinMode(buttonPin, INPUT_PULLUP);</code>, not INPUT.</span>
+<span class="fix" lang="ar">الدبوس عائم. استخدم <code>pinMode(buttonPin, INPUT_PULLUP);</code> لا INPUT.</span>
+<span class="fix" lang="id">Pin-nya mengambang. Pakai <code>pinMode(buttonPin, INPUT_PULLUP);</code>, bukan INPUT.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The button does nothing.</span>
+<span class="q" lang="ar">الزر لا يفعل شيئاً.</span>
+<span class="q" lang="id">Tombol tidak melakukan apa pun.</span><span class="fix" lang="en">Turn the button 90°: its legs must sit across the middle gap. The two wires must be on different sides (left and right legs).</span>
+<span class="fix" lang="ar">دوّر الزر 90°: يجب أن تقع أرجله عبر الفجوة الوسطى. ويجب أن يكون السلكان على جانبين مختلفين (الأرجل اليسرى واليمنى).</span>
+<span class="fix" lang="id">Putar tombol 90°: kakinya harus melintasi celah tengah. Kedua kabel harus di sisi berbeda (kaki kiri dan kanan).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED is always on, pressed or not.</span>
+<span class="q" lang="ar">الـ LED مضاء دائماً، سواء ضُغط الزر أم لا.</span>
+<span class="q" lang="id">LED selalu menyala, ditekan atau tidak.</span><span class="fix" lang="en">Both wires are on the same side of the button, so it is always connected. Move one wire to the other side.</span>
+<span class="fix" lang="ar">السلكان على الجانب نفسه من الزر، فهو موصول دائماً. انقل سلكاً إلى الجانب الآخر.</span>
+<span class="fix" lang="id">Kedua kabel di sisi yang sama pada tombol, jadi selalu terhubung. Pindahkan satu kabel ke sisi lain.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The counter counts many times while I hold the button.</span>
+<span class="q" lang="ar">يعدّ العداد مرات كثيرة وأنا أُبقي الزر مضغوطاً.</span>
+<span class="q" lang="id">Penghitung menghitung berkali-kali saat aku menahan tombol.</span><span class="fix" lang="en">Count only the change: <code>last == HIGH &amp;&amp; now == LOW</code>, and do not forget <code>last = now;</code> at the end.</span>
+<span class="fix" lang="ar">عدّ التغيّر فقط: <code>last == HIGH &amp;&amp; now == LOW</code>، ولا تنسَ <code>last = now;</code> في النهاية.</span>
+<span class="fix" lang="id">Hitung perubahannya saja: <code>last == HIGH &amp;&amp; now == LOW</code>, dan jangan lupa <code>last = now;</code> di akhir.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">One press counts 2 or 3 times (real board).</span>
+<span class="q" lang="ar">تُحسب الضغطة الواحدة 2 أو 3 مرات (لوحة حقيقية).</span>
+<span class="q" lang="id">Satu tekanan terhitung 2 atau 3 kali (papan asli).</span><span class="fix" lang="en">That is bouncing. See <a href="2-5-switch-bouncing.html">Lesson 2.5</a>.</span>
+<span class="fix" lang="ar">هذا هو الارتداد (bouncing). انظر <a href="2-5-switch-bouncing.html">الدرس 2.5</a>.</span>
+<span class="fix" lang="id">Itu bouncing. Lihat <a href="2-5-switch-bouncing.html">Pelajaran 2.5</a>.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. With <code>INPUT_PULLUP</code>, what does <code>digitalRead</code> give while the button is pressed?</summary>
+<summary lang="ar">1. مع <code>INPUT_PULLUP</code>، ماذا تعطي <code>digitalRead</code> أثناء الضغط على الزر؟</summary>
+<summary lang="id">1. Dengan <code>INPUT_PULLUP</code>, apa yang diberikan <code>digitalRead</code> saat tombol ditekan?</summary><div class="answer" lang="en">LOW (0).</div>
+<div class="answer" lang="ar">LOW (0).</div>
+<div class="answer" lang="id">LOW (0).</div></details>
+<details><summary lang="en">2. Why do we need a pull-up?</summary>
+<summary lang="ar">2. لماذا نحتاج مقاومة رفع؟</summary>
+<summary lang="id">2. Mengapa kita butuh pull-up?</summary><div class="answer" lang="en">Without it, the pin is floating when the button is not pressed and reads random values.</div>
+<div class="answer" lang="ar">بدونها يكون الدبوس عائماً عندما لا يُضغط الزر ويقرأ قيماً عشوائية.</div>
+<div class="answer" lang="id">Tanpanya pin mengambang saat tombol tidak ditekan dan membaca nilai acak.</div></details>
+<details><summary lang="en">3. Why must the button sit across the middle gap?</summary>
+<summary lang="ar">3. لماذا يجب أن يقع الزر عبر الفجوة الوسطى؟</summary>
+<summary lang="id">3. Mengapa tombol harus melintasi celah tengah?</summary><div class="answer" lang="en">So its left and right sides are in different strips. Otherwise its legs are already connected by the breadboard.</div>
+<div class="answer" lang="ar">ليكون جانباه الأيسر والأيمن في شريحتين مختلفتين. وإلا فأرجله موصولة أصلاً بلوحة التجارب.</div>
+<div class="answer" lang="id">Agar sisi kiri dan kanannya ada di jalur berbeda. Kalau tidak, kakinya sudah terhubung oleh breadboard.</div></details>
+<details><summary lang="en">4. What is a state change?</summary>
+<summary lang="ar">4. ما تغيّر الحالة؟</summary>
+<summary lang="id">4. Apa itu perubahan keadaan?</summary><div class="answer" lang="en">The moment the reading changes, for example from HIGH (not pressed) to LOW (pressed).</div>
+<div class="answer" lang="ar">اللحظة التي تتغير فيها القراءة، مثلاً من HIGH (غير مضغوط) إلى LOW (مضغوط).</div>
+<div class="answer" lang="id">Saat bacaan berubah, misalnya dari HIGH (tidak ditekan) ke LOW (ditekan).</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>pinMode(2, INPUT_PULLUP);</code></td><td lang="en">Button input with the pull-up inside</td>
+<td lang="ar">دخل الزر مع مقاومة الرفع الداخلية</td>
+<td lang="id">Input tombol dengan pull-up di dalam</td></tr>
+<tr><td><code>digitalRead(2) == LOW</code></td><td lang="en">Pressed (with INPUT_PULLUP)</td>
+<td lang="ar">مضغوط (مع INPUT_PULLUP)</td>
+<td lang="id">Ditekan (dengan INPUT_PULLUP)</td></tr>
+<tr><td lang="en">Wiring</td>
+<td lang="ar">التوصيل</td>
+<td lang="id">Pengkabelan</td><td lang="en">button across the gap; one side → pin, other side → GND</td>
+<td lang="ar">الزر عبر الفجوة؛ جانب ← الدبوس، والجانب الآخر ← GND</td>
+<td lang="id">tombol melintasi celah; satu sisi → pin, sisi lain → GND</td></tr>
+<tr><td lang="en">New press</td>
+<td lang="ar">ضغطة جديدة</td>
+<td lang="id">Tekanan baru</td><td lang="en"><code>last == HIGH &amp;&amp; now == LOW</code>, then <code>last = now;</code></td>
+<td lang="ar"><code>last == HIGH &amp;&amp; now == LOW</code>، ثم <code>last = now;</code></td>
+<td lang="id"><code>last == HIGH &amp;&amp; now == LOW</code>, lalu <code>last = now;</code></td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="2-3-dimming-with-pwm.html" lang="en"><small>← Previous lesson</small>2.3 Dimming with PWM</a>
+<a href="2-3-dimming-with-pwm.html" lang="ar"><small>→ الدرس السابق</small>2.3 التعتيم بواسطة PWM</a>
+<a href="2-3-dimming-with-pwm.html" lang="id"><small>← Pelajaran sebelumnya</small>2.3 Meredupkan dengan PWM</a>
+<a class="next" href="2-5-switch-bouncing.html" lang="en"><small>Next lesson →</small>2.5 Switch bouncing</a>
+<a class="next" href="2-5-switch-bouncing.html" lang="ar"><small>الدرس التالي ←</small>2.5 ارتداد المفتاح</a>
+<a class="next" href="2-5-switch-bouncing.html" lang="id"><small>Pelajaran berikutnya →</small>2.5 Pantulan saklar</a>
+</nav>
+<footer lang="en">Arduino · Part 2 · Lesson 2.4</footer>
+<footer lang="ar">Arduino · الجزء 2 · الدرس 2.4</footer>
+<footer lang="id">Arduino · Bagian 2 · Pelajaran 2.4</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -296,7 +534,7 @@ Circuit.wiring(document.getElementById("wiring24"), {
            { from: "D9", to: "12a", color: "#D9621E", lane: 1, n: 3 }, { from: "17a", to: "T-17", color: "#1B2A41", n: 4 },
            { from: "GND", to: "T-28", color: "#1B2A41", lane: 2, n: 5 } ]
 });
-Circuit.pinmap(document.getElementById("pins24"), { y: 96, pins: [ { pin: "GND", text: "− rail (button + LED)", color: "#1B2A41" }, { pin: "D9", text: "R1 220 Ω → LED", color: "#D9621E" }, { pin: "D2", text: "button S1 (INPUT_PULLUP)", color: "#2563C9" } ] });
+Circuit.pinmap(document.getElementById("pins24"), { y: 96, pins: [ { pin: "GND", text: I18N.t({"en":"− rail (button + LED)","ar":"سكة − (الزر + LED)","id":"rel − (tombol + LED)"}), color: "#1B2A41" }, { pin: "D9", text: "R1 220 Ω → LED", color: "#D9621E" }, { pin: "D2", text: I18N.t({"en":"button S1 (INPUT_PULLUP)","ar":"الزر S1 (INPUT_PULLUP)","id":"tombol S1 (INPUT_PULLUP)"}), color: "#2563C9" } ] });
 </script>
 <script>
 (function () {
@@ -310,9 +548,9 @@ Circuit.pinmap(document.getElementById("pins24"), { y: 96, pins: [ { pin: "GND",
     document.getElementById("puRes").style.opacity = mode === "INPUT_PULLUP" ? 1 : 0.15;
     document.getElementById("puLever").setAttribute("y2", pressed ? 110 : 88);
     var v, why;
-    if (pressed) { v = "LOW (0)"; why = "The button joins pin 2 to GND."; }
-    else if (mode === "INPUT_PULLUP") { v = "HIGH (1)"; why = "The pull-up resistor keeps pin 2 at 5 V."; }
-    else { v = Math.random() < 0.5 ? "HIGH (1)" : "LOW (0)"; why = "Floating! Pin 2 is connected to nothing, so it reads random values."; }
+    if (pressed) { v = "LOW (0)"; why = I18N.t({"en":"The button joins pin 2 to GND.","ar":"يوصل الزر الدبوس 2 بـ GND.","id":"Tombol menghubungkan pin 2 ke GND."}); }
+    else if (mode === "INPUT_PULLUP") { v = "HIGH (1)"; why = I18N.t({"en":"The pull-up resistor keeps pin 2 at 5 V.","ar":"مقاومة الرفع تُبقي الدبوس 2 عند 5 V.","id":"Resistor pull-up menjaga pin 2 di 5 V."}); }
+    else { v = Math.random() < 0.5 ? "HIGH (1)" : "LOW (0)"; why = I18N.t({"en":"Floating! Pin 2 is connected to nothing, so it reads random values.","ar":"عائم! الدبوس 2 غير موصول بأي شيء، فيقرأ قيماً عشوائية.","id":"Mengambang! Pin 2 tidak terhubung ke apa pun, jadi membaca nilai acak."}); }
     read.textContent = "digitalRead(2) → " + v + "\n" + why;
   }
   function tick() { if (!pressed && mode === "INPUT") show(); }
@@ -339,7 +577,7 @@ Circuit.pinmap(document.getElementById("pins24"), { y: 96, pins: [ { pin: "GND",
 (function () {
   "use strict";
   var h = TaskKit.h;
-  var PARTS = [{ type: "button", pin: 2, label: "button" }, { type: "led", pin: 9, color: "#E2412E", label: "red LED" }];
+  var PARTS = [{ type: "button", pin: 2, label: "button" }, { type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"red LED","ar":"LED أحمر","id":"LED merah"}) }];
   /* presses: [start, duration] in ms */
   function presses(list) { return list.map(function (p) { return { pin: 2, at: p[0], dur: p[1] }; }); }
   var P3 = presses([[500, 400], [1500, 300], [2500, 800]]);
@@ -347,97 +585,97 @@ Circuit.pinmap(document.getElementById("pins24"), { y: 96, pins: [ { pin: "GND",
 
   TaskKit.mount(document.getElementById("turn-pullup"), {
     id: "arduino-2-4-turn-print", kind: "turn",
-    title: "Print the button",
-    html: "<p>Print what the button pin reads, every 100 ms: <code>1</code> when not pressed and <code>0</code> when pressed. Use <code>INPUT_PULLUP</code>. Press ▶ Run and hold the button to see the 0s.</p>",
+    title: I18N.t({"en":"Print the button","ar":"اطبع حالة الزر","id":"Cetak keadaan tombol"}),
+    html: I18N.t({"en":"<p>Print what the button pin reads, every 100 ms: <code>1</code> when not pressed and <code>0</code> when pressed. Use <code>INPUT_PULLUP</code>. Press ▶ Run and hold the button to see the 0s.</p>","ar":"<p>اطبع ما يقرأه دبوس الزر كل 100 ms: <code>1</code> عندما لا يُضغط و<code>0</code> عندما يُضغط. استخدم <code>INPUT_PULLUP</code>. اضغط ▶ Run وأبقِ الزر مضغوطاً لترى الأصفار.</p>","id":"<p>Cetak apa yang dibaca pin tombol setiap 100 ms: <code>1</code> saat tidak ditekan dan <code>0</code> saat ditekan. Pakai <code>INPUT_PULLUP</code>. Tekan ▶ Run dan tahan tombol untuk melihat angka 0.</p>"}),
     parts: [{ type: "button", pin: 2, label: "button" }],
-    example: "1\n1\n1\n0\n0\n1\n1\n...", exampleTitle: "Your output should look like this (0 while you hold the button):", exampleNote: "The checker presses the button from 300 ms to 700 ms.",
+    example: "1\n1\n1\n0\n0\n1\n1\n...", exampleTitle: I18N.t({"en":"Your output should look like this (0 while you hold the button):","ar":"يجب أن يبدو خرجك هكذا (0 أثناء إبقاء الزر مضغوطاً):","id":"Keluaranmu harus tampak seperti ini (0 saat kamu menahan tombol):"}), exampleNote: I18N.t({"en":"The checker presses the button from 300 ms to 700 ms.","ar":"يضغط المدقق الزر من 300 ms إلى 700 ms.","id":"Pemeriksa menekan tombol dari 300 ms sampai 700 ms."}),
     starter: "void setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 12, presses: presses([[300, 400]]), untilMs: 1100 },
-    hints: ["In setup: pinMode(2, INPUT_PULLUP);", "In loop: Serial.println(digitalRead(2)); delay(100);"],
+    hints: [I18N.t({"en":"In setup: pinMode(2, INPUT_PULLUP);","ar":"في setup: pinMode(2, INPUT_PULLUP);","id":"Di setup: pinMode(2, INPUT_PULLUP);"}), I18N.t({"en":"In loop: Serial.println(digitalRead(2)); delay(100);","ar":"في loop: Serial.println(digitalRead(2)); delay(100);","id":"Di loop: Serial.println(digitalRead(2)); delay(100);"})],
     checks: [
-      { label: "Uses <code>INPUT_PULLUP</code> on pin 2", test: pullup },
-      { label: "Prints 1 when not pressed and 0 when pressed", test: function (r) { var l = r.lines.map(function (x) { return x.trim(); }); return l.length >= 8 && l[0] === "1" && l.indexOf("0") > 0 && l.lastIndexOf("1") > l.indexOf("0") || "Your output: " + l.slice(0, 10).join(" "); } },
-      { label: "One reading every 100 ms", test: function (r) { return r.lines.length >= 9 && r.lines.length <= 13 || "There are " + r.lines.length + " readings in 1.1 seconds. Use delay(100)."; } }
+      { label: I18N.t({"en":"Uses <code>INPUT_PULLUP</code> on pin 2","ar":"يستخدم <code>INPUT_PULLUP</code> على الدبوس 2","id":"Memakai <code>INPUT_PULLUP</code> di pin 2"}), test: pullup },
+      { label: I18N.t({"en":"Prints 1 when not pressed and 0 when pressed","ar":"يطبع 1 عند عدم الضغط و0 عند الضغط","id":"Mencetak 1 saat tidak ditekan dan 0 saat ditekan"}), test: function (r) { var l = r.lines.map(function (x) { return x.trim(); }); return l.length >= 8 && l[0] === "1" && l.indexOf("0") > 0 && l.lastIndexOf("1") > l.indexOf("0") || I18N.f({en:"Your output: {l}",ar:"خرجك: {l}",id:"Keluaranmu: {l}"},{l:l.slice(0, 10).join(" ")}); } },
+      { label: I18N.t({"en":"One reading every 100 ms","ar":"قراءة واحدة كل 100 ms","id":"Satu bacaan setiap 100 ms"}), test: function (r) { return r.lines.length >= 9 && r.lines.length <= 13 || I18N.f({en:"There are {n} readings in 1.1 seconds. Use delay(100).",ar:"هناك {n} قراءة في 1.1 ثانية. استخدم delay(100).",id:"Ada {n} bacaan dalam 1,1 detik. Pakai delay(100)."},{n:r.lines.length}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-build"), {
     id: "arduino-2-4-turn-wire", kind: "turn",
-    title: "Test your wiring",
-    html: "<p>A quick test for the circuit you built: while the button is pressed, the LED is <b>off</b>; when it is not pressed, the LED is <b>on</b>. (The opposite of the usual way.)</p>",
+    title: I18N.t({"en":"Test your wiring","ar":"اختبر توصيلك","id":"Uji pengkabelanmu"}),
+    html: I18N.t({"en":"<p>A quick test for the circuit you built: while the button is pressed, the LED is <b>off</b>; when it is not pressed, the LED is <b>on</b>. (The opposite of the usual way.)</p>","ar":"<p>اختبار سريع للدارة التي بنيتها: أثناء الضغط على الزر يكون الـ LED <b>مطفأ</b>، وعندما لا يُضغط يكون <b>مضاء</b>. (عكس المعتاد.)</p>","id":"<p>Tes cepat untuk rangkaian yang kamu buat: saat tombol ditekan, LED <b>mati</b>; saat tidak ditekan, LED <b>menyala</b>. (Kebalikan dari biasanya.)</p>"}),
     parts: PARTS,
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the LED is on, and goes off while you hold the button.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the LED is on, and goes off while you hold the button.","ar":"النتيجة: الـ LED مضاء، وينطفئ أثناء إبقاء الزر مضغوطاً.","id":"Hasil: LED menyala, dan mati saat kamu menahan tombol."}),
     starter: "void setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 10, presses: P3, untilMs: 3600 },
-    hints: ["The button gives HIGH when not pressed. What if you write that value straight to the LED?", "digitalWrite(9, digitalRead(2));"],
+    hints: [I18N.t({"en":"The button gives HIGH when not pressed. What if you write that value straight to the LED?","ar":"يعطي الزر HIGH عندما لا يُضغط. ماذا لو كتبت هذه القيمة مباشرة إلى الـ LED؟","id":"Tombol memberi HIGH saat tidak ditekan. Bagaimana kalau nilai itu langsung ditulis ke LED?"}), I18N.t({"en":"digitalWrite(9, digitalRead(2));","ar":"digitalWrite(9, digitalRead(2));","id":"digitalWrite(9, digitalRead(2));"})],
     checks: [
-      { label: "LED on when not pressed", test: function (r) { return r.levelAt(9, 300) > 0 && r.levelAt(9, 1200) > 0 && r.levelAt(9, 3500) > 0 || "The LED must be on when nobody presses."; } },
-      { label: "LED off while pressed", test: function (r) { return r.levelAt(9, 700) === 0 && r.levelAt(9, 1700) === 0 && r.levelAt(9, 3000) === 0 || "The LED must be off while the button is held."; } },
-      { label: "Pin 2 is INPUT_PULLUP, pin 9 is OUTPUT", test: function (r) { return r.modes[2] === 2 && r.modes[9] === 1; } }
+      { label: I18N.t({"en":"LED on when not pressed","ar":"الـ LED مضاء عند عدم الضغط","id":"LED menyala saat tidak ditekan"}), test: function (r) { return r.levelAt(9, 300) > 0 && r.levelAt(9, 1200) > 0 && r.levelAt(9, 3500) > 0 || I18N.t({"en":"The LED must be on when nobody presses.","ar":"يجب أن يكون الـ LED مضاء عندما لا يضغط أحد.","id":"LED harus menyala saat tidak ada yang menekan."}); } },
+      { label: I18N.t({"en":"LED off while pressed","ar":"الـ LED مطفأ أثناء الضغط","id":"LED mati saat ditekan"}), test: function (r) { return r.levelAt(9, 700) === 0 && r.levelAt(9, 1700) === 0 && r.levelAt(9, 3000) === 0 || I18N.t({"en":"The LED must be off while the button is held.","ar":"يجب أن يكون الـ LED مطفأ أثناء إبقاء الزر مضغوطاً.","id":"LED harus mati saat tombol ditahan."}); } },
+      { label: I18N.t({"en":"Pin 2 is INPUT_PULLUP, pin 9 is OUTPUT","ar":"الدبوس 2 هو INPUT_PULLUP، والدبوس 9 هو OUTPUT","id":"Pin 2 adalah INPUT_PULLUP, pin 9 adalah OUTPUT"}), test: function (r) { return r.modes[2] === 2 && r.modes[9] === 1; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-read"), {
     id: "arduino-2-4-turn-light", kind: "turn",
-    title: "Hold to light, and say it",
-    html: "<p>Light the LED while the button is held. Also print <code>Pressed</code> or <code>Released</code> every 200 ms.</p>",
+    title: I18N.t({"en":"Hold to light, and say it","ar":"اضغط للإضاءة، وقلها","id":"Tahan untuk menyalakan, dan ucapkan"}),
+    html: I18N.t({"en":"<p>Light the LED while the button is held. Also print <code>Pressed</code> or <code>Released</code> every 200 ms.</p>","ar":"<p>أضئ الـ LED أثناء إبقاء الزر مضغوطاً. واطبع أيضاً <code>Pressed</code> أو <code>Released</code> كل 200 ms.</p>","id":"<p>Nyalakan LED selama tombol ditahan. Cetak juga <code>Pressed</code> atau <code>Released</code> setiap 200 ms.</p>"}),
     parts: PARTS,
-    example: "Released\nReleased\nPressed\nPressed\nReleased\n...", exampleTitle: "Your output should look like this:", exampleNote: "The checker holds the button 3 times.",
+    example: "Released\nReleased\nPressed\nPressed\nReleased\n...", exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن يبدو خرجك هكذا:","id":"Keluaranmu harus tampak seperti ini:"}), exampleNote: I18N.t({"en":"The checker holds the button 3 times.","ar":"يضغط المدقق الزر 3 مرات.","id":"Pemeriksa menahan tombol 3 kali."}),
     starter: "const int buttonPin = 2;\nconst int ledPin = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(buttonPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 20, presses: P3, untilMs: 3600 },
-    hints: ["if (digitalRead(buttonPin) == LOW) { LED on and print Pressed } else { LED off and print Released }", "Then delay(200); at the end of loop()."],
+    hints: [I18N.t({"en":"if (digitalRead(buttonPin) == LOW) { LED on and print Pressed } else { LED off and print Released }","ar":"if (digitalRead(buttonPin) == LOW) { LED on and print Pressed } else { LED off and print Released }","id":"if (digitalRead(buttonPin) == LOW) { LED nyala dan cetak Pressed } else { LED mati dan cetak Released }"}), I18N.t({"en":"Then delay(200); at the end of loop().","ar":"ثم delay(200); في نهاية loop().","id":"Lalu delay(200); di akhir loop()."})],
     checks: [
-      { label: "LED on while pressed, off when released", test: function (r) { return r.levelAt(9, 800) > 0 && r.levelAt(9, 1300) === 0 && r.levelAt(9, 3200) > 0 && r.levelAt(9, 3550) === 0 || "Check your if: pressed is LOW."; } },
-      { label: "Prints <code>Pressed</code> and <code>Released</code>", test: function (r) { var l = r.lines.map(function (x) { return x.trim(); }); return l[0] === "Released" && l.indexOf("Pressed") > 0 && l.every(function (x) { return x === "Pressed" || x === "Released"; }) || "Print only Pressed or Released."; } },
-      { label: "About one line every 200 ms", test: function (r) { return r.lines.length >= 15 && r.lines.length <= 20 || "There are " + r.lines.length + " lines in 3.6 s. Use delay(200)."; } }
+      { label: I18N.t({"en":"LED on while pressed, off when released","ar":"الـ LED مضاء أثناء الضغط، ومطفأ عند الترك","id":"LED menyala saat ditekan, mati saat dilepas"}), test: function (r) { return r.levelAt(9, 800) > 0 && r.levelAt(9, 1300) === 0 && r.levelAt(9, 3200) > 0 && r.levelAt(9, 3550) === 0 || I18N.t({"en":"Check your if: pressed is LOW.","ar":"تحقق من if: المضغوط هو LOW.","id":"Periksa if-mu: ditekan itu LOW."}); } },
+      { label: I18N.t({"en":"Prints <code>Pressed</code> and <code>Released</code>","ar":"يطبع <code>Pressed</code> و<code>Released</code>","id":"Mencetak <code>Pressed</code> dan <code>Released</code>"}), test: function (r) { var l = r.lines.map(function (x) { return x.trim(); }); return l[0] === "Released" && l.indexOf("Pressed") > 0 && l.every(function (x) { return x === "Pressed" || x === "Released"; }) || I18N.t({"en":"Print only Pressed or Released.","ar":"اطبع Pressed أو Released فقط.","id":"Cetak hanya Pressed atau Released."}); } },
+      { label: I18N.t({"en":"About one line every 200 ms","ar":"سطر واحد تقريباً كل 200 ms","id":"Kira-kira satu baris setiap 200 ms"}), test: function (r) { return r.lines.length >= 15 && r.lines.length <= 20 || I18N.f({en:"There are {n} lines in 3.6 s. Use delay(200).",ar:"هناك {n} سطراً في 3.6 ث. استخدم delay(200).",id:"Ada {n} baris dalam 3,6 d. Pakai delay(200)."},{n:r.lines.length}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-count"), {
     id: "arduino-2-4-turn-count", kind: "turn",
-    title: "Count to five",
-    html: "<p>Count the presses like in Part 4. After the <b>5th</b> press, also print <code>Five!</code> and switch the LED on.</p>",
+    title: I18N.t({"en":"Count to five","ar":"عدّ حتى خمسة","id":"Hitung sampai lima"}),
+    html: I18N.t({"en":"<p>Count the presses like in Part 4. After the <b>5th</b> press, also print <code>Five!</code> and switch the LED on.</p>","ar":"<p>عدّ الضغطات كما في الجزء 4. بعد الضغطة <b>الخامسة</b> اطبع أيضاً <code>Five!</code> وأضئ الـ LED.</p>","id":"<p>Hitung tekanan seperti di Bagian 4. Setelah tekanan <b>ke-5</b>, cetak juga <code>Five!</code> dan nyalakan LED.</p>"}),
     parts: PARTS,
-    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nFive!", exampleTitle: "With 5 presses, the Serial Monitor shows exactly this:",
+    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nFive!", exampleTitle: I18N.t({"en":"With 5 presses, the Serial Monitor shows exactly this:","ar":"مع 5 ضغطات، يعرض Serial Monitor هذا بالضبط:","id":"Dengan 5 tekanan, Serial Monitor menampilkan persis ini:"}),
     starter: "const int buttonPin = 2;\nconst int ledPin = 9;\nint presses = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(buttonPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 10, presses: presses([[200, 150], [600, 150], [1000, 400], [1700, 150], [2100, 150]]), untilMs: 2600 },
-    hints: ["Copy the loop() from Part 4.", "Inside the if, after printing: if (presses == 5) { Serial.println(\"Five!\"); digitalWrite(ledPin, HIGH); }"],
+    hints: [I18N.t({"en":"Copy the loop() from Part 4.","ar":"انسخ loop() من الجزء 4.","id":"Salin loop() dari Bagian 4."}), I18N.t({"en":"Inside the if, after printing: if (presses == 5) { Serial.println(\"Five!\"); digitalWrite(ledPin, HIGH); }","ar":"داخل if، بعد الطباعة: if (presses == 5) { Serial.println(\"Five!\"); digitalWrite(ledPin, HIGH); }","id":"Di dalam if, setelah mencetak: if (presses == 5) { Serial.println(\"Five!\"); digitalWrite(ledPin, HIGH); }"})],
     checks: [
-      { label: "Counts each press once (1 to 5)", test: function (r) { var l = r.lines.filter(function (x) { return /Presses/.test(x); }).map(function (x) { return x.trim(); }); return l.join(",") === "Presses: 1,Presses: 2,Presses: 3,Presses: 4,Presses: 5" || "Got " + l.length + " counts: " + l.slice(0, 7).join(", "); } },
-      { label: "Prints <code>Five!</code> after the 5th press", test: h.outIs("Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nFive!") },
-      { label: "The LED goes on only after the 5th press", test: function (r) { return r.levelAt(9, 2000) === 0 && r.levelAt(9, 2500) > 0 || "The LED must switch on at the 5th press."; } }
+      { label: I18N.t({"en":"Counts each press once (1 to 5)","ar":"يعدّ كل ضغطة مرة واحدة (1 إلى 5)","id":"Menghitung tiap tekanan sekali (1 sampai 5)"}), test: function (r) { var l = r.lines.filter(function (x) { return /Presses/.test(x); }).map(function (x) { return x.trim(); }); return l.join(",") === "Presses: 1,Presses: 2,Presses: 3,Presses: 4,Presses: 5" || I18N.f({en:"Got {n} counts: {l}",ar:"حصلت على {n} عدّات: {l}",id:"Dapat {n} hitungan: {l}"},{n:l.length,l:l.slice(0, 7).join(", ")}); } },
+      { label: I18N.t({"en":"Prints <code>Five!</code> after the 5th press","ar":"يطبع <code>Five!</code> بعد الضغطة الخامسة","id":"Mencetak <code>Five!</code> setelah tekanan ke-5"}), test: h.outIs("Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nFive!") },
+      { label: I18N.t({"en":"The LED goes on only after the 5th press","ar":"يضيء الـ LED بعد الضغطة الخامسة فقط","id":"LED menyala hanya setelah tekanan ke-5"}), test: function (r) { return r.levelAt(9, 2000) === 0 && r.levelAt(9, 2500) > 0 || I18N.t({"en":"The LED must switch on at the 5th press.","ar":"يجب أن يضيء الـ LED عند الضغطة الخامسة.","id":"LED harus menyala pada tekanan ke-5."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-tinker"), {
     id: "arduino-2-4-turn-dim", kind: "turn",
-    title: "Brighter with every press",
-    html: "<p>Each press makes the LED brighter: 0 → 64 → 128 → 192 → 255. After 255 the next press starts again at 0. Use <code>analogWrite</code> (pin 9 is a ~ pin) and print the level.</p>",
+    title: I18N.t({"en":"Brighter with every press","ar":"أسطع مع كل ضغطة","id":"Makin terang tiap tekanan"}),
+    html: I18N.t({"en":"<p>Each press makes the LED brighter: 0 → 64 → 128 → 192 → 255. After 255 the next press starts again at 0. Use <code>analogWrite</code> (pin 9 is a ~ pin) and print the level.</p>","ar":"<p>كل ضغطة تجعل الـ LED أسطع: 0 → 64 → 128 → 192 → 255. بعد 255 تبدأ الضغطة التالية من 0 من جديد. استخدم <code>analogWrite</code> (الدبوس 9 دبوس ~) واطبع المستوى.</p>","id":"<p>Setiap tekanan membuat LED lebih terang: 0 → 64 → 128 → 192 → 255. Setelah 255, tekanan berikutnya mulai lagi dari 0. Pakai <code>analogWrite</code> (pin 9 adalah pin ~) dan cetak levelnya.</p>"}),
     parts: PARTS,
-    example: "64\n128\n192\n255\n0\n64", exampleTitle: "With 6 presses, the Serial Monitor shows exactly this:",
+    example: "64\n128\n192\n255\n0\n64", exampleTitle: I18N.t({"en":"With 6 presses, the Serial Monitor shows exactly this:","ar":"مع 6 ضغطات، يعرض Serial Monitor هذا بالضبط:","id":"Dengan 6 tekanan, Serial Monitor menampilkan persis ini:"}),
     starter: "const int buttonPin = 2;\nconst int ledPin = 9;\nint level = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(buttonPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 10, presses: presses([[200, 150], [600, 150], [1000, 150], [1400, 150], [1800, 150], [2200, 150]]), untilMs: 2700 },
-    hints: ["Detect a new press like in Part 4.", "level = level + 64; if (level > 255) level = ... Careful: 4 × 64 = 256, so use 255 for the top.", "One way: if (level == 255) { level = 0; } else if (level == 192) { level = 255; } else { level = level + 64; }"],
+    hints: [I18N.t({"en":"Detect a new press like in Part 4.","ar":"اكتشف الضغطة الجديدة كما في الجزء 4.","id":"Deteksi tekanan baru seperti di Bagian 4."}), I18N.t({"en":"level = level + 64; if (level > 255) level = ... Careful: 4 × 64 = 256, so use 255 for the top.","ar":"level = level + 64; if (level > 255) level = ... انتبه: 4 × 64 = 256، فاستخدم 255 للقمة.","id":"level = level + 64; if (level > 255) level = ... Hati-hati: 4 × 64 = 256, jadi pakai 255 untuk puncaknya."}), I18N.t({"en":"One way: if (level == 255) { level = 0; } else if (level == 192) { level = 255; } else { level = level + 64; }","ar":"طريقة واحدة: if (level == 255) { level = 0; } else if (level == 192) { level = 255; } else { level = level + 64; }","id":"Satu cara: if (level == 255) { level = 0; } else if (level == 192) { level = 255; } else { level = level + 64; }"})],
     checks: [
-      { label: "Prints 64, 128, 192, 255, 0, 64", test: h.outIs("64\n128\n192\n255\n0\n64") },
-      { label: "The LED brightness follows the levels", test: function (r) { return r.levelAt(9, 500) === 64 && r.levelAt(9, 1700) === 255 && r.levelAt(9, 2100) === 0 && r.levelAt(9, 2600) === 64 || "Use analogWrite(ledPin, level); after each change."; } }
+      { label: I18N.t({"en":"Prints 64, 128, 192, 255, 0, 64","ar":"يطبع 64، 128، 192، 255، 0، 64","id":"Mencetak 64, 128, 192, 255, 0, 64"}), test: h.outIs("64\n128\n192\n255\n0\n64") },
+      { label: I18N.t({"en":"The LED brightness follows the levels","ar":"سطوع الـ LED يتبع المستويات","id":"Kecerahan LED mengikuti level"}), test: function (r) { return r.levelAt(9, 500) === 64 && r.levelAt(9, 1700) === 255 && r.levelAt(9, 2100) === 0 && r.levelAt(9, 2600) === 64 || I18N.t({"en":"Use analogWrite(ledPin, level); after each change.","ar":"استخدم analogWrite(ledPin, level); بعد كل تغيير.","id":"Pakai analogWrite(ledPin, level); setelah setiap perubahan."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-2-4-test", kind: "project",
-    title: "On/off switch",
-    html: "<p>Make the button work like a light switch: the first press switches the LED <b>on</b>, the next press switches it <b>off</b>, and so on. Holding the button longer must not change anything. Print <code>ON</code> or <code>OFF</code> at every press.</p>",
+    title: I18N.t({"en":"On/off switch","ar":"مفتاح تشغيل/إيقاف","id":"Saklar hidup/mati"}),
+    html: I18N.t({"en":"<p>Make the button work like a light switch: the first press switches the LED <b>on</b>, the next press switches it <b>off</b>, and so on. Holding the button longer must not change anything. Print <code>ON</code> or <code>OFF</code> at every press.</p>","ar":"<p>اجعل الزر يعمل كمفتاح إضاءة: الضغطة الأولى <b>تشغّل</b> الـ LED، والتالية <b>تطفئه</b>، وهكذا. إبقاء الزر مضغوطاً مدة أطول يجب ألا يغيّر شيئاً. اطبع <code>ON</code> أو <code>OFF</code> عند كل ضغطة.</p>","id":"<p>Buat tombol bekerja seperti saklar lampu: tekanan pertama <b>menyalakan</b> LED, tekanan berikutnya <b>mematikannya</b>, dan seterusnya. Menahan tombol lebih lama tidak boleh mengubah apa pun. Cetak <code>ON</code> atau <code>OFF</code> di setiap tekanan.</p>"}),
     parts: PARTS,
-    example: "ON\nOFF\nON", exampleTitle: "With 3 presses, the Serial Monitor shows exactly this:", exampleNote: "The second press is a long one (1 second): it still counts as one press.",
+    example: "ON\nOFF\nON", exampleTitle: I18N.t({"en":"With 3 presses, the Serial Monitor shows exactly this:","ar":"مع 3 ضغطات، يعرض Serial Monitor هذا بالضبط:","id":"Dengan 3 tekanan, Serial Monitor menampilkan persis ini:"}), exampleNote: I18N.t({"en":"The second press is a long one (1 second): it still counts as one press.","ar":"الضغطة الثانية طويلة (ثانية واحدة): وتبقى تُحسب ضغطة واحدة.","id":"Tekanan kedua panjang (1 detik): tetap dihitung satu tekanan."}),
     starter: "// On/off switch\nconst int buttonPin = 2;\nconst int ledPin = 9;\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 10, presses: presses([[300, 200], [900, 1000], [2400, 200]]), untilMs: 3000 },
-    hints: ["You need two boxes at the top: int last = HIGH; and bool ledOn = false; (or int ledOn = 0;)", "Detect a new press: if (last == HIGH && now == LOW) { ... } and at the end last = now;", "Inside: ledOn = !ledOn; (! turns true into false). Then switch the LED and print ON or OFF."],
+    hints: [I18N.t({"en":"You need two boxes at the top: int last = HIGH; and bool ledOn = false; (or int ledOn = 0;)","ar":"تحتاج صندوقين في الأعلى: int last = HIGH; و bool ledOn = false; (أو int ledOn = 0;)","id":"Kamu butuh dua kotak di atas: int last = HIGH; dan bool ledOn = false; (atau int ledOn = 0;)"}), I18N.t({"en":"Detect a new press: if (last == HIGH && now == LOW) { ... } and at the end last = now;","ar":"اكتشف الضغطة الجديدة: if (last == HIGH && now == LOW) { ... } وفي النهاية last = now;","id":"Deteksi tekanan baru: if (last == HIGH && now == LOW) { ... } dan di akhir last = now;"}), I18N.t({"en":"Inside: ledOn = !ledOn; (! turns true into false). Then switch the LED and print ON or OFF.","ar":"في الداخل: ledOn = !ledOn; (علامة ! تحوّل true إلى false). ثم بدّل الـ LED واطبع ON أو OFF.","id":"Di dalam: ledOn = !ledOn; (tanda ! mengubah true menjadi false). Lalu ubah LED dan cetak ON atau OFF."})],
     checks: [
-      { label: "Prints ON, OFF, ON (once per press)", test: function (r) { return h.outIs("ON\nOFF\nON")(r) || "Got: " + r.lines.slice(0, 6).join(", ") + ". Count only the moment the button goes down."; } },
-      { label: "The LED follows: on, off, on", test: function (r) { return r.levelAt(9, 600) > 0 && r.levelAt(9, 2000) === 0 && r.levelAt(9, 2900) > 0 || "The LED must change at each press."; } },
-      { label: "A long press changes it only once", test: function (r) { return r.levelAt(9, 1000) === 0 && r.levelAt(9, 1800) === 0 || "While the button is held, the LED must not change again."; } },
-      { label: "Uses <code>INPUT_PULLUP</code>", test: pullup }
+      { label: I18N.t({"en":"Prints ON, OFF, ON (once per press)","ar":"يطبع ON، OFF، ON (مرة لكل ضغطة)","id":"Mencetak ON, OFF, ON (sekali per tekanan)"}), test: function (r) { return h.outIs("ON\nOFF\nON")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 6).join(", ") + ". Count only the moment the button goes down."; } },
+      { label: I18N.t({"en":"The LED follows: on, off, on","ar":"الـ LED يتبع: يعمل، ينطفئ، يعمل","id":"LED mengikuti: nyala, mati, nyala"}), test: function (r) { return r.levelAt(9, 600) > 0 && r.levelAt(9, 2000) === 0 && r.levelAt(9, 2900) > 0 || I18N.t({"en":"The LED must change at each press.","ar":"يجب أن يتغير الـ LED عند كل ضغطة.","id":"LED harus berubah di setiap tekanan."}); } },
+      { label: I18N.t({"en":"A long press changes it only once","ar":"الضغطة الطويلة تغيّره مرة واحدة فقط","id":"Tekanan panjang mengubahnya hanya sekali"}), test: function (r) { return r.levelAt(9, 1000) === 0 && r.levelAt(9, 1800) === 0 || I18N.t({"en":"While the button is held, the LED must not change again.","ar":"أثناء إبقاء الزر مضغوطاً يجب ألا يتغير الـ LED مرة أخرى.","id":"Saat tombol ditahan, LED tidak boleh berubah lagi."}); } },
+      { label: I18N.t({"en":"Uses <code>INPUT_PULLUP</code>","ar":"يستخدم <code>INPUT_PULLUP</code>","id":"Memakai <code>INPUT_PULLUP</code>"}), test: pullup }
     ]
   });
 })();
