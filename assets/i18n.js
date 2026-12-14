@@ -251,6 +251,9 @@
     Array.prototype.slice.call(document.querySelectorAll("[data-label-" + lang + "]")).forEach(function (e) {
       e.setAttribute("aria-label", e.getAttribute("data-label-" + lang));
     });
+    /* placeholder / title attributes: data-ph-xx / data-tt-xx next to the English attribute */
+    Array.prototype.slice.call(document.querySelectorAll("[data-ph-" + lang + "]")).forEach(function (e) { e.setAttribute("placeholder", e.getAttribute("data-ph-" + lang)); });
+    Array.prototype.slice.call(document.querySelectorAll("[data-tt-" + lang + "]")).forEach(function (e) { e.setAttribute("title", e.getAttribute("data-tt-" + lang)); });
     if (lang === "ar") isolate(document.body);
     /* language buttons in the top bar */
     var bar = document.querySelector(".topbar");

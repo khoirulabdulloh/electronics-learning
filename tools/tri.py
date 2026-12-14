@@ -76,6 +76,10 @@ def gloss_lookup(g, html):
     return None
 
 
+def attr_els(soup, attr):
+    return [e for e in soup.find_all(attrs={attr: True}) if e.name not in ("meta", "link", "html", "svg") and "data-%s-ar" % ("ph" if attr == "placeholder" else "tt") not in e.attrs and "hs" not in (e.get("class") or [])]
+
+
 def hotspots(soup):
     return [h for h in soup.find_all(attrs={"data-title": True}) if "hs" in (h.get("class") or [])]
 
@@ -156,6 +160,8 @@ def extract(path, out):
         "units": {str(i): u.decode_contents().strip() for i, u in enumerate(units)
                   if gloss_lookup(g, u.decode_contents()) is None},
         "labels": {str(i): l.get("aria-label") for i, l in enumerate(labels)},
+        "ph": {str(i): e.get("placeholder") for i, e in enumerate(attr_els(soup, "placeholder"))},
+        "tt": {str(i): e.get("title") for i, e in enumerate(attr_els(soup, "title")) if not e.name == "title"},
         "hs": {str(i): [h.get("data-title"), h.get("data-text")] for i, h in enumerate(hotspots(soup))
                if "data-title-ar" not in h.attrs},
     }
@@ -182,6 +188,11 @@ def apply(path, tpath):
         v = tr.get("labels", {}).get(str(i))
         if v and v != "=":
             l["data-label-ar"], l["data-label-id"] = v
+    for key, attr, short in (("ph", "placeholder", "ph"), ("tt", "title", "tt")):
+        for i, e in enumerate(attr_els(soup, attr)):
+            v = tr.get(key, {}).get(str(i))
+            if v and v != "=":
+                e["data-%s-ar" % short], e["data-%s-id" % short] = v
     for i, h in enumerate(hotspots(soup)):
         v = tr.get("hs", {}).get(str(i))
         if v and v != "=":

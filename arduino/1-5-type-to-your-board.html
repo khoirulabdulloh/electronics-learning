@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="اكتب إلى لوحتك" data-title-id="Ketik ke Papanmu" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Type to Your Board</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .sendrow { display: flex; gap: 8px; padding: 8px 10px; border-top: 1.5px solid #D3DFEC; background: #F7F8FA; flex-wrap: wrap; }
   .sendrow input { flex: 1 1 140px; min-width: 0; font: inherit; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
@@ -22,74 +23,125 @@
   @keyframes shake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
   @media (prefers-reduced-motion: reduce) { .die.roll { animation: none; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 1</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 1.5</span>
-      <h1>Type to your board</h1>
-      <p>Until now the board only talked to you. Now you <mark>type a number in the Serial Monitor</mark> and the board answers. At the end you build a number guessing game.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="30" width="300" height="160" rx="10" fill="#17212F"/>
-        <g font-family="Consolas, monospace" font-size="12" fill="#9ECE6A">
-          <text x="34" y="58">Guess a number from 1 to 100.</text>
-          <text x="34" y="80" fill="#7DCFFF">&gt; 50</text>
-          <text x="34" y="100">Too big!</text>
-          <text x="34" y="122" fill="#7DCFFF">&gt; 25</text>
-          <text x="34" y="142">Too small!</text>
-          <text x="34" y="164" fill="#7DCFFF">&gt; 37</text>
-          <text x="104" y="164" fill="#FFE45C">Correct! 3 tries.</text>
-        </g>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#read">1. Reading what you type</a></li>
-      <li><a href="#dice">2. Random numbers</a></li>
-      <li><a href="#game">3. Project: guessing game</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Tinkercad or Arduino IDE 2</b><span>Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span></div>
-      <div><b>No wiring</b><span>Only the board.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Input</strong> – information that goes <b>into</b> the board</li>
-      <li><strong>Buffer</strong> – a waiting room for the letters you typed, until the board reads them</li>
-      <li><strong>Serial.available()</strong> – how many letters are waiting</li>
-      <li><strong>Serial.parseInt()</strong> – read the typed number</li>
-      <li><strong>Random</strong> – picked by chance, like rolling a dice</li>
-    </ul>
-  </section>
-
-  <section class="part" id="read">
-    <span class="part-num">Part 1</span>
-    <h2>Reading what you type</h2>
-    <p class="lead">What you type goes into a <mark>waiting room (buffer)</mark>. The board checks the waiting room with <code>Serial.available()</code>, then reads the number with <code>Serial.parseInt()</code>.</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 1</span>
+<span class="crumb" lang="ar">Arduino · الجزء 1</span>
+<span class="crumb" lang="id">Arduino · Bagian 1</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 1.5</span>
+<span class="part-num" lang="ar">الدرس 1.5</span>
+<span class="part-num" lang="id">Pelajaran 1.5</span>
+<h1 lang="en">Type to your board</h1>
+<h1 lang="ar">اكتب إلى لوحتك</h1>
+<h1 lang="id">Ketik ke papanmu</h1>
+<p lang="en">Until now the board only talked to you. Now you <mark>type a number in the Serial Monitor</mark> and the board answers. At the end you build a number guessing game.</p>
+<p lang="ar">حتى الآن كانت اللوحة تتحدث إليك فقط. الآن <mark>تكتب عدداً في Serial Monitor</mark> وتجيبك اللوحة. وفي النهاية تبني لعبة تخمين الأعداد.</p>
+<p lang="id">Sampai sekarang papan hanya berbicara kepadamu. Sekarang kamu <mark>mengetik angka di Serial Monitor</mark> dan papan menjawab. Di akhir kamu membuat permainan tebak angka.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#17212F" height="160" rx="10" width="300" x="20" y="30"></rect>
+<g fill="#9ECE6A" font-family="Consolas, monospace" font-size="12">
+<text x="34" y="58">Guess a number from 1 to 100.</text>
+<text fill="#7DCFFF" x="34" y="80">&gt; 50</text>
+<text x="34" y="100">Too big!</text>
+<text fill="#7DCFFF" x="34" y="122">&gt; 25</text>
+<text x="34" y="142">Too small!</text>
+<text fill="#7DCFFF" x="34" y="164">&gt; 37</text>
+<text fill="#FFE45C" x="104" y="164">Correct! 3 tries.</text>
+</g>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#read" lang="en">1. Reading what you type</a>
+<a href="#read" lang="ar">1. قراءة ما تكتبه</a>
+<a href="#read" lang="id">1. Membaca yang kamu ketik</a></li>
+<li><a href="#dice" lang="en">2. Random numbers</a>
+<a href="#dice" lang="ar">2. الأعداد العشوائية</a>
+<a href="#dice" lang="id">2. Angka acak</a></li>
+<li><a href="#game" lang="en">3. Project: guessing game</a>
+<a href="#game" lang="ar">3. مشروع: لعبة التخمين</a>
+<a href="#game" lang="id">3. Proyek: permainan tebak angka</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Tinkercad or Arduino IDE 2</b>
+<b lang="ar">Tinkercad أو Arduino IDE 2</b>
+<b lang="id">Tinkercad atau Arduino IDE 2</b><span lang="en">Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span>
+<span lang="ar">مثل <a href="1-1-talk-to-your-computer.html">الدرس 1.1</a>.</span>
+<span lang="id">Sama seperti <a href="1-1-talk-to-your-computer.html">Pelajaran 1.1</a>.</span></div>
+<div><b lang="en">No wiring</b>
+<b lang="ar">بلا توصيل</b>
+<b lang="id">Tanpa rangkaian</b><span lang="en">Only the board.</span>
+<span lang="ar">اللوحة فقط.</span>
+<span lang="id">Hanya papannya.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Input</strong> – information that goes <b>into</b> the board</li>
+<li lang="ar"><strong>Input</strong> (مُدخل) – معلومات تدخل <b>إلى</b> اللوحة</li>
+<li lang="id"><strong>Input</strong> (masukan) – informasi yang masuk <b>ke</b> papan</li>
+<li lang="en"><strong>Buffer</strong> – a waiting room for the letters you typed, until the board reads them</li>
+<li lang="ar"><strong>Buffer</strong> (منطقة انتظار) – غرفة انتظار للحروف التي كتبتها حتى تقرأها اللوحة</li>
+<li lang="id"><strong>Buffer</strong> (penyangga) – ruang tunggu untuk huruf yang kamu ketik, sampai papan membacanya</li>
+<li lang="en"><strong>Serial.available()</strong> – how many letters are waiting</li>
+<li lang="ar"><strong>Serial.available()</strong> – كم حرفاً ينتظر</li>
+<li lang="id"><strong>Serial.available()</strong> – berapa banyak huruf yang sedang menunggu</li>
+<li lang="en"><strong>Serial.parseInt()</strong> – read the typed number</li>
+<li lang="ar"><strong>Serial.parseInt()</strong> – اقرأ العدد المكتوب</li>
+<li lang="id"><strong>Serial.parseInt()</strong> – membaca angka yang diketik</li>
+<li lang="en"><strong>Random</strong> – picked by chance, like rolling a dice</li>
+<li lang="ar"><strong>Random</strong> (عشوائي) – يُختار بالصدفة، مثل رمي النرد</li>
+<li lang="id"><strong>Random</strong> (acak) – dipilih secara kebetulan, seperti melempar dadu</li>
+</ul>
+</section>
+<section class="part" id="read">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Reading what you type</h2>
+<h2 lang="ar">قراءة ما تكتبه</h2>
+<h2 lang="id">Membaca yang kamu ketik</h2>
+<p class="lead" lang="en">What you type goes into a <mark>waiting room (buffer)</mark>. The board checks the waiting room with <code>Serial.available()</code>, then reads the number with <code>Serial.parseInt()</code>.</p>
+<p class="lead" lang="ar">ما تكتبه يذهب إلى <mark>غرفة انتظار (buffer)</mark>. تفحص اللوحة غرفة الانتظار بالأمر <code>Serial.available()</code>، ثم تقرأ العدد بالأمر <code>Serial.parseInt()</code>.</p>
+<p class="lead" lang="id">Yang kamu ketik masuk ke <mark>ruang tunggu (buffer)</mark>. Papan memeriksa ruang tunggu dengan <code>Serial.available()</code>, lalu membaca angkanya dengan <code>Serial.parseInt()</code>.</p>
+<pre data-hl="">
 void loop() {
-  if (Serial.available() > 0) {       // is something waiting?
+  if (Serial.available() &gt; 0) {       // is something waiting?
     int n = Serial.parseInt();        // read the number
-    while (Serial.available() > 0) {  // empty the waiting room
+    while (Serial.available() &gt; 0) {  // empty the waiting room
       Serial.read();                  // (removes the Enter key)
     }
     Serial.print("You typed ");
@@ -97,46 +149,68 @@ void loop() {
   }
 }
 </pre>
-
-    <div class="lab" data-player="read">
-      <h3>Try it: you type 42 and press Enter</h3>
-      <p>The <b>waiting</b> row shows the letters in the waiting room. <code>\n</code> is the Enter key.</p>
-      <script type="application/json">
+<div class="lab" data-player="read">
+<h3 lang="en">Try it: you type 42 and press Enter</h3>
+<h3 lang="ar">جرّب: تكتب 42 وتضغط Enter</h3>
+<h3 lang="id">Coba: kamu mengetik 42 lalu menekan Enter</h3>
+<p lang="en">The <b>waiting</b> row shows the letters in the waiting room. <code>\n</code> is the Enter key.</p>
+<p lang="ar">الصف <b>waiting</b> يُظهر الحروف الموجودة في غرفة الانتظار. والرمز <code>\n</code> هو مفتاح Enter.</p>
+<p lang="id">Baris <b>waiting</b> menunjukkan huruf di ruang tunggu. <code>\n</code> adalah tombol Enter.</p>
+<script type="application/json">
       {
         "code": ["void loop() {", "  if (Serial.available() > 0) {", "    int n = Serial.parseInt();", "    while (Serial.available() > 0) {", "      Serial.read();", "    }", "    Serial.print(\"You typed \");", "    Serial.println(n);", "  }", "}"],
         "steps": [
-          {"line": 2, "vars": {"waiting": "(empty)"}, "note": "Nobody typed yet. <code>Serial.available()</code> is 0, so the if part is skipped. loop() runs again and again, very fast."},
-          {"line": 2, "vars": {"waiting": "4 2 \\n"}, "note": "You type <b>42</b> and press Enter. Three letters wait: <b>4</b>, <b>2</b> and Enter. available() is 3, and 3 &gt; 0 is true."},
-          {"line": 3, "vars": {"waiting": "\\n", "n": 42}, "note": "<code>parseInt()</code> reads the digits 4 and 2 and makes the number <b>42</b>. It stops at the Enter key."},
-          {"line": 4, "note": "Something is still waiting: the Enter key."},
-          {"line": 5, "vars": {"waiting": "(empty)", "n": 42}, "note": "<code>Serial.read()</code> takes it out. Now the waiting room is empty."},
-          {"line": 7, "out": "You typed ", "note": "Print the answer ..."},
-          {"line": 8, "out": "42\n", "note": "... <b>You typed 42</b>."},
-          {"line": 2, "vars": {"waiting": "(empty)"}, "note": "Back to waiting. Without the empty-the-room step, the Enter key would be read as a second number: 0."}
+          {"line": 2, "vars": {"waiting": "(empty)"}, "note": {"en":"Nobody typed yet. <code>Serial.available()</code> is 0, so the if part is skipped. loop() runs again and again, very fast.","ar":"لم يكتب أحد بعد. <code>Serial.available()</code> تساوي 0، فيُتجاوز جزء if. تعمل loop() مراراً وتكراراً بسرعة كبيرة.","id":"Belum ada yang mengetik. <code>Serial.available()</code> bernilai 0, jadi bagian if dilewati. loop() berjalan berulang-ulang dengan sangat cepat."}},
+          {"line": 2, "vars": {"waiting": "4 2 \\n"}, "note": {"en":"You type <b>42</b> and press Enter. Three letters wait: <b>4</b>, <b>2</b> and Enter. available() is 3, and 3 &gt; 0 is true.","ar":"تكتب <b>42</b> وتضغط Enter. تنتظر ثلاثة حروف: <b>4</b> و <b>2</b> و Enter. القيمة available() تساوي 3، و 3 &gt; 0 صحيحة.","id":"Kamu mengetik <b>42</b> dan menekan Enter. Tiga huruf menunggu: <b>4</b>, <b>2</b>, dan Enter. available() bernilai 3, dan 3 &gt; 0 benar."}},
+          {"line": 3, "vars": {"waiting": "\\n", "n": 42}, "note": {"en":"<code>parseInt()</code> reads the digits 4 and 2 and makes the number <b>42</b>. It stops at the Enter key.","ar":"الأمر <code>parseInt()</code> يقرأ الرقمين 4 و 2 ويصنع العدد <b>42</b>. ويتوقف عند مفتاح Enter.","id":"<code>parseInt()</code> membaca angka 4 dan 2 lalu membentuk bilangan <b>42</b>. Ia berhenti di tombol Enter."}},
+          {"line": 4, "note": {"en":"Something is still waiting: the Enter key.","ar":"ما زال شيء ينتظر: مفتاح Enter.","id":"Masih ada yang menunggu: tombol Enter."}},
+          {"line": 5, "vars": {"waiting": "(empty)", "n": 42}, "note": {"en":"<code>Serial.read()</code> takes it out. Now the waiting room is empty.","ar":"الأمر <code>Serial.read()</code> يخرجه. الآن أصبحت غرفة الانتظار فارغة.","id":"<code>Serial.read()</code> mengambilnya keluar. Sekarang ruang tunggu kosong."}},
+          {"line": 7, "out": "You typed ", "note": {"en":"Print the answer ...","ar":"اطبع الإجابة ...","id":"Cetak jawabannya ..."}},
+          {"line": 8, "out": "42\n", "note": {"en":"... <b>You typed 42</b>.","ar":"... <b>You typed 42</b>.","id":"... <b>You typed 42</b>."}},
+          {"line": 2, "vars": {"waiting": "(empty)"}, "note": {"en":"Back to waiting. Without the empty-the-room step, the Enter key would be read as a second number: 0.","ar":"نعود إلى الانتظار. بدون خطوة إفراغ الغرفة كان مفتاح Enter سيُقرأ كعدد ثانٍ: 0.","id":"Kembali menunggu. Tanpa langkah mengosongkan ruang, tombol Enter akan terbaca sebagai angka kedua: 0."}}
         ]
       }
       </script>
-    </div>
-    <div class="pair">
-      <div class="card"><h4>Typing in Tinkercad</h4><p>Open the <b>Serial Monitor</b> while the simulation runs. Type in the box at the bottom and click <span class="ui">Send</span>.</p></div>
-      <div class="card"><h4>Typing in Arduino IDE 2</h4><p>In the Serial Monitor, type in the <b>Message</b> box at the top and press <kbd>Enter</kbd>. Leave the line ending on <b>New Line</b>.</p></div>
-    </div>
-    <div id="turn-read"></div>
-  </section>
-
-  <section class="part" id="dice">
-    <span class="part-num">Part 2</span>
-    <h2>Random numbers</h2>
-    <p class="lead"><code>random(1, 7)</code> picks a whole number by chance from 1 to 6. <mark>The second number is never picked</mark>: it means "up to, but not including".</p>
-    <div class="lab">
-      <h3>Try it: <code>random(1, 7)</code> as a dice</h3>
-      <div class="dice">
-        <div class="die" id="die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div><button type="button" class="btn primary" id="roll">Roll: random(1, 7)</button>
-          <p id="rollOut" aria-live="polite" style="margin:8px 0 0">Press the button.</p></div>
-      </div>
-    </div>
-<pre data-hl>
+</div>
+<div class="pair">
+<div class="card"><h4 lang="en">Typing in Tinkercad</h4>
+<h4 lang="ar">الكتابة في Tinkercad</h4>
+<h4 lang="id">Mengetik di Tinkercad</h4><p lang="en">Open the <b>Serial Monitor</b> while the simulation runs. Type in the box at the bottom and click <span class="ui">Send</span>.</p>
+<p lang="ar">افتح <b>Serial Monitor</b> أثناء عمل المحاكاة. اكتب في المربع أسفل الشاشة ثم اضغط <span class="ui">Send</span>.</p>
+<p lang="id">Buka <b>Serial Monitor</b> saat simulasi berjalan. Ketik di kotak bagian bawah lalu klik <span class="ui">Send</span>.</p></div>
+<div class="card"><h4 lang="en">Typing in Arduino IDE 2</h4>
+<h4 lang="ar">الكتابة في Arduino IDE 2</h4>
+<h4 lang="id">Mengetik di Arduino IDE 2</h4><p lang="en">In the Serial Monitor, type in the <b>Message</b> box at the top and press <kbd>Enter</kbd>. Leave the line ending on <b>New Line</b>.</p>
+<p lang="ar">في Serial Monitor اكتب في مربع <b>Message</b> في الأعلى ثم اضغط <kbd>Enter</kbd>. اترك نهاية السطر على <b>New Line</b>.</p>
+<p lang="id">Di Serial Monitor, ketik di kotak <b>Message</b> di bagian atas lalu tekan <kbd>Enter</kbd>. Biarkan akhir baris pada <b>New Line</b>.</p></div>
+</div>
+<div id="turn-read"></div>
+</section>
+<section class="part" id="dice">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Random numbers</h2>
+<h2 lang="ar">الأعداد العشوائية</h2>
+<h2 lang="id">Angka acak</h2>
+<p class="lead" lang="en"><code>random(1, 7)</code> picks a whole number by chance from 1 to 6. <mark>The second number is never picked</mark>: it means "up to, but not including".</p>
+<p class="lead" lang="ar">الأمر <code>random(1, 7)</code> يختار عدداً صحيحاً بالصدفة من 1 إلى 6. <mark>العدد الثاني لا يُختار أبداً</mark>: معناه «حتى، دون أن يشمل».</p>
+<p class="lead" lang="id"><code>random(1, 7)</code> memilih bilangan bulat secara acak dari 1 sampai 6. <mark>Angka kedua tidak pernah terpilih</mark>: artinya “sampai, tetapi tidak termasuk”.</p>
+<div class="lab">
+<h3 lang="en">Try it: <code>random(1, 7)</code> as a dice</h3>
+<h3 lang="ar">جرّب: <code>random(1, 7)</code> كنرد</h3>
+<h3 lang="id">Coba: <code>random(1, 7)</code> sebagai dadu</h3>
+<div class="dice">
+<div aria-hidden="true" class="die" id="die"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div><button class="btn primary" id="roll" lang="en" type="button">Roll: random(1, 7)</button>
+<button class="btn primary" id="roll" lang="ar" type="button">ارمِ: random(1, 7)</button>
+<button class="btn primary" id="roll" lang="id" type="button">Lempar: random(1, 7)</button>
+<p aria-live="polite" id="rollOut" lang="en" style="margin:8px 0 0">Press the button.</p>
+<p aria-live="polite" id="rollOut" lang="ar" style="margin:8px 0 0">اضغط الزر.</p>
+<p aria-live="polite" id="rollOut" lang="id" style="margin:8px 0 0">Tekan tombolnya.</p></div>
+</div>
+</div>
+<pre data-hl="">
 // Lesson 1.5 - dice: type any number to roll
 void setup() {
   Serial.begin(9600);
@@ -145,8 +219,8 @@ void setup() {
 }
 
 void loop() {
-  if (Serial.available() > 0) {
-    while (Serial.available() > 0) {
+  if (Serial.available() &gt; 0) {
+    while (Serial.available() &gt; 0) {
       Serial.read();               // we do not need what was typed
     }
     int dice = random(1, 7);       // 1 to 6
@@ -155,16 +229,25 @@ void loop() {
   }
 }
 </pre>
-    <div class="note"><strong>Why randomSeed?</strong>The board has no real dice. Without <code>randomSeed</code> it rolls the <b>same list</b> of numbers every time it starts. <code>analogRead(A0)</code> reads a small, changing electrical noise on a free pin, which mixes the list. In Tinkercad there is no noise, so the numbers may repeat: that is fine for testing.</div>
-    <div id="turn-dice"></div>
-  </section>
-
-  <section class="part" id="game">
-    <span class="part-num">Part 3</span>
-    <h2>Project: number guessing game</h2>
-    <p class="lead">The board thinks of a secret number from 1 to 100. You guess. It says <b>too big</b>, <b>too small</b> or <b>correct</b>, and counts your tries. This uses everything from Part 1: variables, if/else and input.</p>
-    <div class="note"><strong>Wiring: none</strong>Only the board.</div>
-<pre data-hl>
+<div class="note" lang="en"><strong>Why randomSeed?</strong>The board has no real dice. Without <code>randomSeed</code> it rolls the <b>same list</b> of numbers every time it starts. <code>analogRead(A0)</code> reads a small, changing electrical noise on a free pin, which mixes the list. In Tinkercad there is no noise, so the numbers may repeat: that is fine for testing.</div>
+<div class="note" lang="ar"><strong>لماذا randomSeed؟</strong>ليس في اللوحة نرد حقيقي. بدون <code>randomSeed</code> ترمي <b>القائمة نفسها</b> من الأعداد في كل مرة تبدأ فيها. الأمر <code>analogRead(A0)</code> يقرأ ضجيجاً كهربائياً صغيراً متغيراً على دبوس فارغ، فيخلط القائمة. في Tinkercad لا يوجد ضجيج، فقد تتكرر الأعداد: وهذا مقبول للتجربة.</div>
+<div class="note" lang="id"><strong>Kenapa randomSeed?</strong>Papan tidak punya dadu sungguhan. Tanpa <code>randomSeed</code>, papan mengeluarkan <b>daftar angka yang sama</b> setiap kali mulai. <code>analogRead(A0)</code> membaca derau listrik kecil yang berubah-ubah di pin kosong, yang mengacak daftar itu. Di Tinkercad tidak ada derau, jadi angkanya bisa berulang: tidak apa-apa untuk uji coba.</div>
+<div id="turn-dice"></div>
+</section>
+<section class="part" id="game">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Project: number guessing game</h2>
+<h2 lang="ar">مشروع: لعبة تخمين الأعداد</h2>
+<h2 lang="id">Proyek: permainan tebak angka</h2>
+<p class="lead" lang="en">The board thinks of a secret number from 1 to 100. You guess. It says <b>too big</b>, <b>too small</b> or <b>correct</b>, and counts your tries. This uses everything from Part 1: variables, if/else and input.</p>
+<p class="lead" lang="ar">تفكر اللوحة في عدد سري من 1 إلى 100. وأنت تخمّن. تقول لك <b>كبير جداً</b> أو <b>صغير جداً</b> أو <b>صحيح</b>، وتعدّ محاولاتك. يستخدم هذا كل ما تعلمته في الجزء 1: المتغيرات و if/else والمُدخلات.</p>
+<p class="lead" lang="id">Papan memikirkan sebuah angka rahasia dari 1 sampai 100. Kamu menebak. Ia bilang <b>terlalu besar</b>, <b>terlalu kecil</b>, atau <b>benar</b>, dan menghitung percobaanmu. Ini memakai semua yang kamu pelajari di Bagian 1: variabel, if/else, dan masukan.</p>
+<div class="note" lang="en"><strong>Wiring: none</strong>Only the board.</div>
+<div class="note" lang="ar"><strong>التوصيل: لا يوجد</strong>اللوحة فقط.</div>
+<div class="note" lang="id"><strong>Rangkaian: tidak ada</strong>Hanya papannya.</div>
+<pre data-hl="">
 // Lesson 1.5 - number guessing game
 int secret;          // the secret number
 int tries = 0;       // how many guesses so far
@@ -178,17 +261,17 @@ void setup() {
 }
 
 void loop() {
-  if (Serial.available() > 0) {
+  if (Serial.available() &gt; 0) {
     int guess = Serial.parseInt();
-    while (Serial.available() > 0) {
+    while (Serial.available() &gt; 0) {
       Serial.read();               // empty the waiting room
     }
-    if (guess >= 1 && guess <= 100) {
+    if (guess &gt;= 1 &amp;&amp; guess &lt;= 100) {
       tries = tries + 1;
       Serial.print(guess);
-      if (guess > secret) {
+      if (guess &gt; secret) {
         Serial.println(" is too big!");
-      } else if (guess < secret) {
+      } else if (guess &lt; secret) {
         Serial.println(" is too small!");
       } else {
         Serial.print(" is correct! You needed ");
@@ -204,75 +287,168 @@ void loop() {
   }
 }
 </pre>
-    <div class="lab game">
-      <h3>Try it: play the game here first</h3>
-      <p>This works like the code above. Can you win in 7 tries or fewer? Tip: always guess the middle.</p>
-      <div class="player-mon">
-        <div class="bar"><span>Serial Monitor</span><span id="gTries">tries: 0</span></div>
-        <pre id="gOut" aria-live="polite"></pre>
-        <form class="sendrow" id="gForm"><input id="gIn" inputmode="numeric" autocomplete="off" placeholder="Type a guess" aria-label="Your guess"><button class="btn primary" type="submit">Send</button></form>
-      </div>
-    </div>
-    <div class="pair">
-      <div class="card"><h4>In Tinkercad</h4><ol class="steps"><li>Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li><li><span class="ui">Start Simulation</span> → <span class="ui">Serial Monitor</span>. Type a guess at the bottom and click <span class="ui">Send</span>.</li></ol></div>
-      <div class="card"><h4>In Arduino IDE 2</h4><ol class="steps"><li>New sketch, paste, <b>Upload</b>.</li><li>Serial Monitor at 9600 baud. Type in the Message box and press <kbd>Enter</kbd>.</li></ol></div>
-    </div>
-    <h3>Challenge</h3>
-    <ol class="steps">
-      <li>Make it easier: numbers from 1 to 20.</li>
-      <li>After 10 wrong tries, print <b>"Game over! The number was …"</b> and start a new game.</li>
-    </ol>
-    <div id="turn-game"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: Times table on request</h2>
-    <p class="lead">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-5"></span></p>
-    <ul class="checklist" data-key="arduino-1-5">
-      <li><label><input type="checkbox"><span><span class="q">Nothing happens when I type.</span><span class="fix">Did you press Enter (IDE) or click Send (Tinkercad)? Is the code checking <code>Serial.available()</code> inside <code>loop()</code>?</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">After each guess it also prints "0" or "Please type a number".</span><span class="fix">The Enter key was read as a second number. Add the "empty the waiting room" while loop after <code>parseInt()</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The answer comes after about 1 second.</span><span class="fix">That is normal with line ending <b>No Line Ending</b>: parseInt waits 1 second for more digits. Choose <b>New Line</b> in the IDE.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The secret number is the same every time.</span><span class="fix">Add <code>randomSeed(analogRead(A0));</code> in setup(), before <code>random()</code>. In Tinkercad this may still repeat.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The dice shows 7, or never shows 6.</span><span class="fix"><code>random(1, 7)</code> gives 1 to 6. The second number is never picked.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What does <code>Serial.available()</code> tell you?</summary><div class="answer">How many typed letters are waiting to be read. 0 means nothing was typed.</div></details>
-    <details><summary>2. Which numbers can <code>random(10, 20)</code> give?</summary><div class="answer">10 to 19. The second number is not included.</div></details>
-    <details><summary>3. How do you get a random number from 1 to 100?</summary><div class="answer"><code>random(1, 101)</code></div></details>
-    <details><summary>4. Why do we empty the waiting room after <code>parseInt()</code>?</summary><div class="answer">To remove the Enter key. Otherwise it is read later as an extra number (0).</div></details>
-    <details><summary>5. What is the best first guess for 1 to 100, and why?</summary><div class="answer">50, the middle. Each answer then removes half of the numbers, so you need at most 7 guesses.</div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td><code>Serial.available() &gt; 0</code></td><td>Something was typed</td></tr>
-          <tr><td><code>int n = Serial.parseInt();</code></td><td>Read a typed number</td></tr>
-          <tr><td><code>while (Serial.available() &gt; 0) Serial.read();</code></td><td>Empty the waiting room</td></tr>
-          <tr><td><code>randomSeed(analogRead(A0));</code></td><td>Mix the random numbers (once, in setup)</td></tr>
-          <tr><td><code>random(1, 7)</code></td><td>Random whole number 1 … 6</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="1-4-loops.html"><small>&larr; Previous lesson</small>1.4 Loops</a>
-    <a class="next" href="1-6-your-own-functions.html"><small>Next lesson &rarr;</small>1.6 Your own functions</a>
-  </nav>
-  <footer>Arduino · Part 1 · Lesson 1.5</footer>
+<div class="lab game">
+<h3 lang="en">Try it: play the game here first</h3>
+<h3 lang="ar">جرّب: العب اللعبة هنا أولاً</h3>
+<h3 lang="id">Coba: mainkan permainannya di sini dulu</h3>
+<p lang="en">This works like the code above. Can you win in 7 tries or fewer? Tip: always guess the middle.</p>
+<p lang="ar">تعمل مثل الكود أعلاه. هل تستطيع الفوز في 7 محاولات أو أقل؟ نصيحة: خمّن دائماً العدد الذي في المنتصف.</p>
+<p lang="id">Cara kerjanya sama dengan kode di atas. Bisakah kamu menang dalam 7 percobaan atau kurang? Tips: selalu tebak angka tengahnya.</p>
+<div class="player-mon">
+<div class="bar"><span>Serial Monitor</span><span id="gTries" lang="en">tries: 0</span>
+<span id="gTries" lang="ar">المحاولات: 0</span>
+<span id="gTries" lang="id">percobaan: 0</span></div>
+<pre aria-live="polite" id="gOut"></pre>
+<form class="sendrow" id="gForm"><input aria-label="Your guess" autocomplete="off" data-label-ar="تخمينك" data-label-id="Tebakanmu" id="gIn" inputmode="numeric" placeholder="Type a guess" data-ph-ar="اكتب تخميناً" data-ph-id="Ketik tebakan"/><button class="btn primary" lang="en" type="submit">Send</button>
+<button class="btn primary" lang="ar" type="submit">إرسال</button>
+<button class="btn primary" lang="id" type="submit">Kirim</button></form>
+</div>
+</div>
+<div class="pair">
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><ol class="steps"><li lang="en">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li>
+<li lang="ar">Arduino Uno R3 ← <span class="ui">Code</span> ← <span class="ui">Text</span>، ثم الصق.</li>
+<li lang="id">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, lalu tempel.</li><li lang="en"><span class="ui">Start Simulation</span> → <span class="ui">Serial Monitor</span>. Type a guess at the bottom and click <span class="ui">Send</span>.</li>
+<li lang="ar"><span class="ui">Start Simulation</span> ← <span class="ui">Serial Monitor</span>. اكتب تخميناً في الأسفل ثم اضغط <span class="ui">Send</span>.</li>
+<li lang="id"><span class="ui">Start Simulation</span> → <span class="ui">Serial Monitor</span>. Ketik tebakan di bawah lalu klik <span class="ui">Send</span>.</li></ol></div>
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><ol class="steps"><li lang="en">New sketch, paste, <b>Upload</b>.</li>
+<li lang="ar">أنشئ sketch جديداً، والصق، ثم <b>Upload</b>.</li>
+<li lang="id">Buat sketch baru, tempel, lalu <b>Upload</b>.</li><li lang="en">Serial Monitor at 9600 baud. Type in the Message box and press <kbd>Enter</kbd>.</li>
+<li lang="ar">Serial Monitor على 9600 baud. اكتب في مربع Message واضغط <kbd>Enter</kbd>.</li>
+<li lang="id">Serial Monitor pada 9600 baud. Ketik di kotak Message lalu tekan <kbd>Enter</kbd>.</li></ol></div>
+</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<ol class="steps">
+<li lang="en">Make it easier: numbers from 1 to 20.</li>
+<li lang="ar">اجعلها أسهل: أعداد من 1 إلى 20.</li>
+<li lang="id">Buat lebih mudah: angka dari 1 sampai 20.</li>
+<li lang="en">After 10 wrong tries, print <b>"Game over! The number was …"</b> and start a new game.</li>
+<li lang="ar">بعد 10 محاولات خاطئة اطبع <b>"Game over! The number was …"</b> وابدأ لعبة جديدة.</li>
+<li lang="id">Setelah 10 tebakan salah, cetak <b>"Game over! The number was …"</b> dan mulai permainan baru.</li>
+</ol>
+<div id="turn-game"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: Times table on request</h2>
+<h2 lang="ar">مشروع الاختبار: جدول الضرب عند الطلب</h2>
+<h2 lang="id">Proyek uji: tabel perkalian sesuai permintaan</h2>
+<p class="lead" lang="en">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
+<p class="lead" lang="ar">أظهر ما تعلمته في هذا الدرس. ابنِه أولاً في Tinkercad أو على لوحتك، ثم ضع الكود هنا واضغط <b>Check my code</b>. عندما تظهر ✓ أمام كل سطر يكون الدرس قد اكتمل.</p>
+<p class="lead" lang="id">Tunjukkan yang sudah kamu pelajari di pelajaran ini. Buat dulu di Tinkercad atau di papanmu, lalu taruh kodenya di sini dan klik <b>Cek kode saya</b>. Kalau setiap baris sudah ✓, pelajaran ini selesai.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-5"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-1-5"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-1-5"></span></p>
+<ul class="checklist" data-key="arduino-1-5">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Nothing happens when I type.</span>
+<span class="q" lang="ar">لا يحدث شيء عندما أكتب.</span>
+<span class="q" lang="id">Tidak terjadi apa-apa saat aku mengetik.</span><span class="fix" lang="en">Did you press Enter (IDE) or click Send (Tinkercad)? Is the code checking <code>Serial.available()</code> inside <code>loop()</code>?</span>
+<span class="fix" lang="ar">هل ضغطت Enter (في IDE) أو Send (في Tinkercad)؟ هل يفحص الكود <code>Serial.available()</code> داخل <code>loop()</code>؟</span>
+<span class="fix" lang="id">Apakah kamu menekan Enter (IDE) atau klik Send (Tinkercad)? Apakah kodenya memeriksa <code>Serial.available()</code> di dalam <code>loop()</code>?</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">After each guess it also prints "0" or "Please type a number".</span>
+<span class="q" lang="ar">بعد كل تخمين تُطبع أيضاً "0" أو "Please type a number".</span>
+<span class="q" lang="id">Setelah setiap tebakan juga tercetak "0" atau "Please type a number".</span><span class="fix" lang="en">The Enter key was read as a second number. Add the "empty the waiting room" while loop after <code>parseInt()</code>.</span>
+<span class="fix" lang="ar">قُرئ مفتاح Enter كعدد ثانٍ. أضف حلقة while «إفراغ غرفة الانتظار» بعد <code>parseInt()</code>.</span>
+<span class="fix" lang="id">Tombol Enter terbaca sebagai angka kedua. Tambahkan perulangan while “kosongkan ruang tunggu” setelah <code>parseInt()</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The answer comes after about 1 second.</span>
+<span class="q" lang="ar">تأتي الإجابة بعد نحو ثانية.</span>
+<span class="q" lang="id">Jawabannya datang setelah sekitar 1 detik.</span><span class="fix" lang="en">That is normal with line ending <b>No Line Ending</b>: parseInt waits 1 second for more digits. Choose <b>New Line</b> in the IDE.</span>
+<span class="fix" lang="ar">هذا طبيعي مع نهاية السطر <b>No Line Ending</b>: يمكث parseInt ثانية بانتظار أرقام أخرى. اختر <b>New Line</b> في IDE.</span>
+<span class="fix" lang="id">Itu normal dengan akhir baris <b>No Line Ending</b>: parseInt menunggu 1 detik untuk angka lain. Pilih <b>New Line</b> di IDE.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The secret number is the same every time.</span>
+<span class="q" lang="ar">العدد السري هو نفسه في كل مرة.</span>
+<span class="q" lang="id">Angka rahasianya selalu sama.</span><span class="fix" lang="en">Add <code>randomSeed(analogRead(A0));</code> in setup(), before <code>random()</code>. In Tinkercad this may still repeat.</span>
+<span class="fix" lang="ar">أضف <code>randomSeed(analogRead(A0));</code> في setup() قبل <code>random()</code>. في Tinkercad قد يتكرر مع ذلك.</span>
+<span class="fix" lang="id">Tambahkan <code>randomSeed(analogRead(A0));</code> di setup(), sebelum <code>random()</code>. Di Tinkercad masih bisa berulang.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The dice shows 7, or never shows 6.</span>
+<span class="q" lang="ar">النرد يُظهر 7، أو لا يُظهر 6 أبداً.</span>
+<span class="q" lang="id">Dadunya menunjukkan 7, atau tidak pernah menunjukkan 6.</span><span class="fix" lang="en"><code>random(1, 7)</code> gives 1 to 6. The second number is never picked.</span>
+<span class="fix" lang="ar">الأمر <code>random(1, 7)</code> يعطي من 1 إلى 6. العدد الثاني لا يُختار أبداً.</span>
+<span class="fix" lang="id"><code>random(1, 7)</code> menghasilkan 1 sampai 6. Angka kedua tidak pernah terpilih.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What does <code>Serial.available()</code> tell you?</summary>
+<summary lang="ar">1. ماذا يخبرك الأمر <code>Serial.available()</code>؟</summary>
+<summary lang="id">1. Apa yang diberi tahu oleh <code>Serial.available()</code>?</summary><div class="answer" lang="en">How many typed letters are waiting to be read. 0 means nothing was typed.</div>
+<div class="answer" lang="ar">كم حرفاً مكتوباً ينتظر القراءة. والعدد 0 يعني أنه لم يُكتب شيء.</div>
+<div class="answer" lang="id">Berapa banyak huruf yang menunggu dibaca. 0 berarti tidak ada yang diketik.</div></details>
+<details><summary lang="en">2. Which numbers can <code>random(10, 20)</code> give?</summary>
+<summary lang="ar">2. ما الأعداد التي يعطيها <code>random(10, 20)</code>؟</summary>
+<summary lang="id">2. Angka apa saja yang bisa dihasilkan <code>random(10, 20)</code>?</summary><div class="answer" lang="en">10 to 19. The second number is not included.</div>
+<div class="answer" lang="ar">من 10 إلى 19. العدد الثاني غير مشمول.</div>
+<div class="answer" lang="id">10 sampai 19. Angka kedua tidak termasuk.</div></details>
+<details><summary lang="en">3. How do you get a random number from 1 to 100?</summary>
+<summary lang="ar">3. كيف تحصل على عدد عشوائي من 1 إلى 100؟</summary>
+<summary lang="id">3. Bagaimana mendapatkan angka acak dari 1 sampai 100?</summary><div class="answer"><code>random(1, 101)</code></div></details>
+<details><summary lang="en">4. Why do we empty the waiting room after <code>parseInt()</code>?</summary>
+<summary lang="ar">4. لماذا نفرغ غرفة الانتظار بعد <code>parseInt()</code>؟</summary>
+<summary lang="id">4. Kenapa kita mengosongkan ruang tunggu setelah <code>parseInt()</code>?</summary><div class="answer" lang="en">To remove the Enter key. Otherwise it is read later as an extra number (0).</div>
+<div class="answer" lang="ar">لإزالة مفتاح Enter. وإلا قُرئ لاحقاً كعدد إضافي (0).</div>
+<div class="answer" lang="id">Untuk membuang tombol Enter. Kalau tidak, nanti terbaca sebagai angka tambahan (0).</div></details>
+<details><summary lang="en">5. What is the best first guess for 1 to 100, and why?</summary>
+<summary lang="ar">5. ما أفضل تخمين أول من 1 إلى 100، ولماذا؟</summary>
+<summary lang="id">5. Apa tebakan pertama terbaik untuk 1 sampai 100, dan kenapa?</summary><div class="answer" lang="en">50, the middle. Each answer then removes half of the numbers, so you need at most 7 guesses.</div>
+<div class="answer" lang="ar">50، المنتصف. فكل إجابة تزيل نصف الأعداد، فتحتاج إلى 7 تخمينات على الأكثر.</div>
+<div class="answer" lang="id">50, yaitu tengahnya. Setiap jawaban membuang setengah angka, jadi kamu butuh paling banyak 7 tebakan.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td><code>Serial.available() &gt; 0</code></td><td lang="en">Something was typed</td>
+<td lang="ar">كُتب شيء</td>
+<td lang="id">Ada yang diketik</td></tr>
+<tr><td><code>int n = Serial.parseInt();</code></td><td lang="en">Read a typed number</td>
+<td lang="ar">اقرأ عدداً مكتوباً</td>
+<td lang="id">Baca angka yang diketik</td></tr>
+<tr><td><code>while (Serial.available() &gt; 0) Serial.read();</code></td><td lang="en">Empty the waiting room</td>
+<td lang="ar">أفرغ غرفة الانتظار</td>
+<td lang="id">Kosongkan ruang tunggu</td></tr>
+<tr><td><code>randomSeed(analogRead(A0));</code></td><td lang="en">Mix the random numbers (once, in setup)</td>
+<td lang="ar">اخلط الأعداد العشوائية (مرة واحدة، في setup)</td>
+<td lang="id">Acak daftar angka (sekali, di setup)</td></tr>
+<tr><td><code>random(1, 7)</code></td><td lang="en">Random whole number 1 … 6</td>
+<td lang="ar">عدد صحيح عشوائي 1 … 6</td>
+<td lang="id">Bilangan bulat acak 1 … 6</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="1-4-loops.html" lang="en"><small>← Previous lesson</small>1.4 Loops</a>
+<a href="1-4-loops.html" lang="ar"><small>→ الدرس السابق</small>1.4 الحلقات: كرّر العمل</a>
+<a href="1-4-loops.html" lang="id"><small>← Pelajaran sebelumnya</small>1.4 Perulangan: lakukan lagi</a>
+<a class="next" href="1-6-your-own-functions.html" lang="en"><small>Next lesson →</small>1.6 Your own functions</a>
+<a class="next" href="1-6-your-own-functions.html" lang="ar"><small>الدرس التالي ←</small>1.6 دوالّك الخاصة</a>
+<a class="next" href="1-6-your-own-functions.html" lang="id"><small>Pelajaran berikutnya →</small>1.6 Fungsi buatanmu sendiri</a>
+</nav>
+<footer lang="en">Arduino · Part 1 · Lesson 1.5</footer>
+<footer lang="ar">Arduino · الجزء 1 · الدرس 1.5</footer>
+<footer lang="id">Arduino · Bagian 1 · Pelajaran 1.5</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/arduino-sim.js"></script>
@@ -282,73 +458,73 @@ void loop() {
   "use strict";
   var h = TaskKit.h;
   function lines(r) { return r.lines.map(function (l) { return l.trim(); }); }
-  function noZero(r) { return !/:\s*0\s*$/m.test(r.out) || "A line shows 0: the Enter key was read as a number. Empty the waiting room after parseInt()."; }
+  function noZero(r) { return !/:\s*0\s*$/m.test(r.out) || I18N.t({"en":"A line shows 0: the Enter key was read as a number. Empty the waiting room after parseInt().","ar":"يظهر سطر فيه 0: قُرئ مفتاح Enter كعدد. أفرغ غرفة الانتظار بعد parseInt().","id":"Ada baris yang menunjukkan 0: tombol Enter terbaca sebagai angka. Kosongkan ruang tunggu setelah parseInt()."}); }
 
   TaskKit.mount(document.getElementById("turn-read"), {
     id: "arduino-1-5-turn-read", kind: "turn",
-    title: "Double it",
-    html: "<p>When someone types a number, the board answers with the number times 2. Press <b>▶ Run</b> and type a number in the box under the Serial Monitor to try it.</p>",
-    example: "> 21\nDouble: 42\n> 7\nDouble: 14", exampleTitle: "When you type 21 and then 7, the Serial Monitor shows:", exampleNote: "The lines with &gt; are what you typed. The checker types 21 and then 7.",
+    title: I18N.t({"en":"Double it","ar":"ضاعِف العدد","id":"Gandakan"}),
+    html: I18N.t({"en":"<p>When someone types a number, the board answers with the number times 2. Press <b>▶ Run</b> and type a number in the box under the Serial Monitor to try it.</p>","ar":"<p>عندما يكتب أحد عدداً تجيب اللوحة بالعدد مضروباً في 2. اضغط <b>▶ Run</b> واكتب عدداً في المربع تحت Serial Monitor لتجرّب.</p>","id":"<p>Saat seseorang mengetik angka, papan menjawab dengan angka itu dikali 2. Tekan <b>▶ Jalankan</b> dan ketik angka di kotak di bawah Serial Monitor untuk mencobanya.</p>"}),
+    example: "> 21\nDouble: 42\n> 7\nDouble: 14", exampleTitle: I18N.t({"en":"When you type 21 and then 7, the Serial Monitor shows:","ar":"عندما تكتب 21 ثم 7 يعرض Serial Monitor:","id":"Saat kamu mengetik 21 lalu 7, Serial Monitor menampilkan:"}), exampleNote: I18N.t({"en":"The lines with &gt; are what you typed. The checker types 21 and then 7.","ar":"الأسطر التي تبدأ بـ &gt; هي ما كتبته. الفاحص يكتب 21 ثم 7.","id":"Baris yang diawali &gt; adalah yang kamu ketik. Pemeriksa mengetik 21 lalu 7."}),
     input: true,
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int n = Serial.parseInt();\n    // empty the waiting room, then print the answer\n\n  }\n}\n",
     run: { loops: 6, inputs: ["21\n", "7\n"] },
-    hints: ["while (Serial.available() > 0) { Serial.read(); } removes the Enter key.", "Serial.print(\"Double: \"); Serial.println(n * 2);"],
+    hints: [I18N.t({"en":"while (Serial.available() > 0) { Serial.read(); } removes the Enter key.","ar":"while (Serial.available() > 0) { Serial.read(); } تزيل مفتاح Enter.","id":"while (Serial.available() > 0) { Serial.read(); } membuang tombol Enter."}), I18N.t({"en":"Serial.print(\"Double: \"); Serial.println(n * 2);","ar":"Serial.print(\"Double: \"); Serial.println(n * 2);","id":"Serial.print(\"Double: \"); Serial.println(n * 2);"})],
     checks: [
-      { label: "21 → <code>Double: 42</code>", test: h.has("Double: 42") },
-      { label: "7 → <code>Double: 14</code>", test: h.has("Double: 14") },
-      { label: "No extra <code>Double: 0</code> line (the Enter key is removed)", test: noZero }
+      { label: I18N.t({"en":"21 → <code>Double: 42</code>","ar":"21 ← <code>Double: 42</code>","id":"21 → <code>Double: 42</code>"}), test: h.has("Double: 42") },
+      { label: I18N.t({"en":"7 → <code>Double: 14</code>","ar":"7 ← <code>Double: 14</code>","id":"7 → <code>Double: 14</code>"}), test: h.has("Double: 14") },
+      { label: I18N.t({"en":"No extra <code>Double: 0</code> line (the Enter key is removed)","ar":"لا يوجد سطر <code>Double: 0</code> زائد (مفتاح Enter أُزيل)","id":"Tidak ada baris <code>Double: 0</code> tambahan (tombol Enter sudah dibuang)"}), test: noZero }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-dice"), {
     id: "arduino-1-5-turn-dice", kind: "turn",
-    title: "Coin flip",
-    html: "<p>Each time someone types anything, flip a coin: print <code>Heads</code> or <code>Tails</code> by chance. Use <code>random(0, 2)</code>: it gives 0 or 1.</p>",
-    example: "Heads\nTails\nTails\nHeads", exampleTitle: "Your output could look like this (it is random):", exampleNote: "The checker types 12 times and checks every answer.",
+    title: I18N.t({"en":"Coin flip","ar":"رمي العملة","id":"Lempar koin"}),
+    html: I18N.t({"en":"<p>Each time someone types anything, flip a coin: print <code>Heads</code> or <code>Tails</code> by chance. Use <code>random(0, 2)</code>: it gives 0 or 1.</p>","ar":"<p>في كل مرة يكتب فيها أحد أي شيء، ارمِ عملة: اطبع <code>Heads</code> أو <code>Tails</code> بالصدفة. استخدم <code>random(0, 2)</code>: تعطي 0 أو 1.</p>","id":"<p>Setiap kali seseorang mengetik sesuatu, lempar koin: cetak <code>Heads</code> atau <code>Tails</code> secara acak. Pakai <code>random(0, 2)</code>: hasilnya 0 atau 1.</p>"}),
+    example: "Heads\nTails\nTails\nHeads", exampleTitle: I18N.t({"en":"Your output could look like this (it is random):","ar":"قد تبدو نتيجتك هكذا (فهي عشوائية):","id":"Hasilmu bisa seperti ini (karena acak):"}), exampleNote: I18N.t({"en":"The checker types 12 times and checks every answer.","ar":"الفاحص يكتب 12 مرة ويفحص كل إجابة.","id":"Pemeriksa mengetik 12 kali dan memeriksa setiap jawaban."}),
     input: true,
     starter: "void setup() {\n  Serial.begin(9600);\n  randomSeed(analogRead(A0));\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    while (Serial.available() > 0) {\n      Serial.read();\n    }\n    // flip the coin here\n\n  }\n}\n",
     run: { loops: 14, inputs: ["x\n", "x\n", "x\n", "x\n", "x\n", "x\n", "x\n", "x\n", "x\n", "x\n", "x\n", "x\n"] },
-    hints: ["int coin = random(0, 2);", "if (coin == 0) { Serial.println(\"Heads\"); } else { Serial.println(\"Tails\"); }"],
+    hints: [I18N.t({"en":"int coin = random(0, 2);","ar":"int coin = random(0, 2);","id":"int coin = random(0, 2);"}), I18N.t({"en":"if (coin == 0) { Serial.println(\"Heads\"); } else { Serial.println(\"Tails\"); }","ar":"if (coin == 0) { Serial.println(\"Heads\"); } else { Serial.println(\"Tails\"); }","id":"if (coin == 0) { Serial.println(\"Heads\"); } else { Serial.println(\"Tails\"); }"})],
     checks: [
-      { label: "One answer for every time something is typed (12)", test: function (r) { return r.lines.length === 12 || "There are " + r.lines.length + " lines, not 12."; } },
-      { label: "Every answer is <code>Heads</code> or <code>Tails</code>", test: function (r) { return lines(r).every(function (l) { return l === "Heads" || l === "Tails"; }); } },
-      { label: "Both Heads and Tails appear (it is really random)", test: function (r) { var l = lines(r); return l.indexOf("Heads") >= 0 && l.indexOf("Tails") >= 0; } },
-      { label: "Uses <code>random</code>", test: h.uses("random") }
+      { label: I18N.t({"en":"One answer for every time something is typed (12)","ar":"إجابة واحدة لكل مرة يُكتب فيها شيء (12)","id":"Satu jawaban untuk setiap ketikan (12)"}), test: function (r) { return r.lines.length === 12 || "There are " + r.lines.length + " lines, not 12."; } },
+      { label: I18N.t({"en":"Every answer is <code>Heads</code> or <code>Tails</code>","ar":"كل إجابة هي <code>Heads</code> أو <code>Tails</code>","id":"Setiap jawaban adalah <code>Heads</code> atau <code>Tails</code>"}), test: function (r) { return lines(r).every(function (l) { return l === "Heads" || l === "Tails"; }); } },
+      { label: I18N.t({"en":"Both Heads and Tails appear (it is really random)","ar":"تظهر Heads و Tails معاً (فهي عشوائية حقاً)","id":"Heads dan Tails sama-sama muncul (benar-benar acak)"}), test: function (r) { var l = lines(r); return l.indexOf("Heads") >= 0 && l.indexOf("Tails") >= 0; } },
+      { label: I18N.t({"en":"Uses <code>random</code>","ar":"يستخدم <code>random</code>","id":"Memakai <code>random</code>"}), test: h.uses("random") }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-game"), {
     id: "arduino-1-5-turn-game", kind: "turn",
-    title: "Child, teen or adult",
-    html: "<p>Someone types an age. Answer <code>Child</code> for under 13, <code>Teen</code> for 13 to 19, and <code>Adult</code> for 20 or more.</p>",
-    example: "> 8\nChild\n> 15\nTeen\n> 30\nAdult", exampleTitle: "When you type 8, 15 and 30, the Serial Monitor shows:", exampleNote: "The checker also tries 12, 13, 19 and 20.",
+    title: I18N.t({"en":"Child, teen or adult","ar":"طفل أم مراهق أم بالغ","id":"Anak, remaja, atau dewasa"}),
+    html: I18N.t({"en":"<p>Someone types an age. Answer <code>Child</code> for under 13, <code>Teen</code> for 13 to 19, and <code>Adult</code> for 20 or more.</p>","ar":"<p>يكتب أحد عمراً. أجب بـ <code>Child</code> لما دون 13، و <code>Teen</code> من 13 إلى 19، و <code>Adult</code> لـ 20 أو أكثر.</p>","id":"<p>Seseorang mengetik umur. Jawab <code>Child</code> untuk di bawah 13, <code>Teen</code> untuk 13 sampai 19, dan <code>Adult</code> untuk 20 atau lebih.</p>"}),
+    example: "> 8\nChild\n> 15\nTeen\n> 30\nAdult", exampleTitle: I18N.t({"en":"When you type 8, 15 and 30, the Serial Monitor shows:","ar":"عندما تكتب 8 و 15 و 30 يعرض Serial Monitor:","id":"Saat kamu mengetik 8, 15, dan 30, Serial Monitor menampilkan:"}), exampleNote: I18N.t({"en":"The checker also tries 12, 13, 19 and 20.","ar":"الفاحص يجرّب أيضاً 12 و 13 و 19 و 20.","id":"Pemeriksa juga mencoba 12, 13, 19, dan 20."}),
     input: true,
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    int age = Serial.parseInt();\n    while (Serial.available() > 0) {\n      Serial.read();\n    }\n    // if / else if / else here\n\n  }\n}\n",
     run: { loops: 12, inputs: ["8\n", "15\n", "30\n", "12\n", "13\n", "19\n", "20\n"] },
-    hints: ["if (age < 13) { ... } else if (age < 20) { ... } else { ... }"],
+    hints: [I18N.t({"en":"if (age < 13) { ... } else if (age < 20) { ... } else { ... }","ar":"if (age < 13) { ... } else if (age < 20) { ... } else { ... }","id":"if (age < 13) { ... } else if (age < 20) { ... } else { ... }"})],
     checks: [
-      { label: "8 → Child, 15 → Teen, 30 → Adult", test: function (r) { return lines(r).slice(0, 3).join(",") === "Child,Teen,Adult" || "Your first answers: " + lines(r).slice(0, 3).join(", "); } },
-      { label: "12 → Child, 13 → Teen, 19 → Teen, 20 → Adult", test: function (r) { return lines(r).slice(3, 7).join(",") === "Child,Teen,Teen,Adult" || "Check the borders: < 13 and < 20. You answered: " + lines(r).slice(3, 7).join(", "); } },
-      { label: "Exactly one answer per age", test: function (r) { return r.lines.length === 7; } }
+      { label: I18N.t({"en":"8 → Child, 15 → Teen, 30 → Adult","ar":"8 ← Child، و 15 ← Teen، و 30 ← Adult","id":"8 → Child, 15 → Teen, 30 → Adult"}), test: function (r) { return lines(r).slice(0, 3).join(",") === "Child,Teen,Adult" || "Your first answers: " + lines(r).slice(0, 3).join(", "); } },
+      { label: I18N.t({"en":"12 → Child, 13 → Teen, 19 → Teen, 20 → Adult","ar":"12 ← Child، و 13 ← Teen، و 19 ← Teen، و 20 ← Adult","id":"12 → Child, 13 → Teen, 19 → Teen, 20 → Adult"}), test: function (r) { return lines(r).slice(3, 7).join(",") === "Child,Teen,Teen,Adult" || "Check the borders: < 13 and < 20. You answered: " + lines(r).slice(3, 7).join(", "); } },
+      { label: I18N.t({"en":"Exactly one answer per age","ar":"إجابة واحدة بالضبط لكل عمر","id":"Tepat satu jawaban untuk tiap umur"}), test: function (r) { return r.lines.length === 7; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-5-test", kind: "project",
-    title: "Times table on request",
-    html: "<p>When someone types a number, the board prints the times table of that number, from 1 to 5. Then it waits for the next number. Use a loop for the table.</p>",
+    title: I18N.t({"en":"Times table on request","ar":"جدول الضرب عند الطلب","id":"Tabel perkalian sesuai permintaan"}),
+    html: I18N.t({"en":"<p>When someone types a number, the board prints the times table of that number, from 1 to 5. Then it waits for the next number. Use a loop for the table.</p>","ar":"<p>عندما يكتب أحد عدداً تطبع اللوحة جدول ضرب هذا العدد من 1 إلى 5. ثم تنتظر العدد التالي. استخدم حلقة للجدول.</p>","id":"<p>Saat seseorang mengetik angka, papan mencetak tabel perkalian angka itu dari 1 sampai 5. Lalu menunggu angka berikutnya. Pakai perulangan untuk tabelnya.</p>"}),
     example: "Type a number.\n> 3\n3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15\n> 7\n7 x 1 = 7\n...\n7 x 5 = 35",
-    exampleTitle: "Your output should look like this:", exampleNote: "Lines with &gt; are what you typed. Print <code>Type a number.</code> once at the start. The checker types 3 and then 7.",
+    exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"}), exampleNote: I18N.t({"en":"Lines with &gt; are what you typed. Print <code>Type a number.</code> once at the start. The checker types 3 and then 7.","ar":"الأسطر التي تبدأ بـ &gt; هي ما كتبته. اطبع <code>Type a number.</code> مرة واحدة في البداية. الفاحص يكتب 3 ثم 7.","id":"Baris yang diawali &gt; adalah yang kamu ketik. Cetak <code>Type a number.</code> sekali di awal. Pemeriksa mengetik 3 lalu 7."}),
     input: true,
     starter: "// Times table on request\nvoid setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 8, inputs: ["3\n", "7\n"] },
-    hints: ["In setup(): Serial.println(\"Type a number.\");", "In loop(): if (Serial.available() > 0) { int n = Serial.parseInt(); ... }", "Empty the waiting room after parseInt(), then: for (int i = 1; i <= 5; i++) { ... }"],
+    hints: [I18N.t({"en":"In setup(): Serial.println(\"Type a number.\");","ar":"في setup(): Serial.println(\"Type a number.\");","id":"Di setup(): Serial.println(\"Type a number.\");"}), I18N.t({"en":"In loop(): if (Serial.available() > 0) { int n = Serial.parseInt(); ... }","ar":"في loop(): if (Serial.available() > 0) { int n = Serial.parseInt(); ... }","id":"Di loop(): if (Serial.available() > 0) { int n = Serial.parseInt(); ... }"}), I18N.t({"en":"Empty the waiting room after parseInt(), then: for (int i = 1; i <= 5; i++) { ... }","ar":"أفرغ غرفة الانتظار بعد parseInt()، ثم: for (int i = 1; i <= 5; i++) { ... }","id":"Kosongkan ruang tunggu setelah parseInt(), lalu: for (int i = 1; i <= 5; i++) { ... }"})],
     checks: [
-      { label: "Starts with <code>Type a number.</code> (once)", test: function (r) { return lines(r)[0] === "Type a number." && h.count("Type a number.")(r) === 1; } },
-      { label: "3 → the table of 3 (<code>3 x 1 = 3</code> … <code>3 x 5 = 15</code>)", test: function (r) { return ["3 x 1 = 3", "3 x 3 = 9", "3 x 5 = 15"].every(function (t) { return lines(r).indexOf(t) >= 0; }) || "Check the format: 3 x 1 = 3"; } },
-      { label: "7 → the table of 7 (<code>7 x 5 = 35</code>)", test: function (r) { return ["7 x 1 = 7", "7 x 5 = 35"].every(function (t) { return lines(r).indexOf(t) >= 0; }); } },
-      { label: "Exactly 11 lines (no table of 0)", test: function (r) { return r.lines.length === 11 || (h.has("0 x 1")(r) ? "There is a table of 0: remove the Enter key after parseInt()." : "There are " + r.lines.length + " lines, not 11."); } },
-      { label: "Uses <code>parseInt</code> and a loop", test: function (r) { return h.uses("Serial.parseInt")(r) && (/\bfor\s*\(/.test(r.nostr) || (r.nostr.match(/\bwhile\s*\(/g) || []).length >= 2); } }
+      { label: I18N.t({"en":"Starts with <code>Type a number.</code> (once)","ar":"يبدأ بـ <code>Type a number.</code> (مرة واحدة)","id":"Dimulai dengan <code>Type a number.</code> (sekali)"}), test: function (r) { return lines(r)[0] === "Type a number." && h.count("Type a number.")(r) === 1; } },
+      { label: I18N.t({"en":"3 → the table of 3 (<code>3 x 1 = 3</code> … <code>3 x 5 = 15</code>)","ar":"3 ← جدول 3 (<code>3 x 1 = 3</code> … <code>3 x 5 = 15</code>)","id":"3 → tabel 3 (<code>3 x 1 = 3</code> … <code>3 x 5 = 15</code>)"}), test: function (r) { return ["3 x 1 = 3", "3 x 3 = 9", "3 x 5 = 15"].every(function (t) { return lines(r).indexOf(t) >= 0; }) || I18N.t({"en":"Check the format: 3 x 1 = 3","ar":"افحص الصيغة: 3 x 1 = 3","id":"Periksa formatnya: 3 x 1 = 3"}); } },
+      { label: I18N.t({"en":"7 → the table of 7 (<code>7 x 5 = 35</code>)","ar":"7 ← جدول 7 (<code>7 x 5 = 35</code>)","id":"7 → tabel 7 (<code>7 x 5 = 35</code>)"}), test: function (r) { return ["7 x 1 = 7", "7 x 5 = 35"].every(function (t) { return lines(r).indexOf(t) >= 0; }); } },
+      { label: I18N.t({"en":"Exactly 11 lines (no table of 0)","ar":"11 سطراً بالضبط (بلا جدول للصفر)","id":"Tepat 11 baris (tanpa tabel 0)"}), test: function (r) { return r.lines.length === 11 || (h.has("0 x 1")(r) ? I18N.t({"en":"There is a table of 0: remove the Enter key after parseInt().","ar":"يوجد جدول للصفر: احذف مفتاح Enter بعد parseInt().","id":"Ada tabel untuk 0: buang tombol Enter setelah parseInt()."}) : "There are " + r.lines.length + " lines, not 11."); } },
+      { label: I18N.t({"en":"Uses <code>parseInt</code> and a loop","ar":"يستخدم <code>parseInt</code> وحلقة","id":"Memakai <code>parseInt</code> dan perulangan"}), test: function (r) { return h.uses("Serial.parseInt")(r) && (/\bfor\s*\(/.test(r.nostr) || (r.nostr.match(/\bwhile\s*\(/g) || []).length >= 2); } }
     ]
   });
 })();
@@ -366,8 +542,7 @@ void loop() {
     counts[n]++;
     die.classList.remove("roll"); void die.offsetWidth; die.classList.add("roll");
     show(n);
-    document.getElementById("rollOut").innerHTML = "You rolled a <b>" + n + "</b>. Rolls so far: " +
-      [1, 2, 3, 4, 5, 6].map(function (k) { return k + ":" + counts[k]; }).join("  ") + ". Never a 7!";
+    document.getElementById("rollOut").innerHTML = I18N.f({"en": "You rolled a <b>{n}</b>. Rolls so far: {list}. Never a 7!", "ar": "حصلت على <b>{n}</b>. الرميات حتى الآن: {list}. لا يظهر 7 أبداً!", "id": "Kamu mendapat <b>{n}</b>. Lemparan sejauh ini: {list}. Tidak pernah ada 7!"}, { n: n, list: [1, 2, 3, 4, 5, 6].map(function (k) { return k + ":" + counts[k]; }).join("  ") });
   });
 
   /* guessing game, same logic as the sketch */
@@ -376,7 +551,7 @@ void loop() {
   function newGame(first) {
     secret = 1 + Math.floor(Math.random() * 100); tries = 0;
     if (first) print("I am thinking of a number from 1 to 100.\nType your guess.\n");
-    document.getElementById("gTries").textContent = "tries: 0";
+    document.getElementById("gTries").textContent = I18N.f({"en": "tries: {n}", "ar": "المحاولات: {n}", "id": "percobaan: {n}"}, { n: 0 });
   }
   document.getElementById("gForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -385,7 +560,7 @@ void loop() {
     var m = txt.match(/-?\d+/), guess = m ? parseInt(m[0], 10) : 0;   // parseInt() gives 0 when there is no number
     if (guess >= 1 && guess <= 100) {
       tries++;
-      document.getElementById("gTries").textContent = "tries: " + tries;
+      document.getElementById("gTries").textContent = I18N.f({"en": "tries: {n}", "ar": "المحاولات: {n}", "id": "percobaan: {n}"}, { n: tries });
       if (guess > secret) print(guess + " is too big!\n");
       else if (guess < secret) print(guess + " is too small!\n");
       else {
