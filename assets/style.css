@@ -561,6 +561,26 @@ details.level .lvl-body { padding: 0 16px 14px; }
 .psu-knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
 .psu-knobs .knob { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 .psu-pic svg { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+/* function generator (instruments.js Instr.gen) */
+.gen { display: grid; gap: 10px; margin: 14px 0; }
+.gen-face { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #2B3442; border-radius: 14px; padding: 12px; direction: ltr; }
+.gen-disp { background: #0B1220; color: #E6EDF3; border-radius: 8px; padding: 6px 10px; font-family: Consolas, monospace; flex: 1 1 260px; min-width: 0; }
+.gd-top { display: flex; flex-wrap: wrap; gap: 4px 10px; font-weight: 800; font-size: 0.85rem; }
+.gd-shape { color: #FFE45C; }
+.gd-load { color: #36C5F0; }
+.gd-out { color: #9AA7B8; margin-inline-start: auto; }
+.gd-out.on { color: #5CE07A; }
+.gd-wave { display: block; width: 100%; max-width: 260px; height: 46px; margin: 2px 0; }
+.gd-vals { display: flex; flex-wrap: wrap; gap: 2px 14px; font-weight: 700; font-size: 1.05rem; }
+.gd-vals small { display: block; font-size: 0.72rem; color: #9AA7B8; font-weight: 600; }
+.gen-out { font-weight: 800; }
+.gen-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 8px; }
+.gen-f { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 10px; min-width: 0; }
+.gen-f[hidden] { display: none; }
+.gen-f input { font: inherit; font-size: 0.95rem; padding: 3px 8px; border: 1.5px solid var(--ink); border-radius: 8px; min-width: 0; flex: 1 1 90px; direction: ltr; }
+.gen-f .btn { padding: 2px 12px; }
+.gen-pts { grid-column: 1 / -1; }
+.g-shape { direction: ltr; }
 .task-slot { margin: 0 0 10px; min-width: 0; }
 .ans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px 14px; margin: 8px 0; }
 .ans { display: grid; gap: 3px; font-weight: 600; font-size: 0.95rem; min-width: 0; }

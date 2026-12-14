@@ -2,7 +2,7 @@
    Used by the Instruments course (instruments/). Load after common.js (and i18n.js in <head>).
 
    Instr.scope(el, opts)  -> api        opts = {
-       channels: [{ sig: {shape:"sine"|"square"|"triangle"|"pulse"|"dc", freq, vpp, offset, duty, rise, phase (degrees), noise, ripple: {vpp, freq}}, probe: 10, name }],
+       channels: [{ sig: {shape:"sine"|"square"|"triangle"|"pulse"|"ramp"|"arb"|"dc", freq, vpp, offset, duty, rise, phase (degrees), noise, ripple: {vpp, freq}}, probe: 10, name }],
        start: { ch: [{ vdiv, coupling, probe, pos, on }], tdiv, hpos, trig: { src, edge, level, mode } },
        show: ["vert","horiz","trig","meas","cur","run","save","label"]   (controls to show; default all but save/label) }
      api.state()  -> settings + computed: triggered, clipped[], heightDiv[], periods[], meas[c].{freq,period,vpp,vmax,vmin,vavg,duty,rise},
@@ -13,6 +13,9 @@
                         links: { J1: { a, b, i, vOpen: {tp: volts} } }, power: true, canPower: true }
      api.state() -> { mode, socket, red, black, power, links, fuse, reading: {value, unit, text, ol} }
    Instr.psu(el, opts)    -> api        opts = { loads: [{ id, label, kind: "led"|"r"|"short"|"none", r, vf, imax, pmax }], vset, ilim }
+   Instr.gen(el, opts)    -> api        function / arbitrary generator. opts = { start: {shape, freq, vpp, offset, duty, points, load: "hiz"|"50", out},
+       loads: [{ id, label, r }] (what the output is connected to; r in ohms), scope: scope api, ch: scope channel, shapes: [...] }
+     api.state() -> settings + { conn, r, actual: {vpp, offset, min, max}, sig, errors }   (output impedance 50 ohm)
    Instr.task(el, def)    -> api        def = { id, title, html, example, exampleTitle, exampleNote, setup(slot) -> inst,
                                                 inputs: [{ id, label, unit, options }], checks: [{ label, test(ctx) }], hints }
      ctx = { inst, val(id), q(id) -> {v, unit} | null (a value with SI prefix, e.g. "4,7 mA") }
@@ -58,6 +61,8 @@
       var x = ((t * s.freq + (s.phase || 0) / 360) % 1 + 1) % 1;
       if (s.shape === "sine") v = off + A * Math.sin(2 * Math.PI * x);
       else if (s.shape === "triangle") v = off + A * (x < 0.5 ? -1 + 4 * x : 3 - 4 * x);
+      else if (s.shape === "ramp") v = off + A * (-1 + 2 * x);
+      else if (s.shape === "arb") { var pts = s.points && s.points.length ? s.points : [0]; v = off + A * pts[Math.min(pts.length - 1, Math.floor(x * pts.length))]; }
       else {
         var d = s.duty !== undefined ? s.duty : 0.5, r = (s.rise || 0) / 0.8 * s.freq;
         var lo = s.shape === "pulse" ? off : off - A, hi = s.shape === "pulse" ? off + 2 * A : off + A;
@@ -825,6 +830,130 @@
   }
 
   /* =====================================================================
+     Function / arbitrary generator (50 ohm output)
+     ===================================================================== */
+  var GSHAPES = [["sine", "∿ Sine"], ["square", "⊓ Square"], ["triangle", "∧ Triangle"], ["ramp", "⟋ Ramp"], ["pulse", "⊓_ Pulse"], ["arb", "Arb"]];
+  function gen(el, opts) {
+    var s0 = opts.start || {};
+    var st = { shape: s0.shape || "sine", freq: s0.freq || 1000, vpp: s0.vpp !== undefined ? s0.vpp : 1, offset: s0.offset || 0, duty: s0.duty || 50,
+      points: (s0.points || [-1, -0.5, 0, 0.5, 1, 0.5, 0, -0.5]).slice(), load: s0.load || "hiz", out: !!s0.out, conn: (opts.loads && opts.loads[0].id) || "scope", errors: 0 };
+    var loads = opts.loads || [{ id: "scope", label: { en: "Scope input (1 MΩ)", ar: "دخل الراسم (1 MΩ)", id: "Input osiloskop (1 MΩ)" }, r: 1e6 }];
+    var shapes = GSHAPES.filter(function (x) { return !opts.shapes || opts.shapes.indexOf(x[0]) >= 0; });
+    var listeners = [];
+    el.classList.add("gen");
+    var FIELDS = [["freq", tr("Frequency"), "Hz", "1 kHz"], ["vpp", tr("Amplitude"), "V", "2 Vpp"], ["offset", tr("Offset"), "V", "0 V"], ["duty", tr("Duty"), "%", "50 %"]];
+    el.innerHTML =
+      '<div class="gen-face ltr">' +
+        '<div class="gen-disp"><div class="gd-top"><span class="gd-shape"></span><span class="gd-load"></span><span class="gd-out"></span></div><svg class="gd-wave" viewBox="0 0 200 50" aria-hidden="true"><path d="M0 25 H200" stroke="rgba(160,180,200,0.35)"/><path class="gd-path" fill="none" stroke="#FFE45C" stroke-width="2.5"/></svg><div class="gd-vals"></div></div>' +
+        '<button type="button" class="btn gen-out">OUTPUT</button>' +
+      "</div>" +
+      '<div class="sc-line"><span class="k-lbl">' + tr("Shape") + "</span>" + seg("g-shape", shapes, "Shape") + "</div>" +
+      '<div class="gen-fields">' + FIELDS.map(function (f) {
+        return '<label class="gen-f" data-f="' + f[0] + '"><span class="k-lbl">' + f[1] + '</span><input data-g="' + f[0] + '" autocomplete="off" spellcheck="false" placeholder="' + f[3] + '"><button type="button" class="btn g-set">' + tr("Set") + "</button></label>";
+      }).join("") +
+      '<label class="gen-f gen-pts" data-f="points"><span class="k-lbl">' + tr("Points (−1 … +1)") + '</span><input data-g="points" autocomplete="off" spellcheck="false" placeholder="-1, 0, 1, 0"><button type="button" class="btn g-set">' + tr("Set") + "</button></label></div>" +
+      '<div class="sc-line"><span class="k-lbl">' + tr("Output load setting") + "</span>" + seg("g-load", [["hiz", "High-Z"], ["50", "50 Ω"]], "Load setting") + "</div>" +
+      (loads.length > 1 ? '<div class="sc-line"><span class="k-lbl">' + tr("Connected to the output") + "</span>" + seg("g-conn", loads.map(function (l) { return [l.id, L(l.label)]; }), "Connected to") + "</div>" : "") +
+      '<p class="dmm-msg" aria-live="polite"></p>';
+    var msg = el.querySelector(".dmm-msg");
+    function say(t, bad) { msg.textContent = t ? L(t) : ""; msg.className = "dmm-msg" + (bad ? " bad" : ""); }
+    function emfK() { return st.load === "50" ? 2 : 1; }   /* the generator doubles its inside voltage when you tell it a 50 ohm load is there */
+    function maxOut() { return st.load === "50" ? 5 : 10; } /* highest peak in volts for this setting */
+    function apply(f, text) {
+      var cur = { vpp: st.vpp, offset: st.offset };
+      if (f === "points") {
+        var nums = String(text).split(/[,;\s]+/).filter(function (x) { return x !== ""; }).map(function (x) { return parseFloat(x.replace(",", ".")); });
+        if (nums.length < 2 || nums.length > 64 || nums.some(function (x) { return !isFinite(x) || x < -1 || x > 1; })) { st.errors++; return say({ en: "Points: 2 to 64 numbers from −1 to +1, with commas between them.", ar: "النقاط: من 2 إلى 64 رقماً بين −1 و +1، بينها فواصل.", id: "Titik: 2 sampai 64 angka dari −1 sampai +1, dipisah koma." }, true); }
+        st.points = nums; say(""); return changed();
+      }
+      var raw = String(text).trim().replace(/hz$/i, "Hz").replace(/\s*Vpp$/i, " V").replace(/\s*(Vpk|Vp)$/i, " Vpk");
+      var pk = /Vpk$/.test(raw); if (pk) raw = raw.replace(/\s*Vpk$/, " V");
+      var q = parseQ(raw);
+      var unit = { freq: "Hz", vpp: "V", offset: "V", duty: "%" }[f];
+      if (!q) { st.errors++; return say({ en: "Type a number and a unit, like " + { freq: "1 kHz", vpp: "2 Vpp", offset: "1.5 V", duty: "25 %" }[f] + ".", ar: "اكتب رقماً ووحدة، مثل " + { freq: "1 kHz", vpp: "2 Vpp", offset: "1.5 V", duty: "25 %" }[f] + ".", id: "Ketik angka dan satuan, seperti " + { freq: "1 kHz", vpp: "2 Vpp", offset: "1,5 V", duty: "25 %" }[f] + "." }, true); }
+      if (q.unit && q.unit !== unit) { st.errors++; return say({ en: "Wrong unit. This field needs " + unit + ".", ar: "وحدة خطأ. هذا الحقل يحتاج " + unit + ".", id: "Satuan salah. Kolom ini butuh " + unit + "." }, true); }
+      var v = q.v;
+      if (f === "vpp" && pk) v = v * 2;
+      if (f === "freq" && (v < 0.01 || v > 10e6)) { st.errors++; return say({ en: "This generator makes 10 mHz to 10 MHz. Check the prefix: m = milli, M = mega.", ar: "هذا المولّد يعطي من 10 mHz إلى 10 MHz. افحص البادئة: m = ملّي، M = ميغا.", id: "Generator ini membuat 10 mHz sampai 10 MHz. Cek awalannya: m = mili, M = mega." }, true); }
+      if (f === "duty" && (v < 1 || v > 99)) { st.errors++; return say({ en: "Duty must be from 1 % to 99 %.", ar: "نسبة التشغيل يجب أن تكون من 1 % إلى 99 %.", id: "Duty harus dari 1 % sampai 99 %." }, true); }
+      if (f === "vpp" && v < 0.002) { st.errors++; return say({ en: "The smallest amplitude is 2 mVpp.", ar: "أصغر سعة هي 2 mVpp.", id: "Amplitudo terkecil 2 mVpp." }, true); }
+      if (f === "vpp") cur.vpp = v; if (f === "offset") cur.offset = v;
+      if (Math.abs(cur.offset) + cur.vpp / 2 > maxOut() + 1e-9) {
+        st.errors++;
+        return say({ en: "Too big. With the " + (st.load === "50" ? "50 Ω" : "High-Z") + " setting the output can only go from −" + maxOut() + " V to +" + maxOut() + " V (offset ± amplitude ÷ 2).", ar: "كبير جداً. مع إعداد " + (st.load === "50" ? "50 Ω" : "High-Z") + " يستطيع الخرج أن يكون فقط من −" + maxOut() + " V إلى +" + maxOut() + " V (الإزاحة ± السعة ÷ 2).", id: "Terlalu besar. Dengan pengaturan " + (st.load === "50" ? "50 Ω" : "High-Z") + " output hanya bisa dari −" + maxOut() + " V sampai +" + maxOut() + " V (offset ± amplitudo ÷ 2)." }, true);
+      }
+      st[f] = v; say(""); changed();
+    }
+    el.querySelectorAll(".gen-f").forEach(function (lab) {
+      var f = lab.getAttribute("data-f"), inp = lab.querySelector("input");
+      lab.querySelector(".g-set").addEventListener("click", function () { apply(f, inp.value); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(f, inp.value); } });
+    });
+    onSeg(el.querySelector(".g-shape"), function (v) { st.shape = v; changed(); });
+    onSeg(el.querySelector(".g-load"), function (v) {
+      st.load = v;
+      if (Math.abs(st.offset) + st.vpp / 2 > maxOut()) { var k = maxOut() / (Math.abs(st.offset) + st.vpp / 2); st.vpp *= k; st.offset *= k; }
+      changed();
+    });
+    if (el.querySelector(".g-conn")) onSeg(el.querySelector(".g-conn"), function (v) { st.conn = v; changed(); });
+    el.querySelector(".gen-out").addEventListener("click", function () { st.out = !st.out; changed(); });
+    function actual() {
+      var ld = loads.filter(function (l) { return l.id === st.conn; })[0] || loads[0];
+      var k = emfK() * ld.r / (ld.r + 50);
+      return { k: k, r: ld.r, vpp: st.out ? st.vpp * k : 0, offset: st.out ? st.offset * k : 0 };
+    }
+    function sig() {
+      var a = actual();
+      if (!st.out) return { shape: "dc", offset: 0, vpp: 0 };
+      var sh = st.shape === "pulse" ? "square" : st.shape;
+      var o = { shape: sh, freq: st.freq, vpp: a.vpp, offset: a.offset };
+      if (st.shape === "square") { o.duty = 0.5; o.rise = 8e-9; }
+      if (st.shape === "pulse") { o.duty = st.duty / 100; o.rise = 8e-9; }
+      if (st.shape === "arb") o.points = st.points.slice();
+      return o;
+    }
+    function fmt(v, unit) { return eng(v, unit, 4); }
+    function drawIcon() {
+      var s = { shape: st.shape === "pulse" ? "square" : st.shape, freq: 2, vpp: 2, offset: 0, duty: st.shape === "pulse" ? st.duty / 100 : 0.5, points: st.points }, d = "";
+      for (var i = 0; i <= 200; i += 2) d += (i ? "L" : "M") + i + " " + (25 - 19 * wave(s, i / 200)).toFixed(1);
+      el.querySelector(".gd-path").setAttribute("d", d);
+    }
+    function changed() {
+      var a = actual();
+      el.querySelector(".gd-shape").textContent = st.shape.toUpperCase();
+      el.querySelector(".gd-load").textContent = st.load === "50" ? "Load 50 Ω" : "Load High-Z";
+      el.querySelector(".gd-out").textContent = st.out ? "OUT ON" : "OUT OFF";
+      el.querySelector(".gd-out").classList.toggle("on", st.out);
+      var vals = [["Freq", fmt(st.freq, "Hz")], ["Ampl", fmt(st.vpp, "Vpp")], ["Offset", fmt(st.offset, "V")]];
+      if (st.shape === "pulse") vals.push(["Duty", st.duty.toFixed(1) + " %"]);
+      if (st.shape === "arb") vals.push(["Points", String(st.points.length)]);
+      el.querySelector(".gd-vals").innerHTML = vals.map(function (x) { return "<span><small>" + x[0] + "</small>" + esc(x[1]) + "</span>"; }).join("");
+      drawIcon();
+      setSeg(el.querySelector(".g-shape"), st.shape);
+      setSeg(el.querySelector(".g-load"), st.load);
+      if (el.querySelector(".g-conn")) setSeg(el.querySelector(".g-conn"), st.conn);
+      el.querySelector('.gen-f[data-f="duty"]').hidden = st.shape !== "pulse";
+      el.querySelector('.gen-f[data-f="points"]').hidden = st.shape !== "arb";
+      var ob = el.querySelector(".gen-out"); ob.classList.toggle("go", st.out); ob.setAttribute("aria-pressed", st.out ? "true" : "false"); ob.textContent = "OUTPUT " + (st.out ? "ON" : "OFF");
+      if (opts.scope) opts.scope.setSignal(opts.ch || 0, sig(), 1);
+      listeners.forEach(function (f) { f(api.state()); });
+    }
+    var api = {
+      el: el,
+      state: function () {
+        var a = actual();
+        return { shape: st.shape, freq: st.freq, vpp: st.vpp, offset: st.offset, duty: st.duty, points: st.points.slice(), load: st.load, out: st.out, conn: st.conn, r: a.r, errors: st.errors,
+          actual: { vpp: a.vpp, offset: a.offset, min: a.offset - a.vpp / 2, max: a.offset + a.vpp / 2 }, sig: sig() };
+      },
+      set: function (o) { Object.keys(o).forEach(function (k) { st[k] = o[k]; }); changed(); },
+      onChange: function (f) { listeners.push(f); }
+    };
+    el.querySelectorAll("[data-g]").forEach(function (inp) { var f = inp.getAttribute("data-g"); inp.value = f === "points" ? st.points.join(", ") : f === "vpp" ? short(st.vpp, "Vpp") : f === "duty" ? st.duty + " %" : short(st[f], f === "freq" ? "Hz" : "V"); });
+    changed();
+    return api;
+  }
+
+  /* =====================================================================
      Task box with typed answers, checked on the page
      ===================================================================== */
   function task(el, def) {
@@ -898,5 +1027,5 @@
     return { el: el, inst: inst, ctx: ctx };
   }
 
-  window.Instr = { scope: scope, dmm: dmm, psu: psu, task: task, parseQ: parseQ, eng: eng, near: near, wave: wave };
+  window.Instr = { scope: scope, dmm: dmm, psu: psu, gen: gen, task: task, parseQ: parseQ, eng: eng, near: near, wave: wave };
 })();

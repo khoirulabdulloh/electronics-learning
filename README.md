@@ -23,9 +23,9 @@ You do not need a GitHub account or any download to use the lessons.
 | Folder | Course | Status |
 |---|---|---|
 | `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, op-amps, 555 and PWM, digital logic | Modules 1–6 done; older lessons 1–2 + capacitor lab (English) |
-| `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, evidence | Modules 1, 2, 3, 4, 6 done; 5 function generator planned |
+| `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
 | `arduino/` | Arduino: from installing the IDE to final projects | Parts 0–6 done (complete) |
-| `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library | Modules 1–2 done; 3 state machines, 4 code that never waits, 5 STM32 HAL planned |
+| `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL | Modules 1–5 done |
 | `arm/` | ARM microcontrollers | Coming soon |
 
 Basic electronics, Instruments and Embedded patterns: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.

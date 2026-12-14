@@ -117,11 +117,11 @@
     title: { en: "From table to code: the coin gate", ar: "من الجدول إلى الكود: بوابة العملة", id: "Dari tabel ke kode: gerbang koin" },
     html: {
       en: "<p>Type events in the box: <code>c</code> = a coin, <code>p</code> = a push. Make the code follow this table exactly.</p>" +
-        "<table class='cheat ltr'><thead><tr><th>state \\ event</th><th>c (coin)</th><th>p (push)</th></tr></thead><tbody><tr><td>LOCKED</td><td>→ OPEN, print OPEN</td><td>stay, print PAY FIRST</td></tr><tr><td>OPEN</td><td>stay, print THANK YOU</td><td>→ LOCKED, print LOCKED</td></tr></tbody></table>",
+        "<div class='scroll'><table class='cheat ltr'><thead><tr><th>state \\ event</th><th>c (coin)</th><th>p (push)</th></tr></thead><tbody><tr><td>LOCKED</td><td>→ OPEN, print OPEN</td><td>stay, print PAY FIRST</td></tr><tr><td>OPEN</td><td>stay, print THANK YOU</td><td>→ LOCKED, print LOCKED</td></tr></tbody></table></div>",
       ar: "<p>اكتب الأحداث في المربع: <code>c</code> = عملة، <code>p</code> = دفع. اجعل الكود يتبع هذا الجدول تماماً.</p>" +
-        "<table class='cheat ltr'><thead><tr><th>state \\ event</th><th>c (coin)</th><th>p (push)</th></tr></thead><tbody><tr><td>LOCKED</td><td>→ OPEN, print OPEN</td><td>stay, print PAY FIRST</td></tr><tr><td>OPEN</td><td>stay, print THANK YOU</td><td>→ LOCKED, print LOCKED</td></tr></tbody></table>",
+        "<div class='scroll'><table class='cheat ltr'><thead><tr><th>state \\ event</th><th>c (coin)</th><th>p (push)</th></tr></thead><tbody><tr><td>LOCKED</td><td>→ OPEN, print OPEN</td><td>stay, print PAY FIRST</td></tr><tr><td>OPEN</td><td>stay, print THANK YOU</td><td>→ LOCKED, print LOCKED</td></tr></tbody></table></div>",
       id: "<p>Ketik event di kotak: <code>c</code> = koin, <code>p</code> = dorong. Buat kodenya mengikuti tabel ini persis.</p>" +
-        "<table class='cheat ltr'><thead><tr><th>state \\ event</th><th>c (coin)</th><th>p (push)</th></tr></thead><tbody><tr><td>LOCKED</td><td>→ OPEN, print OPEN</td><td>tetap, print PAY FIRST</td></tr><tr><td>OPEN</td><td>tetap, print THANK YOU</td><td>→ LOCKED, print LOCKED</td></tr></tbody></table>"
+        "<div class='scroll'><table class='cheat ltr'><thead><tr><th>state \\ event</th><th>c (coin)</th><th>p (push)</th></tr></thead><tbody><tr><td>LOCKED</td><td>→ OPEN, print OPEN</td><td>tetap, print PAY FIRST</td></tr><tr><td>OPEN</td><td>tetap, print THANK YOU</td><td>→ LOCKED, print LOCKED</td></tr></tbody></table></div>"
     },
     input: true,
     example: "LOCKED\nOPEN\nLOCKED\nPAY FIRST\nOPEN\nTHANK YOU\nLOCKED",

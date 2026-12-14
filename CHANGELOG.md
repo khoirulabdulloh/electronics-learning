@@ -2,6 +2,28 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-14 (Embedded patterns 3–5, function generator)
+
+### Added
+- **Embedded patterns module 3 "State machines"** (`embedded/3-state-machines.html`): lamp lab (OFF/ON/BLINK map with
+  the running code line), gate diagram + transition table, `enum` + `switch`, timed states with `millis()`. Tasks: lamp
+  modes, coin gate (Serial input), test project stair light; level up: traffic light, crossing, parking gate.
+- **Module 4 "Code that never waits"** (`embedded/4-code-that-never-waits.html`): three-lane lab (delay / millis /
+  interrupt) with a short press and a 1 ms pulse, `attachInterrupt`, `volatile` flags, short ISRs. Tasks: blink and
+  listen, two rhythms, test project pulse counter; level up: stopwatch, debounce with millis, ISR lock-out.
+- **Module 5 "The same patterns on STM32"** (`embedded/5-stm32-hal.html`): Arduino → HAL phrase book, pin-name decoder,
+  CubeIDE `main.c` skeleton. Tasks run in a HAL mode of the simulator (`HAL_GPIO_*`, `HAL_GetTick`, `HAL_Delay`,
+  EXTI callback, `HAL_I2C_Mem_Read/Write`, `printf`): blink LD2, 3-mode lamp with B1, test project EXTI flag;
+  level up: two pins one mask, stair light, DS3231 over HAL.
+- **Instruments module 5 "Function generator"** (`instruments/5-function-generator.html`): generator wired to the
+  scope (shape incl. ramp, pulse and arbitrary points, typed values with units, offset limits, Output ON/OFF,
+  High-Z vs 50 Ω load setting with a 50 Ω output). Tasks: 1 kHz 2 Vpp sine, 0–5 V square, PWM test signal with
+  scope proof; level up: Vpp/Vpk/Vrms, the 50 Ω trap, arbitrary staircase.
+- `assets/arduino-sim.js`: `enum`/`typedef enum`, `switch`/`case`, `static` locals, interrupts (`attachInterrupt`,
+  CHANGE/FALLING/RISING, `noInterrupts`), STM32 HAL mode (`main()` + `while (1)`, GPIO/EXTI/I2C/UART). Tests in
+  `tools/sim-test.js`. `assets/tasks.js`: `monitor` and `ledName` options, `r.isrCount`.
+- `assets/instruments.js`: `Instr.gen` (function / arbitrary generator), wave shapes `ramp` and `arb`.
+
 ## 2026-12-14 (Basic electronics)
 
 ### Added
