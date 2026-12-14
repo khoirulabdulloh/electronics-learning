@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="إيجاد الأعطال" data-title-id="Fault finding">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Fault finding</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<style>
+  .seven { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .seven li { counter-increment: s; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
+  .seven li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .levels div { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+  .levels div.basic { border-color: var(--farad); } .levels div.mid { border-color: var(--volt); } .levels div.adv { border-color: var(--ohm); }
+  .levels p { margin: 4px 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a>
+    <span class="crumb"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Course · find, prove, repair, modify</span><span lang="ar">دورة · ابحث، أثبت، أصلح، عدّل</span><span lang="id">Kursus · cari, buktikan, perbaiki, modifikasi</span></span>
+      <h1><span lang="en">Fault finding and repair</span><span lang="ar">إيجاد الأعطال والإصلاح</span><span lang="id">Mencari kerusakan dan memperbaiki</span></h1>
+<p lang="en">Find faults with a method, prove them with evidence, repair to the standard and modify a circuit on request. <mark>Every module uses training board FB-1, on the page and on the bench.</mark></p>
+<p lang="ar">اعثر على الأعطال بطريقة، وأثبتها بالدليل، وأصلح حسب المعيار، وعدّل الدائرة حسب الطلب. <mark>كل وحدة تستخدم لوحة التدريب FB-1، في الصفحة وعلى طاولة العمل.</mark></p>
+<p lang="id">Temukan kerusakan dengan metode, buktikan dengan bukti, perbaiki sesuai standar dan modifikasi rangkaian sesuai permintaan. <mark>Semua modul memakai papan latih FB-1, di halaman dan di meja kerja.</mark></p>
+<p lang="en">Start after <a href="../instruments/index.html">Instruments</a> and <a href="../assembly/index.html">Assembly</a>.</p>
+<p lang="ar">ابدأ بعد <a href="../instruments/index.html">أجهزة القياس</a> و<a href="../assembly/index.html">التجميع</a>.</p>
+<p lang="id">Mulai setelah <a href="../instruments/index.html">Instrumen</a> dan <a href="../assembly/index.html">Perakitan</a>.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="20" y="30" width="200" height="150" rx="12" fill="#1F6E43"/><rect x="60" y="70" width="40" height="30" rx="3" fill="#1B2A41"/><rect x="120" y="120" width="50" height="16" rx="6" fill="#D8C39A"/><circle cx="180" cy="70" r="12" fill="#E2412E"/><g fill="#F5D90A"><circle cx="50" cy="150" r="6"/><circle cx="110" cy="56" r="6"/><circle cx="196" cy="150" r="6"/></g><path d="M240 60 L196 150" stroke="#C62F2F" stroke-width="5" stroke-linecap="round"/><path d="M262 70 L50 150" stroke="#11161D" stroke-width="5" stroke-linecap="round" opacity="0.0"/><rect x="236" y="40" width="90" height="130" rx="12" fill="#1B2A41"/><rect x="246" y="52" width="70" height="34" rx="4" fill="#C9D7C2"/><text x="281" y="76" font-family="Consolas,monospace" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">0.00 V</text><text x="170" y="206" font-size="15" font-weight="800" fill="#2563C9" text-anchor="middle">✗ → ✓</text></svg>
+    </div>
+  </header>
+
+  <section class="part" id="modules">
+    <span class="part-num"><span lang="en">Modules</span><span lang="ar">الوحدات</span><span lang="id">Modul</span></span>
+    <h2><span lang="en">Do the modules in order</span><span lang="ar">ادرس الوحدات بالترتيب</span><span lang="id">Kerjakan modul secara berurutan</span></h2>
+    <div class="lessons">
+      <a class="lesson-card" href="1-expected-values.html"><b><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></b><h4><span lang="en">Know the good values</span><span lang="ar">اعرف القيم السليمة</span><span lang="id">Kenali nilai yang benar</span></h4><p lang="en">Expected values from the schematic, power-off resistance, tolerance and worst case.</p><p lang="ar">القيم المتوقعة من المخطط، المقاومة بدون تغذية، التفاوت وأسوأ حالة.</p><p lang="id">Nilai harapan dari skema, resistansi daya mati, toleransi dan worst case.</p></a>
+      <a class="lesson-card" href="2-find-the-fault.html"><b><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></b><h4><span lang="en">Find the fault step by step</span><span lang="ar">اعثر على العطل خطوة بخطوة</span><span lang="id">Cari kerusakan langkah demi langkah</span></h4><p lang="en">Six steps, half-splitting, fault signatures, random faults.</p><p lang="ar">ست خطوات، التقسيم إلى نصفين، بصمات الأعطال، أعطال عشوائية.</p><p lang="id">Enam langkah, half-splitting, ciri kerusakan, kerusakan acak.</p></a>
+      <a class="lesson-card" href="3-record-evidence.html"><b><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></b><h4><span lang="en">Record the evidence</span><span lang="ar">سجّل الدليل</span><span lang="id">Catat buktinya</span></h4><p lang="en">Fault record with ten fields, units, photos, printable blank record.</p><p lang="ar">سجل عطل بعشرة حقول، الوحدات، الصور، سجل فارغ للطباعة.</p><p lang="id">Catatan kerusakan sepuluh kolom, satuan, foto, lembar kosong untuk dicetak.</p></a>
+      <a class="lesson-card" href="4-repair.html"><b><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></b><h4><span lang="en">Repair to the standard</span><span lang="ar">أصلح حسب المعيار</span><span lang="id">Perbaiki sesuai standar</span></h4><p lang="en">Desoldering, IPC-7711/7721, rework vs repair, retest.</p><p lang="ar">إزالة اللحام، IPC-7711/7721، إعادة العمل مقابل الإصلاح، إعادة الاختبار.</p><p lang="id">Desolder, IPC-7711/7721, rework vs repair, uji ulang.</p></a>
+      <a class="lesson-card" href="5-modification.html"><b><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></b><h4><span lang="en">Modify a circuit</span><span lang="ar">عدّل دائرة</span><span lang="id">Modifikasi rangkaian</span></h4><p lang="en">E-series values, new R2 and R3, change note and revision.</p><p lang="ar">قيم سلسلة E، ‏R2 و R3 جديدتان، ملاحظة التغيير والمراجعة.</p><p lang="id">Nilai seri E, R2 dan R3 baru, catatan perubahan dan revisi.</p></a>
+      <div class="lesson-card soon"><b><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></b><h4><span lang="en">Digital and microcontroller faults</span><span lang="ar">أعطال الدوائر الرقمية والمتحكمات</span><span lang="id">Kerusakan digital dan mikrokontroler</span></h4><p lang="en">Coming soon. Logic levels, stuck pins, clock and reset, I2C with a logic analyzer.</p><p lang="ar">قريباً. مستويات المنطق، أطراف عالقة، الساعة وإعادة الضبط، I2C بمحلل منطقي.</p><p lang="id">Segera. Level logika, pin macet, clock dan reset, I2C dengan logic analyzer.</p></div>
+      <div class="lesson-card soon"><b><span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></b><h4><span lang="en">Mock test: competition format</span><span lang="ar">اختبار تجريبي: صيغة المسابقة</span><span lang="id">Uji coba: format lomba</span></h4><p lang="en">Coming soon. Three faults and one modification in 60 minutes, with a marking scheme.</p><p lang="ar">قريباً. ثلاثة أعطال وتعديل واحد في 60 دقيقة، مع جدول تقييم.</p><p lang="id">Segera. Tiga kerusakan dan satu modifikasi dalam 60 menit, dengan skema penilaian.</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="how">
+    <span class="part-num"><span lang="en">How it works</span><span lang="ar">كيف تعمل</span><span lang="id">Cara kerjanya</span></span>
+    <h2><span lang="en">Every module has the same 7 steps</span><span lang="ar">كل وحدة فيها نفس الخطوات السبع</span><span lang="id">Setiap modul punya 7 langkah yang sama</span></h2>
+    <ol class="seven" lang="en"><li>Why it matters</li><li>New words</li><li>Try it first</li><li>Understand the pattern</li><li>Your turn (checked on the page)</li><li>Level up + job sheet</li><li>If it does not work</li></ol>
+    <ol class="seven" lang="ar"><li>لماذا هذا مهم</li><li>كلمات جديدة</li><li>جرّب أولاً</li><li>افهم النمط</li><li>دورك (يُفحص في الصفحة)</li><li>ارتقِ مستوى + ورقة عمل</li><li>إذا لم يعمل</li></ol>
+    <ol class="seven" lang="id"><li>Kenapa penting</li><li>Kata baru</li><li>Coba dulu</li><li>Pahami polanya</li><li>Giliran kamu (dicek di halaman)</li><li>Naik level + job sheet</li><li>Kalau tidak jalan</li></ol>
+    <h3><span lang="en">Three levels in "Level up"</span><span lang="ar">ثلاثة مستويات في "ارتقِ مستوى"</span><span lang="id">Tiga level di "Naik level"</span></h3>
+    <div class="levels" lang="en">
+      <div class="basic"><span class="tag basic">Basic</span><p>Middle school. Small steps, lots of help.</p></div>
+      <div class="mid"><span class="tag mid">Intermediate</span><p>Vocational school. Do it yourself, then check.</p></div>
+      <div class="adv"><span class="tag adv">Advanced</span><p>University and competitions. Tricky cases, like in a real task.</p></div>
+    </div>
+    <div class="levels" lang="ar">
+      <div class="basic"><span class="tag basic">أساسي</span><p>المرحلة المتوسطة. خطوات صغيرة ومساعدة كثيرة.</p></div>
+      <div class="mid"><span class="tag mid">متوسط</span><p>المدرسة المهنية. نفّذ بنفسك ثم افحص.</p></div>
+      <div class="adv"><span class="tag adv">متقدم</span><p>الجامعة والمسابقات. حالات صعبة، مثل مهمة حقيقية.</p></div>
+    </div>
+    <div class="levels" lang="id">
+      <div class="basic"><span class="tag basic">Dasar</span><p>SMP. Langkah kecil, banyak bantuan.</p></div>
+      <div class="mid"><span class="tag mid">Menengah</span><p>SMK. Kerjakan sendiri, lalu cek.</p></div>
+      <div class="adv"><span class="tag adv">Lanjut</span><p>Kuliah dan lomba. Kasus sulit, seperti soal sungguhan.</p></div>
+    </div>
+<p class="note" lang="en"><strong>Make real faulty boards</strong>Trainers: build a few FB-1 boards and put one fault in each (lift one lead for "open", fit 100k for R1, reverse the LED, add a thin wire for a short). Number them and keep an answer key.</p>
+<p class="note" lang="ar"><strong>اصنع لوحات معطوبة حقيقية</strong>المدربون: ابنوا بضع لوحات FB-1 وضعوا عطلاً واحداً في كل واحدة (ارفعوا طرفاً لـ "مفتوح"، ركّبوا 100k مكان R1، اعكسوا الـ LED، أضيفوا سلكاً رفيعاً للقصر). رقّموها واحتفظوا بمفتاح الإجابات.</p>
+<p class="note" lang="id"><strong>Buat papan rusak sungguhan</strong>Pelatih: rakit beberapa papan FB-1 dan beri satu kerusakan di tiap papan (angkat satu kaki untuk "putus", pasang 100k untuk R1, balik LED, tambah kabel tipis untuk short). Beri nomor dan simpan kunci jawaban.</p>
+<p class="note" lang="en"><strong>Languages</strong>Choose English, العربية or Indonesia at the top. Technical words stay in English, like in datasheets and standards.</p>
+<p class="note" lang="ar"><strong>اللغات</strong>اختر English أو العربية أو Indonesia في الأعلى. المصطلحات التقنية تبقى بالإنجليزية، كما في الـ datasheet والمعايير.</p>
+<p class="note" lang="id"><strong>Bahasa</strong>Pilih English, العربية atau Indonesia di atas. Istilah teknis tetap bahasa Inggris, seperti di datasheet dan standar.</p>
+  </section>
+  <footer><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/practice.js"></script>
+</body>
+</html>

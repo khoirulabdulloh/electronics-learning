@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="اعثر على العطل خطوة بخطوة" data-title-id="Cari kerusakan langkah demi langkah">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Find the fault step by step</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span></a></span>
+    <span class="crumb"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Find the fault step by step</span><span lang="ar">اعثر على العطل خطوة بخطوة</span><span lang="id">Cari kerusakan langkah demi langkah</span></h1>
+<p lang="en">Symptom, look, input, half-split, prove with the power off, name the part and the fault. <mark>Find faults on a board with random faults, checked on the page.</mark></p>
+<p lang="ar">العَرَض، النظر، الدخل، التقسيم إلى نصفين، الإثبات بدون تغذية، تسمية القطعة والعطل. <mark>اعثر على الأعطال في لوحة فيها أعطال عشوائية، وتُفحص في الصفحة.</mark></p>
+<p lang="id">Gejala, lihat, input, half-split, buktikan dengan daya mati, sebut komponen dan kerusakannya. <mark>Temukan kerusakan di papan dengan kerusakan acak, dicek di halaman.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="20" y="30" width="200" height="150" rx="12" fill="#1F6E43"/><rect x="60" y="70" width="40" height="30" rx="3" fill="#1B2A41"/><rect x="120" y="120" width="50" height="16" rx="6" fill="#D8C39A"/><circle cx="180" cy="70" r="12" fill="#E2412E"/><g fill="#F5D90A"><circle cx="50" cy="150" r="6"/><circle cx="110" cy="56" r="6"/><circle cx="196" cy="150" r="6"/></g><path d="M240 60 L196 150" stroke="#C62F2F" stroke-width="5" stroke-linecap="round"/><path d="M262 70 L50 150" stroke="#11161D" stroke-width="5" stroke-linecap="round" opacity="0.0"/><rect x="236" y="40" width="90" height="130" rx="12" fill="#1B2A41"/><rect x="246" y="52" width="70" height="34" rx="4" fill="#C9D7C2"/><text x="281" y="76" font-family="Consolas,monospace" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">0.00 V</text><text x="170" y="206" font-size="15" font-weight="800" fill="#C62F2F" text-anchor="middle">✗ TP3: U1? C1?</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Changing parts until it works is slow, expensive, and gives no points. A good fault finder <b>follows a method</b> and can explain every step.</p>
+<p class="lead" lang="ar">تغيير القطع حتى تعمل بطيء ومكلف ولا يعطي نقاطاً. الباحث الجيد عن الأعطال <b>يتبع طريقة</b> ويستطيع شرح كل خطوة.</p>
+<p class="lead" lang="id">Mengganti komponen sampai jalan itu lambat, mahal, dan tidak dapat poin. Pencari kerusakan yang baik <b>mengikuti metode</b> dan bisa menjelaskan setiap langkah.</p>
+<div class="why-grid" lang="en"><div><b>Half-splitting</b><span>Measure in the middle of the path. One reading removes half of the board from the search.</span></div><div><b>Voltage first, then Ω</b><span>Power on finds the area. Power off proves the part.</span></div><div><b>Name part and fault type</b><span>"R2 open" is an answer. "Something near R2" is not.</span></div><div><b>Competition format</b><span>WorldSkills fault-finding tasks ask for the part, the fault and the evidence.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>التقسيم إلى نصفين</b><span>قِس في منتصف المسار. قراءة واحدة تُخرج نصف اللوحة من البحث.</span></div><div><b>الجهد أولاً ثم Ω</b><span>مع التغذية تجد المنطقة. بدونها تثبت القطعة.</span></div><div><b>سمِّ القطعة ونوع العطل</b><span>"R2 مفتوحة" إجابة. "شيء قرب R2" ليس إجابة.</span></div><div><b>صيغة المسابقة</b><span>مهام إيجاد الأعطال في WorldSkills تطلب القطعة والعطل والدليل.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Half-splitting</b><span>Ukur di tengah jalur. Satu bacaan menghapus separuh papan dari pencarian.</span></div><div><b>Tegangan dulu, lalu Ω</b><span>Daya nyala menemukan area. Daya mati membuktikan komponennya.</span></div><div><b>Sebut komponen dan jenis kerusakan</b><span>"R2 putus" itu jawaban. "Sesuatu dekat R2" bukan.</span></div><div><b>Format lomba</b><span>Tugas fault finding WorldSkills meminta komponen, kerusakan dan buktinya.</span></div></div>
+<p class="note" lang="en"><strong>Board FB-1</strong>All modules use training board FB-1 from the Circuit design and Assembly courses: 9 V → D1 → 78L05 (U1, C1) → divider R1/R2 and LED D2 with R3. Test points TP1–TP5.</p>
+<p class="note" lang="ar"><strong>اللوحة FB-1</strong>كل الوحدات تستخدم لوحة التدريب FB-1 من دورتي تصميم الدوائر والتجميع: 9 V ← D1 ← 78L05 ‏(U1، C1) ← المقسم R1/R2 و LED D2 مع R3. نقاط الاختبار TP1–TP5.</p>
+<p class="note" lang="id"><strong>Papan FB-1</strong>Semua modul memakai papan latih FB-1 dari kursus Desain rangkaian dan Perakitan: 9 V → D1 → 78L05 (U1, C1) → pembagi R1/R2 dan LED D2 dengan R3. Titik uji TP1–TP5.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Open</strong> – a break: no current can flow (broken resistor, cracked joint).</li><li><strong>Short</strong> – a path with about 0 Ω where there should be none.</li><li><strong>Wrong value</strong> – the right place, the wrong part (100k instead of 10k).</li><li><strong>Reversed</strong> – fitted the wrong way round.</li><li><strong>Dead (no output)</strong> – a chip gets its supply but gives nothing out.</li><li><strong>Half-splitting</strong> – measure in the middle; go to the half that is wrong; repeat.</li><li><strong>Diode test (▷|)</strong> – a meter mode that shows the forward voltage of a diode, or OL if it is open or reversed.</li></ul>
+<ul class="words" lang="ar"><li><strong>مفتوح (open)</strong> – انقطاع: لا يمر تيار (مقاومة مكسورة، لحام متشقق).</li><li><strong>قصر (short)</strong> – مسار بحوالي 0 Ω حيث لا يجب أن يوجد.</li><li><strong>قيمة خاطئة</strong> – المكان الصحيح والقطعة الخاطئة (100k بدل 10k).</li><li><strong>معكوس</strong> – مركّب بالاتجاه الخطأ.</li><li><strong>تالف (لا مخرج)</strong> – الشريحة تحصل على تغذيتها لكنها لا تُخرج شيئاً.</li><li><strong>التقسيم إلى نصفين</strong> – قِس في المنتصف؛ اذهب إلى النصف الخاطئ؛ كرّر.</li><li><strong>فحص الدايود (▷|)</strong> – وضع في المقياس يُظهر الجهد الأمامي للدايود، أو OL إذا كان مفتوحاً أو معكوساً.</li></ul>
+<ul class="words" lang="id"><li><strong>Open (putus)</strong> – terputus: arus tidak bisa mengalir (resistor putus, sambungan retak).</li><li><strong>Short (korsleting)</strong> – jalur sekitar 0 Ω di tempat yang seharusnya tidak ada.</li><li><strong>Nilai salah</strong> – tempat benar, komponen salah (100k bukan 10k).</li><li><strong>Terbalik</strong> – dipasang dengan arah yang salah.</li><li><strong>Mati (tanpa output)</strong> – IC mendapat catu tapi tidak mengeluarkan apa-apa.</li><li><strong>Half-splitting</strong> – ukur di tengah; pindah ke separuh yang salah; ulangi.</li><li><strong>Uji dioda (▷|)</strong> – mode multimeter yang menampilkan tegangan maju dioda, atau OL jika putus atau terbalik.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">This board has one fault. Press <b>👁 Look</b>, measure TP1 to TP5, and guess the faulty part. Press <b>⟲ New faulty board</b> to get another one.</p>
+<p class="lead" lang="ar">في هذه اللوحة عطل واحد. اضغط <b>👁 انظر</b>، وقِس TP1 إلى TP5، وخمّن القطعة المعطوبة. اضغط <b>⟲ لوحة معطوبة جديدة</b> للحصول على أخرى.</p>
+<p class="lead" lang="id">Papan ini punya satu kerusakan. Tekan <b>👁 Lihat</b>, ukur TP1 sampai TP5, dan tebak komponen yang rusak. Tekan <b>⟲ Papan rusak baru</b> untuk papan lain.</p>
+<div class="lab"><div id="fbTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Six steps, always in this order.</p>
+<p class="lead" lang="ar">ست خطوات، دائماً بهذا الترتيب.</p>
+<p class="lead" lang="id">Enam langkah, selalu dengan urutan ini.</p>
+<ol class="steps" lang="en"><li><b>Symptom:</b> what is wrong? (LED off, wrong voltage, hot part.)</li><li><b>Look and smell:</b> burnt parts, bridges, parts the wrong way round.</li><li><b>Input first:</b> is the supply there? (TP1)</li><li><b>Half-split</b> along the path with power on: TP2 → TP3 → TP4 / TP5. Find the first point that is wrong.</li><li><b>Prove it with the power off:</b> Ω and diode test on the parts between the last good and the first bad point.</li><li><b>Answer:</b> part + fault type + the readings that prove it.</li></ol>
+<ol class="steps" lang="ar"><li><b>العَرَض:</b> ما الخطأ؟ (الـ LED مطفأ، جهد خاطئ، قطعة ساخنة.)</li><li><b>انظر وشمّ:</b> قطع محترقة، جسور، قطع بالاتجاه الخطأ.</li><li><b>الدخل أولاً:</b> هل التغذية موجودة؟ (TP1)</li><li><b>قسّم إلى نصفين</b> على المسار والتغذية تعمل: TP2 ← TP3 ← TP4 / TP5. اعثر على أول نقطة خاطئة.</li><li><b>أثبت والتغذية مفصولة:</b> فحص Ω والدايود على القطع بين آخر نقطة سليمة وأول نقطة خاطئة.</li><li><b>الإجابة:</b> القطعة + نوع العطل + القراءات التي تثبته.</li></ol>
+<ol class="steps" lang="id"><li><b>Gejala:</b> apa yang salah? (LED mati, tegangan salah, komponen panas.)</li><li><b>Lihat dan cium:</b> komponen gosong, jembatan solder, komponen terbalik.</li><li><b>Input dulu:</b> apakah catu ada? (TP1)</li><li><b>Half-split</b> di sepanjang jalur dengan daya nyala: TP2 → TP3 → TP4 / TP5. Temukan titik pertama yang salah.</li><li><b>Buktikan dengan daya mati:</b> uji Ω dan dioda pada komponen di antara titik baik terakhir dan titik salah pertama.</li><li><b>Jawaban:</b> komponen + jenis kerusakan + bacaan yang membuktikannya.</li></ol>
+<h3><span lang="en">Fault signatures on FB-1</span><span lang="ar">بصمات الأعطال في FB-1</span><span lang="id">Ciri kerusakan di FB-1</span></h3>
+<div class="scroll"><table class="ltr" style="min-width:560px"><thead><tr><th>TP2</th><th>TP3</th><th>TP4</th><th>TP5</th><th><span lang="en">LED</span><span lang="ar">LED</span><span lang="id">LED</span></th><th><span lang="en">Suspect</span><span lang="ar">المشتبه</span><span lang="id">Tersangka</span></th></tr></thead><tbody><tr><td>0 V</td><td>0 V</td><td>0 V</td><td>0 V</td><td><span lang="en">off</span><span lang="ar">مطفأ</span><span lang="id">mati</span></td><td><span lang="en">D1 open (or no input)</span><span lang="ar">D1 مفتوح (أو لا دخل)</span><span lang="id">D1 putus (atau tidak ada input)</span></td></tr><tr><td>8.3 V</td><td>0 V</td><td>0 V</td><td>0 V</td><td><span lang="en">off</span><span lang="ar">مطفأ</span><span lang="id">mati</span></td><td><span lang="en">U1 dead or C1 short: check TP3–GND in Ω</span><span lang="ar">U1 تالف أو C1 قصر: افحص TP3–GND بالـ Ω</span><span lang="id">U1 mati atau C1 short: cek TP3–GND di Ω</span></td></tr><tr><td>8.3 V</td><td>5 V</td><td><span lang="en">too low</span><span lang="ar">منخفض جداً</span><span lang="id">terlalu rendah</span></td><td>2 V</td><td><span lang="en">on</span><span lang="ar">مضاء</span><span lang="id">nyala</span></td><td><span lang="en">R1 wrong value (too big)</span><span lang="ar">R1 قيمة خاطئة (أكبر)</span><span lang="id">R1 nilai salah (terlalu besar)</span></td></tr><tr><td>8.3 V</td><td>5 V</td><td>5 V</td><td>2 V</td><td><span lang="en">on</span><span lang="ar">مضاء</span><span lang="id">nyala</span></td><td><span lang="en">R2 open</span><span lang="ar">R2 مفتوحة</span><span lang="id">R2 putus</span></td></tr><tr><td>8.3 V</td><td>5 V</td><td>2.5 V</td><td>0 V</td><td><span lang="en">off</span><span lang="ar">مطفأ</span><span lang="id">mati</span></td><td><span lang="en">R3 open</span><span lang="ar">R3 مفتوحة</span><span lang="id">R3 putus</span></td></tr><tr><td>8.3 V</td><td>5 V</td><td>2.5 V</td><td>5 V</td><td><span lang="en">off</span><span lang="ar">مطفأ</span><span lang="id">mati</span></td><td><span lang="en">D2 reversed (or open)</span><span lang="ar">D2 معكوس (أو مفتوح)</span><span lang="id">D2 terbalik (atau putus)</span></td></tr></tbody></table></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Read the signature (middle school)</span><span lang="ar">اقرأ البصمة (المرحلة المتوسطة)</span><span lang="id">Baca cirinya (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">The LED is off, but why? (vocational school)</span><span lang="ar">الـ LED مطفأ، لكن لماذا؟ (المدرسة المهنية)</span><span lang="id">LED mati, tapi kenapa? (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Five measurements or fewer (university and competitions)</span><span lang="ar">خمسة قياسات أو أقل (الجامعة والمسابقات)</span><span lang="id">Lima pengukuran atau kurang (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> F2 – <span lang="en">Find three faults on FB-1</span><span lang="ar">اعثر على ثلاثة أعطال في FB-1</span><span lang="id">Temukan tiga kerusakan di FB-1</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> the trainer puts one fault at a time in a real FB-1 board. Find the part and the fault type with the six steps.</p>
+<p lang="ar"><b>الهدف:</b> يضع المدرب عطلاً واحداً في كل مرة في لوحة FB-1 حقيقية. اعثر على القطعة ونوع العطل بالخطوات الست.</p>
+<p lang="id"><b>Tujuan:</b> pelatih memasang satu kerusakan per putaran di papan FB-1 sungguhan. Temukan komponen dan jenis kerusakannya dengan enam langkah.</p>
+<p lang="en"><b>Time:</b> 10 minutes per fault.</p>
+<p lang="ar"><b>الوقت:</b> 10 دقائق لكل عطل.</p>
+<p lang="id"><b>Waktu:</b> 10 menit per kerusakan.</p>
+<p class="note warn" lang="en"><strong>Safety</strong>Current limit 50 mA. Power off before every Ω or diode measurement.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>حد التيار 50 mA. افصل التغذية قبل كل قياس Ω أو دايود.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Batas arus 50 mA. Matikan daya sebelum setiap pengukuran Ω atau dioda.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>FB-1 boards with faults (trainer: lifted lead = open, swapped resistor, reversed LED, solder bridge)</li><li>bench supply 9 V / 50 mA, multimeter</li><li>fault record sheet (module 3)</li></ul>
+<ul class="plain" lang="ar"><li>لوحات FB-1 فيها أعطال (المدرب: طرف مرفوع = مفتوح، مقاومة مبدلة، LED معكوس، جسر لحام)</li><li>مزود طاقة 9 V / 50 mA، مقياس متعدد</li><li>ورقة سجل العطل (الوحدة 3)</li></ul>
+<ul class="plain" lang="id"><li>papan FB-1 dengan kerusakan (pelatih: kaki diangkat = putus, resistor ditukar, LED terbalik, jembatan solder)</li><li>power supply 9 V / 50 mA, multimeter</li><li>lembar catatan kerusakan (modul 3)</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Write the symptom. Look at the board.</li><li>Power with the current limit. Measure TP1, then half-split.</li><li>Power off. Prove the part with Ω or diode test.</li><li>Write part, fault type and readings. Show the trainer.</li></ol>
+<ol class="plain" lang="ar"><li>اكتب العَرَض. انظر إلى اللوحة.</li><li>شغّل مع حد التيار. قِس TP1 ثم قسّم إلى نصفين.</li><li>افصل التغذية. أثبت القطعة بالـ Ω أو فحص الدايود.</li><li>اكتب القطعة ونوع العطل والقراءات. أرِها للمدرب.</li></ol>
+<ol class="plain" lang="id"><li>Tulis gejalanya. Lihat papannya.</li><li>Beri daya dengan batas arus. Ukur TP1, lalu half-split.</li><li>Matikan daya. Buktikan komponennya dengan Ω atau uji dioda.</li><li>Tulis komponen, jenis kerusakan dan bacaannya. Tunjukkan ke pelatih.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Three fault records</li><li>Each with at least one power-on and one power-off reading</li><li>Time for each fault</li></ul>
+<ul class="box" lang="ar"><li>ثلاثة سجلات أعطال</li><li>كل واحد فيه قراءة مع تغذية وقراءة بدونها على الأقل</li><li>الوقت لكل عطل</li></ul>
+<ul class="box" lang="id"><li>Tiga catatan kerusakan</li><li>Masing-masing minimal satu bacaan daya nyala dan satu daya mati</li><li>Waktu untuk tiap kerusakan</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Correct part</span><span lang="ar">القطعة الصحيحة</span><span lang="id">Komponen benar</span></td><td><span lang="en">all three right</span><span lang="ar">الثلاثة صحيحة</span><span lang="id">ketiganya benar</span></td><td class="sc"></td></tr><tr><td><span lang="en">Fault type</span><span lang="ar">نوع العطل</span><span lang="id">Jenis kerusakan</span></td><td><span lang="en">open / short / value / reversed named right</span><span lang="ar">مفتوح / قصر / قيمة / معكوس بالاسم الصحيح</span><span lang="id">open / short / nilai / terbalik disebut benar</span></td><td class="sc"></td></tr><tr><td><span lang="en">Method</span><span lang="ar">الطريقة</span><span lang="id">Metode</span></td><td><span lang="en">input first, half-split, proof with power off, no random part swapping</span><span lang="ar">الدخل أولاً، تقسيم، إثبات بدون تغذية، لا تبديل عشوائي للقطع</span><span lang="id">input dulu, half-split, bukti dengan daya mati, tidak asal ganti komponen</span></td><td class="sc"></td></tr><tr><td><span lang="en">Time</span><span lang="ar">الوقت</span><span lang="id">Waktu</span></td><td><span lang="en">each fault in 10 minutes or less</span><span lang="ar">كل عطل في 10 دقائق أو أقل</span><span lang="id">tiap kerusakan 10 menit atau kurang</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="faults-2"></span></p>
+<ul class="checklist" data-key="faults-2">
+<li><label><input type="checkbox"><span lang="en"><span class="q">All test points read 0 V?</span><span class="fix">Check the meter first: on a known voltage (TP1 or the supply). Then check that the board has power.</span></span><span lang="ar"><span class="q">كل نقاط الاختبار تقرأ 0 V؟</span><span class="fix">افحص المقياس أولاً: على جهد معروف (TP1 أو المزود). ثم تأكّد أن اللوحة تحصل على تغذية.</span></span><span lang="id"><span class="q">Semua titik uji 0 V?</span><span class="fix">Cek multimeter dulu: di tegangan yang sudah diketahui (TP1 atau supply). Lalu cek papan mendapat daya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Two faults look the same?</span><span class="fix">Use the power-off test. U1 dead and C1 short both give TP3 = 0 V, but only the short shows 0 Ω at TP3–GND.</span></span><span lang="ar"><span class="q">عطلان يبدوان متشابهين؟</span><span class="fix">استخدم الاختبار بدون تغذية. U1 التالف و C1 القصر كلاهما يعطي TP3 = 0 V، لكن القصر وحده يُظهر 0 Ω عند TP3–GND.</span></span><span lang="id"><span class="q">Dua kerusakan terlihat sama?</span><span class="fix">Pakai uji daya mati. U1 mati dan C1 short sama-sama membuat TP3 = 0 V, tapi hanya short yang menunjukkan 0 Ω di TP3–GND.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">You are guessing?</span><span class="fix">Stop. Go back to the last point you know is good and measure the next one.</span></span><span lang="ar"><span class="q">تخمّن؟</span><span class="fix">توقف. ارجع إلى آخر نقطة تعرف أنها سليمة وقِس التالية.</span></span><span lang="id"><span class="q">Kamu menebak?</span><span class="fix">Berhenti. Kembali ke titik terakhir yang pasti baik dan ukur titik berikutnya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The diode test shows OL both ways?</span><span class="fix">The diode is open, or you are on the wrong points.</span></span><span lang="ar"><span class="q">فحص الدايود يُظهر OL في الاتجاهين؟</span><span class="fix">الدايود مفتوح، أو أنت على النقاط الخاطئة.</span></span><span lang="id"><span class="q">Uji dioda OL di dua arah?</span><span class="fix">Diodanya putus, atau kamu di titik yang salah.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-expected-values.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Know the good values</span><span lang="ar">1. اعرف القيم السليمة</span><span lang="id">1. Kenali nilai yang benar</span></a>
+    <a class="next" href="3-record-evidence.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. Record the evidence</span><span lang="ar">3. سجّل الدليل</span><span lang="id">3. Catat buktinya</span></a>
+  </nav>
+  <footer><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/fb1.js"></script>
+<script src="2-find-the-fault.js"></script>
+</body>
+</html>

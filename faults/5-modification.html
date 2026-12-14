@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="عدّل دائرة" data-title-id="Modifikasi rangkaian">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Modify a circuit</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span></a></span>
+    <span class="crumb"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+      <h1><span lang="en">Modify a circuit</span><span lang="ar">عدّل دائرة</span><span lang="id">Modifikasi rangkaian</span></h1>
+<p lang="en">Turn a request into a new part value, choose a real E-series value, change the board, measure, and write a change note. <mark>Modify board FB-1 on the page and prove the result.</mark></p>
+<p lang="ar">حوّل الطلب إلى قيمة قطعة جديدة، واختر قيمة حقيقية من سلسلة E، وغيّر اللوحة، وقِس، واكتب ملاحظة تغيير. <mark>عدّل اللوحة FB-1 في الصفحة وأثبت النتيجة.</mark></p>
+<p lang="id">Ubah permintaan jadi nilai komponen baru, pilih nilai seri E yang nyata, ubah papan, ukur, dan tulis catatan perubahan. <mark>Modifikasi papan FB-1 di halaman dan buktikan hasilnya.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="20" y="30" width="200" height="150" rx="12" fill="#1F6E43"/><rect x="60" y="70" width="40" height="30" rx="3" fill="#1B2A41"/><rect x="120" y="120" width="50" height="16" rx="6" fill="#D8C39A"/><circle cx="180" cy="70" r="12" fill="#E2412E"/><g fill="#F5D90A"><circle cx="50" cy="150" r="6"/><circle cx="110" cy="56" r="6"/><circle cx="196" cy="150" r="6"/></g><path d="M240 60 L196 150" stroke="#C62F2F" stroke-width="5" stroke-linecap="round"/><path d="M262 70 L50 150" stroke="#11161D" stroke-width="5" stroke-linecap="round" opacity="0.0"/><rect x="236" y="40" width="90" height="130" rx="12" fill="#1B2A41"/><rect x="246" y="52" width="70" height="34" rx="4" fill="#C9D7C2"/><text x="281" y="76" font-family="Consolas,monospace" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">3.33 V</text><text x="170" y="206" font-size="15" font-weight="800" fill="#1E8C5A" text-anchor="middle">Rev A → Rev B</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Sometimes the board is not broken, but the customer wants it <b>different</b>: a dimmer LED, another voltage. A modification task gives you the request; you calculate, change, test and document.</p>
+<p class="lead" lang="ar">أحياناً اللوحة ليست معطوبة، لكن العميل يريدها <b>مختلفة</b>: LED أخفت، جهد آخر. مهمة التعديل تعطيك الطلب؛ وأنت تحسب وتغيّر وتختبر وتوثّق.</p>
+<p class="lead" lang="id">Kadang papan tidak rusak, tapi pelanggan ingin <b>berbeda</b>: LED lebih redup, tegangan lain. Tugas modifikasi memberi permintaan; kamu menghitung, mengubah, menguji dan mendokumentasikan.</p>
+<div class="why-grid" lang="en"><div><b>Real parts have real values</b><span>You calculate 625 Ω, but you can only buy 620 Ω or 680 Ω (E-series).</span></div><div><b>Documents must follow</b><span>Schematic, BOM and a change note must show the new value.</span></div><div><b>Prove it</b><span>Measure after the change. The request is met only if the numbers say so.</span></div><div><b>A WorldSkills module</b><span>Fault finding and modification is often one combined task.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>القطع الحقيقية لها قيم حقيقية</b><span>تحسب 625 Ω لكن لا تشتري إلا 620 Ω أو 680 Ω (سلسلة E).</span></div><div><b>المستندات يجب أن تتبع</b><span>المخطط وقائمة القطع وملاحظة التغيير يجب أن تُظهر القيمة الجديدة.</span></div><div><b>أثبت ذلك</b><span>قِس بعد التغيير. الطلب مُحقَّق فقط إذا قالت الأرقام ذلك.</span></div><div><b>وحدة في WorldSkills</b><span>إيجاد الأعطال والتعديل غالباً مهمة واحدة مشتركة.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Komponen nyata punya nilai nyata</b><span>Hitunganmu 625 Ω, tapi yang dijual hanya 620 Ω atau 680 Ω (seri E).</span></div><div><b>Dokumen harus ikut</b><span>Skema, BOM dan catatan perubahan harus menunjukkan nilai baru.</span></div><div><b>Buktikan</b><span>Ukur setelah perubahan. Permintaan terpenuhi hanya jika angkanya membuktikan.</span></div><div><b>Satu modul WorldSkills</b><span>Fault finding dan modifikasi sering jadi satu tugas gabungan.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Modification</strong> – a planned change to a working circuit.</li><li><strong>E-series (E12, E24)</strong> – the standard values you can buy. E24: 10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91.</li><li><strong>Change note (ECN)</strong> – a short document: what changed, why, old and new, who, when, new revision.</li><li><strong>Revision</strong> – the version letter of a design: A, then B after a change.</li><li><strong>BOM</strong> – bill of materials: the list of every part and its value.</li></ul>
+<ul class="words" lang="ar"><li><strong>التعديل</strong> – تغيير مخطط له في دائرة تعمل.</li><li><strong>سلسلة E (E12، E24)</strong> – القيم القياسية التي يمكن شراؤها. ‏E24: ‏10، 11، 12، 13، 15، 16، 18، 20، 22، 24، 27، 30، 33، 36، 39، 43، 47، 51، 56، 62، 68، 75، 82، 91.</li><li><strong>ملاحظة التغيير (ECN)</strong> – مستند قصير: ماذا تغيّر ولماذا، القديم والجديد، من ومتى، المراجعة الجديدة.</li><li><strong>المراجعة</strong> – حرف إصدار التصميم: A ثم B بعد التغيير.</li><li><strong>قائمة القطع (BOM)</strong> – قائمة كل قطعة وقيمتها.</li></ul>
+<ul class="words" lang="id"><li><strong>Modifikasi</strong> – perubahan terencana pada rangkaian yang bekerja.</li><li><strong>Seri E (E12, E24)</strong> – nilai standar yang bisa dibeli. E24: 10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91.</li><li><strong>Catatan perubahan (ECN)</strong> – dokumen singkat: apa yang berubah, kenapa, lama dan baru, siapa, kapan, revisi baru.</li><li><strong>Revisi</strong> – huruf versi desain: A, lalu B setelah perubahan.</li><li><strong>BOM</strong> – daftar semua komponen dan nilainya.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Change R2 and R3 on board FB-1 and measure what happens at TP4 and TP5. Watch the LED.</p>
+<p class="lead" lang="ar">غيّر R2 و R3 في اللوحة FB-1 وقِس ما يحدث عند TP4 و TP5. راقب الـ LED.</p>
+<p class="lead" lang="id">Ubah R2 dan R3 di papan FB-1 lalu ukur apa yang terjadi di TP4 dan TP5. Perhatikan LED.</p>
+<div class="lab"><div id="fbTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en"><b>Read → calculate → choose a real value → change → measure → document.</b></p>
+<p class="lead" lang="ar"><b>اقرأ ← احسب ← اختر قيمة حقيقية ← غيّر ← قِس ← وثّق.</b></p>
+<p class="lead" lang="id"><b>Baca → hitung → pilih nilai nyata → ubah → ukur → dokumentasikan.</b></p>
+<div class="scroll"><table class="ltr" style="min-width:480px"><thead><tr><th><span lang="en">Request</span><span lang="ar">الطلب</span><span lang="id">Permintaan</span></th><th><span lang="en">Formula</span><span lang="ar">المعادلة</span><span lang="id">Rumus</span></th><th><span lang="en">FB-1 example</span><span lang="ar">مثال FB-1</span><span lang="id">Contoh FB-1</span></th></tr></thead><tbody><tr><td><span lang="en">LED current I</span><span lang="ar">تيار الـ LED ‏I</span><span lang="id">Arus LED I</span></td><td>R3 = (5 V − Vf) ÷ I</td><td>(5 − 1.9) ÷ 5 mA ≈ 625 Ω → E24 620 Ω</td></tr><tr><td><span lang="en">Divider output V</span><span lang="ar">مخرج المقسم V</span><span lang="id">Output pembagi V</span></td><td>R2 = R1 × V ÷ (5 V − V)</td><td>10k × 3.3 ÷ 1.7 ≈ 19.4 kΩ → E24 20 kΩ</td></tr><tr><td><span lang="en">Power in a resistor</span><span lang="ar">القدرة في المقاومة</span><span lang="id">Daya di resistor</span></td><td>P = I² × R</td><td>0.005² × 620 = 15.5 mW</td></tr></tbody></table></div>
+<p lang="en">Choose the nearest E-series value, then calculate again with the real value. If the request is a maximum ("not more than 5 mA"), choose the next bigger resistor.</p>
+<p lang="ar">اختر أقرب قيمة من سلسلة E، ثم احسب مرة أخرى بالقيمة الحقيقية. إذا كان الطلب حداً أعلى ("لا يزيد عن 5 mA")، اختر المقاومة الأكبر التالية.</p>
+<p lang="id">Pilih nilai seri E terdekat, lalu hitung lagi dengan nilai nyata. Jika permintaannya batas maksimum ("tidak lebih dari 5 mA"), pilih resistor yang lebih besar berikutnya.</p>
+<h3><span lang="en">Change note</span><span lang="ar">ملاحظة التغيير</span><span lang="id">Catatan perubahan</span></h3>
+<pre class="want">ECN-001   Board FB-1   Rev A → B
+Change:   R3 330 Ω → 620 Ω (0.25 W, 5 %)
+Reason:   customer asks for a dimmer LED, about 5 mA
+Test:     TP5 = 1.88 V, I_LED = (5.00 − 1.88) ÷ 620 = 5.0 mA ✓
+Updated:  schematic, BOM, test record      By: ____  Date: ____</pre>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Colour bands of the new resistor (middle school)</span><span lang="ar">ألوان المقاومة الجديدة (المرحلة المتوسطة)</span><span lang="id">Gelang warna resistor baru (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Is 0.25 W enough? (vocational school)</span><span lang="ar">هل 0.25 W كافية؟ (المدرسة المهنية)</span><span lang="id">Apakah 0,25 W cukup? (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Will it always meet the request? (university and competitions)</span><span lang="ar">هل سيحقق الطلب دائماً؟ (الجامعة والمسابقات)</span><span lang="id">Apakah selalu memenuhi permintaan? (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> F5 – <span lang="en">Modify FB-1: 3.3 V reference and a dimmer LED</span><span lang="ar">عدّل FB-1: مرجع 3.3 V و LED أخفت</span><span lang="id">Modifikasi FB-1: referensi 3,3 V dan LED lebih redup</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> change FB-1 so that TP4 = 3.3 V ± 5 % and the LED current is 5 mA or less. Prove it and update the documents.</p>
+<p lang="ar"><b>الهدف:</b> غيّر FB-1 بحيث يكون TP4 = 3.3 V ± 5 % وتيار الـ LED ‏5 mA أو أقل. أثبت ذلك وحدّث المستندات.</p>
+<p lang="id"><b>Tujuan:</b> ubah FB-1 agar TP4 = 3,3 V ± 5 % dan arus LED 5 mA atau kurang. Buktikan dan perbarui dokumen.</p>
+<p lang="en"><b>Time:</b> 30 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 30 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 30 menit.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>working FB-1 board, E24 resistor kit</li><li>rework tools (module 4), multimeter, bench supply</li><li>FB-1 schematic and BOM (Rev A)</li></ul>
+<ul class="plain" lang="ar"><li>لوحة FB-1 تعمل، طقم مقاومات E24</li><li>أدوات إعادة العمل (الوحدة 4)، مقياس متعدد، مزود طاقة</li><li>مخطط FB-1 وقائمة القطع (Rev A)</li></ul>
+<ul class="plain" lang="id"><li>papan FB-1 yang bekerja, kit resistor E24</li><li>alat rework (modul 4), multimeter, power supply</li><li>skema dan BOM FB-1 (Rev A)</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Calculate R2 and R3. Choose E24 values. Calculate again with them.</li><li>Measure TP4 and TP5 before. Replace R2 and R3 (module 4).</li><li>Measure TP3, TP4, TP5 after. Calculate the LED current.</li><li>Mark the changes on the schematic and BOM in red, Rev B. Write the change note.</li></ol>
+<ol class="plain" lang="ar"><li>احسب R2 و R3. اختر قيم E24. احسب مرة أخرى بها.</li><li>قِس TP4 و TP5 قبل. استبدل R2 و R3 (الوحدة 4).</li><li>قِس TP3 و TP4 و TP5 بعد. احسب تيار الـ LED.</li><li>علّم التغييرات على المخطط وقائمة القطع بالأحمر، Rev B. اكتب ملاحظة التغيير.</li></ol>
+<ol class="plain" lang="id"><li>Hitung R2 dan R3. Pilih nilai E24. Hitung lagi dengan nilai itu.</li><li>Ukur TP4 dan TP5 sebelum. Ganti R2 dan R3 (modul 4).</li><li>Ukur TP3, TP4, TP5 sesudah. Hitung arus LED.</li><li>Tandai perubahan di skema dan BOM dengan merah, Rev B. Tulis catatan perubahan.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Calculations with E24 values</li><li>Before and after readings</li><li>Schematic and BOM marked Rev B</li><li>Change note signed</li></ul>
+<ul class="box" lang="ar"><li>الحسابات بقيم E24</li><li>القراءات قبل وبعد</li><li>المخطط وقائمة القطع معلّمان Rev B</li><li>ملاحظة التغيير موقّعة</li></ul>
+<ul class="box" lang="id"><li>Perhitungan dengan nilai E24</li><li>Bacaan sebelum dan sesudah</li><li>Skema dan BOM ditandai Rev B</li><li>Catatan perubahan ditandatangani</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Calculation</span><span lang="ar">الحساب</span><span lang="id">Perhitungan</span></td><td><span lang="en">right formula, real E24 value, checked again</span><span lang="ar">معادلة صحيحة، قيمة E24 حقيقية، محسوبة مرة أخرى</span><span lang="id">rumus benar, nilai E24 nyata, dihitung ulang</span></td><td class="sc"></td></tr><tr><td><span lang="en">Result</span><span lang="ar">النتيجة</span><span lang="id">Hasil</span></td><td><span lang="en">TP4 3.135–3.465 V, I_LED ≤ 5 mA</span><span lang="ar">TP4 من 3.135 إلى 3.465 V، ‏I_LED ≤ 5 mA</span><span lang="id">TP4 3,135–3,465 V, I_LED ≤ 5 mA</span></td><td class="sc"></td></tr><tr><td><span lang="en">Workmanship</span><span lang="ar">جودة العمل</span><span lang="id">Kualitas kerja</span></td><td><span lang="en">joints and board as in module 4</span><span lang="ar">اللحامات واللوحة كما في الوحدة 4</span><span lang="id">sambungan dan papan seperti di modul 4</span></td><td class="sc"></td></tr><tr><td><span lang="en">Documents</span><span lang="ar">المستندات</span><span lang="id">Dokumen</span></td><td><span lang="en">schematic, BOM, change note all match the board</span><span lang="ar">المخطط وقائمة القطع وملاحظة التغيير تطابق اللوحة</span><span lang="id">skema, BOM, catatan perubahan cocok dengan papan</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="faults-5"></span></p>
+<ul class="checklist" data-key="faults-5">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The result is a little off?</span><span class="fix">You used the real E-series value, not the calculated one. Calculate again with the real value: is it still inside the band?</span></span><span lang="ar"><span class="q">النتيجة بعيدة قليلاً؟</span><span class="fix">استخدمت قيمة سلسلة E الحقيقية لا المحسوبة. احسب مرة أخرى بالقيمة الحقيقية: هل ما زالت ضمن النطاق؟</span></span><span lang="id"><span class="q">Hasilnya sedikit meleset?</span><span class="fix">Kamu memakai nilai seri E nyata, bukan hasil hitungan. Hitung ulang dengan nilai nyata: masih di dalam rentang?</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Bigger or smaller resistor?</span><span class="fix">More resistance = less current. For "not more than 5 mA" round the resistor up.</span></span><span lang="ar"><span class="q">مقاومة أكبر أم أصغر؟</span><span class="fix">مقاومة أكثر = تيار أقل. لـ "لا يزيد عن 5 mA" قرّب المقاومة إلى الأعلى.</span></span><span lang="id"><span class="q">Resistor lebih besar atau kecil?</span><span class="fix">Resistansi lebih besar = arus lebih kecil. Untuk "tidak lebih dari 5 mA" bulatkan resistor ke atas.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Forgot the revision?</span><span class="fix">Every change to a released board needs a new revision letter, even a small one.</span></span><span lang="ar"><span class="q">نسيت المراجعة؟</span><span class="fix">كل تغيير على لوحة مُصدرة يحتاج حرف مراجعة جديداً، حتى الصغير.</span></span><span lang="id"><span class="q">Lupa revisi?</span><span class="fix">Setiap perubahan pada papan yang sudah dirilis butuh huruf revisi baru, sekecil apa pun.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">TP4 did not change?</span><span class="fix">Check that you changed R2 (lower resistor), not R1.</span></span><span lang="ar"><span class="q">TP4 لم يتغير؟</span><span class="fix">تأكّد أنك غيّرت R2 (المقاومة السفلى) لا R1.</span></span><span lang="id"><span class="q">TP4 tidak berubah?</span><span class="fix">Cek yang diganti R2 (resistor bawah), bukan R1.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-repair.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. Repair to the standard</span><span lang="ar">4. أصلح حسب المعيار</span><span lang="id">4. Perbaiki sesuai standar</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to &rarr;</span><span lang="ar">عودة إلى &larr;</span><span lang="id">Kembali ke &rarr;</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+  </nav>
+  <footer><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/fb1.js"></script>
+<script src="5-modification.js"></script>
+</body>
+</html>

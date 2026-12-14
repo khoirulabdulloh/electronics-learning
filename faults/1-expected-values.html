@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="اعرف القيم السليمة" data-title-id="Kenali nilai yang benar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Know the good values</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span></a></span>
+    <span class="crumb"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Know the good values</span><span lang="ar">اعرف القيم السليمة</span><span lang="id">Kenali nilai yang benar</span></h1>
+<p lang="en">Work out what a good board shows at every test point, with and without power, and how far a value may be off. <mark>Measure a good FB-1 board on the page.</mark></p>
+<p lang="ar">احسب ما تُظهره اللوحة السليمة عند كل نقطة اختبار، مع التغذية وبدونها، ومقدار الابتعاد المسموح. <mark>قِس لوحة FB-1 سليمة في الصفحة.</mark></p>
+<p lang="id">Hitung nilai yang ditunjukkan papan baik di setiap titik uji, dengan dan tanpa daya, dan seberapa jauh nilai boleh beda. <mark>Ukur papan FB-1 yang baik di halaman.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="20" y="30" width="200" height="150" rx="12" fill="#1F6E43"/><rect x="60" y="70" width="40" height="30" rx="3" fill="#1B2A41"/><rect x="120" y="120" width="50" height="16" rx="6" fill="#D8C39A"/><circle cx="180" cy="70" r="12" fill="#E2412E"/><g fill="#F5D90A"><circle cx="50" cy="150" r="6"/><circle cx="110" cy="56" r="6"/><circle cx="196" cy="150" r="6"/></g><path d="M240 60 L196 150" stroke="#C62F2F" stroke-width="5" stroke-linecap="round"/><path d="M262 70 L50 150" stroke="#11161D" stroke-width="5" stroke-linecap="round" opacity="0.0"/><rect x="236" y="40" width="90" height="130" rx="12" fill="#1B2A41"/><rect x="246" y="52" width="70" height="34" rx="4" fill="#C9D7C2"/><text x="281" y="76" font-family="Consolas,monospace" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">5.00 V</text><text x="170" y="206" font-size="15" font-weight="800" fill="#1E8C5A" text-anchor="middle">✓ expected = measured</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">You cannot find a wrong value if you do not know the right one. <b>Before you measure, write down what a good board should show.</b></p>
+<p class="lead" lang="ar">لا يمكنك العثور على قيمة خاطئة إذا لم تعرف الصحيحة. <b>قبل أن تقيس، اكتب ما يجب أن تُظهره اللوحة السليمة.</b></p>
+<p class="lead" lang="id">Kamu tidak bisa menemukan nilai yang salah kalau tidak tahu yang benar. <b>Sebelum mengukur, tulis dulu nilai yang seharusnya muncul di papan yang baik.</b></p>
+<div class="why-grid" lang="en"><div><b>A map before the trip</b><span>Expected values tell you where the fault is not.</span></div><div><b>Faster in a competition</b><span>Fault-finding tasks are timed. Expected values save minutes.</span></div><div><b>Judges ask for it</b><span>"Expected vs measured" is the first column of every evidence sheet.</span></div><div><b>Tolerance is part of good</b><span>5.10 V can be fine. You must know the band.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>خريطة قبل الرحلة</b><span>القيم المتوقعة تخبرك أين لا يوجد العطل.</span></div><div><b>أسرع في المسابقة</b><span>مهام إيجاد الأعطال محددة بوقت. القيم المتوقعة توفّر دقائق.</span></div><div><b>الحكّام يطلبونها</b><span>"المتوقع مقابل المقيس" هو أول عمود في كل ورقة دليل.</span></div><div><b>التفاوت جزء من السليم</b><span>‏5.10 V قد تكون مقبولة. يجب أن تعرف النطاق.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Peta sebelum berangkat</b><span>Nilai harapan memberi tahu di mana kerusakan tidak ada.</span></div><div><b>Lebih cepat di lomba</b><span>Tugas fault finding diberi waktu. Nilai harapan menghemat menit.</span></div><div><b>Juri memintanya</b><span>"Harapan vs terukur" adalah kolom pertama di setiap lembar bukti.</span></div><div><b>Toleransi bagian dari benar</b><span>5,10 V bisa saja benar. Kamu harus tahu rentangnya.</span></div></div>
+<p class="note" lang="en"><strong>Board FB-1</strong>All modules use training board FB-1 from the Circuit design and Assembly courses: 9 V → D1 → 78L05 (U1, C1) → divider R1/R2 and LED D2 with R3. Test points TP1–TP5.</p>
+<p class="note" lang="ar"><strong>اللوحة FB-1</strong>كل الوحدات تستخدم لوحة التدريب FB-1 من دورتي تصميم الدوائر والتجميع: 9 V ← D1 ← 78L05 ‏(U1، C1) ← المقسم R1/R2 و LED D2 مع R3. نقاط الاختبار TP1–TP5.</p>
+<p class="note" lang="id"><strong>Papan FB-1</strong>Semua modul memakai papan latih FB-1 dari kursus Desain rangkaian dan Perakitan: 9 V → D1 → 78L05 (U1, C1) → pembagi R1/R2 dan LED D2 dengan R3. Titik uji TP1–TP5.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Expected value</strong> – what a good circuit shows at a test point.</li><li><strong>Symptom</strong> – what you notice first: "the LED is off".</li><li><strong>Forward voltage (Vf)</strong> – the voltage across a diode when it conducts: about 0.7 V (silicon), about 2 V (red LED).</li><li><strong>Voltage divider</strong> – two resistors in series; the middle point is a part of the voltage: V × R2 ÷ (R1 + R2).</li><li><strong>Tolerance band</strong> – the lowest and highest value that still pass.</li><li><strong>Worst case</strong> – the band when every part is at its worst limit at the same time.</li></ul>
+<ul class="words" lang="ar"><li><strong>القيمة المتوقعة</strong> – ما تُظهره الدائرة السليمة عند نقطة اختبار.</li><li><strong>العَرَض</strong> – ما تلاحظه أولاً: "الـ LED مطفأ".</li><li><strong>الجهد الأمامي (Vf)</strong> – الجهد على الدايود عندما يوصل: حوالي 0.7 V (سيليكون)، حوالي 2 V ‏(LED أحمر).</li><li><strong>مقسم الجهد</strong> – مقاومتان على التوالي؛ النقطة الوسطى جزء من الجهد: V × R2 ÷ (R1 + R2).</li><li><strong>نطاق التفاوت</strong> – أقل وأعلى قيمة ما زالت ناجحة.</li><li><strong>أسوأ حالة</strong> – النطاق عندما تكون كل قطعة عند أسوأ حد لها في نفس الوقت.</li></ul>
+<ul class="words" lang="id"><li><strong>Nilai harapan</strong> – nilai yang ditunjukkan rangkaian yang baik di titik uji.</li><li><strong>Gejala</strong> – yang pertama kamu lihat: "LED mati".</li><li><strong>Tegangan maju (Vf)</strong> – tegangan di dioda saat menghantar: sekitar 0,7 V (silikon), sekitar 2 V (LED merah).</li><li><strong>Pembagi tegangan</strong> – dua resistor seri; titik tengahnya sebagian tegangan: V × R2 ÷ (R1 + R2).</li><li><strong>Rentang toleransi</strong> – nilai terendah dan tertinggi yang masih lulus.</li><li><strong>Worst case</strong> – rentang saat semua komponen di batas terburuknya bersamaan.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">This board is good. Measure TP1 to TP5 (black on GND) and look at the numbers. Then measure with the power off in Ω.</p>
+<p class="lead" lang="ar">هذه اللوحة سليمة. قِس TP1 إلى TP5 (الأسود على GND) وانظر إلى الأرقام. ثم قِس والتغذية مفصولة بالـ Ω.</p>
+<p class="lead" lang="id">Papan ini baik. Ukur TP1 sampai TP5 (hitam di GND) dan lihat angkanya. Lalu ukur dengan daya mati dalam Ω.</p>
+<div class="lab"><div id="fbTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Walk along the schematic from the input. At every part ask: <b>what does this part do to the voltage?</b></p>
+<p class="lead" lang="ar">امشِ على المخطط من الدخل. عند كل قطعة اسأل: <b>ماذا تفعل هذه القطعة بالجهد؟</b></p>
+<p class="lead" lang="id">Telusuri skema dari input. Di setiap komponen tanyakan: <b>apa yang dilakukan komponen ini pada tegangan?</b></p>
+<div class="scroll"><table style="min-width:480px"><thead><tr><th><span lang="en">Part</span><span lang="ar">القطعة</span><span lang="id">Komponen</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Aturan</span></th><th><span lang="en">FB-1</span><span lang="ar">FB-1</span><span lang="id">FB-1</span></th></tr></thead><tbody><tr><td><span lang="en">Silicon diode</span><span lang="ar">دايود سيليكون</span><span lang="id">Dioda silikon</span></td><td><span lang="en">takes about 0.7 V</span><span lang="ar">يأخذ حوالي 0.7 V</span><span lang="id">mengambil sekitar 0,7 V</span></td><td>TP2 = 9 − 0.7 = 8.3 V</td></tr><tr><td><span lang="en">Regulator 78L05</span><span lang="ar">المنظم 78L05</span><span lang="id">Regulator 78L05</span></td><td><span lang="en">output 5 V ± 5 % if input ≥ 7 V</span><span lang="ar">المخرج 5 V ± 5 % إذا كان الدخل ≥ 7 V</span><span lang="id">output 5 V ± 5 % jika input ≥ 7 V</span></td><td>TP3 = 5.0 V</td></tr><tr><td><span lang="en">Divider</span><span lang="ar">المقسم</span><span lang="id">Pembagi</span></td><td><span lang="en">V × R2 ÷ (R1 + R2)</span><span lang="ar">V × R2 ÷ (R1 + R2)</span><span lang="id">V × R2 ÷ (R1 + R2)</span></td><td>TP4 = 5 × 10k ÷ 20k = 2.5 V</td></tr><tr><td><span lang="en">Red LED</span><span lang="ar">LED أحمر</span><span lang="id">LED merah</span></td><td><span lang="en">about 1.8–2.2 V</span><span lang="ar">حوالي 1.8–2.2 V</span><span lang="id">sekitar 1,8–2,2 V</span></td><td>TP5 ≈ 2.0 V</td></tr><tr><td><span lang="en">LED current</span><span lang="ar">تيار الـ LED</span><span lang="id">Arus LED</span></td><td><span lang="en">(V − Vf) ÷ R</span><span lang="ar">(V − Vf) ÷ R</span><span lang="id">(V − Vf) ÷ R</span></td><td>(5 − 2) ÷ 330 ≈ 9 mA</td></tr></tbody></table></div>
+<h3><span lang="en">Power off: expected resistance</span><span lang="ar">بدون تغذية: المقاومة المتوقعة</span><span lang="id">Daya mati: resistansi harapan</span></h3>
+<p lang="en">With the power off, the meter sees only the resistors (LEDs and chips do not conduct at the meter's small test voltage). TP3–GND = R1 + R2 = 20 kΩ. TP4–GND = R2 = 10 kΩ. TP3–TP5 = R3 = 330 Ω. Close to 0 Ω means a short.</p>
+<p lang="ar">والتغذية مفصولة يرى المقياس المقاومات فقط (الـ LED والشرائح لا توصل بجهد الاختبار الصغير للمقياس). ‏TP3–GND = R1 + R2 = 20 kΩ. ‏TP4–GND = R2 = 10 kΩ. ‏TP3–TP5 = R3 = 330 Ω. القريب من 0 Ω يعني قصراً.</p>
+<p lang="id">Saat daya mati, multimeter hanya melihat resistor (LED dan IC tidak menghantar pada tegangan uji multimeter yang kecil). TP3–GND = R1 + R2 = 20 kΩ. TP4–GND = R2 = 10 kΩ. TP3–TP5 = R3 = 330 Ω. Mendekati 0 Ω berarti korsleting.</p>
+<p class="note" lang="en"><strong>Write it first</strong>Make a table of expected values before you switch on. In a competition, do this while you read the task.</p>
+<p class="note" lang="ar"><strong>اكتبها أولاً</strong>اصنع جدول القيم المتوقعة قبل التشغيل. في المسابقة افعل ذلك وأنت تقرأ المهمة.</p>
+<p class="note" lang="id"><strong>Tulis dulu</strong>Buat tabel nilai harapan sebelum menyalakan. Di lomba, kerjakan sambil membaca soal.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">What should I see? (middle school)</span><span lang="ar">ماذا يجب أن أرى؟ (المرحلة المتوسطة)</span><span lang="id">Apa yang seharusnya terlihat? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A new divider (vocational school)</span><span lang="ar">مقسم جديد (المدرسة المهنية)</span><span lang="id">Pembagi baru (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Worst-case band (university and competitions)</span><span lang="ar">نطاق أسوأ حالة (الجامعة والمسابقات)</span><span lang="id">Rentang worst case (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> F1 – <span lang="en">Expected-value table for a new board</span><span lang="ar">جدول القيم المتوقعة للوحة جديدة</span><span lang="id">Tabel nilai harapan untuk papan baru</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> from a schematic you have not seen before, write the expected value and band at every test point, then check them on a good board.</p>
+<p lang="ar"><b>الهدف:</b> من مخطط لم تره من قبل، اكتب القيمة المتوقعة والنطاق عند كل نقطة اختبار، ثم تحقّق منها على لوحة سليمة.</p>
+<p lang="id"><b>Tujuan:</b> dari skema yang belum pernah dilihat, tulis nilai harapan dan rentangnya di setiap titik uji, lalu cek di papan yang baik.</p>
+<p lang="en"><b>Time:</b> 20 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 20 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 20 menit.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>schematic from the trainer (with test points)</li><li>a good board of that schematic, multimeter, bench supply</li></ul>
+<ul class="plain" lang="ar"><li>مخطط من المدرب (فيه نقاط اختبار)</li><li>لوحة سليمة لهذا المخطط، مقياس متعدد، مزود طاقة</li></ul>
+<ul class="plain" lang="id"><li>skema dari pelatih (dengan titik uji)</li><li>papan baik dari skema itu, multimeter, power supply</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Mark the signal path from input to output.</li><li>For each test point write: expected value, unit, band, and the rule you used.</li><li>Add 2–3 power-off resistance values.</li><li>Measure the good board. Mark every value that is outside your band.</li><li>For every miss, find the mistake in your table.</li></ol>
+<ol class="plain" lang="ar"><li>حدّد مسار الإشارة من الدخل إلى المخرج.</li><li>لكل نقطة اختبار اكتب: القيمة المتوقعة والوحدة والنطاق والقاعدة التي استخدمتها.</li><li>أضف 2–3 قيم مقاومة بدون تغذية.</li><li>قِس اللوحة السليمة. علّم كل قيمة خارج نطاقك.</li><li>لكل خطأ، اعثر على الخطأ في جدولك.</li></ol>
+<ol class="plain" lang="id"><li>Tandai jalur sinyal dari input ke output.</li><li>Untuk tiap titik uji tulis: nilai harapan, satuan, rentang, dan aturan yang dipakai.</li><li>Tambahkan 2–3 nilai resistansi saat daya mati.</li><li>Ukur papan yang baik. Tandai setiap nilai di luar rentangmu.</li><li>Untuk setiap yang meleset, cari kesalahan di tabelmu.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Table: point, expected, unit, band, rule</li><li>Measured column filled in</li><li>Every miss explained</li></ul>
+<ul class="box" lang="ar"><li>جدول: النقطة، المتوقع، الوحدة، النطاق، القاعدة</li><li>عمود المقيس مملوء</li><li>كل خطأ مشروح</li></ul>
+<ul class="box" lang="id"><li>Tabel: titik, harapan, satuan, rentang, aturan</li><li>Kolom terukur terisi</li><li>Setiap yang meleset dijelaskan</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Expected values</span><span lang="ar">القيم المتوقعة</span><span lang="id">Nilai harapan</span></td><td><span lang="en">all within the band on the good board</span><span lang="ar">كلها ضمن النطاق على اللوحة السليمة</span><span lang="id">semua dalam rentang di papan yang baik</span></td><td class="sc"></td></tr><tr><td><span lang="en">Reasoning</span><span lang="ar">التعليل</span><span lang="id">Penalaran</span></td><td><span lang="en">a rule written for every value</span><span lang="ar">قاعدة مكتوبة لكل قيمة</span><span lang="id">ada aturan tertulis untuk setiap nilai</span></td><td class="sc"></td></tr><tr><td><span lang="en">Units and bands</span><span lang="ar">الوحدات والنطاقات</span><span lang="id">Satuan dan rentang</span></td><td><span lang="en">every value has a unit and a band</span><span lang="ar">كل قيمة لها وحدة ونطاق</span><span lang="id">setiap nilai punya satuan dan rentang</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="faults-1"></span></p>
+<ul class="checklist" data-key="faults-1">
+<li><label><input type="checkbox"><span lang="en"><span class="q">Your expected value is far off?</span><span class="fix">Check the rule: diode drop on the right side? Divider ratio R2 ÷ (R1 + R2), not R1 ÷ R2?</span></span><span lang="ar"><span class="q">قيمتك المتوقعة بعيدة جداً؟</span><span class="fix">افحص القاعدة: هبوط الدايود في الجهة الصحيحة؟ نسبة المقسم R2 ÷ (R1 + R2) وليس R1 ÷ R2؟</span></span><span lang="id"><span class="q">Nilai harapanmu jauh meleset?</span><span class="fix">Cek aturannya: drop dioda di sisi yang benar? Rasio pembagi R2 ÷ (R1 + R2), bukan R1 ÷ R2?</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Which point is TP4?</span><span class="fix">Use the schematic in step 3. Test points are the yellow circles.</span></span><span lang="ar"><span class="q">أين TP4؟</span><span class="fix">استخدم المخطط في الخطوة 3. نقاط الاختبار هي الدوائر الصفراء.</span></span><span lang="id"><span class="q">TP4 yang mana?</span><span class="fix">Pakai skema di langkah 3. Titik uji adalah lingkaran kuning.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Ω reading changes slowly?</span><span class="fix">C1 is charging from the meter. Wait until it stops.</span></span><span lang="ar"><span class="q">قراءة Ω تتغير ببطء؟</span><span class="fix">C1 يشحن من المقياس. انتظر حتى تتوقف.</span></span><span lang="id"><span class="q">Bacaan Ω berubah pelan?</span><span class="fix">C1 sedang terisi dari multimeter. Tunggu sampai berhenti.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The meter shows OL in Ω?</span><span class="fix">Open circuit: no path, or more than the range. That is normal for TP1–GND on FB-1.</span></span><span lang="ar"><span class="q">المقياس يُظهر OL في Ω؟</span><span class="fix">دائرة مفتوحة: لا مسار، أو أكثر من النطاق. هذا طبيعي لـ TP1–GND في FB-1.</span></span><span lang="id"><span class="q">Multimeter menunjukkan OL di Ω?</span><span class="fix">Rangkaian terbuka: tidak ada jalur, atau di atas range. Itu normal untuk TP1–GND di FB-1.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Back to</span><span lang="ar">&rarr; عودة إلى</span><span lang="id">&larr; Kembali ke</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+    <a class="next" href="2-find-the-fault.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. Find the fault step by step</span><span lang="ar">2. اعثر على العطل خطوة بخطوة</span><span lang="id">2. Cari kerusakan langkah demi langkah</span></a>
+  </nav>
+  <footer><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/fb1.js"></script>
+<script src="1-expected-values.js"></script>
+</body>
+</html>

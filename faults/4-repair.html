@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="أصلح حسب المعيار" data-title-id="Perbaiki sesuai standar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Repair to the standard</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span></a></span>
+    <span class="crumb"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">Repair to the standard</span><span lang="ar">أصلح حسب المعيار</span><span lang="id">Perbaiki sesuai standar</span></h1>
+<p lang="en">Remove and replace parts without damage, choose a method for each problem, know rework from repair, and always retest. <mark>Replace a part on the page and prove it with a retest.</mark></p>
+<p lang="ar">أزل واستبدل القطع دون تلف، واختر طريقة لكل مشكلة، وميّز إعادة العمل عن الإصلاح، وأعد الاختبار دائماً. <mark>استبدل قطعة في الصفحة وأثبت ذلك بإعادة الاختبار.</mark></p>
+<p lang="id">Lepas dan ganti komponen tanpa merusak, pilih metode untuk tiap masalah, bedakan rework dan repair, dan selalu uji ulang. <mark>Ganti komponen di halaman dan buktikan dengan uji ulang.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="20" y="120" width="300" height="40" fill="#1F6E43"/><rect x="100" y="112" width="40" height="8" fill="#C87533"/><rect x="200" y="112" width="40" height="8" fill="#C87533"/><path d="M120 112 V60 H220 V112" stroke="#9AA7B8" stroke-width="5" fill="none"/><rect x="140" y="48" width="60" height="22" rx="8" fill="#D8C39A"/><path d="M60 20 L116 104" stroke="#5B6573" stroke-width="12" stroke-linecap="round"/><path d="M244 104 L300 30" stroke="#C87533" stroke-width="10" stroke-dasharray="4 3"/><text x="170" y="196" font-size="14" font-weight="800" fill="#1E8C5A" text-anchor="middle">IPC-7711/7721 · retest ✓</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">You found the fault. Now fix it <b>without making a new one</b>. Too much heat lifts pads; a forced lead tears a track. IPC-7711/7721 describe safe ways to remove, replace and repair.</p>
+<p class="lead" lang="ar">وجدت العطل. الآن أصلحه <b>دون أن تصنع عطلاً جديداً</b>. الحرارة الزائدة ترفع الوسادات؛ والطرف المسحوب بالقوة يمزق المسار. ‏IPC-7711/7721 تصف طرقاً آمنة للإزالة والاستبدال والإصلاح.</p>
+<p class="lead" lang="id">Kerusakan sudah ditemukan. Sekarang perbaiki <b>tanpa membuat kerusakan baru</b>. Panas berlebih mengangkat pad; kaki yang ditarik paksa merobek jalur. IPC-7711/7721 menjelaskan cara aman melepas, mengganti dan memperbaiki.</p>
+<div class="why-grid" lang="en"><div><b>Rework vs repair</b><span>Rework = make it like new (replace a part). Repair = fix damage (pad, track), may need approval.</span></div><div><b>Retest is part of the repair</b><span>No retest, no proof that it works.</span></div><div><b>Same part, same way</b><span>Same value, same footprint, same polarity as the BOM.</span></div><div><b>Judges inspect repairs</b><span>A repaired joint is inspected like a new one (Assembly module 1).</span></div></div>
+<div class="why-grid" lang="ar"><div><b>إعادة العمل مقابل الإصلاح</b><span>إعادة العمل = اجعلها كالجديدة (استبدال قطعة). الإصلاح = معالجة التلف (وسادة، مسار)، وقد يحتاج موافقة.</span></div><div><b>إعادة الاختبار جزء من الإصلاح</b><span>بدون إعادة اختبار لا يوجد إثبات أنها تعمل.</span></div><div><b>نفس القطعة، نفس الطريقة</b><span>نفس القيمة ونفس البصمة ونفس القطبية كما في قائمة القطع.</span></div><div><b>الحكّام يفحصون الإصلاحات</b><span>اللحام المُصلح يُفحص مثل الجديد (التجميع، الوحدة 1).</span></div></div>
+<div class="why-grid" lang="id"><div><b>Rework vs repair</b><span>Rework = jadikan seperti baru (ganti komponen). Repair = perbaiki kerusakan (pad, jalur), mungkin perlu persetujuan.</span></div><div><b>Uji ulang bagian dari perbaikan</b><span>Tanpa uji ulang, tidak ada bukti papan bekerja.</span></div><div><b>Komponen sama, cara sama</b><span>Nilai, footprint dan polaritas sama dengan BOM.</span></div><div><b>Juri memeriksa perbaikan</b><span>Sambungan yang diperbaiki diperiksa seperti yang baru (Perakitan modul 1).</span></div></div>
+<p class="note warn" lang="en"><strong>Safety</strong>Power off and unplug before any repair. Hot solder can spit when you pull a lead: wear glasses.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>افصل التغذية والقابس قبل أي إصلاح. اللحام الساخن قد يتطاير عند سحب طرف: البس النظارات.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Matikan dan cabut daya sebelum perbaikan apa pun. Solder panas bisa memercik saat kaki ditarik: pakai kacamata.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Desolder</strong> – remove the solder so the part can come out.</li><li><strong>Solder wick (braid)</strong> – copper braid with flux; hot, it sucks up solder.</li><li><strong>Desoldering pump</strong> – a spring pump that sucks melted solder out of the hole.</li><li><strong>Jumper wire</strong> – an insulated wire that replaces a broken track (IPC-7721).</li><li><strong>Lifted pad repair</strong> – gluing or replacing a pad that came off (IPC-7721).</li><li><strong>Customer approval</strong> – for repairs (not rework) the customer, or the task, must allow it.</li></ul>
+<ul class="words" lang="ar"><li><strong>إزالة اللحام</strong> – إزالة اللحام لتخرج القطعة.</li><li><strong>شريط امتصاص اللحام</strong> – ضفيرة نحاس فيها فلكس؛ عندما تسخن تمتص اللحام.</li><li><strong>مضخة إزالة اللحام</strong> – مضخة بنابض تشفط اللحام الذائب من الثقب.</li><li><strong>سلك توصيل (jumper)</strong> – سلك معزول يستبدل مساراً مقطوعاً (IPC-7721).</li><li><strong>إصلاح الوسادة المرفوعة</strong> – لصق أو استبدال وسادة خرجت (IPC-7721).</li><li><strong>موافقة العميل</strong> – للإصلاحات (لا إعادة العمل) يجب أن يسمح العميل أو المهمة.</li></ul>
+<ul class="words" lang="id"><li><strong>Desolder</strong> – mengangkat solder agar komponen bisa dilepas.</li><li><strong>Solder wick</strong> – anyaman tembaga ber-flux; saat panas menyerap solder.</li><li><strong>Pompa solder (atraktor)</strong> – pompa pegas yang menyedot solder cair dari lubang.</li><li><strong>Kabel jumper</strong> – kabel berisolasi pengganti jalur putus (IPC-7721).</li><li><strong>Perbaikan pad terangkat</strong> – menempel atau mengganti pad yang terlepas (IPC-7721).</li><li><strong>Persetujuan pelanggan</strong> – untuk repair (bukan rework) pelanggan, atau soal, harus mengizinkan.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">R2 on this board is open. Measure TP4. Then press <b>🔧 Replace R2</b> and measure again. That second reading is your retest.</p>
+<p class="lead" lang="ar">R2 في هذه اللوحة مفتوحة. قِس TP4. ثم اضغط <b>🔧 استبدل R2</b> وقِس مرة أخرى. هذه القراءة الثانية هي إعادة الاختبار.</p>
+<p class="lead" lang="id">R2 di papan ini putus. Ukur TP4. Lalu tekan <b>🔧 Ganti R2</b> dan ukur lagi. Bacaan kedua itu adalah uji ulangmu.</p>
+<div class="lab"><div id="fbTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Replace a through-hole part in nine steps.</p>
+<p class="lead" lang="ar">استبدل قطعة عبر الثقوب في تسع خطوات.</p>
+<p class="lead" lang="id">Ganti komponen through-hole dalam sembilan langkah.</p>
+<ol class="steps" lang="en"><li>Power off, unplug, ESD strap on.</li><li>Add fresh flux to the joints (old solder flows better with new flux).</li><li>Remove the solder with wick or a pump. Never pull a lead while the solder is solid.</li><li>Take the part out gently.</li><li>Clean the holes and pads. Inspect: is every pad still there?</li><li>If a pad or track is damaged: repair (IPC-7721) only if allowed.</li><li>Fit the new part: same value, footprint and polarity. Solder (Assembly module 2).</li><li>Clean and inspect (Assembly modules 1 and 3).</li><li>Retest and write it in the fault record.</li></ol>
+<ol class="steps" lang="ar"><li>افصل التغذية والقابس، والبس سوار ESD.</li><li>أضف فلكس جديداً إلى اللحامات (اللحام القديم يسيل أفضل مع فلكس جديد).</li><li>أزل اللحام بالشريط أو المضخة. لا تسحب طرفاً واللحام صلب أبداً.</li><li>أخرج القطعة بلطف.</li><li>نظّف الثقوب والوسادات. افحص: هل كل وسادة ما زالت موجودة؟</li><li>إذا تلفت وسادة أو مسار: أصلح (IPC-7721) فقط إذا سُمح.</li><li>ركّب القطعة الجديدة: نفس القيمة والبصمة والقطبية. الحم (التجميع، الوحدة 2).</li><li>نظّف وافحص (التجميع، الوحدتان 1 و 3).</li><li>أعد الاختبار واكتبه في سجل العطل.</li></ol>
+<ol class="steps" lang="id"><li>Matikan daya, cabut, pakai gelang ESD.</li><li>Tambah flux baru di sambungan (solder lama mengalir lebih baik dengan flux baru).</li><li>Angkat solder dengan wick atau pompa. Jangan menarik kaki saat solder masih keras.</li><li>Lepas komponen dengan pelan.</li><li>Bersihkan lubang dan pad. Periksa: semua pad masih ada?</li><li>Jika pad atau jalur rusak: repair (IPC-7721) hanya jika diizinkan.</li><li>Pasang komponen baru: nilai, footprint dan polaritas sama. Solder (Perakitan modul 2).</li><li>Bersihkan dan periksa (Perakitan modul 1 dan 3).</li><li>Uji ulang dan tulis di catatan kerusakan.</li></ol>
+<div class="scroll"><table style="min-width:440px"><thead><tr><th><span lang="en">Problem</span><span lang="ar">المشكلة</span><span lang="id">Masalah</span></th><th><span lang="en">Method</span><span lang="ar">الطريقة</span><span lang="id">Cara</span></th></tr></thead><tbody><tr><td><span lang="en">2-lead part, through-hole</span><span lang="ar">قطعة بطرفين، عبر الثقوب</span><span lang="id">Komponen 2 kaki, through-hole</span></td><td><span lang="en">wick or pump on each lead, or two irons</span><span lang="ar">شريط أو مضخة على كل طرف، أو كاويتان</span><span lang="id">wick atau pompa di tiap kaki, atau dua solder</span></td></tr><tr><td><span lang="en">Chip with many pins</span><span lang="ar">شريحة بأطراف كثيرة</span><span lang="id">IC dengan banyak kaki</span></td><td><span lang="en">desoldering station or hot air; or cut the pins, then remove them one by one</span><span lang="ar">محطة إزالة لحام أو هواء ساخن؛ أو قص الأطراف ثم أزلها واحداً واحداً</span><span lang="id">desoldering station atau hot air; atau potong kaki, lalu lepas satu per satu</span></td></tr><tr><td><span lang="en">Solder bridge</span><span lang="ar">جسر لحام</span><span lang="id">Jembatan solder</span></td><td><span lang="en">flux + clean tip, or wick</span><span lang="ar">فلكس + رأس نظيف، أو شريط</span><span lang="id">flux + ujung bersih, atau wick</span></td></tr><tr><td><span lang="en">Broken track</span><span lang="ar">مسار مقطوع</span><span lang="id">Jalur putus</span></td><td><span lang="en">jumper wire from pad to pad (IPC-7721)</span><span lang="ar">سلك توصيل من وسادة إلى وسادة (IPC-7721)</span><span lang="id">kabel jumper dari pad ke pad (IPC-7721)</span></td></tr><tr><td><span lang="en">Lifted pad</span><span lang="ar">وسادة مرفوعة</span><span lang="id">Pad terangkat</span></td><td><span lang="en">pad repair or jumper to the next pad (IPC-7721), with approval</span><span lang="ar">إصلاح الوسادة أو توصيل إلى الوسادة التالية (IPC-7721)، بموافقة</span><span lang="id">perbaikan pad atau jumper ke pad berikutnya (IPC-7721), dengan persetujuan</span></td></tr></tbody></table></div>
+<p lang="en"><span class="std">trainer: check against the current IPC edition</span></p>
+<p lang="ar"><span class="std">المدرب: تحقّق من إصدار IPC الحالي</span></p>
+<p lang="id"><span class="std">pelatih: cek dengan edisi IPC terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Name the tool (middle school)</span><span lang="ar">سمِّ الأداة (المرحلة المتوسطة)</span><span lang="id">Sebut alatnya (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Choose the replacement (vocational school)</span><span lang="ar">اختر البديل (المدرسة المهنية)</span><span lang="id">Pilih penggantinya (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Rework or repair? (university and competitions)</span><span lang="ar">إعادة عمل أم إصلاح؟ (الجامعة والمسابقات)</span><span lang="id">Rework atau repair? (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> F4 – <span lang="en">Replace two parts and retest</span><span lang="ar">استبدل قطعتين وأعد الاختبار</span><span lang="id">Ganti dua komponen dan uji ulang</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> remove and replace R3 and LED D2 on an FB-1 board with no pad damage, then prove the board works.</p>
+<p lang="ar"><b>الهدف:</b> أزل واستبدل R3 و LED D2 في لوحة FB-1 دون تلف للوسادات، ثم أثبت أن اللوحة تعمل.</p>
+<p lang="id"><b>Tujuan:</b> lepas dan ganti R3 dan LED D2 di papan FB-1 tanpa merusak pad, lalu buktikan papan bekerja.</p>
+<p lang="en"><b>Time:</b> 25 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 25 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 25 menit.</p>
+<p class="note warn" lang="en"><strong>Safety</strong>Power off and unplugged. Glasses on when pulling leads.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>التغذية مفصولة والقابس منزوع. النظارات عند سحب الأطراف.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Daya mati dan dicabut. Kacamata saat menarik kaki.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>FB-1 board, new R3 330 Ω and red LED</li><li>soldering station, flux, wick, pump, tweezers, IPA</li><li>loupe, multimeter, bench supply</li></ul>
+<ul class="plain" lang="ar"><li>لوحة FB-1، ‏R3 جديدة 330 Ω و LED أحمر</li><li>محطة لحام، فلكس، شريط، مضخة، ملقط، IPA</li><li>عدسة، مقياس متعدد، مزود طاقة</li></ul>
+<ul class="plain" lang="id"><li>papan FB-1, R3 baru 330 Ω dan LED merah</li><li>solder station, flux, wick, pompa, pinset, IPA</li><li>loupe, multimeter, power supply</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Measure TP5 before (power on). Write it down.</li><li>Power off. Flux, wick, remove R3 and D2.</li><li>Inspect the empty pads with the loupe. Photo.</li><li>Fit new R3 and D2 (flat edge to the mark). Solder, clean, inspect.</li><li>Retest: TP3, TP5, LED on. Fill in the fault record.</li></ol>
+<ol class="plain" lang="ar"><li>قِس TP5 قبل (التغذية تعمل). اكتبه.</li><li>افصل التغذية. فلكس، شريط، أزل R3 و D2.</li><li>افحص الوسادات الفارغة بالعدسة. صورة.</li><li>ركّب R3 و D2 الجديدين (الحافة المسطحة نحو العلامة). الحم، نظّف، افحص.</li><li>أعد الاختبار: TP3، TP5، الـ LED مضاء. املأ سجل العطل.</li></ol>
+<ol class="plain" lang="id"><li>Ukur TP5 sebelum (daya nyala). Catat.</li><li>Matikan daya. Flux, wick, lepas R3 dan D2.</li><li>Periksa pad kosong dengan loupe. Foto.</li><li>Pasang R3 dan D2 baru (sisi datar ke tanda). Solder, bersihkan, periksa.</li><li>Uji ulang: TP3, TP5, LED nyala. Isi catatan kerusakan.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Photo of empty pads: no lifted pads, no torn tracks</li><li>Before and after readings</li><li>Fault record with retest</li></ul>
+<ul class="box" lang="ar"><li>صورة الوسادات الفارغة: لا وسادات مرفوعة ولا مسارات ممزقة</li><li>القراءات قبل وبعد</li><li>سجل العطل مع إعادة الاختبار</li></ul>
+<ul class="box" lang="id"><li>Foto pad kosong: tidak ada pad terangkat atau jalur robek</li><li>Bacaan sebelum dan sesudah</li><li>Catatan kerusakan dengan uji ulang</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">No damage</span><span lang="ar">لا تلف</span><span lang="id">Tidak ada kerusakan</span></td><td><span lang="en">pads and tracks intact, no burns</span><span lang="ar">الوسادات والمسارات سليمة، لا حروق</span><span lang="id">pad dan jalur utuh, tidak gosong</span></td><td class="sc"></td></tr><tr><td><span lang="en">New joints</span><span lang="ar">اللحامات الجديدة</span><span lang="id">Sambungan baru</span></td><td><span lang="en">target or acceptable (IPC-A-610 class 2)</span><span lang="ar">مثالية أو مقبولة (IPC-A-610 الفئة 2)</span><span lang="id">target atau acceptable (IPC-A-610 kelas 2)</span></td><td class="sc"></td></tr><tr><td><span lang="en">Right part, right way</span><span lang="ar">القطعة الصحيحة، الاتجاه الصحيح</span><span lang="id">Komponen benar, arah benar</span></td><td><span lang="en">value and polarity checked</span><span lang="ar">القيمة والقطبية مفحوصتان</span><span lang="id">nilai dan polaritas sudah dicek</span></td><td class="sc"></td></tr><tr><td><span lang="en">Retest</span><span lang="ar">إعادة الاختبار</span><span lang="id">Uji ulang</span></td><td><span lang="en">values in the band, written down</span><span lang="ar">القيم ضمن النطاق ومكتوبة</span><span lang="id">nilai dalam rentang, tercatat</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Methods: IPC-7711 (rework), IPC-7721 (repair). trainer: check against the current IPC edition</p>
+<p class="js-std" lang="ar">الطرق: IPC-7711 (إعادة العمل)، IPC-7721 (الإصلاح). المدرب: تحقّق من إصدار IPC الحالي</p>
+<p class="js-std" lang="id">Metode: IPC-7711 (rework), IPC-7721 (repair). pelatih: cek dengan edisi IPC terbaru</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="faults-4"></span></p>
+<ul class="checklist" data-key="faults-4">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The wick does not take the solder?</span><span class="fix">Add flux, use a clean part of the braid, press the hot tip on top of the wick, not next to it.</span></span><span lang="ar"><span class="q">الشريط لا يأخذ اللحام؟</span><span class="fix">أضف فلكس، استخدم جزءاً نظيفاً من الضفيرة، اضغط الرأس الساخن فوق الشريط لا بجانبه.</span></span><span lang="id"><span class="q">Wick tidak menyerap solder?</span><span class="fix">Tambah flux, pakai bagian anyaman yang bersih, tekan ujung panas di atas wick, bukan di sampingnya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The hole stays full?</span><span class="fix">Add a little fresh solder first, then pump again. Fresh solder melts the old one.</span></span><span lang="ar"><span class="q">الثقب يبقى ممتلئاً؟</span><span class="fix">أضف قليلاً من اللحام الجديد أولاً ثم شفّط مجدداً. اللحام الجديد يذيب القديم.</span></span><span lang="id"><span class="q">Lubang tetap penuh?</span><span class="fix">Tambah sedikit solder baru dulu, lalu pompa lagi. Solder baru melelehkan yang lama.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The pad lifted?</span><span class="fix">Stop heating it. Record it. Repair only with the method and approval (IPC-7721).</span></span><span lang="ar"><span class="q">ارتفعت الوسادة؟</span><span class="fix">توقف عن تسخينها. سجّل ذلك. أصلح فقط بالطريقة والموافقة (IPC-7721).</span></span><span lang="id"><span class="q">Pad terangkat?</span><span class="fix">Berhenti memanaskan. Catat. Perbaiki hanya dengan metode dan persetujuan (IPC-7721).</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Retest still fails?</span><span class="fix">Go back to module 2: there may be a second fault, or the new part is wrong or reversed.</span></span><span lang="ar"><span class="q">إعادة الاختبار ما زالت تفشل؟</span><span class="fix">ارجع إلى الوحدة 2: قد يوجد عطل ثانٍ، أو القطعة الجديدة خاطئة أو معكوسة.</span></span><span lang="id"><span class="q">Uji ulang masih gagal?</span><span class="fix">Kembali ke modul 2: mungkin ada kerusakan kedua, atau komponen baru salah atau terbalik.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-record-evidence.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. Record the evidence</span><span lang="ar">3. سجّل الدليل</span><span lang="id">3. Catat buktinya</span></a>
+    <a class="next" href="5-modification.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">5. Modify a circuit</span><span lang="ar">5. عدّل دائرة</span><span lang="id">5. Modifikasi rangkaian</span></a>
+  </nav>
+  <footer><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/fb1.js"></script>
+<script src="4-repair.js"></script>
+</body>
+</html>
