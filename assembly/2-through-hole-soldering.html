@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="اللحام عبر الثقوب" data-title-id="Menyolder through-hole">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Through-hole soldering</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span></a></span>
+    <span class="crumb"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Through-hole soldering</span><span lang="ar">اللحام عبر الثقوب</span><span lang="id">Menyolder through-hole</span></h1>
+<p lang="en">Temperature, time, the eight steps of one joint, polarity and the order of assembly. <mark>Try the soldering simulator, then build a real board with the job sheet.</mark></p>
+<p lang="ar">الحرارة والوقت وخطوات اللحام الثماني والقطبية وترتيب التجميع. <mark>جرّب محاكي اللحام، ثم ابنِ لوحة حقيقية بورقة العمل.</mark></p>
+<p lang="id">Suhu, waktu, delapan langkah satu sambungan, polaritas dan urutan perakitan. <mark>Coba simulator solder, lalu rakit papan sungguhan dengan job sheet.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><g transform="translate(90,90)"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 78 Q 74 77 77 52 L83 52 Q 86 77 105 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></g><path d="M40 20 L150 110" stroke="#5B6573" stroke-width="16" stroke-linecap="round"/><path d="M150 110 L163 122" stroke="#9AA7B8" stroke-width="7" stroke-linecap="round"/><path d="M300 30 Q 250 40 222 132" stroke="#C8CDD3" stroke-width="5" fill="none"/><g font-size="13" font-weight="700" fill="#4A5A72"><text x="20" y="200">iron 350 °C</text><text x="250" y="22">solder</text></g></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Most training boards and many competition boards still have through-hole parts. A good joint takes about <b>3 seconds</b>, if you do the steps in the right order.</p>
+<p class="lead" lang="ar">معظم لوحات التدريب وكثير من لوحات المسابقات فيها قطع عبر الثقوب. اللحام الجيد يأخذ حوالي <b>3 ثوانٍ</b> إذا اتبعت الخطوات بالترتيب الصحيح.</p>
+<p class="lead" lang="id">Kebanyakan papan latihan dan banyak papan lomba masih memakai komponen through-hole. Sambungan yang baik butuh sekitar <b>3 detik</b>, kalau langkahnya urut.</p>
+<div class="why-grid" lang="en"><div><b>Heat the joint, not the solder</b><span>Solder must melt on the hot pad and lead. Melting it on the tip gives a cold joint.</span></div><div><b>Too hot or too long breaks things</b><span>Pads lift and parts get damaged.</span></div><div><b>Wrong way round = dead board</b><span>Diodes, LEDs, electrolytic capacitors and chips have a direction.</span></div><div><b>Order saves time</b><span>Low parts first, tall parts last: the board lies flat while you work.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>سخّن اللحام لا السلك</b><span>يجب أن يذوب اللحام على الوسادة والطرف الساخنين. إذابته على الرأس تعطي لحاماً بارداً.</span></div><div><b>الحرارة الزائدة أو الوقت الطويل يكسر الأشياء</b><span>الوسادات ترتفع والقطع تتلف.</span></div><div><b>الاتجاه الخطأ = لوحة ميتة</b><span>الدايودات والـ LED والمكثفات الإلكتروليتية والشرائح لها اتجاه.</span></div><div><b>الترتيب يوفّر الوقت</b><span>القطع المنخفضة أولاً والطويلة أخيراً: اللوحة تبقى مستوية وأنت تعمل.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Panaskan sambungan, bukan solder</b><span>Solder harus meleleh di pad dan kaki yang panas. Melelehkannya di ujung solder menghasilkan cold joint.</span></div><div><b>Terlalu panas atau terlalu lama merusak</b><span>Pad terangkat dan komponen rusak.</span></div><div><b>Terbalik = papan mati</b><span>Dioda, LED, kapasitor elektrolit dan IC punya arah.</span></div><div><b>Urutan menghemat waktu</b><span>Komponen rendah dulu, yang tinggi terakhir: papan tetap rata saat bekerja.</span></div></div>
+<p class="note warn" lang="en"><strong>Safety</strong>The tip is about 350 °C. Always put the iron back in its stand. Wear safety glasses when you cut leads. Use fume extraction. Wash your hands after soldering, especially with leaded solder.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>رأس الكاوية حوالي 350 °C. أعد الكاوية دائماً إلى حاملها. البس نظارات واقية عند قص الأطراف. استخدم شفط الأبخرة. اغسل يديك بعد اللحام، خاصة مع لحام الرصاص.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Ujung solder sekitar 350 °C. Selalu taruh solder di dudukannya. Pakai kacamata pengaman saat memotong kaki. Gunakan penyedot asap. Cuci tangan setelah menyolder, terutama dengan solder timbal.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>THT (through-hole)</strong> – parts with legs that go through holes in the board.</li><li><strong>Tinning the tip</strong> – putting a thin layer of fresh solder on the tip so heat flows well.</li><li><strong>Flux</strong> – a chemical inside the solder wire that cleans the metal so solder can wet it.</li><li><strong>Leaded / lead-free</strong> – Sn63Pb37 melts at 183 °C. Lead-free SAC305 melts at about 217–220 °C.</li><li><strong>Polarity</strong> – which way round a part must go (+ and −, anode and cathode, pin 1).</li><li><strong>Lead protrusion</strong> – how far the cut lead sticks out of the solder.</li><li><strong>Thermal mass</strong> – how much heat a pad needs. A pad on a big GND area needs more heat.</li></ul>
+<ul class="words" lang="ar"><li><strong>THT (عبر الثقوب)</strong> – قطع لها أرجل تمر عبر ثقوب في اللوحة.</li><li><strong>تلبيس الرأس</strong> – وضع طبقة رقيقة من اللحام الجديد على الرأس ليمر الحرارة جيداً.</li><li><strong>الفلكس (flux)</strong> – مادة كيميائية داخل سلك اللحام تنظف المعدن ليتبلل باللحام.</li><li><strong>برصاص / بدون رصاص</strong> – Sn63Pb37 يذوب عند 183 °C. ‏SAC305 بدون رصاص يذوب عند حوالي 217–220 °C.</li><li><strong>القطبية</strong> – الاتجاه الذي يجب أن توضع به القطعة (+ و −، المصعد والمهبط، الطرف 1).</li><li><strong>بروز الطرف</strong> – طول الجزء الظاهر من الطرف المقصوص خارج اللحام.</li><li><strong>الكتلة الحرارية</strong> – كمية الحرارة التي تحتاجها الوسادة. الوسادة على مساحة GND كبيرة تحتاج حرارة أكثر.</li></ul>
+<ul class="words" lang="id"><li><strong>THT (through-hole)</strong> – komponen berkaki yang dimasukkan ke lubang papan.</li><li><strong>Tinning ujung solder</strong> – memberi lapisan tipis solder baru di ujung agar panas mengalir baik.</li><li><strong>Flux</strong> – bahan kimia di dalam kawat solder yang membersihkan logam agar solder bisa membasahi.</li><li><strong>Bertimbal / lead-free</strong> – Sn63Pb37 meleleh pada 183 °C. SAC305 lead-free meleleh sekitar 217–220 °C.</li><li><strong>Polaritas</strong> – arah pemasangan komponen (+ dan −, anoda dan katoda, pin 1).</li><li><strong>Lead protrusion</strong> – panjang kaki yang menonjol dari solder setelah dipotong.</li><li><strong>Massa termal</strong> – seberapa banyak panas yang dibutuhkan pad. Pad di area GND besar butuh panas lebih.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Set the iron and make a joint. Move the sliders, then press <b>Solder</b>. Find the settings that give a good joint.</p>
+<p class="lead" lang="ar">اضبط الكاوية واصنع لحاماً. حرّك المنزلقات ثم اضغط <b>الحم</b>. ابحث عن الإعدادات التي تعطي لحاماً جيداً.</p>
+<p class="lead" lang="id">Atur solder dan buat sambungan. Geser slider, lalu tekan <b>Solder</b>. Cari pengaturan yang menghasilkan sambungan baik.</p>
+<div class="lab"><div id="solTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">One joint, eight steps. Count "one, two, three" while the iron is on the joint.</p>
+<p class="lead" lang="ar">لحام واحد، ثماني خطوات. عُدّ "واحد، اثنان، ثلاثة" والكاوية على اللحام.</p>
+<p class="lead" lang="id">Satu sambungan, delapan langkah. Hitung "satu, dua, tiga" saat solder menempel di sambungan.</p>
+<ol class="steps" lang="en"><li>Clean the tip on the wet sponge or brass wool.</li><li>Tin the tip with a little fresh solder.</li><li>Touch the pad <b>and</b> the lead together with the tip (about 1 s).</li><li>Feed solder to the joint on the other side of the lead, not to the tip.</li><li>Take the solder wire away when the pad is covered.</li><li>Take the iron away (total 2–4 s).</li><li>Do not move the part for 2 seconds while the solder cools.</li><li>Cut the lead just above the solder, then inspect.</li></ol>
+<ol class="steps" lang="ar"><li>نظّف الرأس على الإسفنجة المبللة أو الصوف النحاسي.</li><li>لبّس الرأس بقليل من اللحام الجديد.</li><li>المس الوسادة <b>والطرف</b> معاً بالرأس (حوالي 1 s).</li><li>أدخل اللحام إلى المفصل من الجهة الأخرى للطرف، لا إلى الرأس.</li><li>أبعد سلك اللحام عندما تُغطّى الوسادة.</li><li>أبعد الكاوية (المجموع 2–4 s).</li><li>لا تحرّك القطعة ثانيتين حتى يبرد اللحام.</li><li>قص الطرف فوق اللحام مباشرة، ثم افحص.</li></ol>
+<ol class="steps" lang="id"><li>Bersihkan ujung solder di spons basah atau kawat kuningan.</li><li>Tinning ujung dengan sedikit solder baru.</li><li>Sentuhkan ujung ke pad <b>dan</b> kaki sekaligus (sekitar 1 s).</li><li>Masukkan solder ke sambungan di sisi lain kaki, bukan ke ujung solder.</li><li>Angkat kawat solder saat pad sudah tertutup.</li><li>Angkat solder (total 2–4 s).</li><li>Jangan gerakkan komponen selama 2 detik saat solder mendingin.</li><li>Potong kaki tepat di atas solder, lalu periksa.</li></ol>
+<h3><span lang="en">Start values</span><span lang="ar">قيم البداية</span><span lang="id">Nilai awal</span></h3>
+<div class="scroll"><table class="ltr" style="min-width:380px"><thead><tr><th><span lang="en">Solder</span><span lang="ar">اللحام</span><span lang="id">Solder</span></th><th><span lang="en">Tip temperature</span><span lang="ar">حرارة الرأس</span><span lang="id">Suhu ujung</span></th><th><span lang="en">Time on the joint</span><span lang="ar">الوقت على اللحام</span><span lang="id">Waktu di sambungan</span></th></tr></thead><tbody><tr><td>Sn63Pb37</td><td>320–350 °C</td><td>2–4 s</td></tr><tr><td>SAC305 (lead-free)</td><td>350–380 °C</td><td>2–4 s</td></tr></tbody></table></div>
+<p lang="en">These are common starting points, not rules. The datasheet of your solder wire and the part wins. <span class="std">trainer: check the solder datasheet</span></p>
+<p lang="ar">هذه نقاط بداية شائعة وليست قواعد. ورقة بيانات سلك اللحام والقطعة هي التي تفوز. <span class="std">المدرب: تحقّق من ورقة بيانات اللحام</span></p>
+<p lang="id">Ini titik awal yang umum, bukan aturan. Datasheet kawat solder dan komponen yang menang. <span class="std">pelatih: cek datasheet solder</span></p>
+<h3><span lang="en">Which way round?</span><span lang="ar">بأي اتجاه؟</span><span lang="id">Arahnya bagaimana?</span></h3>
+<div class="scroll"><table style="min-width:480px"><thead><tr><th><span lang="en">Part</span><span lang="ar">القطعة</span><span lang="id">Komponen</span></th><th><span lang="en">Mark on the part</span><span lang="ar">العلامة على القطعة</span><span lang="id">Tanda di komponen</span></th><th><span lang="en">Mark on the board</span><span lang="ar">العلامة على اللوحة</span><span lang="id">Tanda di papan</span></th></tr></thead><tbody><tr><td><span lang="en">Diode</span><span lang="ar">دايود</span><span lang="id">Dioda</span></td><td><span lang="en">band = cathode</span><span lang="ar">الشريط = المهبط</span><span lang="id">gelang = katoda</span></td><td><span lang="en">band or bar in the symbol</span><span lang="ar">شريط أو خط في الرمز</span><span lang="id">gelang atau garis di simbol</span></td></tr><tr><td><span lang="en">LED</span><span lang="ar">LED</span><span lang="id">LED</span></td><td><span lang="en">short leg and flat edge = cathode</span><span lang="ar">الرجل القصيرة والحافة المسطحة = المهبط</span><span lang="id">kaki pendek dan sisi datar = katoda</span></td><td><span lang="en">flat side of the circle</span><span lang="ar">الجهة المسطحة من الدائرة</span><span lang="id">sisi datar lingkaran</span></td></tr><tr><td><span lang="en">Electrolytic capacitor</span><span lang="ar">مكثف إلكتروليتي</span><span lang="id">Kapasitor elektrolit</span></td><td><span lang="en">stripe with − = negative</span><span lang="ar">الشريط مع − = السالب</span><span lang="id">garis dengan − = negatif</span></td><td><span lang="en">+ sign or shaded half</span><span lang="ar">إشارة + أو نصف مظلل</span><span lang="id">tanda + atau setengah diarsir</span></td></tr><tr><td><span lang="en">Chip (IC)</span><span lang="ar">شريحة (IC)</span><span lang="id">IC</span></td><td><span lang="en">notch or dot = pin 1 end</span><span lang="ar">الشق أو النقطة = جهة الطرف 1</span><span lang="id">takik atau titik = ujung pin 1</span></td><td><span lang="en">notch in the outline, square pad = pin 1</span><span lang="ar">شق في الحدود، وسادة مربعة = الطرف 1</span><span lang="id">takik di outline, pad kotak = pin 1</span></td></tr></tbody></table></div>
+<h3><span lang="en">Order of assembly</span><span lang="ar">ترتيب التجميع</span><span lang="id">Urutan perakitan</span></h3>
+<p lang="en">Lowest parts first: resistors and diodes, IC sockets, small capacitors, transistors and regulators, LEDs, electrolytic capacitors, connectors. Bend leads only a little to hold the part.</p>
+<p lang="ar">القطع الأقل ارتفاعاً أولاً: المقاومات والدايودات، قواعد الشرائح، المكثفات الصغيرة، الترانزستورات والمنظمات، الـ LED، المكثفات الإلكتروليتية، الموصلات. اثنِ الأطراف قليلاً فقط لتثبيت القطعة.</p>
+<p lang="id">Komponen paling rendah dulu: resistor dan dioda, soket IC, kapasitor kecil, transistor dan regulator, LED, kapasitor elektrolit, konektor. Tekuk kaki sedikit saja untuk menahan komponen.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Find the cathode (middle school)</span><span lang="ar">اعثر على المهبط (المرحلة المتوسطة)</span><span lang="id">Cari katodanya (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Leaded or lead-free? (vocational school)</span><span lang="ar">برصاص أم بدون؟ (المدرسة المهنية)</span><span lang="id">Bertimbal atau lead-free? (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">A pad that will not melt (university and competitions)</span><span lang="ar">وسادة لا يذوب عليها اللحام (الجامعة والمسابقات)</span><span lang="id">Pad yang solder-nya tidak mau meleleh (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> A2 – <span lang="en">Build board FB-1</span><span lang="ar">ابنِ اللوحة FB-1</span><span lang="id">Rakit papan FB-1</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> assemble training board FB-1 (D1, U1 78L05, C1, R1–R3, LED D2, J1, test points) to IPC-A-610 class 2.</p>
+<p lang="ar"><b>الهدف:</b> جمّع لوحة التدريب FB-1 ‏(D1، U1 78L05، C1، R1–R3، LED D2، J1، نقاط الاختبار) حسب IPC-A-610 الفئة 2.</p>
+<p lang="id"><b>Tujuan:</b> rakit papan latih FB-1 (D1, U1 78L05, C1, R1–R3, LED D2, J1, titik uji) sesuai IPC-A-610 kelas 2.</p>
+<p lang="en"><b>Time:</b> 45 minutes. Do not power the board: that is module 4.</p>
+<p lang="ar"><b>الوقت:</b> 45 دقيقة. لا تشغّل اللوحة: هذا في الوحدة 4.</p>
+<p lang="id"><b>Waktu:</b> 45 menit. Jangan beri daya dulu: itu di modul 4.</p>
+<p class="note warn" lang="en"><strong>Safety</strong>Hot iron back in the stand every time. Glasses on when cutting. Fume extraction on.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>الكاوية الساخنة إلى الحامل كل مرة. النظارات عند القص. شفط الأبخرة يعمل.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Solder panas selalu kembali ke dudukan. Kacamata saat memotong. Penyedot asap menyala.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>FB-1 PCB and the parts list (BOM)</li><li>soldering station, solder wire 0.7 mm, flux pen, side cutter, tweezers</li><li>safety glasses, fume extraction, ESD mat and wrist strap</li></ul>
+<ul class="plain" lang="ar"><li>لوحة FB-1 وقائمة القطع (BOM)</li><li>محطة لحام، سلك لحام 0.7 mm، قلم فلكس، قاطعة جانبية، ملقط</li><li>نظارات واقية، شفط أبخرة، سجادة ووسوار ESD</li></ul>
+<ul class="plain" lang="id"><li>PCB FB-1 dan daftar komponen (BOM)</li><li>solder station, kawat solder 0,7 mm, flux pen, tang potong, pinset</li><li>kacamata pengaman, penyedot asap, alas dan gelang ESD</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Check the parts against the BOM. Read resistor colours and measure them.</li><li>Fit R1–R3 and D1 (band to the mark). Solder, cut, inspect.</li><li>Fit C1, then U1 (flat face to the outline), then LED D2 (flat edge to the mark).</li><li>Fit J1 and the test points last.</li><li>Inspect every joint with the loupe and fill in the inspection record.</li></ol>
+<ol class="plain" lang="ar"><li>قارن القطع بقائمة BOM. اقرأ ألوان المقاومات وقِسها.</li><li>ركّب R1–R3 و D1 (الشريط نحو العلامة). الحم، قص، افحص.</li><li>ركّب C1، ثم U1 (الوجه المسطح نحو الحدود)، ثم LED D2 (الحافة المسطحة نحو العلامة).</li><li>ركّب J1 ونقاط الاختبار أخيراً.</li><li>افحص كل لحام بالعدسة واملأ سجل الفحص.</li></ol>
+<ol class="plain" lang="id"><li>Cocokkan komponen dengan BOM. Baca warna resistor dan ukur.</li><li>Pasang R1–R3 dan D1 (gelang ke tanda). Solder, potong, periksa.</li><li>Pasang C1, lalu U1 (sisi datar sesuai outline), lalu LED D2 (sisi datar ke tanda).</li><li>Pasang J1 dan titik uji terakhir.</li><li>Periksa semua sambungan dengan loupe dan isi lembar inspeksi.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>All parts in the right place and the right way round</li><li>Inspection record: no defects left</li><li>Photo of the top and bottom side</li></ul>
+<ul class="box" lang="ar"><li>كل القطع في مكانها وباتجاهها الصحيح</li><li>سجل الفحص: لا عيوب متبقية</li><li>صورة للوجه العلوي والسفلي</li></ul>
+<ul class="box" lang="id"><li>Semua komponen di tempat dan arah yang benar</li><li>Lembar inspeksi: tidak ada defect tersisa</li><li>Foto sisi atas dan bawah</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Joints: wetting and fillet</span><span lang="ar">اللحام: التبلل والحافة</span><span lang="id">Sambungan: wetting dan fillet</span></td><td><span lang="en">all joints shiny or smooth, concave, lead visible</span><span lang="ar">كل اللحامات لامعة أو ملساء، مقعّرة، الطرف ظاهر</span><span lang="id">semua sambungan mengkilap atau halus, cekung, kaki terlihat</span></td><td class="sc"></td></tr><tr><td><span lang="en">Joints: amount and coverage</span><span lang="ar">اللحام: الكمية والتغطية</span><span lang="id">Sambungan: jumlah dan cakupan</span></td><td><span lang="en">pads fully covered, no balls, no bridges</span><span lang="ar">الوسادات مغطاة بالكامل، لا كرات، لا جسور</span><span lang="id">pad tertutup penuh, tidak ada bola, tidak ada jembatan</span></td><td class="sc"></td></tr><tr><td><span lang="en">Placement and polarity</span><span lang="ar">الوضع والقطبية</span><span lang="id">Penempatan dan polaritas</span></td><td><span lang="en">parts flat on the board, all polarities right, labels readable</span><span lang="ar">القطع مستوية على اللوحة، كل الأقطاب صحيحة، الكتابة مقروءة</span><span lang="id">komponen rata di papan, semua polaritas benar, label terbaca</span></td><td class="sc"></td></tr><tr><td><span lang="en">Board damage</span><span lang="ar">تلف اللوحة</span><span lang="id">Kerusakan papan</span></td><td><span lang="en">no lifted pads, no burns, no scratches</span><span lang="ar">لا وسادات مرفوعة، لا حروق، لا خدوش</span><span lang="id">tidak ada pad terangkat, gosong, atau goresan</span></td><td class="sc"></td></tr><tr><td><span lang="en">Leads</span><span lang="ar">الأطراف</span><span lang="id">Kaki</span></td><td><span lang="en">cut evenly, protrusion within the class limits</span><span lang="ar">مقصوصة بانتظام، البروز ضمن حدود الفئة</span><span lang="id">dipotong rata, protrusion dalam batas kelas</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Workmanship: J-STD-001 and IPC-A-610, class 2. trainer: check against the current IPC edition</p>
+<p class="js-std" lang="ar">جودة العمل: J-STD-001 و IPC-A-610، الفئة 2. المدرب: تحقّق من إصدار IPC الحالي</p>
+<p class="js-std" lang="id">Kualitas kerja: J-STD-001 dan IPC-A-610, kelas 2. pelatih: cek dengan edisi IPC terbaru</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="assembly-2"></span></p>
+<ul class="checklist" data-key="assembly-2">
+<li><label><input type="checkbox"><span lang="en"><span class="q">Solder will not stick to the tip?</span><span class="fix">The tip is oxidised (black). Clean it, then tin it at once. Never leave a hot tip without solder on it.</span></span><span lang="ar"><span class="q">اللحام لا يلتصق بالرأس؟</span><span class="fix">الرأس متأكسد (أسود). نظّفه ثم لبّسه فوراً. لا تترك رأساً ساخناً بدون لحام.</span></span><span lang="id"><span class="q">Solder tidak menempel di ujung?</span><span class="fix">Ujungnya teroksidasi (hitam). Bersihkan lalu tinning segera. Jangan biarkan ujung panas tanpa solder.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The joint is a ball on the lead?</span><span class="fix">The pad was not hot. Touch pad and lead together, wait 1 s, then feed solder.</span></span><span lang="ar"><span class="q">اللحام كرة على الطرف؟</span><span class="fix">الوسادة لم تكن ساخنة. المس الوسادة والطرف معاً، انتظر 1 s، ثم أدخل اللحام.</span></span><span lang="id"><span class="q">Sambungan jadi bola di kaki?</span><span class="fix">Pad belum panas. Sentuh pad dan kaki sekaligus, tunggu 1 s, lalu masukkan solder.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Grey and rough?</span><span class="fix">The part moved while cooling, or the joint was too cold. Add a little flux and reheat.</span></span><span lang="ar"><span class="q">رمادي وخشن؟</span><span class="fix">تحركت القطعة أثناء التبريد، أو كان اللحام بارداً. أضف قليلاً من الفلكس وأعد التسخين.</span></span><span lang="id"><span class="q">Abu-abu dan kasar?</span><span class="fix">Komponen bergerak saat dingin, atau sambungan terlalu dingin. Tambah sedikit flux dan panaskan lagi.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">A bridge between pins?</span><span class="fix">Add flux and drag the clean tip away from the gap, or use solder wick (module 4 of Fault finding).</span></span><span lang="ar"><span class="q">جسر بين الأطراف؟</span><span class="fix">أضف فلكس واسحب الرأس النظيف بعيداً عن الفراغ، أو استخدم شريط امتصاص اللحام.</span></span><span lang="id"><span class="q">Jembatan antar kaki?</span><span class="fix">Tambah flux dan tarik ujung yang bersih menjauhi celah, atau pakai solder wick.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The pad came off?</span><span class="fix">Stop. Too much heat or force. Do not continue on that pad; repair it (IPC-7721) or ask the trainer.</span></span><span lang="ar"><span class="q">خرجت الوسادة؟</span><span class="fix">توقف. حرارة أو قوة زائدة. لا تكمل على هذه الوسادة؛ أصلحها (IPC-7721) أو اسأل المدرب.</span></span><span lang="id"><span class="q">Pad terlepas?</span><span class="fix">Berhenti. Terlalu panas atau terlalu ditekan. Jangan lanjut di pad itu; perbaiki (IPC-7721) atau tanya pelatih.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-ipc-standards.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. IPC standards: what is a good joint?</span><span lang="ar">1. معايير IPC: ما هو اللحام الجيد؟</span><span lang="id">1. Standar IPC: sambungan yang baik itu seperti apa?</span></a>
+    <a class="next" href="3-cleaning.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. Cleaning the board</span><span lang="ar">3. تنظيف اللوحة</span><span lang="id">3. Membersihkan papan</span></a>
+  </nav>
+  <footer><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<template id="jt-good"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 78 Q 74 77 77 52 L83 52 Q 86 77 105 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></template>
+<template id="jt-excess"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M54 78 C 44 26, 116 26, 106 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></template>
+<template id="jt-insufficient"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M70 78 Q 76 77 77 70 L83 70 Q 84 77 90 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></template>
+<template id="jt-cold"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M58 78 L61 63 Q 64 54 70 60 Q 73 48 80 53 Q 88 46 92 58 Q 99 56 99 66 L101 78 Z" fill="#A3A9AE" stroke="#6B7178" stroke-width="1.5"/><g fill="#6B7178"><circle cx="66" cy="70" r="1.5"/><circle cx="74" cy="64" r="1.5"/><circle cx="90" cy="68" r="1.5"/><circle cx="85" cy="60" r="1.2"/><circle cx="95" cy="72" r="1.2"/></g></template>
+<template id="jt-nonwet"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><ellipse cx="80" cy="58" rx="14" ry="11" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></template>
+<template id="jt-lifted"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><path d="M77 80 L105 70 L105 74 L81 80 Z" fill="#fff"/><path d="M81 78 L105 68" stroke="#C87533" stroke-width="5"/><rect x="55" y="76" width="24" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 79 Q 74 77 77 54 L83 54 Q 88 68 106 70 L104 74 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></template>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="2-through-hole-soldering.js"></script>
+</body>
+</html>

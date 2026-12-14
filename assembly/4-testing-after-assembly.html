@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الاختبار بعد التجميع" data-title-id="Pengujian setelah perakitan">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Testing after assembly</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span></a></span>
+    <span class="crumb"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">Testing after assembly</span><span lang="ar">الاختبار بعد التجميع</span><span lang="id">Pengujian setelah perakitan</span></h1>
+<p lang="en">Power-off checks, a safe first power-up with a current limit, test points against expected values, and a test record. <mark>Test board FB-1 on the page with a meter and a bench supply.</mark></p>
+<p lang="ar">فحوصات بدون تغذية، وأول تشغيل آمن مع حد للتيار، ونقاط الاختبار مقابل القيم المتوقعة، وسجل اختبار. <mark>اختبر اللوحة FB-1 في الصفحة بمقياس ومزود طاقة.</mark></p>
+<p lang="id">Cek saat daya mati, menyalakan pertama kali dengan aman memakai batas arus, titik uji dibanding nilai harapan, dan catatan uji. <mark>Uji papan FB-1 di halaman dengan multimeter dan power supply.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="14" y="40" width="140" height="110" rx="12" fill="#1B2A41"/><rect x="28" y="54" width="112" height="34" rx="4" fill="#0F2A1C"/><text x="84" y="78" font-family="Consolas,monospace" font-size="20" font-weight="800" fill="#57E39A" text-anchor="middle">9.00 V</text><rect x="28" y="96" width="112" height="34" rx="4" fill="#0F2A1C"/><text x="84" y="120" font-family="Consolas,monospace" font-size="20" font-weight="800" fill="#FFC24A" text-anchor="middle">0.012 A</text><rect x="200" y="60" width="126" height="80" rx="8" fill="#1F6E43"/><circle cx="300" cy="80" r="9" fill="#E2412E"/><circle cx="300" cy="80" r="18" fill="#E2412E" opacity="0.25"/><rect x="220" y="90" width="30" height="34" rx="3" fill="#1B2A41"/><path d="M154 70 H200 M154 120 H200" stroke="#E2412E" stroke-width="4"/><path d="M154 120 H200" stroke="#11161D" stroke-width="4"/><text x="170" y="190" font-size="15" font-weight="800" fill="#1E8C5A" text-anchor="middle">CV · ✓ PASS</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A new board can have a short circuit. If you connect 9 V with no limit, a part can burn in one second. <b>Test before power, then power slowly with a current limit.</b></p>
+<p class="lead" lang="ar">اللوحة الجديدة قد يكون فيها قصر. إذا وصلت 9 V بدون حد، قد تحترق قطعة في ثانية. <b>اختبر قبل التشغيل، ثم شغّل ببطء مع حد للتيار.</b></p>
+<p class="lead" lang="id">Papan baru bisa ada korsleting. Kalau langsung diberi 9 V tanpa batas, komponen bisa terbakar dalam satu detik. <b>Uji sebelum diberi daya, lalu beri daya pelan-pelan dengan batas arus.</b></p>
+<div class="why-grid" lang="en"><div><b>Find shorts with no risk</b><span>A resistance check with the power off cannot burn anything.</span></div><div><b>The current tells a story</b><span>A good FB-1 takes about 12 mA. 0 mA or the limit means something is wrong.</span></div><div><b>Numbers, not "it works"</b><span>A test record with measured values is proof for the judge.</span></div><div><b>The bridge to fault finding</b><span>If a value is wrong, you already know where to look.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>اعثر على القصر بلا خطر</b><span>فحص المقاومة والتغذية مفصولة لا يحرق شيئاً.</span></div><div><b>التيار يحكي قصة</b><span>لوحة FB-1 السليمة تأخذ حوالي 12 mA. ‏0 mA أو الحد يعني وجود مشكلة.</span></div><div><b>أرقام لا "إنها تعمل"</b><span>سجل الاختبار بالقيم المقيسة دليل للحَكَم.</span></div><div><b>الجسر إلى إيجاد الأعطال</b><span>إذا كانت قيمة خاطئة، فأنت تعرف أين تبحث.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Temukan korsleting tanpa risiko</b><span>Cek resistansi saat daya mati tidak membakar apa pun.</span></div><div><b>Arus bercerita</b><span>FB-1 yang baik menarik sekitar 12 mA. 0 mA atau mentok batas berarti ada masalah.</span></div><div><b>Angka, bukan "sudah jalan"</b><span>Catatan uji dengan nilai terukur adalah bukti untuk juri.</span></div><div><b>Jembatan ke fault finding</b><span>Kalau ada nilai yang salah, kamu sudah tahu harus cari di mana.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Visual inspection</strong> – looking at every joint and part before power (module 1).</li><li><strong>Power-off test</strong> – resistance and diode checks with the meter while the board has no power.</li><li><strong>Current limit</strong> – the most current the bench supply will give. It protects the board (Instruments module 1).</li><li><strong>CC lamp</strong> – the supply is limiting current: the board takes more than the limit.</li><li><strong>Expected value</strong> – what a good board should show at a test point, from the schematic.</li><li><strong>Tolerance</strong> – how far a value may be from the expected value and still pass (for example ±5 %).</li><li><strong>Test record</strong> – a table: test point, expected, measured, pass or fail, tester, date.</li></ul>
+<ul class="words" lang="ar"><li><strong>الفحص البصري</strong> – النظر إلى كل لحام وقطعة قبل التشغيل (الوحدة 1).</li><li><strong>اختبار بدون تغذية</strong> – فحص المقاومة والدايود بالمقياس واللوحة بلا تغذية.</li><li><strong>حد التيار</strong> – أكبر تيار يعطيه مزود الطاقة. يحمي اللوحة (وحدة أجهزة القياس 1).</li><li><strong>مصباح CC</strong> – المزود يحدّ التيار: اللوحة تأخذ أكثر من الحد.</li><li><strong>القيمة المتوقعة</strong> – ما يجب أن تُظهره اللوحة السليمة عند نقطة اختبار، من المخطط.</li><li><strong>التفاوت</strong> – المقدار الذي يمكن أن تبعد به القيمة عن المتوقعة وتبقى ناجحة (مثلاً ±5 %).</li><li><strong>سجل الاختبار</strong> – جدول: نقطة الاختبار، المتوقع، المقيس، نجاح أو فشل، المختبِر، التاريخ.</li></ul>
+<ul class="words" lang="id"><li><strong>Inspeksi visual</strong> – melihat setiap sambungan dan komponen sebelum diberi daya (modul 1).</li><li><strong>Uji tanpa daya</strong> – cek resistansi dan dioda dengan multimeter saat papan tidak diberi daya.</li><li><strong>Batas arus</strong> – arus maksimum yang diberikan power supply. Melindungi papan (Instrumen modul 1).</li><li><strong>Lampu CC</strong> – power supply sedang membatasi arus: papan menarik lebih dari batas.</li><li><strong>Nilai harapan</strong> – nilai yang seharusnya muncul di titik uji pada papan yang baik, dari skema.</li><li><strong>Toleransi</strong> – seberapa jauh nilai boleh beda dari nilai harapan dan tetap lulus (misalnya ±5 %).</li><li><strong>Catatan uji</strong> – tabel: titik uji, harapan, terukur, lulus atau gagal, penguji, tanggal.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Your FB-1 board is finished. The power is <b>off</b>. Use the meter in <b>Ω</b> mode between TP1 and GND, and between TP3 and GND. Is there a short circuit (close to 0 Ω)?</p>
+<p class="lead" lang="ar">لوحة FB-1 جاهزة. التغذية <b>مفصولة</b>. استخدم المقياس في وضع <b>Ω</b> بين TP1 و GND، وبين TP3 و GND. هل يوجد قصر (قريب من 0 Ω)؟</p>
+<p class="lead" lang="id">Papan FB-1 sudah jadi. Daya <b>mati</b>. Pakai multimeter mode <b>Ω</b> antara TP1 dan GND, serta TP3 dan GND. Apakah ada korsleting (mendekati 0 Ω)?</p>
+<div class="lab"><div id="offTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Test a new board in this order. Stop at the first step that fails.</p>
+<p class="lead" lang="ar">اختبر اللوحة الجديدة بهذا الترتيب. توقف عند أول خطوة تفشل.</p>
+<p class="lead" lang="id">Uji papan baru dengan urutan ini. Berhenti di langkah pertama yang gagal.</p>
+<ol class="steps" lang="en"><li><b>Look:</b> joints, bridges, polarity of D1, D2, U1 (module 1 and 2).</li><li><b>Power off, Ω:</b> supply to GND (TP1–GND, TP3–GND) must not be near 0 Ω.</li><li><b>Set the supply first</b>, output off: 9.0 V and a small current limit (FB-1: 50 mA).</li><li><b>Connect and switch on.</b> Watch the current at once. CV lamp and about 12 mA = good. CC lamp = switch off.</li><li><b>Measure the test points</b> against the expected values. Black probe on GND.</li><li><b>Function test:</b> does it do its job? (LED on.)</li><li><b>Write the test record</b> and sign it.</li></ol>
+<ol class="steps" lang="ar"><li><b>انظر:</b> اللحامات، الجسور، قطبية D1 و D2 و U1 (الوحدتان 1 و 2).</li><li><b>بدون تغذية، Ω:</b> التغذية إلى GND ‏(TP1–GND، TP3–GND) يجب ألا تكون قريبة من 0 Ω.</li><li><b>اضبط المزود أولاً</b> والمخرج مطفأ: 9.0 V وحد تيار صغير (FB-1: ‏50 mA).</li><li><b>وصّل وشغّل.</b> راقب التيار فوراً. مصباح CV وحوالي 12 mA = جيد. مصباح CC = أطفئ.</li><li><b>قِس نقاط الاختبار</b> مقابل القيم المتوقعة. المجس الأسود على GND.</li><li><b>اختبار الوظيفة:</b> هل تؤدي عملها؟ (الـ LED مضاء.)</li><li><b>اكتب سجل الاختبار</b> ووقّعه.</li></ol>
+<ol class="steps" lang="id"><li><b>Lihat:</b> sambungan, jembatan, polaritas D1, D2, U1 (modul 1 dan 2).</li><li><b>Daya mati, Ω:</b> catu ke GND (TP1–GND, TP3–GND) tidak boleh mendekati 0 Ω.</li><li><b>Atur power supply dulu</b>, output mati: 9,0 V dan batas arus kecil (FB-1: 50 mA).</li><li><b>Sambungkan dan nyalakan.</b> Langsung lihat arusnya. Lampu CV dan sekitar 12 mA = baik. Lampu CC = matikan.</li><li><b>Ukur titik uji</b> dibanding nilai harapan. Probe hitam di GND.</li><li><b>Uji fungsi:</b> apakah bekerja sesuai tugasnya? (LED menyala.)</li><li><b>Tulis catatan uji</b> dan tanda tangani.</li></ol>
+<h3><span lang="en">FB-1: expected values (9 V in)</span><span lang="ar">FB-1: القيم المتوقعة (دخل 9 V)</span><span lang="id">FB-1: nilai harapan (input 9 V)</span></h3>
+<div class="scroll"><table style="min-width:440px"><thead><tr><th><span lang="en">Test point</span><span lang="ar">نقطة الاختبار</span><span lang="id">Titik uji</span></th><th><span lang="en">Expected</span><span lang="ar">المتوقع</span><span lang="id">Harapan</span></th><th><span lang="en">Why</span><span lang="ar">لماذا</span><span lang="id">Kenapa</span></th></tr></thead><tbody><tr><td>TP1</td><td>9.0 V</td><td><span lang="en">supply</span><span lang="ar">التغذية</span><span lang="id">catu</span></td></tr><tr><td>TP2</td><td>≈ 8.3 V</td><td><span lang="en">9 V − 0.7 V across D1</span><span lang="ar">9 V − 0.7 V على D1</span><span lang="id">9 V − 0,7 V di D1</span></td></tr><tr><td>TP3</td><td>5.0 V ± 5 %</td><td><span lang="en">78L05 output</span><span lang="ar">مخرج 78L05</span><span lang="id">output 78L05</span></td></tr><tr><td>TP4</td><td>2.5 V</td><td><span lang="en">10k / 10k divider: half of 5 V</span><span lang="ar">مقسم 10k / 10k: نصف 5 V</span><span lang="id">pembagi 10k / 10k: setengah 5 V</span></td></tr><tr><td>TP5</td><td>≈ 2.0 V</td><td><span lang="en">red LED forward voltage</span><span lang="ar">جهد الـ LED الأحمر الأمامي</span><span lang="id">tegangan maju LED merah</span></td></tr><tr><td><span lang="en">Supply current</span><span lang="ar">تيار التغذية</span><span lang="id">Arus catu</span></td><td>≈ 12 mA</td><td><span lang="en">LED 9 mA + divider 0.25 mA + 78L05 about 3 mA</span><span lang="ar">LED ‏9 mA + المقسم 0.25 mA + 78L05 حوالي 3 mA</span><span lang="id">LED 9 mA + pembagi 0,25 mA + 78L05 sekitar 3 mA</span></td></tr></tbody></table></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Pass or fail? (middle school)</span><span lang="ar">ناجح أم راسب؟ (المرحلة المتوسطة)</span><span lang="id">Lulus atau gagal? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A board with a short (vocational school)</span><span lang="ar">لوحة فيها قصر (المدرسة المهنية)</span><span lang="id">Papan dengan korsleting (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Check the current with numbers (university and competitions)</span><span lang="ar">افحص التيار بالأرقام (الجامعة والمسابقات)</span><span lang="id">Cek arus dengan angka (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> A4 – <span lang="en">Test board FB-1 and write the test record</span><span lang="ar">اختبر اللوحة FB-1 واكتب سجل الاختبار</span><span lang="id">Uji papan FB-1 dan tulis catatan uji</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> bring your FB-1 board to life safely and prove with numbers that it works.</p>
+<p lang="ar"><b>الهدف:</b> شغّل لوحة FB-1 بأمان وأثبت بالأرقام أنها تعمل.</p>
+<p lang="id"><b>Tujuan:</b> nyalakan papan FB-1 dengan aman dan buktikan dengan angka bahwa papan bekerja.</p>
+<p lang="en"><b>Time:</b> 20 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 20 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 20 menit.</p>
+<p class="note warn" lang="en"><strong>Safety</strong>Set the current limit before you switch the output on. If the CC lamp lights, switch off first, then think.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>اضبط حد التيار قبل تشغيل المخرج. إذا أضاء مصباح CC، أطفئ أولاً ثم فكّر.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Atur batas arus sebelum output dinyalakan. Jika lampu CC menyala, matikan dulu, baru berpikir.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>your cleaned FB-1 board</li><li>bench power supply with current limit, multimeter</li><li>the test record below</li></ul>
+<ul class="plain" lang="ar"><li>لوحة FB-1 النظيفة</li><li>مزود طاقة بحد تيار، مقياس متعدد</li><li>سجل الاختبار أدناه</li></ul>
+<ul class="plain" lang="id"><li>papan FB-1 yang sudah bersih</li><li>power supply dengan batas arus, multimeter</li><li>catatan uji di bawah</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Visual inspection. Write "OK" or the defect.</li><li>Power off: measure TP1–GND and TP3–GND in Ω.</li><li>Set 9.0 V and 50 mA with the output off. Connect, switch on, read the current.</li><li>Measure TP1–TP5 to GND. Compare with the expected values.</li><li>Fill in the record, pass or fail for each line, and sign.</li></ol>
+<ol class="plain" lang="ar"><li>فحص بصري. اكتب "OK" أو العيب.</li><li>بدون تغذية: قِس TP1–GND و TP3–GND بالـ Ω.</li><li>اضبط 9.0 V و 50 mA والمخرج مطفأ. وصّل، شغّل، اقرأ التيار.</li><li>قِس TP1–TP5 إلى GND. قارن بالقيم المتوقعة.</li><li>املأ السجل، نجاح أو فشل لكل سطر، ووقّع.</li></ol>
+<ol class="plain" lang="id"><li>Inspeksi visual. Tulis "OK" atau defect-nya.</li><li>Daya mati: ukur TP1–GND dan TP3–GND dalam Ω.</li><li>Atur 9,0 V dan 50 mA dengan output mati. Sambungkan, nyalakan, baca arusnya.</li><li>Ukur TP1–TP5 ke GND. Bandingkan dengan nilai harapan.</li><li>Isi catatan, lulus atau gagal tiap baris, lalu tanda tangan.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Power-off resistances written down</li><li>Supply settings and current written down</li><li>TP1–TP5 with units and pass/fail</li><li>Signed and dated</li></ul>
+<ul class="box" lang="ar"><li>قيم المقاومة بدون تغذية مكتوبة</li><li>إعدادات المزود والتيار مكتوبة</li><li>TP1–TP5 بالوحدات ونجاح/فشل</li><li>موقّع ومؤرَّخ</li></ul>
+<ul class="box" lang="id"><li>Resistansi saat daya mati tercatat</li><li>Pengaturan supply dan arus tercatat</li><li>TP1–TP5 dengan satuan dan lulus/gagal</li><li>Ditandatangani dan diberi tanggal</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Safe power-up</span><span lang="ar">تشغيل آمن</span><span lang="id">Menyalakan dengan aman</span></td><td><span lang="en">power-off check first, limit set before output on</span><span lang="ar">فحص بدون تغذية أولاً، الحد مضبوط قبل تشغيل المخرج</span><span lang="id">cek daya mati dulu, batas diatur sebelum output menyala</span></td><td class="sc"></td></tr><tr><td><span lang="en">Correct measurements</span><span lang="ar">قياسات صحيحة</span><span lang="id">Pengukuran benar</span></td><td><span lang="en">right range, black on GND, values within tolerance</span><span lang="ar">نطاق صحيح، الأسود على GND، القيم ضمن التفاوت</span><span lang="id">range benar, hitam di GND, nilai dalam toleransi</span></td><td class="sc"></td></tr><tr><td><span lang="en">Test record</span><span lang="ar">سجل الاختبار</span><span lang="id">Catatan uji</span></td><td><span lang="en">every line has a value, unit, pass/fail</span><span lang="ar">كل سطر فيه قيمة ووحدة ونجاح/فشل</span><span lang="id">setiap baris ada nilai, satuan, lulus/gagal</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+<div class="scroll"><table class="rec" style="min-width:480px"><thead><tr><th><span lang="en">Test</span><span lang="ar">الاختبار</span><span lang="id">Uji</span></th><th><span lang="en">Expected</span><span lang="ar">المتوقع</span><span lang="id">Harapan</span></th><th><span lang="en">Measured</span><span lang="ar">المقيس</span><span lang="id">Terukur</span></th><th><span lang="en">Pass / fail</span><span lang="ar">نجاح / فشل</span><span lang="id">Lulus / gagal</span></th></tr></thead><tbody><tr><td>TP1–GND, power off</td><td>&gt; 1 kΩ</td><td class="fill"></td><td class="fill"></td></tr><tr><td>TP3–GND, power off</td><td>&gt; 1 kΩ</td><td class="fill"></td><td class="fill"></td></tr><tr><td>I supply</td><td>≈ 12 mA</td><td class="fill"></td><td class="fill"></td></tr><tr><td>TP1</td><td>9.0 V</td><td class="fill"></td><td class="fill"></td></tr><tr><td>TP2</td><td>8.3 V</td><td class="fill"></td><td class="fill"></td></tr><tr><td>TP3</td><td>4.75–5.25 V</td><td class="fill"></td><td class="fill"></td></tr><tr><td>TP4</td><td>2.5 V</td><td class="fill"></td><td class="fill"></td></tr><tr><td>TP5</td><td>≈ 2.0 V</td><td class="fill"></td><td class="fill"></td></tr></tbody></table></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="assembly-4"></span></p>
+<ul class="checklist" data-key="assembly-4">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The CC lamp lights at once?</span><span class="fix">Switch off. There is a short or a part is the wrong way round. Go back to the power-off Ω check and look for bridges.</span></span><span lang="ar"><span class="q">يضيء مصباح CC فوراً؟</span><span class="fix">أطفئ. يوجد قصر أو قطعة بالاتجاه الخطأ. ارجع إلى فحص Ω بدون تغذية وابحث عن الجسور.</span></span><span lang="id"><span class="q">Lampu CC langsung menyala?</span><span class="fix">Matikan. Ada korsleting atau komponen terbalik. Kembali ke cek Ω saat daya mati dan cari jembatan solder.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The current is 0 mA?</span><span class="fix">Nothing is connected: check the cables, J1, and D1 (band the right way?).</span></span><span lang="ar"><span class="q">التيار 0 mA؟</span><span class="fix">لا شيء موصول: افحص الكابلات و J1 و D1 (الشريط بالاتجاه الصحيح؟).</span></span><span lang="id"><span class="q">Arusnya 0 mA?</span><span class="fix">Tidak ada yang tersambung: cek kabel, J1, dan D1 (gelang sudah benar arahnya?).</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The meter shows a minus sign?</span><span class="fix">The probes are swapped. Black goes on GND.</span></span><span lang="ar"><span class="q">المقياس يُظهر إشارة سالب؟</span><span class="fix">المجسات معكوسة. الأسود على GND.</span></span><span lang="id"><span class="q">Multimeter menunjukkan minus?</span><span class="fix">Probe tertukar. Hitam di GND.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Ω values change while you measure?</span><span class="fix">Capacitors are charging from the meter. Wait a second until the value is steady.</span></span><span lang="ar"><span class="q">قيم Ω تتغير وأنت تقيس؟</span><span class="fix">المكثفات تشحن من المقياس. انتظر ثانية حتى تثبت القيمة.</span></span><span lang="id"><span class="q">Nilai Ω berubah saat mengukur?</span><span class="fix">Kapasitor sedang terisi dari multimeter. Tunggu sebentar sampai nilainya stabil.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">One test point is wrong?</span><span class="fix">Good: now you have a clue. Go to the Fault finding course, module 2.</span></span><span lang="ar"><span class="q">نقطة اختبار واحدة خاطئة؟</span><span class="fix">جيد: الآن لديك دليل. انتقل إلى دورة إيجاد الأعطال، الوحدة 2.</span></span><span lang="id"><span class="q">Satu titik uji salah?</span><span class="fix">Bagus: sekarang kamu punya petunjuk. Lanjut ke kursus Fault finding, modul 2.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-cleaning.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. Cleaning the board</span><span lang="ar">3. تنظيف اللوحة</span><span lang="id">3. Membersihkan papan</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to &rarr;</span><span lang="ar">عودة إلى &larr;</span><span lang="id">Kembali ke &rarr;</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+  </nav>
+  <footer><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/fb1.js"></script>
+<script src="4-testing-after-assembly.js"></script>
+</body>
+</html>

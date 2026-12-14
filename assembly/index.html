@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="التجميع" data-title-id="Perakitan">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Assembly</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<style>
+  .seven { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .seven li { counter-increment: s; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
+  .seven li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .levels div { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+  .levels div.basic { border-color: var(--farad); } .levels div.mid { border-color: var(--volt); } .levels div.adv { border-color: var(--ohm); }
+  .levels p { margin: 4px 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a>
+    <span class="crumb"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Course · building boards</span><span lang="ar">دورة · بناء اللوحات</span><span lang="id">Kursus · merakit papan</span></span>
+      <h1><span lang="en">Assembly: solder, clean, test</span><span lang="ar">التجميع: لحام وتنظيف واختبار</span><span lang="id">Perakitan: solder, bersihkan, uji</span></h1>
+<p lang="en">Turn a bare board into a working, clean and tested board, to the IPC rules that judges use. <mark>Practise on the page, then do the real thing with the printable job sheets.</mark></p>
+<p lang="ar">حوّل لوحة فارغة إلى لوحة عاملة ونظيفة ومختبرة، حسب قواعد IPC التي يستخدمها الحكّام. <mark>تدرّب في الصفحة، ثم نفّذ العمل الحقيقي بأوراق العمل القابلة للطباعة.</mark></p>
+<p lang="id">Ubah papan kosong menjadi papan yang bekerja, bersih dan teruji, sesuai aturan IPC yang dipakai juri. <mark>Latihan di halaman, lalu kerjakan sungguhan dengan job sheet yang bisa dicetak.</mark></p>
+<p lang="en">Start after <a href="../instruments/index.html">Instruments</a> and <a href="../design/index.html">Circuit design</a>. All modules use the same training board FB-1.</p>
+<p lang="ar">ابدأ بعد <a href="../instruments/index.html">أجهزة القياس</a> و<a href="../design/index.html">تصميم الدوائر</a>. كل الوحدات تستخدم نفس لوحة التدريب FB-1.</p>
+<p lang="id">Mulai setelah <a href="../instruments/index.html">Instrumen</a> dan <a href="../design/index.html">Desain rangkaian</a>. Semua modul memakai papan latih FB-1 yang sama.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><g transform="translate(90,90)"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 78 Q 74 77 77 52 L83 52 Q 86 77 105 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></g><path d="M40 20 L150 110" stroke="#5B6573" stroke-width="16" stroke-linecap="round"/><path d="M150 110 L163 122" stroke="#9AA7B8" stroke-width="7" stroke-linecap="round"/><path d="M300 30 Q 250 40 222 132" stroke="#C8CDD3" stroke-width="5" fill="none"/><g font-size="13" font-weight="700" fill="#4A5A72"><text x="20" y="200">iron 350 °C</text><text x="250" y="22">solder</text></g></svg>
+    </div>
+  </header>
+
+  <section class="part" id="modules">
+    <span class="part-num"><span lang="en">Modules</span><span lang="ar">الوحدات</span><span lang="id">Modul</span></span>
+    <h2><span lang="en">Do the modules in order</span><span lang="ar">ادرس الوحدات بالترتيب</span><span lang="id">Kerjakan modul secara berurutan</span></h2>
+    <div class="lessons">
+      <a class="lesson-card" href="1-ipc-standards.html"><b><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></b><h4><span lang="en">IPC standards: what is a good joint?</span><span lang="ar">معايير IPC: ما هو اللحام الجيد؟</span><span lang="id">Standar IPC: sambungan yang baik itu seperti apa?</span></h4><p lang="en">IPC-A-610, J-STD-001, IPC-7711/7721, classes 1–3, joint defects.</p><p lang="ar">IPC-A-610 و J-STD-001 و IPC-7711/7721، الفئات 1–3، عيوب اللحام.</p><p lang="id">IPC-A-610, J-STD-001, IPC-7711/7721, kelas 1–3, defect sambungan.</p></a>
+      <a class="lesson-card" href="2-through-hole-soldering.html"><b><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></b><h4><span lang="en">Through-hole soldering</span><span lang="ar">اللحام عبر الثقوب</span><span lang="id">Menyolder through-hole</span></h4><p lang="en">Temperature and time, eight steps per joint, polarity, order of assembly.</p><p lang="ar">الحرارة والوقت، ثماني خطوات لكل لحام، القطبية، ترتيب التجميع.</p><p lang="id">Suhu dan waktu, delapan langkah per sambungan, polaritas, urutan perakitan.</p></a>
+      <a class="lesson-card" href="3-cleaning.html"><b><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></b><h4><span lang="en">Cleaning the board</span><span lang="ar">تنظيف اللوحة</span><span lang="id">Membersihkan papan</span></h4><p lang="en">Rosin, no-clean and water-soluble flux, IPA, inspection for residue.</p><p lang="ar">فلكس الراتنج و no-clean والقابل للذوبان في الماء، IPA، فحص البقايا.</p><p lang="id">Flux rosin, no-clean dan larut air, IPA, inspeksi sisa flux.</p></a>
+      <a class="lesson-card" href="4-testing-after-assembly.html"><b><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></b><h4><span lang="en">Testing after assembly</span><span lang="ar">الاختبار بعد التجميع</span><span lang="id">Pengujian setelah perakitan</span></h4><p lang="en">Power-off checks, current limit, test points, test record.</p><p lang="ar">فحوصات بدون تغذية، حد التيار، نقاط الاختبار، سجل الاختبار.</p><p lang="id">Cek daya mati, batas arus, titik uji, catatan uji.</p></a>
+      <div class="lesson-card soon"><b><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></b><h4><span lang="en">SMD soldering</span><span lang="ar">لحام القطع السطحية SMD</span><span lang="id">Menyolder SMD</span></h4><p lang="en">Coming soon. 0805 parts, SOIC chips, drag soldering, hot air.</p><p lang="ar">قريباً. قطع 0805، شرائح SOIC، اللحام بالسحب، الهواء الساخن.</p><p lang="id">Segera. Komponen 0805, IC SOIC, drag soldering, hot air.</p></div>
+      <div class="lesson-card soon"><b><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></b><h4><span lang="en">Wires, cables and connectors</span><span lang="ar">الأسلاك والكابلات والموصلات</span><span lang="id">Kabel dan konektor</span></h4><p lang="en">Coming soon. Stripping, crimping, heat shrink, cable ties, IPC/WHMA-A-620.</p><p lang="ar">قريباً. التعرية، الكبس، الأنابيب الحرارية، أربطة الكابلات، IPC/WHMA-A-620.</p><p lang="id">Segera. Mengupas, crimping, heat shrink, cable ties, IPC/WHMA-A-620.</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="how">
+    <span class="part-num"><span lang="en">How it works</span><span lang="ar">كيف تعمل</span><span lang="id">Cara kerjanya</span></span>
+    <h2><span lang="en">Every module has the same 7 steps</span><span lang="ar">كل وحدة فيها نفس الخطوات السبع</span><span lang="id">Setiap modul punya 7 langkah yang sama</span></h2>
+    <ol class="seven" lang="en"><li>Why it matters</li><li>New words</li><li>Try it first</li><li>Understand the pattern</li><li>Your turn (checked on the page)</li><li>Level up + job sheet</li><li>If it does not work</li></ol>
+    <ol class="seven" lang="ar"><li>لماذا هذا مهم</li><li>كلمات جديدة</li><li>جرّب أولاً</li><li>افهم النمط</li><li>دورك (يُفحص في الصفحة)</li><li>ارتقِ مستوى + ورقة عمل</li><li>إذا لم يعمل</li></ol>
+    <ol class="seven" lang="id"><li>Kenapa penting</li><li>Kata baru</li><li>Coba dulu</li><li>Pahami polanya</li><li>Giliran kamu (dicek di halaman)</li><li>Naik level + job sheet</li><li>Kalau tidak jalan</li></ol>
+    <h3><span lang="en">Three levels in "Level up"</span><span lang="ar">ثلاثة مستويات في "ارتقِ مستوى"</span><span lang="id">Tiga level di "Naik level"</span></h3>
+    <div class="levels" lang="en">
+      <div class="basic"><span class="tag basic">Basic</span><p>Middle school. Small steps, lots of help.</p></div>
+      <div class="mid"><span class="tag mid">Intermediate</span><p>Vocational school. Do it yourself, then check.</p></div>
+      <div class="adv"><span class="tag adv">Advanced</span><p>University and competitions. Tricky cases, like in a real task.</p></div>
+    </div>
+    <div class="levels" lang="ar">
+      <div class="basic"><span class="tag basic">أساسي</span><p>المرحلة المتوسطة. خطوات صغيرة ومساعدة كثيرة.</p></div>
+      <div class="mid"><span class="tag mid">متوسط</span><p>المدرسة المهنية. نفّذ بنفسك ثم افحص.</p></div>
+      <div class="adv"><span class="tag adv">متقدم</span><p>الجامعة والمسابقات. حالات صعبة، مثل مهمة حقيقية.</p></div>
+    </div>
+    <div class="levels" lang="id">
+      <div class="basic"><span class="tag basic">Dasar</span><p>SMP. Langkah kecil, banyak bantuan.</p></div>
+      <div class="mid"><span class="tag mid">Menengah</span><p>SMK. Kerjakan sendiri, lalu cek.</p></div>
+      <div class="adv"><span class="tag adv">Lanjut</span><p>Kuliah dan lomba. Kasus sulit, seperti soal sungguhan.</p></div>
+    </div>
+<p class="note" lang="en"><strong>Standards</strong>These pages explain the ideas of IPC standards in simple words. They do not copy the standards. Trainers: check the class limits against the current editions you own.</p>
+<p class="note" lang="ar"><strong>المعايير</strong>هذه الصفحات تشرح أفكار معايير IPC بكلمات بسيطة. لا تنسخ المعايير. المدربون: تحقّقوا من حدود الفئات مقابل الإصدارات الحالية التي تملكونها.</p>
+<p class="note" lang="id"><strong>Standar</strong>Halaman ini menjelaskan ide standar IPC dengan kata sederhana. Tidak menyalin standarnya. Pelatih: cek batas kelas dengan edisi terbaru yang dimiliki.</p>
+<p class="note" lang="en"><strong>Languages</strong>Choose English, العربية or Indonesia at the top. Technical words stay in English, like in datasheets and standards.</p>
+<p class="note" lang="ar"><strong>اللغات</strong>اختر English أو العربية أو Indonesia في الأعلى. المصطلحات التقنية تبقى بالإنجليزية، كما في الـ datasheet والمعايير.</p>
+<p class="note" lang="id"><strong>Bahasa</strong>Pilih English, العربية atau Indonesia di atas. Istilah teknis tetap bahasa Inggris, seperti di datasheet dan standar.</p>
+  </section>
+  <footer><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/practice.js"></script>
+</body>
+</html>

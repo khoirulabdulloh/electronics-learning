@@ -87,3 +87,16 @@
 .explore.wide { grid-template-columns: 1fr; }
 .taskbox .ans { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .taskbox .ans select, .taskbox .ans input { max-width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* gallery of small pictures with a number (solder joints, boards) */
+.jgal { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 10px 0; }
+.jgal figure { margin: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px; text-align: center; }
+.jgal svg { display: block; width: 100%; height: auto; direction: ltr; }
+.jgal figcaption { font-size: 0.9rem; color: var(--ink-soft); margin-top: 4px; }
+/* a test or fault record table to fill in */
+.rec td.fill { min-width: 90px; height: 30px; }
+.sim-out { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 10px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.sim-out .verdict { font-weight: 700; }
+.sim-out .verdict.ok { color: var(--farad, #1E8C5A); } .sim-out .verdict.bad { color: var(--red, #C62F2F); }
+@media (max-width: 560px) { .sim-out { grid-template-columns: 1fr; } .sim-out svg { max-width: 240px; } }

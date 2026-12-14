@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="تنظيف اللوحة" data-title-id="Membersihkan papan">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Cleaning the board</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span></a></span>
+    <span class="crumb"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">Cleaning the board</span><span lang="ar">تنظيف اللوحة</span><span lang="id">Membersihkan papan</span></h1>
+<p lang="en">Flux types, when to clean, how to clean with IPA, and how to check the result. <mark>Try the cleaning simulator and find residue on a board.</mark></p>
+<p lang="ar">أنواع الفلكس، ومتى تنظّف، وكيف تنظّف بـ IPA، وكيف تفحص النتيجة. <mark>جرّب محاكي التنظيف واعثر على البقايا في لوحة.</mark></p>
+<p lang="id">Jenis flux, kapan dibersihkan, cara membersihkan dengan IPA, dan cara mengecek hasilnya. <mark>Coba simulator pembersihan dan temukan sisa flux di papan.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><g transform="translate(10,60)"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 78 Q 74 77 77 52 L83 52 Q 86 77 105 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/><ellipse cx="80" cy="76" rx="48" ry="9" fill="#B8862B" opacity="0.55"/></g><g transform="translate(170,60)"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 78 Q 74 77 77 52 L83 52 Q 86 77 105 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></g><path d="M150 120 H178" stroke="#1B2A41" stroke-width="4" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1B2A41"/></marker></defs><g font-size="14" font-weight="800" text-anchor="middle"><text x="90" y="44" fill="#8A5A14">flux</text><text x="250" y="44" fill="#1E8C5A">IPA ✓</text></g></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">After soldering, a brown or white layer stays around the joints. This is <b>flux residue</b>. Some of it can make the board fail slowly, and judges see it at once.</p>
+<p class="lead" lang="ar">بعد اللحام تبقى طبقة بنية أو بيضاء حول اللحامات. هذه <b>بقايا الفلكس</b>. بعضها يجعل اللوحة تفشل ببطء، والحكّام يرونها فوراً.</p>
+<p class="lead" lang="id">Setelah menyolder, tersisa lapisan cokelat atau putih di sekitar sambungan. Ini <b>sisa flux</b>. Sebagian bisa membuat papan rusak pelan-pelan, dan juri langsung melihatnya.</p>
+<div class="why-grid" lang="en"><div><b>Corrosion</b><span>Active flux left on the board eats the copper over time, faster when it is humid.</span></div><div><b>Small leakage currents</b><span>Dirty boards can leak current between pins. Sensitive circuits read wrong.</span></div><div><b>You cannot inspect a dirty joint</b><span>Residue hides cracks and cold joints.</span></div><div><b>Coating needs a clean board</b><span>Protective coating does not stick on residue.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>التآكل</b><span>الفلكس النشط المتبقي يأكل النحاس مع الوقت، وأسرع في الرطوبة.</span></div><div><b>تيارات تسرب صغيرة</b><span>اللوحات المتسخة قد تسرّب تياراً بين الأطراف. الدوائر الحساسة تقرأ خطأ.</span></div><div><b>لا يمكنك فحص لحام متسخ</b><span>البقايا تخفي الشقوق واللحام البارد.</span></div><div><b>الطلاء يحتاج لوحة نظيفة</b><span>الطلاء الواقي لا يلتصق فوق البقايا.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Korosi</b><span>Flux aktif yang tertinggal memakan tembaga seiring waktu, lebih cepat saat lembap.</span></div><div><b>Arus bocor kecil</b><span>Papan kotor bisa membocorkan arus antar kaki. Rangkaian sensitif membaca salah.</span></div><div><b>Sambungan kotor tidak bisa diperiksa</b><span>Sisa flux menyembunyikan retak dan cold joint.</span></div><div><b>Coating butuh papan bersih</b><span>Lapisan pelindung tidak menempel di atas sisa flux.</span></div></div>
+<p class="note warn" lang="en"><strong>Safety</strong>Isopropyl alcohol (IPA) burns easily. No flame or hot iron near it. Good air flow. Gloves and glasses. Close the bottle after use.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>كحول الأيزوبروبيل (IPA) يشتعل بسهولة. لا لهب ولا كاوية ساخنة بقربه. تهوية جيدة. قفازات ونظارات. أغلق الزجاجة بعد الاستخدام.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Isopropil alkohol (IPA) mudah terbakar. Jauhkan dari api dan solder panas. Sirkulasi udara baik. Sarung tangan dan kacamata. Tutup botol setelah dipakai.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Flux residue</strong> – what is left of the flux after soldering: brown, sticky or white.</li><li><strong>Rosin flux (RO)</strong> – made from pine resin. Should be cleaned.</li><li><strong>No-clean flux</strong> – leaves little, safe residue. It may stay, unless the task or customer says clean.</li><li><strong>Water-soluble flux (OA)</strong> – strong, active flux. Must be washed off with water the same day.</li><li><strong>IPA</strong> – isopropyl alcohol, 99% or more. Dissolves rosin and no-clean residue.</li><li><strong>DI water</strong> – de-ionised water: water with the salts taken out.</li><li><strong>White residue</strong> – a white film after a bad clean: flux was dissolved but not removed.</li><li><strong>Lint-free wipe</strong> – a cloth that leaves no fibres.</li></ul>
+<ul class="words" lang="ar"><li><strong>بقايا الفلكس</strong> – ما يبقى من الفلكس بعد اللحام: بني أو لزج أو أبيض.</li><li><strong>فلكس الراتنج (RO)</strong> – مصنوع من راتنج الصنوبر. يجب تنظيفه.</li><li><strong>فلكس بدون تنظيف (no-clean)</strong> – يترك بقايا قليلة وآمنة. يمكن تركه ما لم تطلب المهمة أو العميل التنظيف.</li><li><strong>فلكس قابل للذوبان في الماء (OA)</strong> – فلكس قوي ونشط. يجب غسله بالماء في نفس اليوم.</li><li><strong>IPA</strong> – كحول الأيزوبروبيل بتركيز 99% أو أكثر. يذيب بقايا الراتنج و no-clean.</li><li><strong>الماء منزوع الأيونات</strong> – ماء أزيلت منه الأملاح.</li><li><strong>البقايا البيضاء</strong> – طبقة بيضاء بعد تنظيف سيئ: الفلكس ذاب لكنه لم يُزل.</li><li><strong>منديل بلا وبر</strong> – قماش لا يترك أليافاً.</li></ul>
+<ul class="words" lang="id"><li><strong>Sisa flux</strong> – yang tertinggal dari flux setelah menyolder: cokelat, lengket atau putih.</li><li><strong>Flux rosin (RO)</strong> – dari getah pinus. Sebaiknya dibersihkan.</li><li><strong>Flux no-clean</strong> – sisanya sedikit dan aman. Boleh dibiarkan, kecuali soal atau pelanggan minta dibersihkan.</li><li><strong>Flux larut air (OA)</strong> – flux kuat dan aktif. Harus dicuci dengan air di hari yang sama.</li><li><strong>IPA</strong> – isopropil alkohol 99% atau lebih. Melarutkan sisa rosin dan no-clean.</li><li><strong>Air DI</strong> – air deionisasi: air yang garamnya sudah dibuang.</li><li><strong>Residu putih</strong> – lapisan putih setelah pembersihan yang salah: flux larut tapi tidak terangkat.</li><li><strong>Lap bebas serat</strong> – kain yang tidak meninggalkan serat.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Choose the flux you used and how you clean. Press <b>Clean</b> and look at the result.</p>
+<p class="lead" lang="ar">اختر الفلكس الذي استخدمته وطريقة التنظيف. اضغط <b>نظّف</b> وانظر إلى النتيجة.</p>
+<p class="lead" lang="id">Pilih flux yang dipakai dan cara membersihkannya. Tekan <b>Bersihkan</b> dan lihat hasilnya.</p>
+<div class="lab"><div id="clTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Clean right after soldering, while the residue is fresh. Dissolve, then <b>lift it away while it is still wet</b>.</p>
+<p class="lead" lang="ar">نظّف مباشرة بعد اللحام والبقايا جديدة. أذِب ثم <b>ارفعها وهي ما زالت مبللة</b>.</p>
+<p class="lead" lang="id">Bersihkan segera setelah menyolder, saat sisa flux masih baru. Larutkan, lalu <b>angkat selagi masih basah</b>.</p>
+<ol class="steps" lang="en"><li>Let the board cool. Wear gloves. Work on the ESD mat.</li><li>Check which parts must stay dry (buzzer, open switches, trimpots, relays that are not sealed).</li><li>Put IPA on an ESD-safe brush. Scrub a small area.</li><li>While it is wet, blot and wipe the residue away with a lint-free wipe.</li><li>Repeat with clean IPA until no brown or white is left.</li><li>Let it dry (a few minutes; no hot air near IPA).</li><li>Inspect with the loupe at an angle, under bright light.</li></ol>
+<ol class="steps" lang="ar"><li>اترك اللوحة تبرد. البس القفازات. اعمل على سجادة ESD.</li><li>تحقّق من القطع التي يجب أن تبقى جافة (الطنان، المفاتيح المفتوحة، المقاومات المتغيرة، المرحلات غير المغلقة).</li><li>ضع IPA على فرشاة آمنة من ESD. افرك مساحة صغيرة.</li><li>وهي مبللة، انقع وامسح البقايا بمنديل بلا وبر.</li><li>كرّر بـ IPA نظيف حتى لا يبقى بني أو أبيض.</li><li>اتركها تجف (بضع دقائق؛ لا هواء ساخن قرب IPA).</li><li>افحص بالعدسة بزاوية تحت ضوء قوي.</li></ol>
+<ol class="steps" lang="id"><li>Biarkan papan dingin. Pakai sarung tangan. Kerja di alas ESD.</li><li>Cek komponen yang harus tetap kering (buzzer, saklar terbuka, trimpot, relay yang tidak tertutup).</li><li>Beri IPA di sikat aman ESD. Gosok area kecil.</li><li>Selagi basah, serap dan lap sisa flux dengan lap bebas serat.</li><li>Ulangi dengan IPA bersih sampai tidak ada cokelat atau putih.</li><li>Biarkan kering (beberapa menit; jangan hot air dekat IPA).</li><li>Periksa dengan loupe dari samping, di bawah cahaya terang.</li></ol>
+<div class="scroll"><table style="min-width:380px"><thead><tr><th><span lang="en">Flux</span><span lang="ar">الفلكس</span><span lang="id">Flux</span></th><th><span lang="en">Clean?</span><span lang="ar">ننظّف؟</span><span lang="id">Dibersihkan?</span></th><th><span lang="en">With</span><span lang="ar">بواسطة</span><span lang="id">Dengan</span></th></tr></thead><tbody><tr><td><span lang="en">Rosin (RO)</span><span lang="ar">راتنج (RO)</span><span lang="id">Rosin (RO)</span></td><td><span lang="en">yes</span><span lang="ar">نعم</span><span lang="id">ya</span></td><td>IPA</td></tr><tr><td><span lang="en">No-clean</span><span lang="ar">بدون تنظيف</span><span lang="id">No-clean</span></td><td><span lang="en">only if asked, then completely</span><span lang="ar">فقط إذا طُلب، وعندها بالكامل</span><span lang="id">hanya jika diminta, lalu sampai tuntas</span></td><td>IPA</td></tr><tr><td><span lang="en">Water-soluble (OA)</span><span lang="ar">قابل للذوبان في الماء (OA)</span><span lang="id">Larut air (OA)</span></td><td><span lang="en">always, the same day</span><span lang="ar">دائماً، في نفس اليوم</span><span lang="id">selalu, di hari yang sama</span></td><td><span lang="en">warm DI water, then dry</span><span lang="ar">ماء منزوع الأيونات دافئ ثم تجفيف</span><span lang="id">air DI hangat, lalu keringkan</span></td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>Half-cleaned no-clean is worse</strong>No-clean residue is safe because it is hard and dry. If you only half clean it, you spread active parts of it around. Clean it fully or leave it. <span class="std">trainer: check against the current IPC edition</span></p>
+<p class="note" lang="ar"><strong>تنظيف no-clean نصف تنظيف أسوأ</strong>بقايا no-clean آمنة لأنها صلبة وجافة. إذا نظّفتها نصف تنظيف، تنشر أجزاءها النشطة. نظّفها بالكامل أو اتركها. <span class="std">المدرب: تحقّق من إصدار IPC الحالي</span></p>
+<p class="note" lang="id"><strong>No-clean setengah bersih lebih buruk</strong>Sisa no-clean aman karena keras dan kering. Kalau dibersihkan setengah-setengah, bagian aktifnya menyebar. Bersihkan tuntas atau biarkan. <span class="std">pelatih: cek dengan edisi IPC terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Safe or not safe? (middle school)</span><span lang="ar">آمن أم غير آمن؟ (المرحلة المتوسطة)</span><span lang="id">Aman atau tidak? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Why white residue? (vocational school)</span><span lang="ar">لماذا البقايا البيضاء؟ (المدرسة المهنية)</span><span lang="id">Kenapa residu putih? (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">How clean is clean? (university and competitions)</span><span lang="ar">ما مدى النظافة الكافية؟ (الجامعة والمسابقات)</span><span lang="id">Seberapa bersih itu bersih? (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> A3 – <span lang="en">Clean board FB-1</span><span lang="ar">نظّف اللوحة FB-1</span><span lang="id">Bersihkan papan FB-1</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> remove all flux residue from your FB-1 board without damaging parts, and show it under the loupe.</p>
+<p lang="ar"><b>الهدف:</b> أزل كل بقايا الفلكس من لوحة FB-1 دون إتلاف القطع، وأثبت ذلك تحت العدسة.</p>
+<p lang="id"><b>Tujuan:</b> hilangkan semua sisa flux dari papan FB-1 tanpa merusak komponen, dan tunjukkan di bawah loupe.</p>
+<p lang="en"><b>Time:</b> 15 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 15 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 15 menit.</p>
+<p class="note warn" lang="en"><strong>Safety</strong>IPA burns easily: no flame, no hot iron or hot air near it.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>IPA يشتعل بسهولة: لا لهب ولا كاوية أو هواء ساخن بقربه.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>IPA mudah terbakar: jauhkan dari api, solder panas dan hot air.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>your soldered FB-1 board</li><li>IPA 99% in a dispenser bottle, ESD-safe brush, lint-free wipes</li><li>gloves, glasses, loupe</li></ul>
+<ul class="plain" lang="ar"><li>لوحة FB-1 الملحومة</li><li>IPA بتركيز 99% في زجاجة موزّعة، فرشاة آمنة من ESD، مناديل بلا وبر</li><li>قفازات، نظارات، عدسة</li></ul>
+<ul class="plain" lang="id"><li>papan FB-1 yang sudah disolder</li><li>IPA 99% di botol dispenser, sikat aman ESD, lap bebas serat</li><li>sarung tangan, kacamata, loupe</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Photo of the solder side before cleaning.</li><li>Find the parts that must stay dry. Write them down.</li><li>Clean area by area: brush, wipe while wet, repeat.</li><li>Dry, then inspect at an angle under the loupe.</li><li>Photo after cleaning, same angle as before.</li></ol>
+<ol class="plain" lang="ar"><li>صورة للوجه الملحوم قبل التنظيف.</li><li>اعثر على القطع التي يجب أن تبقى جافة. اكتبها.</li><li>نظّف منطقة بعد منطقة: فرشاة، امسح وهي مبللة، كرّر.</li><li>جفّف ثم افحص بزاوية تحت العدسة.</li><li>صورة بعد التنظيف، بنفس الزاوية.</li></ol>
+<ol class="plain" lang="id"><li>Foto sisi solder sebelum dibersihkan.</li><li>Cari komponen yang harus tetap kering. Tulis.</li><li>Bersihkan per area: sikat, lap selagi basah, ulangi.</li><li>Keringkan, lalu periksa dari samping dengan loupe.</li><li>Foto setelah dibersihkan, sudut yang sama.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Before and after photos</li><li>List of parts kept dry</li><li>No residue, fibres or solder balls under the loupe</li></ul>
+<ul class="box" lang="ar"><li>صور قبل وبعد</li><li>قائمة القطع التي بقيت جافة</li><li>لا بقايا ولا ألياف ولا كرات لحام تحت العدسة</li></ul>
+<ul class="box" lang="id"><li>Foto sebelum dan sesudah</li><li>Daftar komponen yang dijaga kering</li><li>Tidak ada sisa flux, serat atau bola solder di bawah loupe</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Cleanliness</span><span lang="ar">النظافة</span><span lang="id">Kebersihan</span></td><td><span lang="en">no brown, sticky or white residue anywhere</span><span lang="ar">لا بقايا بنية أو لزجة أو بيضاء في أي مكان</span><span lang="id">tidak ada sisa cokelat, lengket atau putih di mana pun</span></td><td class="sc"></td></tr><tr><td><span lang="en">No damage</span><span lang="ar">لا تلف</span><span lang="id">Tidak ada kerusakan</span></td><td><span lang="en">labels still readable, sensitive parts dry</span><span lang="ar">الكتابة ما زالت مقروءة، القطع الحساسة جافة</span><span lang="id">label masih terbaca, komponen sensitif kering</span></td><td class="sc"></td></tr><tr><td><span lang="en">Safe work</span><span lang="ar">عمل آمن</span><span lang="id">Kerja aman</span></td><td><span lang="en">gloves and glasses, no heat near IPA, bottle closed</span><span lang="ar">قفازات ونظارات، لا حرارة قرب IPA، الزجاجة مغلقة</span><span lang="id">sarung tangan dan kacamata, tidak ada panas dekat IPA, botol tertutup</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Cleanliness: J-STD-001 and IPC-A-610 (cleanliness section). trainer: check against the current IPC edition</p>
+<p class="js-std" lang="ar">النظافة: J-STD-001 و IPC-A-610 (قسم النظافة). المدرب: تحقّق من إصدار IPC الحالي</p>
+<p class="js-std" lang="id">Kebersihan: J-STD-001 dan IPC-A-610 (bagian kebersihan). pelatih: cek dengan edisi IPC terbaru</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="assembly-3"></span></p>
+<ul class="checklist" data-key="assembly-3">
+<li><label><input type="checkbox"><span lang="en"><span class="q">A white film after cleaning?</span><span class="fix">The flux dissolved but stayed. Clean again with fresh IPA and wipe while wet. Do not let it dry on the board.</span></span><span lang="ar"><span class="q">طبقة بيضاء بعد التنظيف؟</span><span class="fix">الفلكس ذاب لكنه بقي. نظّف مرة أخرى بـ IPA جديد وامسح وهو مبلل. لا تتركه يجف على اللوحة.</span></span><span lang="id"><span class="q">Lapisan putih setelah dibersihkan?</span><span class="fix">Flux larut tapi tertinggal. Bersihkan lagi dengan IPA baru dan lap selagi basah. Jangan biarkan kering di papan.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Still sticky?</span><span class="fix">The IPA is old (it takes water from the air) or dirty. Use fresh 99% IPA.</span></span><span lang="ar"><span class="q">ما زالت لزجة؟</span><span class="fix">الـ IPA قديم (يمتص الماء من الهواء) أو متسخ. استخدم IPA جديداً بتركيز 99%.</span></span><span lang="id"><span class="q">Masih lengket?</span><span class="fix">IPA-nya lama (menyerap air dari udara) atau kotor. Pakai IPA 99% yang baru.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Fibres on the board?</span><span class="fix">Use lint-free wipes, not tissue or cotton.</span></span><span lang="ar"><span class="q">ألياف على اللوحة؟</span><span class="fix">استخدم مناديل بلا وبر، لا مناديل ورقية أو قطن.</span></span><span lang="id"><span class="q">Ada serat di papan?</span><span class="fix">Pakai lap bebas serat, bukan tisu atau kapas.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Silkscreen text comes off?</span><span class="fix">Scrub more gently. Some inks are weak. Tell the trainer.</span></span><span lang="ar"><span class="q">الكتابة المطبوعة تنمحي؟</span><span class="fix">افرك بلطف أكثر. بعض الأحبار ضعيفة. أخبر المدرب.</span></span><span lang="id"><span class="q">Tulisan silkscreen terhapus?</span><span class="fix">Gosok lebih pelan. Beberapa tinta memang lemah. Beri tahu pelatih.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">A buzzer or trimpot got wet?</span><span class="fix">Do not power it. Let it dry fully (hours), then test. Next time protect it or fit it after cleaning.</span></span><span lang="ar"><span class="q">تبلل الطنان أو المقاومة المتغيرة؟</span><span class="fix">لا تشغّلها. اتركها تجف تماماً (ساعات) ثم اختبر. في المرة القادمة احمِها أو ركّبها بعد التنظيف.</span></span><span lang="id"><span class="q">Buzzer atau trimpot kena cairan?</span><span class="fix">Jangan diberi daya. Biarkan kering total (berjam-jam), lalu uji. Lain kali lindungi atau pasang setelah dibersihkan.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-through-hole-soldering.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Through-hole soldering</span><span lang="ar">2. اللحام عبر الثقوب</span><span lang="id">2. Menyolder through-hole</span></a>
+    <a class="next" href="4-testing-after-assembly.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. Testing after assembly</span><span lang="ar">4. الاختبار بعد التجميع</span><span lang="id">4. Pengujian setelah perakitan</span></a>
+  </nav>
+  <footer><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<template id="jt-good"><rect width="160" height="120" fill="#fff"/><rect x="8" y="80" width="144" height="22" fill="#1F6E43"/><rect x="55" y="76" width="50" height="4" fill="#C87533"/><rect x="77" y="44" width="6" height="58" fill="#9AA7B8" stroke="#5B6573" stroke-width="1"/><path d="M55 78 Q 74 77 77 52 L83 52 Q 86 77 105 78 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/></template>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="3-cleaning.js"></script>
+</body>
+</html>
