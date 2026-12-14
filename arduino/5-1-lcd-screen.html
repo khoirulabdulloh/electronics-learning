@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="شاشة LCD" data-title-id="Layar LCD" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>LCD Screen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .grid-lab { overflow-x: auto; }
   .lcdgrid { display: inline-grid; grid-template-columns: 26px repeat(16, 26px); gap: 2px; background: #1B2A41; padding: 8px; border-radius: 8px; }
@@ -21,118 +22,255 @@
   .old-lab .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
   .mini-lcd { display: inline-block; background: #8ED14F; border: 6px solid #1B2A41; border-radius: 6px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 1.2rem; white-space: pre; color: #1E2A12; letter-spacing: 2px; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 5</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 5.1</span>
-      <h1>LCD screen</h1>
-      <p>Your project gets its own <mark>screen</mark>: 2 rows of 16 letters. No computer needed to read the values any more. Only 4 wires, thanks to a small I2C board on the back.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="166" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="94">SDA</text><text x="114" y="134">SCL</text><text x="114" y="194">GND</text></g>
-        <g stroke-width="3" fill="none"><path d="M120 50 H270" stroke="#C62F2F"/><path d="M120 90 H270" stroke="#2563C9"/><path d="M120 130 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
-        <rect x="270" y="30" width="170" height="180" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="10" fill="#1B2A41"><text x="278" y="54">VCC</text><text x="278" y="94">SDA</text><text x="278" y="134">SCL</text><text x="278" y="194">GND</text></g>
-        <rect x="320" y="70" width="108" height="56" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="2"/>
-        <g font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A12"><text x="328" y="93">Hello!</text><text x="328" y="115">16 x 2</text></g>
-        <text x="374" y="160" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">LCD 1602</text>
-        <text x="374" y="176" font-size="11" fill="#4A5A72" text-anchor="middle">with I2C board</text>
-        <text x="195" y="82" font-size="10" fill="#2563C9" text-anchor="middle">data</text>
-        <text x="195" y="122" font-size="10" fill="#1E8C5A" text-anchor="middle">clock</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: screen with 4 wires</a></li>
-      <li><a href="#cursor">2. Where the text goes</a></li>
-      <li><a href="#numbers">3. Numbers that change</a></li>
-      <li><a href="#meter">4. A bar on the screen</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>LCD 1602 with I2C board</b><span>A green or blue screen with a small black board on the back (4 pins). In Tinkercad: "LCD 16 x 2 (I2C)".</span></div>
-      <div><b>4 jumper wires</b><span>Plus a knob (Lesson 3.1) and a TMP36 (Lesson 3.3) for later.</span></div>
-      <div><b>A library</b><span>"LiquidCrystal I2C" in Arduino IDE 2 (see Part 1).</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>LCD</strong> – liquid crystal display: a screen that shows letters in small boxes</li>
-      <li><strong>1602</strong> – 16 letters on each row, 2 rows</li>
-      <li><strong>Character</strong> – one letter, number or sign in one box of the screen</li>
-      <li><strong>I2C</strong> – a way to send data over only 2 wires: SDA (data) and SCL (clock)</li>
-      <li><strong>Address</strong> – the number of the screen on the I2C wires, usually 0x27 (sometimes 0x3F)</li>
-      <li><strong>Cursor</strong> – the place where the next letter will be written</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: screen with 4 wires</h2>
-    <p class="lead">The I2C board on the back of the screen has 4 pins: <mark>GND, VCC, SDA, SCL</mark>. VCC and GND give power, SDA and SCL carry the data. On the Uno, SDA and SCL are the two pins at the top left (they are the same as A4 and A5).</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:580px">
-      <svg viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to VCC, SDA to SDA, SCL to SCL, GND to GND of the LCD with I2C board">
-        <rect width="460" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="166" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="94">SDA</text><text x="114" y="134">SCL</text><text x="114" y="194">GND</text></g>
-        <g stroke-width="3" fill="none"><path d="M120 50 H270" stroke="#C62F2F"/><path d="M120 90 H270" stroke="#2563C9"/><path d="M120 130 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
-        <rect x="270" y="30" width="170" height="180" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="10" fill="#1B2A41"><text x="278" y="54">VCC</text><text x="278" y="94">SDA</text><text x="278" y="134">SCL</text><text x="278" y="194">GND</text></g>
-        <rect x="320" y="70" width="108" height="56" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="2"/>
-        <g font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A12"><text x="328" y="93">Hello!</text><text x="328" y="115">16 x 2</text></g>
-        <text x="374" y="160" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">LCD 1602</text>
-        <text x="374" y="176" font-size="11" fill="#4A5A72" text-anchor="middle">with I2C board</text>
-        <text x="195" y="82" font-size="10" fill="#2563C9" text-anchor="middle">data</text>
-        <text x="195" y="122" font-size="10" fill="#1E8C5A" text-anchor="middle">clock</text>
-      </svg>
-      <figcaption>Schematic. Four wires: power (VCC, GND) and the two I2C wires (SDA, SCL).</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring51" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: LCD plug in 14c to 17c (GND, VCC, SDA, SCL); SDA to 16a; SCL to 17a; 14a to the top minus rail; 15a to the top plus rail; top and bottom rails joined at the left; board GND and 5V to the bottom rails"></svg>
-      <figcaption>Wiring diagram. You can also plug the 4 wires straight from the screen to the board, without the breadboard. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins51" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL and SDA on the top header; 5V and GND on the bottom header"></svg>
-      <figcaption>Pin map: SDA and SCL at the <b>top left</b>, 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>blue</td><td>board SDA</td><td>column 16, row a (screen SDA)</td></tr>
-      <tr><td>2</td><td>green</td><td>board SCL</td><td>column 17, row a (screen SCL)</td></tr>
-      <tr><td>3</td><td>black</td><td>column 14, row a (screen GND)</td><td>top − rail</td></tr>
-      <tr><td>4</td><td>red</td><td>column 15, row a (screen VCC)</td><td>top + rail</td></tr>
-      <tr><td>5, 6</td><td>black, red</td><td>board GND, board 5V</td><td>bottom − rail, bottom + rail</td></tr>
-      <tr><td>7, 8</td><td>black, red</td><td>top − rail, top + rail (left end)</td><td>bottom − rail, bottom + rail</td></tr>
-    </tbody></table></div>
-    <h3>Install the library (Arduino IDE 2)</h3>
-    <ol class="steps">
-      <li>Click the <span class="ui">Library Manager</span> icon on the left (the books).</li>
-      <li>Search for <b>LiquidCrystal I2C</b> and install the one by <b>Frank de Brabander</b>.</li>
-    </ol>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 5</span>
+<span class="crumb" lang="ar">Arduino · الجزء 5</span>
+<span class="crumb" lang="id">Arduino · Bagian 5</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 5.1</span>
+<span class="part-num" lang="ar">الدرس 5.1</span>
+<span class="part-num" lang="id">Pelajaran 5.1</span>
+<h1 lang="en">LCD screen</h1>
+<h1 lang="ar">شاشة LCD</h1>
+<h1 lang="id">Layar LCD</h1>
+<p lang="en">Your project gets its own <mark>screen</mark>: 2 rows of 16 letters. No computer needed to read the values any more. Only 4 wires, thanks to a small I2C board on the back.</p>
+<p lang="ar">يحصل مشروعك على <mark>شاشته</mark> الخاصة: سطران من 16 حرفاً. لا حاجة إلى حاسوب لقراءة القيم بعد الآن. أربعة أسلاك فقط بفضل لوحة I2C صغيرة في الخلف.</p>
+<p lang="id">Proyekmu mendapat <mark>layar</mark> sendiri: 2 baris berisi 16 huruf. Tidak perlu komputer lagi untuk membaca nilai. Hanya 4 kabel, berkat papan I2C kecil di belakangnya.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="460"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="166">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="94">SDA</text><text x="114" y="134">SCL</text><text x="114" y="194">GND</text></g>
+<g fill="none" stroke-width="3"><path d="M120 50 H270" stroke="#C62F2F"></path><path d="M120 90 H270" stroke="#2563C9"></path><path d="M120 130 H270" stroke="#1E8C5A"></path><path d="M120 190 H270" stroke="#1B2A41"></path></g>
+<rect fill="#fff" height="180" rx="6" stroke="#1B2A41" stroke-width="3" width="170" x="270" y="30"></rect>
+<g fill="#1B2A41" font-size="10"><text x="278" y="54">VCC</text><text x="278" y="94">SDA</text><text x="278" y="134">SCL</text><text x="278" y="194">GND</text></g>
+<rect fill="#8ED14F" height="56" rx="3" stroke="#1B2A41" stroke-width="2" width="108" x="320" y="70"></rect>
+<g fill="#1E2A12" font-family="Consolas, monospace" font-size="13" font-weight="700"><text lang="en" x="328" y="93">Hello!</text>
+<text lang="ar" x="328" y="93">مرحباً!</text>
+<text lang="id" x="328" y="93">Halo!</text><text x="328" y="115">16 x 2</text></g>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle" x="374" y="160">LCD 1602</text>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="374" y="176">with I2C board</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="374" y="176">مع لوحة I2C</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="374" y="176">dengan papan I2C</text>
+<text fill="#2563C9" font-size="10" lang="en" text-anchor="middle" x="195" y="82">data</text>
+<text fill="#2563C9" font-size="10" lang="ar" text-anchor="middle" x="195" y="82">بيانات</text>
+<text fill="#2563C9" font-size="10" lang="id" text-anchor="middle" x="195" y="82">data</text>
+<text fill="#1E8C5A" font-size="10" lang="en" text-anchor="middle" x="195" y="122">clock</text>
+<text fill="#1E8C5A" font-size="10" lang="ar" text-anchor="middle" x="195" y="122">ساعة</text>
+<text fill="#1E8C5A" font-size="10" lang="id" text-anchor="middle" x="195" y="122">clock</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: screen with 4 wires</a>
+<a href="#build" lang="ar">1. ابنِ: شاشة بأربعة أسلاك</a>
+<a href="#build" lang="id">1. Rangkai: layar dengan 4 kabel</a></li>
+<li><a href="#cursor" lang="en">2. Where the text goes</a>
+<a href="#cursor" lang="ar">2. أين يذهب النص</a>
+<a href="#cursor" lang="id">2. Ke mana teks pergi</a></li>
+<li><a href="#numbers" lang="en">3. Numbers that change</a>
+<a href="#numbers" lang="ar">3. أرقام تتغير</a>
+<a href="#numbers" lang="id">3. Angka yang berubah</a></li>
+<li><a href="#meter" lang="en">4. A bar on the screen</a>
+<a href="#meter" lang="ar">4. شريط على الشاشة</a>
+<a href="#meter" lang="id">4. Bar di layar</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">LCD 1602 with I2C board</b>
+<b lang="ar">LCD 1602 مع لوحة I2C</b>
+<b lang="id">LCD 1602 dengan papan I2C</b><span lang="en">A green or blue screen with a small black board on the back (4 pins). In Tinkercad: "LCD 16 x 2 (I2C)".</span>
+<span lang="ar">شاشة خضراء أو زرقاء عليها لوحة سوداء صغيرة في الخلف (4 دبابيس). في Tinkercad: "LCD 16 x 2 (I2C)".</span>
+<span lang="id">Layar hijau atau biru dengan papan hitam kecil di belakang (4 pin). Di Tinkercad: "LCD 16 x 2 (I2C)".</span></div>
+<div><b lang="en">4 jumper wires</b>
+<b lang="ar">4 أسلاك توصيل</b>
+<b lang="id">4 kabel jumper</b><span lang="en">Plus a knob (Lesson 3.1) and a TMP36 (Lesson 3.3) for later.</span>
+<span lang="ar">ومعها مقبض (الدرس 3.1) و TMP36 (الدرس 3.3) لاحقاً.</span>
+<span lang="id">Ditambah knop (Pelajaran 3.1) dan TMP36 (Pelajaran 3.3) untuk nanti.</span></div>
+<div><b lang="en">A library</b>
+<b lang="ar">مكتبة</b>
+<b lang="id">Sebuah pustaka</b><span lang="en">"LiquidCrystal I2C" in Arduino IDE 2 (see Part 1).</span>
+<span lang="ar">"LiquidCrystal I2C" في Arduino IDE 2 (انظر الجزء 1).</span>
+<span lang="id">"LiquidCrystal I2C" di Arduino IDE 2 (lihat Bagian 1).</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>LCD</strong> – liquid crystal display: a screen that shows letters in small boxes</li>
+<li lang="ar"><strong>LCD</strong> – شاشة بلورات سائلة: شاشة تعرض الحروف في مربعات صغيرة</li>
+<li lang="id"><strong>LCD</strong> – liquid crystal display: layar yang menampilkan huruf dalam kotak kecil</li>
+<li lang="en"><strong>1602</strong> – 16 letters on each row, 2 rows</li>
+<li lang="ar"><strong>1602</strong> – 16 حرفاً في كل سطر، وسطران</li>
+<li lang="id"><strong>1602</strong> – 16 huruf di tiap baris, 2 baris</li>
+<li lang="en"><strong>Character</strong> – one letter, number or sign in one box of the screen</li>
+<li lang="ar"><strong>الحرف (Character)</strong> – حرف أو رقم أو إشارة واحدة في مربع واحد من الشاشة</li>
+<li lang="id"><strong>Karakter</strong> – satu huruf, angka, atau tanda dalam satu kotak layar</li>
+<li lang="en"><strong>I2C</strong> – a way to send data over only 2 wires: SDA (data) and SCL (clock)</li>
+<li lang="ar"><strong>I2C</strong> – طريقة لإرسال البيانات عبر سلكين فقط: SDA (بيانات) و SCL (ساعة)</li>
+<li lang="id"><strong>I2C</strong> – cara mengirim data lewat hanya 2 kabel: SDA (data) dan SCL (clock)</li>
+<li lang="en"><strong>Address</strong> – the number of the screen on the I2C wires, usually 0x27 (sometimes 0x3F)</li>
+<li lang="ar"><strong>العنوان (Address)</strong> – رقم الشاشة على أسلاك I2C، عادةً 0x27 (وأحياناً 0x3F)</li>
+<li lang="id"><strong>Alamat (Address)</strong> – nomor layar di kabel I2C, biasanya 0x27 (kadang 0x3F)</li>
+<li lang="en"><strong>Cursor</strong> – the place where the next letter will be written</li>
+<li lang="ar"><strong>المؤشر (Cursor)</strong> – المكان الذي سيُكتب فيه الحرف التالي</li>
+<li lang="id"><strong>Kursor (Cursor)</strong> – tempat huruf berikutnya akan ditulis</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: screen with 4 wires</h2>
+<h2 lang="ar">ابنِ: شاشة بأربعة أسلاك</h2>
+<h2 lang="id">Rangkai: layar dengan 4 kabel</h2>
+<p class="lead" lang="en">The I2C board on the back of the screen has 4 pins: <mark>GND, VCC, SDA, SCL</mark>. VCC and GND give power, SDA and SCL carry the data. On the Uno, SDA and SCL are the two pins at the top left (they are the same as A4 and A5).</p>
+<p class="lead" lang="ar">للوحة I2C في ظهر الشاشة 4 دبابيس: <mark>GND و VCC و SDA و SCL</mark>. يعطي VCC و GND الطاقة، ويحمل SDA و SCL البيانات. في Uno يقع SDA و SCL في الدبوسين أعلى اليسار (وهما نفسهما A4 و A5).</p>
+<p class="lead" lang="id">Papan I2C di belakang layar punya 4 pin: <mark>GND, VCC, SDA, SCL</mark>. VCC dan GND memberi daya, SDA dan SCL membawa data. Di Uno, SDA dan SCL adalah dua pin di kiri atas (sama dengan A4 dan A5).</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:580px">
+<svg aria-label="Schematic: 5V to VCC, SDA to SDA, SCL to SCL, GND to GND of the LCD with I2C board" data-label-ar="مخطط: 5V إلى VCC، و SDA إلى SDA، و SCL إلى SCL، و GND إلى GND في شاشة LCD مع لوحة I2C" data-label-id="Skema: 5V ke VCC, SDA ke SDA, SCL ke SCL, GND ke GND pada LCD dengan papan I2C" role="img" viewbox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="460"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="166">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="94">SDA</text><text x="114" y="134">SCL</text><text x="114" y="194">GND</text></g>
+<g fill="none" stroke-width="3"><path d="M120 50 H270" stroke="#C62F2F"></path><path d="M120 90 H270" stroke="#2563C9"></path><path d="M120 130 H270" stroke="#1E8C5A"></path><path d="M120 190 H270" stroke="#1B2A41"></path></g>
+<rect fill="#fff" height="180" rx="6" stroke="#1B2A41" stroke-width="3" width="170" x="270" y="30"></rect>
+<g fill="#1B2A41" font-size="10"><text x="278" y="54">VCC</text><text x="278" y="94">SDA</text><text x="278" y="134">SCL</text><text x="278" y="194">GND</text></g>
+<rect fill="#8ED14F" height="56" rx="3" stroke="#1B2A41" stroke-width="2" width="108" x="320" y="70"></rect>
+<g fill="#1E2A12" font-family="Consolas, monospace" font-size="13" font-weight="700"><text lang="en" x="328" y="93">Hello!</text>
+<text lang="ar" x="328" y="93">مرحباً!</text>
+<text lang="id" x="328" y="93">Halo!</text><text x="328" y="115">16 x 2</text></g>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle" x="374" y="160">LCD 1602</text>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="374" y="176">with I2C board</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="374" y="176">مع لوحة I2C</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="374" y="176">dengan papan I2C</text>
+<text fill="#2563C9" font-size="10" lang="en" text-anchor="middle" x="195" y="82">data</text>
+<text fill="#2563C9" font-size="10" lang="ar" text-anchor="middle" x="195" y="82">بيانات</text>
+<text fill="#2563C9" font-size="10" lang="id" text-anchor="middle" x="195" y="82">data</text>
+<text fill="#1E8C5A" font-size="10" lang="en" text-anchor="middle" x="195" y="122">clock</text>
+<text fill="#1E8C5A" font-size="10" lang="ar" text-anchor="middle" x="195" y="122">ساعة</text>
+<text fill="#1E8C5A" font-size="10" lang="id" text-anchor="middle" x="195" y="122">clock</text>
+</svg>
+<figcaption lang="en">Schematic. Four wires: power (VCC, GND) and the two I2C wires (SDA, SCL).</figcaption>
+<figcaption lang="ar">المخطط. أربعة أسلاك: الطاقة (VCC و GND) وسلكا I2C (SDA و SCL).</figcaption>
+<figcaption lang="id">Skema. Empat kabel: daya (VCC, GND) dan dua kabel I2C (SDA, SCL).</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: LCD plug in 14c to 17c (GND, VCC, SDA, SCL); SDA to 16a; SCL to 17a; 14a to the top minus rail; 15a to the top plus rail; top and bottom rails joined at the left; board GND and 5V to the bottom rails" data-label-ar="التوصيل: قابس الشاشة في 14c إلى 17c (GND و VCC و SDA و SCL)؛ SDA إلى 16a؛ SCL إلى 17a؛ 14a إلى سكة − العليا؛ 15a إلى سكة + العليا؛ السكتان العليا والسفلية موصولتان عند اليسار؛ GND و5V اللوحة إلى السكتين السفليتين" data-label-id="Pengkabelan: colokan LCD di 14c sampai 17c (GND, VCC, SDA, SCL); SDA ke 16a; SCL ke 17a; 14a ke rel minus atas; 15a ke rel plus atas; rel atas dan bawah disambung di kiri; GND dan 5V papan ke rel bawah" id="wiring51" role="img" viewbox="0 0 980 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. You can also plug the 4 wires straight from the screen to the board, without the breadboard. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل. يمكنك أيضاً توصيل الأسلاك الأربعة من الشاشة إلى اللوحة مباشرة بدون لوحة التجارب. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan. Kamu juga bisa menyambung 4 kabel langsung dari layar ke papan, tanpa breadboard. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: SCL and SDA on the top header; 5V and GND on the bottom header" data-label-ar="خريطة الدبابيس: SCL و SDA على الصف العلوي؛ 5V و GND على الصف السفلي" data-label-id="Peta pin: SCL dan SDA di header atas; 5V dan GND di header bawah" id="pins51" role="img" viewbox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: SDA and SCL at the <b>top left</b>, 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: SDA و SCL في <b>أعلى اليسار</b>، و5V و GND في الصف <b>السفلي</b>. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: SDA dan SCL di <b>kiri atas</b>, 5V dan GND di baris <b>bawah</b>. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board SDA</td>
+<td lang="ar">SDA اللوحة</td>
+<td lang="id">SDA papan</td><td lang="en">column 16, row a (screen SDA)</td>
+<td lang="ar">العمود 16، الصف a (SDA الشاشة)</td>
+<td lang="id">kolom 16, baris a (SDA layar)</td></tr>
+<tr><td>2</td><td lang="en">green</td>
+<td lang="ar">أخضر</td>
+<td lang="id">hijau</td><td lang="en">board SCL</td>
+<td lang="ar">SCL اللوحة</td>
+<td lang="id">SCL papan</td><td lang="en">column 17, row a (screen SCL)</td>
+<td lang="ar">العمود 17، الصف a (SCL الشاشة)</td>
+<td lang="id">kolom 17, baris a (SCL layar)</td></tr>
+<tr><td>3</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 14, row a (screen GND)</td>
+<td lang="ar">العمود 14، الصف a (GND الشاشة)</td>
+<td lang="id">kolom 14, baris a (GND layar)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+<tr><td>4</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 15, row a (screen VCC)</td>
+<td lang="ar">العمود 15، الصف a (VCC الشاشة)</td>
+<td lang="id">kolom 15, baris a (VCC layar)</td><td lang="en">top + rail</td>
+<td lang="ar">سكة + العليا</td>
+<td lang="id">rel + atas</td></tr>
+<tr><td>5, 6</td><td lang="en">black, red</td>
+<td lang="ar">أسود، أحمر</td>
+<td lang="id">hitam, merah</td><td lang="en">board GND, board 5V</td>
+<td lang="ar">GND اللوحة، 5V اللوحة</td>
+<td lang="id">GND papan, 5V papan</td><td lang="en">bottom − rail, bottom + rail</td>
+<td lang="ar">سكة − السفلية، سكة + السفلية</td>
+<td lang="id">rel − bawah, rel + bawah</td></tr>
+<tr><td>7, 8</td><td lang="en">black, red</td>
+<td lang="ar">أسود، أحمر</td>
+<td lang="id">hitam, merah</td><td lang="en">top − rail, top + rail (left end)</td>
+<td lang="ar">سكة − العليا، سكة + العليا (الطرف الأيسر)</td>
+<td lang="id">rel − atas, rel + atas (ujung kiri)</td><td lang="en">bottom − rail, bottom + rail</td>
+<td lang="ar">سكة − السفلية، سكة + السفلية</td>
+<td lang="id">rel − bawah, rel + bawah</td></tr>
+</tbody></table></div>
+<h3 lang="en">Install the library (Arduino IDE 2)</h3>
+<h3 lang="ar">ثبّت المكتبة (Arduino IDE 2)</h3>
+<h3 lang="id">Pasang pustaka (Arduino IDE 2)</h3>
+<ol class="steps">
+<li lang="en">Click the <span class="ui">Library Manager</span> icon on the left (the books).</li>
+<li lang="ar">انقر أيقونة <span class="ui">Library Manager</span> على اليسار (الكتب).</li>
+<li lang="id">Klik ikon <span class="ui">Library Manager</span> di kiri (buku-buku).</li>
+<li lang="en">Search for <b>LiquidCrystal I2C</b> and install the one by <b>Frank de Brabander</b>.</li>
+<li lang="ar">ابحث عن <b>LiquidCrystal I2C</b> وثبّت الذي من <b>Frank de Brabander</b>.</li>
+<li lang="id">Cari <b>LiquidCrystal I2C</b> dan pasang yang dari <b>Frank de Brabander</b>.</li>
+</ol>
+<pre data-hl="">
 // Lesson 5.1 - hello on the screen
 #include &lt;Wire.h&gt;                 // I2C
 #include &lt;LiquidCrystal_I2C.h&gt;    // the screen library
@@ -148,52 +286,85 @@ void setup() {
 void loop() {
 }
 </pre>
-    <div class="note"><strong>In Tinkercad</strong><p>Use <b>LCD 16 x 2 (I2C)</b>. Tinkercad uses a different library, so change the top of the code to:</p>
-<pre data-hl>
+<div class="note"><strong lang="en">In Tinkercad</strong>
+<strong lang="ar">في Tinkercad</strong>
+<strong lang="id">Di Tinkercad</strong><p lang="en">Use <b>LCD 16 x 2 (I2C)</b>. Tinkercad uses a different library, so change the top of the code to:</p>
+<p lang="ar">استخدم <b>LCD 16 x 2 (I2C)</b>. يستخدم Tinkercad مكتبة مختلفة، فغيّر أعلى الكود إلى:</p>
+<p lang="id">Pakai <b>LCD 16 x 2 (I2C)</b>. Tinkercad memakai pustaka berbeda, jadi ubah bagian atas kode menjadi:</p>
+<pre data-hl="">
 #include &lt;Adafruit_LiquidCrystal.h&gt;
 Adafruit_LiquidCrystal lcd(0);   // and in setup(): lcd.begin(16, 2); lcd.setBacklight(1);
 </pre>
-    <p>Everything else (<code>setCursor</code>, <code>print</code>, <code>clear</code>) is the same. The task boxes on this page understand both.</p></div>
-    <div id="turn-hello"></div>
-  </section>
-
-  <section class="part" id="cursor">
-    <span class="part-num">Part 2</span>
-    <h2>Where the text goes</h2>
-    <p class="lead"><code>lcd.setCursor(column, row)</code> moves the cursor. Columns are <mark>0 to 15</mark>, rows are <mark>0 and 1</mark>. The column comes first!</p>
-    <div class="lab grid-lab">
-      <h3>Try it: click a box</h3>
-      <div class="lcdgrid" id="grid" role="group" aria-label="The 32 boxes of the screen"></div>
-      <div class="kv" id="gridOut" aria-live="polite">Click a box on the screen.</div>
-    </div>
-<pre data-hl>
+<p lang="en">Everything else (<code>setCursor</code>, <code>print</code>, <code>clear</code>) is the same. The task boxes on this page understand both.</p>
+<p lang="ar">كل الباقي (<code>setCursor</code> و<code>print</code> و<code>clear</code>) هو نفسه. وصناديق المهام في هذه الصفحة تفهم الاثنين.</p>
+<p lang="id">Semua yang lain (<code>setCursor</code>, <code>print</code>, <code>clear</code>) sama. Kotak tugas di halaman ini mengerti keduanya.</p></div>
+<div id="turn-hello"></div>
+</section>
+<section class="part" id="cursor">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Where the text goes</h2>
+<h2 lang="ar">أين يذهب النص</h2>
+<h2 lang="id">Ke mana teks pergi</h2>
+<p class="lead" lang="en"><code>lcd.setCursor(column, row)</code> moves the cursor. Columns are <mark>0 to 15</mark>, rows are <mark>0 and 1</mark>. The column comes first!</p>
+<p class="lead" lang="ar"><code>lcd.setCursor(column, row)</code> تحرّك المؤشر. الأعمدة <mark>من 0 إلى 15</mark> والسطور <mark>0 و1</mark>. العمود يأتي أولاً!</p>
+<p class="lead" lang="id"><code>lcd.setCursor(column, row)</code> memindahkan kursor. Kolom <mark>0 sampai 15</mark>, baris <mark>0 dan 1</mark>. Kolom lebih dulu!</p>
+<div class="lab grid-lab">
+<h3 lang="en">Try it: click a box</h3>
+<h3 lang="ar">جرّب: انقر مربعاً</h3>
+<h3 lang="id">Coba: klik sebuah kotak</h3>
+<div aria-label="The 32 boxes of the screen" class="lcdgrid" data-label-ar="مربعات الشاشة الـ 32" data-label-id="32 kotak layar" id="grid" role="group"></div>
+<div aria-live="polite" class="kv" id="gridOut" lang="en">Click a box on the screen.</div>
+<div aria-live="polite" class="kv" id="gridOut" lang="ar">انقر مربعاً على الشاشة.</div>
+<div aria-live="polite" class="kv" id="gridOut" lang="id">Klik sebuah kotak di layar.</div>
+</div>
+<pre data-hl="">
 lcd.setCursor(0, 0);   // column 0, row 0: top left
 lcd.print("Top");
 lcd.setCursor(5, 1);   // column 5, row 1: bottom row, 6th box
 lcd.print("Bottom");
 </pre>
-    <div id="turn-cursor"></div>
-  </section>
-
-  <section class="part" id="numbers">
-    <span class="part-num">Part 3</span>
-    <h2>Numbers that change</h2>
-    <p class="lead"><code>lcd.print(count)</code> prints a number. But the screen <mark>keeps old letters</mark> until you write over them.</p>
-    <div class="lab old-lab">
-      <h3>Try it: count down from 10</h3>
-      <div class="row"><button type="button" class="btn" id="oldNext">Next number</button><button type="button" class="btn" id="oldFix" aria-pressed="false">Add a space after the number</button></div>
-      <div class="mini-lcd" id="oldLcd">Count: 10      </div>
-      <p id="oldTxt" aria-live="polite"></p>
-    </div>
-    <p>Two ways to fix it: print a space after the number (<code>lcd.print(" ");</code>), or <code>lcd.clear()</code> the screen before you write. <code>clear()</code> is slower and can make the screen flicker, so the space trick is often better.</p>
-    <div id="turn-numbers"></div>
-  </section>
-
-  <section class="part" id="meter">
-    <span class="part-num">Part 4</span>
-    <h2>A bar on the screen</h2>
-    <p class="lead">Add the knob from Lesson 3.1 on <mark>A0</mark>. Show the number on the top row and a <mark>bar of # signs</mark> on the bottom row, like a volume bar.</p>
-<pre data-hl>
+<div id="turn-cursor"></div>
+</section>
+<section class="part" id="numbers">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Numbers that change</h2>
+<h2 lang="ar">أرقام تتغير</h2>
+<h2 lang="id">Angka yang berubah</h2>
+<p class="lead" lang="en"><code>lcd.print(count)</code> prints a number. But the screen <mark>keeps old letters</mark> until you write over them.</p>
+<p class="lead" lang="ar"><code>lcd.print(count)</code> تطبع رقماً. لكن الشاشة <mark>تحتفظ بالحروف القديمة</mark> حتى تكتب فوقها.</p>
+<p class="lead" lang="id"><code>lcd.print(count)</code> mencetak angka. Tetapi layar <mark>menyimpan huruf lama</mark> sampai kamu menulis di atasnya.</p>
+<div class="lab old-lab">
+<h3 lang="en">Try it: count down from 10</h3>
+<h3 lang="ar">جرّب: عدّ تنازلياً من 10</h3>
+<h3 lang="id">Coba: hitung mundur dari 10</h3>
+<div class="row"><button class="btn" id="oldNext" lang="en" type="button">Next number</button>
+<button class="btn" id="oldNext" lang="ar" type="button">الرقم التالي</button>
+<button class="btn" id="oldNext" lang="id" type="button">Angka berikutnya</button><button aria-pressed="false" class="btn" id="oldFix" lang="en" type="button">Add a space after the number</button>
+<button aria-pressed="false" class="btn" id="oldFix" lang="ar" type="button">أضف مسافة بعد الرقم</button>
+<button aria-pressed="false" class="btn" id="oldFix" lang="id" type="button">Tambahkan spasi setelah angka</button></div>
+<div class="mini-lcd" id="oldLcd">Count: 10      </div>
+<p aria-live="polite" id="oldTxt"></p>
+</div>
+<p lang="en">Two ways to fix it: print a space after the number (<code>lcd.print(" ");</code>), or <code>lcd.clear()</code> the screen before you write. <code>clear()</code> is slower and can make the screen flicker, so the space trick is often better.</p>
+<p lang="ar">طريقتان للعلاج: اطبع مسافة بعد الرقم (<code>lcd.print(" ");</code>)، أو نفّذ <code>lcd.clear()</code> قبل الكتابة. <code>clear()</code> أبطأ وقد تجعل الشاشة تومض، فحيلة المسافة غالباً أفضل.</p>
+<p lang="id">Dua cara memperbaikinya: cetak spasi setelah angka (<code>lcd.print(" ");</code>), atau <code>lcd.clear()</code> layar sebelum menulis. <code>clear()</code> lebih lambat dan bisa membuat layar berkedip, jadi trik spasi sering lebih baik.</p>
+<div id="turn-numbers"></div>
+</section>
+<section class="part" id="meter">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">A bar on the screen</h2>
+<h2 lang="ar">شريط على الشاشة</h2>
+<h2 lang="id">Bar di layar</h2>
+<p class="lead" lang="en">Add the knob from Lesson 3.1 on <mark>A0</mark>. Show the number on the top row and a <mark>bar of # signs</mark> on the bottom row, like a volume bar.</p>
+<p class="lead" lang="ar">أضف المقبض من الدرس 3.1 على <mark>A0</mark>. اعرض الرقم في السطر العلوي و<mark>شريطاً من علامات #</mark> في السطر السفلي، مثل شريط الصوت.</p>
+<p class="lead" lang="id">Tambahkan knop dari Pelajaran 3.1 di <mark>A0</mark>. Tampilkan angkanya di baris atas dan <mark>bar tanda #</mark> di baris bawah, seperti bar volume.</p>
+<pre data-hl="">
 int value = analogRead(A0);      // 0 ... 1023
 int len = value / 64;            // 0 ... 15 boxes
 lcd.setCursor(0, 1);
@@ -205,60 +376,138 @@ for (int i = 0; i &lt; 16; i++) {
   }
 }
 </pre>
-    <div id="turn-meter"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: LCD thermometer</h2>
-    <p class="lead">A thermometer on the wall: the TMP36 from Lesson 3.3 on <mark>A0</mark>, the temperature on the screen, and a word that says if it is cool, OK or hot.</p>
-    <figure class="wide">
-      <svg id="wiring51b" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the screen as in Part 1, plus the TMP36 in 3h, 4h, 5h of the bottom half, with 3j to the plus rail, 5j to the minus rail and A0 to 4j"></svg>
-      <figcaption>Wiring for the test project: the screen (top half) and the TMP36 (bottom half, flat side to the front). Pin map: SDA, SCL → screen; A0 → TMP36 middle leg; 5V and GND → rails.</figcaption>
-    </figure>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-1"></span></p>
-    <ul class="checklist" data-key="arduino-5-1">
-      <li><label><input type="checkbox"><span><span class="q">The light is on, but no letters.</span><span class="fix">Turn the small blue knob (contrast) on the back with a screwdriver. Then check the address: try <code>0x3F</code> instead of <code>0x27</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The screen shows a row of black boxes.</span><span class="fix">The screen has power but no data. Check SDA and SCL (not swapped), and that <code>lcd.init();</code> is in setup().</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">"LiquidCrystal_I2C.h: No such file".</span><span class="fix">Install the library: Library Manager → LiquidCrystal I2C (Frank de Brabander).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Old digits stay on the screen.</span><span class="fix">Print a space after the number, or <code>lcd.clear()</code> first.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The text is on the wrong row.</span><span class="fix"><code>setCursor(column, row)</code>: the column comes first, and rows are 0 and 1.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The screen flickers.</span><span class="fix">Do not call <code>lcd.clear()</code> in every loop. Write over the old text instead, or update less often.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. How many characters fit on a 1602 screen?</summary><div class="answer">32: 16 on each of the 2 rows.</div></details>
-    <details><summary>2. Where does <code>lcd.setCursor(3, 1)</code> put the cursor?</summary><div class="answer">Column 3 (the 4th box) of the bottom row.</div></details>
-    <details><summary>3. Which two wires carry the data in I2C?</summary><div class="answer">SDA (data) and SCL (clock).</div></details>
-    <details><summary>4. The screen shows "Count: 90" after counting down from 10 to 9. Why?</summary><div class="answer">The 0 of "10" was never written over. Print a space after the number.</div></details>
-    <details><summary>5. What is the usual address of the I2C screen?</summary><div class="answer">0x27 (some screens use 0x3F).</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>#include &lt;LiquidCrystal_I2C.h&gt;</code></td><td>The screen library</td></tr>
-        <tr><td><code>LiquidCrystal_I2C lcd(0x27, 16, 2);</code></td><td>Make the screen (above setup)</td></tr>
-        <tr><td><code>lcd.init(); lcd.backlight();</code></td><td>Start it, light on (in setup)</td></tr>
-        <tr><td><code>lcd.setCursor(col, row);</code></td><td>Column 0–15, row 0–1</td></tr>
-        <tr><td><code>lcd.print(x);</code></td><td>Text or a number (float: <code>lcd.print(t, 1)</code>)</td></tr>
-        <tr><td><code>lcd.clear();</code></td><td>Wipe everything, cursor to 0, 0</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="4-4-dc-motor.html"><small>&larr; Previous lesson</small>4.4 DC motor</a>
-    <a class="next" href="5-2-seven-segment.html"><small>Next lesson &rarr;</small>5.2 7-segment display</a>
-  </nav>
-  <footer>Arduino · Part 5 · Lesson 5.1</footer>
+<div id="turn-meter"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: LCD thermometer</h2>
+<h2 lang="ar">مشروع الاختبار: مقياس حرارة بـ LCD</h2>
+<h2 lang="id">Proyek uji: termometer LCD</h2>
+<p class="lead" lang="en">A thermometer on the wall: the TMP36 from Lesson 3.3 on <mark>A0</mark>, the temperature on the screen, and a word that says if it is cool, OK or hot.</p>
+<p class="lead" lang="ar">مقياس حرارة على الحائط: TMP36 من الدرس 3.3 على <mark>A0</mark>، والحرارة على الشاشة، وكلمة تقول إن كان الجو بارداً أو مناسباً أو حاراً.</p>
+<p class="lead" lang="id">Termometer di dinding: TMP36 dari Pelajaran 3.3 di <mark>A0</mark>, suhunya di layar, dan satu kata yang mengatakan apakah sejuk, OK, atau panas.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the screen as in Part 1, plus the TMP36 in 3h, 4h, 5h of the bottom half, with 3j to the plus rail, 5j to the minus rail and A0 to 4j" data-label-ar="التوصيل: الشاشة كما في الجزء 1، مع TMP36 في 3h و4h و5h من النصف السفلي، و3j إلى سكة +، و5j إلى سكة −، و A0 إلى 4j" data-label-id="Pengkabelan: layar seperti di Bagian 1, ditambah TMP36 di 3h, 4h, 5h setengah bawah, dengan 3j ke rel plus, 5j ke rel minus, dan A0 ke 4j" id="wiring51b" role="img" viewbox="0 0 980 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring for the test project: the screen (top half) and the TMP36 (bottom half, flat side to the front). Pin map: SDA, SCL → screen; A0 → TMP36 middle leg; 5V and GND → rails.</figcaption>
+<figcaption lang="ar">التوصيل لمشروع الاختبار: الشاشة (النصف العلوي) و TMP36 (النصف السفلي، الجانب المسطح للأمام). خريطة الدبابيس: SDA و SCL ← الشاشة؛ A0 ← الرجل الوسطى لـ TMP36؛ 5V و GND ← السكتان.</figcaption>
+<figcaption lang="id">Pengkabelan proyek uji: layar (setengah atas) dan TMP36 (setengah bawah, sisi datar menghadap depan). Peta pin: SDA, SCL → layar; A0 → kaki tengah TMP36; 5V dan GND → rel.</figcaption>
+</figure>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-1"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-5-1"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-5-1"></span></p>
+<ul class="checklist" data-key="arduino-5-1">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The light is on, but no letters.</span>
+<span class="q" lang="ar">الضوء يعمل، لكن لا حروف.</span>
+<span class="q" lang="id">Lampunya menyala, tetapi tidak ada huruf.</span><span class="fix" lang="en">Turn the small blue knob (contrast) on the back with a screwdriver. Then check the address: try <code>0x3F</code> instead of <code>0x27</code>.</span>
+<span class="fix" lang="ar">أدِر المقبض الأزرق الصغير (التباين) في الخلف بمفك. ثم تحقق من العنوان: جرّب <code>0x3F</code> بدل <code>0x27</code>.</span>
+<span class="fix" lang="id">Putar knop biru kecil (kontras) di belakang dengan obeng. Lalu periksa alamatnya: coba <code>0x3F</code> sebagai ganti <code>0x27</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The screen shows a row of black boxes.</span>
+<span class="q" lang="ar">تعرض الشاشة صفاً من المربعات السوداء.</span>
+<span class="q" lang="id">Layar menampilkan satu baris kotak hitam.</span><span class="fix" lang="en">The screen has power but no data. Check SDA and SCL (not swapped), and that <code>lcd.init();</code> is in setup().</span>
+<span class="fix" lang="ar">للشاشة طاقة لكن بلا بيانات. تحقق من SDA و SCL (غير متبادلين) ومن وجود <code>lcd.init();</code> في setup().</span>
+<span class="fix" lang="id">Layar punya daya tetapi tanpa data. Periksa SDA dan SCL (tidak tertukar), dan bahwa <code>lcd.init();</code> ada di setup().</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"LiquidCrystal_I2C.h: No such file".</span>
+<span class="q" lang="ar">"LiquidCrystal_I2C.h: No such file".</span>
+<span class="q" lang="id">"LiquidCrystal_I2C.h: No such file".</span><span class="fix" lang="en">Install the library: Library Manager → LiquidCrystal I2C (Frank de Brabander).</span>
+<span class="fix" lang="ar">ثبّت المكتبة: Library Manager ← LiquidCrystal I2C (Frank de Brabander).</span>
+<span class="fix" lang="id">Pasang pustakanya: Library Manager → LiquidCrystal I2C (Frank de Brabander).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Old digits stay on the screen.</span>
+<span class="q" lang="ar">تبقى أرقام قديمة على الشاشة.</span>
+<span class="q" lang="id">Angka lama tetap ada di layar.</span><span class="fix" lang="en">Print a space after the number, or <code>lcd.clear()</code> first.</span>
+<span class="fix" lang="ar">اطبع مسافة بعد الرقم، أو نفّذ <code>lcd.clear()</code> أولاً.</span>
+<span class="fix" lang="id">Cetak spasi setelah angka, atau <code>lcd.clear()</code> dulu.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The text is on the wrong row.</span>
+<span class="q" lang="ar">النص في السطر الخطأ.</span>
+<span class="q" lang="id">Teksnya ada di baris yang salah.</span><span class="fix" lang="en"><code>setCursor(column, row)</code>: the column comes first, and rows are 0 and 1.</span>
+<span class="fix" lang="ar"><code>setCursor(column, row)</code>: العمود أولاً، والسطور 0 و1.</span>
+<span class="fix" lang="id"><code>setCursor(column, row)</code>: kolom lebih dulu, dan baris 0 dan 1.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The screen flickers.</span>
+<span class="q" lang="ar">الشاشة تومض.</span>
+<span class="q" lang="id">Layar berkedip.</span><span class="fix" lang="en">Do not call <code>lcd.clear()</code> in every loop. Write over the old text instead, or update less often.</span>
+<span class="fix" lang="ar">لا تستدعِ <code>lcd.clear()</code> في كل دورة. اكتب فوق النص القديم بدلاً من ذلك، أو حدّث أقل.</span>
+<span class="fix" lang="id">Jangan memanggil <code>lcd.clear()</code> di setiap putaran. Tulis di atas teks lama saja, atau perbarui lebih jarang.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. How many characters fit on a 1602 screen?</summary>
+<summary lang="ar">1. كم حرفاً يتسع على شاشة 1602؟</summary>
+<summary lang="id">1. Berapa karakter yang muat di layar 1602?</summary><div class="answer" lang="en">32: 16 on each of the 2 rows.</div>
+<div class="answer" lang="ar">32: 16 في كل من السطرين.</div>
+<div class="answer" lang="id">32: 16 di tiap dari 2 baris.</div></details>
+<details><summary lang="en">2. Where does <code>lcd.setCursor(3, 1)</code> put the cursor?</summary>
+<summary lang="ar">2. أين تضع <code>lcd.setCursor(3, 1)</code> المؤشر؟</summary>
+<summary lang="id">2. Di mana <code>lcd.setCursor(3, 1)</code> menaruh kursor?</summary><div class="answer" lang="en">Column 3 (the 4th box) of the bottom row.</div>
+<div class="answer" lang="ar">العمود 3 (المربع الرابع) من السطر السفلي.</div>
+<div class="answer" lang="id">Kolom 3 (kotak ke-4) di baris bawah.</div></details>
+<details><summary lang="en">3. Which two wires carry the data in I2C?</summary>
+<summary lang="ar">3. أي سلكين يحملان البيانات في I2C؟</summary>
+<summary lang="id">3. Kedua kabel mana yang membawa data di I2C?</summary><div class="answer" lang="en">SDA (data) and SCL (clock).</div>
+<div class="answer" lang="ar">SDA (بيانات) و SCL (ساعة).</div>
+<div class="answer" lang="id">SDA (data) dan SCL (clock).</div></details>
+<details><summary lang="en">4. The screen shows "Count: 90" after counting down from 10 to 9. Why?</summary>
+<summary lang="ar">4. تعرض الشاشة "Count: 90" بعد العدّ التنازلي من 10 إلى 9. لماذا؟</summary>
+<summary lang="id">4. Layar menampilkan "Count: 90" setelah menghitung mundur dari 10 ke 9. Mengapa?</summary><div class="answer" lang="en">The 0 of "10" was never written over. Print a space after the number.</div>
+<div class="answer" lang="ar">لم يُكتب فوق الصفر في "10". اطبع مسافة بعد الرقم.</div>
+<div class="answer" lang="id">0 dari "10" tidak pernah ditimpa. Cetak spasi setelah angka.</div></details>
+<details><summary lang="en">5. What is the usual address of the I2C screen?</summary>
+<summary lang="ar">5. ما العنوان المعتاد لشاشة I2C؟</summary>
+<summary lang="id">5. Apa alamat umum layar I2C?</summary><div class="answer" lang="en">0x27 (some screens use 0x3F).</div>
+<div class="answer" lang="ar">0x27 (وبعض الشاشات تستخدم 0x3F).</div>
+<div class="answer" lang="id">0x27 (beberapa layar memakai 0x3F).</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>#include &lt;LiquidCrystal_I2C.h&gt;</code></td><td lang="en">The screen library</td>
+<td lang="ar">مكتبة الشاشة</td>
+<td lang="id">Pustaka layar</td></tr>
+<tr><td><code>LiquidCrystal_I2C lcd(0x27, 16, 2);</code></td><td lang="en">Make the screen (above setup)</td>
+<td lang="ar">اصنع الشاشة (فوق setup)</td>
+<td lang="id">Buat layarnya (di atas setup)</td></tr>
+<tr><td><code>lcd.init(); lcd.backlight();</code></td><td lang="en">Start it, light on (in setup)</td>
+<td lang="ar">شغّلها مع الضوء (في setup)</td>
+<td lang="id">Mulai, lampu latar menyala (di setup)</td></tr>
+<tr><td><code>lcd.setCursor(col, row);</code></td><td lang="en">Column 0–15, row 0–1</td>
+<td lang="ar">العمود 0–15، السطر 0–1</td>
+<td lang="id">Kolom 0–15, baris 0–1</td></tr>
+<tr><td><code>lcd.print(x);</code></td><td lang="en">Text or a number (float: <code>lcd.print(t, 1)</code>)</td>
+<td lang="ar">نص أو رقم (float: <code>lcd.print(t, 1)</code>)</td>
+<td lang="id">Teks atau angka (float: <code>lcd.print(t, 1)</code>)</td></tr>
+<tr><td><code>lcd.clear();</code></td><td lang="en">Wipe everything, cursor to 0, 0</td>
+<td lang="ar">امسح كل شيء، والمؤشر إلى 0، 0</td>
+<td lang="id">Hapus semuanya, kursor ke 0, 0</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="4-4-dc-motor.html" lang="en"><small>← Previous lesson</small>4.4 DC motor</a>
+<a href="4-4-dc-motor.html" lang="ar"><small>→ الدرس السابق</small>4.4 محرك التيار المستمر</a>
+<a href="4-4-dc-motor.html" lang="id"><small>← Pelajaran sebelumnya</small>4.4 Motor DC</a>
+<a class="next" href="5-2-seven-segment.html" lang="en"><small>Next lesson →</small>5.2 7-segment display</a>
+<a class="next" href="5-2-seven-segment.html" lang="ar"><small>الدرس التالي ←</small>5.2 شاشة 7 قطع</a>
+<a class="next" href="5-2-seven-segment.html" lang="id"><small>Pelajaran berikutnya →</small>5.2 Tampilan 7-segmen</a>
+</nav>
+<footer lang="en">Arduino · Part 5 · Lesson 5.1</footer>
+<footer lang="ar">Arduino · الجزء 5 · الدرس 5.1</footer>
+<footer lang="id">Arduino · Bagian 5 · Pelajaran 5.1</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -272,8 +521,8 @@ for (int i = 0; i &lt; 16; i++) {
   function plain(ws) { return ws.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }); }
   Circuit.wiring(document.getElementById("wiring51"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: [Object.assign({ text: ["Hello!", ""] }, LCDP)],
     wires: LW.concat(BR, [ { from: "GND2", to: "B-17", color: "#1B2A41", lane: 0, n: 5, badge: [300, 316] }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 1, n: 6, badge: [460, 325] } ]) });
-  Circuit.pinmap(document.getElementById("pins51"), { y: 80, pins: [ { pin: "SCL", text: "screen SCL (clock)", color: "#1E8C5A" }, { pin: "SDA", text: "screen SDA (data)", color: "#2563C9" },
-    { pin: "5V", text: "+ rails → screen VCC", color: "#C62F2F" }, { pin: "GND2", text: "− rails → screen GND", color: "#1B2A41" } ] });
+  Circuit.pinmap(document.getElementById("pins51"), { y: 80, pins: [ { pin: "SCL", text: I18N.t({"en":"screen SCL (clock)","ar":"SCL الشاشة (ساعة)","id":"SCL layar (clock)"}), color: "#1E8C5A" }, { pin: "SDA", text: I18N.t({"en":"screen SDA (data)","ar":"SDA الشاشة (بيانات)","id":"SDA layar (data)"}), color: "#2563C9" },
+    { pin: "5V", text: I18N.t({"en":"+ rails → screen VCC","ar":"سكتا + ← VCC الشاشة","id":"rel + → VCC layar"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rails → screen GND","ar":"سكتا − ← GND الشاشة","id":"rel − → GND layar"}), color: "#1B2A41" } ] });
   Circuit.wiring(document.getElementById("wiring51b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
     parts: [Object.assign({ text: ["Temp: 23.5 C", "OK"] }, LCDP), { type: "tmp36", legs: ["3h", "4h", "5h"], label: "TMP36", pins: ["+", "out", "−"] }],
     wires: plain(LW).concat(plain(BR), [ { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
@@ -284,16 +533,16 @@ for (int i = 0; i &lt; 16; i++) {
   grid.appendChild(document.createElement("span"));
   for (var c = 0; c < 16; c++) { var h = document.createElement("span"); h.textContent = c; grid.appendChild(h); }
   for (var r = 0; r < 2; r++) {
-    var rl = document.createElement("span"); rl.textContent = "row " + r; grid.appendChild(rl);
+    var rl = document.createElement("span"); rl.textContent = I18N.f({en:"row {r}",ar:"السطر {r}",id:"baris {r}"},{r:r}); grid.appendChild(rl);
     for (c = 0; c < 16; c++) (function (c, r) {
       var b = document.createElement("button");
-      b.type = "button"; b.setAttribute("aria-label", "Column " + c + ", row " + r);
+      b.type = "button"; b.setAttribute("aria-label", I18N.f({en:"Column {c}, row {r}",ar:"العمود {c}، السطر {r}",id:"Kolom {c}, baris {r}"},{c:c,r:r}));
       b.addEventListener("click", function () {
         cells.forEach(function (x) { x.classList.remove("cur"); x.textContent = ""; });
         b.classList.add("cur");
         var word = "Hi!";
         for (var k = 0; k < word.length && c + k < 16; k++) cells[r * 16 + c + k].textContent = word[k];
-        out.innerHTML = "lcd.setCursor(<b>" + c + "</b>, <b>" + r + "</b>);<br>lcd.print(\"Hi!\");" + (c > 13 ? "<br>Letters after column 15 are not shown!" : "");
+        out.innerHTML = "lcd.setCursor(<b>" + c + "</b>, <b>" + r + "</b>);<br>lcd.print(\"Hi!\");" + (c > 13 ? I18N.t({"en":"<br>Letters after column 15 are not shown!","ar":"<br>الحروف بعد العمود 15 لا تظهر!","id":"<br>Huruf setelah kolom 15 tidak ditampilkan!"}) : "");
       });
       grid.appendChild(b); cells.push(b);
     })(c, r);
@@ -304,7 +553,7 @@ for (int i = 0; i &lt; 16; i++) {
     var s = "Count: " + n + (fix ? " " : "");
     screen = s + screen.slice(s.length);
     lcd.textContent = screen;
-    txt.innerHTML = !fix && n < 10 && screen.indexOf(n + "0") === 7 ? "The screen shows <b>" + screen.trim() + "</b>: the 0 from 10 is still there!" : "lcd.print(\"Count: \"); lcd.print(" + n + ");" + (fix ? " lcd.print(\" \");" : "");
+    txt.innerHTML = !fix && n < 10 && screen.indexOf(n + "0") === 7 ? I18N.f({en:"The screen shows <b>{s}</b>: the 0 from 10 is still there!",ar:"تعرض الشاشة <b>{s}</b>: ما زال الصفر من 10 موجوداً!",id:"Layar menampilkan <b>{s}</b>: 0 dari 10 masih ada!"},{s:screen.trim()}) : "lcd.print(\"Count: \"); lcd.print(" + n + ");" + (fix ? " lcd.print(\" \");" : "");
   }
   document.getElementById("oldNext").addEventListener("click", function () { n = n > 0 ? n - 1 : 10; if (n === 10) screen = "                "; write(); });
   document.getElementById("oldFix").addEventListener("click", function () { fix = !fix; this.setAttribute("aria-pressed", fix); n = 10; screen = "                "; write(); });
@@ -322,96 +571,93 @@ for (int i = 0; i &lt; 16; i++) {
   function scr(r, t) { var l = r.lcdAt(t === undefined ? r.time : t); return l ? l : ["", ""]; }
   function show(l) { return "\"" + (l[0] || "").replace(/\s+$/, "") + "\" / \"" + (l[1] || "").replace(/\s+$/, "") + "\""; }
   function rowIs(r, row, text, t) { var l = scr(r, t); return l[row] === pad(text); }
-  function started(r) { return r.lcdEvents.length > 0 || "The screen never started. Add lcd.init(); in setup()."; }
+  function started(r) { return r.lcdEvents.length > 0 || I18N.t({"en":"The screen never started. Add lcd.init(); in setup().","ar":"لم تبدأ الشاشة أبداً. أضف lcd.init(); في setup().","id":"Layar tidak pernah dimulai. Tambahkan lcd.init(); di setup()."}); }
 
   TaskKit.mount(document.getElementById("turn-hello"), {
     id: "arduino-5-1-turn-hello", kind: "turn",
-    title: "Two lines",
-    html: "<p>Show <code>Hello, world!</code> on the top row and <code>I can talk!</code> on the bottom row. Switch the light on.</p>",
+    title: I18N.t({"en":"Two lines","ar":"سطران","id":"Dua baris"}),
+    html: I18N.t({"en":"<p>Show <code>Hello, world!</code> on the top row and <code>I can talk!</code> on the bottom row. Switch the light on.</p>","ar":"<p>اعرض <code>Hello, world!</code> في السطر العلوي و<code>I can talk!</code> في السطر السفلي. شغّل الضوء.</p>","id":"<p>Tampilkan <code>Hello, world!</code> di baris atas dan <code>I can talk!</code> di baris bawah. Nyalakan lampu latar.</p>"}),
     parts: [LCD],
-    example: "Hello, world!\nI can talk!", exampleTitle: "Your screen should show:",
+    example: "Hello, world!\nI can talk!", exampleTitle: I18N.t({"en":"Your screen should show:","ar":"يجب أن تعرض شاشتك:","id":"Layarmu harus menampilkan:"}),
     starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
     hints: ["lcd.setCursor(0, 0); lcd.print(\"Hello, world!\");", "lcd.setCursor(0, 1); lcd.print(\"I can talk!\");"],
     checks: [
-      { label: "The screen is started (<code>lcd.init()</code>)", test: started },
-      { label: "Top row: <code>Hello, world!</code>", test: function (r) { return rowIs(r, 0, "Hello, world!") || "The screen shows " + show(scr(r)) + "."; } },
-      { label: "Bottom row: <code>I can talk!</code>", test: function (r) { return rowIs(r, 1, "I can talk!") || "The screen shows " + show(scr(r)) + ". Use setCursor(0, 1) for the bottom row."; } },
-      { label: "The light is on (<code>lcd.backlight()</code>)", test: function (r) { var e = r.lcdEvents[r.lcdEvents.length - 1]; return !!(e && e.light) || "Add lcd.backlight(); in setup()."; } }
+      { label: I18N.t({"en":"The screen is started (<code>lcd.init()</code>)","ar":"الشاشة بدأت (<code>lcd.init()</code>)","id":"Layar sudah dimulai (<code>lcd.init()</code>)"}), test: started },
+      { label: I18N.t({"en":"Top row: <code>Hello, world!</code>","ar":"السطر العلوي: <code>Hello, world!</code>","id":"Baris atas: <code>Hello, world!</code>"}), test: function (r) { return rowIs(r, 0, "Hello, world!") || I18N.f({en:"The screen shows {s}.",ar:"تعرض الشاشة {s}.",id:"Layar menampilkan {s}."},{s:show(scr(r))}); } },
+      { label: I18N.t({"en":"Bottom row: <code>I can talk!</code>","ar":"السطر السفلي: <code>I can talk!</code>","id":"Baris bawah: <code>I can talk!</code>"}), test: function (r) { return rowIs(r, 1, "I can talk!") || I18N.f({en:"The screen shows {s}. Use setCursor(0, 1) for the bottom row.",ar:"تعرض الشاشة {s}. استخدم setCursor(0, 1) للسطر السفلي.",id:"Layar menampilkan {s}. Pakai setCursor(0, 1) untuk baris bawah."},{s:show(scr(r))}); } },
+      { label: I18N.t({"en":"The light is on (<code>lcd.backlight()</code>)","ar":"الضوء يعمل (<code>lcd.backlight()</code>)","id":"Lampu latar menyala (<code>lcd.backlight()</code>)"}), test: function (r) { var e = r.lcdEvents[r.lcdEvents.length - 1]; return !!(e && e.light) || I18N.t({"en":"Add lcd.backlight(); in setup().","ar":"أضف lcd.backlight(); في setup().","id":"Tambahkan lcd.backlight(); di setup()."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-cursor"), {
     id: "arduino-5-1-turn-cursor", kind: "turn",
-    title: "A menu screen",
-    html: "<p>Write <code>MENU</code> in the middle of the top row, starting at <b>column 6</b>. Write <code>1 2 3</code> at the <b>right end</b> of the bottom row, so the 3 is in the last box (column 15).</p>",
+    title: I18N.t({"en":"A menu screen","ar":"شاشة قائمة","id":"Layar menu"}),
+    html: I18N.t({"en":"<p>Write <code>MENU</code> in the middle of the top row, starting at <b>column 6</b>. Write <code>1 2 3</code> at the <b>right end</b> of the bottom row, so the 3 is in the last box (column 15).</p>","ar":"<p>اكتب <code>MENU</code> في منتصف السطر العلوي بدءاً من <b>العمود 6</b>. واكتب <code>1 2 3</code> عند <b>الطرف الأيمن</b> للسطر السفلي، بحيث يكون الرقم 3 في المربع الأخير (العمود 15).</p>","id":"<p>Tulis <code>MENU</code> di tengah baris atas, mulai dari <b>kolom 6</b>. Tulis <code>1 2 3</code> di <b>ujung kanan</b> baris bawah, sehingga angka 3 ada di kotak terakhir (kolom 15).</p>"}),
     parts: [LCD],
-    example: "      MENU\n           1 2 3", exampleTitle: "Your screen should show (spaces in front):",
-    exampleNote: "\"1 2 3\" has 5 characters. Which column must it start in, so it ends in column 15?",
+    example: "      MENU\n           1 2 3", exampleTitle: I18N.t({"en":"Your screen should show (spaces in front):","ar":"يجب أن تعرض شاشتك (مع مسافات في المقدمة):","id":"Layarmu harus menampilkan (dengan spasi di depan):"}),
+    exampleNote: I18N.t({"en":"\"1 2 3\" has 5 characters. Which column must it start in, so it ends in column 15?","ar":"\"1 2 3\" فيها 5 أحرف. من أي عمود يجب أن تبدأ لتنتهي في العمود 15؟","id":"\"1 2 3\" punya 5 karakter. Harus mulai dari kolom berapa agar berakhir di kolom 15?"}),
     starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["lcd.setCursor(6, 0); lcd.print(\"MENU\");", "15 - 5 + 1 = 11: lcd.setCursor(11, 1);"],
+    hints: ["lcd.setCursor(6, 0); lcd.print(\"MENU\");", I18N.t({"en":"15 - 5 + 1 = 11: lcd.setCursor(11, 1);","ar":"15 - 5 + 1 = 11: lcd.setCursor(11, 1);","id":"15 - 5 + 1 = 11: lcd.setCursor(11, 1);"})],
     checks: [
-      { label: "<code>MENU</code> starts in column 6 of row 0", test: function (r) { return rowIs(r, 0, "      MENU") || "The top row is " + show(scr(r)) + "."; } },
-      { label: "<code>1 2 3</code> ends in column 15 of row 1", test: function (r) { return rowIs(r, 1, "           1 2 3") || "The bottom row is \"" + scr(r)[1] + "\" (16 boxes)."; } },
-      { label: "Uses <code>setCursor</code>", test: function (r) { return (r.calls["lcd.setCursor"] || 0) >= 2 || "Use lcd.setCursor(column, row) for each word."; } }
+      { label: I18N.t({"en":"<code>MENU</code> starts in column 6 of row 0","ar":"<code>MENU</code> تبدأ في العمود 6 من السطر 0","id":"<code>MENU</code> mulai di kolom 6 baris 0"}), test: function (r) { return rowIs(r, 0, "      MENU") || I18N.f({en:"The top row is {s}.",ar:"السطر العلوي هو {s}.",id:"Baris atas adalah {s}."},{s:show(scr(r))}); } },
+      { label: I18N.t({"en":"<code>1 2 3</code> ends in column 15 of row 1","ar":"<code>1 2 3</code> تنتهي في العمود 15 من السطر 1","id":"<code>1 2 3</code> berakhir di kolom 15 baris 1"}), test: function (r) { return rowIs(r, 1, "           1 2 3") || I18N.f({en:"The bottom row is \"{s}\" (16 boxes).",ar:"السطر السفلي هو \"{s}\" (16 مربعاً).",id:"Baris bawah adalah \"{s}\" (16 kotak)."},{s:scr(r)[1]}); } },
+      { label: I18N.t({"en":"Uses <code>setCursor</code>","ar":"يستخدم <code>setCursor</code>","id":"Memakai <code>setCursor</code>"}), test: function (r) { return (r.calls["lcd.setCursor"] || 0) >= 2 || I18N.t({"en":"Use lcd.setCursor(column, row) for each word.","ar":"استخدم lcd.setCursor(column, row) لكل كلمة.","id":"Pakai lcd.setCursor(column, row) untuk tiap kata."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-numbers"), {
     id: "arduino-5-1-turn-numbers", kind: "turn",
-    title: "Countdown on the screen",
-    html: "<p>Count down from <b>10 to 0</b>, one number per second, on the top row like <code>Count: 10</code>. No old digits may stay on the screen. After 0, stop (do nothing more).</p>",
+    title: I18N.t({"en":"Countdown on the screen","ar":"عدّ تنازلي على الشاشة","id":"Hitung mundur di layar"}),
+    html: I18N.t({"en":"<p>Count down from <b>10 to 0</b>, one number per second, on the top row like <code>Count: 10</code>. No old digits may stay on the screen. After 0, stop (do nothing more).</p>","ar":"<p>عُدّ تنازلياً من <b>10 إلى 0</b>، رقماً كل ثانية، في السطر العلوي مثل <code>Count: 10</code>. يجب ألا يبقى أي رقم قديم على الشاشة. بعد 0 توقف (لا تفعل شيئاً آخر).</p>","id":"<p>Hitung mundur dari <b>10 ke 0</b>, satu angka per detik, di baris atas seperti <code>Count: 10</code>. Tidak boleh ada angka lama yang tersisa di layar. Setelah 0, berhenti (tidak melakukan apa pun lagi).</p>"}),
     parts: [LCD],
-    example: "Count: 10\nCount: 9\n...\nCount: 0", exampleTitle: "The top row of your screen changes like this (one per second):",
-    exampleNote: "Count: 9 must not look like Count: 90.",
+    example: "Count: 10\nCount: 9\n...\nCount: 0", exampleTitle: I18N.t({"en":"The top row of your screen changes like this (one per second):","ar":"يتغير السطر العلوي لشاشتك هكذا (واحد كل ثانية):","id":"Baris atas layarmu berubah seperti ini (satu per detik):"}),
+    exampleNote: I18N.t({"en":"Count: 9 must not look like Count: 90.","ar":"يجب ألا تبدو Count: 9 مثل Count: 90.","id":"Count: 9 tidak boleh terlihat seperti Count: 90."}),
     starter: HEAD + "int count = 10;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  if (count >= 0) {\n    lcd.setCursor(0, 0);\n    lcd.print(\"Count: \");\n    lcd.print(count);\n\n    count = count - 1;\n    delay(1000);\n  }\n}\n",
     run: { loops: 30, untilMs: 11500 },
-    hints: ["After lcd.print(count); add lcd.print(\" \");", "Or call lcd.clear(); before you print."],
+    hints: [I18N.t({"en":"After lcd.print(count); add lcd.print(\" \");","ar":"بعد lcd.print(count); أضف lcd.print(\" \");","id":"Setelah lcd.print(count); tambahkan lcd.print(\" \");"}), I18N.t({"en":"Or call lcd.clear(); before you print.","ar":"أو نفّذ lcd.clear(); قبل الطباعة.","id":"Atau panggil lcd.clear(); sebelum mencetak."})],
     checks: [
-      { label: "Shows <code>Count: 10</code> at the start", test: function (r) { return rowIs(r, 0, "Count: 10", 500) || "At the start the screen shows " + show(scr(r, 500)) + "."; } },
-      { label: "One second later: <code>Count: 9</code> (no extra 0)", test: function (r) { return rowIs(r, 0, "Count: 9", 1500) || "After 1 s the top row is \"" + scr(r, 1500)[0].replace(/\s+$/, "") + "\". The 0 from 10 is still there!"; } },
-      { label: "Ends at <code>Count: 0</code>", test: function (r) { return rowIs(r, 0, "Count: 0", 11400) || "At the end the screen shows " + show(scr(r, 11400)) + "."; } }
+      { label: I18N.t({"en":"Shows <code>Count: 10</code> at the start","ar":"يعرض <code>Count: 10</code> في البداية","id":"Menampilkan <code>Count: 10</code> di awal"}), test: function (r) { return rowIs(r, 0, "Count: 10", 500) || I18N.f({en:"At the start the screen shows {s}.",ar:"في البداية تعرض الشاشة {s}.",id:"Di awal layar menampilkan {s}."},{s:show(scr(r, 500))}); } },
+      { label: I18N.t({"en":"One second later: <code>Count: 9</code> (no extra 0)","ar":"بعد ثانية: <code>Count: 9</code> (بدون 0 زائد)","id":"Satu detik kemudian: <code>Count: 9</code> (tanpa 0 tambahan)"}), test: function (r) { return rowIs(r, 0, "Count: 9", 1500) || I18N.f({en:"After 1 s the top row is \"{s}\". The 0 from 10 is still there!",ar:"بعد ثانية السطر العلوي هو \"{s}\". ما زال الصفر من 10 موجوداً!",id:"Setelah 1 d baris atas adalah \"{s}\". 0 dari 10 masih ada!"},{s:scr(r, 1500)[0].replace(/\s+$/, "")}); } },
+      { label: I18N.t({"en":"Ends at <code>Count: 0</code>","ar":"ينتهي عند <code>Count: 0</code>","id":"Berakhir di <code>Count: 0</code>"}), test: function (r) { return rowIs(r, 0, "Count: 0", 11400) || "At the end the screen shows " + show(scr(r, 11400)) + "."; } }
     ]
   });
 
   var TURN = [[0, 0], [400, 512], [800, 1023], [1200, 200]];
   TaskKit.mount(document.getElementById("turn-meter"), {
     id: "arduino-5-1-turn-meter", kind: "turn",
-    title: "Knob meter",
-    html: "<p>Every 100 ms: top row <code>Knob: 512</code> (no old digits), bottom row a bar of <code>#</code>, <code>value / 64</code> long, filled up with spaces. Press ▶ Run and move the knob slider.</p>",
+    title: I18N.t({"en":"Knob meter","ar":"مقياس المقبض","id":"Pengukur knop"}),
+    html: I18N.t({"en":"<p>Every 100 ms: top row <code>Knob: 512</code> (no old digits), bottom row a bar of <code>#</code>, <code>value / 64</code> long, filled up with spaces. Press ▶ Run and move the knob slider.</p>","ar":"<p>كل 100 ms: السطر العلوي <code>Knob: 512</code> (بلا أرقام قديمة)، والسطر السفلي شريط من <code>#</code> بطول <code>value / 64</code>، ويُملأ بالمسافات. اضغط ▶ Run وحرّك شريط المقبض.</p>","id":"<p>Setiap 100 ms: baris atas <code>Knob: 512</code> (tanpa angka lama), baris bawah bar <code>#</code> sepanjang <code>value / 64</code>, diisi dengan spasi. Tekan ▶ Run dan geser slider knop.</p>"}),
     parts: [{ type: "sensor", pin: 14, kind: "pot", label: "knob" }, LCD],
-    example: "Knob: 512\n########", exampleTitle: "With the knob at 512, your screen should show:",
-    exampleNote: "512 / 64 = 8, so 8 # signs. At 1023: 15 # signs. At 0: no # at all.",
+    example: "Knob: 512\n########", exampleTitle: I18N.t({"en":"With the knob at 512, your screen should show:","ar":"مع المقبض عند 512 يجب أن تعرض شاشتك:","id":"Dengan knop di 512, layarmu harus menampilkan:"}),
+    exampleNote: I18N.t({"en":"512 / 64 = 8, so 8 # signs. At 1023: 15 # signs. At 0: no # at all.","ar":"512 / 64 = 8، أي 8 علامات #. عند 1023: 15 علامة #. عند 0: لا # إطلاقاً.","id":"512 / 64 = 8, jadi 8 tanda #. Pada 1023: 15 tanda #. Pada 0: tidak ada # sama sekali."}),
     starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n\n  delay(100);\n}\n",
     run: { loops: 5, analog: { A0: TURN }, untilMs: 1600 },
-    hints: ["lcd.setCursor(0, 0); lcd.print(\"Knob: \"); lcd.print(value); lcd.print(\"   \");", "int len = value / 64; then the for loop from the lesson on row 1."],
+    hints: ["lcd.setCursor(0, 0); lcd.print(\"Knob: \"); lcd.print(value); lcd.print(\"   \");", I18N.t({"en":"int len = value / 64; then the for loop from the lesson on row 1.","ar":"int len = value / 64; ثم حلقة for من الدرس في السطر 1.","id":"int len = value / 64; lalu perulangan for dari pelajaran di baris 1."})],
     checks: [
-      { label: "Knob 512: <code>Knob: 512</code> and 8 # signs", test: function (r) { return rowIs(r, 0, "Knob: 512", 700) && rowIs(r, 1, "########", 700) || "At 512 the screen shows " + show(scr(r, 700)) + "."; } },
-      { label: "Knob 1023: 15 # signs", test: function (r) { return rowIs(r, 0, "Knob: 1023", 1100) && rowIs(r, 1, "###############", 1100) || "At 1023 the screen shows " + show(scr(r, 1100)) + "."; } },
-      { label: "Knob back to 200: old digits and # are gone", test: function (r) { return rowIs(r, 0, "Knob: 200", 1550) && rowIs(r, 1, "###", 1550) || "At 200 the screen shows " + show(scr(r, 1550)) + ". Write spaces over old text."; } }
+      { label: I18N.t({"en":"Knob 512: <code>Knob: 512</code> and 8 # signs","ar":"المقبض 512: <code>Knob: 512</code> و8 علامات #","id":"Knop 512: <code>Knob: 512</code> dan 8 tanda #"}), test: function (r) { return rowIs(r, 0, "Knob: 512", 700) && rowIs(r, 1, "########", 700) || "At 512 the screen shows " + show(scr(r, 700)) + "."; } },
+      { label: I18N.t({"en":"Knob 1023: 15 # signs","ar":"المقبض 1023: 15 علامة #","id":"Knop 1023: 15 tanda #"}), test: function (r) { return rowIs(r, 0, "Knob: 1023", 1100) && rowIs(r, 1, "###############", 1100) || "At 1023 the screen shows " + show(scr(r, 1100)) + "."; } },
+      { label: I18N.t({"en":"Knob back to 200: old digits and # are gone","ar":"المقبض يعود إلى 200: تختفي الأرقام القديمة وعلامات #","id":"Knop kembali ke 200: angka lama dan # hilang"}), test: function (r) { return rowIs(r, 0, "Knob: 200", 1550) && rowIs(r, 1, "###", 1550) || "At 200 the screen shows " + show(scr(r, 1550)) + ". Write spaces over old text."; } }
     ]
   });
 
   var TEMPS = [[0, 174], [2500, 158], [5000, 143]];   // about 35.0 °C, 27.2 °C, 19.9 °C
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-5-1-test", kind: "project",
-    title: "LCD thermometer",
-    html: "<p>Every second, read the TMP36 on A0 and work out °C (Lesson 3.3). Show:</p>" +
-      "<ul><li>Top row: <code>Temp: 23.5 C</code> (one decimal: <code>lcd.print(tempC, 1)</code>).</li>" +
-      "<li>Bottom row: <code>Cool</code> below 20 °C, <code>OK</code> from 20 to below 28 °C, <code>Hot!</code> at 28 °C or more.</li></ul>" +
-      "<p>No old letters may stay on the screen.</p>",
+    title: I18N.t({"en":"LCD thermometer","ar":"مقياس حرارة LCD","id":"Termometer LCD"}),
+    html: I18N.t({"en":"<p>Every second, read the TMP36 on A0 and work out °C (Lesson 3.3). Show:</p><ul><li>Top row: <code>Temp: 23.5 C</code> (one decimal: <code>lcd.print(tempC, 1)</code>).</li><li>Bottom row: <code>Cool</code> below 20 °C, <code>OK</code> from 20 to below 28 °C, <code>Hot!</code> at 28 °C or more.</li></ul><p>No old letters may stay on the screen.</p>","ar":"<p>كل ثانية اقرأ TMP36 على A0 واحسب °C (الدرس 3.3). اعرض:</p><ul><li>السطر العلوي: <code>Temp: 23.5 C</code> (خانة عشرية واحدة: <code>lcd.print(tempC, 1)</code>).</li><li>السطر السفلي: <code>Cool</code> تحت 20 °C، و<code>OK</code> من 20 إلى أقل من 28 °C، و<code>Hot!</code> عند 28 °C أو أكثر.</li></ul><p>يجب ألا تبقى حروف قديمة على الشاشة.</p>","id":"<p>Setiap detik, baca TMP36 di A0 dan hitung °C (Pelajaran 3.3). Tampilkan:</p><ul><li>Baris atas: <code>Temp: 23.5 C</code> (satu desimal: <code>lcd.print(tempC, 1)</code>).</li><li>Baris bawah: <code>Cool</code> di bawah 20 °C, <code>OK</code> dari 20 sampai di bawah 28 °C, <code>Hot!</code> pada 28 °C atau lebih.</li></ul><p>Tidak boleh ada huruf lama yang tersisa di layar.</p>"}),
     parts: [{ type: "sensor", pin: 14, kind: "temp", label: "temperature", start: 23 }, LCD],
-    example: "Temp: 35.0 C\nHot!\n\nTemp: 27.2 C\nOK\n\nTemp: 19.9 C\nCool", exampleTitle: "When the checker cools the sensor from hot to cool, your screen shows these three pictures:",
-    exampleNote: "Careful: \"OK\" after \"Hot!\" must not become \"OKt!\".",
+    example: "Temp: 35.0 C\nHot!\n\nTemp: 27.2 C\nOK\n\nTemp: 19.9 C\nCool", exampleTitle: I18N.t({"en":"When the checker cools the sensor from hot to cool, your screen shows these three pictures:","ar":"عندما يبرّد المدقق الحسّاس من الحار إلى البارد تعرض شاشتك هذه الصور الثلاث:","id":"Saat pemeriksa mendinginkan sensor dari panas ke sejuk, layarmu menampilkan tiga gambar ini:"}),
+    exampleNote: I18N.t({"en":"Careful: \"OK\" after \"Hot!\" must not become \"OKt!\".","ar":"انتبه: \"OK\" بعد \"Hot!\" يجب ألا تصبح \"OKt!\".","id":"Hati-hati: \"OK\" setelah \"Hot!\" tidak boleh menjadi \"OKt!\"."}),
     starter: "// LCD thermometer\n" + HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n\n  delay(1000);\n}\n",
     run: { loops: 3, analog: { A0: TEMPS }, untilMs: 7500 },
-    hints: ["float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;", "lcd.setCursor(0, 0); lcd.print(\"Temp: \"); lcd.print(tempC, 1); lcd.print(\" C\");", "lcd.setCursor(0, 1); then if / else if / else, and print \"Hot!\", \"OK  \" or \"Cool\" (or clear the row first)."],
+    hints: ["float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;", "lcd.setCursor(0, 0); lcd.print(\"Temp: \"); lcd.print(tempC, 1); lcd.print(\" C\");", I18N.t({"en":"lcd.setCursor(0, 1); then if / else if / else, and print \"Hot!\", \"OK  \" or \"Cool\" (or clear the row first).","ar":"lcd.setCursor(0, 1); ثم if / else if / else، واطبع \"Hot!\" أو \"OK  \" أو \"Cool\" (أو امسح السطر أولاً).","id":"lcd.setCursor(0, 1); lalu if / else if / else, dan cetak \"Hot!\", \"OK  \", atau \"Cool\" (atau hapus baris dulu)."})],
     checks: [
-      { label: "Hot: <code>Temp: 35.0 C</code> and <code>Hot!</code>", test: function (r) { return rowIs(r, 0, "Temp: 35.0 C", 1500) && rowIs(r, 1, "Hot!", 1500) || "At 35 °C the screen shows " + show(scr(r, 1500)) + "."; } },
-      { label: "Warm: <code>Temp: 27.2 C</code> and <code>OK</code>", test: function (r) { return rowIs(r, 0, "Temp: 27.2 C", 4000) && rowIs(r, 1, "OK", 4000) || "At 27 °C the screen shows " + show(scr(r, 4000)) + "."; } },
-      { label: "Cool: <code>Temp: 19.9 C</code> and <code>Cool</code>", test: function (r) { return rowIs(r, 0, "Temp: 19.9 C", 7200) && rowIs(r, 1, "Cool", 7200) || "At 20 °C the screen shows " + show(scr(r, 7200)) + "."; } },
-      { label: "Updates every second", test: function (r) { var n = r.lcdEvents.filter(function (e) { return e.t > 100; }).length; return n >= 6 || "The screen should change once every second."; } }
+      { label: I18N.t({"en":"Hot: <code>Temp: 35.0 C</code> and <code>Hot!</code>","ar":"حارّ: <code>Temp: 35.0 C</code> و<code>Hot!</code>","id":"Panas: <code>Temp: 35.0 C</code> dan <code>Hot!</code>"}), test: function (r) { return rowIs(r, 0, "Temp: 35.0 C", 1500) && rowIs(r, 1, "Hot!", 1500) || "At 35 °C the screen shows " + show(scr(r, 1500)) + "."; } },
+      { label: I18N.t({"en":"Warm: <code>Temp: 27.2 C</code> and <code>OK</code>","ar":"دافئ: <code>Temp: 27.2 C</code> و<code>OK</code>","id":"Hangat: <code>Temp: 27.2 C</code> dan <code>OK</code>"}), test: function (r) { return rowIs(r, 0, "Temp: 27.2 C", 4000) && rowIs(r, 1, "OK", 4000) || "At 27 °C the screen shows " + show(scr(r, 4000)) + "."; } },
+      { label: I18N.t({"en":"Cool: <code>Temp: 19.9 C</code> and <code>Cool</code>","ar":"بارد: <code>Temp: 19.9 C</code> و<code>Cool</code>","id":"Sejuk: <code>Temp: 19.9 C</code> dan <code>Cool</code>"}), test: function (r) { return rowIs(r, 0, "Temp: 19.9 C", 7200) && rowIs(r, 1, "Cool", 7200) || "At 20 °C the screen shows " + show(scr(r, 7200)) + "."; } },
+      { label: I18N.t({"en":"Updates every second","ar":"يُحدَّث كل ثانية","id":"Diperbarui setiap detik"}), test: function (r) { var n = r.lcdEvents.filter(function (e) { return e.t > 100; }).length; return n >= 6 || I18N.t({"en":"The screen should change once every second.","ar":"يجب أن تتغير الشاشة مرة كل ثانية.","id":"Layar harus berubah sekali setiap detik."}); } }
     ]
   });
 })();
