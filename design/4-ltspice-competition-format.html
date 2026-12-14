@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="LTspice 2: بصيغة المسابقة" data-title-id="LTspice 2: format lomba">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>LTspice 2: competition format</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span></a></span>
+    <span class="crumb"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">LTspice 2: competition format</span><span lang="ar">LTspice 2: بصيغة المسابقة</span><span lang="id">LTspice 2: format lomba</span></h1>
+<p lang="en">Frequency response, .meas, .step and .four, with every setting saved in the file. <mark>Run them on the page; the checker reads your directives and results.</mark></p>
+<p lang="ar">الاستجابة الترددية و ‎.meas و ‎.step و ‎.four، مع حفظ كل إعداد في الملف. <mark>شغّلها في الصفحة؛ الفاحص يقرأ أوامرك ونتائجك.</mark></p>
+<p lang="id">Respons frekuensi, .meas, .step dan .four, dengan setiap pengaturan tersimpan di file. <mark>Jalankan di halaman; pemeriksa membaca directive dan hasilmu.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" rx="14" fill="#0F1722"/><g stroke="#2B3A4E"><path d="M40 40 H320 M40 85 H320 M40 130 H320 M40 175 H320 M100 30 V180 M160 30 V180 M220 30 V180 M280 30 V180"/></g><path d="M40 54 H150 C 190 56, 210 80, 320 170" stroke="#9ECE6A" stroke-width="3.5" fill="none"/><path d="M40 54 H130 C 170 56, 190 90, 300 180" stroke="#F5D90A" stroke-width="2.5" fill="none"/><path d="M40 54 H170 C 210 58, 240 80, 320 150" stroke="#FF9E64" stroke-width="2.5" fill="none"/><path d="M176 30 V180" stroke="#E6EDF3" stroke-width="2" stroke-dasharray="5 4"/><g font-family="Consolas, monospace" font-size="12" font-weight="700"><text x="46" y="24" fill="#9ECE6A">.ac dec 100 10 100k</text><text x="46" y="206" fill="#F5D90A">.meas ac fc WHEN mag(V(out))=0.7071</text></g></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Competition tasks ask for more than a time plot: a frequency response, exact numbers from .meas, a sweep of values, sometimes distortion (THD). And they ask for it in a fixed format.</p>
+<p class="lead" lang="ar">مهام المسابقة تطلب أكثر من رسم زمني: استجابة ترددية، أرقام دقيقة من ‎.meas، مسح للقيم، وأحياناً التشوه (THD). وتطلبها بصيغة ثابتة.</p>
+<p class="lead" lang="id">Soal lomba meminta lebih dari grafik waktu: respons frekuensi, angka pasti dari .meas, sapuan nilai, kadang distorsi (THD). Dan dengan format tertentu.</p>
+<div class="why-grid" lang="en"><div><b>Numbers, not pictures</b><span>.meas writes the exact value in the log. No guessing from a cursor.</span></div><div><b>Many runs at once</b><span>.step tries several values in one run. You choose the best one from the plot.</span></div><div><b>The judge opens your file</b><span>Every setting must be inside the .asc file as a directive, so the judge can run it again.</span></div><div><b>Only BOM parts</b><span>If the task gives a parts list (BOM), the simulation may use only those parts and values.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>أرقام لا صور</b><span>‎.meas يكتب القيمة الدقيقة في السجل. لا تخمين من المؤشر.</span></div><div><b>محاكاات كثيرة دفعة واحدة</b><span>‎.step يجرّب عدة قيم في تشغيل واحد. تختار الأفضل من الرسم.</span></div><div><b>الحَكَم يفتح ملفك</b><span>كل إعداد يجب أن يكون داخل ملف ‎.asc كأمر، ليستطيع الحَكَم تشغيله من جديد.</span></div><div><b>قطع قائمة المواد فقط</b><span>إذا أعطت المهمة قائمة قطع (BOM)، فالمحاكاة تستخدم تلك القطع والقيم فقط.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Angka, bukan gambar</b><span>.meas menulis nilai pasti di log. Tidak menebak dari cursor.</span></div><div><b>Banyak simulasi sekaligus</b><span>.step mencoba beberapa nilai dalam satu run. Pilih yang terbaik dari grafik.</span></div><div><b>Juri membuka file-mu</b><span>Setiap pengaturan harus ada di file .asc sebagai directive, supaya juri bisa menjalankannya lagi.</span></div><div><b>Hanya komponen BOM</b><span>Kalau soal memberi daftar komponen (BOM), simulasi hanya boleh memakai komponen dan nilai itu.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>AC analysis (.ac)</strong> – a frequency sweep: SPICE sends a small sine at many frequencies and plots the gain. <code>.ac dec 100 10 100k</code>.</li><li><strong>AC 1</strong> – the source value for .ac. Without it, the .ac plot is empty.</li><li><strong>Bode plot</strong> – gain in dB (and phase) against frequency on a log scale.</li><li><strong>−3 dB point (fc)</strong> – the frequency where the output is 0.707 of the input. For RC: fc = 1 ÷ (2π R C).</li><li><strong>.meas</strong> – a directive that measures a value and writes it in the log: <code>.meas tran vpp PP V(out)</code>.</li><li><strong>.step</strong> – runs the simulation again for each value: <code>.step param R list 1k 2k</code> with R1 = <code>{R}</code>.</li><li><strong>.four / THD</strong> – .four finds the harmonics of a signal. THD = how much of the signal is harmonics, in %.</li><li><strong>SPICE Error Log</strong> – the text window with .meas and .four results (in LTspice: View → SPICE Error Log, or Ctrl+L).</li></ul>
+<ul class="words" lang="ar"><li><strong>التحليل المتردد (.ac)</strong> – مسح ترددي: يرسل SPICE موجة جيبية صغيرة بترددات كثيرة ويرسم الكسب. <code>.ac dec 100 10 100k</code>.</li><li><strong>AC 1</strong> – قيمة المصدر لتحليل ‎.ac. بدونها يكون الرسم فارغاً.</li><li><strong>رسم بود (Bode)</strong> – الكسب بالـ dB (والطور) مقابل التردد على مقياس لوغاريتمي.</li><li><strong>نقطة −3 dB ‏(fc)</strong> – التردد الذي يكون فيه الخرج 0.707 من الدخل. لدائرة RC: ‏fc = 1 ÷ (2π R C).</li><li><strong>.meas</strong> – أمر يقيس قيمة ويكتبها في السجل: <code>.meas tran vpp PP V(out)</code>.</li><li><strong>.step</strong> – يعيد المحاكاة لكل قيمة: <code>.step param R list 1k 2k</code> مع R1 = <code>{R}</code>.</li><li><strong>.four / THD</strong> – ‎.four يجد توافقيات الإشارة. THD = كم من الإشارة توافقيات، بالـ %.</li><li><strong>سجل أخطاء SPICE</strong> – نافذة النص فيها نتائج ‎.meas و ‎.four (في LTspice: ‏View ← SPICE Error Log، أو Ctrl+L).</li></ul>
+<ul class="words" lang="id"><li><strong>Analisis AC (.ac)</strong> – sapuan frekuensi: SPICE mengirim sinus kecil di banyak frekuensi dan menggambar penguatan. <code>.ac dec 100 10 100k</code>.</li><li><strong>AC 1</strong> – nilai sumber untuk .ac. Tanpa itu, grafik .ac kosong.</li><li><strong>Plot Bode</strong> – penguatan dalam dB (dan fase) terhadap frekuensi skala log.</li><li><strong>Titik −3 dB (fc)</strong> – frekuensi saat output 0,707 dari input. Untuk RC: fc = 1 ÷ (2π R C).</li><li><strong>.meas</strong> – directive yang mengukur nilai dan menulisnya di log: <code>.meas tran vpp PP V(out)</code>.</li><li><strong>.step</strong> – menjalankan simulasi lagi untuk setiap nilai: <code>.step param R list 1k 2k</code> dengan R1 = <code>{R}</code>.</li><li><strong>.four / THD</strong> – .four mencari harmonisa sinyal. THD = seberapa banyak sinyal berupa harmonisa, dalam %.</li><li><strong>SPICE Error Log</strong> – jendela teks berisi hasil .meas dan .four (di LTspice: View → SPICE Error Log, atau Ctrl+L).</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Press ▶ Run. The plot is empty (−∞ dB): read the warning in the log. Then write <code>AC 1</code> in V1 and run again. Drag the cursor to −3 dB.</p>
+<p class="lead" lang="ar">اضغط ▶ Run. الرسم فارغ (−∞ dB): اقرأ التحذير في السجل. ثم اكتب <code>AC 1</code> في V1 وشغّل من جديد. اسحب المؤشر إلى −3 dB.</p>
+<p class="lead" lang="id">Tekan ▶ Run. Grafiknya kosong (−∞ dB): baca peringatan di log. Lalu tulis <code>AC 1</code> di V1 dan jalankan lagi. Seret cursor ke −3 dB.</p>
+<div class="lab"><div id="spTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">The competition format: <b>everything in the file, every number with proof</b>.</p>
+<p class="lead" lang="ar">صيغة المسابقة: <b>كل شيء في الملف، وكل رقم مع دليل</b>.</p>
+<p class="lead" lang="id">Format lomba: <b>semuanya di file, setiap angka dengan bukti</b>.</p>
+<ol class="steps" lang="en"><li>Use only the parts and values of the BOM. A missing part model? Ask the expert, do not invent one.</li><li>Put every setting as a directive on the schematic: <code>.tran</code>, <code>.ac</code>, <code>.meas</code>, <code>.step</code>, <code>.four</code>.</li><li>For a steady signal, skip the start: <code>.tran 0 20m 10m</code> = run 20 ms, show from 10 ms.</li><li>For .ac the source needs <code>AC 1</code>. Then 0 dB = gain 1.</li><li>Name every .meas like the task's answer sheet (vpp, fc, thd…). Copy the numbers from the log.</li><li>Evidence: the .asc file, a screenshot with the plot and cursor, and a screenshot of the log.</li></ol>
+<ol class="steps" lang="ar"><li>استخدم قطع وقيم الـ BOM فقط. نموذج قطعة ناقص؟ اسأل الخبير، لا تخترع واحداً.</li><li>ضع كل إعداد كأمر على المخطط: <code>.tran</code> و <code>.ac</code> و <code>.meas</code> و <code>.step</code> و <code>.four</code>.</li><li>لإشارة مستقرة، تخطَّ البداية: <code>.tran 0 20m 10m</code> = شغّل 20 ms واعرض من 10 ms.</li><li>لتحليل ‎.ac يحتاج المصدر <code>AC 1</code>. عندها 0 dB = كسب 1.</li><li>سمِّ كل ‎.meas مثل ورقة إجابة المهمة (vpp و fc و thd…). انسخ الأرقام من السجل.</li><li>الإثبات: ملف ‎.asc، ولقطة فيها الرسم والمؤشر، ولقطة للسجل.</li></ol>
+<ol class="steps" lang="id"><li>Pakai hanya komponen dan nilai BOM. Model komponen tidak ada? Tanya expert, jangan mengarang.</li><li>Taruh setiap pengaturan sebagai directive di skema: <code>.tran</code>, <code>.ac</code>, <code>.meas</code>, <code>.step</code>, <code>.four</code>.</li><li>Untuk sinyal stabil, lewati awalnya: <code>.tran 0 20m 10m</code> = jalan 20 ms, tampil dari 10 ms.</li><li>Untuk .ac sumber butuh <code>AC 1</code>. Maka 0 dB = penguatan 1.</li><li>Beri nama setiap .meas seperti lembar jawaban (vpp, fc, thd…). Salin angka dari log.</li><li>Bukti: file .asc, screenshot grafik dan cursor, dan screenshot log.</li></ol>
+<h3><span lang="en">Directives you will use</span><span lang="ar">أوامر ستستخدمها</span><span lang="id">Directive yang akan dipakai</span></h3>
+<pre class="want">.ac dec 100 10 100k              ; 100 points per decade, 10 Hz to 100 kHz
+.tran 0 20m 10m                  ; step 0 = automatic, stop 20 ms, show from 10 ms
+.meas tran vpp PP V(out)         ; peak-to-peak of out
+.meas tran vavg AVG V(out)       ; average
+.meas ac fc WHEN mag(V(out))=0.7071
+.step param R list 1k 1.5k 2.2k  ; with R1 = {R}
+.four 1k V(out)                  ; harmonics and THD of a 1 kHz signal</pre>
+<p class="note-small" lang="en">The page knows exactly these forms. Real LTspice knows many more (RISE, TRIG/TARG, expressions); look them up in its help.</p>
+<p class="note-small" lang="ar">الصفحة تعرف هذه الأشكال فقط. ‏LTspice الحقيقي يعرف أكثر بكثير (RISE و TRIG/TARG والتعابير)؛ ابحث عنها في المساعدة.</p>
+<p class="note-small" lang="id">Halaman ini hanya tahu bentuk-bentuk ini. LTspice asli tahu jauh lebih banyak (RISE, TRIG/TARG, ekspresi); cari di menu help-nya.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Why is my .ac plot empty? (middle school)</span><span lang="ar">لماذا رسم ‎.ac فارغ؟ (المرحلة المتوسطة)</span><span lang="id">Kenapa grafik .ac kosong? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Distortion with .four (vocational school)</span><span lang="ar">التشوه مع ‎.four (المدرسة المهنية)</span><span lang="id">Distorsi dengan .four (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">fc of a high-pass with .meas (university and competitions)</span><span lang="ar">fc لمرشح تمرير عالٍ مع ‎.meas (الجامعة والمسابقات)</span><span lang="id">fc high-pass dengan .meas (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> D4 – <span lang="en">Simulation in competition format</span><span lang="ar">محاكاة بصيغة المسابقة</span><span lang="id">Simulasi format lomba</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> simulate a filter or amplifier from the trainer in LTspice and hand in the files exactly as a competition task asks.</p>
+<p lang="ar"><b>الهدف:</b> حاكِ مرشحاً أو مضخماً من المدرب في LTspice وسلّم الملفات تماماً كما تطلب مهمة المسابقة.</p>
+<p lang="id"><b>Tujuan:</b> simulasikan filter atau penguat dari pelatih di LTspice dan serahkan file persis seperti yang diminta soal lomba.</p>
+<p lang="en"><b>Time:</b> 60 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 60 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 60 menit.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>PC with LTspice</li><li>task sheet with BOM, answer sheet and file names</li></ul>
+<ul class="plain" lang="ar"><li>حاسوب فيه LTspice</li><li>ورقة المهمة مع BOM وورقة الإجابة وأسماء الملفات</li></ul>
+<ul class="plain" lang="id"><li>PC dengan LTspice</li><li>lembar soal dengan BOM, lembar jawaban dan nama file</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Draw the circuit with BOM parts only. Name the nodes the task names.</li><li>Calculate the expected values first (gain, fc).</li><li>Add .tran, .ac and the .meas lines the answer sheet needs.</li><li>Run, copy the .meas values from the log into the answer sheet with units.</li><li>Save screenshots: circuit + plot + cursor, and the log.</li><li>Save the .asc with the task's file name. Open it again to check it runs.</li></ol>
+<ol class="plain" lang="ar"><li>ارسم الدائرة بقطع الـ BOM فقط. سمِّ العقد كما تسميها المهمة.</li><li>احسب القيم المتوقعة أولاً (الكسب، fc).</li><li>أضف ‎.tran و ‎.ac وأسطر ‎.meas التي تحتاجها ورقة الإجابة.</li><li>شغّل، وانسخ قيم ‎.meas من السجل إلى ورقة الإجابة بالوحدات.</li><li>احفظ اللقطات: الدائرة + الرسم + المؤشر، والسجل.</li><li>احفظ ملف ‎.asc باسم المهمة. افتحه مجدداً لتتأكد أنه يعمل.</li></ol>
+<ol class="plain" lang="id"><li>Gambar rangkaian hanya dengan komponen BOM. Beri nama node sesuai soal.</li><li>Hitung nilai perkiraan dulu (penguatan, fc).</li><li>Tambahkan .tran, .ac dan baris .meas yang dibutuhkan lembar jawaban.</li><li>Jalankan, salin nilai .meas dari log ke lembar jawaban dengan satuan.</li><li>Simpan screenshot: rangkaian + grafik + cursor, dan log.</li><li>Simpan .asc dengan nama file soal. Buka lagi untuk cek bisa jalan.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Only BOM parts used</li><li>All settings are directives in the .asc</li><li>Each answer has a .meas or a cursor screenshot</li><li>Values with units, expected vs simulated, error %</li><li>File names exactly as asked</li></ul>
+<ul class="box" lang="ar"><li>استُخدمت قطع BOM فقط</li><li>كل الإعدادات أوامر داخل ‎.asc</li><li>لكل جواب ‎.meas أو لقطة مؤشر</li><li>قيم بالوحدات، المتوقع مقابل المحاكى، الخطأ %</li><li>أسماء الملفات تماماً كما طُلب</li></ul>
+<ul class="box" lang="id"><li>Hanya komponen BOM</li><li>Semua pengaturan berupa directive di .asc</li><li>Setiap jawaban punya .meas atau screenshot cursor</li><li>Nilai dengan satuan, perkiraan vs simulasi, galat %</li><li>Nama file persis sesuai permintaan</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Circuit</span><span lang="ar">الدائرة</span><span lang="id">Rangkaian</span></td><td><span lang="en">BOM only, correct connections, nodes named</span><span lang="ar">BOM فقط، توصيلات صحيحة، العقد مسماة</span><span lang="id">hanya BOM, sambungan benar, node diberi nama</span></td><td class="sc"></td></tr><tr><td><span lang="en">Analyses</span><span lang="ar">التحليلات</span><span lang="id">Analisis</span></td><td><span lang="en">right analysis types and ranges, AC 1 on the source</span><span lang="ar">أنواع ونطاقات التحليل صحيحة، AC 1 على المصدر</span><span lang="id">jenis dan rentang analisis benar, AC 1 di sumber</span></td><td class="sc"></td></tr><tr><td><span lang="en">Results</span><span lang="ar">النتائج</span><span lang="id">Hasil</span></td><td><span lang="en">.meas values correct, within the tolerance</span><span lang="ar">قيم ‎.meas صحيحة، ضمن التفاوت</span><span lang="id">nilai .meas benar, dalam toleransi</span></td><td class="sc"></td></tr><tr><td><span lang="en">Evidence</span><span lang="ar">الإثبات</span><span lang="id">Bukti</span></td><td><span lang="en">all files present with the right names, screenshots readable</span><span lang="ar">كل الملفات موجودة بالأسماء الصحيحة، اللقطات مقروءة</span><span lang="id">semua file ada dengan nama benar, screenshot terbaca</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="design-4"></span></p>
+<ul class="checklist" data-key="design-4">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The .ac plot is empty or at −∞ dB?</span><span class="fix">Write AC 1 in the value of V1 (right-click → Advanced → Small signal AC analysis).</span></span><span lang="ar"><span class="q">رسم ‎.ac فارغ أو عند −∞ dB؟</span><span class="fix">اكتب AC 1 في قيمة V1 (زر أيمن ← Advanced ← Small signal AC analysis).</span></span><span lang="id"><span class="q">Grafik .ac kosong atau −∞ dB?</span><span class="fix">Tulis AC 1 di nilai V1 (klik kanan → Advanced → Small signal AC analysis).</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">.meas says FAILED?</span><span class="fix">The value never happens in this run (the WHEN level is never crossed), or the .meas type (tran/ac) does not match the analysis.</span></span><span lang="ar"><span class="q">‎.meas يقول FAILED؟</span><span class="fix">القيمة لا تحدث في هذا التشغيل (المستوى في WHEN لا يُعبر)، أو نوع ‎.meas ‏(tran/ac) لا يطابق التحليل.</span></span><span lang="id"><span class="q">.meas menulis FAILED?</span><span class="fix">Nilainya tidak pernah terjadi di run ini (level WHEN tidak pernah dilewati), atau jenis .meas (tran/ac) tidak cocok dengan analisis.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Where are the .meas results?</span><span class="fix">In the SPICE Error Log (Ctrl+L in LTspice). On this page, under the plot.</span></span><span lang="ar"><span class="q">أين نتائج ‎.meas؟</span><span class="fix">في سجل أخطاء SPICE ‏(Ctrl+L في LTspice). في هذه الصفحة، تحت الرسم.</span></span><span lang="id"><span class="q">Di mana hasil .meas?</span><span class="fix">Di SPICE Error Log (Ctrl+L di LTspice). Di halaman ini, di bawah grafik.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">.step does nothing?</span><span class="fix">The part value must be the parameter in braces: {R}. Not R, not (R).</span></span><span lang="ar"><span class="q">‎.step لا يفعل شيئاً؟</span><span class="fix">قيمة القطعة يجب أن تكون المتغير بين أقواس معقوفة: {R}. ليس R ولا (R).</span></span><span lang="id"><span class="q">.step tidak berpengaruh?</span><span class="fix">Nilai komponen harus parameter dalam kurung kurawal: {R}. Bukan R, bukan (R).</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">THD is much bigger than expected?</span><span class="fix">The run is too short or starts too early. Use a .tran start time so the signal is steady, and at least one full period.</span></span><span lang="ar"><span class="q">‏THD أكبر بكثير من المتوقع؟</span><span class="fix">التشغيل قصير جداً أو يبدأ مبكراً. استخدم زمن بدء في ‎.tran لتكون الإشارة مستقرة، ودورة كاملة على الأقل.</span></span><span lang="id"><span class="q">THD jauh lebih besar dari perkiraan?</span><span class="fix">Run terlalu pendek atau mulai terlalu awal. Pakai waktu mulai di .tran supaya sinyal stabil, dan minimal satu periode penuh.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-ltspice-first-simulation.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. LTspice 1: your first simulation</span><span lang="ar">3. LTspice 1: محاكاتك الأولى</span><span lang="id">3. LTspice 1: simulasi pertama</span></a>
+    <a class="next" href="5-pcb-basics.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">5. PCB basics</span><span lang="ar">5. أساسيات اللوحة المطبوعة PCB</span><span lang="id">5. Dasar PCB</span></a>
+  </nav>
+  <footer><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<template id="schLow"><svg class="sp-sch" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V1, R1 and C1. Nodes in and out." data-label-ar="V1 و R1 و C1. العقدتان in و out." data-label-id="V1, R1 dan C1. Node in dan out."><rect width="560" height="230" fill="#fff"/><circle cx="120" cy="125" r="25" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="120" y="121" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">+</text><text x="120" y="140" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">−</text><text x="80" y="122" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="end">V1</text><text class="sp-v" data-for="V1" x="14" y="222" font-size="12" fill="#2563C9"></text><rect x="200" y="48" width="70" height="24" rx="2" fill="#fff" stroke="#1B2A41" stroke-width="3"/><path d="M120 60 H200 M270 60 H400 M400 60 V112 M400 128 V190 M120 190 H400 M120 60 V100 M120 150 V190" stroke="#1B2A41" stroke-width="3" fill="none"/><path d="M376 112 H424 M376 128 H424" stroke="#1B2A41" stroke-width="4"/><text x="235" y="38" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">R1</text><text class="sp-v" data-for="R" x="235" y="94" font-size="13" fill="#2563C9" text-anchor="middle"></text><text x="436" y="114" font-size="14" font-weight="700" fill="#1B2A41">C1</text><text class="sp-v" data-for="C" x="436" y="134" font-size="13" fill="#2563C9"></text><circle cx="400" cy="60" r="5" fill="#1B2A41"/><text x="410" y="50" font-size="13" font-weight="800" fill="#1E8C5A">out</text><text x="128" y="50" font-size="13" font-weight="800" fill="#1E8C5A">in</text><path d="M246 190 V204 M232 204 H260 M238 211 H254 M243 218 H249" stroke="#1B2A41" stroke-width="3"/></svg></template><template id="schHigh"><svg class="sp-sch" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V1, R1 and C1. Nodes in and out." data-label-ar="V1 و R1 و C1. العقدتان in و out." data-label-id="V1, R1 dan C1. Node in dan out."><rect width="560" height="230" fill="#fff"/><circle cx="120" cy="125" r="25" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="120" y="121" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">+</text><text x="120" y="140" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">−</text><text x="80" y="122" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="end">V1</text><text class="sp-v" data-for="V1" x="14" y="222" font-size="12" fill="#2563C9"></text><path d="M120 60 H212 M228 60 H400 M400 60 V100 M400 150 V190 M120 190 H400 M120 60 V100 M120 150 V190" stroke="#1B2A41" stroke-width="3" fill="none"/><path d="M212 36 V84 M228 36 V84" stroke="#1B2A41" stroke-width="4"/><rect x="388" y="100" width="24" height="50" rx="2" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="220" y="28" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">C1</text><text class="sp-v" data-for="C" x="220" y="104" font-size="13" fill="#2563C9" text-anchor="middle"></text><text x="424" y="122" font-size="14" font-weight="700" fill="#1B2A41">R1</text><text class="sp-v" data-for="R" x="424" y="142" font-size="13" fill="#2563C9"></text><circle cx="400" cy="60" r="5" fill="#1B2A41"/><text x="410" y="50" font-size="13" font-weight="800" fill="#1E8C5A">out</text><text x="128" y="50" font-size="13" font-weight="800" fill="#1E8C5A">in</text><path d="M246 190 V204 M232 204 H260 M238 211 H254 M243 218 H249" stroke="#1B2A41" stroke-width="3"/></svg></template><script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="4-ltspice-competition-format.js"></script>
+</body>
+</html>

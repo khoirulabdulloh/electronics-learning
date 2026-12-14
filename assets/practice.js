@@ -274,7 +274,7 @@
       return { v: v };
     }
     function simTran(S, R, C, an) {
-      var tau = R * C, T = an.stop, N = 6000, dt = T / N, sub = Math.max(1, Math.ceil(dt / (tau / 10))), h = dt / sub;
+      var tau = R * C, T = an.stop, N = 6000, dt = T / N, sub = Math.min(20, Math.max(1, Math.ceil(dt / (tau / 10)))), h = dt / sub;
       var vc = vinAt(S, 0), xs = [], vin = [], vout = [], t = 0;
       for (var i = 0; i <= N; i++) {
         var vi = vinAt(S, t);

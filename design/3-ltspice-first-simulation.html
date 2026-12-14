@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="LTspice 1: محاكاتك الأولى" data-title-id="LTspice 1: simulasi pertama">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>LTspice 1: your first simulation</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span></a></span>
+    <span class="crumb"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">LTspice 1: your first simulation</span><span lang="ar">LTspice 1: محاكاتك الأولى</span><span lang="id">LTspice 1: simulasi pertama</span></h1>
+<p lang="en">Draw, set, run, read the cursor, save the evidence. <mark>A small SPICE runs on this page, so every task is checked here.</mark></p>
+<p lang="ar">ارسم، اضبط، شغّل، اقرأ المؤشر، احفظ الإثبات. <mark>نسخة SPICE صغيرة تعمل في هذه الصفحة، لذا كل مهمة تُفحص هنا.</mark></p>
+<p lang="id">Gambar, atur, jalankan, baca cursor, simpan bukti. <mark>SPICE kecil berjalan di halaman ini, jadi setiap tugas dicek di sini.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" rx="14" fill="#0F1722"/><g stroke="#2B3A4E"><path d="M30 40 H320 M30 90 H320 M30 140 H320 M30 190 H320 M90 30 V190 M150 30 V190 M210 30 V190 M270 30 V190"/></g><path d="M30 180 V50 H120 V180 H210 V50 H300 V180" stroke="#7DCFFF" stroke-width="2.5" fill="none" opacity="0.8"/><path d="M30 180 C 50 90, 80 60, 120 54 C 140 120, 170 170, 210 176 C 230 90, 260 60, 300 54" stroke="#9ECE6A" stroke-width="3.5" fill="none"/><path d="M60 30 V190" stroke="#E6EDF3" stroke-width="2" stroke-dasharray="5 4"/><circle cx="60" cy="88" r="6" fill="none" stroke="#9ECE6A" stroke-width="2.5"/><g font-family="Consolas, monospace" font-size="13" font-weight="700"><text x="36" y="24" fill="#9ECE6A">V(out)</text><text x="110" y="24" fill="#7DCFFF">V(in)</text><text x="200" y="24" fill="#F5D90A">.tran 4m</text></g></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A simulation proves your calculation before you build. At WorldSkills 2024 the simulation task alone gave 15 points, and many were lost on wrong settings, not on wrong circuits.</p>
+<p class="lead" lang="ar">المحاكاة تُثبت حساباتك قبل أن تبني. في WorldSkills 2024 أعطت مهمة المحاكاة وحدها 15 نقطة، وضاع كثير منها بسبب إعدادات خاطئة، لا دوائر خاطئة.</p>
+<p class="lead" lang="id">Simulasi membuktikan hitunganmu sebelum merakit. Di WorldSkills 2024 tugas simulasi saja bernilai 15 poin, dan banyak hilang karena pengaturan salah, bukan rangkaian salah.</p>
+<div class="why-grid" lang="en"><div><b>Free and fast</b><span>Change a value and run again in one second. No parts burn.</span></div><div><b>See inside</b><span>You see every voltage over time, also where a probe cannot go.</span></div><div><b>Evidence</b><span>A screenshot of the circuit and the plot with a cursor value is the proof the judge wants.</span></div><div><b>Units trap</b><span>In SPICE, 1M means 1 milli, not 1 mega. One letter can make your answer 10⁹ times wrong.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>مجانية وسريعة</b><span>غيّر قيمة وشغّل من جديد في ثانية. لا تحترق قطع.</span></div><div><b>ترى من الداخل</b><span>ترى كل جهد عبر الزمن، حتى حيث لا يصل المجس.</span></div><div><b>إثبات</b><span>لقطة شاشة للدائرة والرسم مع قيمة المؤشر هي الدليل الذي يريده الحَكَم.</span></div><div><b>فخ الوحدات</b><span>في SPICE تعني 1M واحد ملّي، لا ميغا. حرف واحد قد يجعل جوابك خاطئاً بمليار مرة.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Gratis dan cepat</b><span>Ganti nilai dan jalankan lagi dalam sedetik. Tidak ada komponen terbakar.</span></div><div><b>Melihat ke dalam</b><span>Kamu melihat setiap tegangan terhadap waktu, juga di tempat yang tidak bisa dijangkau probe.</span></div><div><b>Bukti</b><span>Screenshot rangkaian dan grafik dengan nilai cursor adalah bukti yang diminta juri.</span></div><div><b>Jebakan satuan</b><span>Di SPICE, 1M berarti 1 mili, bukan mega. Satu huruf bisa membuat jawabanmu salah 10⁹ kali.</span></div></div>
+<p class="note" lang="en"><strong>What you need</strong>On this page: nothing. For the job sheet: LTspice, free from Analog Devices: <a class="ext" href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener">LTspice download page</a>.</p>
+<p class="note" lang="ar"><strong>ما تحتاجه</strong>في هذه الصفحة: لا شيء. لورقة العمل: برنامج LTspice المجاني من Analog Devices: <a class="ext" href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener">صفحة تنزيل LTspice</a>.</p>
+<p class="note" lang="id"><strong>Yang dibutuhkan</strong>Di halaman ini: tidak perlu apa-apa. Untuk job sheet: LTspice, gratis dari Analog Devices: <a class="ext" href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener">halaman unduh LTspice</a>.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>SPICE</strong> – a program that calculates every voltage and current of a circuit. LTspice is one free SPICE.</li><li><strong>Node</strong> – a point in the circuit with a name, like in or out. GND is node 0. Every circuit needs a GND.</li><li><strong>Directive</strong> – a command line that starts with a dot, like <code>.tran 5m</code>. It tells SPICE what to calculate.</li><li><strong>Transient (.tran)</strong> – a simulation over time. <code>.tran 5m</code> = from 0 to 5 ms.</li><li><strong>PULSE source</strong> – a source that switches between two voltages: <code>PULSE(V1 V2 Tdelay Trise Tfall Ton Tperiod)</code>.</li><li><strong>Cursor</strong> – a line on the plot that shows the exact time and value where you put it.</li><li><strong>Time constant τ</strong> – τ = R × C. After 1 τ the capacitor has 63 % of the step. After 5 τ it is full.</li></ul>
+<ul class="words" lang="ar"><li><strong>SPICE</strong> – برنامج يحسب كل جهد وتيار في الدائرة. LTspice نسخة مجانية منه.</li><li><strong>العقدة (node)</strong> – نقطة في الدائرة لها اسم، مثل in أو out. ‏GND هي العقدة 0. كل دائرة تحتاج GND.</li><li><strong>الأمر (directive)</strong> – سطر أمر يبدأ بنقطة، مثل <code>.tran 5m</code>. يخبر SPICE ماذا يحسب.</li><li><strong>التحليل العابر (.tran)</strong> – محاكاة عبر الزمن. <code>.tran 5m</code> = من 0 إلى 5 ms.</li><li><strong>مصدر PULSE</strong> – مصدر يتبدّل بين جهدين: <code>PULSE(V1 V2 Tdelay Trise Tfall Ton Tperiod)</code>.</li><li><strong>المؤشر (cursor)</strong> – خط على الرسم يُظهر الزمن والقيمة بالضبط حيث تضعه.</li><li><strong>ثابت الزمن τ</strong> – τ = R × C. بعد τ واحد يصل المكثف إلى 63 % من القفزة. بعد 5 τ يمتلئ.</li></ul>
+<ul class="words" lang="id"><li><strong>SPICE</strong> – program yang menghitung setiap tegangan dan arus rangkaian. LTspice adalah SPICE gratis.</li><li><strong>Node</strong> – titik di rangkaian yang punya nama, seperti in atau out. GND adalah node 0. Setiap rangkaian butuh GND.</li><li><strong>Directive</strong> – baris perintah yang diawali titik, seperti <code>.tran 5m</code>. Memberi tahu SPICE apa yang dihitung.</li><li><strong>Transient (.tran)</strong> – simulasi terhadap waktu. <code>.tran 5m</code> = dari 0 sampai 5 ms.</li><li><strong>Sumber PULSE</strong> – sumber yang berpindah antara dua tegangan: <code>PULSE(V1 V2 Tdelay Trise Tfall Ton Tperiod)</code>.</li><li><strong>Cursor</strong> – garis di grafik yang menunjukkan waktu dan nilai tepat di tempat kamu meletakkannya.</li><li><strong>Konstanta waktu τ</strong> – τ = R × C. Setelah 1 τ kapasitor mencapai 63 % dari lompatan. Setelah 5 τ penuh.</li></ul>
+<h3><span lang="en">SPICE letters for numbers</span><span lang="ar">حروف SPICE للأرقام</span><span lang="id">Huruf SPICE untuk angka</span></h3>
+<div class="scroll"><table class="ltr" style="min-width:360px"><thead><tr><th><span lang="en">Write</span><span lang="ar">اكتب</span><span lang="id">Tulis</span></th><th><span lang="en">Means</span><span lang="ar">تعني</span><span lang="id">Artinya</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead><tbody><tr><td>meg</td><td>× 1 000 000</td><td>1meg = 1 MΩ</td></tr><tr><td>k</td><td>× 1 000</td><td>4.7k = 4.7 kΩ</td></tr><tr><td><span lang="en">m (also M!)</span><span lang="ar">m (و M أيضاً!)</span><span lang="id">m (M juga!)</span></td><td>× 0.001</td><td>5m = 5 ms</td></tr><tr><td>u (µ)</td><td>× 0.000 001</td><td>22u = 22 µF</td></tr><tr><td>n</td><td>× 10⁻⁹</td><td>100n = 100 nF</td></tr><tr><td>p</td><td>× 10⁻¹²</td><td>33p = 33 pF</td></tr></tbody></table></div>
+<p class="note warn" lang="en"><strong>The trap</strong>SPICE does not care about capital letters. <code>1M</code> and <code>1m</code> are both 0.001. For one mega, write <code>1meg</code>.</p>
+<p class="note warn" lang="ar"><strong>الفخ</strong>لا يهتم SPICE بالأحرف الكبيرة. <code>1M</code> و <code>1m</code> كلاهما 0.001. للميغا اكتب <code>1meg</code>.</p>
+<p class="note warn" lang="id"><strong>Jebakannya</strong>SPICE tidak peduli huruf besar. <code>1M</code> dan <code>1m</code> sama-sama 0,001. Untuk satu mega, tulis <code>1meg</code>.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">This works like LTspice, but on the page: an RC circuit with a pulse source. Press ▶ Run. Then click or drag on the plot to move the cursor. Change R1 or C1 and run again.</p>
+<p class="lead" lang="ar">هذا يعمل مثل LTspice لكن في الصفحة: دائرة RC مع مصدر نبضات. اضغط ▶ Run. ثم انقر أو اسحب على الرسم لتحريك المؤشر. غيّر R1 أو C1 وشغّل من جديد.</p>
+<p class="lead" lang="id">Ini bekerja seperti LTspice, tapi di halaman: rangkaian RC dengan sumber pulsa. Tekan ▶ Run. Lalu klik atau seret di grafik untuk menggeser cursor. Ganti R1 atau C1 dan jalankan lagi.</p>
+<div class="lab"><div id="spTry"></div></div>
+<p class="note-small" lang="en">Only <code>in</code>, <code>out</code> and GND exist here. The page knows a small part of SPICE; real LTspice knows much more.</p>
+<p class="note-small" lang="ar">توجد هنا فقط <code>in</code> و <code>out</code> و GND. الصفحة تعرف جزءاً صغيراً من SPICE؛ برنامج LTspice الحقيقي يعرف أكثر بكثير.</p>
+<p class="note-small" lang="id">Di sini hanya ada <code>in</code>, <code>out</code> dan GND. Halaman ini hanya tahu sebagian kecil SPICE; LTspice asli tahu jauh lebih banyak.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">In real LTspice, the work is always the same eight steps.</p>
+<p class="lead" lang="ar">في LTspice الحقيقي، العمل دائماً نفس الخطوات الثماني.</p>
+<p class="lead" lang="id">Di LTspice asli, pekerjaannya selalu delapan langkah yang sama.</p>
+<ol class="steps" lang="en"><li><b>Draw.</b> Place parts (key F2, or R for a resistor, C for a capacitor), wires (F3) and <b>a ground (G)</b>.</li><li><b>Name the nodes.</b> Net label (F4): <code>in</code>, <code>out</code>. Then the plot shows V(out), not V(n002).</li><li><b>Values.</b> Right-click each part: 1k, 100n. Remember: meg, not M.</li><li><b>Source.</b> Right-click V1 → Advanced → PULSE, and fill the 7 numbers.</li><li><b>Command.</b> Simulate → Edit Simulation Cmd → Transient, stop time. The <code>.tran</code> line goes on the schematic.</li><li><b>Run</b> and click a wire to plot its voltage.</li><li><b>Cursor.</b> Click the trace name at the top of the plot to get a cursor. Drag it to the time you need.</li><li><b>Evidence.</b> Save the .asc file with the task's name. Take one screenshot with the circuit, the plot and the cursor window.</li></ol>
+<ol class="steps" lang="ar"><li><b>ارسم.</b> ضع القطع (مفتاح F2، أو R للمقاومة و C للمكثف)، والأسلاك (F3) و<b>أرضياً (G)</b>.</li><li><b>سمِّ العقد.</b> اسم الشبكة (F4): <code>in</code> و <code>out</code>. عندها يُظهر الرسم V(out) وليس V(n002).</li><li><b>القيم.</b> انقر بالزر الأيمن على كل قطعة: 1k و 100n. تذكّر: meg وليس M.</li><li><b>المصدر.</b> انقر بالأيمن على V1 ← Advanced ← PULSE، واملأ الأرقام السبعة.</li><li><b>الأمر.</b> Simulate ← Edit Simulation Cmd ← Transient، زمن التوقف. يوضع سطر <code>.tran</code> على المخطط.</li><li><b>شغّل</b> وانقر على سلك لرسم جهده.</li><li><b>المؤشر.</b> انقر اسم المنحنى أعلى الرسم لتحصل على مؤشر. اسحبه إلى الزمن الذي تحتاجه.</li><li><b>الإثبات.</b> احفظ ملف ‎.asc باسم المهمة. خذ لقطة شاشة فيها الدائرة والرسم ونافذة المؤشر.</li></ol>
+<ol class="steps" lang="id"><li><b>Gambar.</b> Letakkan komponen (tombol F2, atau R untuk resistor, C untuk kapasitor), kabel (F3) dan <b>ground (G)</b>.</li><li><b>Beri nama node.</b> Net label (F4): <code>in</code>, <code>out</code>. Maka grafik menunjukkan V(out), bukan V(n002).</li><li><b>Nilai.</b> Klik kanan setiap komponen: 1k, 100n. Ingat: meg, bukan M.</li><li><b>Sumber.</b> Klik kanan V1 → Advanced → PULSE, dan isi 7 angkanya.</li><li><b>Perintah.</b> Simulate → Edit Simulation Cmd → Transient, stop time. Baris <code>.tran</code> diletakkan di skema.</li><li><b>Run</b> dan klik kabel untuk menampilkan tegangannya.</li><li><b>Cursor.</b> Klik nama kurva di atas grafik untuk memunculkan cursor. Seret ke waktu yang kamu perlukan.</li><li><b>Bukti.</b> Simpan file .asc dengan nama sesuai soal. Ambil satu screenshot berisi rangkaian, grafik dan jendela cursor.</li></ol>
+<p class="note-small" lang="en">Your screen may look a little different: menu names change between LTspice versions.</p>
+<p class="note-small" lang="ar">قد تبدو شاشتك مختلفة قليلاً: أسماء القوائم تتغيّر بين إصدارات LTspice.</p>
+<p class="note-small" lang="id">Layarmu mungkin sedikit berbeda: nama menu berubah antar versi LTspice.</p>
+<h3><span lang="en">Check your plot with τ</span><span lang="ar">افحص رسمك بـ τ</span><span lang="id">Cek grafikmu dengan τ</span></h3>
+<p lang="en">R = 1 kΩ, C = 100 nF → τ = 1000 × 0.0000001 = 0.0001 s = <b>100 µs</b>. After 100 µs a 0 → 5 V step is at 5 × 0.632 = <b>3.16 V</b>. If your cursor says this, your circuit and settings are right.</p>
+<p lang="ar">R = 1 kΩ و C = 100 nF ← τ = 1000 × 0.0000001 = 0.0001 s = <b>100 µs</b>. بعد 100 µs تكون قفزة 0 ← 5 V عند 5 × 0.632 = <b>3.16 V</b>. إذا قال المؤشر هذا، فدائرتك وإعداداتك صحيحة.</p>
+<p lang="id">R = 1 kΩ, C = 100 nF → τ = 1000 × 0,0000001 = 0,0001 s = <b>100 µs</b>. Setelah 100 µs, lompatan 0 → 5 V ada di 5 × 0,632 = <b>3,16 V</b>. Kalau cursor menunjukkan ini, rangkaian dan pengaturanmu benar.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Slower or faster? (middle school)</span><span lang="ar">أبطأ أم أسرع؟ (المرحلة المتوسطة)</span><span lang="id">Lebih lambat atau cepat? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Read a PULSE line (vocational school)</span><span lang="ar">اقرأ سطر PULSE (المدرسة المهنية)</span><span lang="id">Membaca baris PULSE (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">High-pass: the other way round (university and competitions)</span><span lang="ar">مرشح تمرير عالٍ: بالعكس (الجامعة والمسابقات)</span><span lang="id">High-pass: kebalikannya (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> D3 – <span lang="en">First LTspice simulation with evidence</span><span lang="ar">أول محاكاة LTspice مع الإثبات</span><span lang="id">Simulasi LTspice pertama dengan bukti</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> simulate an RC low-pass in real LTspice and prove τ with a cursor.</p>
+<p lang="ar"><b>الهدف:</b> حاكِ مرشح RC للتمرير المنخفض في LTspice الحقيقي وأثبت τ بمؤشر.</p>
+<p lang="id"><b>Tujuan:</b> simulasikan RC low-pass di LTspice asli dan buktikan τ dengan cursor.</p>
+<p lang="en"><b>Time:</b> 30 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 30 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 30 menit.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>PC with LTspice</li><li>values from the trainer (R, C)</li></ul>
+<ul class="plain" lang="ar"><li>حاسوب فيه LTspice</li><li>قيم من المدرب (R و C)</li></ul>
+<ul class="plain" lang="id"><li>PC dengan LTspice</li><li>nilai dari pelatih (R, C)</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Calculate τ = R × C and 63 % of the step before you start.</li><li>Draw V1, R1, C1, GND. Name the nodes in and out.</li><li>V1 = PULSE(0 5 0 1u 1u Ton T) with Ton = 10 τ and T = 20 τ.</li><li>.tran for 2 periods. Run. Plot V(in) and V(out).</li><li>Put the cursor at t = τ after the rising edge. Read V(out).</li><li>Save the .asc and one screenshot with the names the trainer gives.</li></ol>
+<ol class="plain" lang="ar"><li>احسب τ = R × C و 63 % من القفزة قبل أن تبدأ.</li><li>ارسم V1 و R1 و C1 و GND. سمِّ العقدتين in و out.</li><li>V1 = PULSE(0 5 0 1u 1u Ton T) حيث Ton = 10 τ و T = 20 τ.</li><li>.tran لدورتين. شغّل. ارسم V(in) و V(out).</li><li>ضع المؤشر عند t = τ بعد الحافة الصاعدة. اقرأ V(out).</li><li>احفظ ملف ‎.asc ولقطة شاشة بالأسماء التي يعطيها المدرب.</li></ol>
+<ol class="plain" lang="id"><li>Hitung τ = R × C dan 63 % lompatan sebelum mulai.</li><li>Gambar V1, R1, C1, GND. Beri nama node in dan out.</li><li>V1 = PULSE(0 5 0 1u 1u Ton T) dengan Ton = 10 τ dan T = 20 τ.</li><li>.tran untuk 2 periode. Run. Tampilkan V(in) dan V(out).</li><li>Letakkan cursor di t = τ setelah tepi naik. Baca V(out).</li><li>Simpan .asc dan satu screenshot dengan nama dari pelatih.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>τ calculated with units</li><li>Nodes named in and out</li><li>Screenshot: circuit + plot + cursor value</li><li>Cursor value within 3 % of 63 % of the step</li><li>.asc file saved with the right name</li></ul>
+<ul class="box" lang="ar"><li>τ محسوب بالوحدات</li><li>العقدتان مسماتان in و out</li><li>لقطة: الدائرة + الرسم + قيمة المؤشر</li><li>قيمة المؤشر ضمن 3 % من 63 % من القفزة</li><li>ملف ‎.asc محفوظ بالاسم الصحيح</li></ul>
+<ul class="box" lang="id"><li>τ dihitung dengan satuan</li><li>Node diberi nama in dan out</li><li>Screenshot: rangkaian + grafik + nilai cursor</li><li>Nilai cursor dalam 3 % dari 63 % lompatan</li><li>File .asc tersimpan dengan nama benar</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Circuit</span><span lang="ar">الدائرة</span><span lang="id">Rangkaian</span></td><td><span lang="en">right parts and values, GND present, nodes named</span><span lang="ar">قطع وقيم صحيحة، GND موجود، العقد مسماة</span><span lang="id">komponen dan nilai benar, ada GND, node diberi nama</span></td><td class="sc"></td></tr><tr><td><span lang="en">Settings</span><span lang="ar">الإعدادات</span><span lang="id">Pengaturan</span></td><td><span lang="en">PULSE and .tran correct, 2 periods visible</span><span lang="ar">PULSE و ‎.tran صحيحان، دورتان ظاهرتان</span><span lang="id">PULSE dan .tran benar, 2 periode terlihat</span></td><td class="sc"></td></tr><tr><td><span lang="en">Result</span><span lang="ar">النتيجة</span><span lang="id">Hasil</span></td><td><span lang="en">cursor at τ, value within 3 %</span><span lang="ar">المؤشر عند τ، القيمة ضمن 3 %</span><span lang="id">cursor di τ, nilai dalam 3 %</span></td><td class="sc"></td></tr><tr><td><span lang="en">Evidence</span><span lang="ar">الإثبات</span><span lang="id">Bukti</span></td><td><span lang="en">screenshot readable, file names right</span><span lang="ar">اللقطة مقروءة، أسماء الملفات صحيحة</span><span lang="id">screenshot terbaca, nama file benar</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="design-3"></span></p>
+<ul class="checklist" data-key="design-3">
+<li><label><input type="checkbox"><span lang="en"><span class="q">Error "node has no DC path to ground" or the run does not start?</span><span class="fix">You forgot the GND symbol. Every circuit needs one.</span></span><span lang="ar"><span class="q">خطأ "node has no DC path to ground" أو لا تبدأ المحاكاة؟</span><span class="fix">نسيت رمز GND. كل دائرة تحتاج واحداً.</span></span><span lang="id"><span class="q">Error "node has no DC path to ground" atau simulasi tidak jalan?</span><span class="fix">Kamu lupa simbol GND. Setiap rangkaian butuh satu.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The curve is flat or a straight line?</span><span class="fix">Check the units: 100M is 100 milli, not 100 mega. Check that .tran is long enough (at least 5 τ).</span></span><span lang="ar"><span class="q">المنحنى مسطح أو خط مستقيم؟</span><span class="fix">افحص الوحدات: 100M تعني 100 ملّي لا ميغا. تأكّد أن ‎.tran طويل بما يكفي (5 τ على الأقل).</span></span><span lang="id"><span class="q">Kurvanya datar atau garis lurus?</span><span class="fix">Cek satuan: 100M artinya 100 mili, bukan mega. Cek .tran cukup panjang (minimal 5 τ).</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The plot shows V(n001)?</span><span class="fix">Put net labels in and out, then run again.</span></span><span lang="ar"><span class="q">الرسم يُظهر V(n001)؟</span><span class="fix">ضع أسماء الشبكات in و out، ثم شغّل من جديد.</span></span><span lang="id"><span class="q">Grafik menunjukkan V(n001)?</span><span class="fix">Pasang net label in dan out, lalu jalankan lagi.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Only one period visible?</span><span class="fix">Make .tran at least 2 × Tperiod.</span></span><span lang="ar"><span class="q">دورة واحدة فقط ظاهرة؟</span><span class="fix">اجعل ‎.tran على الأقل 2 × Tperiod.</span></span><span lang="id"><span class="q">Hanya satu periode terlihat?</span><span class="fix">Buat .tran minimal 2 × Tperiod.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The cursor value jumps?</span><span class="fix">Zoom in (drag a box on the plot) and move the cursor slowly. On this page use the arrow keys.</span></span><span lang="ar"><span class="q">قيمة المؤشر تقفز؟</span><span class="fix">كبّر (اسحب مربعاً على الرسم) وحرّك المؤشر ببطء. في هذه الصفحة استخدم مفاتيح الأسهم.</span></span><span lang="id"><span class="q">Nilai cursor melompat?</span><span class="fix">Perbesar (seret kotak di grafik) dan geser cursor pelan. Di halaman ini pakai tombol panah.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-draw-a-good-schematic.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Draw a schematic to the standard</span><span lang="ar">2. ارسم مخططاً حسب المعيار</span><span lang="id">2. Menggambar skema sesuai standar</span></a>
+    <a class="next" href="4-ltspice-competition-format.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. LTspice 2: competition format</span><span lang="ar">4. LTspice 2: بصيغة المسابقة</span><span lang="id">4. LTspice 2: format lomba</span></a>
+  </nav>
+  <footer><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<template id="schLow"><svg class="sp-sch" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V1, R1 and C1. Nodes in and out." data-label-ar="V1 و R1 و C1. العقدتان in و out." data-label-id="V1, R1 dan C1. Node in dan out."><rect width="560" height="230" fill="#fff"/><circle cx="120" cy="125" r="25" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="120" y="121" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">+</text><text x="120" y="140" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">−</text><text x="80" y="122" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="end">V1</text><text class="sp-v" data-for="V1" x="14" y="222" font-size="12" fill="#2563C9"></text><rect x="200" y="48" width="70" height="24" rx="2" fill="#fff" stroke="#1B2A41" stroke-width="3"/><path d="M120 60 H200 M270 60 H400 M400 60 V112 M400 128 V190 M120 190 H400 M120 60 V100 M120 150 V190" stroke="#1B2A41" stroke-width="3" fill="none"/><path d="M376 112 H424 M376 128 H424" stroke="#1B2A41" stroke-width="4"/><text x="235" y="38" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">R1</text><text class="sp-v" data-for="R" x="235" y="94" font-size="13" fill="#2563C9" text-anchor="middle"></text><text x="436" y="114" font-size="14" font-weight="700" fill="#1B2A41">C1</text><text class="sp-v" data-for="C" x="436" y="134" font-size="13" fill="#2563C9"></text><circle cx="400" cy="60" r="5" fill="#1B2A41"/><text x="410" y="50" font-size="13" font-weight="800" fill="#1E8C5A">out</text><text x="128" y="50" font-size="13" font-weight="800" fill="#1E8C5A">in</text><path d="M246 190 V204 M232 204 H260 M238 211 H254 M243 218 H249" stroke="#1B2A41" stroke-width="3"/></svg></template><template id="schHigh"><svg class="sp-sch" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V1, R1 and C1. Nodes in and out." data-label-ar="V1 و R1 و C1. العقدتان in و out." data-label-id="V1, R1 dan C1. Node in dan out."><rect width="560" height="230" fill="#fff"/><circle cx="120" cy="125" r="25" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="120" y="121" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">+</text><text x="120" y="140" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">−</text><text x="80" y="122" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="end">V1</text><text class="sp-v" data-for="V1" x="14" y="222" font-size="12" fill="#2563C9"></text><path d="M120 60 H212 M228 60 H400 M400 60 V100 M400 150 V190 M120 190 H400 M120 60 V100 M120 150 V190" stroke="#1B2A41" stroke-width="3" fill="none"/><path d="M212 36 V84 M228 36 V84" stroke="#1B2A41" stroke-width="4"/><rect x="388" y="100" width="24" height="50" rx="2" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="220" y="28" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">C1</text><text class="sp-v" data-for="C" x="220" y="104" font-size="13" fill="#2563C9" text-anchor="middle"></text><text x="424" y="122" font-size="14" font-weight="700" fill="#1B2A41">R1</text><text class="sp-v" data-for="R" x="424" y="142" font-size="13" fill="#2563C9"></text><circle cx="400" cy="60" r="5" fill="#1B2A41"/><text x="410" y="50" font-size="13" font-weight="800" fill="#1E8C5A">out</text><text x="128" y="50" font-size="13" font-weight="800" fill="#1E8C5A">in</text><path d="M246 190 V204 M232 204 H260 M238 211 H254 M243 218 H249" stroke="#1B2A41" stroke-width="3"/></svg></template><script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="3-ltspice-first-simulation.js"></script>
+</body>
+</html>

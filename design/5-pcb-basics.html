@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="أساسيات اللوحة المطبوعة PCB" data-title-id="Dasar PCB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>PCB basics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span></a></span>
+    <span class="crumb"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+      <h1><span lang="en">PCB basics</span><span lang="ar">أساسيات اللوحة المطبوعة PCB</span><span lang="id">Dasar PCB</span></h1>
+<p lang="en">Footprints, track width, clearance, vias, DRC and production files. <mark>Calculate widths and find design errors on the page; lay out a real board with the job sheet.</mark></p>
+<p lang="ar">البصمات وعرض المسارات والخلوص والثقوب الموصلة و DRC وملفات الإنتاج. <mark>احسب العروض واعثر على أخطاء التصميم في الصفحة؛ وصمّم لوحة حقيقية بورقة العمل.</mark></p>
+<p lang="id">Footprint, lebar jalur, clearance, via, DRC dan file produksi. <mark>Hitung lebar dan temukan kesalahan desain di halaman; buat layout papan sungguhan dengan job sheet.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="200" rx="12" fill="#1F6E43"/><g stroke="#D9B54A" stroke-linecap="round" fill="none"><path d="M50 60 H120 L150 90 H190" stroke-width="9"/><path d="M50 150 H110 L140 120 H190" stroke-width="4"/><path d="M250 90 H290 V160" stroke-width="4"/></g><g fill="#D9B54A"><rect x="38" y="50" width="22" height="22"/><circle cx="50" cy="150" r="11"/><circle cx="120" cy="180" r="7"/></g><circle cx="120" cy="180" r="3" fill="#0F1722"/><rect x="190" y="70" width="60" height="70" rx="4" fill="#1B2A41"/><g fill="#D9B54A"><rect x="196" y="62" width="8" height="10"/><rect x="211" y="62" width="8" height="10"/><rect x="226" y="62" width="8" height="10"/><rect x="241" y="62" width="8" height="10"/><rect x="196" y="138" width="8" height="10"/><rect x="211" y="138" width="8" height="10"/><rect x="226" y="138" width="8" height="10"/><rect x="241" y="138" width="8" height="10"/></g><g font-size="12" font-weight="700" fill="#fff"><text x="40" y="40">J1</text><text x="220" y="110" text-anchor="middle">U1</text><text x="132" y="204">TP1</text></g><rect x="240" y="168" width="80" height="34" rx="6" fill="#fff"/><text x="280" y="190" font-size="13" font-weight="800" fill="#1E8C5A" text-anchor="middle">DRC: 0</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A PCB turns your schematic into copper. At WorldSkills 2024 the PCB task gave 15 points: parts at the right place, the right track widths, a clean design rule check and correct production files.</p>
+<p class="lead" lang="ar">اللوحة المطبوعة PCB تحوّل مخططك إلى نحاس. في WorldSkills 2024 أعطت مهمة الـ PCB ‏15 نقطة: القطع في المكان الصحيح، وعرض المسارات الصحيح، وفحص قواعد نظيف، وملفات إنتاج صحيحة.</p>
+<p class="lead" lang="id">PCB mengubah skema menjadi tembaga. Di WorldSkills 2024 tugas PCB bernilai 15 poin: komponen di tempat yang benar, lebar jalur yang benar, design rule check bersih dan file produksi yang benar.</p>
+<div class="why-grid" lang="en"><div><b>Too thin = too hot</b><span>A track carries current like a wire. Too thin and it heats up or burns.</span></div><div><b>Too close = short circuit</b><span>Tracks too close together can touch after etching or soldering.</span></div><div><b>Good layout = easy to build</b><span>Parts the right way round, readable labels and test points make assembly and repair fast.</span></div><div><b>The factory reads files</b><span>Gerber and drill files are the only thing the factory sees. A wrong file is a wrong board.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>رفيع جداً = ساخن جداً</b><span>المسار يحمل التيار مثل السلك. إذا كان رفيعاً جداً يسخن أو يحترق.</span></div><div><b>قريب جداً = دائرة قصر</b><span>المسارات القريبة جداً قد تتلامس بعد الحفر أو اللحام.</span></div><div><b>تصميم جيد = بناء سهل</b><span>القطع بالاتجاه الصحيح والتسميات المقروءة ونقاط الاختبار تجعل التجميع والإصلاح سريعين.</span></div><div><b>المصنع يقرأ الملفات</b><span>ملفات Gerber والثقوب هي الشيء الوحيد الذي يراه المصنع. ملف خطأ = لوحة خطأ.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Terlalu tipis = terlalu panas</b><span>Jalur membawa arus seperti kabel. Terlalu tipis jadi panas atau terbakar.</span></div><div><b>Terlalu dekat = korsleting</b><span>Jalur yang terlalu dekat bisa bersentuhan setelah etching atau penyolderan.</span></div><div><b>Layout baik = mudah dirakit</b><span>Komponen dengan arah benar, label terbaca dan titik uji membuat perakitan dan perbaikan cepat.</span></div><div><b>Pabrik membaca file</b><span>File Gerber dan drill satu-satunya yang dilihat pabrik. File salah = papan salah.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Footprint</strong> – the copper pads and outline of one part on the PCB. It must match the real part.</li><li><strong>Pad</strong> – a copper spot where a pin is soldered.</li><li><strong>Track (trace)</strong> – a copper line that connects pads.</li><li><strong>Clearance</strong> – the gap between two pieces of copper that are not connected.</li><li><strong>Via</strong> – a small plated hole that connects the top and bottom copper.</li><li><strong>Layers</strong> – top and bottom copper, solder mask (the green paint), silkscreen (the white text).</li><li><strong>Ground pour</strong> – a big copper area connected to GND. Less noise, less etching.</li><li><strong>DRC</strong> – design rule check: the program measures every gap and width against your rules.</li><li><strong>Gerber, drill file</strong> – the production files: one file per layer and one file with all the holes.</li><li><strong>oz copper</strong> – copper thickness. 1 oz = 35 µm (1.378 mil). 1 mil = 0.0254 mm.</li></ul>
+<ul class="words" lang="ar"><li><strong>البصمة (footprint)</strong> – الوسادات النحاسية وحدود القطعة على اللوحة. يجب أن تطابق القطعة الحقيقية.</li><li><strong>الوسادة (pad)</strong> – بقعة نحاسية يُلحم عليها الطرف.</li><li><strong>المسار (track)</strong> – خط نحاسي يصل بين الوسادات.</li><li><strong>الخلوص (clearance)</strong> – الفراغ بين قطعتين نحاسيتين غير موصولتين.</li><li><strong>الثقب الموصل (via)</strong> – ثقب صغير مطلي يصل النحاس العلوي بالسفلي.</li><li><strong>الطبقات</strong> – النحاس العلوي والسفلي، قناع اللحام (الطلاء الأخضر)، الطباعة الحريرية (النص الأبيض).</li><li><strong>سكب الأرضي (pour)</strong> – مساحة نحاسية كبيرة موصولة بـ GND. ضجيج أقل وحفر أقل.</li><li><strong>DRC</strong> – فحص قواعد التصميم: البرنامج يقيس كل فراغ وعرض مقابل قواعدك.</li><li><strong>Gerber وملف الثقوب</strong> – ملفات الإنتاج: ملف لكل طبقة وملف فيه كل الثقوب.</li><li><strong>أونصة النحاس (oz)</strong> – سماكة النحاس. 1 oz = 35 µm ‏(1.378 mil). ‏1 mil = 0.0254 mm.</li></ul>
+<ul class="words" lang="id"><li><strong>Footprint</strong> – pad tembaga dan garis luar satu komponen di PCB. Harus cocok dengan komponen asli.</li><li><strong>Pad</strong> – bidang tembaga tempat kaki disolder.</li><li><strong>Jalur (track)</strong> – garis tembaga yang menghubungkan pad.</li><li><strong>Clearance</strong> – jarak antara dua tembaga yang tidak tersambung.</li><li><strong>Via</strong> – lubang kecil berlapis yang menghubungkan tembaga atas dan bawah.</li><li><strong>Layer</strong> – tembaga atas dan bawah, solder mask (cat hijau), silkscreen (teks putih).</li><li><strong>Ground pour</strong> – area tembaga besar yang tersambung ke GND. Noise lebih kecil, etching lebih sedikit.</li><li><strong>DRC</strong> – design rule check: program mengukur setiap jarak dan lebar terhadap aturanmu.</li><li><strong>Gerber, file drill</strong> – file produksi: satu file per layer dan satu file berisi semua lubang.</li><li><strong>oz tembaga</strong> – tebal tembaga. 1 oz = 35 µm (1,378 mil). 1 mil = 0,0254 mm.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">How wide must a track be? Move the sliders. The page uses the IPC-2221 formula for outer layers.</p>
+<p class="lead" lang="ar">ما العرض اللازم للمسار؟ حرّك المنزلقات. الصفحة تستخدم معادلة IPC-2221 للطبقات الخارجية.</p>
+<p class="lead" lang="id">Seberapa lebar jalur harus dibuat? Geser slider. Halaman ini memakai rumus IPC-2221 untuk layer luar.</p>
+<div class="lab"><div id="twTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Lay out a board in this order: <b>outline, fixed parts, chips, small parts, power, signals, GND, check, files</b>.</p>
+<p class="lead" lang="ar">صمّم اللوحة بهذا الترتيب: <b>الحدود، القطع الثابتة، الشرائح، القطع الصغيرة، التغذية، الإشارات، الأرضي، الفحص، الملفات</b>.</p>
+<p class="lead" lang="id">Buat layout dengan urutan ini: <b>outline, komponen tetap, chip, komponen kecil, daya, sinyal, GND, cek, file</b>.</p>
+<ol class="steps" lang="en"><li>Draw the board outline and holes at the sizes the task gives.</li><li>Place connectors, switches and LEDs where the task says (often by coordinates).</li><li>Place chips, then their decoupling capacitors as close to the supply pins as possible.</li><li>Route power first, wide. Then signals, short. Use 45° corners, never acute angles.</li><li>Add a GND pour and test points with labels.</li><li>Run DRC until 0 errors. Check that no ratsnest line (unrouted connection) is left.</li><li>Silkscreen: designators readable, not on pads. Then export Gerber and drill files.</li></ol>
+<ol class="steps" lang="ar"><li>ارسم حدود اللوحة والثقوب بالمقاسات التي تعطيها المهمة.</li><li>ضع الموصلات والمفاتيح والـ LED حيث تقول المهمة (غالباً بالإحداثيات).</li><li>ضع الشرائح، ثم مكثفات الفصل أقرب ما يمكن إلى أطراف التغذية.</li><li>مدّ مسارات التغذية أولاً وعريضة. ثم الإشارات قصيرة. استخدم زوايا 45° ولا زوايا حادة أبداً.</li><li>أضف سكب الأرضي ونقاط اختبار بتسميات.</li><li>شغّل DRC حتى 0 أخطاء. تأكّد أنه لم يبقَ خط ratsnest (توصيل غير ممدود).</li><li>الطباعة الحريرية: المُعرِّفات مقروءة وليست على الوسادات. ثم صدّر ملفات Gerber والثقوب.</li></ol>
+<ol class="steps" lang="id"><li>Gambar outline papan dan lubang sesuai ukuran di soal.</li><li>Letakkan konektor, saklar dan LED di tempat yang diminta soal (sering dengan koordinat).</li><li>Letakkan chip, lalu kapasitor decoupling sedekat mungkin ke kaki catu.</li><li>Rute daya dulu, lebar. Lalu sinyal, pendek. Pakai sudut 45°, jangan sudut lancip.</li><li>Tambahkan ground pour dan titik uji berlabel.</li><li>Jalankan DRC sampai 0 error. Pastikan tidak ada garis ratsnest (sambungan belum dirute).</li><li>Silkscreen: designator terbaca, tidak di atas pad. Lalu ekspor Gerber dan file drill.</li></ol>
+<h3><span lang="en">Track width (IPC-2221)</span><span lang="ar">عرض المسار (IPC-2221)</span><span lang="id">Lebar jalur (IPC-2221)</span></h3>
+<pre class="want">I = k × ΔT^0.44 × A^0.725        k = 0.048 (outer layer), 0.024 (inner layer)
+A = cross-section in mil²        width = A ÷ thickness (1 oz = 1.378 mil)</pre>
+<div class="scroll"><table class="ltr" style="min-width:320px"><thead><tr><th><span lang="en">Footprint</span><span lang="ar">البصمة</span><span lang="id">Footprint</span></th><th><span lang="en">Pin pitch</span><span lang="ar">المسافة بين الأطراف</span><span lang="id">Jarak kaki</span></th></tr></thead><tbody><tr><td>DIP (through hole)</td><td>2.54 mm</td></tr><tr><td>SOIC</td><td>1.27 mm</td></tr><tr><td>TO-220</td><td>2.54 mm</td></tr><tr><td>0805 (2.0 × 1.25 mm)</td><td><span lang="en">2 pads</span><span lang="ar">وسادتان</span><span lang="id">2 pad</span></td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>The task wins</strong>IPC-2221 is a general guide. The newer IPC-2152 gives other widths. In a competition, the widths and gaps written in the task always win. <span class="std">trainer: check the current editions</span></p>
+<p class="note" lang="ar"><strong>المهمة تفوز</strong>IPC-2221 دليل عام. ‏IPC-2152 الأحدث يعطي عروضاً أخرى. في المسابقة، العروض والفراغات المكتوبة في المهمة تفوز دائماً. <span class="std">المدرب: تحقّق من الإصدارات الحالية</span></p>
+<p class="note" lang="id"><strong>Soal yang menang</strong>IPC-2221 panduan umum. IPC-2152 yang lebih baru memberi lebar lain. Di lomba, lebar dan jarak yang tertulis di soal selalu menang. <span class="std">pelatih: cek edisi terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which layer is it? (middle school)</span><span lang="ar">أي طبقة هذه؟ (المرحلة المتوسطة)</span><span lang="id">Layer yang mana? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">An inner layer needs more width (vocational school)</span><span lang="ar">الطبقة الداخلية تحتاج عرضاً أكبر (المدرسة المهنية)</span><span lang="id">Layer dalam butuh lebih lebar (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Check a DRC report against the task (university and competitions)</span><span lang="ar">افحص تقرير DRC مقابل المهمة (الجامعة والمسابقات)</span><span lang="id">Cek laporan DRC terhadap soal (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> D5 – <span lang="en">Lay out board FB-1</span><span lang="ar">صمّم اللوحة FB-1</span><span lang="id">Layout papan FB-1</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> make a single-sided or two-sided PCB for board FB-1 (9 V in, 78L05, divider, LED) with the rules below, in the PCB program the task uses.</p>
+<p lang="ar"><b>الهدف:</b> اصنع لوحة PCB بوجه واحد أو وجهين للوحة FB-1 (دخل 9 V، و 78L05، والمقسم، والـ LED) بالقواعد أدناه، في برنامج الـ PCB الذي تستخدمه المهمة.</p>
+<p lang="id"><b>Tujuan:</b> buat PCB satu atau dua sisi untuk papan FB-1 (input 9 V, 78L05, pembagi, LED) dengan aturan di bawah, di program PCB yang dipakai soal.</p>
+<p lang="en"><b>Time:</b> 90 minutes. Rules: board 50 × 40 mm, signal tracks 0.3 mm, power tracks 0.8 mm, clearance 0.3 mm, J1 on the left edge, test points TP1–TP5 labelled.</p>
+<p lang="ar"><b>الوقت:</b> 90 دقيقة. القواعد: اللوحة 50 × 40 mm، مسارات الإشارة 0.3 mm، مسارات التغذية 0.8 mm، الخلوص 0.3 mm، J1 على الحافة اليسرى، نقاط الاختبار TP1–TP5 مسماة.</p>
+<p lang="id"><b>Waktu:</b> 90 menit. Aturan: papan 50 × 40 mm, jalur sinyal 0,3 mm, jalur daya 0,8 mm, clearance 0,3 mm, J1 di tepi kiri, titik uji TP1–TP5 berlabel.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>PC with the PCB program</li><li>the FB-1 schematic (module 1)</li></ul>
+<ul class="plain" lang="ar"><li>حاسوب فيه برنامج الـ PCB</li><li>مخطط FB-1 (الوحدة 1)</li></ul>
+<ul class="plain" lang="id"><li>PC dengan program PCB</li><li>skema FB-1 (modul 1)</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Draw the schematic, check footprints for every part (78L05 = TO-92, R = 0805 or THT).</li><li>Set the DRC rules: widths and clearance from the task.</li><li>Outline, J1, then U1 and C1 close together, then the rest.</li><li>Route power 0.8 mm, signals 0.3 mm, 45° corners. GND pour.</li><li>DRC 0 errors, no unrouted connections.</li><li>Export Gerber + drill. Open them in a Gerber viewer to check.</li></ol>
+<ol class="plain" lang="ar"><li>ارسم المخطط، وافحص بصمة كل قطعة (78L05 = TO-92، و R = 0805 أو THT).</li><li>اضبط قواعد DRC: العروض والخلوص من المهمة.</li><li>الحدود، ثم J1، ثم U1 و C1 متقاربين، ثم الباقي.</li><li>مدّ التغذية 0.8 mm والإشارات 0.3 mm، زوايا 45°. سكب الأرضي.</li><li>DRC بلا أخطاء، لا توصيلات غير ممدودة.</li><li>صدّر Gerber + الثقوب. افتحها في عارض Gerber للتحقق.</li></ol>
+<ol class="plain" lang="id"><li>Gambar skema, cek footprint setiap komponen (78L05 = TO-92, R = 0805 atau THT).</li><li>Atur aturan DRC: lebar dan clearance dari soal.</li><li>Outline, J1, lalu U1 dan C1 berdekatan, lalu sisanya.</li><li>Rute daya 0,8 mm, sinyal 0,3 mm, sudut 45°. Ground pour.</li><li>DRC 0 error, tidak ada sambungan belum dirute.</li><li>Ekspor Gerber + drill. Buka di Gerber viewer untuk cek.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Screenshot of the DRC report: 0 errors</li><li>Screenshot of the layout and the 3D view</li><li>Gerber + drill files, named as asked</li><li>Test points TP1–TP5 labelled on the silkscreen</li></ul>
+<ul class="box" lang="ar"><li>لقطة لتقرير DRC: 0 أخطاء</li><li>لقطة للتصميم والعرض ثلاثي الأبعاد</li><li>ملفات Gerber + الثقوب بالأسماء المطلوبة</li><li>نقاط الاختبار TP1–TP5 مسماة على الطباعة</li></ul>
+<ul class="box" lang="id"><li>Screenshot laporan DRC: 0 error</li><li>Screenshot layout dan tampilan 3D</li><li>File Gerber + drill, nama sesuai permintaan</li><li>Titik uji TP1–TP5 berlabel di silkscreen</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Placement</span><span lang="ar">الوضع</span><span lang="id">Penempatan</span></td><td><span lang="en">J1 on the edge, C1 next to U1, nothing outside the outline</span><span lang="ar">J1 على الحافة، C1 بجانب U1، لا شيء خارج الحدود</span><span lang="id">J1 di tepi, C1 di samping U1, tidak ada yang di luar outline</span></td><td class="sc"></td></tr><tr><td><span lang="en">Routing</span><span lang="ar">التمديد</span><span lang="id">Routing</span></td><td><span lang="en">widths as asked, 45° corners, short tracks</span><span lang="ar">العروض كما طُلب، زوايا 45°، مسارات قصيرة</span><span lang="id">lebar sesuai, sudut 45°, jalur pendek</span></td><td class="sc"></td></tr><tr><td><span lang="en">Rules</span><span lang="ar">القواعد</span><span lang="id">Aturan</span></td><td><span lang="en">DRC 0 errors, nothing unrouted</span><span lang="ar">DRC بلا أخطاء، لا شيء غير ممدود</span><span lang="id">DRC 0 error, tidak ada yang belum dirute</span></td><td class="sc"></td></tr><tr><td><span lang="en">Production files</span><span lang="ar">ملفات الإنتاج</span><span lang="id">File produksi</span></td><td><span lang="en">Gerber and drill complete and readable in a viewer</span><span lang="ar">Gerber والثقوب كاملة ومقروءة في العارض</span><span lang="id">Gerber dan drill lengkap dan terbaca di viewer</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Widths: IPC-2221 as a general guide; the task's numbers win. Trainer: check the current editions.</p>
+<p class="js-std" lang="ar">العروض: IPC-2221 كدليل عام؛ أرقام المهمة تفوز. المدرب: تحقّق من الإصدارات الحالية.</p>
+<p class="js-std" lang="id">Lebar: IPC-2221 sebagai panduan umum; angka soal yang menang. Pelatih: cek edisi terbaru.</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="design-5"></span></p>
+<ul class="checklist" data-key="design-5">
+<li><label><input type="checkbox"><span lang="en"><span class="q">DRC shows hundreds of errors?</span><span class="fix">Check the rules first: maybe the clearance is set bigger than your pads allow. Then fix the errors one area at a time.</span></span><span lang="ar"><span class="q">DRC يُظهر مئات الأخطاء؟</span><span class="fix">افحص القواعد أولاً: ربما الخلوص أكبر مما تسمح به وساداتك. ثم أصلح الأخطاء منطقة بعد منطقة.</span></span><span lang="id"><span class="q">DRC menunjukkan ratusan error?</span><span class="fix">Cek aturannya dulu: mungkin clearance lebih besar dari yang dimungkinkan pad. Lalu perbaiki error per area.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The part does not fit the footprint?</span><span class="fix">Measure the real part or read the datasheet drawing. Compare pitch and hole size.</span></span><span lang="ar"><span class="q">القطعة لا تناسب البصمة؟</span><span class="fix">قِس القطعة الحقيقية أو اقرأ رسم الـ datasheet. قارن المسافة وحجم الثقب.</span></span><span lang="id"><span class="q">Komponen tidak cocok footprint?</span><span class="fix">Ukur komponen asli atau baca gambar datasheet. Bandingkan pitch dan ukuran lubang.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">A thin dashed line stays on the board?</span><span class="fix">That is a ratsnest line: an unrouted connection. Route it or the board will not work.</span></span><span lang="ar"><span class="q">خط متقطع رفيع يبقى على اللوحة؟</span><span class="fix">هذا خط ratsnest: توصيل غير ممدود. مدّه وإلا لن تعمل اللوحة.</span></span><span lang="id"><span class="q">Garis putus-putus tipis masih ada di papan?</span><span class="fix">Itu garis ratsnest: sambungan belum dirute. Rute atau papan tidak akan bekerja.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The GND pour does not connect?</span><span class="fix">Pour it again (rebuild) after the last change, and check its net is GND.</span></span><span lang="ar"><span class="q">سكب الأرضي لا يتصل؟</span><span class="fix">أعد السكب (rebuild) بعد آخر تغيير، وتأكّد أن شبكته GND.</span></span><span lang="id"><span class="q">Ground pour tidak tersambung?</span><span class="fix">Pour ulang (rebuild) setelah perubahan terakhir, dan cek net-nya GND.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Silkscreen text is on a pad?</span><span class="fix">Move it. The factory may cut it away, and solder cannot wet a pad with paint on it.</span></span><span lang="ar"><span class="q">نص الطباعة على وسادة؟</span><span class="fix">حرّكه. المصنع قد يقصّه، واللحام لا يبلّل وسادة عليها طلاء.</span></span><span lang="id"><span class="q">Teks silkscreen di atas pad?</span><span class="fix">Pindahkan. Pabrik bisa memotongnya, dan solder tidak bisa membasahi pad yang ada catnya.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-ltspice-competition-format.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. LTspice 2: competition format</span><span lang="ar">4. LTspice 2: بصيغة المسابقة</span><span lang="id">4. LTspice 2: format lomba</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to &rarr;</span><span lang="ar">عودة إلى &larr;</span><span lang="id">Kembali ke &rarr;</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+  </nav>
+  <footer><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="5-pcb-basics.js"></script>
+</body>
+</html>
