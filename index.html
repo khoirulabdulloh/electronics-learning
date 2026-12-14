@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="تعلّم الإلكترونيات" data-title-id="Belajar Elektronika" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<meta name="description" content="Hands-on electronics lessons for beginners: basic electronics, Arduino, embedded patterns and ARM.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="assets/icon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="Hands-on electronics lessons for beginners: basic electronics, Arduino, embedded patterns and ARM." name="description"/>
 <title>Electronics Learning</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="assets/style.css" rel="stylesheet"/>
 <style>
   .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 18px 0 8px; }
   .track { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px; box-shadow: 6px 6px 0 var(--marker); }
@@ -25,108 +26,203 @@
   .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; margin: 6px 0 0; }
   .path span { background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 14px; }
 </style>
+<script src="assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero">
-    <div>
-      <span class="part-num">Electronics Learning</span>
-      <h1>Learn electronics by building</h1>
-      <p>Short, hands-on lessons with pictures, animations you can click, and step-by-step projects. Every project also works in the free <mark>Tinkercad</mark> simulator.</p>
-      <div class="path" aria-label="Suggested order"><span>1 Basics</span>→<span>2 Instruments</span>→<span>3 Arduino</span>→<span>4 Embedded patterns</span>→<span>5 ARM</span></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="24" width="300" height="172" rx="12" fill="#1E5E3A"/>
-        <g stroke="#D9B54A" stroke-width="3" fill="none"><path d="M40 60 H120 V100 H180"/><path d="M40 160 H100 V130 H200 V80 H290"/><path d="M220 160 H290"/></g>
-        <rect x="170" y="88" width="56" height="44" rx="4" fill="#1B2A41"/>
-        <g fill="#B8C2CF"><rect x="176" y="80" width="4" height="8"/><rect x="188" y="80" width="4" height="8"/><rect x="200" y="80" width="4" height="8"/><rect x="212" y="80" width="4" height="8"/><rect x="176" y="132" width="4" height="8"/><rect x="188" y="132" width="4" height="8"/><rect x="200" y="132" width="4" height="8"/><rect x="212" y="132" width="4" height="8"/></g>
-        <rect x="70" y="52" width="36" height="16" rx="4" fill="#C79A5A"/>
-        <rect x="80" y="52" width="4" height="16" fill="#C62F2F"/><rect x="90" y="52" width="4" height="16" fill="#1B2A41"/>
-        <circle cx="260" cy="60" r="14" fill="#E2412E"/><circle cx="260" cy="60" r="24" fill="#E2412E" opacity="0.2"/>
-        <rect x="246" y="146" width="28" height="28" rx="4" fill="#B8C2CF"/><circle cx="260" cy="160" r="8" fill="#1B2A41"/>
-        <rect x="56" y="140" width="28" height="40" rx="6" fill="#2563C9"/>
-      </svg>
-    </div>
-  </header>
-
-  <section class="part">
-    <span class="part-num">Courses</span>
-    <h2>Choose a course</h2>
-    <p class="lead">New here? Start with <b>Basic electronics</b> and <b>Instruments</b>. Then build real boards with <b>Circuit design</b>, <b>Assembly</b> and <b>Fault finding</b>, and program them in <b>Arduino</b>.</p>
-    <div class="tracks">
-      <a class="track" href="basics/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#E6EFFC"/><path d="M40 60 H90" stroke="#1B2A41" stroke-width="4"/><rect x="90" y="48" width="60" height="24" rx="3" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><path d="M150 60 H200 V30 H40 V60" stroke="#1B2A41" stroke-width="4" fill="none"/><text x="212" y="70" font-size="24" font-weight="800" fill="#2563C9">V</text><text x="240" y="70" font-size="24" font-weight="800" fill="#D9621E">I</text><text x="258" y="70" font-size="24" font-weight="800" fill="#7A4BC2">Ω</text></svg>
-        <span class="step">Course 1 · English · العربية · Indonesia</span>
-        <h3>Basic electronics</h3>
-        <p>Ohm's law and Kirchhoff, resistors and capacitors, diodes and transistor switches, op-amps, the 555 timer and logic gates, with checked tasks.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <a class="track" href="instruments/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#FDEEE3"/><rect x="20" y="16" width="150" height="88" rx="8" fill="#0B1220"/><path d="M20 80 H44 V40 H84 V80 H124 V40 H164 V80 H170" stroke="#F5D90A" stroke-width="3" fill="none"/><rect x="200" y="14" width="74" height="96" rx="10" fill="#E8A317"/><rect x="207" y="21" width="60" height="82" rx="6" fill="#2B3442"/><rect x="213" y="27" width="48" height="20" rx="3" fill="#B9C9A7"/><text x="257" y="42" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#11161D" text-anchor="end">4.98</text><circle cx="237" cy="72" r="13" fill="#11161D" stroke="#9AA7B8" stroke-width="2"/></svg>
-        <span class="step">Course 2 · English · العربية · Indonesia</span>
-        <h3>Instruments and measurement evidence</h3>
-        <p>Power supply, multimeter, oscilloscope and function generator on the page, with checked tasks. Measure safely and save evidence that a judge accepts.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <a class="track" href="design/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#E3F4EB"/><rect x="18" y="16" width="130" height="88" rx="8" fill="#fff" stroke="#1B2A41" stroke-width="2"/><path d="M30 60 H58 M88 60 H110 V44 M110 76 V92 H30" stroke="#1B2A41" stroke-width="3" fill="none"/><rect x="58" y="52" width="30" height="16" fill="#fff" stroke="#1B2A41" stroke-width="3"/><path d="M100 44 H120 M100 76 H120" stroke="#1B2A41" stroke-width="4"/><rect x="164" y="16" width="118" height="88" rx="8" fill="#1F6E43"/><path d="M180 40 H230 L250 60 H270 M180 84 H260" stroke="#D9B54A" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="180" cy="40" r="7" fill="#D9B54A"/><circle cx="180" cy="84" r="7" fill="#D9B54A"/></svg>
-        <span class="step">Course 3 · English · العربية · Indonesia</span>
-        <h3>Circuit design</h3>
-        <p>Read and draw schematics to the standard, simulate in LTspice, and lay out a PCB. A small SPICE runs on the page.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <a class="track" href="assembly/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#FFF4DB"/><rect x="20" y="78" width="260" height="22" fill="#1F6E43"/><rect x="104" y="74" width="60" height="4" fill="#C87533"/><path d="M104 76 Q 128 75 131 48 L137 48 Q 140 75 164 76 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"/><rect x="131" y="30" width="6" height="70" fill="#9AA7B8"/><path d="M40 16 L118 66" stroke="#5B6573" stroke-width="12" stroke-linecap="round"/><path d="M260 20 Q 220 30 170 62" stroke="#C8CDD3" stroke-width="4" fill="none"/><text x="230" y="64" font-size="16" font-weight="800" fill="#1E8C5A">IPC ✓</text></svg>
-        <span class="step">Course 4 · English · العربية · Indonesia</span>
-        <h3>Assembly</h3>
-        <p>IPC standards, through-hole soldering, cleaning, and testing a new board safely. Printable job sheets.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <a class="track" href="faults/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#FBE6E6"/><rect x="20" y="16" width="170" height="88" rx="10" fill="#1F6E43"/><rect x="50" y="40" width="34" height="26" rx="3" fill="#1B2A41"/><rect x="104" y="70" width="44" height="14" rx="6" fill="#D8C39A"/><circle cx="160" cy="40" r="10" fill="#F2B8B8"/><g fill="#F5D90A"><circle cx="40" cy="90" r="5"/><circle cx="96" cy="30" r="5"/><circle cx="174" cy="90" r="5"/></g><rect x="206" y="16" width="76" height="88" rx="10" fill="#1B2A41"/><rect x="214" y="26" width="60" height="26" rx="4" fill="#C9D7C2"/><text x="244" y="45" font-family="Consolas, monospace" font-size="14" font-weight="800" fill="#1B2A41" text-anchor="middle">0.00</text><path d="M226 72 L174 90" stroke="#C62F2F" stroke-width="4" stroke-linecap="round"/></svg>
-        <span class="step">Course 5 · English · العربية · Indonesia</span>
-        <h3>Fault finding and repair</h3>
-        <p>Expected values, finding faults step by step, recording evidence, repair to IPC-7711/7721, and modifications.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <a class="track" href="arduino/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#E0F3F4"/><rect x="30" y="20" width="130" height="84" rx="8" fill="#00878F"/><rect x="22" y="36" width="22" height="20" fill="#B8C2CF"/><rect x="70" y="26" width="80" height="8" fill="#1B2A41"/><rect x="80" y="64" width="54" height="16" fill="#1B2A41"/><rect x="180" y="20" width="96" height="84" rx="6" fill="#17212F"/><g font-family="Consolas, monospace" font-size="11" fill="#9ECE6A"><text x="188" y="44">Hello!</text><text x="188" y="62">LED ON</text><text x="188" y="80">LED OFF</text></g></svg>
-        <span class="step">Course 6</span>
-        <h3>Arduino</h3>
-        <p>Program a microcontroller: lights, buttons, sensors, sound, motors and displays. Works with a kit or in Tinkercad.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <a class="track" href="embedded/index.html">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#F0EAFA"/><rect x="20" y="18" width="160" height="84" rx="8" fill="#17212F"/><g font-family="Consolas, monospace" font-size="11" font-weight="700"><text x="30" y="42" fill="#FF9E64">reg |= (1&lt;&lt;3);</text><text x="30" y="62" fill="#7DCFFF">Wire.write(0x00);</text><text x="30" y="82" fill="#E0AF68">0x59 -&gt; 59</text></g><rect x="200" y="30" width="44" height="34" rx="4" fill="#5B3A8C"/><text x="222" y="52" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">0x20</text><rect x="250" y="66" width="44" height="34" rx="4" fill="#1E4F9A"/><text x="272" y="88" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">0x68</text><path d="M180 50 H200 M180 82 H250" stroke="#2563C9" stroke-width="3"/></svg>
-        <span class="step">Course 7 · English · العربية · Indonesia</span>
-        <h3>Embedded patterns</h3>
-        <p>After Arduino: bits and registers, I2C without a library, state machines, code that never waits, and the same patterns on STM32. For school, vocational school and competitions.</p>
-        <span class="go">Open course →</span>
-      </a>
-      <div class="track soon">
-        <svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="#F0F2F5"/><rect x="110" y="24" width="80" height="72" rx="6" fill="#4A5A72"/><g fill="#9AA7B8"><rect x="118" y="14" width="5" height="10"/><rect x="132" y="14" width="5" height="10"/><rect x="146" y="14" width="5" height="10"/><rect x="160" y="14" width="5" height="10"/><rect x="174" y="14" width="5" height="10"/><rect x="118" y="96" width="5" height="10"/><rect x="132" y="96" width="5" height="10"/><rect x="146" y="96" width="5" height="10"/><rect x="160" y="96" width="5" height="10"/><rect x="174" y="96" width="5" height="10"/></g><text x="150" y="66" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">ARM</text></svg>
-        <span class="step">Course 8</span>
-        <h3>ARM microcontrollers</h3>
-        <p>The next step after Arduino: faster 32-bit chips used in real products.</p>
-        <span class="go">Coming soon</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="part">
-    <span class="part-num">How it works</span>
-    <h2>In every lesson</h2>
-    <ul class="words">
-      <li><strong>One part per screen</strong> – press Next when you are ready</li>
-      <li><strong>Word bank</strong> – new words, explained once</li>
-      <li><strong>Try it</strong> – animations you can click</li>
-      <li><strong>Tinkercad steps</strong> – if you have no kit</li>
-      <li><strong>If it does not work</strong> – a checklist</li>
-      <li><strong>Practice</strong> – questions with hidden answers</li>
-    </ul>
-  </section>
-  <footer>Electronics Learning · Free to use for non-commercial teaching under <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+<div class="topbar"><span class="crumb" lang="en">Electronics Learning</span><span class="crumb" lang="ar">تعلّم الإلكترونيات</span><span class="crumb" lang="id">Belajar Elektronika</span></div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Electronics Learning</span>
+<span class="part-num" lang="ar">تعلّم الإلكترونيات</span>
+<span class="part-num" lang="id">Belajar Elektronika</span>
+<h1 lang="en">Learn electronics by building</h1>
+<h1 lang="ar">تعلّم الإلكترونيات بالبناء</h1>
+<h1 lang="id">Belajar elektronika dengan membangun</h1>
+<p lang="en">Short, hands-on lessons with pictures, animations you can click, and step-by-step projects. Every project also works in the free <mark>Tinkercad</mark> simulator.</p>
+<p lang="ar">دروس قصيرة عملية بصور ورسوم متحركة تنقر عليها ومشاريع خطوة بخطوة. كل مشروع يعمل أيضاً في محاكي <mark>Tinkercad</mark> المجاني.</p>
+<p lang="id">Pelajaran singkat dan praktis dengan gambar, animasi yang bisa diklik, dan proyek langkah demi langkah. Setiap proyek juga bisa dijalankan di simulator <mark>Tinkercad</mark> yang gratis.</p>
+<div aria-label="Suggested order" class="path" data-label-ar="الترتيب المقترح" data-label-id="Urutan yang disarankan" lang="en"><span>1 Basics</span>→<span>2 Instruments</span>→<span>3 Arduino</span>→<span>4 Embedded patterns</span>→<span>5 ARM</span></div>
+<div aria-label="Suggested order" class="path" data-label-ar="الترتيب المقترح" data-label-id="Urutan yang disarankan" lang="ar"><span>1 الأساسيات</span>←<span>2 الأجهزة</span>←<span>3 Arduino</span>←<span>4 أنماط التضمين</span>←<span>5 ARM</span></div>
+<div aria-label="Suggested order" class="path" data-label-ar="الترتيب المقترح" data-label-id="Urutan yang disarankan" lang="id"><span>1 Dasar</span>→<span>2 Instrumen</span>→<span>3 Arduino</span>→<span>4 Pola embedded</span>→<span>5 ARM</span></div>
 </div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#1E5E3A" height="172" rx="12" width="300" x="20" y="24"></rect>
+<g fill="none" stroke="#D9B54A" stroke-width="3"><path d="M40 60 H120 V100 H180"></path><path d="M40 160 H100 V130 H200 V80 H290"></path><path d="M220 160 H290"></path></g>
+<rect fill="#1B2A41" height="44" rx="4" width="56" x="170" y="88"></rect>
+<g fill="#B8C2CF"><rect height="8" width="4" x="176" y="80"></rect><rect height="8" width="4" x="188" y="80"></rect><rect height="8" width="4" x="200" y="80"></rect><rect height="8" width="4" x="212" y="80"></rect><rect height="8" width="4" x="176" y="132"></rect><rect height="8" width="4" x="188" y="132"></rect><rect height="8" width="4" x="200" y="132"></rect><rect height="8" width="4" x="212" y="132"></rect></g>
+<rect fill="#C79A5A" height="16" rx="4" width="36" x="70" y="52"></rect>
+<rect fill="#C62F2F" height="16" width="4" x="80" y="52"></rect><rect fill="#1B2A41" height="16" width="4" x="90" y="52"></rect>
+<circle cx="260" cy="60" fill="#E2412E" r="14"></circle><circle cx="260" cy="60" fill="#E2412E" opacity="0.2" r="24"></circle>
+<rect fill="#B8C2CF" height="28" rx="4" width="28" x="246" y="146"></rect><circle cx="260" cy="160" fill="#1B2A41" r="8"></circle>
+<rect fill="#2563C9" height="40" rx="6" width="28" x="56" y="140"></rect>
+</svg>
+</div>
+</header>
+<section class="part">
+<span class="part-num" lang="en">Courses</span>
+<span class="part-num" lang="ar">الدورات</span>
+<span class="part-num" lang="id">Kursus</span>
+<h2 lang="en">Choose a course</h2>
+<h2 lang="ar">اختر دورة</h2>
+<h2 lang="id">Pilih kursus</h2>
+<p class="lead" lang="en">New here? Start with <b>Basic electronics</b> and <b>Instruments</b>. Then build real boards with <b>Circuit design</b>, <b>Assembly</b> and <b>Fault finding</b>, and program them in <b>Arduino</b>.</p>
+<p class="lead" lang="ar">جديد هنا؟ ابدأ بـ <b>الإلكترونيات الأساسية</b> و<b>الأجهزة</b>. ثم ابنِ لوحات حقيقية مع <b>تصميم الدارات</b> و<b>التجميع</b> و<b>إيجاد الأعطال</b>، وبرمجها في <b>Arduino</b>.</p>
+<p class="lead" lang="id">Baru di sini? Mulailah dengan <b>Elektronika dasar</b> dan <b>Instrumen</b>. Lalu bangun papan sungguhan dengan <b>Desain rangkaian</b>, <b>Perakitan</b>, dan <b>Pencarian kerusakan</b>, dan programlah dengan <b>Arduino</b>.</p>
+<div class="tracks">
+<a class="track" href="basics/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#E6EFFC" height="120" width="300"></rect><path d="M40 60 H90" stroke="#1B2A41" stroke-width="4"></path><rect fill="#F0EAFA" height="24" rx="3" stroke="#7A4BC2" stroke-width="4" width="60" x="90" y="48"></rect><path d="M150 60 H200 V30 H40 V60" fill="none" stroke="#1B2A41" stroke-width="4"></path><text fill="#2563C9" font-size="24" font-weight="800" x="212" y="70">V</text><text fill="#D9621E" font-size="24" font-weight="800" x="240" y="70">I</text><text fill="#7A4BC2" font-size="24" font-weight="800" x="258" y="70">Ω</text></svg>
+<span class="step" lang="en">Course 1</span>
+<span class="step" lang="ar">الدورة 1</span>
+<span class="step" lang="id">Kursus 1</span>
+<h3 lang="en">Basic electronics</h3>
+<h3 lang="ar">الإلكترونيات الأساسية</h3>
+<h3 lang="id">Elektronika dasar</h3>
+<p lang="en">Ohm's law and Kirchhoff, resistors and capacitors, diodes and transistor switches, op-amps, the 555 timer and logic gates, with checked tasks.</p>
+<p lang="ar">قانون أوم وكيرشوف، والمقاومات والمكثفات، والثنائيات ومفاتيح الترانزستور، ومكبرات العمليات، ومؤقت 555 والبوابات المنطقية، مع مهام مصحَّحة تلقائياً.</p>
+<p lang="id">Hukum Ohm dan Kirchhoff, resistor dan kapasitor, dioda dan saklar transistor, op-amp, timer 555 dan gerbang logika, dengan tugas yang diperiksa otomatis.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<a class="track" href="instruments/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FDEEE3" height="120" width="300"></rect><rect fill="#0B1220" height="88" rx="8" width="150" x="20" y="16"></rect><path d="M20 80 H44 V40 H84 V80 H124 V40 H164 V80 H170" fill="none" stroke="#F5D90A" stroke-width="3"></path><rect fill="#E8A317" height="96" rx="10" width="74" x="200" y="14"></rect><rect fill="#2B3442" height="82" rx="6" width="60" x="207" y="21"></rect><rect fill="#B9C9A7" height="20" rx="3" width="48" x="213" y="27"></rect><text fill="#11161D" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="end" x="257" y="42">4.98</text><circle cx="237" cy="72" fill="#11161D" r="13" stroke="#9AA7B8" stroke-width="2"></circle></svg>
+<span class="step" lang="en">Course 2</span>
+<span class="step" lang="ar">الدورة 2</span>
+<span class="step" lang="id">Kursus 2</span>
+<h3 lang="en">Instruments and measurement evidence</h3>
+<h3 lang="ar">الأجهزة وأدلة القياس</h3>
+<h3 lang="id">Instrumen dan bukti pengukuran</h3>
+<p lang="en">Power supply, multimeter, oscilloscope and function generator on the page, with checked tasks. Measure safely and save evidence that a judge accepts.</p>
+<p lang="ar">مصدر الطاقة والمقياس المتعدد وراسم الذبذبات ومولّد الإشارات في الصفحة، مع مهام مصحَّحة تلقائياً. قِس بأمان واحفظ أدلة يقبلها الحكم.</p>
+<p lang="id">Catu daya, multimeter, osiloskop, dan generator fungsi di halaman, dengan tugas yang diperiksa otomatis. Ukur dengan aman dan simpan bukti yang diterima juri.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<a class="track" href="design/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#E3F4EB" height="120" width="300"></rect><rect fill="#fff" height="88" rx="8" stroke="#1B2A41" stroke-width="2" width="130" x="18" y="16"></rect><path d="M30 60 H58 M88 60 H110 V44 M110 76 V92 H30" fill="none" stroke="#1B2A41" stroke-width="3"></path><rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="3" width="30" x="58" y="52"></rect><path d="M100 44 H120 M100 76 H120" stroke="#1B2A41" stroke-width="4"></path><rect fill="#1F6E43" height="88" rx="8" width="118" x="164" y="16"></rect><path d="M180 40 H230 L250 60 H270 M180 84 H260" fill="none" stroke="#D9B54A" stroke-linecap="round" stroke-width="5"></path><circle cx="180" cy="40" fill="#D9B54A" r="7"></circle><circle cx="180" cy="84" fill="#D9B54A" r="7"></circle></svg>
+<span class="step" lang="en">Course 3</span>
+<span class="step" lang="ar">الدورة 3</span>
+<span class="step" lang="id">Kursus 3</span>
+<h3 lang="en">Circuit design</h3>
+<h3 lang="ar">تصميم الدارات</h3>
+<h3 lang="id">Desain rangkaian</h3>
+<p lang="en">Read and draw schematics to the standard, simulate in LTspice, and lay out a PCB. A small SPICE runs on the page.</p>
+<p lang="ar">اقرأ المخططات وارسمها وفق المعيار، وحاكِ في LTspice، وصمّم لوحة PCB. يعمل SPICE صغير في الصفحة.</p>
+<p lang="id">Baca dan gambar skema sesuai standar, simulasikan di LTspice, dan rancang PCB. SPICE kecil berjalan di halaman.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<a class="track" href="assembly/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FFF4DB" height="120" width="300"></rect><rect fill="#1F6E43" height="22" width="260" x="20" y="78"></rect><rect fill="#C87533" height="4" width="60" x="104" y="74"></rect><path d="M104 76 Q 128 75 131 48 L137 48 Q 140 75 164 76 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"></path><rect fill="#9AA7B8" height="70" width="6" x="131" y="30"></rect><path d="M40 16 L118 66" stroke="#5B6573" stroke-linecap="round" stroke-width="12"></path><path d="M260 20 Q 220 30 170 62" fill="none" stroke="#C8CDD3" stroke-width="4"></path><text fill="#1E8C5A" font-size="16" font-weight="800" x="230" y="64">IPC ✓</text></svg>
+<span class="step" lang="en">Course 4</span>
+<span class="step" lang="ar">الدورة 4</span>
+<span class="step" lang="id">Kursus 4</span>
+<h3 lang="en">Assembly</h3>
+<h3 lang="ar">التجميع</h3>
+<h3 lang="id">Perakitan</h3>
+<p lang="en">IPC standards, through-hole soldering, cleaning, and testing a new board safely. Printable job sheets.</p>
+<p lang="ar">معايير IPC، واللحام عبر الثقوب، والتنظيف، واختبار لوحة جديدة بأمان. أوراق عمل قابلة للطباعة.</p>
+<p lang="id">Standar IPC, solder through-hole, pembersihan, dan menguji papan baru dengan aman. Lembar kerja yang bisa dicetak.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<a class="track" href="faults/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FBE6E6" height="120" width="300"></rect><rect fill="#1F6E43" height="88" rx="10" width="170" x="20" y="16"></rect><rect fill="#1B2A41" height="26" rx="3" width="34" x="50" y="40"></rect><rect fill="#D8C39A" height="14" rx="6" width="44" x="104" y="70"></rect><circle cx="160" cy="40" fill="#F2B8B8" r="10"></circle><g fill="#F5D90A"><circle cx="40" cy="90" r="5"></circle><circle cx="96" cy="30" r="5"></circle><circle cx="174" cy="90" r="5"></circle></g><rect fill="#1B2A41" height="88" rx="10" width="76" x="206" y="16"></rect><rect fill="#C9D7C2" height="26" rx="4" width="60" x="214" y="26"></rect><text fill="#1B2A41" font-family="Consolas, monospace" font-size="14" font-weight="800" text-anchor="middle" x="244" y="45">0.00</text><path d="M226 72 L174 90" stroke="#C62F2F" stroke-linecap="round" stroke-width="4"></path></svg>
+<span class="step" lang="en">Course 5</span>
+<span class="step" lang="ar">الدورة 5</span>
+<span class="step" lang="id">Kursus 5</span>
+<h3 lang="en">Fault finding and repair</h3>
+<h3 lang="ar">إيجاد الأعطال والإصلاح</h3>
+<h3 lang="id">Mencari kerusakan dan memperbaiki</h3>
+<p lang="en">Expected values, finding faults step by step, recording evidence, repair to IPC-7711/7721, and modifications.</p>
+<p lang="ar">القيم المتوقعة، وإيجاد الأعطال خطوة بخطوة، وتسجيل الأدلة، والإصلاح وفق IPC-7711/7721، والتعديلات.</p>
+<p lang="id">Nilai yang diharapkan, mencari kerusakan langkah demi langkah, mencatat bukti, perbaikan sesuai IPC-7711/7721, dan modifikasi.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<a class="track" href="arduino/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#E0F3F4" height="120" width="300"></rect><rect fill="#00878F" height="84" rx="8" width="130" x="30" y="20"></rect><rect fill="#B8C2CF" height="20" width="22" x="22" y="36"></rect><rect fill="#1B2A41" height="8" width="80" x="70" y="26"></rect><rect fill="#1B2A41" height="16" width="54" x="80" y="64"></rect><rect fill="#17212F" height="84" rx="6" width="96" x="180" y="20"></rect><g fill="#9ECE6A" font-family="Consolas, monospace" font-size="11"><text x="188" y="44">Hello!</text><text x="188" y="62">LED ON</text><text x="188" y="80">LED OFF</text></g></svg>
+<span class="step" lang="en">Course 6</span>
+<span class="step" lang="ar">الدورة 6</span>
+<span class="step" lang="id">Kursus 6</span>
+<h3>Arduino</h3>
+<p lang="en">Program a microcontroller: lights, buttons, sensors, sound, motors and displays. Works with a kit or in Tinkercad.</p>
+<p lang="ar">برمج متحكماً دقيقاً: أضواء وأزرار وحساسات وصوت ومحركات وشاشات. يعمل مع طقم أو في Tinkercad.</p>
+<p lang="id">Programlah mikrokontroler: lampu, tombol, sensor, suara, motor, dan layar. Bisa dengan kit atau di Tinkercad.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<a class="track" href="embedded/index.html">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#F0EAFA" height="120" width="300"></rect><rect fill="#17212F" height="84" rx="8" width="160" x="20" y="18"></rect><g font-family="Consolas, monospace" font-size="11" font-weight="700"><text fill="#FF9E64" x="30" y="42">reg |= (1&lt;&lt;3);</text><text fill="#7DCFFF" x="30" y="62">Wire.write(0x00);</text><text fill="#E0AF68" x="30" y="82">0x59 -&gt; 59</text></g><rect fill="#5B3A8C" height="34" rx="4" width="44" x="200" y="30"></rect><text fill="#fff" font-size="10" font-weight="800" text-anchor="middle" x="222" y="52">0x20</text><rect fill="#1E4F9A" height="34" rx="4" width="44" x="250" y="66"></rect><text fill="#fff" font-size="10" font-weight="800" text-anchor="middle" x="272" y="88">0x68</text><path d="M180 50 H200 M180 82 H250" stroke="#2563C9" stroke-width="3"></path></svg>
+<span class="step" lang="en">Course 7</span>
+<span class="step" lang="ar">الدورة 7</span>
+<span class="step" lang="id">Kursus 7</span>
+<h3 lang="en">Embedded patterns</h3>
+<h3 lang="ar">أنماط التضمين</h3>
+<h3 lang="id">Pola embedded</h3>
+<p lang="en">After Arduino: bits and registers, I2C without a library, state machines, code that never waits, and the same patterns on STM32. For school, vocational school and competitions.</p>
+<p lang="ar">بعد Arduino: البتات والسجلات، وI2C بلا مكتبة، وآلات الحالة، وشيفرة لا تنتظر أبداً، والأنماط نفسها على STM32. للمدرسة والمدرسة المهنية والمسابقات.</p>
+<p lang="id">Setelah Arduino: bit dan register, I2C tanpa pustaka, mesin status, kode yang tidak pernah menunggu, dan pola yang sama di STM32. Untuk sekolah, SMK, dan kompetisi.</p>
+<span class="go" lang="en">Open course →</span>
+<span class="go" lang="ar">افتح الدورة ←</span>
+<span class="go" lang="id">Buka kursus →</span>
+</a>
+<div class="track soon">
+<svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#F0F2F5" height="120" width="300"></rect><rect fill="#4A5A72" height="72" rx="6" width="80" x="110" y="24"></rect><g fill="#9AA7B8"><rect height="10" width="5" x="118" y="14"></rect><rect height="10" width="5" x="132" y="14"></rect><rect height="10" width="5" x="146" y="14"></rect><rect height="10" width="5" x="160" y="14"></rect><rect height="10" width="5" x="174" y="14"></rect><rect height="10" width="5" x="118" y="96"></rect><rect height="10" width="5" x="132" y="96"></rect><rect height="10" width="5" x="146" y="96"></rect><rect height="10" width="5" x="160" y="96"></rect><rect height="10" width="5" x="174" y="96"></rect></g><text fill="#fff" font-size="18" font-weight="800" text-anchor="middle" x="150" y="66">ARM</text></svg>
+<span class="step" lang="en">Course 8</span>
+<span class="step" lang="ar">الدورة 8</span>
+<span class="step" lang="id">Kursus 8</span>
+<h3 lang="en">ARM microcontrollers</h3>
+<h3 lang="ar">متحكمات ARM الدقيقة</h3>
+<h3 lang="id">Mikrokontroler ARM</h3>
+<p lang="en">The next step after Arduino: faster 32-bit chips used in real products.</p>
+<p lang="ar">الخطوة التالية بعد Arduino: شرائح 32 بت أسرع تُستخدم في المنتجات الحقيقية.</p>
+<p lang="id">Langkah berikutnya setelah Arduino: chip 32-bit yang lebih cepat dan dipakai di produk nyata.</p>
+<span class="go" lang="en">Coming soon</span>
+<span class="go" lang="ar">قريباً</span>
+<span class="go" lang="id">Segera hadir</span>
+</div>
+</div>
+</section>
+<section class="part">
+<span class="part-num" lang="en">How it works</span>
+<span class="part-num" lang="ar">كيف تعمل</span>
+<span class="part-num" lang="id">Cara kerjanya</span>
+<h2 lang="en">In every lesson</h2>
+<h2 lang="ar">في كل درس</h2>
+<h2 lang="id">Di setiap pelajaran</h2>
+<ul class="words">
+<li lang="en"><strong>One part per screen</strong> – press Next when you are ready</li>
+<li lang="ar"><strong>جزء واحد في كل شاشة</strong> – اضغط التالي عندما تكون جاهزاً</li>
+<li lang="id"><strong>Satu bagian per layar</strong> – tekan Berikutnya saat kamu siap</li>
+<li lang="en"><strong>Word bank</strong> – new words, explained once</li>
+<li lang="ar"><strong>بنك الكلمات</strong> – كلمات جديدة تُشرح مرة واحدة</li>
+<li lang="id"><strong>Bank kata</strong> – kata baru yang dijelaskan sekali</li>
+<li lang="en"><strong>Try it</strong> – animations you can click</li>
+<li lang="ar"><strong>جرّبها</strong> – رسوم متحركة تنقر عليها</li>
+<li lang="id"><strong>Coba</strong> – animasi yang bisa diklik</li>
+<li lang="en"><strong>Tinkercad steps</strong> – if you have no kit</li>
+<li lang="ar"><strong>خطوات Tinkercad</strong> – إن لم يكن لديك طقم</li>
+<li lang="id"><strong>Langkah Tinkercad</strong> – jika kamu tidak punya kit</li>
+<li lang="en"><strong>If it does not work</strong> – a checklist</li>
+<li lang="ar"><strong>إذا لم يعمل</strong> – قائمة فحص</li>
+<li lang="id"><strong>Jika tidak berhasil</strong> – daftar periksa</li>
+<li lang="en"><strong>Practice</strong> – questions with hidden answers</li>
+<li lang="ar"><strong>تدريب</strong> – أسئلة بإجابات مخفية</li>
+<li lang="id"><strong>Latihan</strong> – pertanyaan dengan jawaban tersembunyi</li>
+</ul>
+</section>
+<footer lang="en">Electronics Learning · Free to use for non-commercial teaching under <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0</a></footer>
+<footer lang="ar">تعلّم الإلكترونيات · مجاني للتدريس غير التجاري بموجب <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0</a></footer>
+<footer lang="id">Belajar Elektronika · Gratis untuk pengajaran nonkomersial di bawah <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="noopener" target="_blank">CC BY-NC 4.0</a></footer>
+</div>
+<script>if (window.I18N) window.I18N.apply();</script>
 </body>
 </html>
