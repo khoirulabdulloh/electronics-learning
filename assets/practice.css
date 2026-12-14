@@ -1,0 +1,89 @@
+/* Hands-on courses (Circuit design, Assembly, Fault finding): picture tasks, order lists, mini simulator,
+   printable job sheets. Loaded after style.css. */
+
+/* ---------- mark the spots on a picture ---------- */
+.spot { margin: 10px 0; }
+.spot svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; direction: ltr; }
+.spot .rg { cursor: pointer; }
+.spot .rg .ring { fill: transparent; stroke: transparent; stroke-width: 3; }
+.spot .rg:hover .ring, .spot .rg:focus .ring { stroke: var(--volt); fill: rgba(37, 99, 201, 0.06); }
+.spot .rg.on .ring { stroke: var(--red); fill: rgba(198, 47, 47, 0.12); stroke-width: 4; }
+.spot .rg:focus { outline: none; }
+.spot .rg .mk { display: none; }
+.spot .rg.on .mk { display: inline; }
+.spot-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; font-weight: 600; }
+.spot-bar .spot-n { color: var(--ink-soft); }
+
+/* ---------- put steps in order ---------- */
+.order { list-style: none; padding: 0; margin: 10px 0; counter-reset: o; }
+.order li { counter-increment: o; display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+.order li::before { content: counter(o); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.order li .txt { flex: 1 1 auto; min-width: 0; }
+.order li .mv { flex: none; display: flex; gap: 4px; }
+.order li .mv button { font: inherit; font-weight: 700; width: 36px; height: 34px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; cursor: pointer; }
+.order li .mv button:disabled { opacity: 0.3; cursor: default; }
+.order li.moved { background: #FFFBE0; }
+
+/* ---------- mini circuit simulator ---------- */
+.spice { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 12px; margin: 10px 0; }
+.spice .sp-sch { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; direction: ltr; }
+.spice .sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 12px; margin: 10px 0; }
+.spice label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 0.92rem; }
+.spice input, .spice textarea { font-family: Consolas, "Courier New", monospace; font-size: 0.98rem; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; min-width: 0; direction: ltr; text-align: left; }
+.spice textarea { min-height: 64px; resize: vertical; }
+.spice .sp-plot { display: block; width: 100%; height: auto; background: #0F1722; border-radius: 10px; margin-top: 10px; touch-action: none; cursor: crosshair; direction: ltr; }
+.spice .sp-read { font-family: Consolas, "Courier New", monospace; font-size: 0.95rem; margin: 6px 0 0; direction: ltr; text-align: left; overflow-wrap: anywhere; }
+.spice .sp-log { font-family: Consolas, "Courier New", monospace; font-size: 0.9rem; background: #F7F8FA; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0 0; white-space: pre-wrap; direction: ltr; text-align: left; overflow-wrap: anywhere; }
+.spice .sp-log.bad { border-color: var(--red); color: var(--red); }
+.spice .sp-keys { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+
+/* ---------- fault board ---------- */
+.fb-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.fb-log { font-family: Consolas, "Courier New", monospace; font-size: 0.9rem; background: #F7F8FA; border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; direction: ltr; text-align: left; max-height: 160px; overflow: auto; }
+
+/* ---------- job sheet (screen + print) ---------- */
+.jobsheet { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 16px 18px; margin: 16px 0; }
+.jobsheet h3 { margin: 0 0 4px; }
+.jobsheet .js-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; margin: 10px 0; }
+.jobsheet .js-meta span { border-bottom: 1.5px solid var(--ink-soft); padding: 2px 0 6px; font-size: 0.92rem; color: var(--ink-soft); }
+.jobsheet h4 { margin: 14px 0 4px; font-size: 1.02rem; }
+.jobsheet ul.box { list-style: none; padding: 0; margin: 4px 0; }
+.jobsheet ul.box li { padding: 3px 0 3px 30px; position: relative; }
+.jobsheet ul.box li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 3px; }
+[dir="rtl"] .jobsheet ul.box li { padding: 3px 30px 3px 0; }
+[dir="rtl"] .jobsheet ul.box li::before { left: auto; right: 4px; }
+.jobsheet table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.jobsheet th, .jobsheet td { border: 1px solid var(--ink-soft); padding: 5px 7px; vertical-align: top; text-align: start; }
+.jobsheet td.sc { width: 64px; }
+.jobsheet .js-sign { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+.jobsheet .js-sign span { border-top: 1.5px solid var(--ink); padding-top: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+.jobsheet .js-std { font-size: 0.86rem; color: var(--ink-soft); margin-top: 10px; }
+.print-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+#print-root { display: none; }
+@media print {
+  body.printing > *:not(#print-root) { display: none !important; }
+  body.printing #print-root { display: block; }
+  body.printing { background: #fff !important; }
+  #print-root .jobsheet { border: 0; padding: 0; margin: 0; }
+  #print-root .print-row { display: none; }
+  #print-root .scroll { overflow: visible; }
+  #print-root table { min-width: 0 !important; }
+}
+
+/* ---------- small helpers ---------- */
+.std { display: inline-block; font-size: 0.78rem; font-weight: 700; border: 1.5px solid var(--amp); color: var(--amp); border-radius: 999px; padding: 0 8px; vertical-align: middle; }
+.pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.pic-grid figure { margin: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px; text-align: center; }
+.pic-grid svg { display: block; width: 100%; height: auto; direction: ltr; }
+.pic-grid figcaption { font-weight: 700; font-size: 0.92rem; margin-top: 4px; }
+.sym-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 10px 0; }
+.sym-grid figure { margin: 0; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 6px 8px; text-align: center; }
+.sym-grid svg { display: block; width: 100%; height: auto; direction: ltr; }
+.sym-grid figcaption { font-size: 0.9rem; line-height: 1.3; }
+.sym-grid figcaption b { display: block; }
+.fb1 .tp circle { fill: #FFE45C; stroke: #1B2A41; stroke-width: 2; }
+.fb1 .tp circle.hit { fill: transparent; stroke: none; }
+.fb-lookmsg { font-weight: 600; }
+.explore.wide { grid-template-columns: 1fr; }
+.taskbox .ans { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.taskbox .ans select, .taskbox .ans input { max-width: 100%; min-width: 0; box-sizing: border-box; }

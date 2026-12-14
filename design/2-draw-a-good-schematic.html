@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="ارسم مخططاً حسب المعيار" data-title-id="Menggambar skema sesuai standar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Draw a schematic to the standard</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span></a></span>
+    <span class="crumb"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Draw a schematic to the standard</span><span lang="ar">ارسم مخططاً حسب المعيار</span><span lang="id">Menggambar skema sesuai standar</span></h1>
+<p lang="en">Ten layout rules make a schematic that a judge, a PCB program and a repair person can all read. <mark>Find the mistakes in a bad drawing, checked on the page.</mark></p>
+<p lang="ar">عشر قواعد ترتيب تصنع مخططاً يقرأه الحَكَم وبرنامج الـ PCB وفنّي الإصلاح. <mark>اعثر على الأخطاء في رسم سيئ، والفحص في الصفحة.</mark></p>
+<p lang="id">Sepuluh aturan tata letak membuat skema yang bisa dibaca juri, program PCB dan teknisi. <mark>Temukan kesalahan di gambar yang buruk, dicek di halaman.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" rx="14" fill="#fff"/><g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M30 120 H80 M130 120 H178 M210 50 H300 M210 50 V80 M210 112 V140 M210 172 V196 M196 196 H224 M201 203 H219 M206 210 H214 M260 50 V20 M248 20 H272"/></g><rect x="80" y="108" width="50" height="24" fill="#fff" stroke="#1B2A41" stroke-width="3"/><circle cx="210" cy="50" r="5" fill="#1B2A41"/><path d="M194 80 H226 L210 108 Z" fill="#E2412E" stroke="#1B2A41" stroke-width="2.5"/><path d="M194 110 H226" stroke="#1B2A41" stroke-width="3"/><g stroke="#C62F2F" stroke-width="2" fill="#C62F2F"><path d="M230 84 L242 74"/><path d="M242 74 l-7 1 l4 5 z"/><path d="M232 96 L244 86"/><path d="M244 86 l-7 1 l4 5 z"/></g><circle cx="200" cy="156" r="20" fill="#fff" stroke="#1B2A41" stroke-width="2.5"/><path d="M178 120 H190 M190 144 V168 M190 150 L210 140 M190 162 L210 172" stroke="#1B2A41" stroke-width="3" fill="none"/><g font-size="12" font-weight="700" fill="#1B2A41"><text x="105" y="100" text-anchor="middle">R1 1 kΩ</text><text x="260" y="14" text-anchor="middle">+5V</text><text x="150" y="160" text-anchor="end">Q1</text></g><rect x="230" y="150" width="96" height="56" fill="#F5F9FD" stroke="#1B2A41" stroke-width="2"/><g font-size="10" fill="#1B2A41"><text x="236" y="166" font-weight="800">LED switch</text><text x="236" y="182">Rev A</text><text x="236" y="198">2026-12-14</text></g><circle cx="300" cy="104" r="26" fill="#1E8C5A"/><path d="M287 104 l9 9 l16 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A schematic is for other people: the judge, your team, you in one year. If they cannot read it, it is wrong, even when the circuit works.</p>
+<p class="lead" lang="ar">المخطط للآخرين: الحَكَم، فريقك، أنت بعد سنة. إذا لم يستطيعوا قراءته فهو خطأ، حتى لو عملت الدائرة.</p>
+<p class="lead" lang="id">Skema itu untuk orang lain: juri, timmu, dirimu setahun lagi. Kalau mereka tidak bisa membacanya, skemanya salah, walau rangkaiannya jalan.</p>
+<div class="why-grid" lang="en"><div><b>Points for drawing</b><span>Competition tasks check designators, values, net labels and a clean ERC.</span></div><div><b>The PCB comes from it</b><span>The PCB program copies every connection from the schematic. A wrong dot becomes a wrong track.</span></div><div><b>Faster repair</b><span>A clear drawing shows the signal path. Fault finding is half as long.</span></div><div><b>Same rules everywhere</b><span>IEC 60617 symbols and the same layout rules are used in industry and at WorldSkills.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>نقاط على الرسم</b><span>مهام المسابقة تفحص المُعرِّفات والقيم وأسماء الشبكات و ERC نظيفاً.</span></div><div><b>اللوحة تأتي منه</b><span>برنامج الـ PCB ينسخ كل توصيلة من المخطط. نقطة خاطئة تصبح مساراً خاطئاً.</span></div><div><b>إصلاح أسرع</b><span>الرسم الواضح يُظهر مسار الإشارة. البحث عن العطل يأخذ نصف الوقت.</span></div><div><b>القواعد نفسها في كل مكان</b><span>رموز IEC 60617 وقواعد الترتيب نفسها تُستخدم في الصناعة وفي WorldSkills.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Poin untuk gambar</b><span>Soal lomba mengecek designator, nilai, net label dan ERC yang bersih.</span></div><div><b>PCB berasal dari sini</b><span>Program PCB menyalin setiap sambungan dari skema. Titik yang salah jadi jalur yang salah.</span></div><div><b>Perbaikan lebih cepat</b><span>Gambar yang jelas menunjukkan jalur sinyal. Mencari kerusakan jadi setengah waktunya.</span></div><div><b>Aturan sama di mana-mana</b><span>Simbol IEC 60617 dan aturan tata letak yang sama dipakai di industri dan WorldSkills.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Layout rule</strong> – an agreement about where things go on the page, like "GND at the bottom".</li><li><strong>Annotate</strong> – give every part its designator (R1, R2, …). CAD programs do it with one click.</li><li><strong>Power symbol</strong> – a small symbol like +5V or GND. All power symbols with the same name are connected.</li><li><strong>ERC</strong> – electrical rules check: the program looks for open pins, missing power and wires that do not touch.</li><li><strong>Dangling wire</strong> – a wire end that touches nothing. It looks connected but it is not.</li><li><strong>Title block</strong> – the box in the corner: title, revision, date, author, sheet number.</li><li><strong>Revision</strong> – the version letter or number of a drawing: A, B, C… It changes every time the circuit changes.</li></ul>
+<ul class="words" lang="ar"><li><strong>قاعدة الترتيب</strong> – اتفاق على مكان الأشياء في الصفحة، مثل "GND في الأسفل".</li><li><strong>الترقيم (annotate)</strong> – إعطاء كل قطعة مُعرِّفها (R1 و R2 …). برامج CAD تفعله بنقرة.</li><li><strong>رمز التغذية</strong> – رمز صغير مثل ‎+5V أو GND. كل رموز التغذية بالاسم نفسه موصولة.</li><li><strong>ERC</strong> – فحص القواعد الكهربائية: البرنامج يبحث عن أطراف مفتوحة وتغذية ناقصة وأسلاك لا تتلامس.</li><li><strong>سلك متدلٍّ</strong> – طرف سلك لا يلمس شيئاً. يبدو موصولاً لكنه ليس كذلك.</li><li><strong>جدول العنوان</strong> – المربع في الزاوية: العنوان، المراجعة، التاريخ، المؤلف، رقم الورقة.</li><li><strong>المراجعة (revision)</strong> – حرف أو رقم إصدار الرسم: A و B و C… يتغيّر كلما تغيّرت الدائرة.</li></ul>
+<ul class="words" lang="id"><li><strong>Aturan tata letak</strong> – kesepakatan letak sesuatu di halaman, seperti "GND di bawah".</li><li><strong>Annotate</strong> – memberi setiap komponen designator-nya (R1, R2, …). Program CAD melakukannya sekali klik.</li><li><strong>Simbol daya</strong> – simbol kecil seperti +5V atau GND. Semua simbol daya bernama sama tersambung.</li><li><strong>ERC</strong> – electrical rules check: program mencari kaki terbuka, daya yang hilang dan kabel yang tidak menyentuh.</li><li><strong>Kabel menggantung</strong> – ujung kabel yang tidak menyentuh apa pun. Terlihat tersambung tapi tidak.</li><li><strong>Title block</strong> – kotak di pojok: judul, revisi, tanggal, pembuat, nomor lembar.</li><li><strong>Revisi</strong> – huruf atau nomor versi gambar: A, B, C… Berubah setiap kali rangkaian berubah.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">A good schematic of a small LED switch. Click each orange area to read the rule behind it.</p>
+<p class="lead" lang="ar">مخطط جيد لمفتاح LED صغير. انقر على كل منطقة لتقرأ القاعدة وراءها.</p>
+<p class="lead" lang="id">Skema yang baik untuk saklar LED kecil. Klik setiap area untuk membaca aturan di baliknya.</p>
+<div class="lab"><div id="exTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Ten rules. Check them before you save or print.</p>
+<p class="lead" lang="ar">عشر قواعد. افحصها قبل الحفظ أو الطباعة.</p>
+<p class="lead" lang="id">Sepuluh aturan. Cek sebelum menyimpan atau mencetak.</p>
+<ol class="steps" lang="en"><li>Signal flows <b>left to right</b>: inputs on the left, outputs on the right.</li><li><b>Higher voltage at the top</b>, GND at the bottom. GND symbols point down.</li><li>Joins are <b>T-junctions with a dot</b>. No 4-way junctions.</li><li>Every wire end touches a pin or another wire. <b>No gaps, no dangling ends.</b></li><li>Wires never go <b>through a symbol</b> or through text.</li><li>Every part has a <b>unique designator</b> and a <b>value</b>.</li><li>Use <b>net labels and power symbols</b> instead of long wires across the page.</li><li>Chips show <b>pin numbers</b>. Decoupling capacitors are drawn next to their chip.</li><li>Text is readable: horizontal, not on top of lines.</li><li>The <b>title block</b> is filled: title, revision, date, author.</li></ol>
+<ol class="steps" lang="ar"><li>الإشارة تسير <b>من اليسار إلى اليمين</b>: المداخل يساراً والمخارج يميناً.</li><li><b>الجهد الأعلى في الأعلى</b> و GND في الأسفل. رموز GND تشير للأسفل.</li><li>الوصلات <b>على شكل T مع نقطة</b>. لا وصلات رباعية.</li><li>كل طرف سلك يلمس طرفاً أو سلكاً آخر. <b>لا فجوات ولا أطراف متدلية.</b></li><li>الأسلاك لا تمر أبداً <b>عبر رمز</b> أو عبر نص.</li><li>لكل قطعة <b>مُعرِّف فريد</b> و<b>قيمة</b>.</li><li>استخدم <b>أسماء الشبكات ورموز التغذية</b> بدل الأسلاك الطويلة عبر الصفحة.</li><li>الشرائح تُظهر <b>أرقام الأطراف</b>. مكثفات الفصل تُرسم بجانب شريحتها.</li><li>النص مقروء: أفقي، وليس فوق الخطوط.</li><li><b>جدول العنوان</b> مملوء: العنوان، المراجعة، التاريخ، المؤلف.</li></ol>
+<ol class="steps" lang="id"><li>Sinyal mengalir <b>kiri ke kanan</b>: input di kiri, output di kanan.</li><li><b>Tegangan lebih tinggi di atas</b>, GND di bawah. Simbol GND menghadap ke bawah.</li><li>Sambungan berupa <b>pertigaan dengan titik</b>. Tidak ada perempatan.</li><li>Setiap ujung kabel menyentuh kaki atau kabel lain. <b>Tidak ada celah, tidak ada ujung menggantung.</b></li><li>Kabel tidak pernah lewat <b>menembus simbol</b> atau teks.</li><li>Setiap komponen punya <b>designator unik</b> dan <b>nilai</b>.</li><li>Pakai <b>net label dan simbol daya</b> daripada kabel panjang melintasi halaman.</li><li>Chip menunjukkan <b>nomor kaki</b>. Kapasitor decoupling digambar di samping chip-nya.</li><li>Teks mudah dibaca: horizontal, tidak menimpa garis.</li><li><b>Title block</b> terisi: judul, revisi, tanggal, pembuat.</li></ol>
+<p class="note" lang="en"><strong>Standards</strong>Symbols: IEC 60617. Documents in electrotechnology: IEC 61082-1. Designators: IEEE 315 / ASME Y14.44. The task of the year always wins: if it asks for ANSI symbols or its own title block, do that. <span class="std">trainer: check the current editions</span></p>
+<p class="note" lang="ar"><strong>المعايير</strong>الرموز: IEC 60617. وثائق الهندسة الكهربائية: IEC 61082-1. المُعرِّفات: IEEE 315 / ASME Y14.44. مهمة السنة تفوز دائماً: إذا طلبت رموز ANSI أو جدول عنوان خاصاً، افعل ذلك. <span class="std">المدرب: تحقّق من الإصدارات الحالية</span></p>
+<p class="note" lang="id"><strong>Standar</strong>Simbol: IEC 60617. Dokumen elektroteknik: IEC 61082-1. Designator: IEEE 315 / ASME Y14.44. Soal tahun berjalan selalu menang: kalau minta simbol ANSI atau title block sendiri, ikuti itu. <span class="std">pelatih: cek edisi terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which fix is right? (middle school)</span><span lang="ar">أي إصلاح صحيح؟ (المرحلة المتوسطة)</span><span lang="id">Perbaikan mana yang benar? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Read ERC messages (vocational school)</span><span lang="ar">اقرأ رسائل ERC (المدرسة المهنية)</span><span lang="id">Membaca pesan ERC (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Revisions and change notes (university and competitions)</span><span lang="ar">المراجعات وملاحظات التغيير (الجامعة والمسابقات)</span><span lang="id">Revisi dan catatan perubahan (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> D2 – <span lang="en">Redraw a hand sketch in a CAD program</span><span lang="ar">أعد رسم مسودة يدوية في برنامج CAD</span><span lang="id">Gambar ulang sketsa tangan di program CAD</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> your trainer gives a messy hand sketch. Draw it again in the schematic program the task uses (KiCad, Fusion/Eagle, Altium…) so that it passes all ten rules and a clean ERC.</p>
+<p lang="ar"><b>الهدف:</b> يعطيك المدرب مسودة يدوية فوضوية. ارسمها من جديد في برنامج المخططات الذي تستخدمه المهمة (KiCad أو Fusion/Eagle أو Altium…) بحيث تنجح في القواعد العشر و ERC نظيف.</p>
+<p lang="id"><b>Tujuan:</b> pelatih memberi sketsa tangan yang berantakan. Gambar ulang di program skema yang dipakai soal (KiCad, Fusion/Eagle, Altium…) sehingga lolos sepuluh aturan dan ERC bersih.</p>
+<p lang="en"><b>Time:</b> 45 minutes.</p>
+<p lang="ar"><b>الوقت:</b> 45 دقيقة.</p>
+<p lang="id"><b>Waktu:</b> 45 menit.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>PC with the schematic program</li><li>hand sketch from the trainer</li></ul>
+<ul class="plain" lang="ar"><li>حاسوب فيه برنامج المخططات</li><li>مسودة يدوية من المدرب</li></ul>
+<ul class="plain" lang="id"><li>PC dengan program skema</li><li>sketsa tangan dari pelatih</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Place all parts. Use the IEC symbols of the library.</li><li>Arrange: inputs left, outputs right, supply top, GND bottom.</li><li>Wire with T-junctions. Use net labels for long connections.</li><li>Annotate, then type every value.</li><li>Run ERC. Fix every error and every warning, or write why a warning is OK.</li><li>Fill the title block. Export a PDF with the file name the trainer gives.</li></ol>
+<ol class="plain" lang="ar"><li>ضع كل القطع. استخدم رموز IEC من المكتبة.</li><li>رتّب: المداخل يساراً، المخارج يميناً، التغذية أعلى، GND أسفل.</li><li>صِل بوصلات T. استخدم أسماء الشبكات للتوصيلات الطويلة.</li><li>رقّم القطع، ثم اكتب كل قيمة.</li><li>شغّل ERC. أصلح كل خطأ وكل تحذير، أو اكتب لماذا التحذير مقبول.</li><li>املأ جدول العنوان. صدّر PDF باسم الملف الذي يعطيه المدرب.</li></ol>
+<ol class="plain" lang="id"><li>Letakkan semua komponen. Pakai simbol IEC dari library.</li><li>Atur: input kiri, output kanan, catu atas, GND bawah.</li><li>Sambungkan dengan pertigaan. Pakai net label untuk sambungan panjang.</li><li>Annotate, lalu ketik setiap nilai.</li><li>Jalankan ERC. Perbaiki setiap error dan warning, atau tulis kenapa warning itu boleh.</li><li>Isi title block. Ekspor PDF dengan nama file dari pelatih.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>PDF of the schematic</li><li>Screenshot of the ERC report with 0 errors</li><li>Title block filled (title, rev, date, author)</li><li>Source file saved with the right name</li></ul>
+<ul class="box" lang="ar"><li>ملف PDF للمخطط</li><li>لقطة شاشة لتقرير ERC بلا أخطاء</li><li>جدول العنوان مملوء (العنوان، المراجعة، التاريخ، المؤلف)</li><li>الملف المصدر محفوظ بالاسم الصحيح</li></ul>
+<ul class="box" lang="id"><li>PDF skema</li><li>Screenshot laporan ERC dengan 0 error</li><li>Title block terisi (judul, rev, tanggal, pembuat)</li><li>File sumber disimpan dengan nama yang benar</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Layout</span><span lang="ar">الترتيب</span><span lang="id">Tata letak</span></td><td><span lang="en">left to right, supply top, GND bottom, no crossings that can be avoided</span><span lang="ar">يساراً ليميناً، التغذية أعلى، GND أسفل، لا تقاطعات يمكن تجنّبها</span><span lang="id">kiri ke kanan, catu atas, GND bawah, tidak ada persilangan yang bisa dihindari</span></td><td class="sc"></td></tr><tr><td><span lang="en">Connections</span><span lang="ar">التوصيلات</span><span lang="id">Sambungan</span></td><td><span lang="en">T-junctions with dots, no gaps, ERC 0 errors</span><span lang="ar">وصلات T بنقاط، لا فجوات، ERC بلا أخطاء</span><span lang="id">pertigaan bertitik, tanpa celah, ERC 0 error</span></td><td class="sc"></td></tr><tr><td><span lang="en">Labels</span><span lang="ar">التسميات</span><span lang="id">Label</span></td><td><span lang="en">every part has a unique designator and a value; nets named</span><span lang="ar">لكل قطعة مُعرِّف فريد وقيمة؛ الشبكات مسماة</span><span lang="id">setiap komponen punya designator unik dan nilai; net diberi nama</span></td><td class="sc"></td></tr><tr><td><span lang="en">Documents</span><span lang="ar">الوثائق</span><span lang="id">Dokumen</span></td><td><span lang="en">title block, PDF and file names as asked</span><span lang="ar">جدول العنوان و PDF وأسماء الملفات كما طُلب</span><span lang="id">title block, PDF dan nama file sesuai permintaan</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Rules follow IEC 60617 and IEC 61082-1. Trainer: check the current editions and the task of the year.</p>
+<p class="js-std" lang="ar">القواعد تتبع IEC 60617 و IEC 61082-1. المدرب: تحقّق من الإصدارات الحالية ومهمة السنة.</p>
+<p class="js-std" lang="id">Aturan mengikuti IEC 60617 dan IEC 61082-1. Pelatih: cek edisi terbaru dan soal tahun berjalan.</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="design-2"></span></p>
+<ul class="checklist" data-key="design-2">
+<li><label><input type="checkbox"><span lang="en"><span class="q">ERC says "pin not connected" but the wire touches it?</span><span class="fix">The wire ends near the pin, not on it. Drag the wire end exactly onto the pin end.</span></span><span lang="ar"><span class="q">ERC يقول "طرف غير موصول" والسلك يلمسه؟</span><span class="fix">السلك ينتهي قرب الطرف لا عليه. اسحب نهاية السلك تماماً إلى نهاية الطرف.</span></span><span lang="id"><span class="q">ERC bilang "pin not connected" padahal kabel menyentuh?</span><span class="fix">Kabel berakhir dekat kaki, bukan tepat di kaki. Seret ujung kabel tepat ke ujung kaki.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">ERC says "power pin not driven"?</span><span class="fix">The program does not know where the power comes from. Add the power flag your program uses (for example PWR_FLAG in KiCad) on the supply net.</span></span><span lang="ar"><span class="q">ERC يقول "power pin not driven"؟</span><span class="fix">البرنامج لا يعرف من أين تأتي التغذية. أضف علامة التغذية التي يستخدمها برنامجك (مثل PWR_FLAG في KiCad) على شبكة التغذية.</span></span><span lang="id"><span class="q">ERC bilang "power pin not driven"?</span><span class="fix">Program tidak tahu dari mana daya datang. Tambahkan power flag yang dipakai programmu (misalnya PWR_FLAG di KiCad) di net catu.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Two parts are both R2?</span><span class="fix">Run annotate again with "reset existing" or rename one by hand.</span></span><span lang="ar"><span class="q">قطعتان كلتاهما R2؟</span><span class="fix">شغّل الترقيم مرة أخرى مع "إعادة الضبط" أو غيّر اسم واحدة يدوياً.</span></span><span lang="id"><span class="q">Dua komponen sama-sama R2?</span><span class="fix">Jalankan annotate lagi dengan "reset existing" atau ganti nama satu secara manual.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The page is crowded?</span><span class="fix">Split it into blocks and connect them with net labels, or use a second sheet.</span></span><span lang="ar"><span class="q">الصفحة مزدحمة؟</span><span class="fix">قسّمها إلى كتل وصِلها بأسماء الشبكات، أو استخدم ورقة ثانية.</span></span><span lang="id"><span class="q">Halaman terlalu penuh?</span><span class="fix">Pecah jadi blok dan sambungkan dengan net label, atau pakai lembar kedua.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">A net label does not connect?</span><span class="fix">The label must touch the wire, and the names must be exactly the same (+5V is not 5V).</span></span><span lang="ar"><span class="q">اسم الشبكة لا يوصل؟</span><span class="fix">يجب أن يلمس الاسم السلك، والأسماء يجب أن تكون متطابقة تماماً (‎+5V ليست 5V).</span></span><span lang="id"><span class="q">Net label tidak tersambung?</span><span class="fix">Label harus menyentuh kabel, dan nama harus persis sama (+5V tidak sama dengan 5V).</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-read-a-schematic.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Read a schematic</span><span lang="ar">1. اقرأ المخطط</span><span lang="id">1. Membaca skema</span></a>
+    <a class="next" href="3-ltspice-first-simulation.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. LTspice 1: your first simulation</span><span lang="ar">3. LTspice 1: محاكاتك الأولى</span><span lang="id">3. LTspice 1: simulasi pertama</span></a>
+  </nav>
+  <footer><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="2-draw-a-good-schematic.js"></script>
+</body>
+</html>
