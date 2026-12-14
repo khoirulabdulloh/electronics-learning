@@ -2,6 +2,27 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-14 (Basic electronics)
+
+### Added
+- **Basic electronics is now a three-language course** (English, Arabic, Indonesian) with the same 7 steps as Instruments.
+  Every task is checked on the page; every module has three levels and a lab job sheet.
+  - Module 1 **Ohm's law, power and Kirchhoff**: series circuit with sliders (current, V1 + V2, resistor heat).
+    Tasks: current/power/rating, KVL, divider, KCL; level up: double the voltage, loaded divider, mixed circuit.
+  - Module 2 **Passive parts and RC timing**: capacitor charge curve. Tasks: colour codes, SMD codes, τ, RC filter;
+    level up: capacitor rating and polarity, discharge, 1 kHz filter with E12 values.
+  - Module 3 **Diodes, LEDs and transistor switches**: LED and NPN switch try-its. Tasks: LED resistor, base resistor,
+    MOSFET choice and heat, flyback diode; level up: blue LED, zener reference, MOSFET temperature.
+  - Module 4 **Op-amps**: input/output waves with clipping and comparator. Tasks: non-inverting, inverting, clipping,
+    comparator; level up: buffer, design for a gain, Schmitt trigger thresholds.
+  - Module 5 **The 555 timer and PWM**: 555 on the scope of `assets/instruments.js`, PWM average. Tasks: astable f and
+    duty, monostable, read the scope, PWM motor; level up: 1 Hz blinker, 5 s timer, 25 % duty with a diode.
+  - Module 6 **Digital logic and gates**: clickable gates with a truth table. Tasks: mystery gate, XOR timing diagram,
+    combined gates, floating input; level up: sentences to gates, NAND only, CMOS logic levels.
+- `assets/bench.js`: sliders, read-outs, toggles, E12/E24 values and `Bench.checkQ` for typed quantities.
+- `basics/index.html` in three languages; the older English pages are listed as "Older lessons".
+- Dashboard: Course 1 card text and languages.
+
 ## 2026-12-13 (Instruments)
 
 ### Added

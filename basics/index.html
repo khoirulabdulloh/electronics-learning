@@ -1,25 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n="en ar id" data-title-ar="أساسيات الإلكترونيات" data-title-id="Dasar elektronika">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<title>Basic Electronics</title>
+<title>Basic electronics</title>
+<script src="../assets/i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+  .seven { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .seven li { counter-increment: s; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
+  .seven li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .levels div { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+  .levels div.basic { border-color: var(--farad); } .levels div.mid { border-color: var(--volt); } .levels div.adv { border-color: var(--ohm); }
+  .levels p { margin: 4px 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+</style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><a href="../index.html">&larr; All courses</a><span class="crumb">Basic electronics</span></div>
+  <div class="topbar">
+    <a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></span>
+  </div>
   <header class="hero">
     <div>
-      <span class="part-num">Course 1</span>
-      <h1>Basic electronics</h1>
-      <p>The ideas behind every circuit: <mark>voltage, current and resistance</mark>, how to write and convert their units, and how resistors work together.</p>
-      <p>Do the lessons in order.</p>
+      <span class="part-num"><span lang="en">Course 1</span><span lang="ar">الدورة 1</span><span lang="id">Kursus 1</span></span>
+      <h1><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></h1>
+      <p lang="en">The ideas behind every circuit: Ohm's law and power, resistors and capacitors, diodes and transistors, op-amps, the 555 timer and logic gates. <mark>Every module has things to try, tasks that are checked on the page, and three levels.</mark></p>
+      <p lang="ar">الأفكار التي وراء كل دائرة: قانون أوم والقدرة، المقاومات والمكثفات، الدايودات والترانزستورات، المضخّمات التشغيلية، المؤقّت 555 والبوابات المنطقية. <mark>كل وحدة فيها أشياء لتجربتها، ومهام تُفحص في الصفحة، وثلاثة مستويات.</mark></p>
+      <p lang="id">Ide di balik setiap rangkaian: hukum Ohm dan daya, resistor dan kapasitor, dioda dan transistor, op-amp, timer 555 dan gerbang logika. <mark>Setiap modul punya hal untuk dicoba, tugas yang dicek di halaman, dan tiga level.</mark></p>
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
@@ -36,16 +50,63 @@
     </div>
   </header>
 
-  <section class="part">
-    <span class="part-num">Lessons</span>
-    <h2>Lessons</h2>
+  <section class="part" id="modules">
+    <span class="part-num"><span lang="en">Modules</span><span lang="ar">الوحدات</span><span lang="id">Modul</span></span>
+    <h2><span lang="en">Do the modules in order</span><span lang="ar">ادرس الوحدات بالترتيب</span><span lang="id">Kerjakan modul secara berurutan</span></h2>
     <div class="lessons">
-      <a class="lesson-card" href="1-basic-electronics.html"><b>Lesson 1</b><h4>Basic electronics, made simple</h4><p>Quantities and units, prefixes, volt and amp conversions, frequency, period and duty cycle.</p></a>
-      <a class="lesson-card" href="2-resistors-series-parallel.html"><b>Lesson 2</b><h4>Resistors in series and parallel</h4><p>Read resistor codes and find the total resistance of series, parallel and mixed circuits.</p></a>
-      <a class="lesson-card" href="capacitor-lab.html"><b>Extra</b><h4>Capacitor lab</h4><p>Watch a capacitor charge and discharge in an interactive animation.</p></a>
+      <a class="lesson-card" href="1-ohm-power-kirchhoff.html"><b><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></b><h4><span lang="en">Ohm's law, power and Kirchhoff</span><span lang="ar">قانون أوم والقدرة وكيرشوف</span><span lang="id">Hukum Ohm, daya dan Kirchhoff</span></h4><p lang="en">V = I × R, P = V × I, power rating, series and parallel, KVL, KCL, the voltage divider with and without a load.</p><p lang="ar">V = I × R، ‏P = V × I، القدرة المقنّنة، التوالي والتوازي، KVL و KCL، مقسّم الجهد مع حِمل وبدونه.</p><p lang="id">V = I × R, P = V × I, rating daya, seri dan paralel, KVL, KCL, pembagi tegangan dengan dan tanpa beban.</p></a>
+      <a class="lesson-card" href="2-passive-parts-and-rc.html"><b><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></b><h4><span lang="en">Passive parts and RC timing</span><span lang="ar">القطع السلبية وتوقيت RC</span><span lang="id">Komponen pasif dan waktu RC</span></h4><p lang="en">Colour and SMD codes, E12 values, capacitor ratings, inductors, τ = R × C, RC low-pass filter.</p><p lang="ar">أكواد الألوان و SMD، قيم E12، الجهد المقنّن للمكثفات، الملفات، ‏τ = R × C، مرشح RC للتمرير المنخفض.</p><p lang="id">Kode warna dan SMD, nilai E12, rating kapasitor, induktor, τ = R × C, filter RC low-pass.</p></a>
+      <a class="lesson-card" href="3-diodes-and-transistor-switches.html"><b><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></b><h4><span lang="en">Diodes, LEDs and transistor switches</span><span lang="ar">الدايود والـ LED ومفاتيح الترانزستور</span><span lang="id">Dioda, LED dan saklar transistor</span></h4><p lang="en">LED resistor, zener, rectifier, NPN base resistor, logic-level MOSFET, RDS(on), flyback diode.</p><p lang="ar">مقاومة الـ LED، الزينر، المقوّم، مقاومة قاعدة NPN، ‏MOSFET من نوع logic-level، ‏RDS(on)، دايود الحماية.</p><p lang="id">Resistor LED, zener, penyearah, resistor basis NPN, MOSFET logic-level, RDS(on), dioda flyback.</p></a>
+      <a class="lesson-card" href="4-op-amps.html"><b><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></b><h4><span lang="en">Op-amps: amplifiers and comparators</span><span lang="ar">المضخّم التشغيلي: مكبّرات ومقارنات</span><span lang="id">Op-amp: penguat dan pembanding</span></h4><p lang="en">Golden rules, non-inverting, inverting, buffer, clipping at the rails, comparator, Schmitt trigger.</p><p lang="ar">القواعد الذهبية، غير العاكس، العاكس، العازل، القص عند خطوط التغذية، المقارن، قادح شميت.</p><p lang="id">Aturan emas, non-inverting, inverting, buffer, clipping di rail, pembanding, Schmitt trigger.</p></a>
+      <a class="lesson-card" href="5-555-timer-and-pwm.html"><b><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></b><h4><span lang="en">The 555 timer and PWM</span><span lang="ar">المؤقّت 555 والـ PWM</span><span lang="id">Timer 555 dan PWM</span></h4><p lang="en">Astable f and duty on a scope, monostable delay, PWM average, duty below 50 % with a diode.</p><p lang="ar">تردد ونسبة تشغيل الـ astable على راسم الإشارة، تأخير الـ monostable، متوسط الـ PWM، نسبة أقل من 50 % بدايود.</p><p lang="id">f dan duty astable di osiloskop, tunda monostable, rata-rata PWM, duty di bawah 50 % dengan dioda.</p></a>
+      <a class="lesson-card" href="6-digital-logic.html"><b><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></b><h4><span lang="en">Digital logic and gates</span><span lang="ar">المنطق الرقمي والبوابات</span><span lang="id">Logika digital dan gerbang</span></h4><p lang="en">Truth tables, timing diagrams, NAND as a universal gate, floating inputs, CMOS 4000 logic levels.</p><p lang="ar">جداول الحقيقة، مخططات التوقيت، NAND كبوابة شاملة، المداخل العائمة، مستويات CMOS 4000.</p><p lang="id">Tabel kebenaran, diagram waktu, NAND sebagai gerbang universal, input mengambang, level logika CMOS 4000.</p></a>
     </div>
   </section>
-  <footer>Basic electronics · <a href="../index.html">All courses</a></footer>
+
+  <section class="part" id="how">
+    <span class="part-num"><span lang="en">How it works</span><span lang="ar">كيف تعمل</span><span lang="id">Cara kerjanya</span></span>
+    <h2><span lang="en">Every module has the same 7 steps</span><span lang="ar">كل وحدة فيها نفس الخطوات السبع</span><span lang="id">Setiap modul punya 7 langkah yang sama</span></h2>
+    <ol class="seven" lang="en"><li>Why it matters</li><li>New words</li><li>Try it first</li><li>Understand the pattern</li><li>Your turn (checked on the page)</li><li>Level up</li><li>If it does not work</li></ol>
+    <ol class="seven" lang="ar"><li>لماذا هذا مهم</li><li>كلمات جديدة</li><li>جرّب أولاً</li><li>افهم النمط</li><li>دورك (يُفحص في الصفحة)</li><li>ارتقِ مستوى</li><li>إذا لم يعمل</li></ol>
+    <ol class="seven" lang="id"><li>Kenapa penting</li><li>Kata baru</li><li>Coba dulu</li><li>Pahami polanya</li><li>Giliran kamu (dicek di halaman)</li><li>Naik level</li><li>Kalau tidak jalan</li></ol>
+    <h3><span lang="en">Three levels in "Level up"</span><span lang="ar">ثلاثة مستويات في "ارتقِ مستوى"</span><span lang="id">Tiga level di "Naik level"</span></h3>
+    <div class="levels" lang="en">
+      <div class="basic"><span class="tag basic">Basic</span><p>Middle school. Small steps, lots of help.</p></div>
+      <div class="mid"><span class="tag mid">Intermediate</span><p>Vocational school. Design with your own values.</p></div>
+      <div class="adv"><span class="tag adv">Advanced</span><p>University and competitions. Real parts, limits and heat.</p></div>
+    </div>
+    <div class="levels" lang="ar">
+      <div class="basic"><span class="tag basic">أساسي</span><p>المرحلة المتوسطة. خطوات صغيرة ومساعدة كثيرة.</p></div>
+      <div class="mid"><span class="tag mid">متوسط</span><p>المدرسة المهنية. صمّم بقيمك الخاصة.</p></div>
+      <div class="adv"><span class="tag adv">متقدم</span><p>الجامعة والمسابقات. قطع حقيقية وحدود وحرارة.</p></div>
+    </div>
+    <div class="levels" lang="id">
+      <div class="basic"><span class="tag basic">Dasar</span><p>SMP. Langkah kecil, banyak bantuan.</p></div>
+      <div class="mid"><span class="tag mid">Menengah</span><p>SMK. Merancang dengan nilai sendiri.</p></div>
+      <div class="adv"><span class="tag adv">Lanjut</span><p>Kuliah dan lomba. Komponen nyata, batas dan panas.</p></div>
+    </div>
+    <p class="note" lang="en"><strong>Calculate, build, measure</strong>Write your prediction first, then build and measure. Every module has a lab job sheet in "Level up". Safety: at most 15 V from a supply with a current limit, never mains.</p>
+    <p class="note" lang="ar"><strong>احسب، ابنِ، قِس</strong>اكتب توقّعك أولاً، ثم ابنِ وقِس. كل وحدة فيها ورقة عمل للمختبر في "ارتقِ مستوى". السلامة: 15 V على الأكثر من مصدر بحد تيار، ولا كهرباء البيت أبداً.</p>
+    <p class="note" lang="id"><strong>Hitung, rakit, ukur</strong>Tulis prediksimu dulu, lalu rakit dan ukur. Setiap modul punya job sheet lab di "Naik level". Keselamatan: paling tinggi 15 V dari sumber dengan batas arus, tidak pernah listrik PLN.</p>
+    <p class="note" lang="en"><strong>Languages</strong>Choose English, العربية or Indonesia at the top. Technical words stay in English, like in datasheets.</p>
+    <p class="note" lang="ar"><strong>اللغات</strong>اختر English أو العربية أو Indonesia في الأعلى. المصطلحات التقنية تبقى بالإنجليزية، كما في الـ datasheet.</p>
+    <p class="note" lang="id"><strong>Bahasa</strong>Pilih English, العربية atau Indonesia di atas. Istilah teknis tetap bahasa Inggris, seperti di datasheet.</p>
+  </section>
+
+  <section class="part" id="older">
+    <span class="part-num"><span lang="en">Extra</span><span lang="ar">إضافي</span><span lang="id">Tambahan</span></span>
+    <h2><span lang="en">Older lessons (English only)</span><span lang="ar">دروس أقدم (بالإنجليزية فقط)</span><span lang="id">Pelajaran lama (hanya bahasa Inggris)</span></h2>
+    <p lang="en">Start here if units and prefixes are new for you.</p>
+    <p lang="ar">ابدأ من هنا إذا كانت الوحدات والبادئات جديدة عليك.</p>
+    <p lang="id">Mulai dari sini kalau satuan dan awalan masih baru bagimu.</p>
+    <div class="lessons">
+      <a class="lesson-card" href="1-basic-electronics.html"><b><span lang="en">Lesson</span><span lang="ar">درس</span><span lang="id">Pelajaran</span></b><h4>Basic electronics, made simple</h4><p>Quantities and units, prefixes, volt and amp conversions, frequency, period and duty cycle.</p></a>
+      <a class="lesson-card" href="2-resistors-series-parallel.html"><b><span lang="en">Lesson</span><span lang="ar">درس</span><span lang="id">Pelajaran</span></b><h4>Resistors in series and parallel</h4><p>Read resistor codes and find the total resistance of series, parallel and mixed circuits.</p></a>
+      <a class="lesson-card" href="capacitor-lab.html"><b><span lang="en">Lab</span><span lang="ar">مختبر</span><span lang="id">Lab</span></b><h4>Capacitor lab</h4><p>Watch a capacitor charge and discharge in an interactive animation.</p></a>
+    </div>
+  </section>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
 </div>
+<script src="../assets/common.js"></script>
 </body>
 </html>

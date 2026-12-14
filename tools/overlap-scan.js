@@ -18,6 +18,7 @@
     "basics/1-basic-electronics.html",
     "basics/2-resistors-series-parallel.html",
     "basics/capacitor-lab.html",
+    "basics/1-ohm-power-kirchhoff.html", "basics/2-passive-parts-and-rc.html", "basics/3-diodes-and-transistor-switches.html", "basics/4-op-amps.html", "basics/5-555-timer-and-pwm.html", "basics/6-digital-logic.html", "basics/1-ohm-power-kirchhoff.html?lang=ar", "basics/2-passive-parts-and-rc.html?lang=ar", "basics/3-diodes-and-transistor-switches.html?lang=ar", "basics/4-op-amps.html?lang=ar", "basics/5-555-timer-and-pwm.html?lang=ar", "basics/6-digital-logic.html?lang=ar", "basics/1-ohm-power-kirchhoff.html?lang=id", "basics/2-passive-parts-and-rc.html?lang=id", "basics/3-diodes-and-transistor-switches.html?lang=id", "basics/4-op-amps.html?lang=id", "basics/5-555-timer-and-pwm.html?lang=id", "basics/6-digital-logic.html?lang=id", "basics/index.html?lang=ar", "basics/index.html?lang=id",
     "arduino/index.html",
     "arduino/0-1-install-arduino-ide.html",
     "arduino/0-2-tinkercad-first-simulation.html",

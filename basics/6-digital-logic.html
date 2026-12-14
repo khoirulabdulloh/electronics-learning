@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="المنطق الرقمي والبوابات" data-title-id="Logika digital dan gerbang">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Digital logic and gates</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+      <h1><span lang="en">Digital logic and gates</span><span lang="ar">المنطق الرقمي والبوابات</span><span lang="id">Logika digital dan gerbang</span></h1>
+      <p lang="en">In digital circuits a wire is only <b>1</b> (high) or <b>0</b> (low). Gates decide: "both?", "either?", "not?". <mark>A truth table lists every input and its output. A timing diagram shows the same thing over time.</mark></p>
+      <p lang="ar">في الدوائر الرقمية السلك إما <b>1</b> (مرتفع) أو <b>0</b> (منخفض). البوابات تقرّر: "كلاهما؟"، "أحدهما؟"، "ليس؟". <mark>جدول الحقيقة يسرد كل مدخل وخرجه. ومخطط التوقيت يُظهر نفس الشيء عبر الزمن.</mark></p>
+      <p lang="id">Di rangkaian digital sebuah kabel hanya <b>1</b> (tinggi) atau <b>0</b> (rendah). Gerbang memutuskan: "keduanya?", "salah satu?", "bukan?". <mark>Tabel kebenaran mencantumkan setiap input dan outputnya. Diagram waktu menunjukkan hal yang sama sepanjang waktu.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <path d="M110 50 H160 A50 50 0 0 1 160 150 H110 Z" fill="#F5F9FD" stroke="#1B2A41" stroke-width="4"/>
+        <path d="M50 75 H110 M50 125 H110 M210 100 H260" stroke="#1B2A41" stroke-width="4"/>
+        <circle cx="50" cy="75" r="12" fill="#F5D90A" stroke="#1B2A41" stroke-width="3"/><circle cx="50" cy="125" r="12" fill="#F5D90A" stroke="#1B2A41" stroke-width="3"/>
+        <text x="50" y="80" font-size="14" font-weight="800" fill="#1B2A41" text-anchor="middle">1</text><text x="50" y="130" font-size="14" font-weight="800" fill="#1B2A41" text-anchor="middle">1</text>
+        <circle cx="285" cy="100" r="28" fill="#E2412E" opacity="0.25"/><circle cx="285" cy="100" r="16" fill="#E2412E"/>
+        <text x="150" y="106" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">AND</text>
+        <path d="M30 200 V180 H90 V200 H150 V180 H240 V200 H310" stroke="#2563C9" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">"The alarm rings if the door is open AND the system is armed." That sentence is already a circuit. Every microcontroller is millions of gates. Small logic chips still fix many problems without any code.</p>
+    <p class="lead" lang="ar">"الإنذار يرن إذا كان الباب مفتوحاً والنظام مفعّلاً." هذه الجملة هي دائرة بالفعل. كل متحكم دقيق هو ملايين البوابات. وشرائح المنطق الصغيرة ما زالت تحل مشاكل كثيرة بدون أي كود.</p>
+    <p class="lead" lang="id">"Alarm berbunyi kalau pintu terbuka DAN sistem aktif." Kalimat itu sudah merupakan rangkaian. Setiap mikrokontroler terdiri dari jutaan gerbang. Chip logika kecil masih menyelesaikan banyak masalah tanpa kode.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Turn words into circuits</b><span>AND, OR, NOT from a sentence.</span></div>
+      <div><b>Read timing diagrams</b><span>Datasheets and scopes show logic over time.</span></div>
+      <div><b>Avoid strange faults</b><span>Floating inputs cause random behaviour.</span></div>
+      <div><b>Competitions</b><span>Logic chips, counters and the slot-machine type tasks start here.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>حوّل الكلمات إلى دوائر</b><span>AND و OR و NOT من جملة.</span></div>
+      <div><b>اقرأ مخططات التوقيت</b><span>الـ datasheets وراسم الإشارة تُظهر المنطق عبر الزمن.</span></div>
+      <div><b>تجنّب الأعطال الغريبة</b><span>المداخل العائمة تسبب سلوكاً عشوائياً.</span></div>
+      <div><b>المسابقات</b><span>شرائح المنطق والعدادات ومهام مثل آلة الحظ تبدأ من هنا.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Ubah kata menjadi rangkaian</b><span>AND, OR, NOT dari sebuah kalimat.</span></div>
+      <div><b>Baca diagram waktu</b><span>Datasheet dan osiloskop menampilkan logika sepanjang waktu.</span></div>
+      <div><b>Hindari kerusakan aneh</b><span>Input mengambang menyebabkan perilaku acak.</span></div>
+      <div><b>Lomba</b><span>Chip logika, counter dan soal seperti slot machine dimulai dari sini.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>A gate you can click, and checked tasks.</span></div>
+      <div><b>Module 3</b><span>LED with resistor, pull-down idea.</span></div>
+      <div><b>Lab (optional)</b><span>CD4011 (NAND) or CD4081 (AND), 2 buttons, 10 kΩ resistors, LED, 5 to 12 V supply.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>بوابة يمكنك النقر عليها، ومهام تُفحص.</span></div>
+      <div><b>الوحدة 3</b><span>‏LED مع مقاومة، فكرة مقاومة الخفض.</span></div>
+      <div><b>المختبر (اختياري)</b><span>‏CD4011 ‏(NAND) أو CD4081 ‏(AND)، زرّان، مقاومات 10 kΩ، ‏LED، مصدر 5 إلى 12 V.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Gerbang yang bisa diklik, dan tugas yang dicek.</span></div>
+      <div><b>Modul 3</b><span>LED dengan resistor, ide pull-down.</span></div>
+      <div><b>Lab (pilihan)</b><span>CD4011 (NAND) atau CD4081 (AND), 2 tombol, resistor 10 kΩ, LED, sumber 5 sampai 12 V.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <ul class="words" lang="en">
+      <li><strong>Logic level</strong> – 1 (HIGH) is a voltage near the supply. 0 (LOW) is a voltage near GND.</li>
+      <li><strong>Gate</strong> – a small circuit with one or two inputs and one output that follows a rule.</li>
+      <li><strong>NOT (inverter)</strong> – output is the opposite of the input.</li>
+      <li><strong>AND</strong> – output 1 only if <b>all</b> inputs are 1.</li>
+      <li><strong>OR</strong> – output 1 if <b>at least one</b> input is 1.</li>
+      <li><strong>NAND, NOR</strong> – AND and OR followed by NOT. The little circle (bubble) on the symbol means NOT.</li>
+      <li><strong>XOR</strong> – output 1 if the inputs are <b>different</b>.</li>
+      <li><strong>Truth table</strong> – a table with every input combination and its output. Two inputs: 4 rows.</li>
+      <li><strong>Timing diagram</strong> – inputs and outputs drawn as high/low lines over time.</li>
+      <li><strong>CMOS 4000 series</strong> – logic chips (4011, 4081 …) that work from 3 to 15 V.</li>
+      <li><strong>Floating input</strong> – an input connected to nothing. It picks up noise and reads 0 or 1 at random.</li>
+      <li><strong>Pull-down / pull-up</strong> – a resistor (for example 10 kΩ) that holds an input at 0 / 1 while nothing else drives it.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>المستوى المنطقي</strong> – ‏1 (HIGH) جهد قريب من التغذية. ‏0 (LOW) جهد قريب من GND.</li>
+      <li><strong>البوابة (gate)</strong> – دائرة صغيرة بمدخل أو اثنين وخرج واحد يتبع قاعدة.</li>
+      <li><strong>NOT (العاكس)</strong> – الخرج عكس الدخل.</li>
+      <li><strong>AND</strong> – الخرج 1 فقط إذا كانت <b>كل</b> المداخل 1.</li>
+      <li><strong>OR</strong> – الخرج 1 إذا كان <b>مدخل واحد على الأقل</b> 1.</li>
+      <li><strong>NAND و NOR</strong> – ‏AND و OR يتبعهما NOT. الدائرة الصغيرة (الفقاعة) على الرمز تعني NOT.</li>
+      <li><strong>XOR</strong> – الخرج 1 إذا كانت المداخل <b>مختلفة</b>.</li>
+      <li><strong>جدول الحقيقة</strong> – جدول فيه كل تركيبة مداخل وخرجها. مدخلان: 4 صفوف.</li>
+      <li><strong>مخطط التوقيت</strong> – المداخل والمخارج مرسومة كخطوط مرتفعة/منخفضة عبر الزمن.</li>
+      <li><strong>سلسلة CMOS 4000</strong> – شرائح منطق (4011، 4081 …) تعمل من 3 إلى 15 V.</li>
+      <li><strong>المدخل العائم (floating)</strong> – مدخل غير موصول بشيء. يلتقط الضجيج ويقرأ 0 أو 1 عشوائياً.</li>
+      <li><strong>مقاومة الخفض / الرفع (pull-down / pull-up)</strong> – مقاومة (مثلاً 10 kΩ) تثبّت المدخل على 0 / 1 عندما لا يقوده شيء آخر.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Level logika</strong> – 1 (HIGH) adalah tegangan dekat catu. 0 (LOW) adalah tegangan dekat GND.</li>
+      <li><strong>Gerbang (gate)</strong> – rangkaian kecil dengan satu atau dua input dan satu output yang mengikuti aturan.</li>
+      <li><strong>NOT (inverter)</strong> – output kebalikan dari input.</li>
+      <li><strong>AND</strong> – output 1 hanya kalau <b>semua</b> input 1.</li>
+      <li><strong>OR</strong> – output 1 kalau <b>paling sedikit satu</b> input 1.</li>
+      <li><strong>NAND, NOR</strong> – AND dan OR diikuti NOT. Lingkaran kecil (bubble) di simbol berarti NOT.</li>
+      <li><strong>XOR</strong> – output 1 kalau input-nya <b>berbeda</b>.</li>
+      <li><strong>Tabel kebenaran</strong> – tabel berisi semua kombinasi input dan outputnya. Dua input: 4 baris.</li>
+      <li><strong>Diagram waktu</strong> – input dan output digambar sebagai garis tinggi/rendah sepanjang waktu.</li>
+      <li><strong>Seri CMOS 4000</strong> – chip logika (4011, 4081 …) yang bekerja dari 3 sampai 15 V.</li>
+      <li><strong>Input mengambang (floating)</strong> – input yang tidak tersambung ke apa pun. Ia menangkap derau dan terbaca 0 atau 1 secara acak.</li>
+      <li><strong>Pull-down / pull-up</strong> – resistor (misalnya 10 kΩ) yang menahan input di 0 / 1 saat tidak ada yang menggerakkannya.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Choose a gate. Click A and B to switch them between 0 and 1. The table fills in as you try. Find all four rows for every gate.</p>
+    <p class="lead" lang="ar">اختر بوابة. انقر على A و B لتبديلهما بين 0 و 1. الجدول يمتلئ وأنت تجرّب. اعثر على الصفوف الأربعة لكل بوابة.</p>
+    <p class="lead" lang="id">Pilih gerbang. Klik A dan B untuk mengubahnya antara 0 dan 1. Tabel terisi sambil kamu mencoba. Temukan keempat baris untuk setiap gerbang.</p>
+    <div class="lab">
+      <h3><span lang="en">The gate bench</span><span lang="ar">طاولة البوابات</span><span lang="id">Meja kerja gerbang</span></h3>
+      <div id="gateTry"></div>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <div class="scroll"><table class="ltr" style="min-width:420px">
+      <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody></table></div>
+    <p lang="en"><b>Short ways to remember:</b> AND: "any 0 gives 0". OR: "any 1 gives 1". XOR: "different gives 1". N in front: flip the whole column.</p>
+    <p lang="ar"><b>طرق قصيرة للتذكر:</b> AND: "أي 0 يعطي 0". OR: "أي 1 يعطي 1". XOR: "المختلف يعطي 1". حرف N في البداية: اقلب العمود كله.</p>
+    <p lang="id"><b>Cara singkat mengingat:</b> AND: "ada 0, hasil 0". OR: "ada 1, hasil 1". XOR: "berbeda, hasil 1". Huruf N di depan: balik seluruh kolom.</p>
+    <h3><span lang="en">From a timing diagram to a table</span><span lang="ar">من مخطط التوقيت إلى الجدول</span><span lang="id">Dari diagram waktu ke tabel</span></h3>
+    <p lang="en">Cut the diagram into slices where nothing changes. In each slice read A and B, look up the row, and draw the output for that slice.</p>
+    <p lang="ar">قطّع المخطط إلى شرائح لا يتغير فيها شيء. في كل شريحة اقرأ A و B، وابحث عن الصف، وارسم الخرج لتلك الشريحة.</p>
+    <p lang="id">Potong diagram menjadi irisan di mana tidak ada yang berubah. Di setiap irisan baca A dan B, cari barisnya, lalu gambar output untuk irisan itu.</p>
+    <h3><span lang="en">Rules for real chips</span><span lang="ar">قواعد للشرائح الحقيقية</span><span lang="id">Aturan untuk chip nyata</span></h3>
+    <ul lang="en">
+      <li><b>Never leave a CMOS input open.</b> Unused inputs go to V<sub>DD</sub> or GND. A button input needs a pull-down (or pull-up).</li>
+      <li>CMOS 4000 at supply V<sub>DD</sub>: a valid 1 is above <b>70 %</b> of V<sub>DD</sub>, a valid 0 is below <b>30 %</b>. In between, the result is not defined.</li>
+      <li>NAND is "universal": you can build every other gate from NANDs only. One 4011 chip has four NAND gates.</li>
+      <li>Put a 100 nF capacitor from V<sub>DD</sub> to GND next to every logic chip.</li>
+    </ul>
+    <ul lang="ar">
+      <li><b>لا تترك مدخل CMOS مفتوحاً أبداً.</b> المداخل غير المستخدمة تذهب إلى V<sub>DD</sub> أو GND. مدخل الزر يحتاج مقاومة خفض (أو رفع).</li>
+      <li>‏CMOS 4000 على تغذية V<sub>DD</sub>: الـ 1 الصحيح فوق <b>70 %</b> من V<sub>DD</sub>، والـ 0 الصحيح تحت <b>30 %</b>. بينهما النتيجة غير محددة.</li>
+      <li>‏NAND "شاملة": يمكنك بناء كل بوابة أخرى من NAND فقط. شريحة 4011 واحدة فيها أربع بوابات NAND.</li>
+      <li>ضع مكثفاً 100 nF من V<sub>DD</sub> إلى GND بجانب كل شريحة منطق.</li>
+    </ul>
+    <ul lang="id">
+      <li><b>Jangan pernah membiarkan input CMOS terbuka.</b> Input yang tidak dipakai ke V<sub>DD</sub> atau GND. Input tombol butuh pull-down (atau pull-up).</li>
+      <li>CMOS 4000 pada catu V<sub>DD</sub>: 1 yang sah di atas <b>70 %</b> V<sub>DD</sub>, 0 yang sah di bawah <b>30 %</b>. Di antaranya, hasilnya tidak pasti.</li>
+      <li>NAND itu "universal": semua gerbang lain bisa dibuat hanya dari NAND. Satu chip 4011 berisi empat gerbang NAND.</li>
+      <li>Pasang kapasitor 100 nF dari V<sub>DD</sub> ke GND di samping setiap chip logika.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Choose 0 or 1 for every box, then press Check.</p>
+    <p class="lead" lang="ar">اختر 0 أو 1 لكل خانة، ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Pilih 0 atau 1 untuk setiap kotak, lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Sentences into gates (middle school)</span><span lang="ar">جمل إلى بوابات (المرحلة المتوسطة)</span><span lang="id">Kalimat menjadi gerbang (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Everything from NAND (vocational school)</span><span lang="ar">كل شيء من NAND (المدرسة المهنية)</span><span lang="id">Semua dari NAND (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Logic levels between two systems (university and competitions)</span><span lang="ar">المستويات المنطقية بين نظامين (الجامعة والمسابقات)</span><span lang="id">Level logika antara dua sistem (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Draw an AND gate made from two NAND gates of a 4011, with pin numbers from the datasheet, two buttons with 10 kΩ pull-downs and an LED with resistor. Time: 15 minutes.</li>
+      <li>Build it on 9 V. Tie the inputs of the two unused gates to GND. Fill the truth table by measuring the output voltage for all 4 rows.</li>
+      <li>Pass: the table is right, every measured 1 is above 6.3 V and every 0 below 2.7 V, no input is left open.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>ارسم بوابة AND مصنوعة من بوابتي NAND في 4011، مع أرقام الأطراف من الـ datasheet، وزرّين مع مقاومتي خفض 10 kΩ، و LED مع مقاومة. الوقت: 15 دقيقة.</li>
+      <li>ابنِها على 9 V. صِل مداخل البوابتين غير المستخدمتين بـ GND. املأ جدول الحقيقة بقياس جهد الخرج للصفوف الأربعة.</li>
+      <li>النجاح: الجدول صحيح، كل 1 مقاس فوق 6.3 V وكل 0 تحت 2.7 V، ولا مدخل متروك مفتوحاً.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Gambar gerbang AND dari dua gerbang NAND 4011, dengan nomor pin dari datasheet, dua tombol dengan pull-down 10 kΩ dan LED dengan resistor. Waktu: 15 menit.</li>
+      <li>Rakit pada 9 V. Sambungkan input dua gerbang yang tidak dipakai ke GND. Isi tabel kebenaran dengan mengukur tegangan output untuk keempat baris.</li>
+      <li>Lulus: tabel benar, setiap 1 terukur di atas 6,3 V dan setiap 0 di bawah 2,7 V, tidak ada input yang terbuka.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-6"></span></p>
+    <ul class="checklist" data-key="basics-6">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED changes when you move your hand near the circuit?</span><span class="fix">An input is floating. Add a 10 kΩ pull-down (or pull-up) and tie unused inputs to GND or V<sub>DD</sub>.</span></span><span lang="ar"><span class="q">الـ LED يتغير عندما تقرّب يدك من الدائرة؟</span><span class="fix">مدخل عائم. أضف مقاومة خفض 10 kΩ (أو رفع) وصِل المداخل غير المستخدمة بـ GND أو V<sub>DD</sub>.</span></span><span lang="id"><span class="q">LED berubah saat tanganmu mendekati rangkaian?</span><span class="fix">Ada input mengambang. Tambah pull-down 10 kΩ (atau pull-up) dan sambungkan input yang tidak dipakai ke GND atau V<sub>DD</sub>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Nothing works at all?</span><span class="fix">Check the supply pins: on a 14-pin 4000 chip, pin 14 is V<sub>DD</sub> and pin 7 is GND (V<sub>SS</sub>). Check the notch to find pin 1.</span></span><span lang="ar"><span class="q">لا شيء يعمل أبداً؟</span><span class="fix">افحص أطراف التغذية: في شريحة 4000 ذات 14 طرفاً، الطرف 14 هو V<sub>DD</sub> والطرف 7 هو GND ‏(V<sub>SS</sub>). انظر إلى الحز لتجد الطرف 1.</span></span><span lang="id"><span class="q">Tidak ada yang bekerja sama sekali?</span><span class="fix">Cek pin catu: pada chip 4000 14 kaki, pin 14 adalah V<sub>DD</sub> dan pin 7 adalah GND (V<sub>SS</sub>). Lihat takik untuk menemukan pin 1.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output is the opposite of what you expect?</span><span class="fix">You used a NAND (4011) instead of an AND (4081), or the button pulls up instead of down.</span></span><span lang="ar"><span class="q">الخرج عكس ما تتوقع؟</span><span class="fix">استخدمت NAND ‏(4011) بدل AND ‏(4081)، أو الزر يرفع بدل أن يخفض.</span></span><span lang="id"><span class="q">Output kebalikan dari yang diharapkan?</span><span class="fix">Kamu memakai NAND (4011) bukan AND (4081), atau tombol menarik ke atas bukan ke bawah.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output voltage is in the middle, like 4 V on 9 V?</span><span class="fix">The output is loaded too much (LED without resistor) or an input is between 30 % and 70 %.</span></span><span lang="ar"><span class="q">جهد الخرج في المنتصف، مثل 4 V على 9 V؟</span><span class="fix">الخرج محمّل أكثر من اللازم (LED بدون مقاومة) أو مدخل بين 30 % و 70 %.</span></span><span lang="id"><span class="q">Tegangan output di tengah, seperti 4 V pada 9 V?</span><span class="fix">Output terlalu dibebani (LED tanpa resistor) atau ada input di antara 30 % dan 70 %.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your timing diagram answer is shifted by one slice?</span><span class="fix">Draw vertical lines at every edge of A and B first. Then read each slice on its own.</span></span><span lang="ar"><span class="q">إجابتك في مخطط التوقيت منزاحة بشريحة واحدة؟</span><span class="fix">ارسم أولاً خطوطاً عمودية عند كل حافة لـ A و B. ثم اقرأ كل شريحة وحدها.</span></span><span lang="id"><span class="q">Jawaban diagram waktumu bergeser satu irisan?</span><span class="fix">Gambar dulu garis tegak di setiap tepi A dan B. Lalu baca setiap irisan sendiri-sendiri.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="5-555-timer-and-pwm.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">5. The 555 timer and PWM</span><span lang="ar">5. المؤقّت 555 والـ PWM</span><span lang="id">5. Timer 555 dan PWM</span></a>
+    <a class="next" href="../instruments/index.html"><small><span lang="en">Next course &rarr;</span><span lang="ar">الدورة التالية &larr;</span><span lang="id">Kursus berikutnya &rarr;</span></small><span lang="en">Instruments and measurement evidence</span><span lang="ar">أجهزة القياس وإثبات القياس</span><span lang="id">Instrumen dan bukti ukur</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="6-digital-logic.js"></script>
+</body>
+</html>
