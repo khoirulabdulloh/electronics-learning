@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="محرك التيار المستمر" data-title-id="Motor DC" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>DC Motor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .hb-lab { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: center; }
   .hb-lab input[type=range] { width: 100%; accent-color: var(--amp); }
@@ -20,123 +21,284 @@
   table.truth tr.on td { background: #FFF1E6; font-weight: 700; }
   @media (max-width: 760px) { .hb-lab { grid-template-columns: 1fr; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 4</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 4.4</span>
-      <h1>DC motor</h1>
-      <p>A <mark>DC motor</mark> spins round and round, like a fan. It needs more power than a pin can give, so a <mark>motor driver chip</mark> switches the power for you. Then you choose the direction and the speed.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
-        <rect width="480" height="260" fill="#fff"/>
-        <rect x="20" y="20" width="100" height="220" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="140" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">~10</text><text x="114" y="84">9</text><text x="114" y="114">8</text><text x="114" y="174">5V</text><text x="114" y="224">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H220"/><path d="M120 80 H220"/><path d="M120 110 H220"/><path d="M120 170 H220"/><path d="M120 220 H220"/><path d="M330 90 H400 V94"/><path d="M330 150 H400 V146"/></g>
-        <rect x="220" y="30" width="110" height="205" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="10" fill="#1B2A41"><text x="226" y="54">1 EN</text><text x="226" y="84">2 IN1</text><text x="226" y="114">7 IN2</text><text x="226" y="174">8,16 VCC</text><text x="226" y="224">4,5 GND</text>
-          <text x="324" y="94" text-anchor="end">OUT1 3</text><text x="324" y="154" text-anchor="end">OUT2 6</text></g>
-        <text x="275" y="134" font-size="13" font-weight="800" fill="#1B2A41" text-anchor="middle">L293D</text>
-        <circle cx="400" cy="120" r="26" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="400" y="127" font-size="18" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
-        <text x="434" y="124" font-size="11" fill="#4A5A72">motor</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build the motor circuit</a></li>
-      <li><a href="#direction">2. Forward and backward</a></li>
-      <li><a href="#speed">3. Control the speed</a></li>
-      <li><a href="#functions">4. Motor functions</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 small DC motor</b><span>With a fan blade if you have one. In Tinkercad: "DC Motor".</span></div>
-      <div><b>1 motor driver L293D</b><span>A chip with 16 legs. In Tinkercad: "H-bridge Motor Driver".</span></div>
-      <div><b>Breadboard + about 12 wires</b><span>The TMP36 from <a href="3-3-temperature-sensor.html">Lesson 3.3</a> for the test project.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>DC motor</strong> – a motor that spins when current flows through it. Swap the two wires and it spins the other way</li>
-      <li><strong>Current</strong> – how much electricity flows. A pin gives about 20 mA; a small motor needs 100–250 mA</li>
-      <li><strong>Motor driver</strong> – a chip that switches big current for the motor, controlled by small signals from the pins</li>
-      <li><strong>H-bridge</strong> – four switches around the motor. Closing two of them sends current one way or the other</li>
-      <li><strong>EN (enable)</strong> – the "on" input of the driver. PWM on EN controls the speed</li>
-      <li><strong>IN1 / IN2</strong> – the direction inputs of the driver</li>
-    </ul>
-    <div class="note warn"><strong>Never connect a motor straight to a pin</strong><p>The motor pulls far more current than a pin can give, and when it stops it sends back voltage spikes. Both can break the board. Always use a driver like the L293D (it has protection diodes inside).</p></div>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build the motor circuit</h2>
-    <p class="lead">The L293D sits <mark>across the middle gap</mark> with its half-moon notch on the right. Three pins control it: <b>pin 10 → EN</b> (speed), <b>pin 9 → IN1</b> and <b>pin 8 → IN2</b> (direction). The motor connects to OUT1 and OUT2.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:620px">
-      <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 10 to L293D pin 1 EN, pin 9 to pin 2 IN1, pin 8 to pin 7 IN2, 5V to pins 8 and 16, GND to pins 4 and 5; L293D pins 3 and 6 to the motor">
-        <rect width="480" height="260" fill="#fff"/>
-        <rect x="20" y="20" width="100" height="220" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="140" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">~10</text><text x="114" y="84">9</text><text x="114" y="114">8</text><text x="114" y="174">5V</text><text x="114" y="224">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H220"/><path d="M120 80 H220"/><path d="M120 110 H220"/><path d="M120 170 H220"/><path d="M120 220 H220"/><path d="M330 90 H400 V94"/><path d="M330 150 H400 V146"/></g>
-        <rect x="220" y="30" width="110" height="205" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="10" fill="#1B2A41"><text x="226" y="54">1 EN</text><text x="226" y="84">2 IN1</text><text x="226" y="114">7 IN2</text><text x="226" y="174">8,16 VCC</text><text x="226" y="224">4,5 GND</text>
-          <text x="324" y="94" text-anchor="end">OUT1 3</text><text x="324" y="154" text-anchor="end">OUT2 6</text></g>
-        <text x="275" y="134" font-size="13" font-weight="800" fill="#1B2A41" text-anchor="middle">L293D</text>
-        <circle cx="400" cy="120" r="26" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="400" y="127" font-size="18" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
-        <text x="434" y="124" font-size="11" fill="#4A5A72">motor</text>
-      </svg>
-      <figcaption>Schematic. The numbers are the leg numbers of the L293D. Pin 16 powers the chip, pin 8 powers the motor.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring44" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: L293D across the gap in columns 8 to 15, notch on the right; pin 10 to 15a, pin 9 to 14a, pin 8 to 9a; 8a to the top plus rail; 11a to the top minus rail; 11j to the bottom minus rail; 15j to the bottom plus rail; motor wires in 13c and 10d; the top and bottom rails joined at the left end; board GND and 5V to the bottom rails"></svg>
-      <figcaption>Wiring diagram. The chip's leg 1 is top right (next to the notch); the small numbers on the chip are its leg numbers. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins44" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pins 10, 9 and 8 on the top header; 5V and GND on the bottom header"></svg>
-      <figcaption>Pin map: pins 10, 9, 8 on the <b>top</b> row; 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>purple</td><td>board pin 10</td><td>column 15, row a (chip leg 1, EN)</td></tr>
-      <tr><td>2</td><td>blue</td><td>board pin 9</td><td>column 14, row a (chip leg 2, IN1)</td></tr>
-      <tr><td>3</td><td>green</td><td>board pin 8</td><td>column 9, row a (chip leg 7, IN2)</td></tr>
-      <tr><td>4</td><td>red</td><td>column 8, row a (chip leg 8, motor power)</td><td>top + rail</td></tr>
-      <tr><td>5</td><td>black</td><td>column 11, row a (chip leg 5, GND)</td><td>top − rail</td></tr>
-      <tr><td>6</td><td>black</td><td>column 11, row j (chip leg 12, GND)</td><td>bottom − rail</td></tr>
-      <tr><td>7</td><td>red</td><td>column 15, row j (chip leg 16, chip power)</td><td>bottom + rail</td></tr>
-      <tr><td>8, 9</td><td>black, red</td><td>top − rail, top + rail (left end)</td><td>bottom − rail, bottom + rail</td></tr>
-      <tr><td>10, 11</td><td>black, red</td><td>board GND, board 5V</td><td>bottom − rail, bottom + rail</td></tr>
-      <tr><td>motor</td><td>red, black</td><td>motor wires</td><td>column 13, row c (leg 3) and column 10, row d (leg 6)</td></tr>
-    </tbody></table></div>
-    <div class="note"><strong>Power for the motor</strong><p>A small kit motor can run from the board's 5V for these tests. For a bigger motor, connect chip leg 8 to a battery pack instead (battery − to GND), so the board does not restart.</p></div>
-    <h3>In Tinkercad</h3>
-    <ol class="steps">
-      <li>Search <b>H-bridge Motor Driver</b> and put it across the middle gap. Hover over its legs to see the names (Enable 1&amp;2, Input 1, Output 1 …).</li>
-      <li>Search <b>DC Motor</b>, place it next to the breadboard and wire its two ends to Output 1 and Output 2.</li>
-      <li>Wire the rest like the table, start the simulation, and watch the motor's speed (rpm) on the motor.</li>
-    </ol>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 4</span>
+<span class="crumb" lang="ar">Arduino · الجزء 4</span>
+<span class="crumb" lang="id">Arduino · Bagian 4</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 4.4</span>
+<span class="part-num" lang="ar">الدرس 4.4</span>
+<span class="part-num" lang="id">Pelajaran 4.4</span>
+<h1 lang="en">DC motor</h1>
+<h1 lang="ar">محرك التيار المستمر</h1>
+<h1 lang="id">Motor DC</h1>
+<p lang="en">A <mark>DC motor</mark> spins round and round, like a fan. It needs more power than a pin can give, so a <mark>motor driver chip</mark> switches the power for you. Then you choose the direction and the speed.</p>
+<p lang="ar"><mark>محرك التيار المستمر (DC)</mark> يدور ويدور مثل المروحة. يحتاج طاقة أكبر مما يستطيع الدبوس إعطاءه، لذلك تبدّل لك <mark>شريحة تشغيل المحرك</mark> الطاقة. ثم تختار الاتجاه والسرعة.</p>
+<p lang="id"><mark>Motor DC</mark> berputar terus, seperti kipas. Ia butuh daya lebih besar daripada yang bisa diberikan sebuah pin, jadi <mark>chip driver motor</mark> menyalakan daya untukmu. Lalu kamu memilih arah dan kecepatan.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="260" width="480"></rect>
+<rect fill="#E0F3F4" height="220" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="20"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="140">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">~10</text><text x="114" y="84">9</text><text x="114" y="114">8</text><text x="114" y="174">5V</text><text x="114" y="224">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H220"></path><path d="M120 80 H220"></path><path d="M120 110 H220"></path><path d="M120 170 H220"></path><path d="M120 220 H220"></path><path d="M330 90 H400 V94"></path><path d="M330 150 H400 V146"></path></g>
+<rect fill="#fff" height="205" rx="4" stroke="#1B2A41" stroke-width="3" width="110" x="220" y="30"></rect>
+<g fill="#1B2A41" font-size="10"><text x="226" y="54">1 EN</text><text x="226" y="84">2 IN1</text><text x="226" y="114">7 IN2</text><text x="226" y="174">8,16 VCC</text><text x="226" y="224">4,5 GND</text>
+<text text-anchor="end" x="324" y="94">OUT1 3</text><text text-anchor="end" x="324" y="154">OUT2 6</text></g>
+<text fill="#1B2A41" font-size="13" font-weight="800" text-anchor="middle" x="275" y="134">L293D</text>
+<circle cx="400" cy="120" fill="#fff" r="26" stroke="#1B2A41" stroke-width="3"></circle>
+<text fill="#1B2A41" font-size="18" font-weight="800" text-anchor="middle" x="400" y="127">M</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="434" y="124">motor</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="434" y="124">المحرك</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="434" y="124">motor</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build the motor circuit</a>
+<a href="#build" lang="ar">1. ابنِ دارة المحرك</a>
+<a href="#build" lang="id">1. Rangkai motor</a></li>
+<li><a href="#direction" lang="en">2. Forward and backward</a>
+<a href="#direction" lang="ar">2. للأمام وللخلف</a>
+<a href="#direction" lang="id">2. Maju dan mundur</a></li>
+<li><a href="#speed" lang="en">3. Control the speed</a>
+<a href="#speed" lang="ar">3. تحكّم في السرعة</a>
+<a href="#speed" lang="id">3. Atur kecepatan</a></li>
+<li><a href="#functions" lang="en">4. Motor functions</a>
+<a href="#functions" lang="ar">4. دوال المحرك</a>
+<a href="#functions" lang="id">4. Fungsi motor</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 small DC motor</b>
+<b lang="ar">محرك DC صغير واحد</b>
+<b lang="id">1 motor DC kecil</b><span lang="en">With a fan blade if you have one. In Tinkercad: "DC Motor".</span>
+<span lang="ar">مع ريشة مروحة إن وُجدت. في Tinkercad: "DC Motor".</span>
+<span lang="id">Dengan baling-baling kipas jika ada. Di Tinkercad: "DC Motor".</span></div>
+<div><b lang="en">1 motor driver L293D</b>
+<b lang="ar">شريحة تشغيل محرك L293D واحدة</b>
+<b lang="id">1 driver motor L293D</b><span lang="en">A chip with 16 legs. In Tinkercad: "H-bridge Motor Driver".</span>
+<span lang="ar">شريحة بـ 16 رجلاً. في Tinkercad: "H-bridge Motor Driver".</span>
+<span lang="id">Chip dengan 16 kaki. Di Tinkercad: "H-bridge Motor Driver".</span></div>
+<div><b lang="en">Breadboard + about 12 wires</b>
+<b lang="ar">لوحة تجارب + نحو 12 سلكاً</b>
+<b lang="id">Breadboard + sekitar 12 kabel</b><span lang="en">The TMP36 from <a href="3-3-temperature-sensor.html">Lesson 3.3</a> for the test project.</span>
+<span lang="ar">حسّاس TMP36 من <a href="3-3-temperature-sensor.html">الدرس 3.3</a> لمشروع الاختبار.</span>
+<span lang="id">TMP36 dari <a href="3-3-temperature-sensor.html">Pelajaran 3.3</a> untuk proyek uji.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>DC motor</strong> – a motor that spins when current flows through it. Swap the two wires and it spins the other way</li>
+<li lang="ar"><strong>محرك DC</strong> – محرك يدور عندما يمر فيه تيار. بدّل سلكيه فيدور في الاتجاه الآخر</li>
+<li lang="id"><strong>Motor DC</strong> – motor yang berputar saat arus mengalir. Tukar kedua kabelnya dan ia berputar ke arah sebaliknya</li>
+<li lang="en"><strong>Current</strong> – how much electricity flows. A pin gives about 20 mA; a small motor needs 100–250 mA</li>
+<li lang="ar"><strong>التيار (Current)</strong> – مقدار الكهرباء المتدفقة. يعطي الدبوس نحو 20 mA، ويحتاج محرك صغير 100–250 mA</li>
+<li lang="id"><strong>Arus (Current)</strong> – seberapa banyak listrik mengalir. Sebuah pin memberi sekitar 20 mA; motor kecil butuh 100–250 mA</li>
+<li lang="en"><strong>Motor driver</strong> – a chip that switches big current for the motor, controlled by small signals from the pins</li>
+<li lang="ar"><strong>مشغّل المحرك (Motor driver)</strong> – شريحة تبدّل التيار الكبير للمحرك، وتتحكم بها إشارات صغيرة من الدبابيس</li>
+<li lang="id"><strong>Driver motor</strong> – chip yang mengalirkan arus besar untuk motor, dikendalikan sinyal kecil dari pin</li>
+<li lang="en"><strong>H-bridge</strong> – four switches around the motor. Closing two of them sends current one way or the other</li>
+<li lang="ar"><strong>الجسر H (H-bridge)</strong> – أربعة مفاتيح حول المحرك. إغلاق اثنين منها يرسل التيار في اتجاه أو في الآخر</li>
+<li lang="id"><strong>H-bridge</strong> – empat saklar di sekitar motor. Menutup dua di antaranya mengirim arus ke satu arah atau arah lainnya</li>
+<li lang="en"><strong>EN (enable)</strong> – the "on" input of the driver. PWM on EN controls the speed</li>
+<li lang="ar"><strong>EN (التمكين)</strong> – مدخل "التشغيل" في المشغّل. تتحكم PWM على EN بالسرعة</li>
+<li lang="id"><strong>EN (enable)</strong> – input "hidup" pada driver. PWM pada EN mengatur kecepatan</li>
+<li lang="en"><strong>IN1 / IN2</strong> – the direction inputs of the driver</li>
+<li lang="ar"><strong>IN1 / IN2</strong> – مدخلا الاتجاه في المشغّل</li>
+<li lang="id"><strong>IN1 / IN2</strong> – input arah pada driver</li>
+</ul>
+<div class="note warn"><strong lang="en">Never connect a motor straight to a pin</strong>
+<strong lang="ar">لا توصّل المحرك مباشرة بدبوس أبداً</strong>
+<strong lang="id">Jangan pernah menyambung motor langsung ke pin</strong><p lang="en">The motor pulls far more current than a pin can give, and when it stops it sends back voltage spikes. Both can break the board. Always use a driver like the L293D (it has protection diodes inside).</p>
+<p lang="ar">يسحب المحرك تياراً أكبر بكثير مما يعطيه الدبوس، وعندما يتوقف يعيد نبضات جهد. كلاهما قد يتلف اللوحة. استخدم دائماً مشغّلاً مثل L293D (فيه ثنائيات حماية بداخله).</p>
+<p lang="id">Motor menarik arus jauh lebih besar daripada yang bisa diberikan pin, dan saat berhenti ia mengirim balik lonjakan tegangan. Keduanya bisa merusak papan. Selalu pakai driver seperti L293D (ia punya dioda pelindung di dalamnya).</p></div>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build the motor circuit</h2>
+<h2 lang="ar">ابنِ دارة المحرك</h2>
+<h2 lang="id">Rangkai motor</h2>
+<p class="lead" lang="en">The L293D sits <mark>across the middle gap</mark> with its half-moon notch on the right. Three pins control it: <b>pin 10 → EN</b> (speed), <b>pin 9 → IN1</b> and <b>pin 8 → IN2</b> (direction). The motor connects to OUT1 and OUT2.</p>
+<p class="lead" lang="ar">توضع L293D <mark>عبر الفجوة الوسطى</mark> وشقّها نصف القمر على اليمين. ثلاثة دبابيس تتحكم بها: <b>الدبوس 10 ← EN</b> (السرعة)، و<b>الدبوس 9 ← IN1</b> و<b>الدبوس 8 ← IN2</b> (الاتجاه). ويتصل المحرك بـ OUT1 و OUT2.</p>
+<p class="lead" lang="id">L293D dipasang <mark>melintasi celah tengah</mark> dengan takik setengah bulan di kanan. Tiga pin mengendalikannya: <b>pin 10 → EN</b> (kecepatan), <b>pin 9 → IN1</b> dan <b>pin 8 → IN2</b> (arah). Motor tersambung ke OUT1 dan OUT2.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:620px">
+<svg aria-label="Schematic: pin 10 to L293D pin 1 EN, pin 9 to pin 2 IN1, pin 8 to pin 7 IN2, 5V to pins 8 and 16, GND to pins 4 and 5; L293D pins 3 and 6 to the motor" data-label-ar="مخطط: الدبوس 10 إلى الرجل 1 EN في L293D، والدبوس 9 إلى الرجل 2 IN1، والدبوس 8 إلى الرجل 7 IN2، و5V إلى الرجلين 8 و16، و GND إلى الرجلين 4 و5؛ الرجلان 3 و6 إلى المحرك" data-label-id="Skema: pin 10 ke kaki 1 EN L293D, pin 9 ke kaki 2 IN1, pin 8 ke kaki 7 IN2, 5V ke kaki 8 dan 16, GND ke kaki 4 dan 5; kaki 3 dan 6 L293D ke motor" role="img" viewbox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="260" width="480"></rect>
+<rect fill="#E0F3F4" height="220" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="20"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="140">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">~10</text><text x="114" y="84">9</text><text x="114" y="114">8</text><text x="114" y="174">5V</text><text x="114" y="224">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H220"></path><path d="M120 80 H220"></path><path d="M120 110 H220"></path><path d="M120 170 H220"></path><path d="M120 220 H220"></path><path d="M330 90 H400 V94"></path><path d="M330 150 H400 V146"></path></g>
+<rect fill="#fff" height="205" rx="4" stroke="#1B2A41" stroke-width="3" width="110" x="220" y="30"></rect>
+<g fill="#1B2A41" font-size="10"><text x="226" y="54">1 EN</text><text x="226" y="84">2 IN1</text><text x="226" y="114">7 IN2</text><text x="226" y="174">8,16 VCC</text><text x="226" y="224">4,5 GND</text>
+<text text-anchor="end" x="324" y="94">OUT1 3</text><text text-anchor="end" x="324" y="154">OUT2 6</text></g>
+<text fill="#1B2A41" font-size="13" font-weight="800" text-anchor="middle" x="275" y="134">L293D</text>
+<circle cx="400" cy="120" fill="#fff" r="26" stroke="#1B2A41" stroke-width="3"></circle>
+<text fill="#1B2A41" font-size="18" font-weight="800" text-anchor="middle" x="400" y="127">M</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="434" y="124">motor</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="434" y="124">المحرك</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="434" y="124">motor</text>
+</svg>
+<figcaption lang="en">Schematic. The numbers are the leg numbers of the L293D. Pin 16 powers the chip, pin 8 powers the motor.</figcaption>
+<figcaption lang="ar">المخطط. الأرقام هي أرقام أرجل L293D. الرجل 16 تغذي الشريحة، والرجل 8 تغذي المحرك.</figcaption>
+<figcaption lang="id">Skema. Angka adalah nomor kaki L293D. Kaki 16 memberi daya ke chip, kaki 8 memberi daya ke motor.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: L293D across the gap in columns 8 to 15, notch on the right; pin 10 to 15a, pin 9 to 14a, pin 8 to 9a; 8a to the top plus rail; 11a to the top minus rail; 11j to the bottom minus rail; 15j to the bottom plus rail; motor wires in 13c and 10d; the top and bottom rails joined at the left end; board GND and 5V to the bottom rails" data-label-ar="التوصيل: L293D عبر الفجوة في الأعمدة 8 إلى 15 والشق على اليمين؛ الدبوس 10 إلى 15a، الدبوس 9 إلى 14a، الدبوس 8 إلى 9a؛ 8a إلى سكة + العليا؛ 11a إلى سكة − العليا؛ 11j إلى سكة − السفلية؛ 15j إلى سكة + السفلية؛ سلكا المحرك في 13c و10d؛ السكتان العليا والسفلية موصولتان عند الطرف الأيسر؛ GND و5V اللوحة إلى السكتين السفليتين" data-label-id="Pengkabelan: L293D melintasi celah di kolom 8 sampai 15, takik di kanan; pin 10 ke 15a, pin 9 ke 14a, pin 8 ke 9a; 8a ke rel plus atas; 11a ke rel minus atas; 11j ke rel minus bawah; 15j ke rel plus bawah; kabel motor di 13c dan 10d; rel atas dan bawah disambung di ujung kiri; GND dan 5V papan ke rel bawah" id="wiring44" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. The chip's leg 1 is top right (next to the notch); the small numbers on the chip are its leg numbers. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل. الرجل 1 للشريحة في أعلى اليمين (بجانب الشق)؛ والأرقام الصغيرة على الشريحة هي أرقام أرجلها. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan. Kaki 1 chip ada di kanan atas (di samping takik); angka kecil di chip adalah nomor kakinya. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pins 10, 9 and 8 on the top header; 5V and GND on the bottom header" data-label-ar="خريطة الدبابيس: الدبابيس 10 و9 و8 على الصف العلوي؛ 5V و GND على الصف السفلي" data-label-id="Peta pin: pin 10, 9, 8 di header atas; 5V dan GND di header bawah" id="pins44" role="img" viewbox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: pins 10, 9, 8 on the <b>top</b> row; 5V and GND on the <b>bottom</b> row. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: الدبابيس 10 و9 و8 في الصف <b>العلوي</b>؛ و5V و GND في الصف <b>السفلي</b>. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: pin 10, 9, 8 di baris <b>atas</b>; 5V dan GND di baris <b>bawah</b>. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">board pin 10</td>
+<td lang="ar">دبوس اللوحة 10</td>
+<td lang="id">pin papan 10</td><td lang="en">column 15, row a (chip leg 1, EN)</td>
+<td lang="ar">العمود 15، الصف a (رجل الشريحة 1، EN)</td>
+<td lang="id">kolom 15, baris a (kaki chip 1, EN)</td></tr>
+<tr><td>2</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board pin 9</td>
+<td lang="ar">دبوس اللوحة 9</td>
+<td lang="id">pin papan 9</td><td lang="en">column 14, row a (chip leg 2, IN1)</td>
+<td lang="ar">العمود 14، الصف a (رجل الشريحة 2، IN1)</td>
+<td lang="id">kolom 14, baris a (kaki chip 2, IN1)</td></tr>
+<tr><td>3</td><td lang="en">green</td>
+<td lang="ar">أخضر</td>
+<td lang="id">hijau</td><td lang="en">board pin 8</td>
+<td lang="ar">دبوس اللوحة 8</td>
+<td lang="id">pin papan 8</td><td lang="en">column 9, row a (chip leg 7, IN2)</td>
+<td lang="ar">العمود 9، الصف a (رجل الشريحة 7، IN2)</td>
+<td lang="id">kolom 9, baris a (kaki chip 7, IN2)</td></tr>
+<tr><td>4</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 8, row a (chip leg 8, motor power)</td>
+<td lang="ar">العمود 8، الصف a (رجل الشريحة 8، طاقة المحرك)</td>
+<td lang="id">kolom 8, baris a (kaki chip 8, daya motor)</td><td lang="en">top + rail</td>
+<td lang="ar">سكة + العليا</td>
+<td lang="id">rel + atas</td></tr>
+<tr><td>5</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 11, row a (chip leg 5, GND)</td>
+<td lang="ar">العمود 11، الصف a (رجل الشريحة 5، GND)</td>
+<td lang="id">kolom 11, baris a (kaki chip 5, GND)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+<tr><td>6</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 11, row j (chip leg 12, GND)</td>
+<td lang="ar">العمود 11، الصف j (رجل الشريحة 12، GND)</td>
+<td lang="id">kolom 11, baris j (kaki chip 12, GND)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>7</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 15, row j (chip leg 16, chip power)</td>
+<td lang="ar">العمود 15، الصف j (رجل الشريحة 16، طاقة الشريحة)</td>
+<td lang="id">kolom 15, baris j (kaki chip 16, daya chip)</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>8, 9</td><td lang="en">black, red</td>
+<td lang="ar">أسود، أحمر</td>
+<td lang="id">hitam, merah</td><td lang="en">top − rail, top + rail (left end)</td>
+<td lang="ar">سكة − العليا، سكة + العليا (الطرف الأيسر)</td>
+<td lang="id">rel − atas, rel + atas (ujung kiri)</td><td lang="en">bottom − rail, bottom + rail</td>
+<td lang="ar">سكة − السفلية، سكة + السفلية</td>
+<td lang="id">rel − bawah, rel + bawah</td></tr>
+<tr><td>10, 11</td><td lang="en">black, red</td>
+<td lang="ar">أسود، أحمر</td>
+<td lang="id">hitam, merah</td><td lang="en">board GND, board 5V</td>
+<td lang="ar">GND اللوحة، 5V اللوحة</td>
+<td lang="id">GND papan, 5V papan</td><td lang="en">bottom − rail, bottom + rail</td>
+<td lang="ar">سكة − السفلية، سكة + السفلية</td>
+<td lang="id">rel − bawah, rel + bawah</td></tr>
+<tr><td lang="en">motor</td>
+<td lang="ar">المحرك</td>
+<td lang="id">motor</td><td lang="en">red, black</td>
+<td lang="ar">أحمر، أسود</td>
+<td lang="id">merah, hitam</td><td lang="en">motor wires</td>
+<td lang="ar">سلكا المحرك</td>
+<td lang="id">kabel motor</td><td lang="en">column 13, row c (leg 3) and column 10, row d (leg 6)</td>
+<td lang="ar">العمود 13، الصف c (الرجل 3) والعمود 10، الصف d (الرجل 6)</td>
+<td lang="id">kolom 13, baris c (kaki 3) dan kolom 10, baris d (kaki 6)</td></tr>
+</tbody></table></div>
+<div class="note"><strong lang="en">Power for the motor</strong>
+<strong lang="ar">طاقة المحرك</strong>
+<strong lang="id">Daya untuk motor</strong><p lang="en">A small kit motor can run from the board's 5V for these tests. For a bigger motor, connect chip leg 8 to a battery pack instead (battery − to GND), so the board does not restart.</p>
+<p lang="ar">يستطيع محرك صغير من المجموعة أن يعمل من 5V اللوحة في هذه التجارب. أما المحرك الأكبر فصِل رجل الشريحة 8 بحزمة بطاريات بدلاً من ذلك (سالب البطارية إلى GND) حتى لا تعيد اللوحة التشغيل.</p>
+<p lang="id">Motor kecil dari kit bisa berjalan dari 5V papan untuk percobaan ini. Untuk motor lebih besar, sambungkan kaki chip 8 ke baterai (baterai − ke GND), agar papan tidak restart.</p></div>
+<h3 lang="en">In Tinkercad</h3>
+<h3 lang="ar">في Tinkercad</h3>
+<h3 lang="id">Di Tinkercad</h3>
+<ol class="steps">
+<li lang="en">Search <b>H-bridge Motor Driver</b> and put it across the middle gap. Hover over its legs to see the names (Enable 1&amp;2, Input 1, Output 1 …).</li>
+<li lang="ar">ابحث عن <b>H-bridge Motor Driver</b> وضعه عبر الفجوة الوسطى. مرّر المؤشر فوق أرجله لترى أسماءها (Enable 1&amp;2 و Input 1 و Output 1 …).</li>
+<li lang="id">Cari <b>H-bridge Motor Driver</b> dan letakkan melintasi celah tengah. Arahkan kursor ke kakinya untuk melihat namanya (Enable 1&amp;2, Input 1, Output 1 …).</li>
+<li lang="en">Search <b>DC Motor</b>, place it next to the breadboard and wire its two ends to Output 1 and Output 2.</li>
+<li lang="ar">ابحث عن <b>DC Motor</b>، وضعه بجانب لوحة التجارب، وصِل طرفيه بـ Output 1 و Output 2.</li>
+<li lang="id">Cari <b>DC Motor</b>, letakkan di samping breadboard, dan sambungkan kedua ujungnya ke Output 1 dan Output 2.</li>
+<li lang="en">Wire the rest like the table, start the simulation, and watch the motor's speed (rpm) on the motor.</li>
+<li lang="ar">صِل الباقي كما في الجدول، وابدأ المحاكاة، وراقب سرعة المحرك (rpm) عليه.</li>
+<li lang="id">Sambungkan sisanya seperti di tabel, mulai simulasi, dan lihat kecepatan motor (rpm) pada motor.</li>
+</ol>
+<pre data-hl="">
 // Lesson 4.4 - motor forward at full speed
 const int enPin = 10;   // EN: on/off and speed (a ~ pin)
 const int in1 = 9;      // IN1: direction
@@ -154,59 +316,94 @@ void setup() {
 void loop() {
 }
 </pre>
-    <div id="turn-spin"></div>
-  </section>
-
-  <section class="part" id="direction">
-    <span class="part-num">Part 2</span>
-    <h2>Forward and backward</h2>
-    <p class="lead">Inside the L293D is an <mark>H-bridge</mark>. IN1 and IN2 decide which way the current flows through the motor, and so which way it spins.</p>
-    <div class="lab">
-      <h3>Try it: set IN1, IN2 and EN</h3>
-      <div class="hb-lab">
-        <svg class="diagram" viewBox="0 0 200 200" role="img" aria-label="The motor with a fan">
-          <rect width="200" height="200" fill="#fff"/>
-          <circle cx="100" cy="100" r="80" fill="#E9EDF2" stroke="#1B2A41" stroke-width="3"/>
-          <g id="hbFan"><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2"/><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2" transform="rotate(120 100 100)"/><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2" transform="rotate(240 100 100)"/></g>
-          <circle cx="100" cy="100" r="12" fill="#1B2A41"/>
-        </svg>
-        <div>
-          <div class="hb-row seg" role="group" aria-label="IN1"><button type="button" data-in="1" data-v="1" aria-pressed="true">IN1 HIGH</button><button type="button" data-in="1" data-v="0" aria-pressed="false">IN1 LOW</button></div>
-          <div class="hb-row seg" role="group" aria-label="IN2"><button type="button" data-in="2" data-v="1" aria-pressed="false">IN2 HIGH</button><button type="button" data-in="2" data-v="0" aria-pressed="true">IN2 LOW</button></div>
-          <label for="hbEn"><b>EN (analogWrite 0–255):</b></label>
-          <input type="range" id="hbEn" min="0" max="255" value="255">
-          <div class="kv" id="hbOut" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-    <div class="scroll"><table class="truth"><thead><tr><th>IN1</th><th>IN2</th><th>Motor (EN on)</th></tr></thead><tbody id="hbTable">
-      <tr data-k="10"><td>HIGH</td><td>LOW</td><td>forward ↻</td></tr>
-      <tr data-k="01"><td>LOW</td><td>HIGH</td><td>backward ↺</td></tr>
-      <tr data-k="00"><td>LOW</td><td>LOW</td><td>stop</td></tr>
-      <tr data-k="11"><td>HIGH</td><td>HIGH</td><td>stop (brake)</td></tr>
-    </tbody></table></div>
-    <p>EN LOW (or <code>analogWrite(enPin, 0)</code>) also stops the motor, whatever IN1 and IN2 are.</p>
-    <div id="turn-direction"></div>
-  </section>
-
-  <section class="part" id="speed">
-    <span class="part-num">Part 3</span>
-    <h2>Control the speed</h2>
-    <p class="lead">EN is on a <mark>~ pin</mark>, so you can use <code>analogWrite</code> like for dimming an LED in <a href="2-3-dimming-with-pwm.html">Lesson 2.3</a>: 0 = stopped, 255 = full speed.</p>
-<pre data-hl>
+<div id="turn-spin"></div>
+</section>
+<section class="part" id="direction">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Forward and backward</h2>
+<h2 lang="ar">للأمام وللخلف</h2>
+<h2 lang="id">Maju dan mundur</h2>
+<p class="lead" lang="en">Inside the L293D is an <mark>H-bridge</mark>. IN1 and IN2 decide which way the current flows through the motor, and so which way it spins.</p>
+<p class="lead" lang="ar">داخل L293D يوجد <mark>جسر H</mark>. يقرر IN1 و IN2 الاتجاه الذي يمر فيه التيار عبر المحرك، وبالتالي اتجاه دورانه.</p>
+<p class="lead" lang="id">Di dalam L293D ada <mark>H-bridge</mark>. IN1 dan IN2 menentukan arah arus mengalir lewat motor, dan karena itu arah putarannya.</p>
+<div class="lab">
+<h3 lang="en">Try it: set IN1, IN2 and EN</h3>
+<h3 lang="ar">جرّب: اضبط IN1 و IN2 و EN</h3>
+<h3 lang="id">Coba: atur IN1, IN2, dan EN</h3>
+<div class="hb-lab">
+<svg aria-label="The motor with a fan" class="diagram" data-label-ar="المحرك مع مروحة" data-label-id="Motor dengan kipas" role="img" viewbox="0 0 200 200">
+<rect fill="#fff" height="200" width="200"></rect>
+<circle cx="100" cy="100" fill="#E9EDF2" r="80" stroke="#1B2A41" stroke-width="3"></circle>
+<g id="hbFan"><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2"></path><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2" transform="rotate(120 100 100)"></path><path d="M100 100 C80 80 82 34 100 24 C118 34 120 80 100 100 Z" fill="#D9621E" stroke="#1B2A41" stroke-width="2" transform="rotate(240 100 100)"></path></g>
+<circle cx="100" cy="100" fill="#1B2A41" r="12"></circle>
+</svg>
+<div>
+<div aria-label="IN1" class="hb-row seg" role="group"><button aria-pressed="true" data-in="1" data-v="1" type="button">IN1 HIGH</button><button aria-pressed="false" data-in="1" data-v="0" type="button">IN1 LOW</button></div>
+<div aria-label="IN2" class="hb-row seg" role="group"><button aria-pressed="false" data-in="2" data-v="1" type="button">IN2 HIGH</button><button aria-pressed="true" data-in="2" data-v="0" type="button">IN2 LOW</button></div>
+<label for="hbEn"><b lang="en">EN (analogWrite 0–255):</b>
+<b lang="ar">EN (analogWrite 0–255):</b>
+<b lang="id">EN (analogWrite 0–255):</b></label>
+<input id="hbEn" max="255" min="0" type="range" value="255"/>
+<div aria-live="polite" class="kv" id="hbOut"></div>
+</div>
+</div>
+</div>
+<div class="scroll"><table class="truth"><thead><tr><th>IN1</th><th>IN2</th><th lang="en">Motor (EN on)</th>
+<th lang="ar">المحرك (EN يعمل)</th>
+<th lang="id">Motor (EN aktif)</th></tr></thead><tbody id="hbTable">
+<tr data-k="10"><td>HIGH</td><td>LOW</td><td lang="en">forward ↻</td>
+<td lang="ar">للأمام ↻</td>
+<td lang="id">maju ↻</td></tr>
+<tr data-k="01"><td>LOW</td><td>HIGH</td><td lang="en">backward ↺</td>
+<td lang="ar">للخلف ↺</td>
+<td lang="id">mundur ↺</td></tr>
+<tr data-k="00"><td>LOW</td><td>LOW</td><td lang="en">stop</td>
+<td lang="ar">توقف</td>
+<td lang="id">berhenti</td></tr>
+<tr data-k="11"><td>HIGH</td><td>HIGH</td><td lang="en">stop (brake)</td>
+<td lang="ar">توقف (فرملة)</td>
+<td lang="id">berhenti (rem)</td></tr>
+</tbody></table></div>
+<p lang="en">EN LOW (or <code>analogWrite(enPin, 0)</code>) also stops the motor, whatever IN1 and IN2 are.</p>
+<p lang="ar">وكذلك EN منخفض LOW (أو <code>analogWrite(enPin, 0)</code>) يوقف المحرك مهما كانت IN1 و IN2.</p>
+<p lang="id">EN LOW (atau <code>analogWrite(enPin, 0)</code>) juga menghentikan motor, apa pun IN1 dan IN2.</p>
+<div id="turn-direction"></div>
+</section>
+<section class="part" id="speed">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Control the speed</h2>
+<h2 lang="ar">تحكّم في السرعة</h2>
+<h2 lang="id">Atur kecepatan</h2>
+<p class="lead" lang="en">EN is on a <mark>~ pin</mark>, so you can use <code>analogWrite</code> like for dimming an LED in <a href="2-3-dimming-with-pwm.html">Lesson 2.3</a>: 0 = stopped, 255 = full speed.</p>
+<p class="lead" lang="ar">EN على <mark>دبوس ~</mark>، فتستطيع استخدام <code>analogWrite</code> مثل تعتيم LED في <a href="2-3-dimming-with-pwm.html">الدرس 2.3</a>: 0 = متوقف، 255 = أقصى سرعة.</p>
+<p class="lead" lang="id">EN ada di <mark>pin ~</mark>, jadi kamu bisa memakai <code>analogWrite</code> seperti meredupkan LED di <a href="2-3-dimming-with-pwm.html">Pelajaran 2.3</a>: 0 = berhenti, 255 = kecepatan penuh.</p>
+<pre data-hl="">
 digitalWrite(in1, HIGH);    // forward
 digitalWrite(in2, LOW);
 analogWrite(enPin, 128);    // about half speed
 </pre>
-    <div class="note"><strong>Slow speeds</strong><p>A real motor needs a push to start. Below about 60–80 it may only hum and not turn. That is normal: start at a higher speed, or use 100 and up.</p></div>
-    <div id="turn-speed"></div>
-  </section>
-
-  <section class="part" id="functions">
-    <span class="part-num">Part 4</span>
-    <h2>Motor functions</h2>
-    <p class="lead">Three lines for every move is a lot. Put them in <mark>your own functions</mark>: then <code>forward(200);</code> is all you write.</p>
-<pre data-hl>
+<div class="note"><strong lang="en">Slow speeds</strong>
+<strong lang="ar">السرعات المنخفضة</strong>
+<strong lang="id">Kecepatan rendah</strong><p lang="en">A real motor needs a push to start. Below about 60–80 it may only hum and not turn. That is normal: start at a higher speed, or use 100 and up.</p>
+<p lang="ar">يحتاج المحرك الحقيقي إلى دفعة ليبدأ. تحت نحو 60–80 قد يطنّ فقط ولا يدور. هذا طبيعي: ابدأ بسرعة أعلى، أو استخدم 100 فأكثر.</p>
+<p lang="id">Motor asli butuh dorongan untuk mulai. Di bawah sekitar 60–80 ia mungkin hanya berdengung dan tidak berputar. Itu normal: mulai dari kecepatan lebih tinggi, atau pakai 100 ke atas.</p></div>
+<div id="turn-speed"></div>
+</section>
+<section class="part" id="functions">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Motor functions</h2>
+<h2 lang="ar">دوال المحرك</h2>
+<h2 lang="id">Fungsi motor</h2>
+<p class="lead" lang="en">Three lines for every move is a lot. Put them in <mark>your own functions</mark>: then <code>forward(200);</code> is all you write.</p>
+<p class="lead" lang="ar">ثلاثة أسطر لكل حركة كثير. ضعها في <mark>دوالك الخاصة</mark>: فيكفيك كتابة <code>forward(200);</code>.</p>
+<p class="lead" lang="id">Tiga baris untuk setiap gerakan itu banyak. Taruh di <mark>fungsimu sendiri</mark>: lalu cukup menulis <code>forward(200);</code>.</p>
+<pre data-hl="">
 void forward(int speed) {
   digitalWrite(in1, HIGH);
   digitalWrite(in2, LOW);
@@ -217,74 +414,164 @@ void stopMotor() {
   analogWrite(enPin, 0);
 }
 </pre>
-    <div id="turn-functions"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: smart fan</h2>
-    <p class="lead">A fan that switches itself on when it gets warm. Add the <mark>TMP36</mark> from Lesson 3.3 on <b>A0</b> (bottom half, columns 3–5).</p>
-    <figure class="wide">
-      <svg id="wiring44b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the motor circuit, plus the TMP36 in 3h, 4h and 5h with 3j to the plus rail, 5j to the minus rail and A0 to 4j"></svg>
-      <figcaption>Wiring for the test project: the motor circuit from Part 1, plus the TMP36 (flat side to the front) on A0. Pin map: pins 10, 9, 8 → L293D; A0 → TMP36 middle leg; 5V and GND → rails.</figcaption>
-    </figure>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-4"></span></p>
-    <ul class="checklist" data-key="arduino-4-4">
-      <li><label><input type="checkbox"><span><span class="q">The motor does not turn at all.</span><span class="fix">Check EN (pin 10 → leg 1) is HIGH, and that legs 8 and 16 get 5V and legs 4/5 and 12 go to GND. Both rails must be joined (wires 8 and 9).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It turns the wrong way.</span><span class="fix">Swap IN1 and IN2 in the code, or swap the two motor wires.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It hums but does not turn.</span><span class="fix">The speed is too low. Use 100 or more in <code>analogWrite</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The board restarts when the motor starts.</span><span class="fix">The motor takes too much current from USB. Power leg 8 from a battery pack (battery − to GND).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The speed does not change.</span><span class="fix">EN must be on a ~ pin (10) and you must use <code>analogWrite</code>, not <code>digitalWrite</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The chip gets hot.</span><span class="fix">Unplug at once and check it is not the wrong way round (notch on the right, leg 1 top right).</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Why can't you connect a motor straight to a pin?</summary><div class="answer">It needs much more current than a pin can give, and it sends back voltage spikes. Use a motor driver.</div></details>
-    <details><summary>2. IN1 = LOW and IN2 = HIGH. What does the motor do?</summary><div class="answer">It spins backward (if EN is on).</div></details>
-    <details><summary>3. How do you make the motor spin at half speed?</summary><div class="answer"><code>analogWrite(enPin, 128);</code> (EN on a ~ pin).</div></details>
-    <details><summary>4. Name two ways to stop the motor.</summary><div class="answer">EN LOW (analogWrite 0), or IN1 and IN2 the same (both LOW or both HIGH).</div></details>
-    <details><summary>5. Which leg of the L293D is leg 1?</summary><div class="answer">The leg next to the notch. In our wiring the notch is on the right, so leg 1 is top right.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>Pin 10 → leg 1 (EN)</td><td><code>analogWrite(enPin, 0…255)</code> = speed</td></tr>
-        <tr><td>Pin 9 → leg 2, pin 8 → leg 7</td><td>IN1, IN2 = direction</td></tr>
-        <tr><td>IN1 HIGH, IN2 LOW</td><td>forward</td></tr>
-        <tr><td>IN1 LOW, IN2 HIGH</td><td>backward</td></tr>
-        <tr><td>EN 0, or IN1 = IN2</td><td>stop</td></tr>
-        <tr><td>Legs 3 and 6</td><td>the motor</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="4-3-servo-motor.html"><small>&larr; Previous lesson</small>4.3 Servo motor</a>
-    <a class="next" href="5-1-lcd-screen.html"><small>Next lesson &rarr;</small>5.1 LCD screen</a>
-  </nav>
-  <footer>Arduino · Part 4 · Lesson 4.4</footer>
+<div id="turn-functions"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: smart fan</h2>
+<h2 lang="ar">مشروع الاختبار: مروحة ذكية</h2>
+<h2 lang="id">Proyek uji: kipas pintar</h2>
+<p class="lead" lang="en">A fan that switches itself on when it gets warm. Add the <mark>TMP36</mark> from Lesson 3.3 on <b>A0</b> (bottom half, columns 3–5).</p>
+<p class="lead" lang="ar">مروحة تعمل من تلقاء نفسها عندما يسخن الجو. أضف <mark>TMP36</mark> من الدرس 3.3 على <b>A0</b> (النصف السفلي، الأعمدة 3–5).</p>
+<p class="lead" lang="id">Kipas yang menyala sendiri saat hangat. Tambahkan <mark>TMP36</mark> dari Pelajaran 3.3 di <b>A0</b> (setengah bawah, kolom 3–5).</p>
+<figure class="wide">
+<svg aria-label="Wiring: the motor circuit, plus the TMP36 in 3h, 4h and 5h with 3j to the plus rail, 5j to the minus rail and A0 to 4j" data-label-ar="التوصيل: دارة المحرك، مع TMP36 في 3h و4h و5h، و3j إلى سكة +، و5j إلى سكة −، و A0 إلى 4j" data-label-id="Pengkabelan: rangkaian motor, ditambah TMP36 di 3h, 4h, 5h dengan 3j ke rel plus, 5j ke rel minus, dan A0 ke 4j" id="wiring44b" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring for the test project: the motor circuit from Part 1, plus the TMP36 (flat side to the front) on A0. Pin map: pins 10, 9, 8 → L293D; A0 → TMP36 middle leg; 5V and GND → rails.</figcaption>
+<figcaption lang="ar">التوصيل لمشروع الاختبار: دارة المحرك من الجزء 1، مع TMP36 (الجانب المسطح للأمام) على A0. خريطة الدبابيس: الدبابيس 10 و9 و8 ← L293D؛ A0 ← الرجل الوسطى لـ TMP36؛ 5V و GND ← السكتان.</figcaption>
+<figcaption lang="id">Pengkabelan proyek uji: rangkaian motor dari Bagian 1, ditambah TMP36 (sisi datar menghadap depan) di A0. Peta pin: pin 10, 9, 8 → L293D; A0 → kaki tengah TMP36; 5V dan GND → rel.</figcaption>
+</figure>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-4"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-4-4"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-4-4"></span></p>
+<ul class="checklist" data-key="arduino-4-4">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The motor does not turn at all.</span>
+<span class="q" lang="ar">المحرك لا يدور إطلاقاً.</span>
+<span class="q" lang="id">Motor sama sekali tidak berputar.</span><span class="fix" lang="en">Check EN (pin 10 → leg 1) is HIGH, and that legs 8 and 16 get 5V and legs 4/5 and 12 go to GND. Both rails must be joined (wires 8 and 9).</span>
+<span class="fix" lang="ar">تحقق أن EN (الدبوس 10 ← الرجل 1) في وضع HIGH، وأن الرجلين 8 و16 تأخذان 5V وأن الأرجل 4/5 و12 إلى GND. يجب أن تكون السكتان موصولتين (السلكان 8 و9).</span>
+<span class="fix" lang="id">Periksa EN (pin 10 → kaki 1) HIGH, kaki 8 dan 16 mendapat 5V dan kaki 4/5 dan 12 ke GND. Kedua rel harus tersambung (kabel 8 dan 9).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It turns the wrong way.</span>
+<span class="q" lang="ar">يدور في الاتجاه الخاطئ.</span>
+<span class="q" lang="id">Berputar ke arah yang salah.</span><span class="fix" lang="en">Swap IN1 and IN2 in the code, or swap the two motor wires.</span>
+<span class="fix" lang="ar">بدّل IN1 و IN2 في الكود، أو بدّل سلكَي المحرك.</span>
+<span class="fix" lang="id">Tukar IN1 dan IN2 di kode, atau tukar kedua kabel motor.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It hums but does not turn.</span>
+<span class="q" lang="ar">يطنّ ولا يدور.</span>
+<span class="q" lang="id">Berdengung tetapi tidak berputar.</span><span class="fix" lang="en">The speed is too low. Use 100 or more in <code>analogWrite</code>.</span>
+<span class="fix" lang="ar">السرعة منخفضة جداً. استخدم 100 أو أكثر في <code>analogWrite</code>.</span>
+<span class="fix" lang="id">Kecepatannya terlalu rendah. Pakai 100 atau lebih di <code>analogWrite</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The board restarts when the motor starts.</span>
+<span class="q" lang="ar">تعيد اللوحة التشغيل عندما يبدأ المحرك.</span>
+<span class="q" lang="id">Papan restart saat motor mulai berputar.</span><span class="fix" lang="en">The motor takes too much current from USB. Power leg 8 from a battery pack (battery − to GND).</span>
+<span class="fix" lang="ar">يسحب المحرك تياراً كبيراً من USB. غذِّ الرجل 8 من حزمة بطاريات (سالب البطارية إلى GND).</span>
+<span class="fix" lang="id">Motor menarik terlalu banyak arus dari USB. Beri daya kaki 8 dari baterai (baterai − ke GND).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The speed does not change.</span>
+<span class="q" lang="ar">السرعة لا تتغير.</span>
+<span class="q" lang="id">Kecepatannya tidak berubah.</span><span class="fix" lang="en">EN must be on a ~ pin (10) and you must use <code>analogWrite</code>, not <code>digitalWrite</code>.</span>
+<span class="fix" lang="ar">يجب أن يكون EN على دبوس ~ (10) وأن تستخدم <code>analogWrite</code> لا <code>digitalWrite</code>.</span>
+<span class="fix" lang="id">EN harus di pin ~ (10) dan kamu harus memakai <code>analogWrite</code>, bukan <code>digitalWrite</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The chip gets hot.</span>
+<span class="q" lang="ar">الشريحة تسخن.</span>
+<span class="q" lang="id">Chip menjadi panas.</span><span class="fix" lang="en">Unplug at once and check it is not the wrong way round (notch on the right, leg 1 top right).</span>
+<span class="fix" lang="ar">افصلها فوراً وتأكد أنها ليست مقلوبة (الشق على اليمين، الرجل 1 أعلى اليمين).</span>
+<span class="fix" lang="id">Cabut segera dan periksa bahwa tidak terbalik (takik di kanan, kaki 1 kanan atas).</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Why can't you connect a motor straight to a pin?</summary>
+<summary lang="ar">1. لماذا لا نستطيع توصيل محرك مباشرة بدبوس؟</summary>
+<summary lang="id">1. Mengapa motor tidak boleh disambung langsung ke pin?</summary><div class="answer" lang="en">It needs much more current than a pin can give, and it sends back voltage spikes. Use a motor driver.</div>
+<div class="answer" lang="ar">يحتاج تياراً أكبر بكثير مما يعطيه الدبوس، ويعيد نبضات جهد. استخدم مشغّل محرك.</div>
+<div class="answer" lang="id">Ia butuh arus jauh lebih besar daripada yang bisa diberikan pin, dan mengirim balik lonjakan tegangan. Pakai driver motor.</div></details>
+<details><summary lang="en">2. IN1 = LOW and IN2 = HIGH. What does the motor do?</summary>
+<summary lang="ar">2. IN1 = LOW و IN2 = HIGH. ماذا يفعل المحرك؟</summary>
+<summary lang="id">2. IN1 = LOW dan IN2 = HIGH. Apa yang dilakukan motor?</summary><div class="answer" lang="en">It spins backward (if EN is on).</div>
+<div class="answer" lang="ar">يدور للخلف (إن كان EN يعمل).</div>
+<div class="answer" lang="id">Ia berputar mundur (jika EN aktif).</div></details>
+<details><summary lang="en">3. How do you make the motor spin at half speed?</summary>
+<summary lang="ar">3. كيف تجعل المحرك يدور بنصف السرعة؟</summary>
+<summary lang="id">3. Bagaimana membuat motor berputar setengah kecepatan?</summary><div class="answer" lang="en"><code>analogWrite(enPin, 128);</code> (EN on a ~ pin).</div>
+<div class="answer" lang="ar"><code>analogWrite(enPin, 128);</code> (EN على دبوس ~).</div>
+<div class="answer" lang="id"><code>analogWrite(enPin, 128);</code> (EN di pin ~).</div></details>
+<details><summary lang="en">4. Name two ways to stop the motor.</summary>
+<summary lang="ar">4. اذكر طريقتين لإيقاف المحرك.</summary>
+<summary lang="id">4. Sebutkan dua cara menghentikan motor.</summary><div class="answer" lang="en">EN LOW (analogWrite 0), or IN1 and IN2 the same (both LOW or both HIGH).</div>
+<div class="answer" lang="ar">EN منخفض LOW (analogWrite 0)، أو IN1 و IN2 متساويان (كلاهما LOW أو كلاهما HIGH).</div>
+<div class="answer" lang="id">EN LOW (analogWrite 0), atau IN1 dan IN2 sama (keduanya LOW atau keduanya HIGH).</div></details>
+<details><summary lang="en">5. Which leg of the L293D is leg 1?</summary>
+<summary lang="ar">5. أي رجل من L293D هي الرجل 1؟</summary>
+<summary lang="id">5. Kaki L293D yang mana adalah kaki 1?</summary><div class="answer" lang="en">The leg next to the notch. In our wiring the notch is on the right, so leg 1 is top right.</div>
+<div class="answer" lang="ar">الرجل بجانب الشق. في توصيلنا الشق على اليمين، فالرجل 1 في أعلى اليمين.</div>
+<div class="answer" lang="id">Kaki di samping takik. Di pengkabelan kita takik ada di kanan, jadi kaki 1 ada di kanan atas.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td lang="en">Pin 10 → leg 1 (EN)</td>
+<td lang="ar">الدبوس 10 ← الرجل 1 (EN)</td>
+<td lang="id">Pin 10 → kaki 1 (EN)</td><td lang="en"><code>analogWrite(enPin, 0…255)</code> = speed</td>
+<td lang="ar"><code>analogWrite(enPin, 0…255)</code> = السرعة</td>
+<td lang="id"><code>analogWrite(enPin, 0…255)</code> = kecepatan</td></tr>
+<tr><td lang="en">Pin 9 → leg 2, pin 8 → leg 7</td>
+<td lang="ar">الدبوس 9 ← الرجل 2، والدبوس 8 ← الرجل 7</td>
+<td lang="id">Pin 9 → kaki 2, pin 8 → kaki 7</td><td lang="en">IN1, IN2 = direction</td>
+<td lang="ar">IN1 و IN2 = الاتجاه</td>
+<td lang="id">IN1, IN2 = arah</td></tr>
+<tr><td lang="en">IN1 HIGH, IN2 LOW</td>
+<td lang="ar">IN1 HIGH، IN2 LOW</td>
+<td lang="id">IN1 HIGH, IN2 LOW</td><td lang="en">forward</td>
+<td lang="ar">للأمام</td>
+<td lang="id">maju</td></tr>
+<tr><td lang="en">IN1 LOW, IN2 HIGH</td>
+<td lang="ar">IN1 LOW، IN2 HIGH</td>
+<td lang="id">IN1 LOW, IN2 HIGH</td><td lang="en">backward</td>
+<td lang="ar">للخلف</td>
+<td lang="id">mundur</td></tr>
+<tr><td lang="en">EN 0, or IN1 = IN2</td>
+<td lang="ar">EN 0، أو IN1 = IN2</td>
+<td lang="id">EN 0, atau IN1 = IN2</td><td lang="en">stop</td>
+<td lang="ar">توقف</td>
+<td lang="id">berhenti</td></tr>
+<tr><td lang="en">Legs 3 and 6</td>
+<td lang="ar">الرجلان 3 و6</td>
+<td lang="id">Kaki 3 dan 6</td><td lang="en">the motor</td>
+<td lang="ar">المحرك</td>
+<td lang="id">motor</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="4-3-servo-motor.html" lang="en"><small>← Previous lesson</small>4.3 Servo motor</a>
+<a href="4-3-servo-motor.html" lang="ar"><small>→ الدرس السابق</small>4.3 محرك السيرفو</a>
+<a href="4-3-servo-motor.html" lang="id"><small>← Pelajaran sebelumnya</small>4.3 Motor servo</a>
+<a class="next" href="5-1-lcd-screen.html" lang="en"><small>Next lesson →</small>5.1 LCD screen</a>
+<a class="next" href="5-1-lcd-screen.html" lang="ar"><small>الدرس التالي ←</small>5.1 شاشة LCD</a>
+<a class="next" href="5-1-lcd-screen.html" lang="id"><small>Pelajaran berikutnya →</small>5.1 Layar LCD</a>
+</nav>
+<footer lang="en">Arduino · Part 4 · Lesson 4.4</footer>
+<footer lang="ar">Arduino · الجزء 4 · الدرس 4.4</footer>
+<footer lang="id">Arduino · Bagian 4 · Pelajaran 4.4</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
 <script>
 (function () {
   "use strict";
-  var MOT = [ { type: "l293d", col: 8 }, { type: "motor", a: "13c", b: "10d", at: [384, 60], label: "M1 motor" } ];
+  var MOT = [ { type: "l293d", col: 8 }, { type: "motor", a: "13c", b: "10d", at: [384, 60], label: I18N.t({"en":"M1 motor","ar":"المحرك M1","id":"motor M1"}) } ];
   var MW = [ { from: "D10", to: "15a", color: "#7A4BC2", lane: 2, n: 1, badge: [420, 22] }, { from: "D9", to: "14a", color: "#2563C9", lane: 1, n: 2, badge: [480, 31] }, { from: "D8", to: "9a", color: "#1E8C5A", lane: 0, n: 3 },
              { from: "8a", to: "T+8", color: "#C62F2F", n: 4, badge: [440, 93] }, { from: "11a", to: "T-11", color: "#1B2A41", n: 5 }, { from: "11j", to: "B-11", color: "#1B2A41", n: 6 }, { from: "15j", to: "B+15", color: "#C62F2F", n: 7 },
              { from: "T-1", to: "B-1", color: "#1B2A41", n: 8, badge: [356, 196] }, { from: "T+2", to: "B+2", color: "#C62F2F", n: 9, badge: [370, 166] } ];
   Circuit.wiring(document.getElementById("wiring44"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 }, parts: MOT,
     wires: MW.concat([ { from: "GND2", to: "B-17", color: "#1B2A41", lane: 0, n: 10, badge: [300, 316] }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 1, n: 11, badge: [460, 325] } ]) });
-  Circuit.pinmap(document.getElementById("pins44"), { y: 80, pins: [ { pin: "D10", text: "L293D leg 1 (EN)", color: "#7A4BC2" }, { pin: "D9", text: "L293D leg 2 (IN1)", color: "#2563C9" }, { pin: "D8", text: "L293D leg 7 (IN2)", color: "#1E8C5A" },
-    { pin: "5V", text: "+ rails → legs 8, 16", color: "#C62F2F" }, { pin: "GND2", text: "− rails → legs 5, 12", color: "#1B2A41" } ] });
+  Circuit.pinmap(document.getElementById("pins44"), { y: 80, pins: [ { pin: "D10", text: I18N.t({"en":"L293D leg 1 (EN)","ar":"رجل L293D 1 (EN)","id":"kaki L293D 1 (EN)"}), color: "#7A4BC2" }, { pin: "D9", text: I18N.t({"en":"L293D leg 2 (IN1)","ar":"رجل L293D 2 (IN1)","id":"kaki L293D 2 (IN1)"}), color: "#2563C9" }, { pin: "D8", text: I18N.t({"en":"L293D leg 7 (IN2)","ar":"رجل L293D 7 (IN2)","id":"kaki L293D 7 (IN2)"}), color: "#1E8C5A" },
+    { pin: "5V", text: I18N.t({"en":"+ rails → legs 8, 16","ar":"سكتا + ← الرجلان 8 و16","id":"rel + → kaki 8, 16"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rails → legs 5, 12","ar":"سكتا − ← الرجلان 5 و12","id":"rel − → kaki 5, 12"}), color: "#1B2A41" } ] });
   Circuit.wiring(document.getElementById("wiring44b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50, cols: 22 },
     parts: MOT.concat([ { type: "tmp36", legs: ["3h", "4h", "5h"], label: "TMP36", pins: ["+", "out", "−"] } ]),
     wires: MW.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }).concat([ { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
@@ -297,7 +584,7 @@ void stopMotor() {
     var e = +en.value, dir = st[1] === st[2] ? 0 : st[1] ? 1 : -1;
     vel = dir * e / 255;
     document.querySelectorAll("#hbTable tr").forEach(function (tr) { tr.classList.toggle("on", tr.getAttribute("data-k") === "" + st[1] + st[2]); });
-    var txt = !dir ? (st[1] ? "stop (brake)" : "stop") : !e ? "stop (EN is 0)" : (dir > 0 ? "forward ↻" : "backward ↺") + ", speed " + Math.round(e / 2.55) + "%";
+    var txt = !dir ? (st[1] ? I18N.t({"en":"stop (brake)","ar":"توقف (فرملة)","id":"berhenti (rem)"}) : I18N.t({en:"stop",ar:"توقف",id:"berhenti"})) : !e ? I18N.t({"en":"stop (EN is 0)","ar":"توقف (EN يساوي 0)","id":"berhenti (EN adalah 0)"}) : (dir > 0 ? I18N.t({"en":"forward ↻","ar":"للأمام ↻","id":"maju ↻"}) : I18N.t({"en":"backward ↺","ar":"للخلف ↺","id":"mundur ↺"})) + I18N.f({en:", speed {p}%",ar:"، السرعة {p}%",id:", kecepatan {p}%"},{p:Math.round(e / 2.55)});
     document.getElementById("hbOut").innerHTML = "digitalWrite(in1, " + (st[1] ? "HIGH" : "LOW") + ");<br>digitalWrite(in2, " + (st[2] ? "HIGH" : "LOW") + ");<br>analogWrite(enPin, " + e + ");<br>→ <b>" + txt + "</b>";
   }
   document.querySelectorAll(".hb-row button").forEach(function (b) {
@@ -331,95 +618,91 @@ void stopMotor() {
     var e = r.levelAt(10, t), a = r.levelAt(9, t) > 0, b = r.levelAt(8, t) > 0, dir = a === b || !e ? 0 : a ? 1 : -1;
     return { dir: dir, speed: dir ? e : 0 };
   }
-  function show(m) { return !m.dir ? "stopped" : (m.dir > 0 ? "forward" : "backward") + " at " + m.speed; }
-  function outputs(r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || "Add pinMode(…, OUTPUT) for enPin, in1 and in2."; }
+  function show(m) { return !m.dir ? I18N.t({en:"stopped",ar:"متوقف",id:"berhenti"}) : I18N.f({en:"{d} at {s}",ar:"{d} عند {s}",id:"{d} pada {s}"},{d:(m.dir > 0 ? I18N.t({en:"forward",ar:"للأمام",id:"maju"}) : I18N.t({en:"backward",ar:"للخلف",id:"mundur"})),s:m.speed}); }
+  function outputs(r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || I18N.t({"en":"Add pinMode(…, OUTPUT) for enPin, in1 and in2.","ar":"أضف pinMode(…, OUTPUT) لـ enPin و in1 و in2.","id":"Tambahkan pinMode(…, OUTPUT) untuk enPin, in1, dan in2."}); }
 
   TaskKit.mount(document.getElementById("turn-spin"), {
     id: "arduino-4-4-turn-spin", kind: "turn",
-    title: "Spin backward",
-    html: "<p>Change the example so the motor spins <b>backward</b> at full speed. Print <code>Backward</code> once.</p>",
+    title: I18N.t({"en":"Spin backward","ar":"دوران للخلف","id":"Putar mundur"}),
+    html: I18N.t({"en":"<p>Change the example so the motor spins <b>backward</b> at full speed. Print <code>Backward</code> once.</p>","ar":"<p>غيّر المثال ليدور المحرك <b>للخلف</b> بأقصى سرعة. اطبع <code>Backward</code> مرة واحدة.</p>","id":"<p>Ubah contoh agar motor berputar <b>mundur</b> dengan kecepatan penuh. Cetak <code>Backward</code> sekali.</p>"}),
     parts: [MOTOR],
-    example: "Backward", exampleTitle: "Your Serial Monitor should show:", exampleNote: "And the motor spins backward ↺ at full speed.",
+    example: "Backward", exampleTitle: I18N.t({"en":"Your Serial Monitor should show:","ar":"يجب أن يعرض Serial Monitor:","id":"Serial Monitor harus menampilkan:"}), exampleNote: I18N.t({"en":"And the motor spins backward ↺ at full speed.","ar":"ويدور المحرك للخلف ↺ بأقصى سرعة.","id":"Dan motor berputar mundur ↺ dengan kecepatan penuh."}),
     starter: PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  digitalWrite(enPin, HIGH);\n}\n\nvoid loop() {\n}\n",
     run: { loops: 3 },
-    hints: ["Backward = IN1 LOW and IN2 HIGH.", "Serial.println(\"Backward\");"],
+    hints: [I18N.t({"en":"Backward = IN1 LOW and IN2 HIGH.","ar":"للخلف = IN1 LOW و IN2 HIGH.","id":"Mundur = IN1 LOW dan IN2 HIGH."}), "Serial.println(\"Backward\");"],
     checks: [
-      { label: "Prints <code>Backward</code> once", test: h.outIs("Backward") },
-      { label: "The motor spins backward at full speed", test: function (r) { var m = motorAt(r, r.time); return m.dir === -1 && m.speed === 255 || "The motor is " + show(m) + "."; } },
-      { label: "Pins 8, 9, 10 are outputs", test: outputs }
+      { label: I18N.t({"en":"Prints <code>Backward</code> once","ar":"يطبع <code>Backward</code> مرة واحدة","id":"Mencetak <code>Backward</code> sekali"}), test: h.outIs("Backward") },
+      { label: I18N.t({"en":"The motor spins backward at full speed","ar":"يدور المحرك للخلف بأقصى سرعة","id":"Motor berputar mundur dengan kecepatan penuh"}), test: function (r) { var m = motorAt(r, r.time); return m.dir === -1 && m.speed === 255 || I18N.f({en:"The motor is {m}.",ar:"المحرك {m}.",id:"Motor {m}."},{m:show(m)}); } },
+      { label: I18N.t({"en":"Pins 8, 9, 10 are outputs","ar":"الدبابيس 8 و9 و10 مخارج","id":"Pin 8, 9, 10 adalah output"}), test: outputs }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-direction"), {
     id: "arduino-4-4-turn-direction", kind: "turn",
-    title: "Forward, stop, backward, stop",
-    html: "<p>With EN always on: <b>forward 2 s</b>, <b>stop 1 s</b>, <b>backward 2 s</b>, <b>stop 1 s</b>, again and again. Print the word each time it changes.</p>",
+    title: I18N.t({"en":"Forward, stop, backward, stop","ar":"أمام، توقف، خلف، توقف","id":"Maju, berhenti, mundur, berhenti"}),
+    html: I18N.t({"en":"<p>With EN always on: <b>forward 2 s</b>, <b>stop 1 s</b>, <b>backward 2 s</b>, <b>stop 1 s</b>, again and again. Print the word each time it changes.</p>","ar":"<p>مع EN يعمل دائماً: <b>أمام 2 ث</b>، <b>توقف 1 ث</b>، <b>خلف 2 ث</b>، <b>توقف 1 ث</b>، وهكذا مراراً. اطبع الكلمة في كل مرة تتغير.</p>","id":"<p>Dengan EN selalu aktif: <b>maju 2 d</b>, <b>berhenti 1 d</b>, <b>mundur 2 d</b>, <b>berhenti 1 d</b>, lagi dan lagi. Cetak katanya setiap kali berubah.</p>"}),
     parts: [MOTOR],
-    example: "Forward\nStop\nBackward\nStop", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    example: "Forward\nStop\nBackward\nStop", exampleTitle: I18N.t({"en":"Your Serial Monitor should show (then it repeats):","ar":"يجب أن يعرض Serial Monitor (ثم يتكرر):","id":"Serial Monitor harus menampilkan (lalu berulang):"}),
     starter: PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(enPin, HIGH);\n}\n\nvoid loop() {\n  Serial.println(\"Forward\");\n  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  delay(2000);\n\n}\n",
     run: { loops: 1 },
-    hints: ["Stop: digitalWrite(in1, LOW); digitalWrite(in2, LOW);", "Backward: in1 LOW, in2 HIGH."],
+    hints: [I18N.t({"en":"Stop: digitalWrite(in1, LOW); digitalWrite(in2, LOW);","ar":"التوقف: digitalWrite(in1, LOW); digitalWrite(in2, LOW);","id":"Berhenti: digitalWrite(in1, LOW); digitalWrite(in2, LOW);"}), I18N.t({"en":"Backward: in1 LOW, in2 HIGH.","ar":"للخلف: in1 LOW و in2 HIGH.","id":"Mundur: in1 LOW, in2 HIGH."})],
     checks: [
-      { label: "Prints Forward, Stop, Backward, Stop", test: h.outIs("Forward\nStop\nBackward\nStop") },
-      { label: "Forward for 2 s", test: function (r) { return motorAt(r, 100).dir === 1 && motorAt(r, 1900).dir === 1 || "At 1 s the motor is " + show(motorAt(r, 1000)) + "."; } },
-      { label: "Stops for 1 s", test: function (r) { return motorAt(r, 2100).dir === 0 && motorAt(r, 2900).dir === 0 || "Between 2 s and 3 s the motor is " + show(motorAt(r, 2500)) + "."; } },
-      { label: "Backward for 2 s, then stops for 1 s", test: function (r) { return motorAt(r, 3100).dir === -1 && motorAt(r, 4900).dir === -1 && motorAt(r, 5500).dir === 0 && r.time >= 5990 || "At 4 s: " + show(motorAt(r, 4000)) + ", at 5.5 s: " + show(motorAt(r, 5500)) + "."; } }
+      { label: I18N.t({"en":"Prints Forward, Stop, Backward, Stop","ar":"يطبع Forward و Stop و Backward و Stop","id":"Mencetak Forward, Stop, Backward, Stop"}), test: h.outIs("Forward\nStop\nBackward\nStop") },
+      { label: I18N.t({"en":"Forward for 2 s","ar":"للأمام 2 ث","id":"Maju 2 d"}), test: function (r) { return motorAt(r, 100).dir === 1 && motorAt(r, 1900).dir === 1 || I18N.f({en:"At 1 s the motor is {m}.",ar:"عند 1 ث المحرك {m}.",id:"Pada 1 d motor {m}."},{m:show(motorAt(r, 1000))}); } },
+      { label: I18N.t({"en":"Stops for 1 s","ar":"يتوقف 1 ث","id":"Berhenti 1 d"}), test: function (r) { return motorAt(r, 2100).dir === 0 && motorAt(r, 2900).dir === 0 || I18N.f({en:"Between 2 s and 3 s the motor is {m}.",ar:"بين 2 ث و3 ث المحرك {m}.",id:"Antara 2 d dan 3 d motor {m}."},{m:show(motorAt(r, 2500))}); } },
+      { label: I18N.t({"en":"Backward for 2 s, then stops for 1 s","ar":"للخلف 2 ث، ثم يتوقف 1 ث","id":"Mundur 2 d, lalu berhenti 1 d"}), test: function (r) { return motorAt(r, 3100).dir === -1 && motorAt(r, 4900).dir === -1 && motorAt(r, 5500).dir === 0 && r.time >= 5990 || "At 4 s: " + show(motorAt(r, 4000)) + ", at 5.5 s: " + show(motorAt(r, 5500)) + "."; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-speed"), {
     id: "arduino-4-4-turn-speed", kind: "turn",
     title: "Gearbox",
-    html: "<p>Forward, with four speeds: <b>0, 100, 180, 255</b>, 1 second each. Print <code>Speed: 100</code> and so on each time.</p>",
+    html: I18N.t({"en":"<p>Forward, with four speeds: <b>0, 100, 180, 255</b>, 1 second each. Print <code>Speed: 100</code> and so on each time.</p>","ar":"<p>للأمام، بأربع سرعات: <b>0 و100 و180 و255</b>، ثانية واحدة لكل منها. اطبع <code>Speed: 100</code> وهكذا في كل مرة.</p>","id":"<p>Maju, dengan empat kecepatan: <b>0, 100, 180, 255</b>, masing-masing 1 detik. Cetak <code>Speed: 100</code> dan seterusnya setiap kali.</p>"}),
     parts: [MOTOR],
-    example: "Speed: 0\nSpeed: 100\nSpeed: 180\nSpeed: 255", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    example: "Speed: 0\nSpeed: 100\nSpeed: 180\nSpeed: 255", exampleTitle: I18N.t({"en":"Your Serial Monitor should show (then it repeats):","ar":"يجب أن يعرض Serial Monitor (ثم يتكرر):","id":"Serial Monitor harus menampilkan (lalu berulang):"}),
     starter: PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 1 },
-    hints: ["analogWrite(enPin, 100); Serial.println(\"Speed: 100\"); delay(1000);", "Do the same for 0, 180 and 255."],
+    hints: ["analogWrite(enPin, 100); Serial.println(\"Speed: 100\"); delay(1000);", I18N.t({"en":"Do the same for 0, 180 and 255.","ar":"افعل الشيء نفسه لـ 0 و180 و255.","id":"Lakukan hal yang sama untuk 0, 180, dan 255."})],
     checks: [
-      { label: "Prints Speed: 0, 100, 180, 255", test: h.outIs("Speed: 0\nSpeed: 100\nSpeed: 180\nSpeed: 255") },
-      { label: "The speed is 0, 100, 180, 255, 1 s each", test: function (r) { var s = [500, 1500, 2500, 3500].map(function (t) { return motorAt(r, t).speed; }); return s.join() === "0,100,180,255" && r.time >= 3990 || "Speeds at 0.5, 1.5, 2.5, 3.5 s: " + s.join(", "); } },
-      { label: "Spins forward and uses <code>analogWrite</code>", test: function (r) { return (r.calls.analogWrite || 0) >= 4 && motorAt(r, 2500).dir === 1 || "Use analogWrite(enPin, …) for each speed, with in1 HIGH and in2 LOW."; } }
+      { label: I18N.t({"en":"Prints Speed: 0, 100, 180, 255","ar":"يطبع Speed: 0 و100 و180 و255","id":"Mencetak Speed: 0, 100, 180, 255"}), test: h.outIs("Speed: 0\nSpeed: 100\nSpeed: 180\nSpeed: 255") },
+      { label: I18N.t({"en":"The speed is 0, 100, 180, 255, 1 s each","ar":"السرعة 0 و100 و180 و255، ثانية لكل منها","id":"Kecepatan 0, 100, 180, 255, masing-masing 1 d"}), test: function (r) { var s = [500, 1500, 2500, 3500].map(function (t) { return motorAt(r, t).speed; }); return s.join() === "0,100,180,255" && r.time >= 3990 || I18N.f({en:"Speeds at 0.5, 1.5, 2.5, 3.5 s: {l}",ar:"السرعات عند 0.5 و1.5 و2.5 و3.5 ث: {l}",id:"Kecepatan pada 0,5, 1,5, 2,5, 3,5 d: {l}"},{l:s.join(", ")}); } },
+      { label: I18N.t({"en":"Spins forward and uses <code>analogWrite</code>","ar":"يدور للأمام ويستخدم <code>analogWrite</code>","id":"Berputar maju dan memakai <code>analogWrite</code>"}), test: function (r) { return (r.calls.analogWrite || 0) >= 4 && motorAt(r, 2500).dir === 1 || I18N.t({"en":"Use analogWrite(enPin, …) for each speed, with in1 HIGH and in2 LOW.","ar":"استخدم analogWrite(enPin, …) لكل سرعة، مع in1 HIGH و in2 LOW.","id":"Pakai analogWrite(enPin, …) untuk tiap kecepatan, dengan in1 HIGH dan in2 LOW."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-functions"), {
     id: "arduino-4-4-turn-functions", kind: "turn",
-    title: "Three functions",
-    html: "<p>Write <code>forward(int speed)</code>, <code>backward(int speed)</code> and <code>stopMotor()</code>. Then in <code>loop()</code>: forward at 200 for 1.5 s, stop for 0.5 s, backward at 120 for 1.5 s, stop for 0.5 s.</p>",
+    title: I18N.t({"en":"Three functions","ar":"ثلاث دوال","id":"Tiga fungsi"}),
+    html: I18N.t({"en":"<p>Write <code>forward(int speed)</code>, <code>backward(int speed)</code> and <code>stopMotor()</code>. Then in <code>loop()</code>: forward at 200 for 1.5 s, stop for 0.5 s, backward at 120 for 1.5 s, stop for 0.5 s.</p>","ar":"<p>اكتب <code>forward(int speed)</code> و<code>backward(int speed)</code> و<code>stopMotor()</code>. ثم في <code>loop()</code>: أمام بسرعة 200 مدة 1.5 ث، توقف 0.5 ث، خلف بسرعة 120 مدة 1.5 ث، توقف 0.5 ث.</p>","id":"<p>Tulis <code>forward(int speed)</code>, <code>backward(int speed)</code>, dan <code>stopMotor()</code>. Lalu di <code>loop()</code>: maju dengan 200 selama 1,5 d, berhenti 0,5 d, mundur dengan 120 selama 1,5 d, berhenti 0,5 d.</p>"}),
     parts: [MOTOR],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: forward fast, pause, backward slower, pause …",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: forward fast, pause, backward slower, pause …","ar":"النتيجة: أمام بسرعة، توقف، خلف أبطأ، توقف …","id":"Hasil: maju cepat, jeda, mundur lebih lambat, jeda …"}),
     starter: PINS + "void forward(int speed) {\n  digitalWrite(in1, HIGH);\n  digitalWrite(in2, LOW);\n  analogWrite(enPin, speed);\n}\n\nvoid stopMotor() {\n  analogWrite(enPin, 0);\n}\n\nvoid setup() {\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
     run: { loops: 1 },
-    hints: ["backward is like forward, but in1 LOW and in2 HIGH.", "forward(200); delay(1500); stopMotor(); delay(500); backward(120); delay(1500); stopMotor(); delay(500);"],
+    hints: [I18N.t({"en":"backward is like forward, but in1 LOW and in2 HIGH.","ar":"backward مثل forward، لكن in1 LOW و in2 HIGH.","id":"backward seperti forward, tetapi in1 LOW dan in2 HIGH."}), "forward(200); delay(1500); stopMotor(); delay(500); backward(120); delay(1500); stopMotor(); delay(500);"],
     checks: [
-      { label: "Has <code>forward</code>, <code>backward</code> and <code>stopMotor</code>", test: function (r) { var miss = ["forward", "backward", "stopMotor"].filter(function (f) { return r.funcs.indexOf(f) < 0; }); return !miss.length || "Missing: " + miss.join(", "); } },
-      { label: "Forward at 200 for 1.5 s, then stop", test: function (r) { var a = motorAt(r, 750), b = motorAt(r, 1750); return a.dir === 1 && a.speed === 200 && b.dir === 0 || "At 0.75 s: " + show(a) + "; at 1.75 s: " + show(b) + "."; } },
-      { label: "Backward at 120 for 1.5 s, then stop", test: function (r) { var a = motorAt(r, 2750), b = motorAt(r, 3750); return a.dir === -1 && a.speed === 120 && b.dir === 0 && r.time >= 3990 || "At 2.75 s: " + show(a) + "; at 3.75 s: " + show(b) + "."; } },
-      { label: "<code>loop()</code> uses your functions", test: function (r) { return (r.calls.forward || 0) >= 1 && (r.calls.backward || 0) >= 1 && (r.calls.stopMotor || 0) >= 2 || "Call forward(200), backward(120) and stopMotor() in loop()."; } }
+      { label: I18N.t({"en":"Has <code>forward</code>, <code>backward</code> and <code>stopMotor</code>","ar":"فيه <code>forward</code> و<code>backward</code> و<code>stopMotor</code>","id":"Punya <code>forward</code>, <code>backward</code>, dan <code>stopMotor</code>"}), test: function (r) { var miss = ["forward", "backward", "stopMotor"].filter(function (f) { return r.funcs.indexOf(f) < 0; }); return !miss.length || I18N.f({en:"Missing: {l}",ar:"ناقص: {l}",id:"Kurang: {l}"},{l:miss.join(", ")}); } },
+      { label: I18N.t({"en":"Forward at 200 for 1.5 s, then stop","ar":"أمام بسرعة 200 مدة 1.5 ث، ثم توقف","id":"Maju dengan 200 selama 1,5 d, lalu berhenti"}), test: function (r) { var a = motorAt(r, 750), b = motorAt(r, 1750); return a.dir === 1 && a.speed === 200 && b.dir === 0 || "At 0.75 s: " + show(a) + "; at 1.75 s: " + show(b) + "."; } },
+      { label: I18N.t({"en":"Backward at 120 for 1.5 s, then stop","ar":"خلف بسرعة 120 مدة 1.5 ث، ثم توقف","id":"Mundur dengan 120 selama 1,5 d, lalu berhenti"}), test: function (r) { var a = motorAt(r, 2750), b = motorAt(r, 3750); return a.dir === -1 && a.speed === 120 && b.dir === 0 && r.time >= 3990 || "At 2.75 s: " + show(a) + "; at 3.75 s: " + show(b) + "."; } },
+      { label: I18N.t({"en":"<code>loop()</code> uses your functions","ar":"<code>loop()</code> تستخدم دوالك","id":"<code>loop()</code> memakai fungsimu"}), test: function (r) { return (r.calls.forward || 0) >= 1 && (r.calls.backward || 0) >= 1 && (r.calls.stopMotor || 0) >= 2 || I18N.t({"en":"Call forward(200), backward(120) and stopMotor() in loop().","ar":"استدعِ forward(200) و backward(120) و stopMotor() في loop().","id":"Panggil forward(200), backward(120), dan stopMotor() di loop()."}); } }
     ]
   });
 
   var TEMPS = [[0, 143], [2000, 158], [4000, 174], [6000, 143]];   // about 19.9 °C, 27.2 °C, 35.0 °C, 19.9 °C
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-4-4-test", kind: "project",
-    title: "Smart fan",
-    html: "<p>Every 500 ms, read the TMP36 on A0 and turn it into °C (like Lesson 3.3: <code>volts = value * 5.0 / 1023</code>, <code>tempC = (volts - 0.5) * 100</code>). The fan always spins <b>forward</b>:</p>" +
-      "<div class=\"scroll\"><table><thead><tr><th>Temperature</th><th>Fan (EN)</th><th>Print</th></tr></thead><tbody>" +
-      "<tr><td>below 25 °C</td><td>off (0)</td><td><code>Temp: 19.89 C, fan off</code></td></tr>" +
-      "<tr><td>25 °C to below 30 °C</td><td>half (128)</td><td><code>Temp: 27.22 C, fan half</code></td></tr>" +
-      "<tr><td>30 °C or more</td><td>full (255)</td><td><code>Temp: 35.04 C, fan full</code></td></tr></tbody></table></div>",
+    title: I18N.t({"en":"Smart fan","ar":"مروحة ذكية","id":"Kipas pintar"}),
+    html: I18N.t({"en":"<p>Every 500 ms, read the TMP36 on A0 and turn it into °C (like Lesson 3.3: <code>volts = value * 5.0 / 1023</code>, <code>tempC = (volts - 0.5) * 100</code>). The fan always spins <b>forward</b>:</p><div class=\"scroll\"><table><thead><tr><th>Temperature</th><th>Fan (EN)</th><th>Print</th></tr></thead><tbody><tr><td>below 25 °C</td><td>off (0)</td><td><code>Temp: 19.89 C, fan off</code></td></tr><tr><td>25 °C to below 30 °C</td><td>half (128)</td><td><code>Temp: 27.22 C, fan half</code></td></tr><tr><td>30 °C or more</td><td>full (255)</td><td><code>Temp: 35.04 C, fan full</code></td></tr></tbody></table></div>","ar":"<p>كل 500 ms اقرأ TMP36 على A0 وحوّلها إلى °C (مثل الدرس 3.3: <code>volts = value * 5.0 / 1023</code> و<code>tempC = (volts - 0.5) * 100</code>). تدور المروحة دائماً <b>للأمام</b>:</p><div class=\"scroll\"><table><thead><tr><th>الحرارة</th><th>المروحة (EN)</th><th>اطبع</th></tr></thead><tbody><tr><td>أقل من 25 °C</td><td>مطفأة (0)</td><td><code>Temp: 19.89 C, fan off</code></td></tr><tr><td>25 °C إلى أقل من 30 °C</td><td>نصف (128)</td><td><code>Temp: 27.22 C, fan half</code></td></tr><tr><td>30 °C أو أكثر</td><td>كاملة (255)</td><td><code>Temp: 35.04 C, fan full</code></td></tr></tbody></table></div>","id":"<p>Setiap 500 ms, baca TMP36 di A0 dan ubah ke °C (seperti Pelajaran 3.3: <code>volts = value * 5.0 / 1023</code>, <code>tempC = (volts - 0.5) * 100</code>). Kipas selalu berputar <b>maju</b>:</p><div class=\"scroll\"><table><thead><tr><th>Suhu</th><th>Kipas (EN)</th><th>Cetak</th></tr></thead><tbody><tr><td>di bawah 25 °C</td><td>mati (0)</td><td><code>Temp: 19.89 C, fan off</code></td></tr><tr><td>25 °C sampai di bawah 30 °C</td><td>setengah (128)</td><td><code>Temp: 27.22 C, fan half</code></td></tr><tr><td>30 °C atau lebih</td><td>penuh (255)</td><td><code>Temp: 35.04 C, fan full</code></td></tr></tbody></table></div>"}),
     parts: [{ type: "sensor", pin: 14, kind: "temp", label: "temperature", start: 20 }, MOTOR],
-    example: "Temp: 19.89 C, fan off\n...\nTemp: 27.22 C, fan half\n...\nTemp: 35.04 C, fan full\n...\nTemp: 19.89 C, fan off", exampleTitle: "When the checker warms the sensor up and cools it down again, the Serial Monitor shows (one line every 500 ms):",
+    example: "Temp: 19.89 C, fan off\n...\nTemp: 27.22 C, fan half\n...\nTemp: 35.04 C, fan full\n...\nTemp: 19.89 C, fan off", exampleTitle: I18N.t({"en":"When the checker warms the sensor up and cools it down again, the Serial Monitor shows (one line every 500 ms):","ar":"عندما يسخّن المدقق الحسّاس ثم يبرّده من جديد يعرض Serial Monitor (سطراً كل 500 ms):","id":"Saat pemeriksa menghangatkan sensor lalu mendinginkannya lagi, Serial Monitor menampilkan (satu baris tiap 500 ms):"}),
     starter: "// Smart fan\n" + PINS + "void setup() {\n  Serial.begin(9600);\n" + SETUP + "  digitalWrite(in1, HIGH);   // always forward\n  digitalWrite(in2, LOW);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 3, analog: { A0: TEMPS }, untilMs: 8000 },
     hints: ["int value = analogRead(A0); float volts = value * 5.0 / 1023; float tempC = (volts - 0.5) * 100;", "if (tempC < 25) { analogWrite(enPin, 0); … } else if (tempC < 30) { analogWrite(enPin, 128); … } else { analogWrite(enPin, 255); … }", "Serial.print(\"Temp: \"); Serial.print(tempC); Serial.print(\" C, fan \"); Serial.println(\"off\"); then delay(500);"],
     checks: [
-      { label: "Prints the three kinds of line, like <code>Temp: 27.22 C, fan half</code>", test: function (r) { var need = ["Temp: 19.89 C, fan off", "Temp: 27.22 C, fan half", "Temp: 35.04 C, fan full"]; var miss = need.filter(function (s) { return !r.lines.some(function (l) { return l.trim() === s; }); }); return !miss.length || "Missing: " + miss[0] + ". Got: " + r.lines.slice(0, 2).join(" / ") + " …"; } },
-      { label: "One line every 500 ms", test: function (r) { return r.lines.length >= 15 && r.lines.length <= 17 || "There are " + r.lines.length + " lines in 8 seconds (should be about 16)."; } },
-      { label: "Cool (below 25 °C): fan off", test: function (r) { return motorAt(r, 1500).speed === 0 && motorAt(r, 7700).speed === 0 || "At 19.9 °C the fan is " + show(motorAt(r, 1500)) + " (later: " + show(motorAt(r, 7700)) + ")."; } },
-      { label: "Warm (25–30 °C): fan forward at half speed (128)", test: function (r) { var m = motorAt(r, 3700); return m.dir === 1 && m.speed === 128 || "At 27.2 °C the fan is " + show(m) + "."; } },
-      { label: "Hot (30 °C or more): fan forward at full speed (255)", test: function (r) { var m = motorAt(r, 5700); return m.dir === 1 && m.speed === 255 || "At 35.0 °C the fan is " + show(m) + "."; } }
+      { label: I18N.t({"en":"Prints the three kinds of line, like <code>Temp: 27.22 C, fan half</code>","ar":"يطبع الأنواع الثلاثة من الأسطر، مثل <code>Temp: 27.22 C, fan half</code>","id":"Mencetak tiga jenis baris, seperti <code>Temp: 27.22 C, fan half</code>"}), test: function (r) { var need = ["Temp: 19.89 C, fan off", "Temp: 27.22 C, fan half", "Temp: 35.04 C, fan full"]; var miss = need.filter(function (s) { return !r.lines.some(function (l) { return l.trim() === s; }); }); return !miss.length || I18N.f({en:"Missing: {m}. Got: {l} …",ar:"ناقص: {m}. حصلت على: {l} …",id:"Kurang: {m}. Dapat: {l} …"},{m:miss[0],l:r.lines.slice(0, 2).join(" / ")}); } },
+      { label: I18N.t({"en":"One line every 500 ms","ar":"سطر واحد كل 500 ms","id":"Satu baris setiap 500 ms"}), test: function (r) { return r.lines.length >= 15 && r.lines.length <= 17 || I18N.f({en:"There are {n} lines in 8 seconds (should be about 16).",ar:"هناك {n} سطراً في 8 ثوان (المفروض نحو 16).",id:"Ada {n} baris dalam 8 detik (seharusnya sekitar 16)."},{n:r.lines.length}); } },
+      { label: I18N.t({"en":"Cool (below 25 °C): fan off","ar":"بارد (أقل من 25 °C): المروحة مطفأة","id":"Dingin (di bawah 25 °C): kipas mati"}), test: function (r) { return motorAt(r, 1500).speed === 0 && motorAt(r, 7700).speed === 0 || I18N.f({en:"At 19.9 °C the fan is {a} (later: {b}).",ar:"عند 19.9 °C تكون المروحة {a} (لاحقاً: {b}).",id:"Pada 19,9 °C kipas {a} (nanti: {b})."},{a:show(motorAt(r, 1500)),b:show(motorAt(r, 7700))}); } },
+      { label: I18N.t({"en":"Warm (25–30 °C): fan forward at half speed (128)","ar":"دافئ (25–30 °C): المروحة للأمام بنصف السرعة (128)","id":"Hangat (25–30 °C): kipas maju setengah kecepatan (128)"}), test: function (r) { var m = motorAt(r, 3700); return m.dir === 1 && m.speed === 128 || I18N.f({en:"At 27.2 °C the fan is {m}.",ar:"عند 27.2 °C تكون المروحة {m}.",id:"Pada 27,2 °C kipas {m}."},{m:show(m)}); } },
+      { label: I18N.t({"en":"Hot (30 °C or more): fan forward at full speed (255)","ar":"حارّ (30 °C أو أكثر): المروحة للأمام بأقصى سرعة (255)","id":"Panas (30 °C atau lebih): kipas maju kecepatan penuh (255)"}), test: function (r) { var m = motorAt(r, 5700); return m.dir === 1 && m.speed === 255 || I18N.f({en:"At 35.0 °C the fan is {m}.",ar:"عند 35.0 °C تكون المروحة {m}.",id:"Pada 35,0 °C kipas {m}."},{m:show(m)}); } }
     ]
   });
 })();
