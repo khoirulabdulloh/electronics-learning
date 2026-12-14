@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="كود لا ينتظر" data-title-id="Kode yang tidak menunggu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Code that never waits</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .lanes { display: grid; gap: 10px; }
+  .lane { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .lane i { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #1B2A41; background: #3B4656; }
+  .lane i.on { background: #E2412E; box-shadow: 0 0 12px 3px rgba(226, 65, 46, .7); }
+  .lane b { display: block; }
+  .lane code { font-size: 0.82rem; }
+  .lane .seen { font-family: Consolas, monospace; font-weight: 800; font-size: 1.05rem; text-align: end; white-space: nowrap; }
+  .lane .seen small { display: block; font-family: "Lexend", sans-serif; font-weight: 600; font-size: 0.75rem; color: var(--ink-soft); }
+  .lane.flash { outline: 3px solid var(--farad); }
+  .lane.miss { outline: 3px solid var(--red); }
+  @media (max-width: 520px) { .lane { grid-template-columns: 30px minmax(0, 1fr); } .lane .seen { grid-column: 1 / -1; text-align: start; } }
+  .timeline { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">Code that never waits</span><span lang="ar">كود لا ينتظر</span><span lang="id">Kode yang tidak menunggu</span></h1>
+      <p lang="en"><code>delay(1000)</code> freezes the whole board for one second. Buttons, sensors and the display must wait. Here you learn two tools that keep the board awake: <b>look at the clock</b> with <code>millis()</code>, and <b>answer the doorbell</b> with an interrupt.</p>
+      <p lang="ar"><code>delay(1000)</code> تجمّد اللوحة كلها لثانية واحدة. الأزرار والحسّاسات والشاشة يجب أن تنتظر. هنا تتعلم أداتين تُبقيان اللوحة مستيقظة: <b>انظر إلى الساعة</b> باستخدام <code>millis()</code>، و<b>أجب جرس الباب</b> باستخدام المقاطعة (interrupt).</p>
+      <p lang="id"><code>delay(1000)</code> membekukan seluruh papan selama satu detik. Tombol, sensor dan layar harus menunggu. Di sini kamu belajar dua alat yang membuat papan tetap "bangun": <b>lirik jam</b> dengan <code>millis()</code>, dan <b>jawab bel pintu</b> dengan interrupt.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="96" cy="104" r="78" fill="#fff" stroke="#1B2A41" stroke-width="4"/>
+        <g stroke="#1B2A41" stroke-width="3"><path d="M96 34 V44"/><path d="M96 164 V174"/><path d="M26 104 H36"/><path d="M156 104 H166"/></g>
+        <path d="M96 104 L96 58" stroke="#1B2A41" stroke-width="5" stroke-linecap="round"/>
+        <path d="M96 104 L134 124" stroke="#D9621E" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="96" cy="104" r="6" fill="#1B2A41"/>
+        <text x="96" y="210" text-anchor="middle" font-family="Consolas, monospace" font-weight="800" font-size="15" fill="#1B2A41">millis()</text>
+        <rect x="200" y="40" width="120" height="120" rx="16" fill="#FFE45C" stroke="#1B2A41" stroke-width="3"/>
+        <circle cx="260" cy="88" r="26" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <circle cx="260" cy="88" r="12" fill="#E2412E"/>
+        <g stroke="#D9621E" stroke-width="3" stroke-linecap="round" fill="none"><path d="M296 60 q12 -8 20 -2"/><path d="M300 74 q14 -4 22 4"/><path d="M224 60 q-12 -8 -20 -2"/><path d="M220 74 q-14 -4 -22 4"/></g>
+        <text x="260" y="142" text-anchor="middle" font-family="Consolas, monospace" font-weight="800" font-size="15" fill="#1B2A41">ISR</text>
+        <text x="260" y="210" text-anchor="middle" font-family="Consolas, monospace" font-weight="800" font-size="15" fill="#1B2A41">interrupt</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">A real device does many things at the same time: it blinks, it beeps, it reads buttons and it updates a display. With <code>delay()</code> it can only do one thing and then sleep.</p>
+    <p class="lead" lang="ar">الجهاز الحقيقي يفعل أشياء كثيرة في نفس الوقت: يومض، يصدر صوتاً، يقرأ الأزرار ويحدّث الشاشة. مع <code>delay()</code> يستطيع أن يفعل شيئاً واحداً فقط ثم ينام.</p>
+    <p class="lead" lang="id">Alat sungguhan melakukan banyak hal sekaligus: berkedip, berbunyi, membaca tombol dan memperbarui layar. Dengan <code>delay()</code> alat hanya bisa melakukan satu hal lalu tidur.</p>
+    <div class="why-grid" lang="en">
+      <div><b>No lost button presses</b><span>A short press during <code>delay()</code> is simply gone.</span></div>
+      <div><b>Many rhythms at once</b><span>One LED every 0.3 s, another every 0.7 s, a buzzer and a display: easy with <code>millis()</code>.</span></div>
+      <div><b>Count fast pulses</b><span>Wind sensors, flow meters and encoders give very short pulses. An interrupt catches every one.</span></div>
+      <div><b>Competition tasks</b><span>Almost every task says "the display must keep running while…". That is this module.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>لا ضغطات ضائعة</b><span>الضغطة القصيرة أثناء <code>delay()</code> تضيع ببساطة.</span></div>
+      <div><b>إيقاعات كثيرة معاً</b><span>LED كل 0.3 ث، وآخر كل 0.7 ث، وجرس وشاشة: سهل مع <code>millis()</code>.</span></div>
+      <div><b>عدّ النبضات السريعة</b><span>حسّاسات الرياح وعدادات التدفق والـ encoders تعطي نبضات قصيرة جداً. المقاطعة تلتقط كل واحدة.</span></div>
+      <div><b>مهام المسابقات</b><span>كل مهمة تقريباً تقول "الشاشة يجب أن تستمر في العمل بينما…". هذا هو موضوع هذه الوحدة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Tidak ada tekanan yang hilang</b><span>Tekanan singkat saat <code>delay()</code> langsung hilang.</span></div>
+      <div><b>Banyak irama sekaligus</b><span>Satu LED tiap 0,3 detik, yang lain tiap 0,7 detik, buzzer dan layar: mudah dengan <code>millis()</code>.</span></div>
+      <div><b>Menghitung pulsa cepat</b><span>Sensor angin, flow meter dan encoder memberi pulsa sangat singkat. Interrupt menangkap semuanya.</span></div>
+      <div><b>Tugas lomba</b><span>Hampir setiap tugas berkata "layar harus tetap jalan sementara…". Itulah modul ini.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>All tasks run and are checked here. The button, LEDs and pulse sensor are on the page.</span></div>
+      <div><b>Arduino board (optional)</b><span>Uno or Nano, a push button on pin 2 (pin 2 or 3 for interrupts), LEDs on 10, 11, 13.</span></div>
+      <div><b>Module 3</b><span>You will mix timers with states: "after 3 s in this state…".</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>كل المهام تعمل وتُفحص هنا. الزر والـ LEDs وحسّاس النبضات موجودة في الصفحة.</span></div>
+      <div><b>لوحة Arduino (اختياري)</b><span>Uno أو Nano، زر ضغط على الطرف 2 (الطرف 2 أو 3 للمقاطعات)، و LEDs على 10 و 11 و 13.</span></div>
+      <div><b>الوحدة 3</b><span>ستخلط المؤقتات مع الحالات: "بعد 3 ث في هذه الحالة…".</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Semua tugas jalan dan dicek di sini. Tombol, LED dan sensor pulsa ada di halaman.</span></div>
+      <div><b>Papan Arduino (boleh tidak ada)</b><span>Uno atau Nano, push button di pin 2 (pin 2 atau 3 untuk interrupt), LED di 10, 11, 13.</span></div>
+      <div><b>Modul 3</b><span>Kamu akan mencampur timer dengan state: "setelah 3 detik di state ini…".</span></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 700 250" role="img" aria-label="Two timelines. Top: with delay the board sleeps for one second and misses a button press. Bottom: with millis the loop runs every few milliseconds and sees the press at once." data-label-ar="خطّا زمن. في الأعلى: مع delay تنام اللوحة ثانية كاملة وتفوتها ضغطة الزر. في الأسفل: مع millis يدور الـ loop كل بضع أجزاء من الثانية ويرى الضغطة فوراً." data-label-id="Dua garis waktu. Atas: dengan delay papan tidur satu detik dan melewatkan tekanan tombol. Bawah: dengan millis loop berjalan setiap beberapa milidetik dan langsung melihat tekanannya.">
+        <rect width="700" height="250" fill="#fff"/>
+        <g font-family="Consolas, monospace" font-weight="700" font-size="14">
+          <text x="14" y="38" fill="#1B2A41">delay(1000)</text>
+          <rect x="140" y="20" width="250" height="30" fill="#C9CFD8" stroke="#1B2A41"/><text x="265" y="40" text-anchor="middle" fill="#1B2A41">zzz… (sleep)</text>
+          <rect x="396" y="20" width="250" height="30" fill="#C9CFD8" stroke="#1B2A41"/><text x="521" y="40" text-anchor="middle" fill="#1B2A41">zzz… (sleep)</text>
+          <rect x="250" y="64" width="40" height="18" rx="4" fill="#E2412E"/><text x="270" y="98" text-anchor="middle" fill="#C62F2F" font-size="13">press: missed ✗</text>
+          <text x="14" y="160" fill="#1B2A41">millis()</text>
+          <g fill="#2BB673" stroke="#1B2A41" stroke-width="1"><rect x="140" y="142" width="14" height="30"/><rect x="160" y="142" width="14" height="30"/><rect x="180" y="142" width="14" height="30"/><rect x="200" y="142" width="14" height="30"/><rect x="220" y="142" width="14" height="30"/><rect x="240" y="142" width="14" height="30"/><rect x="260" y="142" width="14" height="30"/><rect x="280" y="142" width="14" height="30"/><rect x="300" y="142" width="14" height="30"/><rect x="320" y="142" width="14" height="30"/><rect x="340" y="142" width="14" height="30"/><rect x="360" y="142" width="14" height="30"/><rect x="380" y="142" width="14" height="30"/><rect x="400" y="142" width="14" height="30"/><rect x="420" y="142" width="14" height="30"/><rect x="440" y="142" width="14" height="30"/><rect x="460" y="142" width="14" height="30"/><rect x="480" y="142" width="14" height="30"/><rect x="500" y="142" width="14" height="30"/><rect x="520" y="142" width="14" height="30"/><rect x="540" y="142" width="14" height="30"/><rect x="560" y="142" width="14" height="30"/><rect x="580" y="142" width="14" height="30"/><rect x="600" y="142" width="14" height="30"/><rect x="620" y="142" width="14" height="30"/></g>
+          <rect x="250" y="186" width="40" height="18" rx="4" fill="#E2412E"/><text x="270" y="222" text-anchor="middle" fill="#1E8C5A" font-size="13">press: seen ✓</text>
+          <path d="M140 236 H646" stroke="#4A5A72" stroke-width="1.5"/><text x="646" y="248" text-anchor="end" font-size="12" fill="#4A5A72">time →</text>
+        </g>
+        <g font-size="12" font-weight="700" fill="#2563C9">
+          <text x="460" y="98" lang="en">each green box = one loop()</text><text x="460" y="98" lang="ar">كل مربع أخضر = loop() واحد</text><text x="460" y="98" lang="id">setiap kotak hijau = satu loop()</text>
+        </g>
+      </svg>
+      <figcaption lang="en">With <code>delay()</code> the board sleeps. With <code>millis()</code> it only glances at the clock and keeps going.</figcaption>
+      <figcaption lang="ar">مع <code>delay()</code> تنام اللوحة. مع <code>millis()</code> تنظر إلى الساعة فقط وتستمر.</figcaption>
+      <figcaption lang="id">Dengan <code>delay()</code> papan tidur. Dengan <code>millis()</code> papan hanya melirik jam dan terus jalan.</figcaption>
+    </figure>
+    <div class="note" lang="en"><strong>Our pictures for this module</strong><b>millis()</b> is <b>a kitchen clock</b>: you cook and glance at the clock now and then ("10 minutes since I started?"). You never stand and stare at the oven. An <b>interrupt</b> is <b>a doorbell</b>: you stop for a moment, open the door, take the parcel and go back to your work.</div>
+    <div class="note" lang="ar"><strong>الصور التي نستخدمها في هذه الوحدة</strong><b>millis()</b> هي <b>ساعة المطبخ</b>: أنت تطبخ وتنظر إلى الساعة من حين لآخر ("هل مرت 10 دقائق منذ أن بدأت؟"). لا تقف أبداً وتحدّق في الفرن. و<b>المقاطعة</b> هي <b>جرس الباب</b>: تتوقف لحظة، تفتح الباب، تأخذ الطرد وتعود إلى عملك.</div>
+    <div class="note" lang="id"><strong>Gambaran kita di modul ini</strong><b>millis()</b> adalah <b>jam dapur</b>: kamu memasak dan sesekali melirik jam ("sudah 10 menit sejak mulai?"). Kamu tidak pernah berdiri menatap oven. <b>Interrupt</b> adalah <b>bel pintu</b>: kamu berhenti sebentar, membuka pintu, mengambil paket dan kembali bekerja.</div>
+    <h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>blocking</strong> – code that stops and waits, like <code>delay()</code>. Nothing else can run.</li>
+      <li><strong>non-blocking</strong> – code that checks quickly and goes on. <code>loop()</code> runs thousands of times per second.</li>
+      <li><strong>millis()</strong> – milliseconds since the board started. A stopwatch that never stops.</li>
+      <li><strong>timestamp</strong> – a saved <code>millis()</code> value: "when did it start?"</li>
+      <li><strong>interval</strong> – how long to wait between two actions, for example 500 ms</li>
+      <li><strong>interrupt</strong> – the chip stops <code>loop()</code> for a moment when a pin changes</li>
+      <li><strong>ISR</strong> (interrupt service routine) – your short function that runs at the interrupt</li>
+      <li><strong>volatile</strong> – tells the compiler: "this variable can change at any moment (in the ISR)"</li>
+      <li><strong>bounce</strong> – a button's metal contacts jump for a few ms: one press looks like many</li>
+      <li><strong>debounce</strong> – accept a change only when it stays the same for some time (for example 30 ms)</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>blocking</strong> – كود يتوقف وينتظر، مثل <code>delay()</code>. لا شيء آخر يستطيع أن يعمل.</li>
+      <li><strong>non-blocking</strong> – كود يفحص بسرعة ويستمر. الـ <code>loop()</code> يدور آلاف المرات في الثانية.</li>
+      <li><strong>millis()</strong> – عدد أجزاء الألف من الثانية منذ بدء اللوحة. ساعة إيقاف لا تتوقف أبداً.</li>
+      <li><strong>timestamp</strong> – قيمة <code>millis()</code> محفوظة: "متى بدأ؟"</li>
+      <li><strong>interval</strong> – مدة الانتظار بين فعلين، مثلاً 500 ms</li>
+      <li><strong>interrupt</strong> – الشريحة توقف <code>loop()</code> لحظة عندما يتغير طرف</li>
+      <li><strong>ISR</strong> (interrupt service routine) – دالتك القصيرة التي تعمل عند المقاطعة</li>
+      <li><strong>volatile</strong> – تقول للمترجم: "هذا المتغير قد يتغير في أي لحظة (داخل الـ ISR)"</li>
+      <li><strong>bounce</strong> – التلامسات المعدنية في الزر تقفز بضع أجزاء من الثانية: ضغطة واحدة تبدو كضغطات كثيرة</li>
+      <li><strong>debounce</strong> – اقبل التغيير فقط عندما يبقى ثابتاً بعض الوقت (مثلاً 30 ms)</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>blocking</strong> – kode yang berhenti dan menunggu, seperti <code>delay()</code>. Tidak ada yang lain bisa jalan.</li>
+      <li><strong>non-blocking</strong> – kode yang mengecek cepat lalu lanjut. <code>loop()</code> berjalan ribuan kali per detik.</li>
+      <li><strong>millis()</strong> – milidetik sejak papan mulai. Stopwatch yang tidak pernah berhenti.</li>
+      <li><strong>timestamp</strong> – nilai <code>millis()</code> yang disimpan: "kapan mulainya?"</li>
+      <li><strong>interval</strong> – berapa lama menunggu antara dua aksi, misalnya 500 ms</li>
+      <li><strong>interrupt</strong> – chip menghentikan <code>loop()</code> sebentar saat sebuah pin berubah</li>
+      <li><strong>ISR</strong> (interrupt service routine) – fungsi pendekmu yang jalan saat interrupt</li>
+      <li><strong>volatile</strong> – memberi tahu compiler: "variabel ini bisa berubah kapan saja (di ISR)"</li>
+      <li><strong>bounce</strong> – kontak logam tombol meloncat beberapa ms: satu tekanan terlihat seperti banyak</li>
+      <li><strong>debounce</strong> – terima perubahan hanya kalau tetap sama selama beberapa waktu (misalnya 30 ms)</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Three boards run the same job: blink an LED and count button presses. Only the code style is different.</p>
+    <p class="lead" lang="ar">ثلاث لوحات تقوم بنفس العمل: تجعل LED يومض وتعدّ ضغطات الزر. فقط أسلوب الكود مختلف.</p>
+    <p class="lead" lang="id">Tiga papan menjalankan tugas yang sama: mengedipkan LED dan menghitung tekanan tombol. Hanya gaya kodenya yang berbeda.</p>
+    <div class="lab">
+      <h3><span lang="en">Try it: who sees the press?</span><span lang="ar">جرّب: من يرى الضغطة؟</span><span lang="id">Coba: siapa yang melihat tekanannya?</span></h3>
+      <p lang="en">Press the short button a few times. Then send some very short pulses (1 ms, like a wind sensor). Compare the counters.</p>
+      <p lang="ar">اضغط الزر القصير عدة مرات. ثم أرسل بعض النبضات القصيرة جداً (1 ms، مثل حسّاس الرياح). قارن العدادات.</p>
+      <p lang="id">Tekan tombol pendek beberapa kali. Lalu kirim beberapa pulsa yang sangat singkat (1 ms, seperti sensor angin). Bandingkan penghitungnya.</p>
+      <div class="lanes">
+        <div class="lane" id="laneA"><i></i><div><b><span lang="en">A. delay()</span><span lang="ar">أ. delay()</span><span lang="id">A. delay()</span></b><code>on; delay(1000); off; delay(1000); read button</code></div><div class="seen">0 / 0<small><span lang="en">seen / pressed</span><span lang="ar">رآها / ضُغطت</span><span lang="id">terlihat / ditekan</span></small></div></div>
+        <div class="lane" id="laneB"><i></i><div><b><span lang="en">B. millis()</span><span lang="ar">ب. millis()</span><span lang="id">B. millis()</span></b><code>if (millis() - last &gt;= 1000) toggle; read button</code></div><div class="seen">0 / 0<small><span lang="en">seen / pressed</span><span lang="ar">رآها / ضُغطت</span><span lang="id">terlihat / ditekan</span></small></div></div>
+        <div class="lane" id="laneC"><i></i><div><b><span lang="en">C. millis() + interrupt</span><span lang="ar">ج. millis() + مقاطعة</span><span lang="id">C. millis() + interrupt</span></b><code>attachInterrupt(…, onPress, FALLING)</code></div><div class="seen">0 / 0<small><span lang="en">seen / pressed</span><span lang="ar">رآها / ضُغطت</span><span lang="id">terlihat / ditekan</span></small></div></div>
+      </div>
+      <div class="lab-row">
+        <button type="button" class="btn primary" id="pShort"><span lang="en">Short press (0.2 s)</span><span lang="ar">ضغطة قصيرة (0.2 ث)</span><span lang="id">Tekan singkat (0,2 dtk)</span></button>
+        <button type="button" class="btn" id="pPulse"><span lang="en">Very short pulse (1 ms)</span><span lang="ar">نبضة قصيرة جداً (1 ms)</span><span lang="id">Pulsa sangat singkat (1 ms)</span></button>
+        <button type="button" class="btn" id="pReset"><span lang="en">Reset</span><span lang="ar">إعادة</span><span lang="id">Ulang</span></button>
+      </div>
+      <p id="pNote" style="margin:10px 0 0;min-height:3em" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+
+    <h3><span lang="en">A. The kitchen clock pattern</span><span lang="ar">أ. نمط ساعة المطبخ</span><span lang="id">A. Pola jam dapur</span></h3>
+    <p lang="en">Save the time when something happened. In every <code>loop()</code> ask: "has enough time passed?" If yes, do the job and save the new time.</p>
+    <p lang="ar">احفظ الوقت عندما يحدث شيء. في كل <code>loop()</code> اسأل: "هل مر وقت كافٍ؟" إذا نعم، قم بالعمل واحفظ الوقت الجديد.</p>
+    <p lang="id">Simpan waktu saat sesuatu terjadi. Di setiap <code>loop()</code> tanya: "sudah cukup lama?" Kalau ya, kerjakan tugasnya dan simpan waktu yang baru.</p>
+<pre data-hl>
+unsigned long last = 0;               // timestamp: when did we last toggle?
+const unsigned long INTERVAL = 500;   // ms
+
+void loop() {
+  if (millis() - last >= INTERVAL) {  // glance at the clock
+    last += INTERVAL;                 // the next one is 500 ms later
+    digitalWrite(13, !digitalRead(13));
+  }
+  // ...other work here: read buttons, update the display...
+}
+</pre>
+    <div class="scroll">
+      <table class="cheat">
+        <thead><tr><th></th><th>delay()</th><th>millis()</th></tr></thead>
+        <tbody>
+          <tr><td><span lang="en">The board during the wait</span><span lang="ar">اللوحة أثناء الانتظار</span><span lang="id">Papan saat menunggu</span></td><td><span lang="en">sleeps</span><span lang="ar">نائمة</span><span lang="id">tidur</span></td><td><span lang="en">keeps running</span><span lang="ar">تستمر في العمل</span><span lang="id">tetap jalan</span></td></tr>
+          <tr><td><span lang="en">Several rhythms</span><span lang="ar">عدة إيقاعات</span><span lang="id">Beberapa irama</span></td><td><span lang="en">very hard</span><span lang="ar">صعب جداً</span><span lang="id">sangat sulit</span></td><td><span lang="en">one timestamp each</span><span lang="ar">timestamp لكل واحد</span><span lang="id">satu timestamp masing-masing</span></td></tr>
+          <tr><td><span lang="en">Buttons during the wait</span><span lang="ar">الأزرار أثناء الانتظار</span><span lang="id">Tombol saat menunggu</span></td><td><span lang="en">missed</span><span lang="ar">تضيع</span><span lang="id">terlewat</span></td><td><span lang="en">seen</span><span lang="ar">تُرى</span><span lang="id">terlihat</span></td></tr>
+          <tr><td><span lang="en">When to use</span><span lang="ar">متى تستخدمه</span><span lang="id">Kapan dipakai</span></td><td><span lang="en">tiny waits (a few ms), tests</span><span lang="ar">انتظار قصير جداً (بضع ms)، اختبارات</span><span lang="id">tunggu sangat singkat (beberapa ms), tes</span></td><td><span lang="en">everything else</span><span lang="ar">كل شيء آخر</span><span lang="id">semua yang lain</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" lang="en"><strong>Always <code>millis() - last &gt;= INTERVAL</code></strong>Use <code>unsigned long</code> and subtract. After 49.7 days <code>millis()</code> starts again at 0. The subtraction still gives the right answer. <code>millis() &gt;= last + INTERVAL</code> does not.</p>
+    <p class="note" lang="ar"><strong>دائماً <code>millis() - last &gt;= INTERVAL</code></strong>استخدم <code>unsigned long</code> واطرح. بعد 49.7 يوماً تبدأ <code>millis()</code> من 0 مرة أخرى. الطرح يعطي الجواب الصحيح مع ذلك. أما <code>millis() &gt;= last + INTERVAL</code> فلا.</p>
+    <p class="note" lang="id"><strong>Selalu <code>millis() - last &gt;= INTERVAL</code></strong>Pakai <code>unsigned long</code> dan kurangkan. Setelah 49,7 hari <code>millis()</code> mulai lagi dari 0. Pengurangan tetap memberi jawaban yang benar. <code>millis() &gt;= last + INTERVAL</code> tidak.</p>
+
+    <h3><span lang="en">B. Many jobs, many clocks</span><span lang="ar">ب. أعمال كثيرة، ساعات كثيرة</span><span lang="id">B. Banyak tugas, banyak jam</span></h3>
+    <p lang="en">Each job gets its own timestamp. The jobs never wait for each other.</p>
+    <p lang="ar">كل عمل له timestamp خاص به. الأعمال لا تنتظر بعضها أبداً.</p>
+    <p lang="id">Setiap tugas punya timestamp sendiri. Tugas-tugas tidak pernah saling menunggu.</p>
+<pre data-hl>
+unsigned long lastBlink = 0, lastShow = 0;
+
+void loop() {
+  unsigned long now = millis();
+  if (now - lastBlink >= 300)  { lastBlink = now;  blinkLed(); }
+  if (now - lastShow  >= 1000) { lastShow  = now;  showTemperature(); }
+  readButtons();                 // every loop, many times per second
+}
+</pre>
+
+    <h3><span lang="en">C. The doorbell: an interrupt</span><span lang="ar">ج. جرس الباب: المقاطعة</span><span lang="id">C. Bel pintu: interrupt</span></h3>
+    <p lang="en">On an Uno, pins 2 and 3 can ring the bell. Tell the chip which function to call and on which edge.</p>
+    <p lang="ar">في Uno يستطيع الطرفان 2 و 3 أن يقرعا الجرس. أخبر الشريحة أي دالة تستدعي وعلى أي حافة.</p>
+    <p lang="id">Di Uno, pin 2 dan 3 bisa membunyikan bel. Beri tahu chip fungsi mana yang dipanggil dan di edge yang mana.</p>
+<pre data-hl>
+volatile unsigned int count = 0;   // changed in the ISR: volatile!
+
+void onPulse() {                   // the ISR: short, no delay, no Serial
+  count++;
+}
+
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(2), onPulse, FALLING);
+}
+
+void loop() {
+  noInterrupts();                  // copy safely: count has 2 bytes
+  unsigned int n = count;
+  interrupts();
+  // use n here
+}
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th>edge</th><th>HIGH → LOW</th><th>LOW → HIGH</th><th>both</th></tr></thead>
+        <tbody><tr><td>attachInterrupt(…, mode)</td><td><code>FALLING</code></td><td><code>RISING</code></td><td><code>CHANGE</code></td></tr></tbody>
+      </table>
+    </div>
+    <ol class="steps" lang="en">
+      <li><b>Keep the ISR short.</b> Count, set a flag, save a time. The real work happens in <code>loop()</code>.</li>
+      <li><b>No <code>delay()</code> in the ISR.</b> Time stands still there. <code>Serial</code> in the ISR can also hang.</li>
+      <li><b><code>volatile</code></b> for every variable the ISR changes.</li>
+      <li><b>Copy with <code>noInterrupts()</code></b> when the variable has more than 1 byte.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li><b>اجعل الـ ISR قصيرة.</b> عُدّ، ارفع علامة (flag)، احفظ وقتاً. العمل الحقيقي يحدث في <code>loop()</code>.</li>
+      <li><b>لا <code>delay()</code> في الـ ISR.</b> الوقت يتوقف هناك. و <code>Serial</code> داخل الـ ISR قد يعلّق أيضاً.</li>
+      <li><b><code>volatile</code></b> لكل متغير تغيّره الـ ISR.</li>
+      <li><b>انسخ مع <code>noInterrupts()</code></b> عندما يكون للمتغير أكثر من بايت واحد.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li><b>ISR harus pendek.</b> Hitung, pasang flag, simpan waktu. Pekerjaan sebenarnya di <code>loop()</code>.</li>
+      <li><b>Tidak ada <code>delay()</code> di ISR.</b> Waktu berhenti di sana. <code>Serial</code> di ISR juga bisa macet.</li>
+      <li><b><code>volatile</code></b> untuk setiap variabel yang diubah ISR.</li>
+      <li><b>Salin dengan <code>noInterrupts()</code></b> kalau variabelnya lebih dari 1 byte.</li>
+    </ol>
+
+    <h3><span lang="en">D. Bounce: one press, many edges</span><span lang="ar">د. الارتداد: ضغطة واحدة، حواف كثيرة</span><span lang="id">D. Bounce: satu tekanan, banyak edge</span></h3>
+    <figure style="max-width:700px">
+      <svg viewBox="0 0 640 150" role="img" aria-label="A button signal: it goes from HIGH to LOW but jumps up and down for about 4 ms first. Each jump is an edge." data-label-ar="إشارة زر: تنتقل من HIGH إلى LOW لكنها تقفز صعوداً ونزولاً لمدة 4 ms تقريباً أولاً. كل قفزة حافة." data-label-id="Sinyal tombol: turun dari HIGH ke LOW tapi naik-turun sekitar 4 ms dulu. Setiap loncatan adalah edge.">
+        <rect width="640" height="150" fill="#fff"/>
+        <path d="M20 40 H200 V110 H220 V40 H236 V110 H250 V40 H262 V110 H620" fill="none" stroke="#2563C9" stroke-width="3"/>
+        <rect x="196" y="26" width="72" height="96" fill="#FFE45C" opacity=".35"/>
+        <g font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#1B2A41"><text x="24" y="32">HIGH</text><text x="560" y="102">LOW</text><text x="232" y="140" text-anchor="middle" fill="#D9621E">~4 ms</text></g>
+        <g font-size="13" font-weight="700" fill="#C62F2F">
+          <text x="300" y="70" lang="en">4 falling edges = the ISR runs 4 times</text><text x="300" y="70" lang="ar">4 حواف هابطة = الـ ISR تعمل 4 مرات</text><text x="300" y="70" lang="id">4 edge turun = ISR jalan 4 kali</text>
+        </g>
+      </svg>
+      <figcaption lang="en">Fix: ignore new edges for 30–50 ms after an accepted one (Level up).</figcaption>
+      <figcaption lang="ar">الحل: تجاهل الحواف الجديدة لمدة 30–50 ms بعد حافة مقبولة (ارتقِ مستوى).</figcaption>
+      <figcaption lang="id">Solusi: abaikan edge baru selama 30–50 ms setelah satu edge diterima (Naik level).</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">No long <code>delay()</code> in these tasks. A <code>delay(1)</code> or <code>delay(5)</code> at the end of <code>loop()</code> is fine.</p>
+    <p class="lead" lang="ar">لا <code>delay()</code> طويل في هذه المهام. <code>delay(1)</code> أو <code>delay(5)</code> في نهاية <code>loop()</code> مقبول.</p>
+    <p class="lead" lang="id">Tidak ada <code>delay()</code> panjang di tugas-tugas ini. <code>delay(1)</code> atau <code>delay(5)</code> di akhir <code>loop()</code> boleh.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A stopwatch that counts seconds (middle school)</span><span lang="ar">ساعة إيقاف تعدّ الثواني (المرحلة المتوسطة)</span><span lang="id">Stopwatch yang menghitung detik (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Debounce with millis() (vocational school)</span><span lang="ar">إزالة الارتداد بـ millis() (المدرسة المهنية)</span><span lang="id">Debounce dengan millis() (SMK)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">The button in this task bounces like a real one. Accept a new level only when it has not changed for 30 ms.</p>
+        <p lang="ar">الزر في هذه المهمة يرتد مثل الزر الحقيقي. اقبل المستوى الجديد فقط عندما لا يتغير لمدة 30 ms.</p>
+        <p lang="id">Tombol di tugas ini memantul seperti tombol asli. Terima level baru hanya kalau tidak berubah selama 30 ms.</p>
+        <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Interrupt with lock-out time (university and competitions)</span><span lang="ar">مقاطعة مع زمن قفل (الجامعة والمسابقات)</span><span lang="id">Interrupt dengan waktu kunci (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">The ISR saves <code>millis()</code> and ignores edges that come less than 50 ms after the last accepted one. <code>loop()</code> prints the count when it changes. On a real board you can also add a 100 nF capacitor from the pin to GND.</p>
+        <p lang="ar">الـ ISR تحفظ <code>millis()</code> وتتجاهل الحواف التي تأتي بعد أقل من 50 ms من آخر حافة مقبولة. والـ <code>loop()</code> تطبع العدد عندما يتغير. على لوحة حقيقية يمكنك أيضاً إضافة مكثف 100 nF من الطرف إلى GND.</p>
+        <p lang="id">ISR menyimpan <code>millis()</code> dan mengabaikan edge yang datang kurang dari 50 ms setelah edge terakhir yang diterima. <code>loop()</code> mencetak hitungan saat berubah. Di papan asli kamu juga bisa menambah kapasitor 100 nF dari pin ke GND.</p>
+        <div id="l3"></div>
+        <p class="note" lang="en"><strong>Inside the ISR</strong><code>millis()</code> can be read, but it does not count up while the ISR runs. That is fine for a timestamp. It is the reason why <code>delay()</code> never ends there.</p>
+        <p class="note" lang="ar"><strong>داخل الـ ISR</strong>يمكن قراءة <code>millis()</code>، لكنها لا تزيد أثناء عمل الـ ISR. هذا مقبول لحفظ timestamp. وهذا هو سبب أن <code>delay()</code> لا تنتهي هناك أبداً.</p>
+        <p class="note" lang="id"><strong>Di dalam ISR</strong><code>millis()</code> boleh dibaca, tapi tidak bertambah selama ISR berjalan. Itu tidak masalah untuk timestamp. Itulah sebabnya <code>delay()</code> tidak pernah selesai di sana.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Search the code for <code>delay(</code> first.</span><span lang="ar">ابحث في الكود عن <code>delay(</code> أولاً.</span><span lang="id">Cari <code>delay(</code> di kode dulu.</span> <span class="check-progress" data-for="embedded-4"></span></p>
+    <ul class="checklist" data-key="embedded-4">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED does not blink at all?</span><span class="fix">You forgot to save the new time (<code>last = millis();</code> or <code>last += INTERVAL;</code>), or <code>last</code> is made inside <code>loop()</code> without <code>static</code>.</span></span><span lang="ar"><span class="q">الـ LED لا يومض أبداً؟</span><span class="fix">نسيت حفظ الوقت الجديد (<code>last = millis();</code> أو <code>last += INTERVAL;</code>)، أو أن <code>last</code> مصنوع داخل <code>loop()</code> بدون <code>static</code>.</span></span><span lang="id"><span class="q">LED tidak berkedip sama sekali?</span><span class="fix">Kamu lupa menyimpan waktu baru (<code>last = millis();</code> atau <code>last += INTERVAL;</code>), atau <code>last</code> dibuat di dalam <code>loop()</code> tanpa <code>static</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">It works for a while, then goes wrong?</span><span class="fix">Use <code>unsigned long</code> for times. An <code>int</code> overflows after 32 seconds.</span></span><span lang="ar"><span class="q">يعمل لفترة ثم يخطئ؟</span><span class="fix">استخدم <code>unsigned long</code> للأوقات. الـ <code>int</code> يفيض بعد 32 ثانية.</span></span><span lang="id"><span class="q">Jalan sebentar, lalu salah?</span><span class="fix">Pakai <code>unsigned long</code> untuk waktu. <code>int</code> meluap setelah 32 detik.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The interrupt never runs?</span><span class="fix">On an Uno only pins 2 and 3. Write <code>digitalPinToInterrupt(2)</code>, not just 2. Use <code>INPUT_PULLUP</code>. The function name goes without <code>( )</code>.</span></span><span lang="ar"><span class="q">المقاطعة لا تعمل أبداً؟</span><span class="fix">في Uno فقط الطرفان 2 و 3. اكتب <code>digitalPinToInterrupt(2)</code> وليس 2 فقط. استخدم <code>INPUT_PULLUP</code>. اسم الدالة يُكتب بدون <code>( )</code>.</span></span><span lang="id"><span class="q">Interrupt tidak pernah jalan?</span><span class="fix">Di Uno hanya pin 2 dan 3. Tulis <code>digitalPinToInterrupt(2)</code>, bukan cuma 2. Pakai <code>INPUT_PULLUP</code>. Nama fungsi ditulis tanpa <code>( )</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The count in <code>loop()</code> never changes?</span><span class="fix">Add <code>volatile</code> to the variable. Without it the compiler may keep an old copy.</span></span><span lang="ar"><span class="q">العدد في <code>loop()</code> لا يتغير أبداً؟</span><span class="fix">أضف <code>volatile</code> إلى المتغير. بدونها قد يحتفظ المترجم بنسخة قديمة.</span></span><span lang="id"><span class="q">Hitungan di <code>loop()</code> tidak pernah berubah?</span><span class="fix">Tambahkan <code>volatile</code> ke variabelnya. Tanpa itu compiler mungkin menyimpan salinan lama.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">One press counts 2, 3 or 5 times?</span><span class="fix">Bounce. Use a lock-out time (Level up) or a 100 nF capacitor.</span></span><span lang="ar"><span class="q">ضغطة واحدة تُحسب 2 أو 3 أو 5 مرات؟</span><span class="fix">ارتداد. استخدم زمن قفل (ارتقِ مستوى) أو مكثف 100 nF.</span></span><span lang="id"><span class="q">Satu tekanan dihitung 2, 3 atau 5 kali?</span><span class="fix">Bounce. Pakai waktu kunci (Naik level) atau kapasitor 100 nF.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The board hangs when the interrupt comes?</span><span class="fix">A <code>delay()</code> or a long <code>Serial.print</code> is inside the ISR. Move it to <code>loop()</code> and use a flag.</span></span><span lang="ar"><span class="q">اللوحة تعلق عندما تأتي المقاطعة؟</span><span class="fix">يوجد <code>delay()</code> أو <code>Serial.print</code> طويل داخل الـ ISR. انقله إلى <code>loop()</code> واستخدم علامة (flag).</span></span><span lang="id"><span class="q">Papan macet saat interrupt datang?</span><span class="fix">Ada <code>delay()</code> atau <code>Serial.print</code> panjang di dalam ISR. Pindahkan ke <code>loop()</code> dan pakai flag.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-state-machines.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. State machines</span><span lang="ar">3. آلات الحالة</span><span lang="id">3. State machine</span></a>
+    <a class="next" href="5-stm32-hal.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">5. The same patterns on STM32</span><span lang="ar">5. نفس الأنماط على STM32</span><span lang="id">5. Pola yang sama di STM32</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="4-code-that-never-waits.js"></script>
+</body>
+</html>

@@ -143,3 +143,47 @@ void setup(){ Serial.begin(9600); Wire.begin(); Wire.beginTransmission(0x68); Wi
  Wire.beginTransmission(0x68); Wire.write(0x11); Wire.endTransmission(); Wire.requestFrom(0x68, 2); int8_t msb = Wire.read(); byte lsb = Wire.read(); float t = msb + (lsb >> 6) * 0.25; Serial.println(t); }
 void loop(){}`, { i2c: [{ type: "ds3231" }], loops: 1, untilMs: 2500 }, r => "regs=" + r.i2cDev(0x68).regs.slice(0, 3).map(x => x.toString(16)).join(","));
 ti("nack", `#include <Wire.h>\nvoid setup(){ Serial.begin(9600); Wire.begin(); Wire.beginTransmission(0x21); Serial.println(Wire.endTransmission()); Serial.println(Wire.requestFrom(0x21, 1)); Serial.println(Wire.read()); } void loop(){}`, { i2c: [{ type: "tca9535" }] });
+// Embedded patterns 3-5: switch, enum, static, interrupts, STM32 HAL mode
+ti("switchEnum", `enum State { IDLE, RUN = 5, DONE };
+State s = IDLE;
+void setup(){ Serial.begin(9600); for (int i = 0; i < 4; i++) { switch (s) { case IDLE: Serial.println("idle"); s = RUN; break; case RUN: Serial.println("run"); s = DONE; break; default: Serial.println("other"); } } Serial.println(DONE); }
+void loop(){}`);
+ti("fallthrough", `void setup(){ Serial.begin(9600); int x = 1; switch (x) { case 1: Serial.print("a"); case 2: Serial.print("b"); break; case 3: Serial.print("c"); } Serial.println(); char k = 'B'; switch (k) { case 'A': Serial.println("A"); break; case 'B': Serial.println("B"); break; } } void loop(){}`);
+ti("typedefEnum", `typedef enum { OFF, ON } Lamp;
+Lamp lamp = ON;
+void setup(){ Serial.begin(9600); if (lamp == ON) Serial.println("on"); } void loop(){}`);
+ti("enumAssignConst", `enum State { A, B }; void setup(){ A = 3; } void loop(){}`);
+ti("caseNoColon", `void setup(){ int x = 0; switch (x) { case 0 Serial.println(1); } } void loop(){}`);
+ti("staticLocal", `void setup(){ Serial.begin(9600); } void loop(){ static int n = 0; n++; Serial.println(n); }`, { loops: 3 });
+ti("isr", `volatile int count = 0;
+void onPress() { count++; }
+void setup(){ Serial.begin(9600); pinMode(2, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(2), onPress, FALLING); }
+void loop(){ Serial.println(count); delay(1000); }`, { buttons: [2], presses: [{ pin: 2, at: 300, dur: 200 }, { pin: 2, at: 1500, dur: 200, bounce: true }], loops: 3 }, r => "isr=" + r.isrCount);
+ti("isrDelay", `void onPress() { delay(100); }
+void setup(){ pinMode(2, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(2), onPress, FALLING); } void loop(){ delay(10); }`, { buttons: [2], presses: [{ pin: 2, at: 30, dur: 50 }], loops: 10 });
+ti("isrPin", `void onPress() { } void setup(){ attachInterrupt(digitalPinToInterrupt(7), onPress, FALLING); } void loop(){}`);
+ti("isrParen", `void onPress() { } void setup(){ attachInterrupt(digitalPinToInterrupt(2), onPress(), FALLING); } void loop(){}`);
+ti("halBlink", `#include "main.h"
+int main(void) {
+  HAL_Init();
+  uint32_t last = 0;
+  while (1) {
+    if (HAL_GetTick() - last >= 500) { last = HAL_GetTick(); HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); printf("tick %lu\\r\\n", last); }
+  }
+}`, { loops: 1, untilMs: 1600 }, r => "L=" + r.pinEvents(13).map(e => e.t + ":" + e.v).join(","));
+ti("halButton", `int main(void) {
+  while (1) {
+    if (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
+    else HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+    HAL_Delay(10);
+  }
+}`, { buttons: [145], presses: [{ pin: 145, at: 100, dur: 100 }], loops: 1, untilMs: 400 }, r => "L=" + r.pinEvents(13).map(e => e.t + ":" + e.v).join(","));
+ti("halExti", `volatile uint8_t flag = 0;
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) { if (GPIO_Pin == GPIO_PIN_13) flag = 1; }
+int main(void) { int n = 0; while (1) { if (flag) { flag = 0; n++; printf("press %d\\r\\n", n); } HAL_Delay(5); } }`, { buttons: [145], presses: [{ pin: 145, at: 100, dur: 100 }, { pin: 145, at: 400, dur: 100 }], loops: 1, untilMs: 700 });
+ti("halI2c", `uint8_t buf[3];
+int main(void) { if (HAL_I2C_Mem_Read(&hi2c1, 0x68 << 1, 0x00, I2C_MEMADD_SIZE_8BIT, buf, 3, 100) == HAL_OK) printf("%02X:%02X:%02X\\n", buf[2], buf[1], buf[0]);
+ if (HAL_I2C_Mem_Read(&hi2c1, 0x68, 0x00, I2C_MEMADD_SIZE_8BIT, buf, 3, 100) != HAL_OK) printf("error\\n");
+ buf[0] = 0x00; HAL_I2C_Mem_Write(&hi2c1, 0x68 << 1, 0x0F, I2C_MEMADD_SIZE_8BIT, buf, 1, 100); printf("%d %5d|%-4d|%x %s\\n", HAL_I2C_IsDeviceReady(&hi2c1, 0xD0, 3, 100), 42, 7, 255, "ok"); while (1) { } }`, { i2c: [{ type: "ds3231", time: "2026-12-14 09:05:07" }], loops: 1 }, r => "osf=" + r.i2cDev(0x68).regs[15].toString(16) + " w=" + r.warnings);
+ti("halPinNum", `int main(void) { HAL_GPIO_WritePin(GPIOA, 5, GPIO_PIN_SET); while (1) {} }`, { loops: 1 }, r => "pins=" + Object.keys(r.pins));
+ti("mainAndSetup", `void setup(){} void loop(){} int main(void){ return 0; }`);

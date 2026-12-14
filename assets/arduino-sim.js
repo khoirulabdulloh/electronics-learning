@@ -9,6 +9,13 @@
    LCD objects (LiquidCrystal_I2C, Adafruit_LiquidCrystal, LiquidCrystal) and Keypad objects (Keypad.h, getKey),
    bit operators (& | ^ ~ << >> and &= |= ^= <<= >>=), uint8_t/uint16_t/uint32_t types, bitRead/bitSet/bitClear/bitWrite/bit/highByte/lowByte,
    the Wire library (I2C) with virtual devices (TCA9535 IO expander, DS3231 clock, plain register device): opts.i2c.
+   switch/case/default, enum (also typedef enum), static local variables, & before a name (address, for HAL calls),
+   interrupts: attachInterrupt(digitalPinToInterrupt(2|3), isr, FALLING|RISING|CHANGE), detachInterrupt, noInterrupts/interrupts
+   (the ISR runs when a connected button changes the pin; delay() inside an ISR is an error).
+   STM32 HAL mode (the sketch has int main() instead of setup/loop): HAL_GPIO_WritePin/ReadPin/TogglePin, HAL_Delay, HAL_GetTick,
+   HAL_I2C_Mem_Read/Mem_Write/IsDeviceReady (same virtual I2C devices), printf (to the Serial Monitor), and
+   HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin), called on the falling edge of every connected button. Pins: ArduinoSim.halPin("PA5").
+   PA5 (the green LED LD2 of a Nucleo board) is shown as the L light; the user button B1 is PC13 (pressed = LOW).
    Error messages are written for beginners.
 
    API:  ArduinoSim.compile(src) -> { ok, prog } | { ok:false, error:{ line, msg } }
@@ -97,14 +104,14 @@
 
   /* ---------------- parser ---------------- */
   var TYPEWORDS = ["int", "long", "float", "double", "bool", "boolean", "char", "byte", "void", "unsigned", "signed", "const", "short", "word", "static", "volatile",
-    "uint8_t", "int8_t", "uint16_t", "int16_t", "uint32_t", "int32_t"];
+    "uint8_t", "int8_t", "uint16_t", "int16_t", "uint32_t", "int32_t", "GPIO_PinState", "HAL_StatusTypeDef"];
   var OBJTYPES = { LiquidCrystal_I2C: "lcd", Adafruit_LiquidCrystal: "lcd", LiquidCrystal: "lcd", Keypad: "keypad" };
   var OBJMETHODS = {
     lcd: ["init", "begin", "backlight", "noBacklight", "setBacklight", "clear", "home", "setCursor", "print", "write", "display", "noDisplay", "cursor", "noCursor", "blink", "noBlink"],
     keypad: ["getKey"]
   };
   var OBJLIB = { LiquidCrystal_I2C: "LiquidCrystal_I2C.h", Adafruit_LiquidCrystal: "Adafruit_LiquidCrystal.h", LiquidCrystal: "LiquidCrystal.h", Keypad: "Keypad.h" };
-  function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; this.servos = {}; this.objs = {}; }
+  function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; this.servos = {}; this.objs = {}; this.enums = {}; this.enumConsts = {}; }
   Parser.prototype = {
     peek: function (k) { return this.toks[this.p + (k || 0)]; },
     next: function () { return this.toks[this.p++]; },
@@ -121,24 +128,56 @@
     },
     isType: function (k) {
       var t = this.peek(k);
-      return t.t === "id" && TYPEWORDS.indexOf(t.v) >= 0;
+      if (t.t !== "id") return false;
+      if (t.v === "enum") return !!this.enums[this.peek((k || 0) + 1).v];
+      return TYPEWORDS.indexOf(t.v) >= 0 || !!this.enums[t.v];
     },
     type: function () {
-      var u = false, base = null, line = this.peek().line;
+      var u = false, base = null, line = this.peek().line, st = false;
       while (this.isType()) {
         var w = this.next().v;
         if (w === "unsigned") u = true;
-        else if (w === "const" || w === "static" || w === "volatile" || w === "signed") continue;
+        else if (w === "static") st = true;
+        else if (w === "const" || w === "volatile" || w === "signed" || w === "enum") continue;
+        else if (this.enums[w]) base = "int";
         else base = w;
       }
       if (!base) base = "int";
       var map = { int: "int", short: "int", long: "long", float: "float", double: "float", bool: "bool", boolean: "bool", char: "char", byte: "byte", void: "void", word: "uint",
-        uint8_t: "byte", int8_t: "char", uint16_t: "uint", int16_t: "int", uint32_t: "ulong", int32_t: "long" };
+        uint8_t: "byte", int8_t: "char", uint16_t: "uint", int16_t: "int", uint32_t: "ulong", int32_t: "long", GPIO_PinState: "int", HAL_StatusTypeDef: "int" };
       var t = map[base];
       if (u && t === "int") t = "uint";
       if (u && t === "long") t = "ulong";
       if (u && t === "char") t = "byte";
-      return { t: t, line: line };
+      return { t: t, line: line, isStatic: st };
+    },
+    /* enum Name { A, B = 5, C };   typedef enum { A, B } Name;   enum { A, B }; */
+    enumDef: function () {
+      var t = this.next(), td = false, name = null;
+      if (t.v === "typedef") { td = true; if (!this.accept("enum")) throw new SimError(t.line, "typedef is only supported for enum here: typedef enum { A, B } Name;"); }
+      if (this.is("class") || this.is("struct")) throw new SimError(t.line, "Write a plain enum here, without class: enum State { IDLE, RUN };");
+      if (this.peek().t === "id") name = this.next().v;
+      if (!this.is("{")) throw new SimError(t.line, "An enum lists its names between { and }, for example: enum State { IDLE, RUN, DONE };");
+      this.next();
+      var val = 0;
+      while (!this.is("}")) {
+        var nt = this.next();
+        if (nt.t !== "id") throw new SimError(nt.line, "Each item of an enum is a name, for example: enum State { IDLE, RUN };");
+        if (this.accept("=")) { var neg = this.accept("-"), nv = this.next(); if (nv.t !== "num") throw new SimError(nt.line, "After = in an enum, write a number."); val = neg ? -nv.v : nv.v; }
+        if (Object.prototype.hasOwnProperty.call(this.enumConsts, nt.v) || CONSTS[nt.v]) throw new SimError(nt.line, "The name " + nt.v + " is used twice. Each enum item needs its own name.");
+        this.enumConsts[nt.v] = val++;
+        if (!this.accept(",")) break;
+      }
+      this.expect("}", "at the end of the enum");
+      if (td) {
+        var tn = this.next();
+        if (tn.t !== "id") throw new SimError(tn.line, "After typedef enum { ... } write the name of the new type, for example: } State;");
+        name = tn.v;
+      }
+      if (name) this.enums[name] = true;
+      if (!td && this.peek().t === "id") { var d = this.declRest({ t: "int", line: t.line }); this.expect(";"); return d; }
+      this.expect(";");
+      return null;
     },
     program: function () {
       var globals = [], funcs = {};
@@ -170,6 +209,11 @@
           if (this.objs[on.v] || this.servos[on.v]) throw new SimError(on.line, "There are two things called " + on.v + ". Give each one its own name.");
           this.objs[on.v] = { type: t.v, kind: OBJTYPES[t.v], args: oargs, line: on.line };
           this.expect(";");
+          continue;
+        }
+        if (t.t === "id" && (t.v === "enum" && (this.is("{", 1) || this.peek(1).t === "id" && !this.enums[this.peek(1).v]) || t.v === "typedef")) {
+          var ed = this.enumDef();
+          if (ed) globals.push(ed);
           continue;
         }
         if (t.t === "id" && t.v === "String") throw new SimError(t.line, "String variables are not used in this course yet. Print text directly with Serial.print(\"...\").");
@@ -207,9 +251,14 @@
           this.expect(";");
         }
       }
-      if (!funcs.setup) throw new SimError(1, "Your sketch needs a setup() function: void setup() { ... }");
-      if (!funcs.loop) throw new SimError(1, "Your sketch needs a loop() function: void loop() { ... } (it can be empty).");
-      return { globals: globals, funcs: funcs, calls: this.calls, servos: this.servos, objs: this.objs };
+      if (funcs.main) {                                     // STM32 style: int main(void) { ... while (1) { ... } }
+        if (funcs.setup || funcs.loop) throw new SimError(funcs.main.line, "Use main() (STM32 style) or setup() and loop() (Arduino style), not both.");
+        funcs.main.body.body.forEach(function (s) { if (s.k === "while") s.mainLoop = true; });
+      } else {
+        if (!funcs.setup) throw new SimError(1, "Your sketch needs a setup() function: void setup() { ... }");
+        if (!funcs.loop) throw new SimError(1, "Your sketch needs a loop() function: void loop() { ... } (it can be empty).");
+      }
+      return { globals: globals, funcs: funcs, calls: this.calls, servos: this.servos, objs: this.objs, enumConsts: this.enumConsts, hal: !!funcs.main };
     },
     declRest: function (ty) {
       if (ty.t === "void") throw new SimError(ty.line, "A variable cannot have the type void.");
@@ -231,7 +280,7 @@
         if (this.accept("=")) init = dims ? this.listInit() : this.expr();
         list.push({ name: nm.v, init: init, dims: dims, line: nm.line });
       } while (this.accept(","));
-      return { k: "decl", type: ty.t, list: list, line: ty.line };
+      return { k: "decl", type: ty.t, list: list, line: ty.line, isStatic: !!ty.isStatic };
     },
     listInit: function () {
       var t = this.peek();
@@ -310,7 +359,34 @@
           }
           case "break": this.next(); this.expect(";"); return { k: "break", line: t.line };
           case "continue": this.next(); this.expect(";"); return { k: "continue", line: t.line };
-          case "switch": throw new SimError(t.line, "switch is not supported in this simulator yet. Use if / else if.");
+          case "switch": {
+            this.next(); this.expect("(", "after switch");
+            var se = this.expr(); this.expect(")", "after the value of switch");
+            if (!this.is("{")) throw new SimError(t.line, "The cases of switch go between { and }.");
+            this.next();
+            var cases = [], hasDef = false;
+            while (!this.is("}")) {
+              var ct = this.peek();
+              if (ct.t === "eof") throw new SimError(ct.line, "A } is missing at the end of switch.");
+              if (this.accept("case")) {
+                var cv = this.ternary();
+                if (!this.accept(":")) throw new SimError(ct.line, "Write a : after the case value, for example: case IDLE:");
+                cases.push({ v: cv, body: [], line: ct.line });
+              } else if (this.accept("default")) {
+                if (hasDef) throw new SimError(ct.line, "A switch can have only one default:.");
+                hasDef = true;
+                if (!this.accept(":")) throw new SimError(ct.line, "Write a : after default, like this: default:");
+                cases.push({ v: null, body: [], line: ct.line });
+              } else {
+                if (!cases.length) throw new SimError(ct.line, "Inside switch { } the first line must be case ...: or default:");
+                cases[cases.length - 1].body.push(this.stmt());
+              }
+            }
+            this.next();
+            return { k: "switch", e: se, cases: cases, line: t.line };
+          }
+          case "case": case "default": throw new SimError(t.line, t.v + " can only be used inside switch ( ) { }. Is a } too early?");
+          case "enum": case "typedef": throw new SimError(t.line, "Make the enum at the top of the sketch, outside setup() and loop().");
         }
       }
       var e = this.expr();
@@ -351,6 +427,7 @@
     unary: function () {
       var t = this.peek();
       if (t.t === "op" && ["-", "+", "!", "~"].indexOf(t.v) >= 0) { this.next(); return { k: "un", op: t.v, e: this.unary(), line: t.line }; }
+      if (t.t === "op" && t.v === "&") { this.next(); return { k: "addr", e: this.unary(), line: t.line }; }   // &hi2c1, &buf: the thing itself in this simulator
       if (t.t === "op" && (t.v === "++" || t.v === "--")) {
         this.next();
         var tg = this.unary();
@@ -453,10 +530,28 @@
 
   var CONSTS = { HIGH: V("int", 1), LOW: V("int", 0), OUTPUT: V("int", 1), INPUT: V("int", 0), INPUT_PULLUP: V("int", 2),
     LED_BUILTIN: V("int", 13), A0: V("int", 14), A1: V("int", 15), A2: V("int", 16), A3: V("int", 17), A4: V("int", 18), A5: V("int", 19),
-    "true": V("bool", 1), "false": V("bool", 0), PI: V("float", Math.PI), NO_KEY: V("char", 0), DEC: V("int", 10), HEX: V("int", 16), OCT: V("int", 8), BIN: V("int", 2) };
+    "true": V("bool", 1), "false": V("bool", 0), PI: V("float", Math.PI), NO_KEY: V("char", 0), DEC: V("int", 10), HEX: V("int", 16), OCT: V("int", 8), BIN: V("int", 2),
+    CHANGE: V("int", 1), FALLING: V("int", 2), RISING: V("int", 3), NOT_AN_INTERRUPT: V("int", -1),
+    /* STM32 HAL */
+    GPIOA: V("ulong", 0x40020000), GPIOB: V("ulong", 0x40020400), GPIOC: V("ulong", 0x40020800), GPIOD: V("ulong", 0x40020C00),
+    GPIO_PIN_SET: V("int", 1), GPIO_PIN_RESET: V("int", 0), GPIO_PIN_All: V("uint", 0xFFFF),
+    HAL_OK: V("int", 0), HAL_ERROR: V("int", 1), HAL_BUSY: V("int", 2), HAL_TIMEOUT: V("int", 3), HAL_MAX_DELAY: V("ulong", 0xFFFFFFFF),
+    I2C_MEMADD_SIZE_8BIT: V("int", 1), I2C_MEMADD_SIZE_16BIT: V("int", 2),
+    hi2c1: V("int", 1), hi2c2: V("int", 2), huart2: V("int", 2), huart1: V("int", 1) };
+  for (var gp = 0; gp < 16; gp++) CONSTS["GPIO_PIN_" + gp] = V("uint", 1 << gp);
+  var HAL_PORTS = { 0x40020000: 0, 0x40020400: 1, 0x40020800: 2, 0x40020C00: 3 };
+  /* internal pin number of an STM32 pin: PA5 (LD2 on a Nucleo board) = 13 (the L light); others 100 + port * 16 + bit */
+  function halPin(port, bit) {
+    if (typeof port === "string") { var m = /^P([A-D])(\d+)$/.exec(port); port = m[1].charCodeAt(0) - 65; bit = +m[2]; }
+    return port === 0 && bit === 5 ? 13 : 100 + port * 16 + bit;
+  }
+  function halBit(pin) { return pin === 13 ? 5 : (pin - 100) % 16; }
   var BUILTINS = ["delay", "delayMicroseconds", "millis", "micros", "pinMode", "digitalWrite", "digitalRead", "analogRead", "analogWrite",
     "random", "randomSeed", "abs", "min", "max", "constrain", "map", "sq", "sqrt", "pow", "log", "exp", "round", "tone", "noTone", "makeKeymap",
-    "bitRead", "bitSet", "bitClear", "bitWrite", "bit", "highByte", "lowByte"];
+    "bitRead", "bitSet", "bitClear", "bitWrite", "bit", "highByte", "lowByte",
+    "attachInterrupt", "detachInterrupt", "digitalPinToInterrupt", "interrupts", "noInterrupts",
+    "HAL_Init", "SystemClock_Config", "MX_GPIO_Init", "MX_USART2_UART_Init", "MX_I2C1_Init", "HAL_Delay", "HAL_GetTick",
+    "HAL_GPIO_WritePin", "HAL_GPIO_ReadPin", "HAL_GPIO_TogglePin", "HAL_I2C_Mem_Read", "HAL_I2C_Mem_Write", "HAL_I2C_IsDeviceReady", "printf"];
   var WIRE = ["begin", "beginTransmission", "write", "endTransmission", "requestFrom", "available", "read", "setClock", "end"];
   var SERIAL = ["begin", "print", "println", "available", "read", "peek", "parseInt", "parseFloat", "flush", "end", "write"];
 
@@ -583,6 +678,16 @@
     this.i2cLog = [];                                       // { t, addr, rw: "W" | "R", bytes: [...], ack }
     this.i2cDevs = {};
     (this.opts.i2c || []).forEach(function (d) { var dev = makeI2cDevice(d); this.i2cDevs[dev.addr] = dev; }, this);
+    /* interrupts: isrs = [{ pin, func, mode (CHANGE 1, FALLING 2, RISING 3), last level, arg }] */
+    this.isrs = []; this.inIsr = false; this.intsOff = false; this.isrCount = 0;
+    this.statics = new Map();
+    this.hal = !!prog.hal;
+    if (this.hal) {
+      this.serialOn = true;                                 // printf goes to the UART (set up by CubeMX)
+      var cb = prog.funcs.HAL_GPIO_EXTI_Callback, bp = (this.opts.buttons || []).slice();
+      (this.opts.presses || []).forEach(function (q) { if (bp.indexOf(q.pin) < 0) bp.push(q.pin); });
+      if (cb) bp.forEach(function (pin) { this.isrs.push({ pin: pin, func: "HAL_GPIO_EXTI_Callback", mode: 2, last: 1, arg: 1 << halBit(pin), line: cb.line }); }, this);
+    }
   }
   Machine.prototype = {
     analogAt: function (pin) {
@@ -614,6 +719,46 @@
       }
       return Object.prototype.hasOwnProperty.call(this.buttons, pin) ? this.buttons[pin] : null;
     },
+    pinLevel: function (pin) {                              // buttons go to GND with a pull-up: pressed = 0
+      if (this.modes[pin] === 1) return this.pins[pin] || 0;
+      var p = this.buttonAt(pin);
+      return p === null ? 1 : p ? 0 : 1;
+    },
+    checkIsr: function* () {
+      if (this.intsOff || this.inIsr) return;
+      for (var i = 0; i < this.isrs.length; i++) {
+        var q = this.isrs[i], lv = this.pinLevel(q.pin);
+        if (lv === q.last) continue;
+        q.last = lv;
+        if (!(q.mode === 1 || (q.mode === 2 || q.mode === 0) && lv === 0 || q.mode === 3 && lv === 1)) continue;
+        this.inIsr = true; this.isrCount++;
+        try { yield* this.call(q.func, q.arg !== undefined ? [V("uint", q.arg)] : [], q.line); }
+        finally { this.inIsr = false; }
+      }
+    },
+    /* wait ms milliseconds; with interrupts on, time goes in 1 ms steps so an ISR can run in the middle of a delay */
+    wait: function* (ms, L) {
+      if (this.inIsr) throw new SimError(L, "A delay does not work inside an interrupt function (ISR): time stops there. Keep the ISR short: set a flag and do the slow work in the main loop.");
+      if (!this.isrs.length) { this.time += ms; yield { delay: ms }; return; }
+      var end = this.time + ms, acc = 0;
+      while (this.time < end) {
+        var st = Math.min(1, end - this.time);
+        this.time += st; acc += st;
+        yield* this.checkIsr();
+        if (acc >= 10) { yield { delay: acc }; acc = 0; }
+      }
+      if (acc > 0) yield { delay: acc };
+    },
+    setPin: function (pin, on) {
+      if (this.pins[pin] !== on || this.pwm[pin] !== undefined) {
+        this.pins[pin] = on;
+        delete this.pwm[pin];
+        this.ledEvents.push({ t: this.time, pin: pin, v: on, level: on ? 255 : 0 });
+        if (pin === 13 && this.opts.onLed) this.opts.onLed(!!on);
+        if (this.opts.onPin) this.opts.onPin(pin, on ? 255 : 0);
+      }
+    },
+    i2cEv: function (e) { this.i2cLog.push(e); if (this.i2cLog.length > 2000) this.i2cLog.shift(); if (this.opts.onI2c) this.opts.onI2c(e, this.i2cDevs); },
     emit: function (s) {
       if (!this.serialOn) {
         if (!this.warned.serial) { this.warned.serial = true; this.warnings.push("serial"); if (this.opts.onNote) this.opts.onNote("Nothing is shown: Serial.begin(9600); is missing in setup()."); }
@@ -643,9 +788,12 @@
     },
     run: function* () {
       var self = this;
+      var ec = this.prog.enumConsts || {};
+      Object.keys(ec).forEach(function (k) { self.globals.vars[k] = { t: "int", v: ec[k], isConst: true }; });
       for (var g = 0; g < this.prog.globals.length; g++) yield* this.execDecl(this.prog.globals[g], this.globals);
       var on = Object.keys(this.prog.objs || {});
       for (var oi = 0; oi < on.length; oi++) yield* this.makeObj(on[oi], this.prog.objs[on[oi]]);
+      if (this.hal) { yield* this.call("main", [], 0); return; }
       yield* this.call("setup", [], 0);
       for (;;) {
         yield* this.call("loop", [], 0);
@@ -656,6 +804,12 @@
     execDecl: function* (d, sc) {
       for (var i = 0; i < d.list.length; i++) {
         var it = d.list[i], v = 0;
+        if (d.isStatic && sc !== this.globals) {                 // static local: made once, keeps its value between calls
+          if (this.statics.has(it)) { sc.vars[it.name] = this.statics.get(it); continue; }
+          yield* this.execDecl({ k: "decl", type: d.type, list: [it], line: d.line }, sc);
+          this.statics.set(it, sc.vars[it.name]);
+          continue;
+        }
         if (it.dims) { yield* this.declArray(d.type, it, sc); continue; }
         if (it.init) {
           var r = yield* this.eval(it.init, sc);
@@ -785,6 +939,7 @@
       }
     },
     tick: function* () {
+      if (this.isrs.length && !this.inIsr) yield* this.checkIsr();
       this.steps++;
       if (this.steps % 400 === 0) yield { tick: true };
     },
@@ -809,8 +964,23 @@
             var w = this.num(yield* this.eval(s.c, sc), s.line, "while");
             if (!w.v) break;
             try { yield* this.exec(s.body, sc); } catch (e) { if (e instanceof Signal && e.kind === "break") break; if (!(e instanceof Signal && e.kind === "continue")) throw e; }
+            if (s.mainLoop && this.depth === 1) { this.time += 1; yield { loopEnd: true }; }   // the endless loop of main(): like loop() on an Arduino
           }
           return;
+        case "switch": {
+          var sv = this.num(yield* this.eval(s.e, sc), s.line, "switch").v, start = -1, dflt = -1, ci;
+          for (ci = 0; ci < s.cases.length; ci++) {
+            if (s.cases[ci].v === null) { dflt = ci; continue; }
+            if (this.num(yield* this.eval(s.cases[ci].v, sc), s.cases[ci].line, "case").v === sv) { start = ci; break; }
+          }
+          if (start < 0) start = dflt;
+          if (start < 0) return;
+          var ssc = { vars: {}, parent: sc };
+          try {
+            for (ci = start; ci < s.cases.length; ci++) for (var bi = 0; bi < s.cases[ci].body.length; bi++) yield* this.exec(s.cases[ci].body[bi], ssc);
+          } catch (e) { if (!(e instanceof Signal && e.kind === "break")) throw e; }
+          return;
+        }
         case "do":
           for (;;) {
             try { yield* this.exec(s.body, sc); } catch (e) { if (e instanceof Signal && e.kind === "break") break; if (!(e instanceof Signal && e.kind === "continue")) throw e; }
@@ -923,6 +1093,7 @@
           return this.arith(e.op, a, b, e.line);
         }
         case "call": return yield* this.callExpr(e, sc);
+        case "addr": return yield* this.eval(e.e, sc);
       }
     },
     arith: function (op, a, b, line) {
@@ -984,6 +1155,18 @@
         if (bn >= 31) nv = setIt ? cur.v + (Math.floor(cur.v / mask) % 2 ? 0 : mask) : cur.v - (Math.floor(cur.v / mask) % 2 ? mask : 0);
         return yield* this.eval({ k: "assign", op: "=", name: tgtN.name, idx: tgtN.idx || null, e: { k: "num", v: nv, nt: "long" }, line: e.line }, sc);
       }
+      if (!e.obj && e.name === "attachInterrupt" && !this.prog.funcs.attachInterrupt) {
+        if (e.args.length !== 3) throw new SimError(e.line, "attachInterrupt needs 3 values, for example: attachInterrupt(digitalPinToInterrupt(2), onPress, FALLING);");
+        var fa = e.args[1], fn = fa.k === "var" && this.prog.funcs[fa.name];
+        if (!fn) throw new SimError(e.line, "The second value of attachInterrupt is the name of your interrupt function, without ( ), for example: onPress");
+        if (fn.params.length) throw new SimError(fn.line, "An interrupt function gets no values: void " + fa.name + "() { ... }");
+        var inum = this.num(yield* this.eval(e.args[0], sc), e.line).v, imode = this.num(yield* this.eval(e.args[2], sc), e.line).v;
+        var ipin = inum === 0 ? 2 : inum === 1 ? 3 : null;
+        if (ipin === null) throw new SimError(e.line, "On an Uno only pins 2 and 3 have an interrupt. Write the first value like this: digitalPinToInterrupt(2)");
+        this.isrs = this.isrs.filter(function (q) { return q.pin !== ipin; });
+        this.isrs.push({ pin: ipin, func: fa.name, mode: imode, last: this.pinLevel(ipin), line: e.line });
+        return undefined;
+      }
       for (i = 0; i < e.args.length; i++) args.push(yield* this.eval(e.args[i], sc));
       var n = e.name, L = e.line, self = this;
       function need(k) { if (args.length < k) throw new SimError(L, n + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); for (var j = 0; j < args.length; j++) self.num(args[j], L, n); }
@@ -1024,27 +1207,99 @@
       switch (n) {
         case "delay": need(1);
           if (args[0].v < 0) throw new SimError(L, "delay needs a positive number of milliseconds.");
-          this.time += args[0].v; yield { delay: args[0].v }; return undefined;
+          yield* this.wait(args[0].v, L); return undefined;
         case "delayMicroseconds": need(1); return undefined;
-        case "millis": this.time += 0.02; return V("ulong", Math.floor(this.time));   // a tiny cost, so a while (millis() ...) wait can end
+        case "millis": if (!this.inIsr) this.time += 0.02; return V("ulong", Math.floor(this.time));   // a tiny cost, so a while (millis() ...) wait can end
+        case "detachInterrupt": need(1); var dpn = args[0].v === 0 ? 2 : args[0].v === 1 ? 3 : -1; this.isrs = this.isrs.filter(function (q) { return q.pin !== dpn; }); return undefined;
+        case "digitalPinToInterrupt": need(1); return V("int", args[0].v === 2 ? 0 : args[0].v === 3 ? 1 : -1);
+        case "interrupts": this.intsOff = false; return undefined;
+        case "noInterrupts": this.intsOff = true; return undefined;
+        case "HAL_Init": case "SystemClock_Config": case "MX_GPIO_Init": case "MX_USART2_UART_Init": case "MX_I2C1_Init": return undefined;
+        case "HAL_Delay": need(1); yield* this.wait(args[0].v, L); return undefined;
+        case "HAL_GetTick": if (!this.inIsr) this.time += 0.02; return V("ulong", Math.floor(this.time));
+        case "HAL_GPIO_WritePin": case "HAL_GPIO_TogglePin": case "HAL_GPIO_ReadPin": {
+          need(n === "HAL_GPIO_WritePin" ? 3 : 2);
+          var port = HAL_PORTS[args[0].v];
+          if (port === undefined) throw new SimError(L, "The first value of " + n + " is the port, for example GPIOA.");
+          var pmask = args[1].v;
+          if (!(pmask > 0 && pmask <= 0xFFFF)) throw new SimError(L, "The second value of " + n + " is the pin, for example GPIO_PIN_5.");
+          if (e.args[1].k === "num" && !this.warned.halPinNum) { this.warned.halPinNum = true; this.warnings.push("halPinNum"); if (this.opts.onNote) this.opts.onNote("Tip: write the pin as GPIO_PIN_5, not 5. GPIO_PIN_5 is a mask: 1 << 5 = 0x20."); }
+          var hp = [];
+          for (var hb = 0; hb < 16; hb++) if (pmask & (1 << hb)) hp.push(halPin(port, hb));
+          if (n === "HAL_GPIO_ReadPin") {
+            if (hp.length !== 1) throw new SimError(L, "HAL_GPIO_ReadPin reads one pin at a time.");
+            if (!this.inIsr) this.time += 0.05;
+            return V("int", this.pinLevel(hp[0]));
+          }
+          for (var hq = 0; hq < hp.length; hq++) { this.modes[hp[hq]] = 1; this.setPin(hp[hq], n === "HAL_GPIO_TogglePin" ? (this.pins[hp[hq]] ? 0 : 1) : (args[2].v ? 1 : 0)); }
+          return undefined;
+        }
+        case "HAL_I2C_Mem_Read": case "HAL_I2C_Mem_Write": case "HAL_I2C_IsDeviceReady": {
+          var isReady = n === "HAL_I2C_IsDeviceReady";
+          if (isReady ? args.length !== 4 : args.length !== 7) throw new SimError(L, n + (isReady ? " needs 4 values: (&hi2c1, address << 1, trials, timeout)." : " needs 7 values: (&hi2c1, address << 1, register, I2C_MEMADD_SIZE_8BIT, buffer, count, timeout)."));
+          var a8 = this.num(args[1], L, n).v, ad = (a8 >> 1) & 0x7F, hdev = this.i2cDevs[ad];
+          if (!hdev && a8 < 128 && this.i2cDevs[a8] && !this.warned.halAddr) { this.warned.halAddr = true; this.warnings.push("halAddr"); if (this.opts.onNote) this.opts.onNote("HAL wants the 8-bit address: write 0x" + a8.toString(16).toUpperCase() + " << 1, not 0x" + a8.toString(16).toUpperCase() + "."); }
+          if (isReady) { this.time += 0.1; this.i2cEv({ t: this.time, addr: ad, rw: "W", bytes: [], ack: !!hdev }); return V("int", hdev ? 0 : 1); }
+          var buf = args[4], cnt2 = this.num(args[5], L, n).v, mem = this.num(args[2], L, n).v & 255;
+          if (!buf || buf.t !== "arr") throw new SimError(L, "The 5th value of " + n + " is your byte list (buffer), for example: uint8_t buf[7]; ... buf");
+          if (cnt2 < 1 || cnt2 > buf.ref.data.length) throw new SimError(L, "The list " + buf.ref.name + " has room for " + buf.ref.data.length + " bytes, but you asked for " + cnt2 + ".");
+          this.time += (cnt2 + 3) * 0.09;
+          if (!hdev) { this.i2cEv({ t: this.time, addr: ad, rw: "W", bytes: [mem], ack: false }); return V("int", 1); }
+          if (hdev.sync) hdev.sync(this.time);
+          if (n === "HAL_I2C_Mem_Write") {
+            var wb = [mem].concat(buf.ref.data.slice(0, cnt2).map(function (x) { return ((x % 256) + 256) % 256; }));
+            hdev.write(wb, this.time);
+            this.i2cEv({ t: this.time, addr: ad, rw: "W", bytes: wb, ack: true });
+          } else {
+            hdev.write([mem], this.time);
+            this.i2cEv({ t: this.time, addr: ad, rw: "W", bytes: [mem], ack: true });
+            var rb = hdev.read(cnt2, this.time);
+            for (var rk = 0; rk < cnt2; rk++) buf.ref.data[rk] = wrap(buf.ref.t, rb[rk]);
+            this.i2cEv({ t: this.time, addr: ad, rw: "R", bytes: rb.slice(), ack: true });
+          }
+          return V("int", 0);
+        }
+        case "printf": {
+          if (!args.length || args[0].t !== "str") throw new SimError(L, "printf needs text first, for example: printf(\"count = %d\\r\\n\", count);");
+          var ai = 1, pout = args[0].v.replace(/%([-0 +]*)(\d*)(?:\.(\d+))?(?:ll|l|hh|h)?([diuxXcsf%])?/g, function (all, fl, wd, pr, c) {
+            if (!c) throw new SimError(L, "printf: after % write a letter, for example %d (number), %u, %x, %s or %f.");
+            if (c === "%") return "%";
+            var a = args[ai++], sOut;
+            if (a === undefined) throw new SimError(L, "printf has more % signs than values after the text.");
+            if (c === "s") sOut = self.fmt(a);
+            else {
+              self.num(a, L, "printf");
+              var uv = a.v < 0 ? a.v + 4294967296 : a.v;
+              if (c === "d" || c === "i") sOut = String(Math.trunc(a.v));
+              else if (c === "u") sOut = String(Math.trunc(uv));
+              else if (c === "x") sOut = Math.trunc(uv).toString(16);
+              else if (c === "X") sOut = Math.trunc(uv).toString(16).toUpperCase();
+              else if (c === "c") sOut = String.fromCharCode((a.v + 256) % 256);
+              else sOut = (+a.v).toFixed(pr === undefined ? 6 : +pr);
+            }
+            var wn = +wd || 0;
+            if (sOut.length < wn) {
+              if (fl.indexOf("-") >= 0) sOut += new Array(wn - sOut.length + 1).join(" ");
+              else if (fl.indexOf("0") >= 0 && c !== "s" && c !== "c") { var neg2 = sOut[0] === "-"; if (neg2) sOut = sOut.slice(1); sOut = (neg2 ? "-" : "") + new Array(wn - sOut.length - (neg2 ? 1 : 0) + 1).join("0") + sOut; }
+              else sOut = new Array(wn - sOut.length + 1).join(" ") + sOut;
+            }
+            return sOut;
+          });
+          this.emit(pout.replace(/\r/g, ""));
+          return V("int", pout.length);
+        }
         case "micros": return V("ulong", this.time * 1000);
         case "pinMode": need(2); this.modes[args[0].v] = args[1].v; return undefined;
         case "digitalWrite": {
           need(2);
           var pin = args[0].v, on = args[1].v ? 1 : 0;
           if (this.modes[pin] !== 1 && !this.warned["mode" + pin]) { this.warned["mode" + pin] = true; this.warnings.push("pinMode" + pin); if (this.opts.onNote) this.opts.onNote("Tip: pinMode(" + (pin === 13 ? "LED_BUILTIN" : pin) + ", OUTPUT); is missing in setup(). On a real board the light would be very dim."); }
-          if (this.pins[pin] !== on || this.pwm[pin] !== undefined) {
-            this.pins[pin] = on;
-            delete this.pwm[pin];
-            this.ledEvents.push({ t: this.time, pin: pin, v: on, level: on ? 255 : 0 });
-            if (pin === 13 && this.opts.onLed) this.opts.onLed(!!on);
-            if (this.opts.onPin) this.opts.onPin(pin, on ? 255 : 0);
-          }
+          this.setPin(pin, on);
           return undefined;
         }
         case "digitalRead": {
           need(1);
-          this.time += 0.05;                                         // a tiny cost, so a while (digitalRead(...)) wait can end
+          if (!this.inIsr) this.time += 0.05;                        // a tiny cost, so a while (digitalRead(...)) wait can end
           var rp = args[0].v, md = this.modes[rp];
           if (md === 1) return V("int", this.pins[rp] || 0);              // reading an output pin: its own value
           var pressed = this.buttonAt(rp);
@@ -1130,7 +1385,7 @@
       }
       function started() { if (!w.on) throw new SimError(L, "Wire.begin(); is missing in setup(). Call it once before you use the I2C bus."); }
       function busTime(nBytes) { self.time += (nBytes + 1) * 0.09; }   // 100 kHz: about 0.09 ms per byte (9 clock pulses)
-      function ev(e) { self.i2cLog.push(e); if (self.i2cLog.length > 2000) self.i2cLog.shift(); if (self.opts.onI2c) self.opts.onI2c(e, self.i2cDevs); }
+      function ev(e) { self.i2cEv(e); }
       switch (m) {
         case "begin": w.on = true; return undefined;
         case "setClock": case "end": return undefined;
@@ -1215,6 +1470,7 @@
   function resolve(prog) {
     var funcs = prog.funcs, globals = {};
     prog.globals.forEach(function (d) { d.list.forEach(function (it) { globals[it.name] = 1; }); });
+    Object.keys(prog.enumConsts || {}).forEach(function (k) { globals[k] = 1; });
     function has(stack, n) { for (var i = stack.length - 1; i >= 0; i--) if (stack[i][n]) return true; return !!globals[n]; }
     function all(stack) { var a = Object.keys(globals).concat(Object.keys(CONSTS), Object.keys(funcs)); stack.forEach(function (s) { a = a.concat(Object.keys(s)); }); return a; }
     function varRef(n, line, stack) {
@@ -1231,7 +1487,7 @@
         case "inc": varRef(e.name, e.line, st); if (e.idx) e.idx.forEach(function (x) { ex(x, st); }); break;
         case "index": varRef(e.name, e.line, st); e.idx.forEach(function (x) { ex(x, st); }); break;
         case "tern": ex(e.c, st); ex(e.a, st); ex(e.b, st); break;
-        case "cast": case "un": ex(e.e, st); break;
+        case "cast": case "un": case "addr": ex(e.e, st); break;
         case "bin": ex(e.a, st); ex(e.b, st); break;
         case "call":
           if (e.obj && prog.objs[e.obj]) {
@@ -1251,7 +1507,7 @@
             var near = suggest(e.name, BUILTINS.concat(Object.keys(funcs)));
             throw new SimError(e.line, "'" + e.name + "' was not declared. " + (near ? "Did you mean '" + near + "'? (Capital letters matter.)" : "Is the name spelled right?"));
           }
-          e.args.forEach(function (a) { ex(a, st); });
+          e.args.forEach(function (a, ai) { if (e.name === "attachInterrupt" && ai === 1 && a.k === "var" && funcs[a.name]) return; ex(a, st); });
           if (funcs[e.name] && funcs[e.name].params.length !== e.args.length)
             throw new SimError(e.line, e.name + " needs " + funcs[e.name].params.length + " value" + (funcs[e.name].params.length === 1 ? "" : "s") + " in ( ), but got " + e.args.length + ".");
           break;
@@ -1268,6 +1524,7 @@
         case "while": case "do": ex(s.c, st); sm(s.body, st); break;
         case "for": st.push({}); if (s.init) { if (s.init.k === "decl") decl(s.init, st); else ex(s.init.e, st); } ex(s.c, st); s.upd.forEach(function (u) { ex(u, st); }); sm(s.body, st); st.pop(); break;
         case "return": ex(s.e, st); break;
+        case "switch": ex(s.e, st); st.push({}); s.cases.forEach(function (c) { if (c.v) ex(c.v, st); c.body.forEach(function (b) { sm(b, st); }); }); st.pop(); break;
       }
     }
     prog.globals.forEach(function (d) { d.list.forEach(function (it) { (it.dims || []).forEach(function (x) { if (x) ex(x, []); }); initEx(it.init, []); }); });
@@ -1318,7 +1575,9 @@
     var inputs = (o.inputs || []).slice(), lastIn = -1e9, res = { error: null, timedOut: false, stuck: false };
     try {
       for (;;) {
-        if (inputs.length && !m.inBuf.length && m.time - lastIn >= 200 && (loops > 0 || o.inputAtStart)) {
+        if (inputs.length && Array.isArray(inputs[0])) {          // timed input: [ms, "text"] arrives at that time
+          if (m.time >= inputs[0][0] && !m.inBuf.length) { m.inBuf += inputs.shift()[1]; lastIn = m.time; }
+        } else if (inputs.length && !m.inBuf.length && m.time - lastIn >= 200 && (loops > 0 || o.inputAtStart)) {
           m.inBuf += inputs.shift(); lastIn = m.time;
         }
         var r = gen.next();
@@ -1352,6 +1611,7 @@
       return list;
     };
     res.lcdEvents = m.lcdEvents;
+    res.isrCount = m.isrCount;
     res.i2cLog = m.i2cLog;
     /* a virtual I2C device after the run: { type, addr, regs: [...] } (regs as they are at the end) */
     res.i2cDev = function (a) { var d = m.i2cDevs[a]; if (d && d.sync) d.sync(m.time); return d || null; };
@@ -1404,5 +1664,5 @@
   }
   function stripStrings(src) { return stripComments(src).replace(/"(?:[^"\\\n]|\\.)*"/g, '""'); }
 
-  window.ArduinoSim = { makeI2cDevice: makeI2cDevice, compile: compile, runFast: runFast, runLive: runLive, stripComments: stripComments, stripStrings: stripStrings };
+  window.ArduinoSim = { halPin: halPin, makeI2cDevice: makeI2cDevice, compile: compile, runFast: runFast, runLive: runLive, stripComments: stripComments, stripStrings: stripStrings };
 })();

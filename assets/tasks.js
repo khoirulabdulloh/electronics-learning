@@ -16,9 +16,10 @@
    calls { "Serial.println": 2, ... }, funcs [names], ledEvents, ledOn (times the L light went on), warnings, loops.
    parts: [{ type: "led", pin, color, label }, { type: "button", pin }, { type: "sensor", pin, kind: "pot"|"light"|"temp" },
            { type: "buzzer", pin }, { type: "servo", pin }, { type: "motor", en, in1, in2 },
-           { type: "lcd" } (16x2 screen), { type: "seg7", pins: { a: 2, b: 3, ... g: 8 } } (common cathode: HIGH = on), { type: "keypad" } (4x4, click keys)]
+           { type: "lcd" } (16x2 screen), (led/button: pinName "PA5" replaces "pin N" in the label; STM32 pins: ArduinoSim.halPin("PA5")), { type: "seg7", pins: { a: 2, b: 3, ... g: 8 } } (common cathode: HIGH = on), { type: "keypad" } (4x4, click keys)]
    r also has toneAt(pin, ms), notes(pin) [{ t, f, len }], servoAt(pin, ms), servoEvents, toneEvents, lcdAt(ms) ["line 1", "line 2"], lcdEvents.
-   run.keys = [[ms, "5"], ...] presses keypad keys in checks.
+   run.keys = [[ms, "5"], ...] presses keypad keys in checks. def.monitor = title of the output box (e.g. "UART terminal"), def.ledName = name of the L light (e.g. "LD2").
+   r.isrCount = how many times an interrupt function ran (attachInterrupt or HAL_GPIO_EXTI_Callback).
    TaskKit.h has helpers: outIs(text), has(text), count(text), uses(name, min), codeHas(regex), comment(). */
 (function () {
   "use strict";
@@ -78,7 +79,7 @@
       '<button type="button" class="btn t-hint">' + tr("💡 Hint") + '</button>' +
       '<button type="button" class="btn t-reset">' + tr("⟲ Start again") + '</button></div>' +
       '<div class="task-msg" aria-live="polite"></div>' + (def.parts ? '<div class="board-parts" aria-label="Parts connected to the board"></div>' : "") +
-      '<div class="player-mon"><div class="bar"><span>' + (def.plotter ? '<span class="seg mini" role="group" aria-label="Show"><button type="button" class="t-v-mon" aria-pressed="true">Serial Monitor</button><button type="button" class="t-v-plot" aria-pressed="false">Serial Plotter</button></span>' : tr("Serial Monitor")) + '</span><span class="player-led" title="L light">L</span></div>' +
+      '<div class="player-mon"><div class="bar"><span>' + (def.plotter ? '<span class="seg mini" role="group" aria-label="Show"><button type="button" class="t-v-mon" aria-pressed="true">Serial Monitor</button><button type="button" class="t-v-plot" aria-pressed="false">Serial Plotter</button></span>' : (def.monitor ? L(def.monitor) : tr("Serial Monitor"))) + '</span><span class="player-led" title="L light">' + (def.ledName || "L") + '</span></div>' +
       '<pre class="t-out"></pre>' + (def.plotter ? '<canvas class="t-plot" width="720" height="240" hidden aria-label="Serial Plotter graph of the numbers printed"></canvas>' : '') +
       (def.input ? '<form class="sendrow"><input class="t-in" autocomplete="off" placeholder="' + tr("Type here while it runs") + '" aria-label="Type to the board"><button class="btn" type="submit">' + tr("Send") + '</button></form>' : "") +
       "</div>";
@@ -108,14 +109,14 @@
         s.className = "vled";
         s.style.setProperty("--c", p.color || "#E2412E");
         s.innerHTML = "<i></i><small></small>";
-        s.querySelector("small").textContent = (p.label || "LED") + " · pin " + p.pin;
+        s.querySelector("small").textContent = L(p.label || "LED") + " · " + (p.pinName || "pin " + p.pin);
         partsBox.appendChild(s);
         ledEls[p.pin] = s;
       } else if (p.type === "button") {
         var b = document.createElement("button");
         b.type = "button"; b.className = "vbtn";
         b.innerHTML = "<i></i><small></small>";
-        b.querySelector("small").textContent = (p.label || "Button") + " · pin " + p.pin + " (hold)";
+        b.querySelector("small").textContent = L(p.label || "Button") + " · " + (p.pinName || "pin " + p.pin) + " " + tr("(hold)");
         var down = function (e) { if (e) e.preventDefault(); b.classList.add("down"); if (live) live.setButton(p.pin, true); };
         var up = function () { b.classList.remove("down"); if (live) live.setButton(p.pin, false); };
         b.addEventListener("pointerdown", down);
@@ -538,7 +539,7 @@
         warnings: res.warnings, loops: res.loops, stuck: res.stuck, time: res.time, modes: res.modes,
         levelAt: res.levelAt, onCount: res.onCount, pinEvents: res.pinEvents,
         toneAt: res.toneAt, notes: res.notes, servoAt: res.servoAt, servoEvents: res.servoEvents, toneEvents: res.toneEvents,
-        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents, i2cLog: res.i2cLog, i2cDev: res.i2cDev
+        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents, i2cLog: res.i2cLog, i2cDev: res.i2cDev, isrCount: res.isrCount
       };
       /* run the student's code again with a change (e.g. another value), to test other cases */
       r.rerun = function (change, opts) {

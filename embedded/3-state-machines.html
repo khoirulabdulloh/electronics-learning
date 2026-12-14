@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="آلات الحالة" data-title-id="State machine">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>State machines</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .sm-lab { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; align-items: start; }
+  @media (max-width: 760px) { .sm-lab { grid-template-columns: minmax(0, 1fr); } }
+  .sm-lab svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .sm-st circle { fill: #fff; stroke: #1B2A41; stroke-width: 2.5; transition: fill .2s; }
+  .sm-st.on circle { fill: var(--marker); stroke-width: 4; }
+  .sm-arrow path { stroke: #9AA7B8; stroke-width: 2.5; fill: none; }
+  .sm-arrow.hot path { stroke: var(--amp); stroke-width: 4; }
+  .sm-arrow text { fill: #4A5A72; }
+  .sm-arrow.hot text { fill: var(--amp); }
+  .sm-code { margin: 0; background: #17212F; color: #E6EDF3; border-radius: 12px; padding: 8px 0; font-family: Consolas, monospace; font-size: 0.86rem; direction: ltr; text-align: left; overflow-x: auto; }
+  .sm-code div { padding: 0 12px; white-space: pre; min-height: 1.4em; }
+  .sm-code div.on { background: #2F4566; }
+  .sm-code div.hot { background: #8A4B12; }
+  .lamp { display: flex; align-items: center; gap: 12px; }
+  .lamp i { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #1B2A41; background: #3B4656; flex: none; }
+  .lamp i.lit { background: #FFE45C; box-shadow: 0 0 18px 6px rgba(255, 228, 92, 0.8); }
+  .lamp b { font-family: Consolas, monospace; font-size: 1.2rem; }
+  .sm-log { margin: 0; font-family: Consolas, monospace; font-size: 0.85rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; min-height: 5.2em; max-height: 8em; overflow: auto; direction: ltr; text-align: left; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">State machines</span><span lang="ar">آلات الحالة (state machines)</span><span lang="id">State machine</span></h1>
+      <p lang="en">A lamp can be OFF, ON or BLINKING. A gate can be closed, opening, open or closing. Your device is always in <b>one state</b>. An <b>event</b> moves it to the next state. <mark>Draw the states first, then the code writes itself.</mark></p>
+      <p lang="ar">المصباح يمكن أن يكون مطفأً أو مضاءً أو يومض. البوابة يمكن أن تكون مغلقة أو تُفتح أو مفتوحة أو تُغلق. جهازك دائماً في <b>حالة واحدة</b>. و<b>الحدث</b> ينقله إلى الحالة التالية. <mark>ارسم الحالات أولاً، ثم يصبح الكود سهلاً.</mark></p>
+      <p lang="id">Lampu bisa MATI, NYALA atau BERKEDIP. Gerbang bisa tertutup, sedang membuka, terbuka atau sedang menutup. Alatmu selalu ada di <b>satu state</b>. Sebuah <b>event</b> memindahkannya ke state berikutnya. <mark>Gambar state-nya dulu, lalu kodenya jadi mudah.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2A41"/></marker></defs>
+        <g fill="none" stroke="#1B2A41" stroke-width="2.5" marker-end="url(#ha)">
+          <path d="M92 118 L142 66"/><path d="M200 66 L250 118"/><path d="M250 172 Q170 222 92 172"/>
+        </g>
+        <g font-family="Consolas, monospace" font-weight="800" text-anchor="middle">
+          <circle cx="66" cy="145" r="40" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="66" y="151" font-size="17">OFF</text>
+          <circle cx="171" cy="48" r="40" fill="#FFE45C" stroke="#1B2A41" stroke-width="4"/><text x="171" y="54" font-size="17">ON</text>
+          <circle cx="276" cy="145" r="40" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="276" y="151" font-size="16">BLINK</text>
+          <g font-size="12" fill="#D9621E"><text x="100" y="82">press</text><text x="244" y="82">press</text><text x="171" y="214">press</text></g>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">Many projects are not "do A, then B, then C". They wait for a button, a sensor or a time. Then they do something different. A state machine keeps this tidy.</p>
+    <p class="lead" lang="ar">كثير من المشاريع ليست "افعل أ، ثم ب، ثم ج". إنها تنتظر زراً أو حسّاساً أو وقتاً. ثم تفعل شيئاً مختلفاً. آلة الحالة تجعل هذا مرتباً.</p>
+    <p class="lead" lang="id">Banyak proyek bukan "lakukan A, lalu B, lalu C". Proyek menunggu tombol, sensor atau waktu. Lalu melakukan hal yang berbeda. State machine membuat ini rapi.</p>
+    <div class="why-grid" lang="en">
+      <div><b>No more if-spaghetti</b><span>Without states, you add flags and if inside if. After one week nobody understands the code.</span></div>
+      <div><b>One button, many jobs</b><span>The same press can mean "start", "next" or "stop". The state tells which one.</span></div>
+      <div><b>Easy to test</b><span>Print every state change. You (and the judges) can see what the device does.</span></div>
+      <div><b>Every year at competitions</b><span>Slot machines, menus, safes, gates: the task changes, the pattern stays.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>لا مزيد من تشابك الشروط</b><span>بدون حالات تضيف متغيرات (flags) و if داخل if. بعد أسبوع لا أحد يفهم الكود.</span></div>
+      <div><b>زر واحد، أعمال كثيرة</b><span>نفس الضغطة قد تعني "ابدأ" أو "التالي" أو "توقف". الحالة تحدد أيها.</span></div>
+      <div><b>سهل الاختبار</b><span>اطبع كل تغيير في الحالة. أنت (والحكام) ترون ما يفعله الجهاز.</span></div>
+      <div><b>كل سنة في المسابقات</b><span>آلات القمار والقوائم والخزائن والبوابات: المهمة تتغير، والنمط يبقى.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Tidak ada lagi if-spaghetti</b><span>Tanpa state, kamu menambah flag dan if di dalam if. Seminggu kemudian tidak ada yang paham kodenya.</span></div>
+      <div><b>Satu tombol, banyak tugas</b><span>Tekanan yang sama bisa berarti "mulai", "berikutnya" atau "stop". State-nya yang menentukan.</span></div>
+      <div><b>Mudah diuji</b><span>Cetak setiap perubahan state. Kamu (dan juri) bisa melihat apa yang dilakukan alat.</span></div>
+      <div><b>Setiap tahun di lomba</b><span>Mesin slot, menu, brankas, gerbang: tugasnya berubah, polanya tetap.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>All tasks run and are checked here. The button and LED are on the page.</span></div>
+      <div><b>Arduino board (optional)</b><span>Uno or Nano, one push button (pin 2 to GND), the L light on pin 13.</span></div>
+      <div><b>Paper and pencil</b><span>You will draw circles and arrows before you write code.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>كل المهام تعمل وتُفحص هنا. الزر والـ LED موجودان في الصفحة.</span></div>
+      <div><b>لوحة Arduino (اختياري)</b><span>Uno أو Nano، زر ضغط واحد (الطرف 2 إلى GND)، ومصباح L على الطرف 13.</span></div>
+      <div><b>ورقة وقلم</b><span>سترسم دوائر وأسهماً قبل أن تكتب الكود.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Semua tugas jalan dan dicek di sini. Tombol dan LED ada di halaman.</span></div>
+      <div><b>Papan Arduino (boleh tidak ada)</b><span>Uno atau Nano, satu push button (pin 2 ke GND), lampu L di pin 13.</span></div>
+      <div><b>Kertas dan pensil</b><span>Kamu akan menggambar lingkaran dan panah sebelum menulis kode.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>You know <code>if</code>, functions and buttons with <code>INPUT_PULLUP</code> from the <a href="../arduino/index.html">Arduino course</a> (Parts 1–2), and Modules <a href="1-bits-and-registers.html">1</a>–<a href="2-i2c-without-a-library.html">2</a> here.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>يجب أن تعرف <code>if</code> والدوال والأزرار مع <code>INPUT_PULLUP</code> من <a href="../arduino/index.html">دورة Arduino</a> (الأجزاء 1–2)، والوحدتين <a href="1-bits-and-registers.html">1</a>–<a href="2-i2c-without-a-library.html">2</a> هنا.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kamu sudah kenal <code>if</code>, fungsi dan tombol dengan <code>INPUT_PULLUP</code> dari <a href="../arduino/index.html">kursus Arduino</a> (Part 1–2), dan Modul <a href="1-bits-and-registers.html">1</a>–<a href="2-i2c-without-a-library.html">2</a> di sini.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:720px">
+      <svg viewBox="0 0 640 250" role="img" aria-label="A state diagram: two states drawn as circles, an arrow from one to the other labelled with the event and the action." data-label-ar="مخطط حالات: حالتان مرسومتان كدائرتين، وسهم من واحدة إلى الأخرى عليه اسم الحدث والفعل." data-label-id="Diagram state: dua state digambar sebagai lingkaran, panah dari satu ke yang lain dengan nama event dan aksinya.">
+        <rect width="640" height="250" fill="#fff"/>
+        <defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D9621E"/></marker></defs>
+        <path d="M30 130 H92" stroke="#1B2A41" stroke-width="2.5" marker-end="url(#wa)"/><circle cx="24" cy="130" r="6" fill="#1B2A41"/>
+        <circle cx="160" cy="130" r="64" fill="#FFE45C" stroke="#1B2A41" stroke-width="3"/>
+        <circle cx="480" cy="130" r="64" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M226 116 H410" stroke="#D9621E" stroke-width="3" marker-end="url(#wa)"/>
+        <g font-family="Consolas, monospace" font-weight="800" text-anchor="middle" font-size="20"><text x="160" y="137">LOCKED</text><text x="480" y="137">OPEN</text></g>
+        <g font-family="Consolas, monospace" font-weight="700" text-anchor="middle" font-size="15" fill="#D9621E"><text x="318" y="104">coin</text><text x="318" y="146">/ print "OPEN"</text></g>
+        <g font-size="13" font-weight="700" fill="#2563C9" text-anchor="middle">
+          <text x="160" y="226" lang="en">state (now)</text><text x="160" y="226" lang="ar">الحالة (الآن)</text><text x="160" y="226" lang="id">state (sekarang)</text>
+          <text x="480" y="226" lang="en">next state</text><text x="480" y="226" lang="ar">الحالة التالية</text><text x="480" y="226" lang="id">state berikutnya</text>
+          <text x="318" y="72" lang="en">event / action</text><text x="318" y="72" lang="ar">الحدث / الفعل</text><text x="318" y="72" lang="id">event / aksi</text>
+          <text x="318" y="182" lang="en">transition</text><text x="318" y="182" lang="ar">الانتقال</text><text x="318" y="182" lang="id">transisi</text>
+          <text x="40" y="168" lang="en">start</text><text x="40" y="168" lang="ar">البداية</text><text x="40" y="168" lang="id">mulai</text>
+        </g>
+      </svg>
+      <figcaption lang="en">A coin gate. It is LOCKED. When a coin comes, it goes to OPEN and prints "OPEN".</figcaption>
+      <figcaption lang="ar">بوابة بالعملة. هي مقفلة (LOCKED). عندما تأتي عملة تنتقل إلى OPEN وتطبع "OPEN".</figcaption>
+      <figcaption lang="id">Gerbang koin. Statusnya LOCKED. Saat koin masuk, pindah ke OPEN dan mencetak "OPEN".</figcaption>
+    </figure>
+    <div class="note" lang="en"><strong>Our picture for this module</strong>A <b>state</b> is a <b>circle on a map</b>. You stand in exactly one circle. An <b>event</b> is a ticket that lets you walk along one arrow to the next circle.</div>
+    <div class="note" lang="ar"><strong>الصورة التي نستخدمها في هذه الوحدة</strong>الـ <b>state</b> هي <b>دائرة على خريطة</b>. أنت تقف في دائرة واحدة فقط. والـ <b>event</b> تذكرة تسمح لك بالمشي على سهم واحد إلى الدائرة التالية.</div>
+    <div class="note" lang="id"><strong>Gambaran kita di modul ini</strong><b>State</b> adalah <b>lingkaran di peta</b>. Kamu berdiri di tepat satu lingkaran. <b>Event</b> adalah tiket yang membolehkanmu berjalan di satu panah ke lingkaran berikutnya.</div>
+    <h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>state</strong> – what the device is doing now, for example OPEN. Only one at a time.</li>
+      <li><strong>event</strong> – something that happens: a button press, a sensor value, a time that has passed</li>
+      <li><strong>transition</strong> – the move from one state to the next (an arrow)</li>
+      <li><strong>action</strong> – what the code does on the way or inside a state: light an LED, print, start a motor</li>
+      <li><strong>state diagram</strong> – the drawing with circles (states) and arrows (transitions)</li>
+      <li><strong>transition table</strong> – the same as the drawing, but as a table: state × event → next state</li>
+      <li><strong>enum</strong> – a list of names for numbers: <code>enum Gate { LOCKED, OPEN };</code> LOCKED = 0, OPEN = 1</li>
+      <li><strong>switch / case</strong> – jumps to the code of the case that matches a value. <code>break</code> ends the case.</li>
+      <li><strong>edge</strong> – the moment a signal changes (not pressed → pressed). One press = one edge.</li>
+      <li><strong>timeout</strong> – an event made by time: "5 seconds in this state"</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>state</strong> – ما يفعله الجهاز الآن، مثلاً OPEN. حالة واحدة فقط في كل وقت.</li>
+      <li><strong>event</strong> – شيء يحدث: ضغطة زر، قيمة حسّاس، وقت مضى</li>
+      <li><strong>transition</strong> – الانتقال من حالة إلى التالية (سهم)</li>
+      <li><strong>action</strong> – ما يفعله الكود في الطريق أو داخل الحالة: يشغّل LED، يطبع، يشغّل محركاً</li>
+      <li><strong>state diagram</strong> – الرسم بالدوائر (الحالات) والأسهم (الانتقالات)</li>
+      <li><strong>transition table</strong> – نفس الرسم لكن كجدول: الحالة × الحدث ← الحالة التالية</li>
+      <li><strong>enum</strong> – قائمة أسماء لأرقام: <code>enum Gate { LOCKED, OPEN };</code> LOCKED = 0 و OPEN = 1</li>
+      <li><strong>switch / case</strong> – يقفز إلى كود الحالة (case) التي تطابق القيمة. <code>break</code> ينهي الـ case.</li>
+      <li><strong>edge</strong> – لحظة تغيّر الإشارة (غير مضغوط ← مضغوط). ضغطة واحدة = edge واحد.</li>
+      <li><strong>timeout</strong> – حدث يصنعه الوقت: "5 ثوانٍ في هذه الحالة"</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>state</strong> – apa yang sedang dilakukan alat sekarang, misalnya OPEN. Hanya satu dalam satu waktu.</li>
+      <li><strong>event</strong> – sesuatu yang terjadi: tombol ditekan, nilai sensor, waktu yang sudah lewat</li>
+      <li><strong>transisi</strong> (transition) – perpindahan dari satu state ke state berikutnya (sebuah panah)</li>
+      <li><strong>aksi</strong> (action) – apa yang dilakukan kode di jalan atau di dalam state: nyalakan LED, cetak, jalankan motor</li>
+      <li><strong>diagram state</strong> – gambar dengan lingkaran (state) dan panah (transisi)</li>
+      <li><strong>tabel transisi</strong> – sama dengan gambarnya, tapi berupa tabel: state × event → state berikutnya</li>
+      <li><strong>enum</strong> – daftar nama untuk angka: <code>enum Gate { LOCKED, OPEN };</code> LOCKED = 0, OPEN = 1</li>
+      <li><strong>switch / case</strong> – lompat ke kode case yang cocok dengan sebuah nilai. <code>break</code> mengakhiri case.</li>
+      <li><strong>edge</strong> – saat sinyal berubah (tidak ditekan → ditekan). Satu tekan = satu edge.</li>
+      <li><strong>timeout</strong> – event yang dibuat oleh waktu: "5 detik di state ini"</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Play first. The rules come in Step 4.</p>
+    <p class="lead" lang="ar">العب أولاً. القواعد في الخطوة 4.</p>
+    <p class="lead" lang="id">Main dulu. Aturannya ada di Langkah 4.</p>
+
+    <div class="lab">
+      <h3><span lang="en">Try it: a lamp with 3 modes</span><span lang="ar">جرّب: مصباح بثلاثة أوضاع</span><span lang="id">Coba: lampu dengan 3 mode</span></h3>
+      <p lang="en">Press the button. Watch three things: the yellow circle on the map, the lamp, and the dark line in the code.</p>
+      <p lang="ar">اضغط الزر. راقب ثلاثة أشياء: الدائرة الصفراء على الخريطة، والمصباح، والسطر المضيء في الكود.</p>
+      <p lang="id">Tekan tombolnya. Perhatikan tiga hal: lingkaran kuning di peta, lampunya, dan baris yang menyala di kode.</p>
+      <div class="sm-lab">
+        <div style="display:grid;gap:10px;min-width:0">
+          <svg id="smMap" viewBox="0 0 520 300" role="img" aria-label="State map of the lamp: OFF, ON and BLINK, each press moves one step." data-label-ar="خريطة حالات المصباح: OFF و ON و BLINK، كل ضغطة تنقل خطوة واحدة." data-label-id="Peta state lampu: OFF, ON dan BLINK, setiap tekanan pindah satu langkah.">
+            <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4A5A72"/></marker></defs>
+            <path d="M14 170 H50" stroke="#1B2A41" stroke-width="2.5" marker-end="url(#sa)" fill="none"/><circle cx="10" cy="170" r="5" fill="#1B2A41"/>
+            <g class="sm-arrow" data-a="0"><path d="M132 140 L214 88" marker-end="url(#sa)"/><text x="150" y="104" font-size="15" font-weight="700" font-family="Consolas, monospace">press</text></g>
+            <g class="sm-arrow" data-a="1"><path d="M306 88 L388 140" marker-end="url(#sa)"/><text x="330" y="104" font-size="15" font-weight="700" font-family="Consolas, monospace">press</text></g>
+            <g class="sm-arrow" data-a="2"><path d="M404 210 Q260 300 116 210" marker-end="url(#sa)"/><text x="260" y="286" font-size="15" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">press</text></g>
+            <g class="sm-st" data-s="0"><circle cx="100" cy="170" r="48"/><text x="100" y="177" font-size="20" font-weight="800" font-family="Consolas, monospace" text-anchor="middle">OFF</text></g>
+            <g class="sm-st" data-s="1"><circle cx="260" cy="64" r="48"/><text x="260" y="71" font-size="20" font-weight="800" font-family="Consolas, monospace" text-anchor="middle">ON</text></g>
+            <g class="sm-st" data-s="2"><circle cx="420" cy="170" r="48"/><text x="420" y="177" font-size="19" font-weight="800" font-family="Consolas, monospace" text-anchor="middle">BLINK</text></g>
+          </svg>
+          <div class="lab-row">
+            <button type="button" class="btn primary" id="smPress"><span lang="en">Press the button</span><span lang="ar">اضغط الزر</span><span lang="id">Tekan tombol</span></button>
+            <button type="button" class="btn" id="smWait"><span lang="en">Do nothing for 1 s</span><span lang="ar">لا تفعل شيئاً لمدة 1 ث</span><span lang="id">Diam 1 detik</span></button>
+            <div class="lamp"><i id="smLamp"></i><b id="smState">OFF</b></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:10px;min-width:0">
+          <div class="sm-code" id="smCode" aria-label="code"></div>
+          <pre class="sm-log" id="smLog" aria-live="polite"></pre>
+        </div>
+      </div>
+      <p id="smNote" style="margin:10px 0 0;min-height:3em" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+
+    <h3><span lang="en">A. Draw it first</span><span lang="ar">أ. ارسم أولاً</span><span lang="id">A. Gambar dulu</span></h3>
+    <p lang="en">Here is a car park gate. Each circle is a state. Each arrow has one event. Read it like a map: "In OPEN, after 5 s, go to CLOSING."</p>
+    <p lang="ar">هذه بوابة موقف سيارات. كل دائرة حالة. كل سهم عليه حدث واحد. اقرأها مثل الخريطة: "في OPEN، بعد 5 ثوانٍ، اذهب إلى CLOSING."</p>
+    <p lang="id">Ini gerbang parkir. Setiap lingkaran adalah state. Setiap panah punya satu event. Baca seperti peta: "Di OPEN, setelah 5 detik, pergi ke CLOSING."</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 700 330" role="img" aria-label="State diagram of a car park gate: CLOSED, OPENING, OPEN, CLOSING, with the events card, top switch, 5 seconds, bottom switch and car in the light beam." data-label-ar="مخطط حالات بوابة موقف: CLOSED و OPENING و OPEN و CLOSING، مع الأحداث: بطاقة، مفتاح أعلى، 5 ثوانٍ، مفتاح أسفل، سيارة في شعاع الضوء." data-label-id="Diagram state gerbang parkir: CLOSED, OPENING, OPEN, CLOSING, dengan event kartu, saklar atas, 5 detik, saklar bawah dan mobil di sinar.">
+        <rect width="700" height="330" fill="#fff"/>
+        <defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1B2A41"/></marker>
+          <marker id="gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C62F2F"/></marker></defs>
+        <g fill="none" stroke="#1B2A41" stroke-width="2.5" marker-end="url(#ga)">
+          <path d="M178 70 H512"/>
+          <path d="M590 118 V212"/>
+          <path d="M512 262 H178"/>
+          <path d="M110 212 V118"/>
+        </g>
+        <path d="M184 214 L510 104" fill="none" stroke="#C62F2F" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#gr)"/>
+        <g font-family="Consolas, monospace" font-weight="800" text-anchor="middle" font-size="17">
+          <rect x="40" y="40" width="138" height="60" rx="30" fill="#FFE45C" stroke="#1B2A41" stroke-width="3"/><text x="109" y="76">CLOSED</text>
+          <rect x="512" y="40" width="148" height="60" rx="30" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="586" y="76">OPENING</text>
+          <rect x="520" y="212" width="140" height="60" rx="30" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="590" y="248">OPEN</text>
+          <rect x="40" y="212" width="140" height="60" rx="30" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="110" y="248">CLOSING</text>
+        </g>
+        <g font-family="Consolas, monospace" font-weight="700" font-size="14" fill="#D9621E">
+          <text x="345" y="60" text-anchor="middle">card / motor up</text>
+          <text x="598" y="162">top switch</text><text x="598" y="180">/ motor stop</text>
+          <text x="345" y="290" text-anchor="middle">5 s passed / motor down</text>
+          <text x="22" y="162">bottom</text><text x="22" y="180">switch</text>
+        </g>
+        <text x="347" y="150" transform="rotate(-18.6 347 159)" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="14" fill="#C62F2F">car in beam / motor up (safety)</text>
+      </svg>
+      <figcaption lang="en">The red dashed arrow is the safety rule: never close the gate on a car.</figcaption>
+      <figcaption lang="ar">السهم الأحمر المتقطع هو قاعدة الأمان: لا تُغلق البوابة على سيارة أبداً.</figcaption>
+      <figcaption lang="id">Panah merah putus-putus adalah aturan keselamatan: jangan pernah menutup gerbang di atas mobil.</figcaption>
+    </figure>
+
+    <h3><span lang="en">B. The same map as a table</span><span lang="ar">ب. نفس الخريطة كجدول</span><span lang="id">B. Peta yang sama sebagai tabel</span></h3>
+    <p lang="en">One row per state, one column per event. An empty box (–) means: ignore this event here. The table shows missing arrows quickly.</p>
+    <p lang="ar">صف لكل حالة، وعمود لكل حدث. المربع الفارغ (–) يعني: تجاهل هذا الحدث هنا. الجدول يُظهر الأسهم الناقصة بسرعة.</p>
+    <p lang="id">Satu baris per state, satu kolom per event. Kotak kosong (–) artinya: abaikan event ini di sini. Tabel cepat menunjukkan panah yang hilang.</p>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th>state \ event</th><th>card</th><th>top switch</th><th>5 s passed</th><th>car in beam</th><th>bottom switch</th></tr></thead>
+        <tbody>
+          <tr><td>CLOSED</td><td><b>OPENING</b></td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><td>OPENING</td><td>–</td><td><b>OPEN</b></td><td>–</td><td>–</td><td>–</td></tr>
+          <tr><td>OPEN</td><td>–</td><td>–</td><td><b>CLOSING</b></td><td>(<span lang="en">restart 5 s</span><span lang="ar">أعد العد 5 ث</span><span lang="id">ulang 5 dtk</span>)</td><td>–</td></tr>
+          <tr><td>CLOSING</td><td><b>OPENING</b></td><td>–</td><td>–</td><td><b>OPENING</b></td><td><b>CLOSED</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span lang="en">C. The code has always the same shape</span><span lang="ar">ج. الكود له دائماً نفس الشكل</span><span lang="id">C. Kodenya selalu punya bentuk yang sama</span></h3>
+    <p lang="en">Give the states names with <code>enum</code>. Keep the current state in one variable. In <code>loop()</code>: first read the events, then one <code>switch</code>.</p>
+    <p lang="ar">أعطِ الحالات أسماء بـ <code>enum</code>. احفظ الحالة الحالية في متغير واحد. في <code>loop()</code>: اقرأ الأحداث أولاً، ثم <code>switch</code> واحد.</p>
+    <p lang="id">Beri nama state dengan <code>enum</code>. Simpan state sekarang di satu variabel. Di <code>loop()</code>: baca event dulu, lalu satu <code>switch</code>.</p>
+<pre data-hl>
+enum Gate { LOCKED, OPEN };      // 1. the names of the states
+Gate gate = LOCKED;              // 2. where we stand now (start)
+
+void loop() {
+  char e = readEvent();          // 3. read the events first
+  switch (gate) {                // 4. jump to the code of the state
+    case LOCKED:
+      if (e == 'c') {            //    event?
+        gate = OPEN;             //    -> next state
+        Serial.println("OPEN");  //    action (and evidence)
+      }
+      break;                     // 5. end of this case
+    case OPEN:
+      if (e == 'p') {
+        gate = LOCKED;
+        Serial.println("LOCKED");
+      }
+      break;
+  }
+}
+</pre>
+
+    <h3><span lang="en">D. Four rules</span><span lang="ar">د. أربع قواعد</span><span lang="id">D. Empat aturan</span></h3>
+    <ol class="steps" lang="en">
+      <li><b>One state variable.</b> Not three flags like <code>isOpen</code>, <code>isClosing</code>, <code>isMoving</code>.</li>
+      <li><b>Every case ends with <code>break;</code></b> Without it the code falls into the next case.</li>
+      <li><b>Print every change.</b> One line per transition. This is your evidence when you test.</li>
+      <li><b>React to edges, not levels.</b> A held button is one press. Use a helper like <code>wasPressed()</code>.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li><b>متغير حالة واحد.</b> وليس ثلاثة متغيرات مثل <code>isOpen</code> و <code>isClosing</code> و <code>isMoving</code>.</li>
+      <li><b>كل case ينتهي بـ <code>break;</code></b> بدونه يسقط الكود في الـ case التالي.</li>
+      <li><b>اطبع كل تغيير.</b> سطر واحد لكل انتقال. هذا دليلك عندما تختبر.</li>
+      <li><b>تفاعل مع الحافة (edge) وليس المستوى.</b> الزر المضغوط باستمرار = ضغطة واحدة. استخدم دالة مساعدة مثل <code>wasPressed()</code>.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li><b>Satu variabel state.</b> Bukan tiga flag seperti <code>isOpen</code>, <code>isClosing</code>, <code>isMoving</code>.</li>
+      <li><b>Setiap case diakhiri <code>break;</code></b> Tanpa itu kodenya jatuh ke case berikutnya.</li>
+      <li><b>Cetak setiap perubahan.</b> Satu baris per transisi. Ini buktimu saat menguji.</li>
+      <li><b>Bereaksi pada edge, bukan level.</b> Tombol yang ditahan = satu tekanan. Pakai fungsi bantu seperti <code>wasPressed()</code>.</li>
+    </ol>
+<pre data-hl>
+bool wasPressed() {             // true once for every press
+  static bool last = HIGH;      // static: keeps its value between calls
+  bool now = digitalRead(2);
+  bool pressed = (last == HIGH && now == LOW);   // the edge
+  last = now;
+  return pressed;
+}
+</pre>
+    <p class="note warn" lang="en"><strong><code>=</code> or <code>==</code>?</strong><code>gate = OPEN;</code> changes the state. <code>if (gate == OPEN)</code> asks about the state. Mixing them is the most common bug.</p>
+    <p class="note warn" lang="ar"><strong><code>=</code> أم <code>==</code>؟</strong><code>gate = OPEN;</code> تغيّر الحالة. <code>if (gate == OPEN)</code> تسأل عن الحالة. الخلط بينهما هو أكثر خطأ شائع.</p>
+    <p class="note warn" lang="id"><strong><code>=</code> atau <code>==</code>?</strong><code>gate = OPEN;</code> mengubah state. <code>if (gate == OPEN)</code> menanyakan state. Tertukar keduanya adalah bug paling sering.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Draw the circles on paper first. Then finish the code. While the code runs, hold the button on the page to press it.</p>
+    <p class="lead" lang="ar">ارسم الدوائر على الورق أولاً. ثم أكمل الكود. أثناء تشغيل الكود، اضغط باستمرار على الزر في الصفحة.</p>
+    <p class="lead" lang="id">Gambar lingkarannya di kertas dulu. Lalu lengkapi kodenya. Saat kode berjalan, tahan tombol di halaman untuk menekannya.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A traffic light (middle school)</span><span lang="ar">إشارة مرور (المرحلة المتوسطة)</span><span lang="id">Lampu lalu lintas (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A crossing with a request button (vocational school)</span><span lang="ar">معبر مشاة بزر طلب (المدرسة المهنية)</span><span lang="id">Penyeberangan dengan tombol permintaan (SMK)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Now the time is an event too. Remember when you entered a state: <code>since = millis();</code>. Then ask: <code>millis() - since &gt;= 1000</code>.</p>
+        <p lang="ar">الآن الوقت حدث أيضاً. تذكّر متى دخلت الحالة: <code>since = millis();</code>. ثم اسأل: <code>millis() - since &gt;= 1000</code>.</p>
+        <p lang="id">Sekarang waktu juga sebuah event. Ingat kapan kamu masuk ke state: <code>since = millis();</code>. Lalu tanya: <code>millis() - since &gt;= 1000</code>.</p>
+        <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">The car park gate with a safety rule (university and competitions)</span><span lang="ar">بوابة الموقف مع قاعدة أمان (الجامعة والمسابقات)</span><span lang="id">Gerbang parkir dengan aturan keselamatan (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <p lang="en">Use the diagram and the table from Step 4. Write a helper <code>enter(newState)</code> that changes the state, saves the time and prints the change. Then every arrow is one line of code.</p>
+        <p lang="ar">استخدم المخطط والجدول من الخطوة 4. اكتب دالة مساعدة <code>enter(newState)</code> تغيّر الحالة وتحفظ الوقت وتطبع التغيير. عندها يصبح كل سهم سطراً واحداً من الكود.</p>
+        <p lang="id">Pakai diagram dan tabel dari Langkah 4. Tulis fungsi bantu <code>enter(newState)</code> yang mengubah state, menyimpan waktu dan mencetak perubahannya. Maka setiap panah menjadi satu baris kode.</p>
+        <div id="l3"></div>
+        <p class="note" lang="en"><strong>Competition tip</strong>Write the transition table in your report. The judges check the device against it, arrow by arrow. A missing arrow (like the safety rule) costs the most points.</p>
+        <p class="note" lang="ar"><strong>نصيحة للمسابقة</strong>اكتب جدول الانتقالات في تقريرك. الحكام يفحصون الجهاز مقابله، سهماً سهماً. السهم الناقص (مثل قاعدة الأمان) يكلّف أكثر النقاط.</p>
+        <p class="note" lang="id"><strong>Tips lomba</strong>Tulis tabel transisi di laporanmu. Juri mengecek alat berdasarkan tabel itu, panah demi panah. Panah yang hilang (seperti aturan keselamatan) paling banyak mengurangi nilai.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Compare the code with your drawing, arrow by arrow.</span><span lang="ar">قارن الكود برسمك، سهماً سهماً.</span><span lang="id">Bandingkan kode dengan gambarmu, panah demi panah.</span> <span class="check-progress" data-for="embedded-3"></span></p>
+    <ul class="checklist" data-key="embedded-3">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The state never changes?</span><span class="fix">Look for <code>if (state = ON)</code>. One <code>=</code> changes, two <code>==</code> compare. Also check that the event really comes (print it).</span></span><span lang="ar"><span class="q">الحالة لا تتغير أبداً؟</span><span class="fix">ابحث عن <code>if (state = ON)</code>. علامة <code>=</code> واحدة تغيّر، وعلامتان <code>==</code> تقارنان. وتأكد أن الحدث يصل فعلاً (اطبعه).</span></span><span lang="id"><span class="q">State tidak pernah berubah?</span><span class="fix">Cari <code>if (state = ON)</code>. Satu <code>=</code> mengubah, dua <code>==</code> membandingkan. Cek juga event-nya benar-benar datang (cetak).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">It jumps two states at once?</span><span class="fix">A <code>break;</code> is missing, so the next case runs too. Or you read the button level, not the edge: use <code>wasPressed()</code>.</span></span><span lang="ar"><span class="q">تقفز حالتين مرة واحدة؟</span><span class="fix">ينقص <code>break;</code> فيعمل الـ case التالي أيضاً. أو أنك تقرأ مستوى الزر وليس الحافة: استخدم <code>wasPressed()</code>.</span></span><span lang="id"><span class="q">Lompat dua state sekaligus?</span><span class="fix"><code>break;</code> hilang, jadi case berikutnya ikut jalan. Atau kamu membaca level tombol, bukan edge-nya: pakai <code>wasPressed()</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The Serial Monitor is full of the same word?</span><span class="fix">You print in every loop. Print only inside the <code>if</code> that changes the state.</span></span><span lang="ar"><span class="q">الـ Serial Monitor ممتلئ بنفس الكلمة؟</span><span class="fix">أنت تطبع في كل دورة. اطبع فقط داخل الـ <code>if</code> الذي يغيّر الحالة.</span></span><span lang="id"><span class="q">Serial Monitor penuh dengan kata yang sama?</span><span class="fix">Kamu mencetak di setiap loop. Cetak hanya di dalam <code>if</code> yang mengubah state.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">'OPEN' was not declared?</span><span class="fix">The <code>enum</code> must be at the top, before you use the names. Capital letters matter.</span></span><span lang="ar"><span class="q">'OPEN' was not declared؟</span><span class="fix">يجب أن يكون الـ <code>enum</code> في الأعلى، قبل أن تستخدم الأسماء. الأحرف الكبيرة مهمة.</span></span><span lang="id"><span class="q">'OPEN' was not declared?</span><span class="fix"><code>enum</code> harus di atas, sebelum namanya dipakai. Huruf besar berpengaruh.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The device gets stuck in one state?</span><span class="fix">Look at the drawing: every state needs an arrow out. Add a timeout if a sensor may never answer.</span></span><span lang="ar"><span class="q">الجهاز يعلق في حالة واحدة؟</span><span class="fix">انظر إلى الرسم: كل حالة تحتاج سهماً للخروج. أضف timeout إذا كان الحسّاس قد لا يجيب أبداً.</span></span><span lang="id"><span class="q">Alat macet di satu state?</span><span class="fix">Lihat gambarnya: setiap state butuh panah keluar. Tambahkan timeout kalau sensor mungkin tidak pernah menjawab.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The button does nothing during a long wait?</span><span class="fix"><code>delay()</code> stops everything. Use a timeout with <code>millis()</code> instead (Module 4).</span></span><span lang="ar"><span class="q">الزر لا يفعل شيئاً أثناء الانتظار الطويل؟</span><span class="fix"><code>delay()</code> يوقف كل شيء. استخدم timeout مع <code>millis()</code> بدلاً منه (الوحدة 4).</span></span><span lang="id"><span class="q">Tombol tidak bereaksi saat menunggu lama?</span><span class="fix"><code>delay()</code> menghentikan semuanya. Pakai timeout dengan <code>millis()</code> (Modul 4).</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-i2c-without-a-library.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Talk to chips with I2C</span><span lang="ar">2. التحدث مع الشرائح عبر I2C</span><span lang="id">2. Bicara dengan chip lewat I2C</span></a>
+    <a class="next" href="4-code-that-never-waits.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. Code that never waits</span><span lang="ar">4. كود لا ينتظر</span><span lang="id">4. Kode yang tidak menunggu</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="3-state-machines.js"></script>
+</body>
+</html>
