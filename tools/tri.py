@@ -9,7 +9,7 @@ A value "=" (or a missing index) keeps that text English only (code names, numbe
 The same units numbering is used by extract and apply, so extract again if the English page changes.
 """
 import json, os, re, sys
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag, Comment
 
 SKIP = {"script", "style", "pre", "code", "kbd", "title", "head", "textarea"}
 BLOCK = {"p", "ul", "ol", "div", "table", "pre", "h1", "h2", "h3", "h4", "section", "figure", "details"}
@@ -17,7 +17,7 @@ LETTERS = re.compile(r"[A-Za-z]{2,}")
 
 
 def has_direct_text(el):
-    return any(isinstance(c, NavigableString) and c.strip() for c in el.children)
+    return any(isinstance(c, NavigableString) and not isinstance(c, Comment) and c.strip() for c in el.children)
 
 
 def visible_text(el):
