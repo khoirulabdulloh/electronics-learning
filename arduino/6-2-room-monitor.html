@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="مراقب الغرفة الذكي" data-title-id="Monitor ruangan pintar" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Smart Room Monitor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .room-lab .ctrl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 420px; }
   .room-lab label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
@@ -21,143 +22,258 @@
   .room-lab .bz.on { border-color: #C62F2F; color: #C62F2F; }
   .hyst { width: 100%; max-width: 520px; height: auto; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 6</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 6.2</span>
-      <h1>Smart room monitor</h1>
-      <p>A box for your room that <mark>watches and reacts</mark>: it shows the temperature and the light on a screen, switches on a night light when it gets dark, and beeps when it gets too hot.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="320" fill="#fff"/>
-        <rect x="20" y="16" width="80" height="296" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="60" y="140" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D9</text><text x="94" y="164">D8</text><text x="94" y="206">A0</text><text x="94" y="248">A1</text><text x="94" y="304">GND</text></g>
-        <g stroke-width="2.5" fill="none">
-          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
-          <path d="M100 118 H140 M180 118 H220" stroke="#D4A400"/><path d="M244 118 H330 V300" stroke="#1B2A41"/>
-          <path d="M100 160 H206" stroke="#D9621E"/><path d="M234 160 H290 V300" stroke="#1B2A41"/>
-          <path d="M100 202 H200" stroke="#7A4BC2"/><path d="M250 202 H280 V300" stroke="#1B2A41"/><path d="M225 190 V178" stroke="#C62F2F"/>
-          <path d="M100 244 H200 M240 244 H250" stroke="#00878F"/><path d="M150 244 V256" stroke="#00878F"/><path d="M150 284 V300" stroke="#1B2A41"/>
-          <path d="M100 300 H420 V96" stroke="#1B2A41"/>
-        </g>
-        <circle cx="150" cy="244" r="3.5" fill="#00878F"/>
-        <rect x="140" y="110" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="160" y="104" font-size="10" fill="#1B2A41" text-anchor="middle">220 Ω</text>
-        <path d="M222 108 V128 L242 118 Z" fill="#FBE79A" stroke="#1B2A41" stroke-width="2"/><path d="M243 108 V128" stroke="#1B2A41" stroke-width="2.5"/>
-        <g stroke="#D4A400" stroke-width="1.6" fill="#D4A400"><path d="M234 104 L242 94"/><path d="M242 94 l-1 5 l-4 -2 Z"/><path d="M242 106 L250 96"/><path d="M250 96 l-1 5 l-4 -2 Z"/></g>
-        <text x="270" y="112" font-size="10" fill="#1B2A41">night light</text>
-        <circle cx="220" cy="160" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="220" y="165" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="246" y="152" font-size="10" fill="#1B2A41">buzzer</text>
-        <rect x="200" y="190" width="50" height="24" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="225" y="206" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="middle">TMP36</text>
-        <text x="230" y="186" font-size="9" fill="#C62F2F">+5V</text>
-        <rect x="200" y="236" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
-        <g stroke="#1B2A41" stroke-width="1.4" fill="#1B2A41"><path d="M206 222 L214 232"/><path d="M214 232 l-5 -1 l2 -4 Z"/><path d="M218 222 L226 232"/><path d="M226 232 l-5 -1 l2 -4 Z"/></g>
-        <text x="220" y="268" font-size="10" fill="#1B2A41" text-anchor="middle">LDR</text><text x="253" y="248" font-size="9" fill="#C62F2F">+5V</text>
-        <rect x="142" y="256" width="16" height="28" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="164" y="276" font-size="10" fill="#1B2A41">10 kΩ</text>
-        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
-        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
-        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">T: 23.5 C</text><text x="351" y="62">L: 57 %</text></g>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: two sensors, one screen</a></li>
-      <li><a href="#night">2. Night light</a></li>
-      <li><a href="#alarm">3. Heat alarm</a></li>
-      <li><a href="#record">4. Highest and lowest</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Sensors you know</b><span>TMP36 (Lesson 3.3) and LDR with 10 kΩ (Lesson 3.2).</span></div>
-      <div><b>Outputs you know</b><span>Yellow or white LED + 220 Ω, buzzer (4.1), LCD with I2C board (5.1).</span></div>
-      <div><b>Breadboard + about 16 wires</b><span>Outputs in the top half, sensors in the bottom half.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Monitor</strong> – a device that keeps watching something and shows it</li>
-      <li><strong>Percent (%)</strong> – out of 100. <code>map(value, 0, 1023, 0, 100)</code> turns a reading into 0 … 100 %</li>
-      <li><strong>Hysteresis</strong> – two thresholds instead of one (Lesson 3.4): the alarm goes on at 30 °C but only off below 28 °C, so it does not flicker</li>
-      <li><strong>Record</strong> – the highest or lowest value seen so far</li>
-      <li><strong>Upside-down map</strong> – <code>map(light, 0, 100, 255, 0)</code>: the darker, the brighter the LED</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: two sensors, one screen</h2>
-    <p class="lead">Inputs at the bottom, outputs at the top. Every part is one you already used, so this is about <mark>making them work together</mark>.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:580px">
-      <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D9 through 220 ohm to the night light LED; D8 to the buzzer; A0 to the TMP36 output; A1 to the point between the LDR (to 5V) and 10 kilo-ohm (to GND); SDA, SCL, 5V and GND to the LCD">
-        <rect width="460" height="320" fill="#fff"/>
-        <rect x="20" y="16" width="80" height="296" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="60" y="140" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D9</text><text x="94" y="164">D8</text><text x="94" y="206">A0</text><text x="94" y="248">A1</text><text x="94" y="304">GND</text></g>
-        <g stroke-width="2.5" fill="none">
-          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
-          <path d="M100 118 H140 M180 118 H220" stroke="#D4A400"/><path d="M244 118 H330 V300" stroke="#1B2A41"/>
-          <path d="M100 160 H206" stroke="#D9621E"/><path d="M234 160 H290 V300" stroke="#1B2A41"/>
-          <path d="M100 202 H200" stroke="#7A4BC2"/><path d="M250 202 H280 V300" stroke="#1B2A41"/><path d="M225 190 V178" stroke="#C62F2F"/>
-          <path d="M100 244 H200 M240 244 H250" stroke="#00878F"/><path d="M150 244 V256" stroke="#00878F"/><path d="M150 284 V300" stroke="#1B2A41"/>
-          <path d="M100 300 H420 V96" stroke="#1B2A41"/>
-        </g>
-        <circle cx="150" cy="244" r="3.5" fill="#00878F"/>
-        <rect x="140" y="110" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="160" y="104" font-size="10" fill="#1B2A41" text-anchor="middle">220 Ω</text>
-        <path d="M222 108 V128 L242 118 Z" fill="#FBE79A" stroke="#1B2A41" stroke-width="2"/><path d="M243 108 V128" stroke="#1B2A41" stroke-width="2.5"/>
-        <g stroke="#D4A400" stroke-width="1.6" fill="#D4A400"><path d="M234 104 L242 94"/><path d="M242 94 l-1 5 l-4 -2 Z"/><path d="M242 106 L250 96"/><path d="M250 96 l-1 5 l-4 -2 Z"/></g>
-        <text x="270" y="112" font-size="10" fill="#1B2A41">night light</text>
-        <circle cx="220" cy="160" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="220" y="165" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="246" y="152" font-size="10" fill="#1B2A41">buzzer</text>
-        <rect x="200" y="190" width="50" height="24" rx="4" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="225" y="206" font-size="10" font-weight="700" fill="#1B2A41" text-anchor="middle">TMP36</text>
-        <text x="230" y="186" font-size="9" fill="#C62F2F">+5V</text>
-        <rect x="200" y="236" width="40" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
-        <g stroke="#1B2A41" stroke-width="1.4" fill="#1B2A41"><path d="M206 222 L214 232"/><path d="M214 232 l-5 -1 l2 -4 Z"/><path d="M218 222 L226 232"/><path d="M226 232 l-5 -1 l2 -4 Z"/></g>
-        <text x="220" y="268" font-size="10" fill="#1B2A41" text-anchor="middle">LDR</text><text x="253" y="248" font-size="9" fill="#C62F2F">+5V</text>
-        <rect x="142" y="256" width="16" height="28" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="164" y="276" font-size="10" fill="#1B2A41">10 kΩ</text>
-        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
-        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
-        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">T: 23.5 C</text><text x="351" y="62">L: 57 %</text></g>
-      </svg>
-      <figcaption>Schematic. Two inputs (TMP36 on A0, LDR divider on A1) and three outputs (LED on D9, buzzer on D8, LCD on I2C). "+5V" means: connect to the 5V rail.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring62" viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: top half: buzzer plus 3e, minus 5e, D8 to 3a, 5a to minus rail; D9 to 7a, 220 ohm 7c to 10c, LED long leg 10e, short leg 11e, 11a to minus rail; LCD in 14c to 17c. Bottom half: LDR 3i to 5i, 3j to plus rail, 10 kilo-ohm 5h to 8h, 8j to minus rail, A1 to 5j; TMP36 in 14h 15h 16h, 14j to plus rail, 16j to minus rail, A0 to 15j"></svg>
-      <figcaption>Wiring diagram. Top half: buzzer, night light LED, LCD. Bottom half: LDR with 10 kΩ, TMP36 (flat side to the front). On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins62" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL, SDA, D9, D8 on the top header; 5V, GND, A0, A1 on the bottom header"></svg>
-      <figcaption>Pin map: <b>SCL, SDA, 9, 8</b> on the top row; <b>5V, GND, A0, A1</b> on the bottom row. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Board pin</th><th>Colour</th><th>To</th><th>Part</th></tr></thead><tbody>
-      <tr><td>8</td><td>orange</td><td>3a</td><td>buzzer + (− leg 5e, 5a → − rail)</td></tr>
-      <tr><td>9</td><td>yellow</td><td>7a</td><td>220 Ω (7c–10c) → LED long leg 10e, short leg 11e, 11a → − rail</td></tr>
-      <tr><td>SDA, SCL</td><td>blue, green</td><td>16a, 17a</td><td>LCD (GND 14a → − rail, VCC 15a → + rail)</td></tr>
-      <tr><td>A1</td><td>teal</td><td>5j</td><td>between LDR (3i–5i, 3j → + rail) and 10 kΩ (5h–8h, 8j → − rail)</td></tr>
-      <tr><td>A0</td><td>purple</td><td>15j</td><td>TMP36 middle leg (14j → + rail, 16j → − rail)</td></tr>
-      <tr><td>GND, 5V</td><td>black, red</td><td>bottom − rail, bottom + rail</td><td>power (the two wires on the left join top and bottom rails)</td></tr>
-    </tbody></table></div>
-    <div class="note"><strong>In Tinkercad</strong><p>Use <b>Temperature Sensor [TMP36]</b>, <b>Photoresistor</b> + 10 kΩ, a yellow LED + 220 Ω, a <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. Click the sensors while the simulation runs to change the temperature and the light.</p></div>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 6</span>
+<span class="crumb" lang="ar">Arduino · الجزء 6</span>
+<span class="crumb" lang="id">Arduino · Bagian 6</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 6.2</span>
+<span class="part-num" lang="ar">الدرس 6.2</span>
+<span class="part-num" lang="id">Pelajaran 6.2</span>
+<h1 lang="en">Smart room monitor</h1>
+<h1 lang="ar">مراقب الغرفة الذكي</h1>
+<h1 lang="id">Monitor ruangan pintar</h1>
+<p lang="en">A box for your room that <mark>watches and reacts</mark>: it shows the temperature and the light on a screen, switches on a night light when it gets dark, and beeps when it gets too hot.</p>
+<p lang="ar">صندوق لغرفتك <mark>يراقب ويتفاعل</mark>: يعرض الحرارة والضوء على شاشة، ويشغّل ضوء ليلي عندما يحلّ الظلام، ويصفّر عندما يشتد الحر.</p>
+<p lang="id">Kotak untuk kamarmu yang <mark>mengawasi dan bereaksi</mark>: menampilkan suhu dan cahaya di layar, menyalakan lampu malam saat gelap, dan berbunyi saat terlalu panas.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="320" width="460"></rect>
+<rect fill="#E0F3F4" height="296" rx="8" stroke="#00878F" stroke-width="2" width="80" x="20" y="16"></rect>
+<text fill="#00878F" font-size="13" font-weight="700" text-anchor="middle" x="60" y="140">Arduino</text>
+<g fill="#1B2A41" font-size="11" font-weight="700" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D9</text><text x="94" y="164">D8</text><text x="94" y="206">A0</text><text x="94" y="248">A1</text><text x="94" y="304">GND</text></g>
+<g fill="none" stroke-width="2.5">
+<path d="M100 36 H310" stroke="#C62F2F"></path><path d="M100 58 H310" stroke="#2563C9"></path><path d="M100 80 H310" stroke="#1E8C5A"></path>
+<path d="M100 118 H140 M180 118 H220" stroke="#D4A400"></path><path d="M244 118 H330 V300" stroke="#1B2A41"></path>
+<path d="M100 160 H206" stroke="#D9621E"></path><path d="M234 160 H290 V300" stroke="#1B2A41"></path>
+<path d="M100 202 H200" stroke="#7A4BC2"></path><path d="M250 202 H280 V300" stroke="#1B2A41"></path><path d="M225 190 V178" stroke="#C62F2F"></path>
+<path d="M100 244 H200 M240 244 H250" stroke="#00878F"></path><path d="M150 244 V256" stroke="#00878F"></path><path d="M150 284 V300" stroke="#1B2A41"></path>
+<path d="M100 300 H420 V96" stroke="#1B2A41"></path>
+</g>
+<circle cx="150" cy="244" fill="#00878F" r="3.5"></circle>
+<rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="2" width="40" x="140" y="110"></rect><text fill="#1B2A41" font-size="10" text-anchor="middle" x="160" y="104">220 Ω</text>
+<path d="M222 108 V128 L242 118 Z" fill="#FBE79A" stroke="#1B2A41" stroke-width="2"></path><path d="M243 108 V128" stroke="#1B2A41" stroke-width="2.5"></path>
+<g fill="#D4A400" stroke="#D4A400" stroke-width="1.6"><path d="M234 104 L242 94"></path><path d="M242 94 l-1 5 l-4 -2 Z"></path><path d="M242 106 L250 96"></path><path d="M250 96 l-1 5 l-4 -2 Z"></path></g>
+<text fill="#1B2A41" font-size="10" lang="en" x="270" y="112">night light</text>
+<text fill="#1B2A41" font-size="10" lang="ar" x="270" y="112">ضوء ليلي</text>
+<text fill="#1B2A41" font-size="10" lang="id" x="270" y="112">lampu malam</text>
+<circle cx="220" cy="160" fill="#fff" r="14" stroke="#1B2A41" stroke-width="2"></circle><text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="220" y="165">+</text><text fill="#1B2A41" font-size="10" lang="en" x="246" y="152">buzzer</text>
+<text fill="#1B2A41" font-size="10" lang="ar" x="246" y="152">جرس</text>
+<text fill="#1B2A41" font-size="10" lang="id" x="246" y="152">buzzer</text>
+<rect fill="#fff" height="24" rx="4" stroke="#1B2A41" stroke-width="2" width="50" x="200" y="190"></rect><text fill="#1B2A41" font-size="10" font-weight="700" text-anchor="middle" x="225" y="206">TMP36</text>
+<text fill="#C62F2F" font-size="9" x="230" y="186">+5V</text>
+<rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="2" width="40" x="200" y="236"></rect>
+<g fill="#1B2A41" stroke="#1B2A41" stroke-width="1.4"><path d="M206 222 L214 232"></path><path d="M214 232 l-5 -1 l2 -4 Z"></path><path d="M218 222 L226 232"></path><path d="M226 232 l-5 -1 l2 -4 Z"></path></g>
+<text fill="#1B2A41" font-size="10" text-anchor="middle" x="220" y="268">LDR</text><text fill="#C62F2F" font-size="9" x="253" y="248">+5V</text>
+<rect fill="#fff" height="28" stroke="#1B2A41" stroke-width="2" width="16" x="142" y="256"></rect><text fill="#1B2A41" font-size="10" x="164" y="276">10 kΩ</text>
+<rect fill="#fff" height="76" rx="6" stroke="#1B2A41" stroke-width="3" width="130" x="310" y="20"></rect>
+<g fill="#1B2A41" font-size="9"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+<rect fill="#8ED14F" height="40" rx="3" stroke="#1B2A41" stroke-width="1.5" width="86" x="346" y="30"></rect>
+<g fill="#1E2A12" font-family="Consolas, monospace" font-size="10" font-weight="700"><text x="351" y="46">T: 23.5 C</text><text x="351" y="62">L: 57 %</text></g>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: two sensors, one screen</a>
+<a href="#build" lang="ar">1. ابنِ: حساسان، شاشة واحدة</a>
+<a href="#build" lang="id">1. Rangkai: dua sensor, satu layar</a></li>
+<li><a href="#night" lang="en">2. Night light</a>
+<a href="#night" lang="ar">2. ضوء ليلي</a>
+<a href="#night" lang="id">2. Lampu malam</a></li>
+<li><a href="#alarm" lang="en">3. Heat alarm</a>
+<a href="#alarm" lang="ar">3. إنذار الحرارة</a>
+<a href="#alarm" lang="id">3. Alarm panas</a></li>
+<li><a href="#record" lang="en">4. Highest and lowest</a>
+<a href="#record" lang="ar">4. الأعلى والأدنى</a>
+<a href="#record" lang="id">4. Tertinggi dan terendah</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Sensors you know</b>
+<b lang="ar">حساسات تعرفها</b>
+<b lang="id">Sensor yang sudah kamu kenal</b><span lang="en">TMP36 (Lesson 3.3) and LDR with 10 kΩ (Lesson 3.2).</span>
+<span lang="ar">TMP36 (الدرس 3.3) وLDR مع 10 kΩ (الدرس 3.2).</span>
+<span lang="id">TMP36 (Pelajaran 3.3) dan LDR dengan 10 kΩ (Pelajaran 3.2).</span></div>
+<div><b lang="en">Outputs you know</b>
+<b lang="ar">مخارج تعرفها</b>
+<b lang="id">Keluaran yang sudah kamu kenal</b><span lang="en">Yellow or white LED + 220 Ω, buzzer (4.1), LCD with I2C board (5.1).</span>
+<span lang="ar">LED أصفر أو أبيض + 220 Ω، جرس (4.1)، LCD مع لوحة I2C (5.1).</span>
+<span lang="id">LED kuning atau putih + 220 Ω, buzzer (4.1), LCD dengan papan I2C (5.1).</span></div>
+<div><b lang="en">Breadboard + about 16 wires</b>
+<b lang="ar">لوحة تجارب + نحو 16 سلكاً</b>
+<b lang="id">Breadboard + sekitar 16 kabel</b><span lang="en">Outputs in the top half, sensors in the bottom half.</span>
+<span lang="ar">المخارج في النصف العلوي، والحساسات في النصف السفلي.</span>
+<span lang="id">Keluaran di setengah atas, sensor di setengah bawah.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Monitor</strong> – a device that keeps watching something and shows it</li>
+<li lang="ar"><strong>المراقب</strong> – جهاز يواصل مراقبة شيء ويعرضه</li>
+<li lang="id"><strong>Monitor</strong> – perangkat yang terus mengawasi sesuatu dan menampilkannya</li>
+<li lang="en"><strong>Percent (%)</strong> – out of 100. <code>map(value, 0, 1023, 0, 100)</code> turns a reading into 0 … 100 %</li>
+<li lang="ar"><strong>النسبة المئوية (%)</strong> – من 100. <code>map(value, 0, 1023, 0, 100)</code> تحوّل القراءة إلى 0 … 100 %</li>
+<li lang="id"><strong>Persen (%)</strong> – dari 100. <code>map(value, 0, 1023, 0, 100)</code> mengubah pembacaan menjadi 0 … 100 %</li>
+<li lang="en"><strong>Hysteresis</strong> – two thresholds instead of one (Lesson 3.4): the alarm goes on at 30 °C but only off below 28 °C, so it does not flicker</li>
+<li lang="ar"><strong>التخلّف (Hysteresis)</strong> – عتبتان بدل واحدة (الدرس 3.4): يعمل الإنذار عند 30 °م ولا يتوقف إلا دون 28 °م، فلا يرتعش</li>
+<li lang="id"><strong>Histeresis</strong> – dua ambang, bukan satu (Pelajaran 3.4): alarm menyala pada 30 °C tetapi baru mati di bawah 28 °C, sehingga tidak berkedip</li>
+<li lang="en"><strong>Record</strong> – the highest or lowest value seen so far</li>
+<li lang="ar"><strong>الرقم القياسي</strong> – أعلى أو أدنى قيمة شوهدت حتى الآن</li>
+<li lang="id"><strong>Rekor</strong> – nilai tertinggi atau terendah yang pernah terlihat</li>
+<li lang="en"><strong>Upside-down map</strong> – <code>map(light, 0, 100, 255, 0)</code>: the darker, the brighter the LED</li>
+<li lang="ar"><strong>الخريطة المقلوبة</strong> – <code>map(light, 0, 100, 255, 0)</code>: كلما أظلم، سطع الـ LED أكثر</li>
+<li lang="id"><strong>Map terbalik</strong> – <code>map(light, 0, 100, 255, 0)</code>: makin gelap, makin terang LED-nya</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: two sensors, one screen</h2>
+<h2 lang="ar">ابنِ: حساسان، شاشة واحدة</h2>
+<h2 lang="id">Rangkai: dua sensor, satu layar</h2>
+<p class="lead" lang="en">Inputs at the bottom, outputs at the top. Every part is one you already used, so this is about <mark>making them work together</mark>.</p>
+<p class="lead" lang="ar">المداخل في الأسفل، والمخارج في الأعلى. كل قطعة سبق أن استخدمتها، لذا الأمر هو <mark>جعلها تعمل معاً</mark>.</p>
+<p class="lead" lang="id">Masukan di bawah, keluaran di atas. Setiap komponen sudah pernah kamu pakai, jadi intinya adalah <mark>membuatnya bekerja bersama</mark>.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:580px">
+<svg aria-label="Schematic: D9 through 220 ohm to the night light LED; D8 to the buzzer; A0 to the TMP36 output; A1 to the point between the LDR (to 5V) and 10 kilo-ohm (to GND); SDA, SCL, 5V and GND to the LCD" data-label-ar="المخطط: D9 عبر 220 أوم إلى LED الضوء الليلي؛ D8 إلى الجرس؛ A0 إلى خرج TMP36؛ A1 إلى النقطة بين LDR (إلى 5V) و10 كيلو أوم (إلى GND)؛ SDA وSCL و5V وGND إلى LCD" data-label-id="Skema: D9 lewat 220 ohm ke LED lampu malam; D8 ke buzzer; A0 ke keluaran TMP36; A1 ke titik di antara LDR (ke 5V) dan 10 kiloohm (ke GND); SDA, SCL, 5V, dan GND ke LCD" role="img" viewbox="0 0 460 320" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="320" width="460"></rect>
+<rect fill="#E0F3F4" height="296" rx="8" stroke="#00878F" stroke-width="2" width="80" x="20" y="16"></rect>
+<text fill="#00878F" font-size="13" font-weight="700" text-anchor="middle" x="60" y="140">Arduino</text>
+<g fill="#1B2A41" font-size="11" font-weight="700" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D9</text><text x="94" y="164">D8</text><text x="94" y="206">A0</text><text x="94" y="248">A1</text><text x="94" y="304">GND</text></g>
+<g fill="none" stroke-width="2.5">
+<path d="M100 36 H310" stroke="#C62F2F"></path><path d="M100 58 H310" stroke="#2563C9"></path><path d="M100 80 H310" stroke="#1E8C5A"></path>
+<path d="M100 118 H140 M180 118 H220" stroke="#D4A400"></path><path d="M244 118 H330 V300" stroke="#1B2A41"></path>
+<path d="M100 160 H206" stroke="#D9621E"></path><path d="M234 160 H290 V300" stroke="#1B2A41"></path>
+<path d="M100 202 H200" stroke="#7A4BC2"></path><path d="M250 202 H280 V300" stroke="#1B2A41"></path><path d="M225 190 V178" stroke="#C62F2F"></path>
+<path d="M100 244 H200 M240 244 H250" stroke="#00878F"></path><path d="M150 244 V256" stroke="#00878F"></path><path d="M150 284 V300" stroke="#1B2A41"></path>
+<path d="M100 300 H420 V96" stroke="#1B2A41"></path>
+</g>
+<circle cx="150" cy="244" fill="#00878F" r="3.5"></circle>
+<rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="2" width="40" x="140" y="110"></rect><text fill="#1B2A41" font-size="10" text-anchor="middle" x="160" y="104">220 Ω</text>
+<path d="M222 108 V128 L242 118 Z" fill="#FBE79A" stroke="#1B2A41" stroke-width="2"></path><path d="M243 108 V128" stroke="#1B2A41" stroke-width="2.5"></path>
+<g fill="#D4A400" stroke="#D4A400" stroke-width="1.6"><path d="M234 104 L242 94"></path><path d="M242 94 l-1 5 l-4 -2 Z"></path><path d="M242 106 L250 96"></path><path d="M250 96 l-1 5 l-4 -2 Z"></path></g>
+<text fill="#1B2A41" font-size="10" lang="en" x="270" y="112">night light</text>
+<text fill="#1B2A41" font-size="10" lang="ar" x="270" y="112">ضوء ليلي</text>
+<text fill="#1B2A41" font-size="10" lang="id" x="270" y="112">lampu malam</text>
+<circle cx="220" cy="160" fill="#fff" r="14" stroke="#1B2A41" stroke-width="2"></circle><text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="220" y="165">+</text><text fill="#1B2A41" font-size="10" lang="en" x="246" y="152">buzzer</text>
+<text fill="#1B2A41" font-size="10" lang="ar" x="246" y="152">جرس</text>
+<text fill="#1B2A41" font-size="10" lang="id" x="246" y="152">buzzer</text>
+<rect fill="#fff" height="24" rx="4" stroke="#1B2A41" stroke-width="2" width="50" x="200" y="190"></rect><text fill="#1B2A41" font-size="10" font-weight="700" text-anchor="middle" x="225" y="206">TMP36</text>
+<text fill="#C62F2F" font-size="9" x="230" y="186">+5V</text>
+<rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="2" width="40" x="200" y="236"></rect>
+<g fill="#1B2A41" stroke="#1B2A41" stroke-width="1.4"><path d="M206 222 L214 232"></path><path d="M214 232 l-5 -1 l2 -4 Z"></path><path d="M218 222 L226 232"></path><path d="M226 232 l-5 -1 l2 -4 Z"></path></g>
+<text fill="#1B2A41" font-size="10" text-anchor="middle" x="220" y="268">LDR</text><text fill="#C62F2F" font-size="9" x="253" y="248">+5V</text>
+<rect fill="#fff" height="28" stroke="#1B2A41" stroke-width="2" width="16" x="142" y="256"></rect><text fill="#1B2A41" font-size="10" x="164" y="276">10 kΩ</text>
+<rect fill="#fff" height="76" rx="6" stroke="#1B2A41" stroke-width="3" width="130" x="310" y="20"></rect>
+<g fill="#1B2A41" font-size="9"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+<rect fill="#8ED14F" height="40" rx="3" stroke="#1B2A41" stroke-width="1.5" width="86" x="346" y="30"></rect>
+<g fill="#1E2A12" font-family="Consolas, monospace" font-size="10" font-weight="700"><text x="351" y="46">T: 23.5 C</text><text x="351" y="62">L: 57 %</text></g>
+</svg>
+<figcaption lang="en">Schematic. Two inputs (TMP36 on A0, LDR divider on A1) and three outputs (LED on D9, buzzer on D8, LCD on I2C). "+5V" means: connect to the 5V rail.</figcaption>
+<figcaption lang="ar">المخطط. مدخلان (TMP36 على A0، ومقسّم LDR على A1) وثلاثة مخارج (LED على D9، وجرس على D8، وLCD على I2C). "+5V" تعني: صلها بسكة 5V.</figcaption>
+<figcaption lang="id">Skema. Dua masukan (TMP36 di A0, pembagi LDR di A1) dan tiga keluaran (LED di D9, buzzer di D8, LCD di I2C). "+5V" berarti: hubungkan ke rel 5V.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: top half: buzzer plus 3e, minus 5e, D8 to 3a, 5a to minus rail; D9 to 7a, 220 ohm 7c to 10c, LED long leg 10e, short leg 11e, 11a to minus rail; LCD in 14c to 17c. Bottom half: LDR 3i to 5i, 3j to plus rail, 10 kilo-ohm 5h to 8h, 8j to minus rail, A1 to 5j; TMP36 in 14h 15h 16h, 14j to plus rail, 16j to minus rail, A0 to 15j" data-label-ar="التوصيل: النصف العلوي: الجرس + في 3e و− في 5e، D8 إلى 3a، 5a إلى سكة −؛ D9 إلى 7a، 220 أوم من 7c إلى 10c، رجل LED الطويلة 10e، القصيرة 11e، 11a إلى سكة −؛ LCD في 14c إلى 17c. النصف السفلي: LDR من 3i إلى 5i، 3j إلى سكة +، مقاومة 10 كيلو أوم من 5h إلى 8h، 8j إلى سكة −، A1 إلى 5j؛ TMP36 في 14h و15h و16h، 14j إلى سكة +، 16j إلى سكة −، A0 إلى 15j" data-label-id="Pengkabelan: setengah atas: buzzer plus 3e, minus 5e, D8 ke 3a, 5a ke rel minus; D9 ke 7a, 220 ohm 7c ke 10c, kaki panjang LED 10e, kaki pendek 11e, 11a ke rel minus; LCD di 14c sampai 17c. Setengah bawah: LDR 3i ke 5i, 3j ke rel plus, 10 kiloohm 5h ke 8h, 8j ke rel minus, A1 ke 5j; TMP36 di 14h 15h 16h, 14j ke rel plus, 16j ke rel minus, A0 ke 15j" id="wiring62" role="img" viewbox="0 0 980 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. Top half: buzzer, night light LED, LCD. Bottom half: LDR with 10 kΩ, TMP36 (flat side to the front). On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">مخطط التوصيل. النصف العلوي: الجرس وLED الضوء الليلي وLCD. النصف السفلي: LDR مع 10 kΩ وTMP36 (الجانب المسطح إلى الأمام). على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Diagram pengkabelan. Setengah atas: buzzer, LED lampu malam, LCD. Setengah bawah: LDR dengan 10 kΩ, TMP36 (sisi datar menghadap depan). Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: SCL, SDA, D9, D8 on the top header; 5V, GND, A0, A1 on the bottom header" data-label-ar="خريطة الدبابيس: SCL وSDA وD9 وD8 على الصف العلوي؛ 5V وGND وA0 وA1 على الصف السفلي" data-label-id="Peta pin: SCL, SDA, D9, D8 di header atas; 5V, GND, A0, A1 di header bawah" id="pins62" role="img" viewbox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: <b>SCL, SDA, 9, 8</b> on the top row; <b>5V, GND, A0, A1</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: <b>SCL, SDA, 9, 8</b> في الصف العلوي؛ <b>5V, GND, A0, A1</b> في الصف السفلي. على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: <b>SCL, SDA, 9, 8</b> di baris atas; <b>5V, GND, A0, A1</b> di baris bawah. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Board pin</th>
+<th lang="ar">دبوس اللوحة</th>
+<th lang="id">Pin papan</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th><th lang="en">Part</th>
+<th lang="ar">القطعة</th>
+<th lang="id">Komponen</th></tr></thead><tbody>
+<tr><td>8</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td>3a</td><td lang="en">buzzer + (− leg 5e, 5a → − rail)</td>
+<td lang="ar">الجرس + (الرجل − في 5e، و5a ← سكة −)</td>
+<td lang="id">buzzer + (kaki − di 5e, 5a → rel −)</td></tr>
+<tr><td>9</td><td lang="en">yellow</td>
+<td lang="ar">أصفر</td>
+<td lang="id">kuning</td><td>7a</td><td lang="en">220 Ω (7c–10c) → LED long leg 10e, short leg 11e, 11a → − rail</td>
+<td lang="ar">220 Ω (7c–10c) ← رجل LED الطويلة 10e، القصيرة 11e، 11a ← سكة −</td>
+<td lang="id">220 Ω (7c–10c) → kaki panjang LED 10e, kaki pendek 11e, 11a → rel −</td></tr>
+<tr><td>SDA, SCL</td><td lang="en">blue, green</td>
+<td lang="ar">أزرق، أخضر</td>
+<td lang="id">biru, hijau</td><td>16a, 17a</td><td lang="en">LCD (GND 14a → − rail, VCC 15a → + rail)</td>
+<td lang="ar">LCD (GND 14a ← سكة −، VCC 15a ← سكة +)</td>
+<td lang="id">LCD (GND 14a → rel −, VCC 15a → rel +)</td></tr>
+<tr><td>A1</td><td lang="en">teal</td>
+<td lang="ar">فيروزي</td>
+<td lang="id">tosca</td><td>5j</td><td lang="en">between LDR (3i–5i, 3j → + rail) and 10 kΩ (5h–8h, 8j → − rail)</td>
+<td lang="ar">بين LDR (3i–5i، 3j ← سكة +) و10 kΩ (5h–8h، 8j ← سكة −)</td>
+<td lang="id">di antara LDR (3i–5i, 3j → rel +) dan 10 kΩ (5h–8h, 8j → rel −)</td></tr>
+<tr><td>A0</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td>15j</td><td lang="en">TMP36 middle leg (14j → + rail, 16j → − rail)</td>
+<td lang="ar">رجل TMP36 الوسطى (14j ← سكة +، 16j ← سكة −)</td>
+<td lang="id">kaki tengah TMP36 (14j → rel +, 16j → rel −)</td></tr>
+<tr><td>GND, 5V</td><td lang="en">black, red</td>
+<td lang="ar">أسود، أحمر</td>
+<td lang="id">hitam, merah</td><td lang="en">bottom − rail, bottom + rail</td>
+<td lang="ar">سكة − السفلية، سكة + السفلية</td>
+<td lang="id">rel − bawah, rel + bawah</td><td lang="en">power (the two wires on the left join top and bottom rails)</td>
+<td lang="ar">الطاقة (السلكان على اليسار يصلان السكتين العليا والسفلى)</td>
+<td lang="id">daya (dua kabel di kiri menghubungkan rel atas dan bawah)</td></tr>
+</tbody></table></div>
+<div class="note"><strong lang="en">In Tinkercad</strong>
+<strong lang="ar">في Tinkercad</strong>
+<strong lang="id">Di Tinkercad</strong><p lang="en">Use <b>Temperature Sensor [TMP36]</b>, <b>Photoresistor</b> + 10 kΩ, a yellow LED + 220 Ω, a <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. Click the sensors while the simulation runs to change the temperature and the light.</p>
+<p lang="ar">استخدم <b>Temperature Sensor [TMP36]</b> و<b>Photoresistor</b> + 10 kΩ وLED أصفر + 220 Ω و<b>Piezo</b> و<b>LCD 16 x 2 (I2C)</b>. انقر على الحساسين أثناء المحاكاة لتغيير الحرارة والضوء.</p>
+<p lang="id">Pakai <b>Temperature Sensor [TMP36]</b>, <b>Photoresistor</b> + 10 kΩ, LED kuning + 220 Ω, <b>Piezo</b>, dan <b>LCD 16 x 2 (I2C)</b>. Klik sensor saat simulasi berjalan untuk mengubah suhu dan cahaya.</p></div>
+<pre data-hl="">
 // Lesson 6.2 - two readings on the screen
 #include &lt;Wire.h&gt;
 #include &lt;LiquidCrystal_I2C.h&gt;
@@ -182,49 +298,75 @@ void loop() {
   delay(500);
 }
 </pre>
-    <div id="turn-show"></div>
-  </section>
-
-  <section class="part" id="night">
-    <span class="part-num">Part 2</span>
-    <h2>Night light</h2>
-    <p class="lead">The darker the room, the brighter the LED. An <mark>upside-down map</mark> does it in one line: light 0 % gives 255, light 100 % gives 0.</p>
-    <div class="lab room-lab">
-      <h3>Try it: change the room</h3>
-      <div class="ctrl">
-        <label>Temperature: <span id="tVal">24 °C</span><input type="range" id="tIn" min="15" max="35" step="0.5" value="24"></label>
-        <label>Light: <span id="lVal">60 %</span><input type="range" id="lIn" min="0" max="100" value="60"></label>
-      </div>
-      <div class="out">
-        <div class="nl" id="nl" aria-hidden="true"></div>
-        <div class="mini-lcd" id="rLcd" aria-live="polite"></div>
-        <span class="bz" id="bz">buzzer: quiet</span>
-      </div>
-      <p id="rTxt"></p>
-    </div>
-<pre data-hl>
+<div id="turn-show"></div>
+</section>
+<section class="part" id="night">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Night light</h2>
+<h2 lang="ar">ضوء ليلي</h2>
+<h2 lang="id">Lampu malam</h2>
+<p class="lead" lang="en">The darker the room, the brighter the LED. An <mark>upside-down map</mark> does it in one line: light 0 % gives 255, light 100 % gives 0.</p>
+<p class="lead" lang="ar">كلما أظلمت الغرفة سطع الـ LED أكثر. <mark>خريطة مقلوبة</mark> تفعل ذلك في سطر واحد: الضوء 0 % يعطي 255، والضوء 100 % يعطي 0.</p>
+<p class="lead" lang="id">Makin gelap ruangan, makin terang LED. <mark>Map terbalik</mark> melakukannya dalam satu baris: cahaya 0 % memberi 255, cahaya 100 % memberi 0.</p>
+<div class="lab room-lab">
+<h3 lang="en">Try it: change the room</h3>
+<h3 lang="ar">جرّبها: غيّر الغرفة</h3>
+<h3 lang="id">Coba: ubah ruangannya</h3>
+<div class="ctrl">
+<label lang="en">Temperature: <span id="tVal">24 °C</span><input id="tIn" max="35" min="15" step="0.5" type="range" value="24"/></label>
+<label lang="ar">الحرارة: <span id="tVal">24 °C</span><input id="tIn" max="35" min="15" step="0.5" type="range" value="24"/></label>
+<label lang="id">Suhu: <span id="tVal">24 °C</span><input id="tIn" max="35" min="15" step="0.5" type="range" value="24"/></label>
+<label lang="en">Light: <span id="lVal">60 %</span><input id="lIn" max="100" min="0" type="range" value="60"/></label>
+<label lang="ar">الضوء: <span id="lVal">60 %</span><input id="lIn" max="100" min="0" type="range" value="60"/></label>
+<label lang="id">Cahaya: <span id="lVal">60 %</span><input id="lIn" max="100" min="0" type="range" value="60"/></label>
+</div>
+<div class="out">
+<div aria-hidden="true" class="nl" id="nl"></div>
+<div aria-live="polite" class="mini-lcd" id="rLcd"></div>
+<span class="bz" id="bz" lang="en">buzzer: quiet</span>
+<span class="bz" id="bz" lang="ar">الجرس: صامت</span>
+<span class="bz" id="bz" lang="id">buzzer: diam</span>
+</div>
+<p id="rTxt"></p>
+</div>
+<pre data-hl="">
 int brightness = map(light, 0, 100, 255, 0);   // dark room = bright LED
 analogWrite(9, brightness);                     // pin 9 has PWM (~)
 </pre>
-    <div id="turn-night"></div>
-  </section>
-
-  <section class="part" id="alarm">
-    <span class="part-num">Part 3</span>
-    <h2>Heat alarm</h2>
-    <p class="lead">Too hot? Beep! With one threshold the alarm flickers on and off when the temperature sits near it. Use <mark>two thresholds</mark>: on at 30 °C, off below 28 °C.</p>
-    <figure>
-      <svg class="hyst" viewBox="0 0 520 180" role="img" aria-label="Graph: the temperature rises above 30, the alarm turns on; it falls to 29 and the alarm stays on; below 28 it turns off">
-        <rect width="520" height="180" fill="#fff"/>
-        <path d="M40 60 H500" stroke="#C62F2F" stroke-width="1.5" stroke-dasharray="5 4"/><text x="44" y="54" font-size="11" fill="#C62F2F">30 °C: alarm on</text>
-        <path d="M40 92 H500" stroke="#2563C9" stroke-width="1.5" stroke-dasharray="5 4"/><text x="44" y="108" font-size="11" fill="#2563C9">28 °C: alarm off</text>
-        <path d="M40 130 C120 125 150 40 200 40 S260 80 300 76 S360 70 380 110 S450 140 500 136" stroke="#1B2A41" stroke-width="3" fill="none"/>
-        <rect x="178" y="150" width="210" height="16" rx="4" fill="#FFD5D2"/><text x="283" y="162" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="middle">ALARM</text>
-        <text x="300" y="70" font-size="10" fill="#4A5A72" text-anchor="middle">29 °C: still on</text>
-      </svg>
-      <figcaption>The alarm turns on when the line crosses 30 °C and stays on until it falls below 28 °C.</figcaption>
-    </figure>
-<pre data-hl>
+<div id="turn-night"></div>
+</section>
+<section class="part" id="alarm">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Heat alarm</h2>
+<h2 lang="ar">إنذار الحرارة</h2>
+<h2 lang="id">Alarm panas</h2>
+<p class="lead" lang="en">Too hot? Beep! With one threshold the alarm flickers on and off when the temperature sits near it. Use <mark>two thresholds</mark>: on at 30 °C, off below 28 °C.</p>
+<p class="lead" lang="ar">حار جداً؟ صفّر! مع عتبة واحدة يرتعش الإنذار بين التشغيل والإيقاف عندما تقع الحرارة قربها. استخدم <mark>عتبتين</mark>: تشغيل عند 30 °م، وإيقاف دون 28 °م.</p>
+<p class="lead" lang="id">Terlalu panas? Bunyi! Dengan satu ambang, alarm berkedip hidup-mati saat suhu berada di dekatnya. Pakai <mark>dua ambang</mark>: hidup pada 30 °C, mati di bawah 28 °C.</p>
+<figure>
+<svg aria-label="Graph: the temperature rises above 30, the alarm turns on; it falls to 29 and the alarm stays on; below 28 it turns off" class="hyst" data-label-ar="الرسم البياني: ترتفع الحرارة فوق 30 فيعمل الإنذار؛ تنزل إلى 29 فيبقى الإنذار يعمل؛ دون 28 يتوقف" data-label-id="Grafik: suhu naik di atas 30, alarm hidup; turun ke 29 dan alarm tetap hidup; di bawah 28 alarm mati" role="img" viewbox="0 0 520 180">
+<rect fill="#fff" height="180" width="520"></rect>
+<path d="M40 60 H500" stroke="#C62F2F" stroke-dasharray="5 4" stroke-width="1.5"></path><text fill="#C62F2F" font-size="11" lang="en" x="44" y="54">30 °C: alarm on</text>
+<text fill="#C62F2F" font-size="11" lang="ar" x="44" y="54">30 °م: الإنذار يعمل</text>
+<text fill="#C62F2F" font-size="11" lang="id" x="44" y="54">30 °C: alarm hidup</text>
+<path d="M40 92 H500" stroke="#2563C9" stroke-dasharray="5 4" stroke-width="1.5"></path><text fill="#2563C9" font-size="11" lang="en" x="44" y="108">28 °C: alarm off</text>
+<text fill="#2563C9" font-size="11" lang="ar" x="44" y="108">28 °م: الإنذار يتوقف</text>
+<text fill="#2563C9" font-size="11" lang="id" x="44" y="108">28 °C: alarm mati</text>
+<path d="M40 130 C120 125 150 40 200 40 S260 80 300 76 S360 70 380 110 S450 140 500 136" fill="none" stroke="#1B2A41" stroke-width="3"></path>
+<rect fill="#FFD5D2" height="16" rx="4" width="210" x="178" y="150"></rect><text fill="#C62F2F" font-size="11" font-weight="700" text-anchor="middle" x="283" y="162">ALARM</text>
+<text fill="#4A5A72" font-size="10" lang="en" text-anchor="middle" x="300" y="70">29 °C: still on</text>
+<text fill="#4A5A72" font-size="10" lang="ar" text-anchor="middle" x="300" y="70">29 °م: ما زال يعمل</text>
+<text fill="#4A5A72" font-size="10" lang="id" text-anchor="middle" x="300" y="70">29 °C: masih hidup</text>
+</svg>
+<figcaption lang="en">The alarm turns on when the line crosses 30 °C and stays on until it falls below 28 °C.</figcaption>
+<figcaption lang="ar">يعمل الإنذار عندما يقطع الخط 30 °م ويبقى حتى ينزل دون 28 °م.</figcaption>
+<figcaption lang="id">Alarm hidup saat garis melewati 30 °C dan tetap hidup sampai turun di bawah 28 °C.</figcaption>
+</figure>
+<pre data-hl="">
 bool alarm = false;                 // outside loop(): it must be remembered
 
 // ... in loop():
@@ -238,14 +380,19 @@ if (alarm) {
   tone(8, 2000, 200);               // short high beep
 }
 </pre>
-    <div id="turn-alarm"></div>
-  </section>
-
-  <section class="part" id="record">
-    <span class="part-num">Part 4</span>
-    <h2>Highest and lowest</h2>
-    <p class="lead">What was the hottest moment today? Two variables keep the <mark>records</mark>. Start them "impossible", so the first reading always wins.</p>
-<pre data-hl>
+<div id="turn-alarm"></div>
+</section>
+<section class="part" id="record">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Highest and lowest</h2>
+<h2 lang="ar">الأعلى والأدنى</h2>
+<h2 lang="id">Tertinggi dan terendah</h2>
+<p class="lead" lang="en">What was the hottest moment today? Two variables keep the <mark>records</mark>. Start them "impossible", so the first reading always wins.</p>
+<p class="lead" lang="ar">ما أحرّ لحظة اليوم؟ متغيران يحفظان <mark>الأرقام القياسية</mark>. ابدأهما بقيمتين "مستحيلتين" لتفوز القراءة الأولى دائماً.</p>
+<p class="lead" lang="id">Kapan saat terpanas hari ini? Dua variabel menyimpan <mark>rekor</mark>. Mulai keduanya dengan nilai "mustahil", supaya pembacaan pertama selalu menang.</p>
+<pre data-hl="">
 float maxT = -100;                  // colder than any room
 float minT = 100;                   // hotter than any room
 
@@ -257,56 +404,130 @@ if (tempC &lt; minT) {
   minT = tempC;
 }
 </pre>
-    <div id="turn-record"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: the room monitor</h2>
-    <p class="lead">Everything together, every half second: the screen, the night light and the heat alarm. When the alarm is on, the bottom row says so.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-2"></span></p>
-    <ul class="checklist" data-key="arduino-6-2">
-      <li><label><input type="checkbox"><span><span class="q">The temperature is far off (like −50 or 400).</span><span class="fix">TMP36 turned around: flat side to the front, legs + out − from left to right. Check <code>5.0</code> (not 5) in the formula.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Light is always 0 % or 100 %.</span><span class="fix">Check the 10 kΩ resistor and that A1 goes to the point between LDR and resistor (5j).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The night light is bright in a bright room.</span><span class="fix">The map is the wrong way round: <code>map(light, 0, 100, 255, 0)</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The alarm beeps on and off near 30 °C.</span><span class="fix">Use two thresholds (30 on, 28 off) and keep <code>alarm</code> outside loop().</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The screen shows "Light: 50 %%" or other leftovers.</span><span class="fix">Clear the screen before you write, or print spaces after the text.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The max is always 100 and the min always −100.</span><span class="fix">You swapped the start values: maxT starts at −100, minT at 100.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. <code>map(512, 0, 1023, 0, 100)</code> gives …?</summary><div class="answer">50.</div></details>
-    <details><summary>2. The light is 20 %. What does <code>map(20, 0, 100, 255, 0)</code> give?</summary><div class="answer">204: a fairly bright LED, because the room is fairly dark.</div></details>
-    <details><summary>3. The alarm is on and the temperature drops to 29 °C. Is the alarm on or off?</summary><div class="answer">Still on. It only goes off below 28 °C.</div></details>
-    <details><summary>4. Why must <code>alarm</code> be declared above setup(), not inside loop()?</summary><div class="answer">A variable inside loop() starts fresh every round, so it would forget that the alarm was on.</div></details>
-    <details><summary>5. Why does <code>maxT</code> start at −100?</summary><div class="answer">So the first real reading is bigger and becomes the first record.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>(analogRead(A0) * 5.0 / 1023 - 0.5) * 100</code></td><td>TMP36 to °C</td></tr>
-        <tr><td><code>map(analogRead(A1), 0, 1023, 0, 100)</code></td><td>Light in %</td></tr>
-        <tr><td><code>analogWrite(9, map(light, 0, 100, 255, 0))</code></td><td>Night light</td></tr>
-        <tr><td><code>if (t &gt;= 30) alarm = true; if (t &lt; 28) alarm = false;</code></td><td>Alarm with two thresholds</td></tr>
-        <tr><td><code>if (t &gt; maxT) maxT = t;</code></td><td>Keep the record</td></tr>
-        <tr><td><code>lcd.print(tempC, 1)</code></td><td>One decimal on the screen</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="6-1-reaction-game.html"><small>&larr; Previous lesson</small>6.1 Reaction game</a>
-    <a class="next" href="6-3-keypad-safe.html"><small>Next lesson &rarr;</small>6.3 Keypad safe</a>
-  </nav>
-  <footer>Arduino · Part 6 · Lesson 6.2</footer>
+<div id="turn-record"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: the room monitor</h2>
+<h2 lang="ar">مشروع الاختبار: مراقب الغرفة</h2>
+<h2 lang="id">Proyek uji: monitor ruangan</h2>
+<p class="lead" lang="en">Everything together, every half second: the screen, the night light and the heat alarm. When the alarm is on, the bottom row says so.</p>
+<p class="lead" lang="ar">كل شيء معاً، كل نصف ثانية: الشاشة والضوء الليلي وإنذار الحرارة. عندما يعمل الإنذار يقول الصف السفلي ذلك.</p>
+<p class="lead" lang="id">Semuanya bersama, setiap setengah detik: layar, lampu malam, dan alarm panas. Saat alarm hidup, baris bawah menyatakannya.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-2"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-6-2"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-6-2"></span></p>
+<ul class="checklist" data-key="arduino-6-2">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The temperature is far off (like −50 or 400).</span>
+<span class="q" lang="ar">الحرارة بعيدة جداً (مثل −50 أو 400).</span>
+<span class="q" lang="id">Suhunya jauh meleset (seperti −50 atau 400).</span><span class="fix" lang="en">TMP36 turned around: flat side to the front, legs + out − from left to right. Check <code>5.0</code> (not 5) in the formula.</span>
+<span class="fix" lang="ar">TMP36 مقلوب: الجانب المسطح إلى الأمام، والأرجل + خرج − من اليسار إلى اليمين. افحص <code>5.0</code> (وليس 5) في الصيغة.</span>
+<span class="fix" lang="id">TMP36 terbalik: sisi datar menghadap depan, kaki + keluaran − dari kiri ke kanan. Periksa <code>5.0</code> (bukan 5) di rumus.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Light is always 0 % or 100 %.</span>
+<span class="q" lang="ar">الضوء دائماً 0 % أو 100 %.</span>
+<span class="q" lang="id">Cahaya selalu 0 % atau 100 %.</span><span class="fix" lang="en">Check the 10 kΩ resistor and that A1 goes to the point between LDR and resistor (5j).</span>
+<span class="fix" lang="ar">افحص المقاومة 10 kΩ وأن A1 يذهب إلى النقطة بين LDR والمقاومة (5j).</span>
+<span class="fix" lang="id">Periksa resistor 10 kΩ dan bahwa A1 ke titik di antara LDR dan resistor (5j).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The night light is bright in a bright room.</span>
+<span class="q" lang="ar">الضوء الليلي ساطع في غرفة مضيئة.</span>
+<span class="q" lang="id">Lampu malam terang di ruangan yang terang.</span><span class="fix" lang="en">The map is the wrong way round: <code>map(light, 0, 100, 255, 0)</code>.</span>
+<span class="fix" lang="ar">الخريطة معكوسة الاتجاه: <code>map(light, 0, 100, 255, 0)</code>.</span>
+<span class="fix" lang="id">Map-nya terbalik arah: <code>map(light, 0, 100, 255, 0)</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The alarm beeps on and off near 30 °C.</span>
+<span class="q" lang="ar">الإنذار يصفّر ويتوقف قرب 30 °م.</span>
+<span class="q" lang="id">Alarm berbunyi hidup-mati di sekitar 30 °C.</span><span class="fix" lang="en">Use two thresholds (30 on, 28 off) and keep <code>alarm</code> outside loop().</span>
+<span class="fix" lang="ar">استخدم عتبتين (30 تشغيل، 28 إيقاف) وأبقِ <code>alarm</code> خارج loop().</span>
+<span class="fix" lang="id">Pakai dua ambang (30 hidup, 28 mati) dan simpan <code>alarm</code> di luar loop().</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The screen shows "Light: 50 %%" or other leftovers.</span>
+<span class="q" lang="ar">تعرض الشاشة "Light: 50 %%" أو بقايا أخرى.</span>
+<span class="q" lang="id">Layar menampilkan "Light: 50 %%" atau sisa lain.</span><span class="fix" lang="en">Clear the screen before you write, or print spaces after the text.</span>
+<span class="fix" lang="ar">امسح الشاشة قبل أن تكتب، أو اطبع مسافات بعد النص.</span>
+<span class="fix" lang="id">Hapus layar sebelum menulis, atau cetak spasi setelah teks.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The max is always 100 and the min always −100.</span>
+<span class="q" lang="ar">الحد الأعلى دائماً 100 والأدنى دائماً −100.</span>
+<span class="q" lang="id">Maks selalu 100 dan min selalu −100.</span><span class="fix" lang="en">You swapped the start values: maxT starts at −100, minT at 100.</span>
+<span class="fix" lang="ar">بدّلت قيمتي البداية: maxT تبدأ من −100، وminT من 100.</span>
+<span class="fix" lang="id">Kamu menukar nilai awal: maxT mulai dari −100, minT dari 100.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. <code>map(512, 0, 1023, 0, 100)</code> gives …?</summary>
+<summary lang="ar">1. <code>map(512, 0, 1023, 0, 100)</code> تعطي …؟</summary>
+<summary lang="id">1. <code>map(512, 0, 1023, 0, 100)</code> memberi …?</summary><div class="answer">50.</div></details>
+<details><summary lang="en">2. The light is 20 %. What does <code>map(20, 0, 100, 255, 0)</code> give?</summary>
+<summary lang="ar">2. الضوء 20 %. ماذا تعطي <code>map(20, 0, 100, 255, 0)</code>؟</summary>
+<summary lang="id">2. Cahaya 20 %. Apa hasil <code>map(20, 0, 100, 255, 0)</code>?</summary><div class="answer" lang="en">204: a fairly bright LED, because the room is fairly dark.</div>
+<div class="answer" lang="ar">204: LED ساطع إلى حد ما، لأن الغرفة مظلمة إلى حد ما.</div>
+<div class="answer" lang="id">204: LED cukup terang, karena ruangannya cukup gelap.</div></details>
+<details><summary lang="en">3. The alarm is on and the temperature drops to 29 °C. Is the alarm on or off?</summary>
+<summary lang="ar">3. الإنذار يعمل وهبطت الحرارة إلى 29 °م. هل الإنذار يعمل أم متوقف؟</summary>
+<summary lang="id">3. Alarm hidup dan suhu turun ke 29 °C. Apakah alarm hidup atau mati?</summary><div class="answer" lang="en">Still on. It only goes off below 28 °C.</div>
+<div class="answer" lang="ar">ما زال يعمل. لا يتوقف إلا دون 28 °م.</div>
+<div class="answer" lang="id">Masih hidup. Baru mati di bawah 28 °C.</div></details>
+<details><summary lang="en">4. Why must <code>alarm</code> be declared above setup(), not inside loop()?</summary>
+<summary lang="ar">4. لماذا يجب تعريف <code>alarm</code> فوق setup() وليس داخل loop()؟</summary>
+<summary lang="id">4. Mengapa <code>alarm</code> harus dideklarasikan di atas setup(), bukan di dalam loop()?</summary><div class="answer" lang="en">A variable inside loop() starts fresh every round, so it would forget that the alarm was on.</div>
+<div class="answer" lang="ar">المتغير داخل loop() يبدأ من جديد في كل دورة، فينسى أن الإنذار كان يعمل.</div>
+<div class="answer" lang="id">Variabel di dalam loop() mulai baru setiap putaran, jadi ia lupa bahwa alarm tadi hidup.</div></details>
+<details><summary lang="en">5. Why does <code>maxT</code> start at −100?</summary>
+<summary lang="ar">5. لماذا تبدأ <code>maxT</code> من −100؟</summary>
+<summary lang="id">5. Mengapa <code>maxT</code> dimulai dari −100?</summary><div class="answer" lang="en">So the first real reading is bigger and becomes the first record.</div>
+<div class="answer" lang="ar">ليكون أول قراءة حقيقية أكبر منها فتصبح أول رقم قياسي.</div>
+<div class="answer" lang="id">Supaya pembacaan nyata pertama lebih besar dan menjadi rekor pertama.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>(analogRead(A0) * 5.0 / 1023 - 0.5) * 100</code></td><td lang="en">TMP36 to °C</td>
+<td lang="ar">TMP36 إلى °م</td>
+<td lang="id">TMP36 ke °C</td></tr>
+<tr><td><code>map(analogRead(A1), 0, 1023, 0, 100)</code></td><td lang="en">Light in %</td>
+<td lang="ar">الضوء بالنسبة المئوية</td>
+<td lang="id">Cahaya dalam %</td></tr>
+<tr><td><code>analogWrite(9, map(light, 0, 100, 255, 0))</code></td><td lang="en">Night light</td>
+<td lang="ar">ضوء ليلي</td>
+<td lang="id">Lampu malam</td></tr>
+<tr><td><code>if (t &gt;= 30) alarm = true; if (t &lt; 28) alarm = false;</code></td><td lang="en">Alarm with two thresholds</td>
+<td lang="ar">إنذار بعتبتين</td>
+<td lang="id">Alarm dengan dua ambang</td></tr>
+<tr><td><code>if (t &gt; maxT) maxT = t;</code></td><td lang="en">Keep the record</td>
+<td lang="ar">احتفظ بالرقم القياسي</td>
+<td lang="id">Simpan rekor</td></tr>
+<tr><td><code>lcd.print(tempC, 1)</code></td><td lang="en">One decimal on the screen</td>
+<td lang="ar">خانة عشرية واحدة على الشاشة</td>
+<td lang="id">Satu desimal di layar</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="6-1-reaction-game.html" lang="en"><small>← Previous lesson</small>6.1 Reaction game</a>
+<a href="6-1-reaction-game.html" lang="ar"><small>→ الدرس السابق</small>6.1 لعبة رد الفعل</a>
+<a href="6-1-reaction-game.html" lang="id"><small>← Pelajaran sebelumnya</small>6.1 Permainan refleks</a>
+<a class="next" href="6-3-keypad-safe.html" lang="en"><small>Next lesson →</small>6.3 Keypad safe</a>
+<a class="next" href="6-3-keypad-safe.html" lang="ar"><small>الدرس التالي ←</small>6.3 خزنة بلوحة مفاتيح</a>
+<a class="next" href="6-3-keypad-safe.html" lang="id"><small>Pelajaran berikutnya →</small>6.3 Brankas keypad</a>
+</nav>
+<footer lang="en">Arduino · Part 6 · Lesson 6.2</footer>
+<footer lang="ar">Arduino · الجزء 6 · الدرس 6.2</footer>
+<footer lang="id">Arduino · Bagian 6 · Pelajaran 6.2</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -327,8 +548,8 @@ if (tempC &lt; minT) {
       { from: "A1", to: "5j", color: "#00878F", lane: 0 }, { from: "A0", to: "15j", color: "#7A4BC2", lane: 1 },
       { from: "GND2", to: "B-17", color: "#1B2A41", lane: 2 }, { from: "5V", to: "B+19", color: "#C62F2F", lane: 3 } ] });
   Circuit.pinmap(document.getElementById("pins62"), { y: 80, pins: [
-    { pin: "SCL", text: "LCD SCL", color: "#1E8C5A" }, { pin: "SDA", text: "LCD SDA", color: "#2563C9" }, { pin: "D9", text: "night light (220 Ω)", color: "#D4A400" }, { pin: "D8", text: "buzzer +", color: "#D9621E" },
-    { pin: "5V", text: "+ rails", color: "#C62F2F" }, { pin: "GND2", text: "− rails", color: "#1B2A41" }, { pin: "A0", text: "TMP36 middle", color: "#7A4BC2" }, { pin: "A1", text: "LDR + 10 kΩ", color: "#00878F" } ] });
+    { pin: "SCL", text: "LCD SCL", color: "#1E8C5A" }, { pin: "SDA", text: "LCD SDA", color: "#2563C9" }, { pin: "D9", text: I18N.t({"en":"night light (220 Ω)","ar":"ضوء ليلي (220 Ω)","id":"lampu malam (220 Ω)"}), color: "#D4A400" }, { pin: "D8", text: I18N.t({"en":"buzzer +","ar":"الجرس +","id":"buzzer +"}), color: "#D9621E" },
+    { pin: "5V", text: I18N.t({"en":"+ rails","ar":"سكك +","id":"rel +"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rails","ar":"سكك −","id":"rel −"}), color: "#1B2A41" }, { pin: "A0", text: I18N.t({"en":"TMP36 middle","ar":"منتصف TMP36","id":"tengah TMP36"}), color: "#7A4BC2" }, { pin: "A1", text: "LDR + 10 kΩ", color: "#00878F" } ] });
 
   /* room lab */
   var tIn = document.getElementById("tIn"), lIn = document.getElementById("lIn"), alarm = false;
@@ -342,8 +563,8 @@ if (tempC &lt; minT) {
     document.getElementById("nl").style.background = "rgba(244, 208, 63, " + (0.12 + b / 255 * 0.88) + ")";
     document.getElementById("nl").style.boxShadow = b > 20 ? "0 0 " + Math.round(b / 10) + "px #F4D03F" : "none";
     document.getElementById("rLcd").textContent = pad("Temp: " + t.toFixed(1) + " C") + "\n" + pad(alarm ? "ALARM!" : "Light: " + l + " %");
-    var bz = document.getElementById("bz"); bz.textContent = alarm ? "buzzer: BEEP!" : "buzzer: quiet"; bz.classList.toggle("on", alarm);
-    document.getElementById("rTxt").innerHTML = "brightness = map(" + l + ", 0, 100, 255, 0) = <b>" + b + "</b>. Alarm: <b>" + (alarm ? "on" : "off") + "</b>" + (t >= 28 && t < 30 ? " (between 28 and 30 °C it stays as it was)" : "") + ".";
+    var bz = document.getElementById("bz"); bz.textContent = alarm ? I18N.t({"en":"buzzer: BEEP!","ar":"الجرس: بيييب!","id":"buzzer: BIP!"}) : I18N.t({"en":"buzzer: quiet","ar":"الجرس: صامت","id":"buzzer: diam"}); bz.classList.toggle("on", alarm);
+    document.getElementById("rTxt").innerHTML = I18N.f({en:"brightness = map({l}, 0, 100, 255, 0) = <b>{b}</b>. Alarm: <b>{a}</b>{x}.",ar:"السطوع = map({l}, 0, 100, 255, 0) = <b>{b}</b>. الإنذار: <b>{a}</b>{x}.",id:"kecerahan = map({l}, 0, 100, 255, 0) = <b>{b}</b>. Alarm: <b>{a}</b>{x}."},{l:l,b:b,a:(alarm ? I18N.t({en:"on",ar:"يعمل",id:"hidup"}) : I18N.t({en:"off",ar:"متوقف",id:"mati"})),x:(t >= 28 && t < 30 ? I18N.t({"en":" (between 28 and 30 °C it stays as it was)","ar":" (بين 28 و30 °م يبقى كما كان)","id":" (di antara 28 dan 30 °C tetap seperti sebelumnya)"}) : "")});
   }
   tIn.addEventListener("input", upd); lIn.addEventListener("input", upd); upd();
 })();
@@ -354,8 +575,8 @@ if (tempC &lt; minT) {
 (function () {
   "use strict";
   var TMP = { type: "sensor", pin: 14, kind: "temp", label: "temperature", start: 24 };
-  var LDR = { type: "sensor", pin: 15, kind: "pot", label: "light reading (A1)", start: 600 };
-  var NL = { type: "led", pin: 9, color: "#F4D03F", label: "night light" };
+  var LDR = { type: "sensor", pin: 15, kind: "pot", label: I18N.t({"en":"light reading (A1)","ar":"قراءة الضوء (A1)","id":"pembacaan cahaya (A1)"}), start: 600 };
+  var NL = { type: "led", pin: 9, color: "#F4D03F", label: I18N.t({"en":"night light","ar":"ضوء ليلي","id":"lampu malam"}) };
   var BZ = { type: "buzzer", pin: 8, label: "buzzer" };
   var LCD = { type: "lcd" };
   var HEAD = "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\n";
@@ -369,92 +590,89 @@ if (tempC &lt; minT) {
 
   TaskKit.mount(document.getElementById("turn-show"), {
     id: "arduino-6-2-turn-show", kind: "turn",
-    title: "Short labels",
-    html: "<p>Show both readings on the <b>top row</b> with short labels, like <code>T:22.8C L:50%</code>, and <code>Room monitor</code> on the bottom row. Update every 500 ms. No leftovers when the numbers get shorter.</p>",
+    title: I18N.t({"en":"Short labels","ar":"تسميات قصيرة","id":"Label singkat"}),
+    html: I18N.t({"en":"<p>Show both readings on the <b>top row</b> with short labels, like <code>T:22.8C L:50%</code>, and <code>Room monitor</code> on the bottom row. Update every 500 ms. No leftovers when the numbers get shorter.</p>","ar":"<p>اعرض القراءتين في <b>الصف العلوي</b> بتسميات قصيرة مثل <code>T:22.8C L:50%</code>، واعرض <code>Room monitor</code> في الصف السفلي. حدّث كل 500 م ث. بلا بقايا عندما تقصر الأرقام.</p>","id":"<p>Tampilkan kedua pembacaan di <b>baris atas</b> dengan label singkat seperti <code>T:22.8C L:50%</code>, dan <code>Room monitor</code> di baris bawah. Perbarui setiap 500 md. Tanpa sisa saat angkanya jadi lebih pendek.</p>"}),
     parts: [TMP, LDR, LCD],
-    example: "T:22.8C L:50%\nRoom monitor\n\nT:35.0C L:100%\nRoom monitor\n\nT:19.9C L:4%\nRoom monitor", exampleTitle: "The checker changes the room twice. Your screen shows:",
-    exampleNote: "No spaces inside: \"T:\" + temperature + \"C L:\" + light + \"%\".",
+    example: "T:22.8C L:50%\nRoom monitor\n\nT:35.0C L:100%\nRoom monitor\n\nT:19.9C L:4%\nRoom monitor", exampleTitle: I18N.t({"en":"The checker changes the room twice. Your screen shows:","ar":"يغيّر المدقّق الغرفة مرتين. شاشتك تعرض:","id":"Pemeriksa mengubah ruangan dua kali. Layarmu menampilkan:"}),
+    exampleNote: I18N.t({"en":"No spaces inside: \"T:\" + temperature + \"C L:\" + light + \"%\".","ar":"لا مسافات داخلها: \"T:\" + الحرارة + \"C L:\" + الضوء + \"%\".","id":"Tanpa spasi di dalamnya: \"T:\" + suhu + \"C L:\" + cahaya + \"%\"."}),
     starter: HEAD + "void setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n" + READ + "\n  delay(500);\n}\n",
     run: { loops: 1, analog: { A0: [[0, 149], [1000, 174], [2000, 143]], A1: [[0, 512], [1000, 1023], [2000, 51]] }, untilMs: 2600 },
     hints: ["lcd.clear(); lcd.print(\"T:\"); lcd.print(tempC, 1); lcd.print(\"C L:\");", "lcd.print(light); lcd.print(\"%\"); lcd.setCursor(0, 1); lcd.print(\"Room monitor\");"],
     checks: [
-      { label: "Start: <code>T:22.8C L:50%</code> / <code>Room monitor</code>", test: function (r) { return is(r, 800, "T:22.8C L:50%", "Room monitor") || "At 0.8 s the screen shows " + show(scr(r, 800)) + "."; } },
-      { label: "Hot and bright: <code>T:35.0C L:100%</code>", test: function (r) { return is(r, 1800, "T:35.0C L:100%", null) || "At 1.8 s the screen shows " + show(scr(r, 1800)) + "."; } },
-      { label: "Cool and dark: <code>T:19.9C L:4%</code>, no leftovers", test: function (r) { return is(r, 2500, "T:19.9C L:4%", "Room monitor") || "At 2.5 s the screen shows " + show(scr(r, 2500)) + ". Clear the screen first."; } }
+      { label: I18N.t({"en":"Start: <code>T:22.8C L:50%</code> / <code>Room monitor</code>","ar":"البداية: <code>T:22.8C L:50%</code> / <code>Room monitor</code>","id":"Awal: <code>T:22.8C L:50%</code> / <code>Room monitor</code>"}), test: function (r) { return is(r, 800, "T:22.8C L:50%", "Room monitor") || I18N.f({en:"At 0.8 s the screen shows {s}.",ar:"عند 0.8 ث تعرض الشاشة {s}.",id:"Pada 0,8 d layar menampilkan {s}."},{s:show(scr(r, 800))}); } },
+      { label: I18N.t({"en":"Hot and bright: <code>T:35.0C L:100%</code>","ar":"حار ومضيء: <code>T:35.0C L:100%</code>","id":"Panas dan terang: <code>T:35.0C L:100%</code>"}), test: function (r) { return is(r, 1800, "T:35.0C L:100%", null) || I18N.f({en:"At 1.8 s the screen shows {s}.",ar:"عند 1.8 ث تعرض الشاشة {s}.",id:"Pada 1,8 d layar menampilkan {s}."},{s:show(scr(r, 1800))}); } },
+      { label: I18N.t({"en":"Cool and dark: <code>T:19.9C L:4%</code>, no leftovers","ar":"بارد ومظلم: <code>T:19.9C L:4%</code>، بلا بقايا","id":"Sejuk dan gelap: <code>T:19.9C L:4%</code>, tanpa sisa"}), test: function (r) { return is(r, 2500, "T:19.9C L:4%", "Room monitor") || I18N.f({en:"At 2.5 s the screen shows {s}. Clear the screen first.",ar:"عند 2.5 ث تعرض الشاشة {s}. امسح الشاشة أولاً.",id:"Pada 2,5 d layar menampilkan {s}. Hapus layar dulu."},{s:show(scr(r, 2500))}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-night"), {
     id: "arduino-6-2-turn-night", kind: "turn",
-    title: "Only when it is dark",
-    html: "<p>A night light should stay <b>off</b> in daylight. When the light is <b>30 % or more</b>, the LED is off. Below 30 %, use <code>map(light, 0, 30, 255, 0)</code>. Update every 100 ms.</p>",
+    title: I18N.t({"en":"Only when it is dark","ar":"فقط عندما يكون مظلماً","id":"Hanya saat gelap"}),
+    html: I18N.t({"en":"<p>A night light should stay <b>off</b> in daylight. When the light is <b>30 % or more</b>, the LED is off. Below 30 %, use <code>map(light, 0, 30, 255, 0)</code>. Update every 100 ms.</p>","ar":"<p>يجب أن يبقى الضوء الليلي <b>مطفأً</b> في النهار. عندما يكون الضوء <b>30 % أو أكثر</b> يكون الـ LED مطفأً. دون 30 % استخدم <code>map(light, 0, 30, 255, 0)</code>. حدّث كل 100 م ث.</p>","id":"<p>Lampu malam harus tetap <b>mati</b> di siang hari. Saat cahaya <b>30 % atau lebih</b>, LED mati. Di bawah 30 %, pakai <code>map(light, 0, 30, 255, 0)</code>. Perbarui setiap 100 md.</p>"}),
     parts: [LDR, NL],
-    example: "light 100 %  →  LED 0 (off)\nlight 30 %   →  LED 0 (off)\nlight 20 %   →  LED 85\nlight 0 %    →  LED 255 (full)", exampleTitle: "The checker darkens the room step by step. Your LED should be:",
+    example: "light 100 %  →  LED 0 (off)\nlight 30 %   →  LED 0 (off)\nlight 20 %   →  LED 85\nlight 0 %    →  LED 255 (full)", exampleTitle: I18N.t({"en":"The checker darkens the room step by step. Your LED should be:","ar":"يعتّم المدقّق الغرفة خطوة خطوة. يجب أن يكون الـ LED:","id":"Pemeriksa menggelapkan ruangan langkah demi langkah. LED-mu harus:"}),
     starter: "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int light = map(analogRead(A1), 0, 1023, 0, 100);\n\n  delay(100);\n}\n",
     run: { loops: 1, analog: { A1: [[0, 1023], [500, 307], [1000, 205], [1500, 0]] }, untilMs: 1900 },
     hints: ["if (light >= 30) { analogWrite(9, 0); }", "else { analogWrite(9, map(light, 0, 30, 255, 0)); }"],
     checks: [
-      { label: "Daylight (100 %, 30 %): LED off", test: function (r) { return r.levelAt(9, 400) === 0 && r.levelAt(9, 900) === 0 || "The LED is at " + r.levelAt(9, 400) + " (100 %) and " + r.levelAt(9, 900) + " (30 %). Both should be 0."; } },
-      { label: "Dusk (20 %): LED at 85", test: function (r) { var v = r.levelAt(9, 1400); return Math.abs(v - 85) <= 1 || "At 20 % light the LED is at " + v + " (should be 85: map(20, 0, 30, 255, 0))."; } },
-      { label: "Dark (0 %): LED full (255)", test: function (r) { return r.levelAt(9, 1850) === 255 || "In the dark the LED is at " + r.levelAt(9, 1850) + "."; } }
+      { label: I18N.t({"en":"Daylight (100 %, 30 %): LED off","ar":"نهار (100 %، 30 %): الـ LED مطفأ","id":"Siang (100 %, 30 %): LED mati"}), test: function (r) { return r.levelAt(9, 400) === 0 && r.levelAt(9, 900) === 0 || I18N.f({en:"The LED is at {a} (100 %) and {b} (30 %). Both should be 0.",ar:"الـ LED عند {a} (100 %) و{b} (30 %). يجب أن يكون كلاهما 0.",id:"LED ada di {a} (100 %) dan {b} (30 %). Keduanya harus 0."},{a:r.levelAt(9, 400),b:r.levelAt(9, 900)}); } },
+      { label: I18N.t({"en":"Dusk (20 %): LED at 85","ar":"غسق (20 %): الـ LED عند 85","id":"Senja (20 %): LED di 85"}), test: function (r) { var v = r.levelAt(9, 1400); return Math.abs(v - 85) <= 1 || I18N.f({en:"At 20 % light the LED is at {v} (should be 85: map(20, 0, 30, 255, 0)).",ar:"عند ضوء 20 % يكون الـ LED عند {v} (المفروض 85: map(20, 0, 30, 255, 0)).",id:"Pada cahaya 20 % LED ada di {v} (seharusnya 85: map(20, 0, 30, 255, 0))."},{v:v}); } },
+      { label: I18N.t({"en":"Dark (0 %): LED full (255)","ar":"ظلام (0 %): الـ LED كامل (255)","id":"Gelap (0 %): LED penuh (255)"}), test: function (r) { return r.levelAt(9, 1850) === 255 || I18N.f({en:"In the dark the LED is at {v}.",ar:"في الظلام يكون الـ LED عند {v}.",id:"Dalam gelap LED ada di {v}."},{v:r.levelAt(9, 1850)}); } }
     ]
   });
 
   var AT = [[0, 156], [2500, 166], [4500, 162], [6500, 157]];   // about 26.2, 31.1, 29.2, 26.7 °C
   TaskKit.mount(document.getElementById("turn-alarm"), {
     id: "arduino-6-2-turn-alarm", kind: "turn",
-    title: "Alarm report",
-    html: "<p>Once per second: decide the alarm with two thresholds (on at <b>30 °C</b>, off below <b>28 °C</b>). If it is on, beep (2000 Hz, 200 ms) and print <code>ALARM</code>, otherwise print <code>OK</code>.</p>",
+    title: I18N.t({"en":"Alarm report","ar":"تقرير الإنذار","id":"Laporan alarm"}),
+    html: I18N.t({"en":"<p>Once per second: decide the alarm with two thresholds (on at <b>30 °C</b>, off below <b>28 °C</b>). If it is on, beep (2000 Hz, 200 ms) and print <code>ALARM</code>, otherwise print <code>OK</code>.</p>","ar":"<p>مرة كل ثانية: قرّر الإنذار بعتبتين (تشغيل عند <b>30 °م</b>، إيقاف دون <b>28 °م</b>). إذا كان يعمل فصفّر (2000 هرتز، 200 م ث) واطبع <code>ALARM</code>، وإلا اطبع <code>OK</code>.</p>","id":"<p>Sekali per detik: tentukan alarm dengan dua ambang (hidup pada <b>30 °C</b>, mati di bawah <b>28 °C</b>). Jika hidup, bunyikan bip (2000 Hz, 200 md) dan cetak <code>ALARM</code>, jika tidak cetak <code>OK</code>.</p>"}),
     parts: [TMP, BZ],
-    example: "OK\nOK\nOK\nALARM\nALARM\nALARM\nALARM\nOK", exampleTitle: "The checker goes 26 °C → 31 °C → 29 °C → 27 °C. Your output:",
-    exampleNote: "At 29 °C the alarm stays on: it was on before, and 29 is not below 28.",
+    example: "OK\nOK\nOK\nALARM\nALARM\nALARM\nALARM\nOK", exampleTitle: I18N.t({"en":"The checker goes 26 °C → 31 °C → 29 °C → 27 °C. Your output:","ar":"يمرّ المدقّق بـ 26 °م ← 31 °م ← 29 °م ← 27 °م. مخرجاتك:","id":"Pemeriksa bergerak 26 °C → 31 °C → 29 °C → 27 °C. Keluaranmu:"}),
+    exampleNote: I18N.t({"en":"At 29 °C the alarm stays on: it was on before, and 29 is not below 28.","ar":"عند 29 °م يبقى الإنذار يعمل: كان يعمل من قبل، و29 ليست دون 28.","id":"Pada 29 °C alarm tetap hidup: tadi sudah hidup, dan 29 tidak di bawah 28."}),
     starter: "bool alarm = false;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;\n\n  delay(1000);\n}\n",
     run: { loops: 1, analog: { A0: AT }, untilMs: 7500 },
     hints: ["if (tempC >= 30) { alarm = true; } if (tempC < 28) { alarm = false; }", "if (alarm) { tone(8, 2000, 200); Serial.println(\"ALARM\"); } else { Serial.println(\"OK\"); }"],
     checks: [
-      { label: "26 °C: <code>OK</code>, 31 °C: <code>ALARM</code>", test: function (r) { var l = L(r); return l.slice(0, 5).join(",") === "OK,OK,OK,ALARM,ALARM" || "The first 5 lines are: " + (l.slice(0, 5).join(", ") || "nothing") + "."; } },
-      { label: "29 °C: still <code>ALARM</code> (two thresholds)", test: function (r) { var l = L(r); return l[5] === "ALARM" && l[6] === "ALARM" || "At 29 °C you printed " + (l[5] || "nothing") + " and " + (l[6] || "nothing") + ". Only switch off below 28 °C."; } },
-      { label: "27 °C: back to <code>OK</code>", test: function (r) { var l = L(r); return l[7] === "OK" && l.length === 8 || "Line 8 is " + (l[7] || "nothing") + " (" + l.length + " lines, should be 8)."; } },
-      { label: "Beeps only while the alarm is on", test: function (r) { var n = beeps(r, 0, 9000), off = beeps(r, 0, 2500) + beeps(r, 6600, 9000); return n === 4 && off === 0 || "Found " + n + " beeps at 2000 Hz (should be 4), " + off + " of them while it was OK."; } }
+      { label: I18N.t({"en":"26 °C: <code>OK</code>, 31 °C: <code>ALARM</code>","ar":"26 °م: <code>OK</code>، 31 °م: <code>ALARM</code>","id":"26 °C: <code>OK</code>, 31 °C: <code>ALARM</code>"}), test: function (r) { var l = L(r); return l.slice(0, 5).join(",") === "OK,OK,OK,ALARM,ALARM" || I18N.f({en:"The first 5 lines are: {l}.",ar:"الأسطر الخمسة الأولى هي: {l}.",id:"5 baris pertama adalah: {l}."},{l:(l.slice(0, 5).join(", ") || I18N.t({en:"nothing",ar:"لا شيء",id:"tidak ada"}))}); } },
+      { label: I18N.t({"en":"29 °C: still <code>ALARM</code> (two thresholds)","ar":"29 °م: ما زال <code>ALARM</code> (عتبتان)","id":"29 °C: masih <code>ALARM</code> (dua ambang)"}), test: function (r) { var l = L(r); return l[5] === "ALARM" && l[6] === "ALARM" || I18N.f({en:"At 29 °C you printed {a} and {b}. Only switch off below 28 °C.",ar:"عند 29 °م طبعت {a} و{b}. لا توقف الإنذار إلا دون 28 °م.",id:"Pada 29 °C kamu mencetak {a} dan {b}. Matikan hanya di bawah 28 °C."},{a:(l[5] || I18N.t({en:"nothing",ar:"لا شيء",id:"tidak ada"})),b:(l[6] || I18N.t({en:"nothing",ar:"لا شيء",id:"tidak ada"}))}); } },
+      { label: I18N.t({"en":"27 °C: back to <code>OK</code>","ar":"27 °م: عودة إلى <code>OK</code>","id":"27 °C: kembali ke <code>OK</code>"}), test: function (r) { var l = L(r); return l[7] === "OK" && l.length === 8 || I18N.f({en:"Line 8 is {a} ({n} lines, should be 8).",ar:"السطر 8 هو {a} ({n} أسطر، المفروض 8).",id:"Baris 8 adalah {a} ({n} baris, seharusnya 8)."},{a:(l[7] || I18N.t({en:"nothing",ar:"لا شيء",id:"tidak ada"})),n:l.length}); } },
+      { label: I18N.t({"en":"Beeps only while the alarm is on","ar":"يصفّر فقط أثناء عمل الإنذار","id":"Berbunyi hanya saat alarm hidup"}), test: function (r) { var n = beeps(r, 0, 9000), off = beeps(r, 0, 2500) + beeps(r, 6600, 9000); return n === 4 && off === 0 || I18N.f({en:"Found {n} beeps at 2000 Hz (should be 4), {o} of them while it was OK.",ar:"وجدت {n} صفيراً بتردد 2000 هرتز (المفروض 4)، منها {o} أثناء كون الحالة OK.",id:"Ditemukan {n} bip 2000 Hz (seharusnya 4), {o} di antaranya saat statusnya OK."},{n:n,o:off}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-record"), {
     id: "arduino-6-2-turn-record", kind: "turn",
-    title: "Today's records",
-    html: "<p>Every 500 ms, update the records and print them with one decimal: <code>Max: 31.1 C Min: 19.9 C</code>.</p>",
+    title: I18N.t({"en":"Today's records","ar":"أرقام اليوم القياسية","id":"Rekor hari ini"}),
+    html: I18N.t({"en":"<p>Every 500 ms, update the records and print them with one decimal: <code>Max: 31.1 C Min: 19.9 C</code>.</p>","ar":"<p>كل 500 م ث حدّث الأرقام القياسية واطبعها بخانة عشرية واحدة: <code>Max: 31.1 C Min: 19.9 C</code>.</p>","id":"<p>Setiap 500 md, perbarui rekor dan cetak dengan satu desimal: <code>Max: 31.1 C Min: 19.9 C</code>.</p>"}),
     parts: [TMP],
-    example: "Max: 22.8 C Min: 22.8 C\nMax: 22.8 C Min: 22.8 C\nMax: 31.1 C Min: 22.8 C\nMax: 31.1 C Min: 22.8 C\nMax: 31.1 C Min: 19.9 C\n...\nMax: 31.1 C Min: 19.9 C", exampleTitle: "The checker goes 22.8 → 31.1 → 19.9 → 24.3 °C. Your output:",
+    example: "Max: 22.8 C Min: 22.8 C\nMax: 22.8 C Min: 22.8 C\nMax: 31.1 C Min: 22.8 C\nMax: 31.1 C Min: 22.8 C\nMax: 31.1 C Min: 19.9 C\n...\nMax: 31.1 C Min: 19.9 C", exampleTitle: I18N.t({"en":"The checker goes 22.8 → 31.1 → 19.9 → 24.3 °C. Your output:","ar":"يمرّ المدقّق بـ 22.8 ← 31.1 ← 19.9 ← 24.3 °م. مخرجاتك:","id":"Pemeriksa bergerak 22,8 → 31,1 → 19,9 → 24,3 °C. Keluaranmu:"}),
     starter: "float maxT = -100;\nfloat minT = 100;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float tempC = (analogRead(A0) * 5.0 / 1023 - 0.5) * 100;\n\n  delay(500);\n}\n",
     run: { loops: 1, analog: { A0: [[0, 149], [800, 166], [1800, 143], [2800, 152]] }, untilMs: 3800 },
     hints: ["if (tempC > maxT) { maxT = tempC; } if (tempC < minT) { minT = tempC; }", "Serial.print(\"Max: \"); Serial.print(maxT, 1); Serial.print(\" C Min: \"); Serial.print(minT, 1); Serial.println(\" C\");"],
     checks: [
-      { label: "First line: both records are the first reading", test: function (r) { return /^Max:\s*22\.8\s*C[\s,]+Min:\s*22\.8\s*C$/.test(L(r)[0] || "") || "Line 1 is \"" + (L(r)[0] || "") + "\" (should be Max: 22.8 C Min: 22.8 C)."; } },
-      { label: "The max goes up to 31.1 and stays", test: function (r) { var l = L(r), last = l[l.length - 1] || ""; return /^Max:\s*31\.1\s*C/.test(last) || "The last line is \"" + last + "\"."; } },
-      { label: "The min goes down to 19.9 and stays", test: function (r) { var l = L(r), last = l[l.length - 1] || ""; return /Min:\s*19\.9\s*C$/.test(last) && l.length >= 7 || "The last line is \"" + last + "\" (" + l.length + " lines)."; } }
+      { label: I18N.t({"en":"First line: both records are the first reading","ar":"السطر الأول: الرقمان القياسيان هما القراءة الأولى","id":"Baris pertama: kedua rekor adalah pembacaan pertama"}), test: function (r) { return /^Max:\s*22\.8\s*C[\s,]+Min:\s*22\.8\s*C$/.test(L(r)[0] || "") || I18N.f({en:"Line 1 is \"{a}\" (should be Max: 22.8 C Min: 22.8 C).",ar:"السطر 1 هو \"{a}\" (المفروض Max: 22.8 C Min: 22.8 C).",id:"Baris 1 adalah \"{a}\" (seharusnya Max: 22.8 C Min: 22.8 C)."},{a:(L(r)[0] || "")}); } },
+      { label: I18N.t({"en":"The max goes up to 31.1 and stays","ar":"الحد الأعلى يرتفع إلى 31.1 ويبقى","id":"Maks naik ke 31,1 dan tetap"}), test: function (r) { var l = L(r), last = l[l.length - 1] || ""; return /^Max:\s*31\.1\s*C/.test(last) || I18N.f({en:"The last line is \"{a}\".",ar:"السطر الأخير هو \"{a}\".",id:"Baris terakhir adalah \"{a}\"."},{a:last}); } },
+      { label: I18N.t({"en":"The min goes down to 19.9 and stays","ar":"الحد الأدنى ينزل إلى 19.9 ويبقى","id":"Min turun ke 19,9 dan tetap"}), test: function (r) { var l = L(r), last = l[l.length - 1] || ""; return /Min:\s*19\.9\s*C$/.test(last) && l.length >= 7 || I18N.f({en:"The last line is \"{a}\" ({n} lines).",ar:"السطر الأخير هو \"{a}\" ({n} أسطر).",id:"Baris terakhir adalah \"{a}\" ({n} baris)."},{a:last,n:l.length}); } }
     ]
   });
 
   var TA0 = [[0, 156], [2000, 166], [4000, 162], [6000, 157]], TA1 = [[0, 1023], [3000, 205], [5000, 512]];
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-6-2-test", kind: "project",
-    title: "Room monitor",
-    html: "<p>Every <b>500 ms</b>:</p><ul><li>Top row: <code>Temp: 26.2 C</code>.</li>" +
-      "<li>Bottom row: <code>Light: 57 %</code>, or <code>ALARM!</code> while the alarm is on.</li>" +
-      "<li>Night light: <code>analogWrite(9, map(light, 0, 100, 255, 0))</code>.</li>" +
-      "<li>Alarm: on at 30 °C, off below 28 °C. While on, beep (2000 Hz, 200 ms).</li></ul>",
+    title: I18N.t({"en":"Room monitor","ar":"مراقب الغرفة","id":"Monitor ruangan"}),
+    html: I18N.t({"en":"<p>Every <b>500 ms</b>:</p><ul><li>Top row: <code>Temp: 26.2 C</code>.</li><li>Bottom row: <code>Light: 57 %</code>, or <code>ALARM!</code> while the alarm is on.</li><li>Night light: <code>analogWrite(9, map(light, 0, 100, 255, 0))</code>.</li><li>Alarm: on at 30 °C, off below 28 °C. While on, beep (2000 Hz, 200 ms).</li></ul>","ar":"<p>كل <b>500 م ث</b>:</p><ul><li>الصف العلوي: <code>Temp: 26.2 C</code>.</li><li>الصف السفلي: <code>Light: 57 %</code>، أو <code>ALARM!</code> أثناء عمل الإنذار.</li><li>الضوء الليلي: <code>analogWrite(9, map(light, 0, 100, 255, 0))</code>.</li><li>الإنذار: تشغيل عند 30 °م، إيقاف دون 28 °م. أثناء العمل صفّر (2000 هرتز، 200 م ث).</li></ul>","id":"<p>Setiap <b>500 md</b>:</p><ul><li>Baris atas: <code>Temp: 26.2 C</code>.</li><li>Baris bawah: <code>Light: 57 %</code>, atau <code>ALARM!</code> saat alarm hidup.</li><li>Lampu malam: <code>analogWrite(9, map(light, 0, 100, 255, 0))</code>.</li><li>Alarm: hidup pada 30 °C, mati di bawah 28 °C. Saat hidup, bunyikan bip (2000 Hz, 200 md).</li></ul>"}),
     parts: [TMP, LDR, NL, BZ, LCD],
-    example: "Temp: 26.2 C\nLight: 100 %\n\nTemp: 31.1 C\nALARM!\n\nTemp: 26.7 C\nLight: 50 %", exampleTitle: "The checker makes the room hot, dark, then normal. Your screen shows (among others):",
-    exampleNote: "While the screen says ALARM! the night light still works.",
+    example: "Temp: 26.2 C\nLight: 100 %\n\nTemp: 31.1 C\nALARM!\n\nTemp: 26.7 C\nLight: 50 %", exampleTitle: I18N.t({"en":"The checker makes the room hot, dark, then normal. Your screen shows (among others):","ar":"يجعل المدقّق الغرفة حارة، ثم مظلمة، ثم عادية. شاشتك تعرض (من بين ما تعرض):","id":"Pemeriksa membuat ruangan panas, gelap, lalu normal. Layarmu menampilkan (antara lain):"}),
+    exampleNote: I18N.t({"en":"While the screen says ALARM! the night light still works.","ar":"بينما تقول الشاشة ALARM! يظل الضوء الليلي يعمل.","id":"Selama layar berkata ALARM!, lampu malam tetap bekerja."}),
     starter: "// Room monitor\n" + HEAD + "bool alarm = false;\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n" + READ + "\n  delay(500);\n}\n",
     run: { loops: 1, analog: { A0: TA0, A1: TA1 }, untilMs: 7500 },
     hints: ["analogWrite(9, map(light, 0, 100, 255, 0));", "if (tempC >= 30) alarm = true; if (tempC < 28) alarm = false;", "lcd.clear(); lcd.print(\"Temp: \"); lcd.print(tempC, 1); lcd.print(\" C\"); lcd.setCursor(0, 1);", "if (alarm) { lcd.print(\"ALARM!\"); tone(8, 2000, 200); } else { lcd.print(\"Light: \"); lcd.print(light); lcd.print(\" %\"); }"],
     checks: [
-      { label: "Normal: <code>Temp: 26.2 C</code> / <code>Light: 100 %</code>", test: function (r) { return is(r, 1000, "Temp: 26.2 C", "Light: 100 %") || "At 1 s the screen shows " + show(scr(r, 1000)) + "."; } },
-      { label: "Hot: <code>ALARM!</code> on the bottom row, with beeps", test: function (r) { return is(r, 2700, "Temp: 31.1 C", "ALARM!") && beeps(r, 2000, 4000) >= 3 && beeps(r, 0, 2000) === 0 || "At 2.7 s the screen shows " + show(scr(r, 2700)) + "; " + beeps(r, 2000, 4000) + " beeps while hot, " + beeps(r, 0, 2000) + " before."; } },
-      { label: "29 °C: alarm stays on", test: function (r) { return is(r, 4700, "Temp: 29.2 C", "ALARM!") || "At 4.7 s (29.2 °C) the screen shows " + show(scr(r, 4700)) + ". The alarm only goes off below 28 °C."; } },
-      { label: "Night light follows the light (0, then 204, then 128)", test: function (r) { var a = r.levelAt(9, 2900), b = r.levelAt(9, 4900), c = r.levelAt(9, 7400); return a === 0 && Math.abs(b - 204) <= 1 && Math.abs(c - 128) <= 1 || "The LED is at " + a + " (bright room), " + b + " (dark, 20 %) and " + c + " (50 %)."; } },
-      { label: "Cool again: <code>Temp: 26.7 C</code> / <code>Light: 50 %</code>, quiet", test: function (r) { return is(r, 7300, "Temp: 26.7 C", "Light: 50 %") && beeps(r, 6600, 9000) === 0 || "At 7.3 s the screen shows " + show(scr(r, 7300)) + (beeps(r, 6600, 9000) ? " and it still beeps." : "."); } }
+      { label: I18N.t({"en":"Normal: <code>Temp: 26.2 C</code> / <code>Light: 100 %</code>","ar":"عادي: <code>Temp: 26.2 C</code> / <code>Light: 100 %</code>","id":"Normal: <code>Temp: 26.2 C</code> / <code>Light: 100 %</code>"}), test: function (r) { return is(r, 1000, "Temp: 26.2 C", "Light: 100 %") || I18N.f({en:"At 1 s the screen shows {s}.",ar:"عند 1 ث تعرض الشاشة {s}.",id:"Pada 1 d layar menampilkan {s}."},{s:show(scr(r, 1000))}); } },
+      { label: I18N.t({"en":"Hot: <code>ALARM!</code> on the bottom row, with beeps","ar":"حار: <code>ALARM!</code> في الصف السفلي، مع صفير","id":"Panas: <code>ALARM!</code> di baris bawah, dengan bip"}), test: function (r) { return is(r, 2700, "Temp: 31.1 C", "ALARM!") && beeps(r, 2000, 4000) >= 3 && beeps(r, 0, 2000) === 0 || I18N.f({en:"At 2.7 s the screen shows {s}; {a} beeps while hot, {b} before.",ar:"عند 2.7 ث تعرض الشاشة {s}؛ {a} صفيرات أثناء الحر، و{b} قبلها.",id:"Pada 2,7 d layar menampilkan {s}; {a} bip saat panas, {b} sebelumnya."},{s:show(scr(r, 2700)),a:beeps(r, 2000, 4000),b:beeps(r, 0, 2000)}); } },
+      { label: I18N.t({"en":"29 °C: alarm stays on","ar":"29 °م: الإنذار يبقى يعمل","id":"29 °C: alarm tetap hidup"}), test: function (r) { return is(r, 4700, "Temp: 29.2 C", "ALARM!") || I18N.f({en:"At 4.7 s (29.2 °C) the screen shows {s}. The alarm only goes off below 28 °C.",ar:"عند 4.7 ث (29.2 °م) تعرض الشاشة {s}. لا يتوقف الإنذار إلا دون 28 °م.",id:"Pada 4,7 d (29,2 °C) layar menampilkan {s}. Alarm baru mati di bawah 28 °C."},{s:show(scr(r, 4700))}); } },
+      { label: I18N.t({"en":"Night light follows the light (0, then 204, then 128)","ar":"الضوء الليلي يتبع الضوء (0، ثم 204، ثم 128)","id":"Lampu malam mengikuti cahaya (0, lalu 204, lalu 128)"}), test: function (r) { var a = r.levelAt(9, 2900), b = r.levelAt(9, 4900), c = r.levelAt(9, 7400); return a === 0 && Math.abs(b - 204) <= 1 && Math.abs(c - 128) <= 1 || I18N.f({en:"The LED is at {a} (bright room), {b} (dark, 20 %) and {c} (50 %).",ar:"الـ LED عند {a} (غرفة مضيئة) و{b} (مظلمة، 20 %) و{c} (50 %).",id:"LED ada di {a} (ruangan terang), {b} (gelap, 20 %) dan {c} (50 %)."},{a:a,b:b,c:c}); } },
+      { label: I18N.t({"en":"Cool again: <code>Temp: 26.7 C</code> / <code>Light: 50 %</code>, quiet","ar":"بارد مجدداً: <code>Temp: 26.7 C</code> / <code>Light: 50 %</code>، صامت","id":"Sejuk lagi: <code>Temp: 26.7 C</code> / <code>Light: 50 %</code>, diam"}), test: function (r) { return is(r, 7300, "Temp: 26.7 C", "Light: 50 %") && beeps(r, 6600, 9000) === 0 || I18N.f({en:"At 7.3 s the screen shows {s}{x}",ar:"عند 7.3 ث تعرض الشاشة {s}{x}",id:"Pada 7,3 d layar menampilkan {s}{x}"},{s:show(scr(r, 7300)),x:(beeps(r, 6600, 9000) ? I18N.t({"en":" and it still beeps.","ar":" وما زال يصفّر.","id":" dan masih berbunyi."}) : ".")}); } }
     ]
   });
 })();
