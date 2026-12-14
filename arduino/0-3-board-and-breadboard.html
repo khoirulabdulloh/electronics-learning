@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="اللوحة ولوحة التجارب" data-title-id="Papan dan breadboard" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Board and Breadboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   /* breadboard lab */
   #bb .hole { fill: #3B4656; cursor: pointer; }
@@ -25,312 +26,579 @@
   .bb-out b.yes { color: var(--farad); }
   .bb-out b.no { color: var(--red); }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 0</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 0.3</span>
-      <h1>Meet your board and breadboard</h1>
-      <p>Before you build, get to know your two most important tools: the <mark>Arduino board</mark> (the brain) and the <mark>breadboard</mark> (where you plug in parts without soldering).</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="16" y="40" width="130" height="100" rx="8" fill="#00878F"/>
-        <rect x="8" y="56" width="24" height="22" fill="#B8C2CF"/>
-        <rect x="56" y="44" width="80" height="8" fill="#1B2A41"/>
-        <rect x="70" y="128" width="64" height="8" fill="#1B2A41"/>
-        <rect x="64" y="96" width="60" height="16" fill="#1B2A41"/>
-        <text x="81" y="88" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">UNO</text>
-        <rect x="176" y="30" width="150" height="130" rx="6" fill="#F4F1EA" stroke="#C9C2B3"/>
-        <line x1="182" y1="38" x2="320" y2="38" stroke="#C62F2F" stroke-width="2"/>
-        <line x1="182" y1="152" x2="320" y2="152" stroke="#2563C9" stroke-width="2"/>
-        <rect x="176" y="92" width="150" height="6" fill="#E3DDD0"/>
-        <g fill="#3B4656">
-          <rect x="186" y="50" width="4" height="4"/><rect x="196" y="50" width="4" height="4"/><rect x="206" y="50" width="4" height="4"/><rect x="216" y="50" width="4" height="4"/><rect x="226" y="50" width="4" height="4"/><rect x="236" y="50" width="4" height="4"/><rect x="246" y="50" width="4" height="4"/><rect x="256" y="50" width="4" height="4"/><rect x="266" y="50" width="4" height="4"/><rect x="276" y="50" width="4" height="4"/><rect x="286" y="50" width="4" height="4"/><rect x="296" y="50" width="4" height="4"/><rect x="306" y="50" width="4" height="4"/>
-        </g>
-        <rect x="244" y="56" width="10" height="34" rx="3" fill="#1E8C5A" opacity="0.8"/>
-        <rect x="244" y="102" width="10" height="34" rx="3" fill="#1E8C5A" opacity="0.8"/>
-        <circle cx="290" cy="74" r="7" fill="#E2412E"/>
-        <path d="M134 50 C 160 40, 170 120, 249 70" stroke="#D9621E" stroke-width="3" fill="none"/>
-        <path d="M134 132 C 170 170, 220 180, 290 152" stroke="#1B2A41" stroke-width="3" fill="none"/>
-        <text x="170" y="200" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">Brain + building base</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#board">1. The Arduino board</a></li>
-      <li><a href="#breadboard">2. The breadboard</a></li>
-      <li><a href="#connect">3. Board + breadboard</a></li>
-      <li><a href="#tinkercad">4. In Tinkercad</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <!-- START -->
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Arduino Uno or compatible board</b><span>Kits like Freenove have their own board. It works the same as an Arduino Uno.</span></div>
-      <div><b>A breadboard</b><span>The white board with many small holes.</span></div>
-      <div><b>Jumper wires</b><span>Short wires with pins on the ends.</span></div>
-      <div><b>No kit?</b><span>Use Tinkercad. You find the same parts there (Part 4).</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Microcontroller</strong> – a tiny computer on one chip. It runs your sketch</li>
-      <li><strong>Pin</strong> – a metal connection point where you plug in a wire</li>
-      <li><strong>Digital</strong> – only two states: ON (HIGH) or OFF (LOW)</li>
-      <li><strong>Analog</strong> – many in-between values, like a dimmer</li>
-      <li><strong>5V</strong> – the "plus" supply from the board (5 volts)</li>
-      <li><strong>GND</strong> – ground: the "minus" side. Every circuit needs it</li>
-      <li><strong>Breadboard</strong> – a board for building circuits without solder</li>
-      <li><strong>Jumper wire</strong> – a short wire for connecting holes and pins</li>
-    </ul>
-  </section>
-
-  <!-- PART 1 -->
-  <section class="part" id="board">
-    <span class="part-num">Part 1</span>
-    <h2>The Arduino board</h2>
-    <p class="lead">The board has a <mark>microcontroller</mark> that runs your code, and rows of <mark>pins</mark> where you connect lights, buttons and sensors.</p>
-
-    <div class="lab">
-      <h3>Try it: click a numbered part of the board</h3>
-      <div class="explore">
-        <svg class="diagram" id="uno" viewBox="0 0 680 440" role="group" aria-label="Arduino Uno board with eleven numbered parts">
-          <rect width="680" height="440" fill="#fff"/>
-          <rect x="90" y="20" width="520" height="400" rx="14" fill="#00878F"/>
-          <g fill="#fff"><circle cx="112" cy="40" r="7"/><circle cx="112" cy="400" r="7"/><circle cx="590" cy="40" r="7"/><circle cx="590" cy="400" r="7"/></g>
-          <!-- USB + DC jack -->
-          <rect x="66" y="62" width="88" height="62" rx="4" fill="#B8C2CF" stroke="#8C99AB" stroke-width="2"/>
-          <rect x="80" y="80" width="60" height="26" rx="3" fill="#8C99AB"/>
-          <rect x="70" y="298" width="80" height="62" rx="4" fill="#1B2A41"/>
-          <circle cx="104" cy="329" r="13" fill="#3B4656"/><circle cx="104" cy="329" r="4" fill="#B8C2CF"/>
-          <!-- reset -->
-          <rect x="170" y="34" width="28" height="28" rx="3" fill="#D3DFEC"/>
-          <circle cx="184" cy="48" r="8" fill="#C62F2F"/>
-          <text x="184" y="76" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">RESET</text>
-          <!-- USB chip + crystal -->
-          <rect x="196" y="150" width="44" height="44" rx="3" fill="#1B2A41"/>
-          <text x="218" y="176" font-size="8" fill="#B8C2CF" text-anchor="middle">USB chip</text>
-          <rect x="226" y="222" width="46" height="18" rx="9" fill="#D3DFEC"/>
-          <!-- LEDs -->
-          <rect x="280" y="110" width="16" height="9" rx="2" fill="#FFE45C"/><text x="302" y="119" font-size="10" fill="#fff" font-weight="700">L</text>
-          <rect x="280" y="128" width="16" height="9" rx="2" fill="#FFB547"/><text x="302" y="137" font-size="10" fill="#fff" font-weight="700">TX</text>
-          <rect x="280" y="146" width="16" height="9" rx="2" fill="#FFB547"/><text x="302" y="155" font-size="10" fill="#fff" font-weight="700">RX</text>
-          <rect x="520" y="140" width="16" height="9" rx="2" fill="#5BE37D"/><text x="542" y="149" font-size="10" fill="#fff" font-weight="700">ON</text>
-          <!-- main chip -->
-          <rect x="330" y="250" width="240" height="50" rx="3" fill="#1B2A41"/>
-          <circle cx="342" cy="275" r="5" fill="#3B4656"/>
-          <text x="450" y="280" font-size="13" fill="#B8C2CF" text-anchor="middle">ATmega328P</text>
-          <!-- ICSP -->
-          <g fill="#1B2A41"><rect x="580" y="200" width="22" height="36" rx="2"/></g>
-          <g fill="#D9B54A"><circle cx="586" cy="207" r="2.5"/><circle cx="596" cy="207" r="2.5"/><circle cx="586" cy="218" r="2.5"/><circle cx="596" cy="218" r="2.5"/><circle cx="586" cy="229" r="2.5"/><circle cx="596" cy="229" r="2.5"/></g>
-          <text x="405" y="210" font-size="30" fill="#fff" text-anchor="middle" font-weight="800">UNO</text>
-          <text x="405" y="230" font-size="11" fill="#E0F3F4" text-anchor="middle">or compatible board</text>
-          <text x="410" y="122" font-size="11" fill="#E0F3F4" text-anchor="middle" font-weight="700">DIGITAL (PWM ~)</text>
-          <text x="358" y="336" font-size="11" fill="#E0F3F4" text-anchor="middle" font-weight="700">POWER</text>
-          <text x="492" y="336" font-size="11" fill="#E0F3F4" text-anchor="middle" font-weight="700">ANALOG IN</text>
-          <g id="headers"></g>
-
-          <g class="hs" data-title="1. USB port" data-text="Connect the USB cable here. It does two jobs: it gives the board <b>power</b>, and it carries your <b>code and messages</b> between the computer and the board."><rect class="ring" x="60" y="56" width="100" height="74" rx="8"/></g>
-          <g class="hs" data-title="2. Power jack" data-text="For a battery or adapter (7 to 12 V) when the board is not on USB.|In this course USB power is enough. You do not need this."><rect class="ring" x="64" y="292" width="92" height="74" rx="8"/></g>
-          <g class="hs" data-title="3. Reset button" data-text="Restarts your sketch from the beginning, like turning the board off and on. Your code is <b>not</b> deleted."><rect class="ring" x="164" y="28" width="40" height="54" rx="8"/></g>
-          <g class="hs" data-title="4. USB chip" data-text="Translates between USB and the microcontroller. On a real Arduino it is an ATmega16U2. Many compatible boards use a <b>CH340</b> chip instead, which may need a driver on the computer."><rect class="ring" x="190" y="144" width="56" height="56" rx="8"/></g>
-          <g class="hs" data-title="5. Digital pins 0 to 13" data-text="Each pin can be an <b>output</b> (turn an LED on or off) or an <b>input</b> (read a button). Digital means only ON or OFF.|Pins with a <b>~</b> (3, 5, 6, 9, 10, 11) can also make in-between levels, for example to dim an LED. This is called <b>PWM</b>.|<b>Pins 0 and 1</b> are used by USB to talk to the computer. Leave them free."><rect class="ring" x="248" y="24" width="328" height="70" rx="8"/></g>
-          <g class="hs" data-title="6. L, TX and RX lights" data-text="<b>L</b> is a tiny LED joined to <b>pin 13</b>. The Blink sketch uses it.|<b>TX</b> blinks when the board sends data to the computer, <b>RX</b> when it receives data, for example during an upload."><rect class="ring" x="272" y="104" width="52" height="56" rx="8"/></g>
-          <g class="hs" data-title="7. ON light" data-text="Shows that the board has power. If it is off, check the USB cable."><rect class="ring" x="512" y="132" width="48" height="26" rx="8"/></g>
-          <g class="hs" data-title="8. Microcontroller (ATmega328P)" data-text="The <b>brain</b>. A tiny computer on one chip. It stores your sketch and runs it again and again.|On some boards this chip is small and square instead of long. It does the same job."><rect class="ring" x="324" y="244" width="252" height="62" rx="8"/></g>
-          <g class="hs" data-title="9. Power pins" data-text="<b>5V</b>: gives 5 volts, the plus side for your circuits.|<b>3.3V</b>: gives 3.3 volts, for some sensors.|<b>GND</b>: ground, the minus side. There are several GND pins and they are all joined.|<b>VIN</b>, <b>RESET</b>, <b>IOREF</b>: you will not need them now."><rect class="ring" x="290" y="340" width="140" height="74" rx="8"/></g>
-          <g class="hs" data-title="10. Analog pins A0 to A5" data-text="These pins can <b>measure</b> a voltage between 0 and 5 V and give a number from 0 to 1023. You use them with sensors, like a light sensor or a knob (potentiometer).|They can also work as normal digital pins."><rect class="ring" x="440" y="340" width="106" height="74" rx="8"/></g>
-          <g class="hs" data-title="11. ICSP header" data-text="Six pins for special programming tools. You will <b>not</b> use them in this course."><rect class="ring" x="572" y="192" width="38" height="52" rx="8"/></g>
-          <g class="badge" pointer-events="none">
-            <circle cx="60" cy="56" r="11"/><text x="60" y="56">1</text>
-            <circle cx="64" cy="292" r="11"/><text x="64" y="292">2</text>
-            <circle cx="210" cy="30" r="11"/><text x="210" y="30">3</text>
-            <circle cx="190" cy="206" r="11"/><text x="190" y="206">4</text>
-            <circle cx="238" cy="30" r="11"/><text x="238" y="30">5</text>
-            <circle cx="336" cy="132" r="11"/><text x="336" y="132">6</text>
-            <circle cx="568" cy="144" r="11"/><text x="568" y="144">7</text>
-            <circle cx="318" cy="244" r="11"/><text x="318" y="244">8</text>
-            <circle cx="280" cy="410" r="11"/><text x="280" y="410">9</text>
-            <circle cx="556" cy="410" r="11"/><text x="556" y="410">10</text>
-            <circle cx="620" cy="192" r="11"/><text x="620" y="192">11</text>
-          </g>
-        </svg>
-        <div class="info" aria-live="polite"><h4>Click a part</h4><p class="hint">Click any orange number area on the board to learn what it does.</p></div>
-      </div>
-    </div>
-
-    <h3>The pins you will use most</h3>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Pin</th><th>What it does</th><th>Used for</th></tr></thead>
-        <tbody>
-          <tr><td><b>2 to 13</b></td><td>Digital: ON or OFF</td><td>LEDs, buttons, buzzers</td></tr>
-          <tr><td><b>~3, ~5, ~6, ~9, ~10, ~11</b></td><td>Digital + in-between levels (PWM)</td><td>Dimming LEDs, motor speed, servos</td></tr>
-          <tr><td><b>A0 to A5</b></td><td>Measure a voltage (0 to 1023)</td><td>Knobs, light and temperature sensors</td></tr>
-          <tr><td><b>5V</b> and <b>GND</b></td><td>Power: plus and minus</td><td>Feeding the breadboard</td></tr>
-          <tr><td><b>0 and 1</b></td><td>Used by USB</td><td><mark>Leave them free</mark></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- PART 2 -->
-  <section class="part" id="breadboard">
-    <span class="part-num">Part 2</span>
-    <h2>The breadboard</h2>
-    <p class="lead">Inside the breadboard are <mark>metal strips</mark>. Holes on the same strip are connected. Holes on different strips are not.</p>
-
-    <div class="pair">
-      <div class="card">
-        <h4>Middle area: short strips of 5</h4>
-        <p>Each numbered <b>column</b> has two strips: holes <b>a to e</b> are joined, and holes <b>f to j</b> are joined. The <b>gap in the middle</b> separates them.</p>
-      </div>
-      <div class="card">
-        <h4>Edges: long power rails</h4>
-        <p>The long lines marked <b style="color:var(--red)">+ (red)</b> and <b style="color:var(--volt)">− (blue)</b> run along the whole board. Use them for <b>5V</b> and <b>GND</b>, so many parts can reach power.</p>
-      </div>
-    </div>
-
-    <div class="lab">
-      <h3>Try it: which holes are connected?</h3>
-      <p>Click a hole. All holes connected to it turn <b style="color:var(--farad)">green</b>. Then click a second hole to test if the two are connected. Use <b>X-ray</b> to see the metal strips inside.</p>
-      <svg class="diagram" id="bb" viewBox="0 0 640 380" role="group" aria-label="Breadboard with 30 columns, rows a to j and power rails. Click holes to see which are connected."></svg>
-      <div class="lab-row">
-        <button type="button" class="btn" id="bbX" aria-pressed="false">X-ray: show metal strips</button>
-        <button type="button" class="btn" id="bbReset">Clear</button>
-      </div>
-      <div class="bb-out" id="bbOut" aria-live="polite">Click any hole to start.</div>
-    </div>
-
-    <div class="note"><strong>The middle gap</strong>Chips and buttons sit <mark>across the gap</mark>. Then each leg is in its own strip, so the legs are not joined to each other.</div>
-    <div class="note warn"><strong>Your kit's breadboard may be bigger</strong>It may have more columns (for example 63 instead of 30). It works the same way. On some long breadboards the power rails are <b>split in the middle</b>: look for a break in the red and blue lines. If you see one, join the two halves with a short wire.</div>
-  </section>
-
-  <!-- PART 3 -->
-  <section class="part" id="connect">
-    <span class="part-num">Part 3</span>
-    <h2>Board + breadboard: bring power to the rails</h2>
-    <p class="lead">Almost every project starts the same way: <mark>5V to the red + rail</mark> and <mark>GND to the blue − rail</mark>.</p>
-
-    <figure>
-      <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: a red wire from the board's 5V pin to the plus rail, and a black wire from a GND pin to the minus rail">
-        <rect width="640" height="300" fill="#fff"/>
-        <rect x="20" y="40" width="230" height="200" rx="10" fill="#00878F"/>
-        <rect x="8" y="64" width="40" height="34" rx="3" fill="#B8C2CF"/>
-        <text x="135" y="140" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">UNO</text>
-        <rect x="96" y="214" width="140" height="18" fill="#1B2A41"/>
-        <g font-size="10" fill="#fff" text-anchor="middle">
-          <text x="112" y="206">3.3V</text><text x="140" y="206" font-weight="700">5V</text><text x="168" y="206" font-weight="700">GND</text><text x="196" y="206">GND</text><text x="222" y="206">VIN</text>
-        </g>
-        <g fill="#D9B54A"><rect x="108" y="219" width="8" height="8"/><rect x="136" y="219" width="8" height="8"/><rect x="164" y="219" width="8" height="8"/><rect x="192" y="219" width="8" height="8"/><rect x="218" y="219" width="8" height="8"/></g>
-        <rect x="330" y="30" width="290" height="240" rx="8" fill="#F4F1EA" stroke="#C9C2B3"/>
-        <line x1="340" y1="216" x2="610" y2="216" stroke="#C62F2F" stroke-width="2.5"/>
-        <line x1="340" y1="258" x2="610" y2="258" stroke="#2563C9" stroke-width="2.5"/>
-        <text x="614" y="214" font-size="14" fill="#C62F2F" font-weight="700" text-anchor="end" dy="-6">+</text>
-        <text x="614" y="256" font-size="14" fill="#2563C9" font-weight="700" text-anchor="end" dy="14">−</text>
-        <g fill="#3B4656">
-          <rect x="350" y="224" width="6" height="6"/><rect x="370" y="224" width="6" height="6"/><rect x="390" y="224" width="6" height="6"/><rect x="410" y="224" width="6" height="6"/><rect x="430" y="224" width="6" height="6"/><rect x="460" y="224" width="6" height="6"/><rect x="480" y="224" width="6" height="6"/><rect x="500" y="224" width="6" height="6"/><rect x="520" y="224" width="6" height="6"/><rect x="540" y="224" width="6" height="6"/>
-          <rect x="350" y="242" width="6" height="6"/><rect x="370" y="242" width="6" height="6"/><rect x="390" y="242" width="6" height="6"/><rect x="410" y="242" width="6" height="6"/><rect x="430" y="242" width="6" height="6"/><rect x="460" y="242" width="6" height="6"/><rect x="480" y="242" width="6" height="6"/><rect x="500" y="242" width="6" height="6"/><rect x="520" y="242" width="6" height="6"/><rect x="540" y="242" width="6" height="6"/>
-        </g>
-        <rect x="340" y="40" width="270" height="160" fill="#F4F1EA"/>
-        <text x="475" y="120" font-size="13" fill="#9A927F" text-anchor="middle">(rows a to j: parts go here later)</text>
-        <path d="M140 223 V 270 H 300 V 227 H 353" stroke="#C62F2F" stroke-width="5" fill="none" stroke-linejoin="round"/>
-        <path d="M168 223 V 286 H 316 V 245 H 373" stroke="#1B2A41" stroke-width="5" fill="none" stroke-linejoin="round"/>
-        <circle cx="353" cy="227" r="5" fill="#C62F2F"/><circle cx="373" cy="245" r="5" fill="#1B2A41"/>
-        <text x="20" y="24" font-size="13" fill="#1B2A41" font-weight="700">Red wire: 5V → + rail.  Black wire: GND → − rail.</text>
-      </svg>
-      <figcaption>Wiring diagram. Use <b>red</b> wires for plus and <b>black</b> (or blue) for minus. Then everyone can read your circuit.</figcaption>
-    </figure>
-
-    <div class="note danger"><strong>Never connect 5V straight to GND</strong>A wire from 5V (or the + rail) directly to GND (or the − rail) is a <b>short circuit</b>. The board can get hot or switch off. Always have a part, like an LED with a resistor, in between.</div>
-    <ol class="steps">
-      <li><mark>Unplug the USB cable</mark> before you change wires.</li>
-      <li>Build the circuit. Check every wire with the diagram.</li>
-      <li>Plug in the USB cable again.</li>
-    </ol>
-  </section>
-
-  <!-- PART 4 -->
-  <section class="part" id="tinkercad">
-    <span class="part-num">Part 4</span>
-    <h2>Find the same parts in Tinkercad</h2>
-    <p class="lead">Tinkercad has the same board and breadboard. It even shows you which holes are connected.</p>
-    <ol class="steps">
-      <li>Open your Tinkercad circuit from Lesson 0.2, or make a new one (<span class="ui">+ Create</span> → <span class="ui">Circuit</span>).</li>
-      <li>In <b>Components</b>, search for <b>Breadboard</b> and drag <b>Breadboard Small</b> onto the workplane next to the Arduino.</li>
-      <li>Move the mouse over a hole. Tinkercad <mark>shows the connected holes in green</mark>. Compare it with the lab above.</li>
-      <li>Draw a wire: click the <b>5V</b> pin, then click a hole in the <b>+</b> rail. Click the wire and pick <b>red</b> in the tool bar.</li>
-      <li>Draw a second wire from <b>GND</b> to the <b>−</b> rail and make it <b>black</b>.</li>
-      <li>Hover over a pin of the Arduino: Tinkercad shows its name, like <b>5V</b> or <b>Digital pin 13</b>.</li>
-    </ol>
-    <div class="note"><strong>Bend a wire</strong>While you draw a wire, click on empty spots to add corners. Neat wires make mistakes easier to find.</div>
-  </section>
-
-  <!-- HELP -->
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist for any breadboard circuit</h2>
-    <p class="lead">Use this list in every project of the course. <span class="check-progress" data-for="breadboard"></span></p>
-    <ul class="checklist" data-key="breadboard">
-      <li><label><input type="checkbox"><span><span class="q">Is the ON light of the board on?</span><span class="fix">No light: check the USB cable. If it goes out when you plug in a wire, you may have a short circuit. Unplug at once and check the wires.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Are 5V and GND connected to the rails?</span><span class="fix">Red wire from 5V to +, black wire from GND to −. Without GND, nothing works.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Is the power rail split in the middle?</span><span class="fix">On long breadboards, look for a gap in the red and blue lines. Join the halves with a short wire.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Are both legs of a part in the same strip?</span><span class="fix">Then the part is skipped (shorted). Put each leg in a different column.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Is the wire in the same column as the part's leg?</span><span class="fix">Count the column numbers. One hole off is the most common mistake.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Is the wire in the right pin of the board?</span><span class="fix">Read the small labels next to the pins. Pin 12 and pin 13 are easy to mix up.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Are all wires pushed in firmly?</span><span class="fix">A loose wire looks fine but does not connect. Push each one in, or try another wire.</span></span></label></li>
-    </ul>
-  </section>
-
-  <!-- PRACTICE -->
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Which part of the board runs your code?</summary><div class="answer">The microcontroller (on an Arduino Uno it is the ATmega328P).</div></details>
-    <details><summary>2. Are holes <b>7b</b> and <b>7d</b> connected?</summary><div class="answer">Yes. Same column (7) and both in a to e.</div></details>
-    <details><summary>3. Are holes <b>7c</b> and <b>7h</b> connected?</summary><div class="answer">No. They are in the same column, but on different sides of the middle gap.</div></details>
-    <details><summary>4. Are holes <b>3a</b> and <b>4a</b> connected?</summary><div class="answer">No. Different columns are different strips.</div></details>
-    <details><summary>5. Why should you not use pins 0 and 1?</summary><div class="answer">They are used by USB to upload code and to send messages to the Serial Monitor.</div></details>
-    <details><summary>6. Which pins can dim an LED, and how can you tell?</summary><div class="answer">Pins 3, 5, 6, 9, 10 and 11. They have a <b>~</b> next to the number (PWM).</div></details>
-    <details><summary>7. What is a short circuit, and how do you avoid it?</summary><div class="answer">A direct wire from 5V (plus) to GND (minus) with nothing in between. Avoid it by always having a part in the path and by unplugging USB while you change wires.</div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td>Microcontroller</td><td>The brain: runs your sketch</td></tr>
-          <tr><td>Digital pins 2–13</td><td>ON / OFF. ~ pins can also dim (PWM)</td></tr>
-          <tr><td>Analog pins A0–A5</td><td>Measure 0–5 V as 0–1023</td></tr>
-          <tr><td>5V / GND</td><td>Plus / minus for your circuit</td></tr>
-          <tr><td>L light</td><td>Built-in LED on pin 13</td></tr>
-          <tr><td>Breadboard columns</td><td>a–e joined, f–j joined, the middle gap separates</td></tr>
-          <tr><td>Power rails</td><td>Long lines: + red for 5V, − blue for GND</td></tr>
-          <tr><td>Safety</td><td>Unplug USB to change wires. Never 5V straight to GND</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="0-2-tinkercad-first-simulation.html"><small>&larr; Previous lesson</small>0.2 Tinkercad: your first simulation</a>
-    <a class="next" href="1-1-talk-to-your-computer.html"><small>Next lesson &rarr;</small>1.1 Talk to your computer</a>
-  </nav>
-  <footer>Arduino beginner module · Part 0 · Lesson 0.3</footer>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 0</span>
+<span class="crumb" lang="ar">Arduino · الجزء 0</span>
+<span class="crumb" lang="id">Arduino · Bagian 0</span>
 </div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 0.3</span>
+<span class="part-num" lang="ar">الدرس 0.3</span>
+<span class="part-num" lang="id">Pelajaran 0.3</span>
+<h1 lang="en">Meet your board and breadboard</h1>
+<h1 lang="ar">اللوحة ولوحة التجارب</h1>
+<h1 lang="id">Papan dan breadboard</h1>
+<p lang="en">Before you build, get to know your two most important tools: the <mark>Arduino board</mark> (the brain) and the <mark>breadboard</mark> (where you plug in parts without soldering).</p>
+<p lang="ar">قبل أن تبني تعرّف على أهم أداتين لديك: <mark>لوحة Arduino</mark> (العقل) و<mark>لوحة التجارب</mark> (حيث توصل الأجزاء دون لحام).</p>
+<p lang="id">Sebelum merangkai, kenali dua alat terpentingmu: <mark>papan Arduino</mark> (otak) dan <mark>breadboard</mark> (tempat memasang komponen tanpa solder).</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#00878F" height="100" rx="8" width="130" x="16" y="40"></rect>
+<rect fill="#B8C2CF" height="22" width="24" x="8" y="56"></rect>
+<rect fill="#1B2A41" height="8" width="80" x="56" y="44"></rect>
+<rect fill="#1B2A41" height="8" width="64" x="70" y="128"></rect>
+<rect fill="#1B2A41" height="16" width="60" x="64" y="96"></rect>
+<text fill="#fff" font-size="12" font-weight="700" text-anchor="middle" x="81" y="88">UNO</text>
+<rect fill="#F4F1EA" height="130" rx="6" stroke="#C9C2B3" width="150" x="176" y="30"></rect>
+<line stroke="#C62F2F" stroke-width="2" x1="182" x2="320" y1="38" y2="38"></line>
+<line stroke="#2563C9" stroke-width="2" x1="182" x2="320" y1="152" y2="152"></line>
+<rect fill="#E3DDD0" height="6" width="150" x="176" y="92"></rect>
+<g fill="#3B4656">
+<rect height="4" width="4" x="186" y="50"></rect><rect height="4" width="4" x="196" y="50"></rect><rect height="4" width="4" x="206" y="50"></rect><rect height="4" width="4" x="216" y="50"></rect><rect height="4" width="4" x="226" y="50"></rect><rect height="4" width="4" x="236" y="50"></rect><rect height="4" width="4" x="246" y="50"></rect><rect height="4" width="4" x="256" y="50"></rect><rect height="4" width="4" x="266" y="50"></rect><rect height="4" width="4" x="276" y="50"></rect><rect height="4" width="4" x="286" y="50"></rect><rect height="4" width="4" x="296" y="50"></rect><rect height="4" width="4" x="306" y="50"></rect>
+</g>
+<rect fill="#1E8C5A" height="34" opacity="0.8" rx="3" width="10" x="244" y="56"></rect>
+<rect fill="#1E8C5A" height="34" opacity="0.8" rx="3" width="10" x="244" y="102"></rect>
+<circle cx="290" cy="74" fill="#E2412E" r="7"></circle>
+<path d="M134 50 C 160 40, 170 120, 249 70" fill="none" stroke="#D9621E" stroke-width="3"></path>
+<path d="M134 132 C 170 170, 220 180, 290 152" fill="none" stroke="#1B2A41" stroke-width="3"></path>
+<text fill="#1B2A41" font-size="14" font-weight="700" lang="en" text-anchor="middle" x="170" y="200">Brain + building base</text>
+<text fill="#1B2A41" font-size="14" font-weight="700" lang="ar" text-anchor="middle" x="170" y="200">عقل + قاعدة بناء</text>
+<text fill="#1B2A41" font-size="14" font-weight="700" lang="id" text-anchor="middle" x="170" y="200">Otak + dasar rangkaian</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#board" lang="en">1. The Arduino board</a>
+<a href="#board" lang="ar">1. لوحة Arduino</a>
+<a href="#board" lang="id">1. Papan Arduino</a></li>
+<li><a href="#breadboard" lang="en">2. The breadboard</a>
+<a href="#breadboard" lang="ar">2. لوحة التجارب</a>
+<a href="#breadboard" lang="id">2. Breadboard</a></li>
+<li><a href="#connect" lang="en">3. Board + breadboard</a>
+<a href="#connect" lang="ar">3. اللوحة + لوحة التجارب</a>
+<a href="#connect" lang="id">3. Papan + breadboard</a></li>
+<li><a href="#tinkercad" lang="en">4. In Tinkercad</a>
+<a href="#tinkercad" lang="ar">4. في Tinkercad</a>
+<a href="#tinkercad" lang="id">4. Di Tinkercad</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<!-- START -->
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Arduino Uno or compatible board</b>
+<b lang="ar">Arduino Uno أو لوحة متوافقة</b>
+<b lang="id">Arduino Uno atau papan yang kompatibel</b><span lang="en">Kits like Freenove have their own board. It works the same as an Arduino Uno.</span>
+<span lang="ar">أطقم مثل Freenove لها لوحتها الخاصة. تعمل مثل Arduino Uno.</span>
+<span lang="id">Kit seperti Freenove punya papan sendiri. Cara kerjanya sama dengan Arduino Uno.</span></div>
+<div><b lang="en">A breadboard</b>
+<b lang="ar">لوحة تجارب</b>
+<b lang="id">Sebuah breadboard</b><span lang="en">The white board with many small holes.</span>
+<span lang="ar">اللوحة البيضاء ذات الثقوب الصغيرة الكثيرة.</span>
+<span lang="id">Papan putih dengan banyak lubang kecil.</span></div>
+<div><b lang="en">Jumper wires</b>
+<b lang="ar">أسلاك توصيل</b>
+<b lang="id">Kabel jumper</b><span lang="en">Short wires with pins on the ends.</span>
+<span lang="ar">أسلاك قصيرة بأطراف دبوسية.</span>
+<span lang="id">Kabel pendek dengan pin di ujungnya.</span></div>
+<div><b lang="en">No kit?</b>
+<b lang="ar">ليس لديك طقم؟</b>
+<b lang="id">Tidak punya kit?</b><span lang="en">Use Tinkercad. You find the same parts there (Part 4).</span>
+<span lang="ar">استخدم Tinkercad. تجد فيه الأجزاء نفسها (الجزء 4).</span>
+<span lang="id">Pakai Tinkercad. Kamu menemukan komponen yang sama di sana (Bagian 4).</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Microcontroller</strong> – a tiny computer on one chip. It runs your sketch</li>
+<li lang="ar"><strong>المتحكم الدقيق (Microcontroller)</strong> – حاسوب صغير جداً على شريحة واحدة. يشغّل الـ sketch</li>
+<li lang="id"><strong>Mikrokontroler (Microcontroller)</strong> – komputer mungil dalam satu chip. Ia menjalankan sketch-mu</li>
+<li lang="en"><strong>Pin</strong> – a metal connection point where you plug in a wire</li>
+<li lang="ar"><strong>الدبوس (Pin)</strong> – نقطة اتصال معدنية توصل بها سلكاً</li>
+<li lang="id"><strong>Pin</strong> – titik sambung logam tempat kamu memasang kabel</li>
+<li lang="en"><strong>Digital</strong> – only two states: ON (HIGH) or OFF (LOW)</li>
+<li lang="ar"><strong>رقمي (Digital)</strong> – حالتان فقط: تشغيل (HIGH) أو إيقاف (LOW)</li>
+<li lang="id"><strong>Digital</strong> – hanya dua keadaan: HIDUP (HIGH) atau MATI (LOW)</li>
+<li lang="en"><strong>Analog</strong> – many in-between values, like a dimmer</li>
+<li lang="ar"><strong>تماثلي (Analog)</strong> – قيم كثيرة بينهما، مثل مخفّت الإضاءة</li>
+<li lang="id"><strong>Analog</strong> – banyak nilai di antaranya, seperti peredup lampu</li>
+<li lang="en"><strong>5V</strong> – the "plus" supply from the board (5 volts)</li>
+<li lang="ar"><strong>5V</strong> – مصدر "الموجب" من اللوحة (5 فولت)</li>
+<li lang="id"><strong>5V</strong> – catu "plus" dari papan (5 volt)</li>
+<li lang="en"><strong>GND</strong> – ground: the "minus" side. Every circuit needs it</li>
+<li lang="ar"><strong>GND</strong> – الأرضي: الجانب "السالب". كل دارة تحتاج إليه</li>
+<li lang="id"><strong>GND</strong> – ground: sisi "minus". Setiap rangkaian membutuhkannya</li>
+<li lang="en"><strong>Breadboard</strong> – a board for building circuits without solder</li>
+<li lang="ar"><strong>لوحة التجارب (Breadboard)</strong> – لوحة لبناء الدارات دون لحام</li>
+<li lang="id"><strong>Breadboard</strong> – papan untuk merangkai rangkaian tanpa solder</li>
+<li lang="en"><strong>Jumper wire</strong> – a short wire for connecting holes and pins</li>
+<li lang="ar"><strong>سلك التوصيل (Jumper wire)</strong> – سلك قصير لوصل الثقوب والدبابيس</li>
+<li lang="id"><strong>Kabel jumper (Jumper wire)</strong> – kabel pendek untuk menyambung lubang dan pin</li>
+</ul>
+</section>
+<!-- PART 1 -->
+<section class="part" id="board">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">The Arduino board</h2>
+<h2 lang="ar">لوحة Arduino</h2>
+<h2 lang="id">Papan Arduino</h2>
+<p class="lead" lang="en">The board has a <mark>microcontroller</mark> that runs your code, and rows of <mark>pins</mark> where you connect lights, buttons and sensors.</p>
+<p class="lead" lang="ar">في اللوحة <mark>متحكم دقيق</mark> يشغّل شيفرتك، وصفوف من <mark>الدبابيس</mark> توصل بها الأضواء والأزرار والحساسات.</p>
+<p class="lead" lang="id">Papan punya <mark>mikrokontroler</mark> yang menjalankan kodemu, dan deretan <mark>pin</mark> tempat menyambungkan lampu, tombol, dan sensor.</p>
+<div class="lab">
+<h3 lang="en">Try it: click a numbered part of the board</h3>
+<h3 lang="ar">جرّبها: انقر على جزء مرقّم من اللوحة</h3>
+<h3 lang="id">Coba: klik bagian bernomor di papan</h3>
+<div class="explore">
+<svg aria-label="Arduino Uno board with eleven numbered parts" class="diagram" data-label-ar="لوحة Arduino Uno بأحد عشر جزءاً مرقّماً" data-label-id="Papan Arduino Uno dengan sebelas bagian bernomor" id="uno" role="group" viewbox="0 0 680 440">
+<rect fill="#fff" height="440" width="680"></rect>
+<rect fill="#00878F" height="400" rx="14" width="520" x="90" y="20"></rect>
+<g fill="#fff"><circle cx="112" cy="40" r="7"></circle><circle cx="112" cy="400" r="7"></circle><circle cx="590" cy="40" r="7"></circle><circle cx="590" cy="400" r="7"></circle></g>
+<!-- USB + DC jack -->
+<rect fill="#B8C2CF" height="62" rx="4" stroke="#8C99AB" stroke-width="2" width="88" x="66" y="62"></rect>
+<rect fill="#8C99AB" height="26" rx="3" width="60" x="80" y="80"></rect>
+<rect fill="#1B2A41" height="62" rx="4" width="80" x="70" y="298"></rect>
+<circle cx="104" cy="329" fill="#3B4656" r="13"></circle><circle cx="104" cy="329" fill="#B8C2CF" r="4"></circle>
+<!-- reset -->
+<rect fill="#D3DFEC" height="28" rx="3" width="28" x="170" y="34"></rect>
+<circle cx="184" cy="48" fill="#C62F2F" r="8"></circle>
+<text fill="#fff" font-size="10" font-weight="700" text-anchor="middle" x="184" y="76">RESET</text>
+<!-- USB chip + crystal -->
+<rect fill="#1B2A41" height="44" rx="3" width="44" x="196" y="150"></rect>
+<text fill="#B8C2CF" font-size="8" text-anchor="middle" x="218" y="176">USB chip</text>
+<rect fill="#D3DFEC" height="18" rx="9" width="46" x="226" y="222"></rect>
+<!-- LEDs -->
+<rect fill="#FFE45C" height="9" rx="2" width="16" x="280" y="110"></rect><text fill="#fff" font-size="10" font-weight="700" x="302" y="119">L</text>
+<rect fill="#FFB547" height="9" rx="2" width="16" x="280" y="128"></rect><text fill="#fff" font-size="10" font-weight="700" x="302" y="137">TX</text>
+<rect fill="#FFB547" height="9" rx="2" width="16" x="280" y="146"></rect><text fill="#fff" font-size="10" font-weight="700" x="302" y="155">RX</text>
+<rect fill="#5BE37D" height="9" rx="2" width="16" x="520" y="140"></rect><text fill="#fff" font-size="10" font-weight="700" x="542" y="149">ON</text>
+<!-- main chip -->
+<rect fill="#1B2A41" height="50" rx="3" width="240" x="330" y="250"></rect>
+<circle cx="342" cy="275" fill="#3B4656" r="5"></circle>
+<text fill="#B8C2CF" font-size="13" text-anchor="middle" x="450" y="280">ATmega328P</text>
+<!-- ICSP -->
+<g fill="#1B2A41"><rect height="36" rx="2" width="22" x="580" y="200"></rect></g>
+<g fill="#D9B54A"><circle cx="586" cy="207" r="2.5"></circle><circle cx="596" cy="207" r="2.5"></circle><circle cx="586" cy="218" r="2.5"></circle><circle cx="596" cy="218" r="2.5"></circle><circle cx="586" cy="229" r="2.5"></circle><circle cx="596" cy="229" r="2.5"></circle></g>
+<text fill="#fff" font-size="30" font-weight="800" text-anchor="middle" x="405" y="210">UNO</text>
+<text fill="#E0F3F4" font-size="11" lang="en" text-anchor="middle" x="405" y="230">or compatible board</text>
+<text fill="#E0F3F4" font-size="11" lang="ar" text-anchor="middle" x="405" y="230">أو لوحة متوافقة</text>
+<text fill="#E0F3F4" font-size="11" lang="id" text-anchor="middle" x="405" y="230">atau papan yang kompatibel</text>
+<text fill="#E0F3F4" font-size="11" font-weight="700" text-anchor="middle" x="410" y="122">DIGITAL (PWM ~)</text>
+<text fill="#E0F3F4" font-size="11" font-weight="700" text-anchor="middle" x="358" y="336">POWER</text>
+<text fill="#E0F3F4" font-size="11" font-weight="700" text-anchor="middle" x="492" y="336">ANALOG IN</text>
+<g id="headers"></g>
+<g class="hs" data-text="Connect the USB cable here. It does two jobs: it gives the board &lt;b&gt;power&lt;/b&gt;, and it carries your &lt;b&gt;code and messages&lt;/b&gt; between the computer and the board." data-text-ar="صِل كابل USB هنا. له مهمتان: يعطي اللوحة &lt;b&gt;الطاقة&lt;/b&gt;، وينقل &lt;b&gt;شيفرتك ورسائلك&lt;/b&gt; بين الحاسوب واللوحة." data-text-id="Sambungkan kabel USB di sini. Ia punya dua tugas: memberi &lt;b&gt;daya&lt;/b&gt; ke papan, dan membawa &lt;b&gt;kode dan pesanmu&lt;/b&gt; antara komputer dan papan." data-title="1. USB port" data-title-ar="1. منفذ USB" data-title-id="1. Port USB"><rect class="ring" height="74" rx="8" width="100" x="60" y="56"></rect></g>
+<g class="hs" data-text="For a battery or adapter (7 to 12 V) when the board is not on USB.|In this course USB power is enough. You do not need this." data-text-ar="لبطارية أو محوّل (7 إلى 12 فولت) عندما لا تكون اللوحة على USB.|في هذه الدورة تكفي طاقة USB. لا تحتاج إليه." data-text-id="Untuk baterai atau adaptor (7 sampai 12 V) saat papan tidak memakai USB.|Di kursus ini daya USB sudah cukup. Kamu tidak membutuhkannya." data-title="2. Power jack" data-title-ar="2. مقبس الطاقة" data-title-id="2. Jack daya"><rect class="ring" height="74" rx="8" width="92" x="64" y="292"></rect></g>
+<g class="hs" data-text="Restarts your sketch from the beginning, like turning the board off and on. Your code is &lt;b&gt;not&lt;/b&gt; deleted." data-text-ar="يعيد تشغيل الـ sketch من البداية، كأنك أطفأت اللوحة وشغّلتها. شيفرتك &lt;b&gt;لا&lt;/b&gt; تُحذف." data-text-id="Memulai ulang sketch dari awal, seperti mematikan dan menyalakan papan. Kodemu &lt;b&gt;tidak&lt;/b&gt; terhapus." data-title="3. Reset button" data-title-ar="3. زر Reset" data-title-id="3. Tombol Reset"><rect class="ring" height="54" rx="8" width="40" x="164" y="28"></rect></g>
+<g class="hs" data-text="Translates between USB and the microcontroller. On a real Arduino it is an ATmega16U2. Many compatible boards use a &lt;b&gt;CH340&lt;/b&gt; chip instead, which may need a driver on the computer." data-text-ar="تترجم بين USB والمتحكم الدقيق. في Arduino الحقيقية هي ATmega16U2. كثير من اللوحات المتوافقة تستخدم شريحة &lt;b&gt;CH340&lt;/b&gt; بدلاً منها، وقد تحتاج إلى برنامج تشغيل على الحاسوب." data-text-id="Menerjemahkan antara USB dan mikrokontroler. Di Arduino asli ia adalah ATmega16U2. Banyak papan kompatibel memakai chip &lt;b&gt;CH340&lt;/b&gt;, yang mungkin butuh driver di komputer." data-title="4. USB chip" data-title-ar="4. شريحة USB" data-title-id="4. Chip USB"><rect class="ring" height="56" rx="8" width="56" x="190" y="144"></rect></g>
+<g class="hs" data-text="Each pin can be an &lt;b&gt;output&lt;/b&gt; (turn an LED on or off) or an &lt;b&gt;input&lt;/b&gt; (read a button). Digital means only ON or OFF.|Pins with a &lt;b&gt;~&lt;/b&gt; (3, 5, 6, 9, 10, 11) can also make in-between levels, for example to dim an LED. This is called &lt;b&gt;PWM&lt;/b&gt;.|&lt;b&gt;Pins 0 and 1&lt;/b&gt; are used by USB to talk to the computer. Leave them free." data-text-ar="يمكن لكل دبوس أن يكون &lt;b&gt;خرجاً&lt;/b&gt; (تشغيل LED أو إيقافه) أو &lt;b&gt;دخلاً&lt;/b&gt; (قراءة زر). رقمي يعني تشغيل أو إيقاف فقط.|الدبابيس التي عليها &lt;b&gt;~&lt;/b&gt; (3 و5 و6 و9 و10 و11) تستطيع أيضاً إعطاء مستويات بينهما، مثلاً لتعتيم LED. يسمى هذا &lt;b&gt;PWM&lt;/b&gt;.|&lt;b&gt;الدبوسان 0 و1&lt;/b&gt; يستخدمهما USB للتحدث مع الحاسوب. اتركهما حرّين." data-text-id="Setiap pin bisa menjadi &lt;b&gt;keluaran&lt;/b&gt; (menyalakan atau mematikan LED) atau &lt;b&gt;masukan&lt;/b&gt; (membaca tombol). Digital berarti hanya HIDUP atau MATI.|Pin bertanda &lt;b&gt;~&lt;/b&gt; (3, 5, 6, 9, 10, 11) juga bisa memberi tingkat di antaranya, misalnya untuk meredupkan LED. Ini disebut &lt;b&gt;PWM&lt;/b&gt;.|&lt;b&gt;Pin 0 dan 1&lt;/b&gt; dipakai USB untuk berbicara dengan komputer. Biarkan kosong." data-title="5. Digital pins 0 to 13" data-title-ar="5. الدبابيس الرقمية 0 إلى 13" data-title-id="5. Pin digital 0 sampai 13"><rect class="ring" height="70" rx="8" width="328" x="248" y="24"></rect></g>
+<g class="hs" data-text="&lt;b&gt;L&lt;/b&gt; is a tiny LED joined to &lt;b&gt;pin 13&lt;/b&gt;. The Blink sketch uses it.|&lt;b&gt;TX&lt;/b&gt; blinks when the board sends data to the computer, &lt;b&gt;RX&lt;/b&gt; when it receives data, for example during an upload." data-text-ar="&lt;b&gt;L&lt;/b&gt; هو LED صغير موصول بـ &lt;b&gt;الدبوس 13&lt;/b&gt;. يستخدمه sketch Blink.|&lt;b&gt;TX&lt;/b&gt; يومض عندما ترسل اللوحة بيانات إلى الحاسوب، و&lt;b&gt;RX&lt;/b&gt; عندما تستقبل بيانات، مثلاً أثناء الرفع." data-text-id="&lt;b&gt;L&lt;/b&gt; adalah LED kecil yang tersambung ke &lt;b&gt;pin 13&lt;/b&gt;. Sketch Blink memakainya.|&lt;b&gt;TX&lt;/b&gt; berkedip saat papan mengirim data ke komputer, &lt;b&gt;RX&lt;/b&gt; saat menerima data, misalnya ketika mengunggah." data-title="6. L, TX and RX lights" data-title-ar="6. أضواء L وTX وRX" data-title-id="6. Lampu L, TX, dan RX"><rect class="ring" height="56" rx="8" width="52" x="272" y="104"></rect></g>
+<g class="hs" data-text="Shows that the board has power. If it is off, check the USB cable." data-text-ar="يبيّن أن اللوحة تملك طاقة. إذا كان مطفأً فافحص كابل USB." data-text-id="Menunjukkan bahwa papan mendapat daya. Jika mati, periksa kabel USB." data-title="7. ON light" data-title-ar="7. ضوء ON" data-title-id="7. Lampu ON"><rect class="ring" height="26" rx="8" width="48" x="512" y="132"></rect></g>
+<g class="hs" data-text="The &lt;b&gt;brain&lt;/b&gt;. A tiny computer on one chip. It stores your sketch and runs it again and again.|On some boards this chip is small and square instead of long. It does the same job." data-text-ar="&lt;b&gt;العقل&lt;/b&gt;. حاسوب صغير جداً على شريحة واحدة. يخزّن الـ sketch ويشغّله مراراً وتكراراً.|في بعض اللوحات تكون هذه الشريحة صغيرة ومربعة بدل أن تكون طويلة. تؤدي المهمة نفسها." data-text-id="&lt;b&gt;Otak&lt;/b&gt;. Komputer mungil dalam satu chip. Ia menyimpan sketch-mu dan menjalankannya berulang-ulang.|Di sebagian papan chip ini kecil dan persegi, bukan panjang. Tugasnya sama." data-title="8. Microcontroller (ATmega328P)" data-title-ar="8. المتحكم الدقيق (ATmega328P)" data-title-id="8. Mikrokontroler (ATmega328P)"><rect class="ring" height="62" rx="8" width="252" x="324" y="244"></rect></g>
+<g class="hs" data-text="&lt;b&gt;5V&lt;/b&gt;: gives 5 volts, the plus side for your circuits.|&lt;b&gt;3.3V&lt;/b&gt;: gives 3.3 volts, for some sensors.|&lt;b&gt;GND&lt;/b&gt;: ground, the minus side. There are several GND pins and they are all joined.|&lt;b&gt;VIN&lt;/b&gt;, &lt;b&gt;RESET&lt;/b&gt;, &lt;b&gt;IOREF&lt;/b&gt;: you will not need them now." data-text-ar="&lt;b&gt;5V&lt;/b&gt;: يعطي 5 فولت، الجانب الموجب لدارتك.|&lt;b&gt;3.3V&lt;/b&gt;: يعطي 3.3 فولت لبعض الحساسات.|&lt;b&gt;GND&lt;/b&gt;: الأرضي، الجانب السالب. توجد عدة دبابيس GND وكلها موصولة ببعضها.|&lt;b&gt;VIN&lt;/b&gt; و&lt;b&gt;RESET&lt;/b&gt; و&lt;b&gt;IOREF&lt;/b&gt;: لن تحتاج إليها الآن." data-text-id="&lt;b&gt;5V&lt;/b&gt;: memberi 5 volt, sisi plus untuk rangkaianmu.|&lt;b&gt;3.3V&lt;/b&gt;: memberi 3,3 volt, untuk beberapa sensor.|&lt;b&gt;GND&lt;/b&gt;: ground, sisi minus. Ada beberapa pin GND dan semuanya terhubung.|&lt;b&gt;VIN&lt;/b&gt;, &lt;b&gt;RESET&lt;/b&gt;, &lt;b&gt;IOREF&lt;/b&gt;: kamu belum membutuhkannya." data-title="9. Power pins" data-title-ar="9. دبابيس الطاقة" data-title-id="9. Pin daya"><rect class="ring" height="74" rx="8" width="140" x="290" y="340"></rect></g>
+<g class="hs" data-text="These pins can &lt;b&gt;measure&lt;/b&gt; a voltage between 0 and 5 V and give a number from 0 to 1023. You use them with sensors, like a light sensor or a knob (potentiometer).|They can also work as normal digital pins." data-text-ar="تستطيع هذه الدبابيس &lt;b&gt;قياس&lt;/b&gt; جهد بين 0 و5 فولت وإعطاء رقم من 0 إلى 1023. تستخدمها مع الحساسات مثل حساس الضوء أو المقبض (مقاومة متغيرة).|ويمكنها أيضاً العمل كدبابيس رقمية عادية." data-text-id="Pin ini bisa &lt;b&gt;mengukur&lt;/b&gt; tegangan antara 0 dan 5 V dan memberi angka 0 sampai 1023. Kamu memakainya dengan sensor, seperti sensor cahaya atau knop (potensiometer).|Pin ini juga bisa bekerja sebagai pin digital biasa." data-title="10. Analog pins A0 to A5" data-title-ar="10. الدبابيس التماثلية A0 إلى A5" data-title-id="10. Pin analog A0 sampai A5"><rect class="ring" height="74" rx="8" width="106" x="440" y="340"></rect></g>
+<g class="hs" data-text="Six pins for special programming tools. You will &lt;b&gt;not&lt;/b&gt; use them in this course." data-text-ar="ستة دبابيس لأدوات برمجة خاصة. &lt;b&gt;لن&lt;/b&gt; تستخدمها في هذه الدورة." data-text-id="Enam pin untuk alat pemrograman khusus. Kamu &lt;b&gt;tidak&lt;/b&gt; akan memakainya di kursus ini." data-title="11. ICSP header" data-title-ar="11. مقبس ICSP" data-title-id="11. Header ICSP"><rect class="ring" height="52" rx="8" width="38" x="572" y="192"></rect></g>
+<g class="badge" pointer-events="none">
+<circle cx="60" cy="56" r="11"></circle><text x="60" y="56">1</text>
+<circle cx="64" cy="292" r="11"></circle><text x="64" y="292">2</text>
+<circle cx="210" cy="30" r="11"></circle><text x="210" y="30">3</text>
+<circle cx="190" cy="206" r="11"></circle><text x="190" y="206">4</text>
+<circle cx="238" cy="30" r="11"></circle><text x="238" y="30">5</text>
+<circle cx="336" cy="132" r="11"></circle><text x="336" y="132">6</text>
+<circle cx="568" cy="144" r="11"></circle><text x="568" y="144">7</text>
+<circle cx="318" cy="244" r="11"></circle><text x="318" y="244">8</text>
+<circle cx="280" cy="410" r="11"></circle><text x="280" y="410">9</text>
+<circle cx="556" cy="410" r="11"></circle><text x="556" y="410">10</text>
+<circle cx="620" cy="192" r="11"></circle><text x="620" y="192">11</text>
+</g>
+</svg>
+<div aria-live="polite" class="info"><h4 lang="en">Click a part</h4>
+<h4 lang="ar">انقر على جزء</h4>
+<h4 lang="id">Klik sebuah bagian</h4><p class="hint" lang="en">Click any orange number area on the board to learn what it does.</p>
+<p class="hint" lang="ar">انقر على أي منطقة برتقالية مرقّمة على اللوحة لتتعلم وظيفتها.</p>
+<p class="hint" lang="id">Klik area oranye bernomor mana pun di papan untuk mempelajari fungsinya.</p></div>
+</div>
+</div>
+<h3 lang="en">The pins you will use most</h3>
+<h3 lang="ar">الدبابيس التي ستستخدمها أكثر</h3>
+<h3 lang="id">Pin yang paling sering kamu pakai</h3>
+<div class="scroll">
+<table>
+<thead><tr><th lang="en">Pin</th>
+<th lang="ar">الدبوس</th>
+<th lang="id">Pin</th><th lang="en">What it does</th>
+<th lang="ar">ماذا يفعل</th>
+<th lang="id">Fungsinya</th><th lang="en">Used for</th>
+<th lang="ar">يُستخدم لـ</th>
+<th lang="id">Dipakai untuk</th></tr></thead>
+<tbody>
+<tr><td><b>2 to 13</b></td><td lang="en">Digital: ON or OFF</td>
+<td lang="ar">رقمي: تشغيل أو إيقاف</td>
+<td lang="id">Digital: HIDUP atau MATI</td><td lang="en">LEDs, buttons, buzzers</td>
+<td lang="ar">أضواء LED وأزرار وأجراس</td>
+<td lang="id">LED, tombol, buzzer</td></tr>
+<tr><td><b>~3, ~5, ~6, ~9, ~10, ~11</b></td><td lang="en">Digital + in-between levels (PWM)</td>
+<td lang="ar">رقمي + مستويات بينهما (PWM)</td>
+<td lang="id">Digital + tingkat di antaranya (PWM)</td><td lang="en">Dimming LEDs, motor speed, servos</td>
+<td lang="ar">تعتيم LED وسرعة المحرك والسيرفو</td>
+<td lang="id">Meredupkan LED, kecepatan motor, servo</td></tr>
+<tr><td><b>A0 to A5</b></td><td lang="en">Measure a voltage (0 to 1023)</td>
+<td lang="ar">يقيس جهداً (0 إلى 1023)</td>
+<td lang="id">Mengukur tegangan (0 sampai 1023)</td><td lang="en">Knobs, light and temperature sensors</td>
+<td lang="ar">مقابض وحساسات ضوء وحرارة</td>
+<td lang="id">Knop, sensor cahaya dan suhu</td></tr>
+<tr><td lang="en"><b>5V</b> and <b>GND</b></td>
+<td lang="ar"><b>5V</b> و<b>GND</b></td>
+<td lang="id"><b>5V</b> dan <b>GND</b></td><td lang="en">Power: plus and minus</td>
+<td lang="ar">الطاقة: موجب وسالب</td>
+<td lang="id">Daya: plus dan minus</td><td lang="en">Feeding the breadboard</td>
+<td lang="ar">تغذية لوحة التجارب</td>
+<td lang="id">Memberi daya ke breadboard</td></tr>
+<tr><td><b lang="en">0 and 1</b>
+<b lang="ar">0 و1</b>
+<b lang="id">0 dan 1</b></td><td lang="en">Used by USB</td>
+<td lang="ar">يستخدمها USB</td>
+<td lang="id">Dipakai oleh USB</td><td><mark lang="en">Leave them free</mark>
+<mark lang="ar">اتركها حرة</mark>
+<mark lang="id">Biarkan kosong</mark></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- PART 2 -->
+<section class="part" id="breadboard">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">The breadboard</h2>
+<h2 lang="ar">لوحة التجارب</h2>
+<h2 lang="id">Breadboard</h2>
+<p class="lead" lang="en">Inside the breadboard are <mark>metal strips</mark>. Holes on the same strip are connected. Holes on different strips are not.</p>
+<p class="lead" lang="ar">داخل لوحة التجارب <mark>شرائح معدنية</mark>. الثقوب على الشريحة نفسها موصولة ببعضها. والثقوب على شرائح مختلفة غير موصولة.</p>
+<p class="lead" lang="id">Di dalam breadboard ada <mark>strip logam</mark>. Lubang pada strip yang sama saling terhubung. Lubang pada strip berbeda tidak terhubung.</p>
+<div class="pair">
+<div class="card">
+<h4 lang="en">Middle area: short strips of 5</h4>
+<h4 lang="ar">المنطقة الوسطى: شرائح قصيرة من 5</h4>
+<h4 lang="id">Area tengah: strip pendek berisi 5</h4>
+<p lang="en">Each numbered <b>column</b> has two strips: holes <b>a to e</b> are joined, and holes <b>f to j</b> are joined. The <b>gap in the middle</b> separates them.</p>
+<p lang="ar">كل <b>عمود</b> مرقّم له شريحتان: الثقوب <b>a إلى e</b> موصولة، والثقوب <b>f إلى j</b> موصولة. و<b>الفجوة في الوسط</b> تفصل بينهما.</p>
+<p lang="id">Setiap <b>kolom</b> bernomor punya dua strip: lubang <b>a sampai e</b> terhubung, dan lubang <b>f sampai j</b> terhubung. <b>Celah di tengah</b> memisahkan keduanya.</p>
+</div>
+<div class="card">
+<h4 lang="en">Edges: long power rails</h4>
+<h4 lang="ar">الحواف: سكك طاقة طويلة</h4>
+<h4 lang="id">Tepi: rel daya yang panjang</h4>
+<p lang="en">The long lines marked <b style="color:var(--red)">+ (red)</b> and <b style="color:var(--volt)">− (blue)</b> run along the whole board. Use them for <b>5V</b> and <b>GND</b>, so many parts can reach power.</p>
+<p lang="ar">الخطوط الطويلة المكتوب عليها <b style="color:var(--red)">+ (أحمر)</b> و<b style="color:var(--volt)">− (أزرق)</b> تمتد على اللوحة كلها. استخدمها لـ <b>5V</b> و<b>GND</b> ليصل التيار إلى أجزاء كثيرة.</p>
+<p lang="id">Garis panjang bertanda <b style="color:var(--red)">+ (merah)</b> dan <b style="color:var(--volt)">− (biru)</b> membentang di seluruh papan. Pakai untuk <b>5V</b> dan <b>GND</b>, supaya banyak komponen bisa mendapat daya.</p>
+</div>
+</div>
+<div class="lab">
+<h3 lang="en">Try it: which holes are connected?</h3>
+<h3 lang="ar">جرّبها: أي الثقوب موصولة؟</h3>
+<h3 lang="id">Coba: lubang mana yang terhubung?</h3>
+<p lang="en">Click a hole. All holes connected to it turn <b style="color:var(--farad)">green</b>. Then click a second hole to test if the two are connected. Use <b>X-ray</b> to see the metal strips inside.</p>
+<p lang="ar">انقر ثقباً. كل الثقوب الموصولة به تصبح <b style="color:var(--farad)">خضراء</b>. ثم انقر ثقباً ثانياً لتختبر هل هما موصولان. استخدم <b>X-ray</b> لترى الشرائح المعدنية في الداخل.</p>
+<p lang="id">Klik sebuah lubang. Semua lubang yang terhubung dengannya menjadi <b style="color:var(--farad)">hijau</b>. Lalu klik lubang kedua untuk menguji apakah keduanya terhubung. Pakai <b>X-ray</b> untuk melihat strip logam di dalam.</p>
+<svg aria-label="Breadboard with 30 columns, rows a to j and power rails. Click holes to see which are connected." class="diagram" data-label-ar="لوحة تجارب بـ 30 عموداً وصفوف a إلى j وسكك طاقة. انقر الثقوب لترى أيها موصول." data-label-id="Breadboard dengan 30 kolom, baris a sampai j, dan rel daya. Klik lubang untuk melihat mana yang terhubung." id="bb" role="group" viewbox="0 0 640 380"></svg>
+<div class="lab-row">
+<button aria-pressed="false" class="btn" id="bbX" lang="en" type="button">X-ray: show metal strips</button>
+<button aria-pressed="false" class="btn" id="bbX" lang="ar" type="button">الأشعة السينية: أظهر الشرائح المعدنية</button>
+<button aria-pressed="false" class="btn" id="bbX" lang="id" type="button">X-ray: tampilkan strip logam</button>
+<button class="btn" id="bbReset" lang="en" type="button">Clear</button>
+<button class="btn" id="bbReset" lang="ar" type="button">مسح</button>
+<button class="btn" id="bbReset" lang="id" type="button">Hapus</button>
+</div>
+<div aria-live="polite" class="bb-out" id="bbOut" lang="en">Click any hole to start.</div>
+<div aria-live="polite" class="bb-out" id="bbOut" lang="ar">انقر أي ثقب لتبدأ.</div>
+<div aria-live="polite" class="bb-out" id="bbOut" lang="id">Klik lubang mana pun untuk mulai.</div>
+</div>
+<div class="note" lang="en"><strong>The middle gap</strong>Chips and buttons sit <mark>across the gap</mark>. Then each leg is in its own strip, so the legs are not joined to each other.</div>
+<div class="note" lang="ar"><strong>الفجوة الوسطى</strong>الشرائح والأزرار توضع <mark>عبر الفجوة</mark>. فتكون كل رجل في شريحتها، فلا تتصل الأرجل ببعضها.</div>
+<div class="note" lang="id"><strong>Celah tengah</strong>Chip dan tombol dipasang <mark>melintasi celah</mark>. Dengan begitu setiap kakinya ada di stripnya sendiri, sehingga kaki-kakinya tidak saling terhubung.</div>
+<div class="note warn" lang="en"><strong>Your kit's breadboard may be bigger</strong>It may have more columns (for example 63 instead of 30). It works the same way. On some long breadboards the power rails are <b>split in the middle</b>: look for a break in the red and blue lines. If you see one, join the two halves with a short wire.</div>
+<div class="note warn" lang="ar"><strong>قد تكون لوحة تجارب طقمك أكبر</strong>قد تحتوي أعمدة أكثر (مثلاً 63 بدل 30). تعمل بالطريقة نفسها. في بعض اللوحات الطويلة تكون سكك الطاقة <b>مقسومة في الوسط</b>: ابحث عن انقطاع في الخطين الأحمر والأزرق. إذا رأيته فصِل النصفين بسلك قصير.</div>
+<div class="note warn" lang="id"><strong>Breadboard kitmu mungkin lebih besar</strong>Mungkin punya lebih banyak kolom (misalnya 63, bukan 30). Cara kerjanya sama. Pada beberapa breadboard panjang, rel daya <b>terbagi di tengah</b>: cari putusnya garis merah dan biru. Jika ada, sambungkan kedua belahan dengan kabel pendek.</div>
+</section>
+<!-- PART 3 -->
+<section class="part" id="connect">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Board + breadboard: bring power to the rails</h2>
+<h2 lang="ar">اللوحة + لوحة التجارب: أوصل الطاقة إلى السكك</h2>
+<h2 lang="id">Papan + breadboard: bawa daya ke rel</h2>
+<p class="lead" lang="en">Almost every project starts the same way: <mark>5V to the red + rail</mark> and <mark>GND to the blue − rail</mark>.</p>
+<p class="lead" lang="ar">تبدأ كل المشاريع تقريباً بالطريقة نفسها: <mark>5V إلى سكة + الحمراء</mark> و<mark>GND إلى سكة − الزرقاء</mark>.</p>
+<p class="lead" lang="id">Hampir setiap proyek dimulai dengan cara yang sama: <mark>5V ke rel + merah</mark> dan <mark>GND ke rel − biru</mark>.</p>
+<figure>
+<svg aria-label="Wiring: a red wire from the board's 5V pin to the plus rail, and a black wire from a GND pin to the minus rail" data-label-ar="التوصيل: سلك أحمر من دبوس 5V في اللوحة إلى سكة +، وسلك أسود من دبوس GND إلى سكة −" data-label-id="Pengkabelan: kabel merah dari pin 5V papan ke rel plus, dan kabel hitam dari pin GND ke rel minus" role="img" viewbox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="300" width="640"></rect>
+<rect fill="#00878F" height="200" rx="10" width="230" x="20" y="40"></rect>
+<rect fill="#B8C2CF" height="34" rx="3" width="40" x="8" y="64"></rect>
+<text fill="#fff" font-size="22" font-weight="800" text-anchor="middle" x="135" y="140">UNO</text>
+<rect fill="#1B2A41" height="18" width="140" x="96" y="214"></rect>
+<g fill="#fff" font-size="10" text-anchor="middle">
+<text x="112" y="206">3.3V</text><text font-weight="700" x="140" y="206">5V</text><text font-weight="700" x="168" y="206">GND</text><text x="196" y="206">GND</text><text x="222" y="206">VIN</text>
+</g>
+<g fill="#D9B54A"><rect height="8" width="8" x="108" y="219"></rect><rect height="8" width="8" x="136" y="219"></rect><rect height="8" width="8" x="164" y="219"></rect><rect height="8" width="8" x="192" y="219"></rect><rect height="8" width="8" x="218" y="219"></rect></g>
+<rect fill="#F4F1EA" height="240" rx="8" stroke="#C9C2B3" width="290" x="330" y="30"></rect>
+<line stroke="#C62F2F" stroke-width="2.5" x1="340" x2="610" y1="216" y2="216"></line>
+<line stroke="#2563C9" stroke-width="2.5" x1="340" x2="610" y1="258" y2="258"></line>
+<text dy="-6" fill="#C62F2F" font-size="14" font-weight="700" text-anchor="end" x="614" y="214">+</text>
+<text dy="14" fill="#2563C9" font-size="14" font-weight="700" text-anchor="end" x="614" y="256">−</text>
+<g fill="#3B4656">
+<rect height="6" width="6" x="350" y="224"></rect><rect height="6" width="6" x="370" y="224"></rect><rect height="6" width="6" x="390" y="224"></rect><rect height="6" width="6" x="410" y="224"></rect><rect height="6" width="6" x="430" y="224"></rect><rect height="6" width="6" x="460" y="224"></rect><rect height="6" width="6" x="480" y="224"></rect><rect height="6" width="6" x="500" y="224"></rect><rect height="6" width="6" x="520" y="224"></rect><rect height="6" width="6" x="540" y="224"></rect>
+<rect height="6" width="6" x="350" y="242"></rect><rect height="6" width="6" x="370" y="242"></rect><rect height="6" width="6" x="390" y="242"></rect><rect height="6" width="6" x="410" y="242"></rect><rect height="6" width="6" x="430" y="242"></rect><rect height="6" width="6" x="460" y="242"></rect><rect height="6" width="6" x="480" y="242"></rect><rect height="6" width="6" x="500" y="242"></rect><rect height="6" width="6" x="520" y="242"></rect><rect height="6" width="6" x="540" y="242"></rect>
+</g>
+<rect fill="#F4F1EA" height="160" width="270" x="340" y="40"></rect>
+<text fill="#9A927F" font-size="13" lang="en" text-anchor="middle" x="475" y="120">(rows a to j: parts go here later)</text>
+<text fill="#9A927F" font-size="13" lang="ar" text-anchor="middle" x="475" y="120">(الصفوف a إلى j: ستوضع الأجزاء هنا لاحقاً)</text>
+<text fill="#9A927F" font-size="13" lang="id" text-anchor="middle" x="475" y="120">(baris a sampai j: komponen dipasang di sini nanti)</text>
+<path d="M140 223 V 270 H 300 V 227 H 353" fill="none" stroke="#C62F2F" stroke-linejoin="round" stroke-width="5"></path>
+<path d="M168 223 V 286 H 316 V 245 H 373" fill="none" stroke="#1B2A41" stroke-linejoin="round" stroke-width="5"></path>
+<circle cx="353" cy="227" fill="#C62F2F" r="5"></circle><circle cx="373" cy="245" fill="#1B2A41" r="5"></circle>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="en" x="20" y="24">Red wire: 5V → + rail.  Black wire: GND → − rail.</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="ar" x="20" y="24">سلك أحمر: 5V ← سكة +.  سلك أسود: GND ← سكة −.</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="id" x="20" y="24">Kabel merah: 5V → rel +.  Kabel hitam: GND → rel −.</text>
+</svg>
+<figcaption lang="en">Wiring diagram. Use <b>red</b> wires for plus and <b>black</b> (or blue) for minus. Then everyone can read your circuit.</figcaption>
+<figcaption lang="ar">مخطط التوصيل. استخدم أسلاكاً <b>حمراء</b> للموجب و<b>سوداء</b> (أو زرقاء) للسالب. عندها يستطيع الجميع قراءة دارتك.</figcaption>
+<figcaption lang="id">Diagram pengkabelan. Pakai kabel <b>merah</b> untuk plus dan <b>hitam</b> (atau biru) untuk minus. Dengan begitu semua orang bisa membaca rangkaianmu.</figcaption>
+</figure>
+<div class="note danger" lang="en"><strong>Never connect 5V straight to GND</strong>A wire from 5V (or the + rail) directly to GND (or the − rail) is a <b>short circuit</b>. The board can get hot or switch off. Always have a part, like an LED with a resistor, in between.</div>
+<div class="note danger" lang="ar"><strong>لا توصل 5V مباشرة بـ GND أبداً</strong>سلك من 5V (أو سكة +) مباشرة إلى GND (أو سكة −) هو <b>قصر دارة</b>. قد تسخن اللوحة أو تنطفئ. ضع دائماً جزءاً بينهما، مثل LED مع مقاومة.</div>
+<div class="note danger" lang="id"><strong>Jangan pernah menyambung 5V langsung ke GND</strong>Kabel dari 5V (atau rel +) langsung ke GND (atau rel −) adalah <b>korsleting</b>. Papan bisa panas atau mati. Selalu pasang komponen di antaranya, seperti LED dengan resistor.</div>
+<ol class="steps">
+<li lang="en"><mark>Unplug the USB cable</mark> before you change wires.</li>
+<li lang="ar"><mark>افصل كابل USB</mark> قبل أن تغيّر الأسلاك.</li>
+<li lang="id"><mark>Cabut kabel USB</mark> sebelum mengubah kabel.</li>
+<li lang="en">Build the circuit. Check every wire with the diagram.</li>
+<li lang="ar">ابنِ الدارة. افحص كل سلك مع المخطط.</li>
+<li lang="id">Rangkai rangkaiannya. Periksa setiap kabel dengan diagram.</li>
+<li lang="en">Plug in the USB cable again.</li>
+<li lang="ar">صِل كابل USB من جديد.</li>
+<li lang="id">Sambungkan kabel USB lagi.</li>
+</ol>
+</section>
+<!-- PART 4 -->
+<section class="part" id="tinkercad">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Find the same parts in Tinkercad</h2>
+<h2 lang="ar">جد الأجزاء نفسها في Tinkercad</h2>
+<h2 lang="id">Temukan komponen yang sama di Tinkercad</h2>
+<p class="lead" lang="en">Tinkercad has the same board and breadboard. It even shows you which holes are connected.</p>
+<p class="lead" lang="ar">في Tinkercad اللوحة ولوحة التجارب نفسهما. بل يُظهر لك أي الثقوب موصولة.</p>
+<p class="lead" lang="id">Tinkercad punya papan dan breadboard yang sama. Bahkan ia menunjukkan lubang mana yang terhubung.</p>
+<ol class="steps">
+<li lang="en">Open your Tinkercad circuit from Lesson 0.2, or make a new one (<span class="ui">+ Create</span> → <span class="ui">Circuit</span>).</li>
+<li lang="ar">افتح دارة Tinkercad من الدرس 0.2، أو اصنع واحدة جديدة (<span class="ui">+ Create</span> ← <span class="ui">Circuit</span>).</li>
+<li lang="id">Buka rangkaian Tinkercad dari Pelajaran 0.2, atau buat yang baru (<span class="ui">+ Create</span> → <span class="ui">Circuit</span>).</li>
+<li lang="en">In <b>Components</b>, search for <b>Breadboard</b> and drag <b>Breadboard Small</b> onto the workplane next to the Arduino.</li>
+<li lang="ar">في <b>Components</b> ابحث عن <b>Breadboard</b> واسحب <b>Breadboard Small</b> إلى مساحة العمل بجانب Arduino.</li>
+<li lang="id">Di <b>Components</b>, cari <b>Breadboard</b> dan seret <b>Breadboard Small</b> ke bidang kerja di samping Arduino.</li>
+<li lang="en">Move the mouse over a hole. Tinkercad <mark>shows the connected holes in green</mark>. Compare it with the lab above.</li>
+<li lang="ar">حرّك الفأرة فوق ثقب. يُظهر Tinkercad <mark>الثقوب الموصولة بالأخضر</mark>. قارنه بالمختبر أعلاه.</li>
+<li lang="id">Gerakkan mouse di atas sebuah lubang. Tinkercad <mark>menampilkan lubang yang terhubung dengan warna hijau</mark>. Bandingkan dengan lab di atas.</li>
+<li lang="en">Draw a wire: click the <b>5V</b> pin, then click a hole in the <b>+</b> rail. Click the wire and pick <b>red</b> in the tool bar.</li>
+<li lang="ar">ارسم سلكاً: انقر الدبوس <b>5V</b> ثم انقر ثقباً في سكة <b>+</b>. انقر السلك واختر <b>الأحمر</b> من شريط الأدوات.</li>
+<li lang="id">Gambar kabel: klik pin <b>5V</b>, lalu klik lubang di rel <b>+</b>. Klik kabelnya dan pilih <b>merah</b> di bilah alat.</li>
+<li lang="en">Draw a second wire from <b>GND</b> to the <b>−</b> rail and make it <b>black</b>.</li>
+<li lang="ar">ارسم سلكاً ثانياً من <b>GND</b> إلى سكة <b>−</b> واجعله <b>أسود</b>.</li>
+<li lang="id">Gambar kabel kedua dari <b>GND</b> ke rel <b>−</b> dan buat <b>hitam</b>.</li>
+<li lang="en">Hover over a pin of the Arduino: Tinkercad shows its name, like <b>5V</b> or <b>Digital pin 13</b>.</li>
+<li lang="ar">مرّر المؤشر فوق دبوس في Arduino: يعرض Tinkercad اسمه، مثل <b>5V</b> أو <b>Digital pin 13</b>.</li>
+<li lang="id">Arahkan kursor ke sebuah pin Arduino: Tinkercad menampilkan namanya, seperti <b>5V</b> atau <b>Digital pin 13</b>.</li>
+</ol>
+<div class="note" lang="en"><strong>Bend a wire</strong>While you draw a wire, click on empty spots to add corners. Neat wires make mistakes easier to find.</div>
+<div class="note" lang="ar"><strong>اثنِ سلكاً</strong>أثناء رسم السلك انقر على أماكن فارغة لإضافة زوايا. الأسلاك المرتبة تسهّل إيجاد الأخطاء.</div>
+<div class="note" lang="id"><strong>Tekuk kabel</strong>Saat menggambar kabel, klik tempat kosong untuk menambah sudut. Kabel yang rapi memudahkan mencari kesalahan.</div>
+</section>
+<!-- HELP -->
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist for any breadboard circuit</h2>
+<h2 lang="ar">قائمة فحص لأي دارة على لوحة التجارب</h2>
+<h2 lang="id">Daftar periksa untuk setiap rangkaian breadboard</h2>
+<p class="lead" lang="en">Use this list in every project of the course. <span class="check-progress" data-for="breadboard"></span></p>
+<p class="lead" lang="ar">استخدم هذه القائمة في كل مشروع من الدورة. <span class="check-progress" data-for="breadboard"></span></p>
+<p class="lead" lang="id">Pakai daftar ini di setiap proyek kursus. <span class="check-progress" data-for="breadboard"></span></p>
+<ul class="checklist" data-key="breadboard">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Is the ON light of the board on?</span>
+<span class="q" lang="ar">هل ضوء ON في اللوحة مضاء؟</span>
+<span class="q" lang="id">Apakah lampu ON di papan menyala?</span><span class="fix" lang="en">No light: check the USB cable. If it goes out when you plug in a wire, you may have a short circuit. Unplug at once and check the wires.</span>
+<span class="fix" lang="ar">لا ضوء: افحص كابل USB. إذا انطفأ عند توصيل سلك فقد يكون عندك قصر دارة. افصل فوراً وافحص الأسلاك.</span>
+<span class="fix" lang="id">Tidak ada lampu: periksa kabel USB. Jika padam saat kamu memasang kabel, mungkin ada korsleting. Cabut segera dan periksa kabelnya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Are 5V and GND connected to the rails?</span>
+<span class="q" lang="ar">هل 5V وGND موصولان بالسكتين؟</span>
+<span class="q" lang="id">Apakah 5V dan GND tersambung ke rel?</span><span class="fix" lang="en">Red wire from 5V to +, black wire from GND to −. Without GND, nothing works.</span>
+<span class="fix" lang="ar">سلك أحمر من 5V إلى +، وسلك أسود من GND إلى −. بدون GND لا يعمل شيء.</span>
+<span class="fix" lang="id">Kabel merah dari 5V ke +, kabel hitam dari GND ke −. Tanpa GND, tidak ada yang bekerja.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Is the power rail split in the middle?</span>
+<span class="q" lang="ar">هل سكة الطاقة مقسومة في الوسط؟</span>
+<span class="q" lang="id">Apakah rel daya terbagi di tengah?</span><span class="fix" lang="en">On long breadboards, look for a gap in the red and blue lines. Join the halves with a short wire.</span>
+<span class="fix" lang="ar">في اللوحات الطويلة ابحث عن فجوة في الخطين الأحمر والأزرق. صِل النصفين بسلك قصير.</span>
+<span class="fix" lang="id">Pada breadboard panjang, cari celah di garis merah dan biru. Sambungkan kedua belahan dengan kabel pendek.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Are both legs of a part in the same strip?</span>
+<span class="q" lang="ar">هل رجلا الجزء في الشريحة نفسها؟</span>
+<span class="q" lang="id">Apakah kedua kaki komponen ada di strip yang sama?</span><span class="fix" lang="en">Then the part is skipped (shorted). Put each leg in a different column.</span>
+<span class="fix" lang="ar">عندها يُتجاوز الجزء (قصر). ضع كل رجل في عمود مختلف.</span>
+<span class="fix" lang="id">Maka komponen itu dilewati (korsleting). Taruh setiap kaki di kolom yang berbeda.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Is the wire in the same column as the part's leg?</span>
+<span class="q" lang="ar">هل السلك في العمود نفسه الذي فيه رجل الجزء؟</span>
+<span class="q" lang="id">Apakah kabel ada di kolom yang sama dengan kaki komponen?</span><span class="fix" lang="en">Count the column numbers. One hole off is the most common mistake.</span>
+<span class="fix" lang="ar">عُدّ أرقام الأعمدة. ثقب واحد خطأ هو أشيع غلطة.</span>
+<span class="fix" lang="id">Hitung nomor kolomnya. Meleset satu lubang adalah kesalahan paling umum.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Is the wire in the right pin of the board?</span>
+<span class="q" lang="ar">هل السلك في الدبوس الصحيح من اللوحة؟</span>
+<span class="q" lang="id">Apakah kabel ada di pin papan yang benar?</span><span class="fix" lang="en">Read the small labels next to the pins. Pin 12 and pin 13 are easy to mix up.</span>
+<span class="fix" lang="ar">اقرأ الكتابات الصغيرة بجانب الدبابيس. من السهل الخلط بين الدبوس 12 والدبوس 13.</span>
+<span class="fix" lang="id">Baca label kecil di samping pin. Pin 12 dan pin 13 mudah tertukar.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Are all wires pushed in firmly?</span>
+<span class="q" lang="ar">هل كل الأسلاك مدفوعة بإحكام؟</span>
+<span class="q" lang="id">Apakah semua kabel terpasang dengan kuat?</span><span class="fix" lang="en">A loose wire looks fine but does not connect. Push each one in, or try another wire.</span>
+<span class="fix" lang="ar">سلك مرتخٍ يبدو سليماً لكنه لا يتصل. ادفع كل سلك، أو جرّب سلكاً آخر.</span>
+<span class="fix" lang="id">Kabel yang longgar tampak baik tetapi tidak tersambung. Dorong setiap kabel, atau coba kabel lain.</span></span></label></li>
+</ul>
+</section>
+<!-- PRACTICE -->
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Which part of the board runs your code?</summary>
+<summary lang="ar">1. أي جزء من اللوحة يشغّل شيفرتك؟</summary>
+<summary lang="id">1. Bagian papan mana yang menjalankan kodemu?</summary><div class="answer" lang="en">The microcontroller (on an Arduino Uno it is the ATmega328P).</div>
+<div class="answer" lang="ar">المتحكم الدقيق (في Arduino Uno هو ATmega328P).</div>
+<div class="answer" lang="id">Mikrokontroler (di Arduino Uno adalah ATmega328P).</div></details>
+<details><summary lang="en">2. Are holes <b>7b</b> and <b>7d</b> connected?</summary>
+<summary lang="ar">2. هل الثقبان <b>7b</b> و<b>7d</b> موصولان؟</summary>
+<summary lang="id">2. Apakah lubang <b>7b</b> dan <b>7d</b> terhubung?</summary><div class="answer" lang="en">Yes. Same column (7) and both in a to e.</div>
+<div class="answer" lang="ar">نعم. العمود نفسه (7) وكلاهما في a إلى e.</div>
+<div class="answer" lang="id">Ya. Kolom yang sama (7) dan keduanya di a sampai e.</div></details>
+<details><summary lang="en">3. Are holes <b>7c</b> and <b>7h</b> connected?</summary>
+<summary lang="ar">3. هل الثقبان <b>7c</b> و<b>7h</b> موصولان؟</summary>
+<summary lang="id">3. Apakah lubang <b>7c</b> dan <b>7h</b> terhubung?</summary><div class="answer" lang="en">No. They are in the same column, but on different sides of the middle gap.</div>
+<div class="answer" lang="ar">لا. هما في العمود نفسه لكن على جانبين مختلفين من الفجوة الوسطى.</div>
+<div class="answer" lang="id">Tidak. Keduanya di kolom yang sama, tetapi di sisi berbeda dari celah tengah.</div></details>
+<details><summary lang="en">4. Are holes <b>3a</b> and <b>4a</b> connected?</summary>
+<summary lang="ar">4. هل الثقبان <b>3a</b> و<b>4a</b> موصولان؟</summary>
+<summary lang="id">4. Apakah lubang <b>3a</b> dan <b>4a</b> terhubung?</summary><div class="answer" lang="en">No. Different columns are different strips.</div>
+<div class="answer" lang="ar">لا. الأعمدة المختلفة شرائح مختلفة.</div>
+<div class="answer" lang="id">Tidak. Kolom berbeda adalah strip berbeda.</div></details>
+<details><summary lang="en">5. Why should you not use pins 0 and 1?</summary>
+<summary lang="ar">5. لماذا يجب ألا تستخدم الدبوسين 0 و1؟</summary>
+<summary lang="id">5. Mengapa kamu sebaiknya tidak memakai pin 0 dan 1?</summary><div class="answer" lang="en">They are used by USB to upload code and to send messages to the Serial Monitor.</div>
+<div class="answer" lang="ar">يستخدمهما USB لرفع الشيفرة ولإرسال الرسائل إلى Serial Monitor.</div>
+<div class="answer" lang="id">Keduanya dipakai oleh USB untuk mengunggah kode dan mengirim pesan ke Serial Monitor.</div></details>
+<details><summary lang="en">6. Which pins can dim an LED, and how can you tell?</summary>
+<summary lang="ar">6. أي الدبابيس تستطيع تعتيم LED، وكيف تعرف؟</summary>
+<summary lang="id">6. Pin mana yang bisa meredupkan LED, dan bagaimana kamu tahu?</summary><div class="answer" lang="en">Pins 3, 5, 6, 9, 10 and 11. They have a <b>~</b> next to the number (PWM).</div>
+<div class="answer" lang="ar">الدبابيس 3 و5 و6 و9 و10 و11. بجانب رقمها علامة <b>~</b> (PWM).</div>
+<div class="answer" lang="id">Pin 3, 5, 6, 9, 10, dan 11. Di samping nomornya ada tanda <b>~</b> (PWM).</div></details>
+<details><summary lang="en">7. What is a short circuit, and how do you avoid it?</summary>
+<summary lang="ar">7. ما قصر الدارة، وكيف تتجنبه؟</summary>
+<summary lang="id">7. Apa itu korsleting, dan bagaimana menghindarinya?</summary><div class="answer" lang="en">A direct wire from 5V (plus) to GND (minus) with nothing in between. Avoid it by always having a part in the path and by unplugging USB while you change wires.</div>
+<div class="answer" lang="ar">سلك مباشر من 5V (موجب) إلى GND (سالب) دون شيء بينهما. تتجنبه بوضع جزء دائماً في المسار وبفصل USB أثناء تغيير الأسلاك.</div>
+<div class="answer" lang="id">Kabel langsung dari 5V (plus) ke GND (minus) tanpa apa pun di antaranya. Hindari dengan selalu memasang komponen di jalurnya dan mencabut USB saat mengubah kabel.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td lang="en">Microcontroller</td>
+<td lang="ar">المتحكم الدقيق</td>
+<td lang="id">Mikrokontroler</td><td lang="en">The brain: runs your sketch</td>
+<td lang="ar">العقل: يشغّل الـ sketch</td>
+<td lang="id">Otak: menjalankan sketch</td></tr>
+<tr><td lang="en">Digital pins 2–13</td>
+<td lang="ar">الدبابيس الرقمية 2–13</td>
+<td lang="id">Pin digital 2–13</td><td lang="en">ON / OFF. ~ pins can also dim (PWM)</td>
+<td lang="ar">تشغيل / إيقاف. الدبابيس ~ تعتّم أيضاً (PWM)</td>
+<td lang="id">HIDUP / MATI. Pin ~ juga bisa meredupkan (PWM)</td></tr>
+<tr><td lang="en">Analog pins A0–A5</td>
+<td lang="ar">الدبابيس التماثلية A0–A5</td>
+<td lang="id">Pin analog A0–A5</td><td lang="en">Measure 0–5 V as 0–1023</td>
+<td lang="ar">تقيس 0–5 فولت كـ 0–1023</td>
+<td lang="id">Mengukur 0–5 V sebagai 0–1023</td></tr>
+<tr><td lang="en">5V / GND</td>
+<td lang="ar">5V / GND</td>
+<td lang="id">5V / GND</td><td lang="en">Plus / minus for your circuit</td>
+<td lang="ar">موجب / سالب لدارتك</td>
+<td lang="id">Plus / minus untuk rangkaianmu</td></tr>
+<tr><td lang="en">L light</td>
+<td lang="ar">ضوء L</td>
+<td lang="id">Lampu L</td><td lang="en">Built-in LED on pin 13</td>
+<td lang="ar">LED مدمج على الدبوس 13</td>
+<td lang="id">LED bawaan di pin 13</td></tr>
+<tr><td lang="en">Breadboard columns</td>
+<td lang="ar">أعمدة لوحة التجارب</td>
+<td lang="id">Kolom breadboard</td><td lang="en">a–e joined, f–j joined, the middle gap separates</td>
+<td lang="ar">a–e موصولة، f–j موصولة، والفجوة الوسطى تفصل</td>
+<td lang="id">a–e terhubung, f–j terhubung, celah tengah memisahkan</td></tr>
+<tr><td lang="en">Power rails</td>
+<td lang="ar">سكك الطاقة</td>
+<td lang="id">Rel daya</td><td lang="en">Long lines: + red for 5V, − blue for GND</td>
+<td lang="ar">خطوط طويلة: + أحمر لـ 5V، − أزرق لـ GND</td>
+<td lang="id">Garis panjang: + merah untuk 5V, − biru untuk GND</td></tr>
+<tr><td lang="en">Safety</td>
+<td lang="ar">السلامة</td>
+<td lang="id">Keselamatan</td><td lang="en">Unplug USB to change wires. Never 5V straight to GND</td>
+<td lang="ar">افصل USB لتغيير الأسلاك. لا 5V مباشرة إلى GND أبداً</td>
+<td lang="id">Cabut USB untuk mengubah kabel. Jangan pernah 5V langsung ke GND</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="0-2-tinkercad-first-simulation.html" lang="en"><small>← Previous lesson</small>0.2 Tinkercad: your first simulation</a>
+<a href="0-2-tinkercad-first-simulation.html" lang="ar"><small>→ الدرس السابق</small>0.2 Tinkercad: أول محاكاة</a>
+<a href="0-2-tinkercad-first-simulation.html" lang="id"><small>← Pelajaran sebelumnya</small>0.2 Tinkercad: simulasi pertama</a>
+<a class="next" href="1-1-talk-to-your-computer.html" lang="en"><small>Next lesson →</small>1.1 Talk to your computer</a>
+<a class="next" href="1-1-talk-to-your-computer.html" lang="ar"><small>الدرس التالي ←</small>1.1 تحدّث مع حاسوبك</a>
+<a class="next" href="1-1-talk-to-your-computer.html" lang="id"><small>Pelajaran berikutnya →</small>1.1 Bicara dengan komputermu</a>
+</nav>
+<footer lang="en">Arduino beginner module · Part 0 · Lesson 0.3</footer>
+<footer lang="ar">وحدة Arduino للمبتدئين · الجزء 0 · الدرس 0.3</footer>
+<footer lang="id">Modul Arduino untuk pemula · Bagian 0 · Pelajaran 0.3</footer>
+</div>
+<script src="../assets/common.js"></script>
 <script>
 (function () {
   "use strict";
@@ -370,16 +638,16 @@
   var rowsTop = "abcde", rowsBot = "fghij";
   var yTop = [100, 118, 136, 154, 172], yBot = [214, 232, 250, 268, 286];
   var rails = [
-    { id: "T+", y: 30, name: "top + rail", col: "#C62F2F" },
-    { id: "T-", y: 48, name: "top − rail", col: "#2563C9" },
-    { id: "B-", y: 330, name: "bottom − rail", col: "#2563C9" },
-    { id: "B+", y: 348, name: "bottom + rail", col: "#C62F2F" }
+    { id: "T+", y: 30, name: I18N.t({"en":"top + rail","ar":"سكة + العليا","id":"rel + atas"}), col: "#C62F2F" },
+    { id: "T-", y: 48, name: I18N.t({"en":"top − rail","ar":"سكة − العليا","id":"rel − atas"}), col: "#2563C9" },
+    { id: "B-", y: 330, name: I18N.t({"en":"bottom − rail","ar":"سكة − السفلية","id":"rel − bawah"}), col: "#2563C9" },
+    { id: "B+", y: 348, name: I18N.t({"en":"bottom + rail","ar":"سكة + السفلية","id":"rel + bawah"}), col: "#C62F2F" }
   ];
   svg.appendChild(el("rect", { "class": "body", x: 10, y: 10, width: 620, height: 360, rx: 10, fill: "#F4F1EA", stroke: "#C9C2B3" }));
   var strips = el("g", {});
   svg.appendChild(strips);
   svg.appendChild(el("rect", { x: 10, y: 186, width: 620, height: 14, fill: "#E3DDD0" }));
-  svg.appendChild(el("text", { x: 320, y: 197, "font-size": 10, fill: "#9A927F", "text-anchor": "middle" }, "middle gap"));
+  svg.appendChild(el("text", { x: 320, y: 197, "font-size": 10, fill: "#9A927F", "text-anchor": "middle" }, I18N.t({"en":"middle gap","ar":"الفجوة الوسطى","id":"celah tengah"})));
 
   var holes = [], groups = {};
   function addHole(x, y, g, label) {
@@ -431,9 +699,9 @@
     var g = h.getAttribute("data-g");
     if (g.charAt(0) === "c") {
       var col = g.slice(1, -1), side = g.slice(-1) === "t" ? "a to e" : "f to j";
-      return "hole <b>" + h.getAttribute("data-label") + "</b> (column " + col + ", rows " + side + ")";
+      return I18N.f({en:"hole <b>{l}</b> (column {c}, rows {r})",ar:"الثقب <b>{l}</b> (العمود {c}، الصفوف {r})",id:"lubang <b>{l}</b> (kolom {c}, baris {r})"},{l:h.getAttribute("data-label"),c:col,r:side});
     }
-    return "a hole in the <b>" + h.getAttribute("data-label") + "</b>";
+    return I18N.f({en:"a hole in the <b>{l}</b>",ar:"ثقب في <b>{l}</b>",id:"sebuah lubang di <b>{l}</b>"},{l:h.getAttribute("data-label")});
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function clearMarks() {
@@ -446,31 +714,27 @@
       groups[h.getAttribute("data-g")].forEach(function (o) { o.classList.add("hl"); });
       h.classList.add("pickA");
       var n = groups[h.getAttribute("data-g")].length;
-      out.innerHTML = "You picked " + describe(h) + ". It is connected to the " + (n - 1) +
-        " green holes. Now click a second hole to test it.";
+      out.innerHTML = I18N.f({en:"You picked {d}. It is connected to the {n} green holes. Now click a second hole to test it.",ar:"اخترت {d}. وهو موصول بـ {n} من الثقوب الخضراء. الآن انقر ثقباً ثانياً لتختبره.",id:"Kamu memilih {d}. Terhubung ke {n} lubang hijau. Sekarang klik lubang kedua untuk mengujinya."},{d:describe(h),n:(n - 1)});
     } else {
       h.classList.add("pickB");
       var same = h.getAttribute("data-g") === first.getAttribute("data-g");
-      out.innerHTML = cap(describe(first)) + " and " + describe(h) + ": " +
-        (same ? '<b class="yes">connected</b>. They are on the same metal strip.'
-              : '<b class="no">NOT connected</b>. They are on different strips.') +
-        " Click any hole to start again.";
+      out.innerHTML = I18N.f({en:"{a} and {b}: {x} Click any hole to start again.",ar:"{a} و{b}: {x} انقر أي ثقب لتبدأ من جديد.",id:"{a} dan {b}: {x} Klik lubang mana pun untuk mulai lagi."},{a:cap(describe(first)),b:describe(h),x:(same ? I18N.t({en:'<b class="yes">connected</b>. They are on the same metal strip.',ar:'<b class="yes">موصولان</b>. هما على الشريحة المعدنية نفسها.',id:'<b class="yes">terhubung</b>. Keduanya ada di strip logam yang sama.'})
+              : I18N.t({en:'<b class="no">NOT connected</b>. They are on different strips.',ar:'<b class="no">غير موصولين</b>. هما على شريحتين مختلفتين.',id:'<b class="no">TIDAK terhubung</b>. Keduanya ada di strip yang berbeda.'}))});
       first = null;
     }
   }
   holes.forEach(function (h) { h.addEventListener("click", function () { pick(h); }); });
   document.getElementById("bbReset").addEventListener("click", function () {
-    clearMarks(); first = null; out.textContent = "Click any hole to start.";
+    clearMarks(); first = null; out.textContent = I18N.t({"en":"Click any hole to start.","ar":"انقر أي ثقب لتبدأ.","id":"Klik lubang mana pun untuk mulai."});
   });
   var bX = document.getElementById("bbX");
   bX.addEventListener("click", function () {
     var on = !svg.classList.contains("xray");
     svg.classList.toggle("xray", on);
     bX.setAttribute("aria-pressed", on ? "true" : "false");
-    bX.textContent = on ? "X-ray: hide metal strips" : "X-ray: show metal strips";
+    bX.textContent = on ? I18N.t({"en":"X-ray: hide metal strips","ar":"الأشعة السينية: أخفِ الشرائح المعدنية","id":"X-ray: sembunyikan strip logam"}) : I18N.t({"en":"X-ray: show metal strips","ar":"الأشعة السينية: أظهر الشرائح المعدنية","id":"X-ray: tampilkan strip logam"});
   });
 })();
 </script>
-<script src="../assets/common.js"></script>
 </body>
 </html>
