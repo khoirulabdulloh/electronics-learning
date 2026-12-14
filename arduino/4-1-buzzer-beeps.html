@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="الجرس: صفّارات وإنذارات" data-title-id="Buzzer: bip dan alarm" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Buzzer: Beeps and Alarms</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .hz-lab { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: center; }
   .hz-lab input[type=range] { width: 100%; accent-color: var(--amp); }
@@ -19,113 +20,226 @@
   .timeline { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .hz-lab { grid-template-columns: 1fr; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 4</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 4.1</span>
-      <h1>Buzzer: beeps and alarms</h1>
-      <p>Your board can make <mark>sound</mark>. A buzzer on pin 8 and one command, <code>tone()</code>, give you beeps, alarms and a siren.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="124" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">8</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H260 V95"/><path d="M260 145 V195 H120"/></g>
-        <path d="M260 95 V145" stroke="#1B2A41" stroke-width="3"/>
-        <path d="M260 95 A25 25 0 0 1 260 145 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M296 106 q8 14 0 28"/><path d="M306 98 q13 22 0 44"/><path d="M316 90 q18 30 0 60"/></g>
-        <text x="248" y="92" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
-        <text x="336" y="116" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
-        <text x="336" y="132" font-size="11" fill="#4A5A72">buzzer</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build the buzzer circuit</a></li>
-      <li><a href="#pitch">2. High and low sounds</a></li>
-      <li><a href="#length">3. Beeps with a length</a></li>
-      <li><a href="#siren">4. A siren with a for loop</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 buzzer</b><span>A small black cylinder with a + mark. In Tinkercad: "Piezo".</span></div>
-      <div><b>Breadboard + 3 jumper wires</b><span>A knob from <a href="3-1-turn-a-knob.html">Lesson 3.1</a> for the test project.</span></div>
-      <div><b>Your ears</b><span>On this page, the task boxes play the sound too. Use the 🔊 button to switch it off.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Sound</strong> – air that shakes (vibrates) very fast. Your ear feels the shaking</li>
-      <li><strong>Frequency</strong> – how many times something shakes in one second</li>
-      <li><strong>Hertz (Hz)</strong> – the unit of frequency. 440 Hz = 440 shakes per second</li>
-      <li><strong>Buzzer</strong> – a small part that clicks a thin metal disc to make sound</li>
-      <li><strong>Pitch</strong> – how high or low a sound is. High frequency = high pitch</li>
-      <li><strong>tone()</strong> – makes a sound of a frequency on a pin. <code>noTone()</code> stops it</li>
-    </ul>
-    <div class="note"><strong>Two kinds of buzzer</strong><p>An <b>active</b> buzzer beeps by itself when it gets 5V: it has only one sound. A <b>passive</b> buzzer needs <code>tone()</code> and can play any pitch. In this lesson we use a <b>passive</b> buzzer (Tinkercad's "Piezo" is passive). If your kit has two buzzers, take the one <b>without</b> a sticker on top and with a green board under it.</p></div>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build the buzzer circuit</h2>
-    <p class="lead">The buzzer has two legs. The <mark>long leg (+)</mark> goes to pin 8, the short leg goes to GND. That is the whole circuit.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 8 to the plus leg of buzzer BZ1, the other leg to GND">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="124" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">8</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H260 V95"/><path d="M260 145 V195 H120"/></g>
-        <path d="M260 95 V145" stroke="#1B2A41" stroke-width="3"/>
-        <path d="M260 95 A25 25 0 0 1 260 145 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M296 106 q8 14 0 28"/><path d="M306 98 q13 22 0 44"/><path d="M316 90 q18 30 0 60"/></g>
-        <text x="248" y="92" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
-        <text x="336" y="116" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
-        <text x="336" y="132" font-size="11" fill="#4A5A72">buzzer</text>
-      </svg>
-      <figcaption>Schematic. The half circle is the buzzer; the curved lines show the sound going out. The + leg goes to pin 8.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring41" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: buzzer plus leg in 16e, other leg in 19e; pin 8 to 16a; 19a to the top minus rail; board GND to the top minus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins41" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 8 and GND on the top header"></svg>
-      <figcaption>Pin map: pin 8 and GND are on the <b>top</b> row of the board. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>orange</td><td>board pin 8</td><td>column 16, row a (buzzer + leg)</td></tr>
-      <tr><td>2</td><td>black</td><td>column 19, row a (buzzer short leg)</td><td>top − rail</td></tr>
-      <tr><td>3</td><td>black</td><td>board GND</td><td>top − rail</td></tr>
-    </tbody></table></div>
-    <h3>In Tinkercad</h3>
-    <ol class="steps">
-      <li>In <span class="ui">Components</span>, search for <b>Piezo</b> and drag it onto the breadboard.</li>
-      <li>Hover over its legs: the <b>Positive</b> leg goes to pin 8, the <b>Negative</b> leg to the − rail. Wire GND to the − rail.</li>
-      <li>Paste the code below in the <span class="ui">Code</span> panel (Text mode) and click <span class="ui">Start Simulation</span>. Turn your speakers on: Tinkercad plays the sound.</li>
-    </ol>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 4</span>
+<span class="crumb" lang="ar">Arduino · الجزء 4</span>
+<span class="crumb" lang="id">Arduino · Bagian 4</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 4.1</span>
+<span class="part-num" lang="ar">الدرس 4.1</span>
+<span class="part-num" lang="id">Pelajaran 4.1</span>
+<h1 lang="en">Buzzer: beeps and alarms</h1>
+<h1 lang="ar">الجرس: صفّارات وإنذارات</h1>
+<h1 lang="id">Buzzer: bip dan alarm</h1>
+<p lang="en">Your board can make <mark>sound</mark>. A buzzer on pin 8 and one command, <code>tone()</code>, give you beeps, alarms and a siren.</p>
+<p lang="ar">تستطيع لوحتك أن تصدر <mark>صوتاً</mark>. جرس على الدبوس 8 وأمر واحد هو <code>tone()</code> يعطيانك صفّارات وإنذارات وصافرة.</p>
+<p lang="id">Papanmu bisa mengeluarkan <mark>suara</mark>. Sebuah buzzer di pin 8 dan satu perintah, <code>tone()</code>, memberimu bip, alarm, dan sirene.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="124">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">8</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 60 H260 V95"></path><path d="M260 145 V195 H120"></path></g>
+<path d="M260 95 V145" stroke="#1B2A41" stroke-width="3"></path>
+<path d="M260 95 A25 25 0 0 1 260 145 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<g fill="none" stroke="#D9621E" stroke-linecap="round" stroke-width="2.5"><path d="M296 106 q8 14 0 28"></path><path d="M306 98 q13 22 0 44"></path><path d="M316 90 q18 30 0 60"></path></g>
+<text fill="#C62F2F" font-size="13" font-weight="800" text-anchor="end" x="248" y="92">+</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="336" y="116">BZ1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="336" y="132">buzzer</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="336" y="132">جرس</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="336" y="132">buzzer</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build the buzzer circuit</a>
+<a href="#build" lang="ar">1. ابنِ دارة الجرس</a>
+<a href="#build" lang="id">1. Rangkai buzzer</a></li>
+<li><a href="#pitch" lang="en">2. High and low sounds</a>
+<a href="#pitch" lang="ar">2. أصوات عالية ومنخفضة</a>
+<a href="#pitch" lang="id">2. Suara tinggi dan rendah</a></li>
+<li><a href="#length" lang="en">3. Beeps with a length</a>
+<a href="#length" lang="ar">3. صفّارات بطول محدد</a>
+<a href="#length" lang="id">3. Bip dengan panjang tertentu</a></li>
+<li><a href="#siren" lang="en">4. A siren with a for loop</a>
+<a href="#siren" lang="ar">4. صافرة بحلقة for</a>
+<a href="#siren" lang="id">4. Sirene dengan perulangan for</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 buzzer</b>
+<b lang="ar">جرس واحد</b>
+<b lang="id">1 buzzer</b><span lang="en">A small black cylinder with a + mark. In Tinkercad: "Piezo".</span>
+<span lang="ar">أسطوانة سوداء صغيرة عليها علامة +. في Tinkercad: "Piezo".</span>
+<span lang="id">Tabung hitam kecil dengan tanda +. Di Tinkercad: "Piezo".</span></div>
+<div><b lang="en">Breadboard + 3 jumper wires</b>
+<b lang="ar">لوحة تجارب + 3 أسلاك توصيل</b>
+<b lang="id">Breadboard + 3 kabel jumper</b><span lang="en">A knob from <a href="3-1-turn-a-knob.html">Lesson 3.1</a> for the test project.</span>
+<span lang="ar">مقبض من <a href="3-1-turn-a-knob.html">الدرس 3.1</a> لمشروع الاختبار.</span>
+<span lang="id">Knop dari <a href="3-1-turn-a-knob.html">Pelajaran 3.1</a> untuk proyek uji.</span></div>
+<div><b lang="en">Your ears</b>
+<b lang="ar">أذناك</b>
+<b lang="id">Telingamu</b><span lang="en">On this page, the task boxes play the sound too. Use the 🔊 button to switch it off.</span>
+<span lang="ar">في هذه الصفحة تُشغّل صناديق المهام الصوت أيضاً. استخدم زر 🔊 لإيقافه.</span>
+<span lang="id">Di halaman ini, kotak tugas juga memutar suaranya. Pakai tombol 🔊 untuk mematikannya.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Sound</strong> – air that shakes (vibrates) very fast. Your ear feels the shaking</li>
+<li lang="ar"><strong>الصوت</strong> – هواء يهتز (يتذبذب) بسرعة كبيرة. تحسّ أذنك بهذا الاهتزاز</li>
+<li lang="id"><strong>Suara</strong> – udara yang bergetar sangat cepat. Telingamu merasakan getaran itu</li>
+<li lang="en"><strong>Frequency</strong> – how many times something shakes in one second</li>
+<li lang="ar"><strong>التردد (Frequency)</strong> – كم مرة يهتز شيء في الثانية الواحدة</li>
+<li lang="id"><strong>Frekuensi</strong> – berapa kali sesuatu bergetar dalam satu detik</li>
+<li lang="en"><strong>Hertz (Hz)</strong> – the unit of frequency. 440 Hz = 440 shakes per second</li>
+<li lang="ar"><strong>الهرتز (Hz)</strong> – وحدة التردد. 440 Hz = 440 اهتزازة في الثانية</li>
+<li lang="id"><strong>Hertz (Hz)</strong> – satuan frekuensi. 440 Hz = 440 getaran per detik</li>
+<li lang="en"><strong>Buzzer</strong> – a small part that clicks a thin metal disc to make sound</li>
+<li lang="ar"><strong>الجرس (Buzzer)</strong> – قطعة صغيرة تنقر قرصاً معدنياً رقيقاً لتصدر صوتاً</li>
+<li lang="id"><strong>Buzzer</strong> – bagian kecil yang menjentik cakram logam tipis untuk membuat suara</li>
+<li lang="en"><strong>Pitch</strong> – how high or low a sound is. High frequency = high pitch</li>
+<li lang="ar"><strong>درجة الصوت (Pitch)</strong> – مدى علو الصوت أو انخفاضه. تردد عالٍ = صوت حاد</li>
+<li lang="id"><strong>Nada (Pitch)</strong> – seberapa tinggi atau rendah suara. Frekuensi tinggi = nada tinggi</li>
+<li lang="en"><strong>tone()</strong> – makes a sound of a frequency on a pin. <code>noTone()</code> stops it</li>
+<li lang="ar"><strong>tone()</strong> – تصدر صوتاً بتردد معين على دبوس. و<code>noTone()</code> توقفه</li>
+<li lang="id"><strong>tone()</strong> – membuat suara dengan frekuensi tertentu di sebuah pin. <code>noTone()</code> menghentikannya</li>
+</ul>
+<div class="note"><strong lang="en">Two kinds of buzzer</strong>
+<strong lang="ar">نوعان من الجرس</strong>
+<strong lang="id">Dua jenis buzzer</strong><p lang="en">An <b>active</b> buzzer beeps by itself when it gets 5V: it has only one sound. A <b>passive</b> buzzer needs <code>tone()</code> and can play any pitch. In this lesson we use a <b>passive</b> buzzer (Tinkercad's "Piezo" is passive). If your kit has two buzzers, take the one <b>without</b> a sticker on top and with a green board under it.</p>
+<p lang="ar">الجرس <b>النشط</b> يصفّر وحده عندما يصله 5V: له صوت واحد فقط. أما الجرس <b>السلبي</b> فيحتاج <code>tone()</code> ويستطيع عزف أي نغمة. في هذا الدرس نستخدم جرساً <b>سلبياً</b> (Piezo في Tinkercad سلبي). إن كان في مجموعتك جرسان فخذ الذي <b>بلا</b> ملصق في أعلاه وتحته لوحة خضراء.</p>
+<p lang="id">Buzzer <b>aktif</b> berbunyi sendiri saat diberi 5V: ia hanya punya satu suara. Buzzer <b>pasif</b> butuh <code>tone()</code> dan bisa memainkan nada apa saja. Di pelajaran ini kita memakai buzzer <b>pasif</b> (Piezo di Tinkercad itu pasif). Kalau kitmu punya dua buzzer, ambil yang <b>tanpa</b> stiker di atasnya dan dengan papan hijau di bawahnya.</p></div>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build the buzzer circuit</h2>
+<h2 lang="ar">ابنِ دارة الجرس</h2>
+<h2 lang="id">Rangkai buzzer</h2>
+<p class="lead" lang="en">The buzzer has two legs. The <mark>long leg (+)</mark> goes to pin 8, the short leg goes to GND. That is the whole circuit.</p>
+<p class="lead" lang="ar">للجرس رجلان. <mark>الرجل الطويلة (+)</mark> إلى الدبوس 8، والقصيرة إلى GND. هذه هي الدارة كلها.</p>
+<p class="lead" lang="id">Buzzer punya dua kaki. <mark>Kaki panjang (+)</mark> ke pin 8, kaki pendek ke GND. Hanya itu rangkaiannya.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: pin 8 to the plus leg of buzzer BZ1, the other leg to GND" data-label-ar="مخطط: الدبوس 8 إلى رجل + للجرس BZ1، والرجل الأخرى إلى GND" data-label-id="Skema: pin 8 ke kaki plus buzzer BZ1, kaki lain ke GND" role="img" viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="124">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">8</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 60 H260 V95"></path><path d="M260 145 V195 H120"></path></g>
+<path d="M260 95 V145" stroke="#1B2A41" stroke-width="3"></path>
+<path d="M260 95 A25 25 0 0 1 260 145 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<g fill="none" stroke="#D9621E" stroke-linecap="round" stroke-width="2.5"><path d="M296 106 q8 14 0 28"></path><path d="M306 98 q13 22 0 44"></path><path d="M316 90 q18 30 0 60"></path></g>
+<text fill="#C62F2F" font-size="13" font-weight="800" text-anchor="end" x="248" y="92">+</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="336" y="116">BZ1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="336" y="132">buzzer</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="336" y="132">جرس</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="336" y="132">buzzer</text>
+</svg>
+<figcaption lang="en">Schematic. The half circle is the buzzer; the curved lines show the sound going out. The + leg goes to pin 8.</figcaption>
+<figcaption lang="ar">المخطط. نصف الدائرة هو الجرس؛ والخطوط المنحنية تُظهر خروج الصوت. رجل + إلى الدبوس 8.</figcaption>
+<figcaption lang="id">Skema. Setengah lingkaran adalah buzzer; garis lengkung menunjukkan suara keluar. Kaki + ke pin 8.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: buzzer plus leg in 16e, other leg in 19e; pin 8 to 16a; 19a to the top minus rail; board GND to the top minus rail" data-label-ar="التوصيل: رجل + للجرس في 16e والأخرى في 19e؛ الدبوس 8 إلى 16a؛ 19a إلى سكة − العليا؛ GND اللوحة إلى سكة − العليا" data-label-id="Pengkabelan: kaki plus buzzer di 16e, kaki lain di 19e; pin 8 ke 16a; 19a ke rel minus atas; GND papan ke rel minus atas" id="wiring41" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pin 8 and GND on the top header" data-label-ar="خريطة الدبابيس: الدبوس 8 و GND في الصف العلوي" data-label-id="Peta pin: pin 8 dan GND di header atas" id="pins41" role="img" viewbox="0 0 800 420" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: pin 8 and GND are on the <b>top</b> row of the board. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: الدبوس 8 و GND في الصف <b>العلوي</b> من اللوحة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: pin 8 dan GND ada di baris <b>atas</b> papan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 8</td>
+<td lang="ar">دبوس اللوحة 8</td>
+<td lang="id">pin papan 8</td><td lang="en">column 16, row a (buzzer + leg)</td>
+<td lang="ar">العمود 16، الصف a (رجل + للجرس)</td>
+<td lang="id">kolom 16, baris a (kaki + buzzer)</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 19, row a (buzzer short leg)</td>
+<td lang="ar">العمود 19، الصف a (الرجل القصيرة للجرس)</td>
+<td lang="id">kolom 19, baris a (kaki pendek buzzer)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+<tr><td>3</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+</tbody></table></div>
+<h3 lang="en">In Tinkercad</h3>
+<h3 lang="ar">في Tinkercad</h3>
+<h3 lang="id">Di Tinkercad</h3>
+<ol class="steps">
+<li lang="en">In <span class="ui">Components</span>, search for <b>Piezo</b> and drag it onto the breadboard.</li>
+<li lang="ar">في <span class="ui">Components</span> ابحث عن <b>Piezo</b> واسحبه إلى لوحة التجارب.</li>
+<li lang="id">Di <span class="ui">Components</span>, cari <b>Piezo</b> dan seret ke breadboard.</li>
+<li lang="en">Hover over its legs: the <b>Positive</b> leg goes to pin 8, the <b>Negative</b> leg to the − rail. Wire GND to the − rail.</li>
+<li lang="ar">مرّر المؤشر فوق رجليه: الرجل <b>Positive</b> إلى الدبوس 8، والرجل <b>Negative</b> إلى سكة −. وصِل GND بسكة −.</li>
+<li lang="id">Arahkan kursor ke kakinya: kaki <b>Positive</b> ke pin 8, kaki <b>Negative</b> ke rel −. Sambungkan GND ke rel −.</li>
+<li lang="en">Paste the code below in the <span class="ui">Code</span> panel (Text mode) and click <span class="ui">Start Simulation</span>. Turn your speakers on: Tinkercad plays the sound.</li>
+<li lang="ar">الصق الكود أدناه في لوحة <span class="ui">Code</span> (وضع Text) وانقر <span class="ui">Start Simulation</span>. شغّل مكبرات الصوت: يعزف Tinkercad الصوت.</li>
+<li lang="id">Tempel kode di bawah ke panel <span class="ui">Code</span> (mode Text) dan klik <span class="ui">Start Simulation</span>. Nyalakan speakermu: Tinkercad memutar suaranya.</li>
+</ol>
+<pre data-hl="">
 // Lesson 4.1 - first beep
 const int buzzer = 8;
 
@@ -139,150 +253,275 @@ void loop() {
   delay(500);           // half a second of silence
 }
 </pre>
-    <div class="note"><strong>No pinMode needed</strong><p><code>tone()</code> sets the pin up by itself. It keeps the sound going until <code>noTone()</code>, while your code goes on with the next line.</p></div>
-    <div id="turn-beep"></div>
-  </section>
-
-  <section class="part" id="pitch">
-    <span class="part-num">Part 2</span>
-    <h2>High and low sounds</h2>
-    <p class="lead">The number in <code>tone(buzzer, 440)</code> is the <mark>frequency</mark>: how many times per second the buzzer disc shakes. A bigger number gives a higher sound.</p>
-    <div class="lab">
-      <h3>Try it: change the frequency</h3>
-      <div class="hz-lab">
-        <svg class="diagram" viewBox="0 0 360 150" role="img" aria-label="The sound wave: more waves in the same time means a higher sound">
-          <rect width="360" height="150" fill="#fff"/>
-          <line x1="10" y1="70" x2="350" y2="70" stroke="#D3DFEC" stroke-width="1.5"/>
-          <path id="hzWave" d="" fill="none" stroke="#D9621E" stroke-width="3"/>
-          <text x="10" y="140" font-size="11" fill="#4A5A72">0 ms</text><text x="350" y="140" font-size="11" fill="#4A5A72" text-anchor="end">10 ms</text>
-        </svg>
-        <div>
-          <label for="hzSel"><b>Frequency:</b></label>
-          <input type="range" id="hzSel" min="100" max="2000" step="10" value="440">
-          <div class="kv" id="hzOut" aria-live="polite"></div>
-          <div class="lab-row" style="margin-top:10px"><button type="button" class="btn go" id="hzPlay">▶ Play 1 second</button></div>
-        </div>
-      </div>
-    </div>
-    <div class="pair">
-      <div class="card"><h4>Low sounds</h4><p>100–300 Hz: a hum or a buzz. A big drum is even lower.</p></div>
-      <div class="card"><h4>High sounds</h4><p>1000–4000 Hz: a whistle or an alarm. Buzzers are loudest around 2000–4000 Hz.</p></div>
-    </div>
-<pre data-hl>
+<div class="note"><strong lang="en">No pinMode needed</strong>
+<strong lang="ar">لا حاجة لـ pinMode</strong>
+<strong lang="id">Tidak perlu pinMode</strong><p lang="en"><code>tone()</code> sets the pin up by itself. It keeps the sound going until <code>noTone()</code>, while your code goes on with the next line.</p>
+<p lang="ar">تهيّئ <code>tone()</code> الدبوس بنفسها. وتُبقي الصوت مستمراً حتى <code>noTone()</code> بينما يتابع كودك السطر التالي.</p>
+<p lang="id"><code>tone()</code> menyiapkan pin sendiri. Ia menjaga suara tetap berbunyi sampai <code>noTone()</code>, sementara kodemu lanjut ke baris berikutnya.</p></div>
+<div id="turn-beep"></div>
+</section>
+<section class="part" id="pitch">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">High and low sounds</h2>
+<h2 lang="ar">أصوات عالية ومنخفضة</h2>
+<h2 lang="id">Suara tinggi dan rendah</h2>
+<p class="lead" lang="en">The number in <code>tone(buzzer, 440)</code> is the <mark>frequency</mark>: how many times per second the buzzer disc shakes. A bigger number gives a higher sound.</p>
+<p class="lead" lang="ar">الرقم في <code>tone(buzzer, 440)</code> هو <mark>التردد</mark>: كم مرة في الثانية يهتز قرص الجرس. الرقم الأكبر يعطي صوتاً أحدّ.</p>
+<p class="lead" lang="id">Angka dalam <code>tone(buzzer, 440)</code> adalah <mark>frekuensi</mark>: berapa kali per detik cakram buzzer bergetar. Angka lebih besar memberi suara lebih tinggi.</p>
+<div class="lab">
+<h3 lang="en">Try it: change the frequency</h3>
+<h3 lang="ar">جرّب: غيّر التردد</h3>
+<h3 lang="id">Coba: ubah frekuensinya</h3>
+<div class="hz-lab">
+<svg aria-label="The sound wave: more waves in the same time means a higher sound" class="diagram" data-label-ar="الموجة الصوتية: موجات أكثر في الزمن نفسه تعني صوتاً أحدّ" data-label-id="Gelombang suara: lebih banyak gelombang dalam waktu yang sama berarti suara lebih tinggi" role="img" viewbox="0 0 360 150">
+<rect fill="#fff" height="150" width="360"></rect>
+<line stroke="#D3DFEC" stroke-width="1.5" x1="10" x2="350" y1="70" y2="70"></line>
+<path d="" fill="none" id="hzWave" stroke="#D9621E" stroke-width="3"></path>
+<text fill="#4A5A72" font-size="11" lang="en" x="10" y="140">0 ms</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="10" y="140">0 ms</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="10" y="140">0 ms</text><text fill="#4A5A72" font-size="11" lang="en" text-anchor="end" x="350" y="140">10 ms</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="end" x="350" y="140">10 ms</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="end" x="350" y="140">10 ms</text>
+</svg>
+<div>
+<label for="hzSel"><b lang="en">Frequency:</b>
+<b lang="ar">التردد:</b>
+<b lang="id">Frekuensi:</b></label>
+<input id="hzSel" max="2000" min="100" step="10" type="range" value="440"/>
+<div aria-live="polite" class="kv" id="hzOut"></div>
+<div class="lab-row" style="margin-top:10px"><button class="btn go" id="hzPlay" lang="en" type="button">▶ Play 1 second</button>
+<button class="btn go" id="hzPlay" lang="ar" type="button">▶ شغّل ثانية واحدة</button>
+<button class="btn go" id="hzPlay" lang="id" type="button">▶ Putar 1 detik</button></div>
+</div>
+</div>
+</div>
+<div class="pair">
+<div class="card"><h4 lang="en">Low sounds</h4>
+<h4 lang="ar">أصوات منخفضة</h4>
+<h4 lang="id">Suara rendah</h4><p lang="en">100–300 Hz: a hum or a buzz. A big drum is even lower.</p>
+<p lang="ar">100–300 Hz: همهمة أو طنين. والطبل الكبير أخفض من ذلك.</p>
+<p lang="id">100–300 Hz: dengung atau denging. Drum besar bahkan lebih rendah.</p></div>
+<div class="card"><h4 lang="en">High sounds</h4>
+<h4 lang="ar">أصوات عالية</h4>
+<h4 lang="id">Suara tinggi</h4><p lang="en">1000–4000 Hz: a whistle or an alarm. Buzzers are loudest around 2000–4000 Hz.</p>
+<p lang="ar">1000–4000 Hz: صفير أو إنذار. تكون الأجراس أعلى صوتاً حول 2000–4000 Hz.</p>
+<p lang="id">1000–4000 Hz: siulan atau alarm. Buzzer paling keras sekitar 2000–4000 Hz.</p></div>
+</div>
+<pre data-hl="">
 tone(buzzer, 262);   // low
 delay(300);
 tone(buzzer, 523);   // twice the frequency: the same note, but higher
 delay(300);
 noTone(buzzer);
 </pre>
-    <div id="turn-pitch"></div>
-  </section>
-
-  <section class="part" id="length">
-    <span class="part-num">Part 3</span>
-    <h2>Beeps with a length</h2>
-    <p class="lead"><code>tone(buzzer, 880, 100)</code> has a third number: <mark>how long</mark> the sound plays, in milliseconds. It stops by itself, so you do not need <code>noTone()</code>.</p>
-    <p>But careful: <code>tone()</code> <b>does not wait</b>. The board starts the sound and goes straight to the next line. If the next line is another <code>tone()</code>, the first sound is cut off at once. So add a <code>delay()</code> after it.</p>
-    <div class="lab wait-lab">
-      <h3>Try it: with and without delay</h3>
-      <div class="row seg" role="group" aria-label="Choose the code">
-        <button type="button" aria-pressed="true" data-v="with">With delay(200)</button>
-        <button type="button" aria-pressed="false" data-v="without">Without delay</button>
-      </div>
-      <pre class="kv" id="waitCode" style="white-space:pre-wrap"></pre>
-      <svg class="timeline" viewBox="0 0 600 90" role="img" aria-label="Timeline of the sound" id="waitTl"></svg>
-      <p id="waitTxt" aria-live="polite"></p>
-    </div>
-<pre data-hl>
+<div id="turn-pitch"></div>
+</section>
+<section class="part" id="length">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Beeps with a length</h2>
+<h2 lang="ar">صفّارات بطول محدد</h2>
+<h2 lang="id">Bip dengan panjang tertentu</h2>
+<p class="lead" lang="en"><code>tone(buzzer, 880, 100)</code> has a third number: <mark>how long</mark> the sound plays, in milliseconds. It stops by itself, so you do not need <code>noTone()</code>.</p>
+<p class="lead" lang="ar">في <code>tone(buzzer, 880, 100)</code> رقم ثالث: <mark>مدة</mark> الصوت بالميلي ثانية. يتوقف من تلقاء نفسه فلا تحتاج <code>noTone()</code>.</p>
+<p class="lead" lang="id"><code>tone(buzzer, 880, 100)</code> punya angka ketiga: <mark>berapa lama</mark> suara berbunyi, dalam milidetik. Ia berhenti sendiri, jadi tidak perlu <code>noTone()</code>.</p>
+<p lang="en">But careful: <code>tone()</code> <b>does not wait</b>. The board starts the sound and goes straight to the next line. If the next line is another <code>tone()</code>, the first sound is cut off at once. So add a <code>delay()</code> after it.</p>
+<p lang="ar">لكن انتبه: <code>tone()</code> <b>لا تنتظر</b>. تبدأ اللوحة الصوت وتنتقل فوراً إلى السطر التالي. فإن كان السطر التالي <code>tone()</code> أخرى انقطع الصوت الأول في الحال. لذلك أضف <code>delay()</code> بعدها.</p>
+<p lang="id">Tetapi hati-hati: <code>tone()</code> <b>tidak menunggu</b>. Papan memulai suara dan langsung ke baris berikutnya. Kalau baris berikutnya <code>tone()</code> lagi, suara pertama langsung terpotong. Jadi tambahkan <code>delay()</code> setelahnya.</p>
+<div class="lab wait-lab">
+<h3 lang="en">Try it: with and without delay</h3>
+<h3 lang="ar">جرّب: مع delay وبدونه</h3>
+<h3 lang="id">Coba: dengan dan tanpa delay</h3>
+<div aria-label="Choose the code" class="row seg" data-label-ar="اختر الكود" data-label-id="Pilih kodenya" role="group">
+<button aria-pressed="true" data-v="with" lang="en" type="button">With delay(200)</button>
+<button aria-pressed="true" data-v="with" lang="ar" type="button">مع delay(200)</button>
+<button aria-pressed="true" data-v="with" lang="id" type="button">Dengan delay(200)</button>
+<button aria-pressed="false" data-v="without" lang="en" type="button">Without delay</button>
+<button aria-pressed="false" data-v="without" lang="ar" type="button">بدون delay</button>
+<button aria-pressed="false" data-v="without" lang="id" type="button">Tanpa delay</button>
+</div>
+<pre class="kv" id="waitCode" style="white-space:pre-wrap"></pre>
+<svg aria-label="Timeline of the sound" class="timeline" data-label-ar="الخط الزمني للصوت" data-label-id="Garis waktu suara" id="waitTl" role="img" viewbox="0 0 600 90"></svg>
+<p aria-live="polite" id="waitTxt"></p>
+</div>
+<pre data-hl="">
 tone(buzzer, 880, 100);   // beep for 100 ms (the code goes on at once)
 delay(200);               // wait: 100 ms of beep + 100 ms of silence
 tone(buzzer, 880, 100);   // second beep
 delay(800);
 </pre>
-    <div id="turn-length"></div>
-  </section>
-
-  <section class="part" id="siren">
-    <span class="part-num">Part 4</span>
-    <h2>A siren with a for loop</h2>
-    <p class="lead">A siren is a sound that <mark>slides up and down</mark>. Use a <code>for</code> loop to change the frequency a little bit every few milliseconds.</p>
-<pre data-hl>
+<div id="turn-length"></div>
+</section>
+<section class="part" id="siren">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">A siren with a for loop</h2>
+<h2 lang="ar">صافرة بحلقة for</h2>
+<h2 lang="id">Sirene dengan perulangan for</h2>
+<p class="lead" lang="en">A siren is a sound that <mark>slides up and down</mark>. Use a <code>for</code> loop to change the frequency a little bit every few milliseconds.</p>
+<p class="lead" lang="ar">الصافرة صوت <mark>ينزلق صعوداً وهبوطاً</mark>. استخدم حلقة <code>for</code> لتغيّر التردد قليلاً كل بضع ميلي ثوان.</p>
+<p class="lead" lang="id">Sirene adalah suara yang <mark>meluncur naik dan turun</mark>. Pakai perulangan <code>for</code> untuk mengubah frekuensi sedikit demi sedikit setiap beberapa milidetik.</p>
+<pre data-hl="">
 // up: 400 Hz to 1200 Hz
-for (int f = 400; f <= 1200; f = f + 20) {
+for (int f = 400; f &lt;= 1200; f = f + 20) {
   tone(buzzer, f);
   delay(10);
 }
 // down: 1200 Hz to 400 Hz
-for (int f = 1200; f >= 400; f = f - 20) {
+for (int f = 1200; f &gt;= 400; f = f - 20) {
   tone(buzzer, f);
   delay(10);
 }
 </pre>
-    <p>Each loop has 41 steps of 10 ms, so one slide takes about 0.4 seconds. Make the <code>delay</code> bigger for a slower siren.</p>
-    <div id="turn-siren"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: parking sensor</h2>
-    <p class="lead">Cars beep faster when you get close to a wall. Here the <mark>knob on A0</mark> pretends to be the distance to the wall, from 0 cm to 100 cm.</p>
-    <figure class="wide">
-      <svg id="wiring41b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the buzzer in the top half on pin 8, and the knob from Lesson 3.1 in the bottom half on A0"></svg>
-      <figcaption>Wiring for the test project: buzzer on pin 8 (top half) and the knob on A0 (bottom half). Pin map: pin 8 → buzzer +; A0 → knob middle leg; 5V and GND → rails.</figcaption>
-    </figure>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-1"></span></p>
-    <ul class="checklist" data-key="arduino-4-1">
-      <li><label><input type="checkbox"><span><span class="q">No sound at all.</span><span class="fix">Check the + leg goes to pin 8 and the other leg to GND. In Tinkercad, turn on your computer's sound.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It only clicks, or plays one sound whatever I write.</span><span class="fix">You may have an <b>active</b> buzzer (with a sticker). Use the passive one, or Tinkercad's Piezo.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The sound never stops.</span><span class="fix"><code>tone(pin, f)</code> with two numbers plays until <code>noTone(pin)</code>. Add <code>noTone</code>, or use a third number for the length.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">I hear only the last beep.</span><span class="fix"><code>tone()</code> does not wait. Put a <code>delay()</code> after each tone.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The sound is very quiet.</span><span class="fix">Try a higher frequency (2000–3000 Hz). Small buzzers are quiet at low frequencies.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">LEDs on pin 3 or 11 stop dimming while a sound plays.</span><span class="fix">That is normal: <code>tone()</code> uses the same timer. Use other ~ pins (5, 6, 9, 10) for LEDs.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What does 440 Hz mean?</summary><div class="answer">The buzzer shakes 440 times every second.</div></details>
-    <details><summary>2. Which sound is higher: 300 Hz or 1500 Hz?</summary><div class="answer">1500 Hz. A bigger frequency is a higher sound.</div></details>
-    <details><summary>3. How do you stop <code>tone(8, 500);</code>?</summary><div class="answer"><code>noTone(8);</code></div></details>
-    <details><summary>4. Why do you need <code>delay()</code> after <code>tone(8, 880, 100);</code>?</summary><div class="answer">tone() does not wait. Without delay, the next tone starts at once and cuts the first one off.</div></details>
-    <details><summary>5. Which leg of the buzzer goes to the pin?</summary><div class="answer">The long leg, marked +.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>tone(pin, f)</code></td><td>Sound of f Hz until noTone</td></tr>
-        <tr><td><code>tone(pin, f, ms)</code></td><td>Sound for ms milliseconds (does not wait!)</td></tr>
-        <tr><td><code>noTone(pin)</code></td><td>Stop the sound</td></tr>
-        <tr><td>Bigger f</td><td>Higher sound</td></tr>
-        <tr><td>Buzzer wiring</td><td>+ leg → pin 8, other leg → GND</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="3-4-make-readings-useful.html"><small>&larr; Previous lesson</small>3.4 Make readings useful</a>
-    <a class="next" href="4-2-play-a-tune.html"><small>Next lesson &rarr;</small>4.2 Play a tune</a>
-  </nav>
-  <footer>Arduino · Part 4 · Lesson 4.1</footer>
+<p lang="en">Each loop has 41 steps of 10 ms, so one slide takes about 0.4 seconds. Make the <code>delay</code> bigger for a slower siren.</p>
+<p lang="ar">في كل حلقة 41 خطوة، كل منها 10 ms، فتستغرق الانزلاقة الواحدة نحو 0.4 ثانية. اجعل <code>delay</code> أكبر لصافرة أبطأ.</p>
+<p lang="id">Tiap perulangan punya 41 langkah masing-masing 10 ms, jadi satu luncuran memakan sekitar 0,4 detik. Perbesar <code>delay</code> untuk sirene yang lebih lambat.</p>
+<div id="turn-siren"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: parking sensor</h2>
+<h2 lang="ar">مشروع الاختبار: حسّاس ركن السيارة</h2>
+<h2 lang="id">Proyek uji: sensor parkir</h2>
+<p class="lead" lang="en">Cars beep faster when you get close to a wall. Here the <mark>knob on A0</mark> pretends to be the distance to the wall, from 0 cm to 100 cm.</p>
+<p class="lead" lang="ar">تصفّر السيارات أسرع كلما اقتربت من الحائط. هنا <mark>المقبض على A0</mark> يمثّل المسافة إلى الحائط، من 0 سم إلى 100 سم.</p>
+<p class="lead" lang="id">Mobil berbunyi lebih cepat saat mendekati tembok. Di sini <mark>knop di A0</mark> berpura-pura menjadi jarak ke tembok, dari 0 cm sampai 100 cm.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the buzzer in the top half on pin 8, and the knob from Lesson 3.1 in the bottom half on A0" data-label-ar="التوصيل: الجرس في النصف العلوي على الدبوس 8، والمقبض من الدرس 3.1 في النصف السفلي على A0" data-label-id="Pengkabelan: buzzer di setengah atas pada pin 8, dan knop dari Pelajaran 3.1 di setengah bawah pada A0" id="wiring41b" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring for the test project: buzzer on pin 8 (top half) and the knob on A0 (bottom half). Pin map: pin 8 → buzzer +; A0 → knob middle leg; 5V and GND → rails.</figcaption>
+<figcaption lang="ar">التوصيل لمشروع الاختبار: الجرس على الدبوس 8 (النصف العلوي) والمقبض على A0 (النصف السفلي). خريطة الدبابيس: الدبوس 8 ← الجرس +؛ A0 ← الرجل الوسطى للمقبض؛ 5V و GND ← السكتان.</figcaption>
+<figcaption lang="id">Pengkabelan proyek uji: buzzer di pin 8 (setengah atas) dan knop di A0 (setengah bawah). Peta pin: pin 8 → buzzer +; A0 → kaki tengah knop; 5V dan GND → rel.</figcaption>
+</figure>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-1"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-4-1"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-4-1"></span></p>
+<ul class="checklist" data-key="arduino-4-1">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">No sound at all.</span>
+<span class="q" lang="ar">لا صوت إطلاقاً.</span>
+<span class="q" lang="id">Tidak ada suara sama sekali.</span><span class="fix" lang="en">Check the + leg goes to pin 8 and the other leg to GND. In Tinkercad, turn on your computer's sound.</span>
+<span class="fix" lang="ar">تحقق أن رجل + إلى الدبوس 8 والرجل الأخرى إلى GND. في Tinkercad شغّل صوت حاسوبك.</span>
+<span class="fix" lang="id">Periksa kaki + ke pin 8 dan kaki lain ke GND. Di Tinkercad, nyalakan suara komputermu.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It only clicks, or plays one sound whatever I write.</span>
+<span class="q" lang="ar">يطقطق فقط، أو يعزف صوتاً واحداً مهما كتبت.</span>
+<span class="q" lang="id">Hanya berklik, atau memainkan satu suara saja apa pun yang kutulis.</span><span class="fix" lang="en">You may have an <b>active</b> buzzer (with a sticker). Use the passive one, or Tinkercad's Piezo.</span>
+<span class="fix" lang="ar">قد يكون عندك جرس <b>نشط</b> (عليه ملصق). استخدم السلبي، أو Piezo في Tinkercad.</span>
+<span class="fix" lang="id">Mungkin kamu punya buzzer <b>aktif</b> (dengan stiker). Pakai yang pasif, atau Piezo di Tinkercad.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The sound never stops.</span>
+<span class="q" lang="ar">الصوت لا يتوقف أبداً.</span>
+<span class="q" lang="id">Suaranya tidak pernah berhenti.</span><span class="fix" lang="en"><code>tone(pin, f)</code> with two numbers plays until <code>noTone(pin)</code>. Add <code>noTone</code>, or use a third number for the length.</span>
+<span class="fix" lang="ar"><code>tone(pin, f)</code> برقمين تعزف حتى <code>noTone(pin)</code>. أضف <code>noTone</code> أو استخدم رقماً ثالثاً للمدة.</span>
+<span class="fix" lang="id"><code>tone(pin, f)</code> dengan dua angka berbunyi sampai <code>noTone(pin)</code>. Tambahkan <code>noTone</code>, atau pakai angka ketiga untuk lamanya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">I hear only the last beep.</span>
+<span class="q" lang="ar">لا أسمع إلا الصفّارة الأخيرة.</span>
+<span class="q" lang="id">Aku hanya mendengar bip terakhir.</span><span class="fix" lang="en"><code>tone()</code> does not wait. Put a <code>delay()</code> after each tone.</span>
+<span class="fix" lang="ar"><code>tone()</code> لا تنتظر. ضع <code>delay()</code> بعد كل نغمة.</span>
+<span class="fix" lang="id"><code>tone()</code> tidak menunggu. Taruh <code>delay()</code> setelah setiap nada.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The sound is very quiet.</span>
+<span class="q" lang="ar">الصوت هادئ جداً.</span>
+<span class="q" lang="id">Suaranya sangat pelan.</span><span class="fix" lang="en">Try a higher frequency (2000–3000 Hz). Small buzzers are quiet at low frequencies.</span>
+<span class="fix" lang="ar">جرّب تردداً أعلى (2000–3000 Hz). الأجراس الصغيرة هادئة عند الترددات المنخفضة.</span>
+<span class="fix" lang="id">Coba frekuensi lebih tinggi (2000–3000 Hz). Buzzer kecil pelan di frekuensi rendah.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">LEDs on pin 3 or 11 stop dimming while a sound plays.</span>
+<span class="q" lang="ar">يتوقف تعتيم الـ LED على الدبوس 3 أو 11 أثناء تشغيل صوت.</span>
+<span class="q" lang="id">LED di pin 3 atau 11 berhenti meredup saat suara berbunyi.</span><span class="fix" lang="en">That is normal: <code>tone()</code> uses the same timer. Use other ~ pins (5, 6, 9, 10) for LEDs.</span>
+<span class="fix" lang="ar">هذا طبيعي: تستخدم <code>tone()</code> المؤقّت نفسه. استخدم دبابيس ~ أخرى (5 و6 و9 و10) للـ LED.</span>
+<span class="fix" lang="id">Itu normal: <code>tone()</code> memakai timer yang sama. Pakai pin ~ lain (5, 6, 9, 10) untuk LED.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What does 440 Hz mean?</summary>
+<summary lang="ar">1. ماذا يعني 440 Hz؟</summary>
+<summary lang="id">1. Apa arti 440 Hz?</summary><div class="answer" lang="en">The buzzer shakes 440 times every second.</div>
+<div class="answer" lang="ar">يهتز الجرس 440 مرة كل ثانية.</div>
+<div class="answer" lang="id">Buzzer bergetar 440 kali setiap detik.</div></details>
+<details><summary lang="en">2. Which sound is higher: 300 Hz or 1500 Hz?</summary>
+<summary lang="ar">2. أي الصوتين أحدّ: 300 Hz أم 1500 Hz؟</summary>
+<summary lang="id">2. Suara mana yang lebih tinggi: 300 Hz atau 1500 Hz?</summary><div class="answer" lang="en">1500 Hz. A bigger frequency is a higher sound.</div>
+<div class="answer" lang="ar">1500 Hz. التردد الأكبر صوت أحدّ.</div>
+<div class="answer" lang="id">1500 Hz. Frekuensi lebih besar = suara lebih tinggi.</div></details>
+<details><summary lang="en">3. How do you stop <code>tone(8, 500);</code>?</summary>
+<summary lang="ar">3. كيف توقف <code>tone(8, 500);</code>؟</summary>
+<summary lang="id">3. Bagaimana menghentikan <code>tone(8, 500);</code>?</summary><div class="answer"><code>noTone(8);</code></div></details>
+<details><summary lang="en">4. Why do you need <code>delay()</code> after <code>tone(8, 880, 100);</code>?</summary>
+<summary lang="ar">4. لماذا تحتاج <code>delay()</code> بعد <code>tone(8, 880, 100);</code>؟</summary>
+<summary lang="id">4. Mengapa kamu butuh <code>delay()</code> setelah <code>tone(8, 880, 100);</code>?</summary><div class="answer" lang="en">tone() does not wait. Without delay, the next tone starts at once and cuts the first one off.</div>
+<div class="answer" lang="ar">tone() لا تنتظر. بدون delay تبدأ النغمة التالية فوراً وتقطع الأولى.</div>
+<div class="answer" lang="id">tone() tidak menunggu. Tanpa delay, nada berikutnya langsung mulai dan memotong yang pertama.</div></details>
+<details><summary lang="en">5. Which leg of the buzzer goes to the pin?</summary>
+<summary lang="ar">5. أي رجل من الجرس تذهب إلى الدبوس؟</summary>
+<summary lang="id">5. Kaki buzzer yang mana menuju pin?</summary><div class="answer" lang="en">The long leg, marked +.</div>
+<div class="answer" lang="ar">الرجل الطويلة، المعلّمة +.</div>
+<div class="answer" lang="id">Kaki panjang, bertanda +.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>tone(pin, f)</code></td><td lang="en">Sound of f Hz until noTone</td>
+<td lang="ar">صوت بتردد f Hz حتى noTone</td>
+<td lang="id">Suara f Hz sampai noTone</td></tr>
+<tr><td><code>tone(pin, f, ms)</code></td><td lang="en">Sound for ms milliseconds (does not wait!)</td>
+<td lang="ar">صوت لمدة ms ميلي ثانية (لا تنتظر!)</td>
+<td lang="id">Suara selama ms milidetik (tidak menunggu!)</td></tr>
+<tr><td><code>noTone(pin)</code></td><td lang="en">Stop the sound</td>
+<td lang="ar">أوقف الصوت</td>
+<td lang="id">Hentikan suara</td></tr>
+<tr><td lang="en">Bigger f</td>
+<td lang="ar">f أكبر</td>
+<td lang="id">f lebih besar</td><td lang="en">Higher sound</td>
+<td lang="ar">صوت أحدّ</td>
+<td lang="id">Suara lebih tinggi</td></tr>
+<tr><td lang="en">Buzzer wiring</td>
+<td lang="ar">توصيل الجرس</td>
+<td lang="id">Pengkabelan buzzer</td><td lang="en">+ leg → pin 8, other leg → GND</td>
+<td lang="ar">رجل + ← الدبوس 8، والرجل الأخرى ← GND</td>
+<td lang="id">kaki + → pin 8, kaki lain → GND</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="3-4-make-readings-useful.html" lang="en"><small>← Previous lesson</small>3.4 Make readings useful</a>
+<a href="3-4-make-readings-useful.html" lang="ar"><small>→ الدرس السابق</small>3.4 اجعل القراءات مفيدة</a>
+<a href="3-4-make-readings-useful.html" lang="id"><small>← Pelajaran sebelumnya</small>3.4 Buat bacaan berguna</a>
+<a class="next" href="4-2-play-a-tune.html" lang="en"><small>Next lesson →</small>4.2 Play a tune</a>
+<a class="next" href="4-2-play-a-tune.html" lang="ar"><small>الدرس التالي ←</small>4.2 اعزف لحناً</a>
+<a class="next" href="4-2-play-a-tune.html" lang="id"><small>Pelajaran berikutnya →</small>4.2 Mainkan sebuah lagu</a>
+</nav>
+<footer lang="en">Arduino · Part 4 · Lesson 4.1</footer>
+<footer lang="ar">Arduino · الجزء 4 · الدرس 4.1</footer>
+<footer lang="id">Arduino · Bagian 4 · Pelajaran 4.1</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
 <script>
 (function () {
   "use strict";
-  var BZ = [ { type: "buzzer", plus: "16e", minus: "19e", label: "BZ1 buzzer" } ];
+  var BZ = [ { type: "buzzer", plus: "16e", minus: "19e", label: I18N.t({"en":"BZ1 buzzer","ar":"جرس BZ1","id":"buzzer BZ1"}) } ];
   Circuit.wiring(document.getElementById("wiring41"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: BZ,
     wires: [ { from: "D8", to: "16a", color: "#D9621E", lane: 0, n: 1 }, { from: "19a", to: "T-19", color: "#1B2A41", n: 2 }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1, n: 3 } ] });
-  Circuit.pinmap(document.getElementById("pins41"), { y: 120, pins: [ { pin: "GND", text: "− rail → buzzer short leg", color: "#1B2A41" }, { pin: "D8", text: "buzzer + leg", color: "#D9621E" } ] });
-  var KNOB = [ { type: "pot", legs: ["3h", "4h", "5h"], label: "R1 10k knob", pins: ["5V", "A0", "GND"] } ];
+  Circuit.pinmap(document.getElementById("pins41"), { y: 120, pins: [ { pin: "GND", text: I18N.t({"en":"− rail → buzzer short leg","ar":"سكة − ← الرجل القصيرة للجرس","id":"rel − → kaki pendek buzzer"}), color: "#1B2A41" }, { pin: "D8", text: I18N.t({"en":"buzzer + leg","ar":"رجل + للجرس","id":"kaki + buzzer"}), color: "#D9621E" } ] });
+  var KNOB = [ { type: "pot", legs: ["3h", "4h", "5h"], label: I18N.t({"en":"R1 10k knob","ar":"R1 مقبض 10k","id":"R1 knop 10k"}), pins: ["5V", "A0", "GND"] } ];
   Circuit.wiring(document.getElementById("wiring41b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: BZ.concat(KNOB),
     wires: [ { from: "D8", to: "16a", color: "#D9621E", lane: 0 }, { from: "19a", to: "T-19", color: "#1B2A41" }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1 },
              { from: "3j", to: "B+3", color: "#C62F2F" }, { from: "5j", to: "B-5", color: "#1B2A41" },
@@ -305,7 +544,7 @@ for (int f = 1200; f >= 400; f = f - 20) {
     var f = +sel.value, cycles = f / 100, d = "";
     for (var x = 0; x <= 340; x += 1) { var y = 70 - 45 * Math.sin(2 * Math.PI * cycles * x / 340); d += (x ? " L" : "M") + (10 + x) + " " + y.toFixed(1); }
     document.getElementById("hzWave").setAttribute("d", d);
-    document.getElementById("hzOut").innerHTML = "tone(buzzer, <b>" + f + "</b>);<br>" + Math.round(cycles) + " waves in 10 ms<br>" + (f < 300 ? "A low hum." : f < 900 ? "A middle sound." : "A high sound.");
+    document.getElementById("hzOut").innerHTML = I18N.f({en:"tone(buzzer, <b>{f}</b>);<br>{c} waves in 10 ms<br>",ar:"tone(buzzer, <b>{f}</b>);<br>{c} موجات في 10 ms<br>",id:"tone(buzzer, <b>{f}</b>);<br>{c} gelombang dalam 10 ms<br>"},{f:f,c:Math.round(cycles)}) + (f < 300 ? I18N.t({"en":"A low hum.","ar":"همهمة منخفضة.","id":"Dengung rendah."}) : f < 900 ? I18N.t({"en":"A middle sound.","ar":"صوت متوسط.","id":"Suara sedang."}) : I18N.t({"en":"A high sound.","ar":"صوت حاد.","id":"Suara tinggi."}));
   }
   sel.addEventListener("input", upd); upd();
   document.getElementById("hzPlay").addEventListener("click", function () { play(+sel.value, 1000); });
@@ -323,7 +562,7 @@ for (int f = 1200; f >= 400; f = f - 20) {
     var beeps = v === "with" ? [0, 200] : [0];
     beeps.forEach(function (b) { r({ t: "rect", x: 20 + b * 0.56, y: 24, width: 56, height: 34, rx: 4, fill: "#D9621E" }); r({ t: "text", x: 48 + b * 0.56, y: 46, "font-size": 11, fill: "#fff", "text-anchor": "middle", "font-weight": 700, txt: "beep" }); });
     document.getElementById("waitCode").textContent = CODE[v];
-    document.getElementById("waitTxt").innerHTML = v === "with" ? "<b>Two beeps.</b> The delay gives the first beep time to play." : "<b>Only one beep!</b> The second tone() starts at the same moment and replaces the first one.";
+    document.getElementById("waitTxt").innerHTML = v === "with" ? I18N.t({"en":"<b>Two beeps.</b> The delay gives the first beep time to play.","ar":"<b>صفّارتان.</b> يعطي delay الصفّارة الأولى وقتاً لتعزف.","id":"<b>Dua bip.</b> Delay memberi bip pertama waktu untuk berbunyi."}) : I18N.t({"en":"<b>Only one beep!</b> The second tone() starts at the same moment and replaces the first one.","ar":"<b>صفّارة واحدة فقط!</b> تبدأ tone() الثانية في اللحظة نفسها وتحلّ محل الأولى.","id":"<b>Hanya satu bip!</b> tone() kedua mulai pada saat yang sama dan menggantikan yang pertama."});
     var t0 = 0; beeps.forEach(function (b) { setTimeout(function () { play(880, 100); }, b); t0 = b; });
   }
   document.querySelectorAll(".wait-lab .seg button").forEach(function (b) {
@@ -343,95 +582,92 @@ for (int f = 1200; f >= 400; f = f - 20) {
   var h = TaskKit.h;
   var BUZ = { type: "buzzer", pin: 8, label: "buzzer" };
   function near(a, b, tol) { return Math.abs(a - b) <= (tol || 2); }
-  function list(n) { return n.slice(0, 8).map(function (x) { return x.f + " Hz for " + Math.round(x.len) + " ms"; }).join(", ") || "no sound"; }
+  function list(n) { return n.slice(0, 8).map(function (x) { return I18N.f({en:"{f} Hz for {l} ms",ar:"{f} Hz لمدة {l} ms",id:"{f} Hz selama {l} ms"},{f:x.f,l:Math.round(x.len)}); }).join(", ") || I18N.t({"en":"no sound","ar":"لا صوت","id":"tanpa suara"}); }
 
   TaskKit.mount(document.getElementById("turn-beep"), {
     id: "arduino-4-1-turn-beep", kind: "turn",
-    title: "One beep every second",
-    html: "<p>Every second: a beep of <b>1000 Hz</b> for <b>200 ms</b>, then 800 ms of silence. Print <code>Beep</code> each time. Use <code>tone</code> and <code>noTone</code>.</p>",
+    title: I18N.t({"en":"One beep every second","ar":"صفّارة كل ثانية","id":"Satu bip tiap detik"}),
+    html: I18N.t({"en":"<p>Every second: a beep of <b>1000 Hz</b> for <b>200 ms</b>, then 800 ms of silence. Print <code>Beep</code> each time. Use <code>tone</code> and <code>noTone</code>.</p>","ar":"<p>كل ثانية: صفّارة <b>1000 Hz</b> لمدة <b>200 ms</b>، ثم 800 ms من الصمت. اطبع <code>Beep</code> في كل مرة. استخدم <code>tone</code> و<code>noTone</code>.</p>","id":"<p>Setiap detik: bip <b>1000 Hz</b> selama <b>200 ms</b>, lalu 800 ms hening. Cetak <code>Beep</code> setiap kali. Pakai <code>tone</code> dan <code>noTone</code>.</p>"}),
     parts: [BUZ],
-    example: "Beep\nBeep\nBeep", exampleTitle: "Your Serial Monitor should show (one line every second):",
-    exampleNote: "And the buzzer: 1000 Hz for 200 ms, silent for 800 ms, again and again.",
+    example: "Beep\nBeep\nBeep", exampleTitle: I18N.t({"en":"Your Serial Monitor should show (one line every second):","ar":"يجب أن يعرض Serial Monitor (سطراً كل ثانية):","id":"Serial Monitor harus menampilkan (satu baris tiap detik):"}),
+    exampleNote: I18N.t({"en":"And the buzzer: 1000 Hz for 200 ms, silent for 800 ms, again and again.","ar":"والجرس: 1000 Hz لمدة 200 ms، صامت 800 ms، وهكذا مراراً.","id":"Dan buzzer: 1000 Hz selama 200 ms, hening 800 ms, lagi dan lagi."}),
     starter: "const int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 3 },
     hints: ["Serial.println(\"Beep\"); tone(buzzer, 1000);", "delay(200); noTone(buzzer); delay(800);"],
     checks: [
-      { label: "Prints <code>Beep</code> once per loop", test: function (r) { return r.lines.length >= 3 && r.lines.every(function (l) { return l.trim() === "Beep"; }) || "Got: " + r.lines.slice(0, 4).join(" / "); } },
-      { label: "Each beep is 1000 Hz for 200 ms", test: function (r) { var n = r.notes(8); return n.length >= 3 && n.every(function (x) { return x.f === 1000 && near(x.len, 200, 3); }) || "Your sounds: " + list(n); } },
-      { label: "A new beep starts every second", test: function (r) { var n = r.notes(8); return n.length >= 3 && near(n[1].t - n[0].t, 1000, 3) && near(n[2].t - n[1].t, 1000, 3) || "The beeps should start 1000 ms apart (200 + 800)."; } }
+      { label: I18N.t({"en":"Prints <code>Beep</code> once per loop","ar":"يطبع <code>Beep</code> مرة في كل دورة","id":"Mencetak <code>Beep</code> sekali per putaran"}), test: function (r) { return r.lines.length >= 3 && r.lines.every(function (l) { return l.trim() === "Beep"; }) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 4).join(" / "); } },
+      { label: I18N.t({"en":"Each beep is 1000 Hz for 200 ms","ar":"كل صفّارة 1000 Hz لمدة 200 ms","id":"Tiap bip 1000 Hz selama 200 ms"}), test: function (r) { var n = r.notes(8); return n.length >= 3 && n.every(function (x) { return x.f === 1000 && near(x.len, 200, 3); }) || I18N.f({en:"Your sounds: {l}",ar:"أصواتك: {l}",id:"Suaramu: {l}"},{l:list(n)}); } },
+      { label: I18N.t({"en":"A new beep starts every second","ar":"تبدأ صفّارة جديدة كل ثانية","id":"Bip baru dimulai setiap detik"}), test: function (r) { var n = r.notes(8); return n.length >= 3 && near(n[1].t - n[0].t, 1000, 3) && near(n[2].t - n[1].t, 1000, 3) || I18N.t({"en":"The beeps should start 1000 ms apart (200 + 800).","ar":"يجب أن تبدأ الصفّارات بفاصل 1000 ms (200 + 800).","id":"Bip harus dimulai berjarak 1000 ms (200 + 800)."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-pitch"), {
     id: "arduino-4-1-turn-pitch", kind: "turn",
-    title: "Up the stairs",
-    html: "<p>Play four sounds, each for <b>300 ms</b>, going up: <b>262, 330, 392, 523 Hz</b>. Print each frequency when it starts. Then be silent for 1 second.</p>",
+    title: I18N.t({"en":"Up the stairs","ar":"صعود الدرج","id":"Naik tangga"}),
+    html: I18N.t({"en":"<p>Play four sounds, each for <b>300 ms</b>, going up: <b>262, 330, 392, 523 Hz</b>. Print each frequency when it starts. Then be silent for 1 second.</p>","ar":"<p>اعزف أربعة أصوات، كل منها <b>300 ms</b>، صاعدة: <b>262 و330 و392 و523 Hz</b>. اطبع كل تردد عند بدايته. ثم اصمت ثانية واحدة.</p>","id":"<p>Mainkan empat suara, masing-masing <b>300 ms</b>, naik: <b>262, 330, 392, 523 Hz</b>. Cetak tiap frekuensi saat dimulai. Lalu hening 1 detik.</p>"}),
     parts: [BUZ],
-    example: "262\n330\n392\n523", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    example: "262\n330\n392\n523", exampleTitle: I18N.t({"en":"Your Serial Monitor should show (then it repeats):","ar":"يجب أن يعرض Serial Monitor (ثم يتكرر):","id":"Serial Monitor harus menampilkan (lalu berulang):"}),
     starter: "const int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(262);\n  tone(buzzer, 262);\n  delay(300);\n\n}\n",
     run: { loops: 1 },
-    hints: ["Copy the three lines for 262 and change the number: 330, then 392, then 523.", "At the end: noTone(buzzer); delay(1000);"],
+    hints: [I18N.t({"en":"Copy the three lines for 262 and change the number: 330, then 392, then 523.","ar":"انسخ الأسطر الثلاثة لـ 262 وغيّر الرقم: 330، ثم 392، ثم 523.","id":"Salin tiga baris untuk 262 dan ubah angkanya: 330, lalu 392, lalu 523."}), I18N.t({"en":"At the end: noTone(buzzer); delay(1000);","ar":"في النهاية: noTone(buzzer); delay(1000);","id":"Di akhir: noTone(buzzer); delay(1000);"})],
     checks: [
-      { label: "Prints 262, 330, 392, 523", test: h.outIs("262\n330\n392\n523") },
-      { label: "Plays 262, 330, 392, 523 Hz, 300 ms each", test: function (r) { var n = r.notes(8), F = [262, 330, 392, 523]; return n.length === 4 && n.every(function (x, i) { return x.f === F[i] && near(x.len, 300, 3); }) || "Your sounds: " + list(n); } },
-      { label: "Then 1 second of silence", test: function (r) { return r.toneAt(8, 1250) === 0 && r.toneAt(8, 2150) === 0 && r.time >= 2190 || "After the 4th sound, stop it with noTone(buzzer) and wait 1000 ms."; } }
+      { label: I18N.t({"en":"Prints 262, 330, 392, 523","ar":"يطبع 262 و330 و392 و523","id":"Mencetak 262, 330, 392, 523"}), test: h.outIs("262\n330\n392\n523") },
+      { label: I18N.t({"en":"Plays 262, 330, 392, 523 Hz, 300 ms each","ar":"يعزف 262 و330 و392 و523 Hz، 300 ms لكل منها","id":"Memainkan 262, 330, 392, 523 Hz, masing-masing 300 ms"}), test: function (r) { var n = r.notes(8), F = [262, 330, 392, 523]; return n.length === 4 && n.every(function (x, i) { return x.f === F[i] && near(x.len, 300, 3); }) || I18N.f({en:"Your sounds: {l}",ar:"أصواتك: {l}",id:"Suaramu: {l}"},{l:list(n)}); } },
+      { label: I18N.t({"en":"Then 1 second of silence","ar":"ثم ثانية واحدة من الصمت","id":"Lalu 1 detik hening"}), test: function (r) { return r.toneAt(8, 1250) === 0 && r.toneAt(8, 2150) === 0 && r.time >= 2190 || I18N.t({"en":"After the 4th sound, stop it with noTone(buzzer) and wait 1000 ms.","ar":"بعد الصوت الرابع أوقفه بـ noTone(buzzer) وانتظر 1000 ms.","id":"Setelah suara ke-4, hentikan dengan noTone(buzzer) dan tunggu 1000 ms."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-length"), {
     id: "arduino-4-1-turn-length", kind: "turn",
     title: "Beep-beep",
-    html: "<p>Make a doorbell-like <b>beep-beep</b>: two beeps of <b>880 Hz, 100 ms</b> each, starting 200 ms apart, then wait so the next beep-beep starts 1 second later. Use <code>tone</code> with <b>three</b> numbers (no noTone).</p>",
+    html: I18N.t({"en":"<p>Make a doorbell-like <b>beep-beep</b>: two beeps of <b>880 Hz, 100 ms</b> each, starting 200 ms apart, then wait so the next beep-beep starts 1 second later. Use <code>tone</code> with <b>three</b> numbers (no noTone).</p>","ar":"<p>اصنع <b>صفّارتين</b> مثل جرس الباب: صفّارتان <b>880 Hz، 100 ms</b> لكل منهما، تبدآن بفاصل 200 ms، ثم انتظر ليبدأ الزوج التالي بعد ثانية واحدة. استخدم <code>tone</code> بـ <b>ثلاثة</b> أرقام (بدون noTone).</p>","id":"<p>Buat <b>bip-bip</b> seperti bel pintu: dua bip <b>880 Hz, 100 ms</b> masing-masing, dimulai berjarak 200 ms, lalu tunggu agar bip-bip berikutnya mulai 1 detik kemudian. Pakai <code>tone</code> dengan <b>tiga</b> angka (tanpa noTone).</p>"}),
     parts: [BUZ],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the buzzer goes beep-beep, pause, beep-beep, pause …",
-    exampleNote: "Time line: beep at 0 ms, beep at 200 ms, beep at 1000 ms, beep at 1200 ms, …",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the buzzer goes beep-beep, pause, beep-beep, pause …","ar":"النتيجة: يصفّر الجرس صفّارتين، توقف، صفّارتين، توقف …","id":"Hasil: buzzer berbunyi bip-bip, jeda, bip-bip, jeda …"}),
+    exampleNote: I18N.t({"en":"Time line: beep at 0 ms, beep at 200 ms, beep at 1000 ms, beep at 1200 ms, …","ar":"الخط الزمني: صفّارة عند 0 ms، وصفّارة عند 200 ms، وصفّارة عند 1000 ms، وصفّارة عند 1200 ms، …","id":"Garis waktu: bip di 0 ms, bip di 200 ms, bip di 1000 ms, bip di 1200 ms, …"}),
     starter: "const int buzzer = 8;\n\nvoid setup() {\n}\n\nvoid loop() {\n  tone(buzzer, 880, 100);\n\n}\n",
     run: { loops: 2 },
-    hints: ["After the first tone(...): delay(200);", "Second tone(buzzer, 880, 100); then delay(800);"],
+    hints: [I18N.t({"en":"After the first tone(...): delay(200);","ar":"بعد أول tone(...): delay(200);","id":"Setelah tone(...) pertama: delay(200);"}), I18N.t({"en":"Second tone(buzzer, 880, 100); then delay(800);","ar":"tone(buzzer, 880, 100) الثانية؛ ثم delay(800);","id":"tone(buzzer, 880, 100) kedua; lalu delay(800);"})],
     checks: [
-      { label: "Uses <code>tone(buzzer, 880, 100)</code> with three numbers", test: function (r) { return /tone\s*\([^,()]+,\s*880\s*,\s*100\s*\)/.test(r.nostr) || "Write tone(buzzer, 880, 100);"; } },
-      { label: "Two beeps of 100 ms, 200 ms apart", test: function (r) { var n = r.notes(8); return n.length >= 2 && n[0].f === 880 && near(n[0].len, 100) && near(n[1].t - n[0].t, 200) && near(n[1].len, 100) || "Your sounds: " + list(n) + ". Is a delay(200) missing between the beeps?"; } },
-      { label: "The next beep-beep starts after 1 second", test: function (r) { var n = r.notes(8); return n.length >= 4 && near(n[2].t - n[0].t, 1000, 3) && near(n[3].t - n[2].t, 200) || "Wait 800 ms after the second beep."; } }
+      { label: I18N.t({"en":"Uses <code>tone(buzzer, 880, 100)</code> with three numbers","ar":"يستخدم <code>tone(buzzer, 880, 100)</code> بثلاثة أرقام","id":"Memakai <code>tone(buzzer, 880, 100)</code> dengan tiga angka"}), test: function (r) { return /tone\s*\([^,()]+,\s*880\s*,\s*100\s*\)/.test(r.nostr) || "Write tone(buzzer, 880, 100);"; } },
+      { label: I18N.t({"en":"Two beeps of 100 ms, 200 ms apart","ar":"صفّارتان مدة كل منهما 100 ms، بفاصل 200 ms","id":"Dua bip 100 ms, berjarak 200 ms"}), test: function (r) { var n = r.notes(8); return n.length >= 2 && n[0].f === 880 && near(n[0].len, 100) && near(n[1].t - n[0].t, 200) && near(n[1].len, 100) || I18N.f({en:"Your sounds: {l}. Is a delay(200) missing between the beeps?",ar:"أصواتك: {l}. هل ينقص delay(200) بين الصفّارات؟",id:"Suaramu: {l}. Apakah delay(200) hilang di antara bip?"},{l:list(n)}); } },
+      { label: I18N.t({"en":"The next beep-beep starts after 1 second","ar":"يبدأ الزوج التالي بعد ثانية واحدة","id":"Bip-bip berikutnya mulai setelah 1 detik"}), test: function (r) { var n = r.notes(8); return n.length >= 4 && near(n[2].t - n[0].t, 1000, 3) && near(n[3].t - n[2].t, 200) || I18N.t({"en":"Wait 800 ms after the second beep.","ar":"انتظر 800 ms بعد الصفّارة الثانية.","id":"Tunggu 800 ms setelah bip kedua."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-siren"), {
     id: "arduino-4-1-turn-siren", kind: "turn",
-    title: "Police siren",
-    html: "<p>Make the sound slide <b>up from 400 Hz to 1200 Hz</b> and <b>back down to 400 Hz</b>, in steps of 20 Hz, with <code>delay(10)</code> per step. Use two <code>for</code> loops.</p>",
+    title: I18N.t({"en":"Police siren","ar":"صافرة الشرطة","id":"Sirene polisi"}),
+    html: I18N.t({"en":"<p>Make the sound slide <b>up from 400 Hz to 1200 Hz</b> and <b>back down to 400 Hz</b>, in steps of 20 Hz, with <code>delay(10)</code> per step. Use two <code>for</code> loops.</p>","ar":"<p>اجعل الصوت <b>ينزلق صعوداً من 400 Hz إلى 1200 Hz</b> و<b>ينزل عائداً إلى 400 Hz</b>، بخطوات 20 Hz، مع <code>delay(10)</code> لكل خطوة. استخدم حلقتي <code>for</code>.</p>","id":"<p>Buat suara <b>meluncur naik dari 400 Hz ke 1200 Hz</b> dan <b>turun kembali ke 400 Hz</b>, dalam langkah 20 Hz, dengan <code>delay(10)</code> per langkah. Pakai dua perulangan <code>for</code>.</p>"}),
     parts: [BUZ],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: wooo-iiii-wooo-iiii …",
-    exampleNote: "400, 420, 440 … 1200, then 1200, 1180 … 400, then again.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: wooo-iiii-wooo-iiii …","ar":"النتيجة: ووو-إييي-ووو-إييي …","id":"Hasil: wooo-iiii-wooo-iiii …"}),
+    exampleNote: I18N.t({"en":"400, 420, 440 … 1200, then 1200, 1180 … 400, then again.","ar":"400 و420 و440 … 1200، ثم 1200 و1180 … 400، ثم من جديد.","id":"400, 420, 440 … 1200, lalu 1200, 1180 … 400, lalu ulang."}),
     starter: "const int buzzer = 8;\n\nvoid setup() {\n}\n\nvoid loop() {\n  // up\n\n  // down\n\n}\n",
     run: { loops: 1 },
-    hints: ["for (int f = 400; f <= 1200; f = f + 20) { tone(buzzer, f); delay(10); }", "The second loop starts at 1200 and uses f >= 400 and f = f - 20."],
+    hints: ["for (int f = 400; f <= 1200; f = f + 20) { tone(buzzer, f); delay(10); }", I18N.t({"en":"The second loop starts at 1200 and uses f >= 400 and f = f - 20.","ar":"تبدأ الحلقة الثانية من 1200 وتستخدم f >= 400 و f = f - 20.","id":"Perulangan kedua mulai dari 1200 dan memakai f >= 400 dan f = f - 20."})],
     checks: [
-      { label: "Slides up from 400 to 1200 Hz in steps of 20", test: function (r) { var f = r.notes(8).map(function (x) { return x.f; }), top = f.indexOf(1200); return f[0] === 400 && top >= 40 && f.slice(0, top + 1).every(function (x, i) { return x === 400 + i * 20; }) || "Your first frequencies: " + f.slice(0, 6).join(", ") + " …"; } },
-      { label: "Then slides back down to 400 Hz", test: function (r) { var f = r.notes(8).map(function (x) { return x.f; }), top = f.indexOf(1200); var down = f.slice(top + 1); if (down[0] === 1200) down = down.slice(1); return top > 0 && down.length >= 39 && down[down.length - 1] === 400 && down.every(function (x, i) { return i === 0 || x < down[i - 1]; }) || "After 1200 Hz the sound should go down step by step to 400 Hz."; } },
-      { label: "About 10 ms per step", test: function (r) { var n = r.notes(8); return n.length > 5 && near(n[3].t - n[2].t, 10, 1) || "Use delay(10) inside each loop."; } },
-      { label: "Uses <code>for</code> loops", test: h.codeHas(/\bfor\s*\(/) }
+      { label: I18N.t({"en":"Slides up from 400 to 1200 Hz in steps of 20","ar":"ينزلق صعوداً من 400 إلى 1200 Hz بخطوات 20","id":"Meluncur naik dari 400 ke 1200 Hz dalam langkah 20"}), test: function (r) { var f = r.notes(8).map(function (x) { return x.f; }), top = f.indexOf(1200); return f[0] === 400 && top >= 40 && f.slice(0, top + 1).every(function (x, i) { return x === 400 + i * 20; }) || I18N.f({en:"Your first frequencies: {l} …",ar:"أول ترددات لك: {l} …",id:"Frekuensi pertamamu: {l} …"},{l:f.slice(0, 6).join(", ")}); } },
+      { label: I18N.t({"en":"Then slides back down to 400 Hz","ar":"ثم ينزلق هابطاً إلى 400 Hz","id":"Lalu meluncur turun ke 400 Hz"}), test: function (r) { var f = r.notes(8).map(function (x) { return x.f; }), top = f.indexOf(1200); var down = f.slice(top + 1); if (down[0] === 1200) down = down.slice(1); return top > 0 && down.length >= 39 && down[down.length - 1] === 400 && down.every(function (x, i) { return i === 0 || x < down[i - 1]; }) || I18N.t({"en":"After 1200 Hz the sound should go down step by step to 400 Hz.","ar":"بعد 1200 Hz يجب أن ينزل الصوت خطوة خطوة إلى 400 Hz.","id":"Setelah 1200 Hz suara harus turun langkah demi langkah ke 400 Hz."}); } },
+      { label: I18N.t({"en":"About 10 ms per step","ar":"نحو 10 ms لكل خطوة","id":"Sekitar 10 ms per langkah"}), test: function (r) { var n = r.notes(8); return n.length > 5 && near(n[3].t - n[2].t, 10, 1) || I18N.t({"en":"Use delay(10) inside each loop.","ar":"استخدم delay(10) داخل كل حلقة.","id":"Pakai delay(10) di dalam tiap perulangan."}); } },
+      { label: I18N.t({"en":"Uses <code>for</code> loops","ar":"يستخدم حلقات <code>for</code>","id":"Memakai perulangan <code>for</code>"}), test: h.codeHas(/\bfor\s*\(/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-4-1-test", kind: "project",
-    title: "Parking sensor",
-    html: "<p>The knob on A0 is the distance to the wall: <code>int distance = map(analogRead(A0), 0, 1023, 0, 100);</code> (0 to 100 cm). Each loop:</p>" +
-      "<ul><li>Print it like <code>Distance: 50 cm</code>.</li>" +
-      "<li>If the distance is <b>less than 10</b>: a non-stop sound of 1000 Hz (<code>tone(buzzer, 1000);</code>) and <code>delay(100);</code>.</li>" +
-      "<li>Else: a short beep <code>tone(buzzer, 1000, 50);</code> and wait <code>50 + distance * 10</code> ms. Far away = slow beeps, close = fast beeps.</li></ul>",
-    parts: [{ type: "sensor", pin: 14, kind: "pot", label: "knob = distance" }, BUZ],
-    example: "Distance: 100 cm\nDistance: 100 cm\nDistance: 50 cm\nDistance: 50 cm\n...\nDistance: 4 cm\nDistance: 4 cm", exampleTitle: "When the checker moves the knob from 100 cm to 50 cm to 4 cm, the Serial Monitor shows:",
-    exampleNote: "At 100 cm the beeps are 1050 ms apart, at 50 cm 550 ms, and at 4 cm the sound does not stop.",
+    title: I18N.t({"en":"Parking sensor","ar":"حسّاس ركن السيارة","id":"Sensor parkir"}),
+    html: I18N.t({"en":"<p>The knob on A0 is the distance to the wall: <code>int distance = map(analogRead(A0), 0, 1023, 0, 100);</code> (0 to 100 cm). Each loop:</p><ul><li>Print it like <code>Distance: 50 cm</code>.</li><li>If the distance is <b>less than 10</b>: a non-stop sound of 1000 Hz (<code>tone(buzzer, 1000);</code>) and <code>delay(100);</code>.</li><li>Else: a short beep <code>tone(buzzer, 1000, 50);</code> and wait <code>50 + distance * 10</code> ms. Far away = slow beeps, close = fast beeps.</li></ul>","ar":"<p>المقبض على A0 هو المسافة إلى الحائط: <code>int distance = map(analogRead(A0), 0, 1023, 0, 100);</code> (من 0 إلى 100 سم). في كل دورة:</p><ul><li>اطبعها مثل <code>Distance: 50 cm</code>.</li><li>إن كانت المسافة <b>أقل من 10</b>: صوت متواصل بتردد 1000 Hz (<code>tone(buzzer, 1000);</code>) و<code>delay(100);</code>.</li><li>وإلا: صفّارة قصيرة <code>tone(buzzer, 1000, 50);</code> وانتظر <code>50 + distance * 10</code> ميلي ثانية.</li></ul>","id":"<p>Knop di A0 adalah jarak ke tembok: <code>int distance = map(analogRead(A0), 0, 1023, 0, 100);</code> (0 sampai 100 cm). Setiap putaran:</p><ul><li>Cetak seperti <code>Distance: 50 cm</code>.</li><li>Jika jarak <b>kurang dari 10</b>: suara tanpa henti 1000 Hz (<code>tone(buzzer, 1000);</code>) dan <code>delay(100);</code>.</li><li>Jika tidak: bip pendek <code>tone(buzzer, 1000, 50);</code> dan tunggu <code>50 + distance * 10</code> milidetik.</li></ul>"}),
+    parts: [{ type: "sensor", pin: 14, kind: "pot", label: I18N.t({"en":"knob = distance","ar":"المقبض = المسافة","id":"knop = jarak"}) }, BUZ],
+    example: "Distance: 100 cm\nDistance: 100 cm\nDistance: 50 cm\nDistance: 50 cm\n...\nDistance: 4 cm\nDistance: 4 cm", exampleTitle: I18N.t({"en":"When the checker moves the knob from 100 cm to 50 cm to 4 cm, the Serial Monitor shows:","ar":"عندما يحرّك المدقق المقبض من 100 سم إلى 50 سم إلى 4 سم يعرض Serial Monitor:","id":"Saat pemeriksa menggeser knop dari 100 cm ke 50 cm ke 4 cm, Serial Monitor menampilkan:"}),
+    exampleNote: I18N.t({"en":"At 100 cm the beeps are 1050 ms apart, at 50 cm 550 ms, and at 4 cm the sound does not stop.","ar":"عند 100 سم تفصل بين الصفّارات 1050 ms، وعند 50 سم 550 ms، وعند 4 سم لا يتوقف الصوت.","id":"Pada 100 cm bip berjarak 1050 ms, pada 50 cm 550 ms, dan pada 4 cm suara tidak berhenti."}),
     starter: "// Parking sensor\nconst int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 3, analog: { A0: [[0, 1023], [3000, 512], [6000, 45]] }, untilMs: 8000 },
     hints: ["int distance = map(analogRead(A0), 0, 1023, 0, 100);", "Serial.print(\"Distance: \"); Serial.print(distance); Serial.println(\" cm\");", "if (distance < 10) { tone(buzzer, 1000); delay(100); } else { tone(buzzer, 1000, 50); delay(50 + distance * 10); }"],
     checks: [
-      { label: "Prints <code>Distance: 100 cm</code>, later <code>Distance: 50 cm</code> and <code>Distance: 4 cm</code>", test: function (r) { return ["Distance: 100 cm", "Distance: 50 cm", "Distance: 4 cm"].every(function (s) { return r.lines.some(function (l) { return l.trim() === s; }); }) || "Got: " + r.lines.slice(0, 3).join(" / ") + " …"; } },
-      { label: "Far (100 cm): beeps of 50 ms, 1050 ms apart", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t < 2900; }); return n.length >= 2 && n.every(function (x) { return x.f === 1000 && near(x.len, 50, 2); }) && near(n[1].t - n[0].t, 1050, 3) || "Between 0 and 3 s: " + list(n); } },
-      { label: "Middle (50 cm): beeps 550 ms apart", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t > 3200 && x.t < 5900; }); return n.length >= 3 && near(n[1].t - n[0].t, 550, 3) && near(n[2].t - n[1].t, 550, 3) || "Between 3 and 6 s the beeps should be 550 ms apart (50 + 50 × 10)."; } },
-      { label: "Very close (4 cm): the sound does not stop", test: function (r) { return [6600, 6800, 7100, 7480, 7900].every(function (t) { return r.toneAt(8, t) === 1000; }) || "Below 10 cm use tone(buzzer, 1000); with two numbers, so it keeps sounding."; } },
-      { label: "Uses <code>map</code> and an <code>if</code> / <code>else</code>", test: function (r) { return (r.calls.map || 0) >= 1 && /\bif\s*\(/.test(r.nostr) && /\belse\b/.test(r.nostr); } }
+      { label: I18N.t({"en":"Prints <code>Distance: 100 cm</code>, later <code>Distance: 50 cm</code> and <code>Distance: 4 cm</code>","ar":"يطبع <code>Distance: 100 cm</code>، ثم <code>Distance: 50 cm</code> و<code>Distance: 4 cm</code>","id":"Mencetak <code>Distance: 100 cm</code>, lalu <code>Distance: 50 cm</code> dan <code>Distance: 4 cm</code>"}), test: function (r) { return ["Distance: 100 cm", "Distance: 50 cm", "Distance: 4 cm"].every(function (s) { return r.lines.some(function (l) { return l.trim() === s; }); }) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 3).join(" / ") + " …"; } },
+      { label: I18N.t({"en":"Far (100 cm): beeps of 50 ms, 1050 ms apart","ar":"بعيد (100 سم): صفّارات 50 ms، بفاصل 1050 ms","id":"Jauh (100 cm): bip 50 ms, berjarak 1050 ms"}), test: function (r) { var n = r.notes(8).filter(function (x) { return x.t < 2900; }); return n.length >= 2 && n.every(function (x) { return x.f === 1000 && near(x.len, 50, 2); }) && near(n[1].t - n[0].t, 1050, 3) || I18N.f({en:"Between 0 and 3 s: {l}",ar:"بين 0 و3 ث: {l}",id:"Antara 0 dan 3 d: {l}"},{l:list(n)}); } },
+      { label: I18N.t({"en":"Middle (50 cm): beeps 550 ms apart","ar":"متوسط (50 سم): صفّارات بفاصل 550 ms","id":"Sedang (50 cm): bip berjarak 550 ms"}), test: function (r) { var n = r.notes(8).filter(function (x) { return x.t > 3200 && x.t < 5900; }); return n.length >= 3 && near(n[1].t - n[0].t, 550, 3) && near(n[2].t - n[1].t, 550, 3) || I18N.t({"en":"Between 3 and 6 s the beeps should be 550 ms apart (50 + 50 × 10).","ar":"بين 3 و6 ث يجب أن تكون الصفّارات بفاصل 550 ms (50 + 50 × 10).","id":"Antara 3 dan 6 d bip harus berjarak 550 ms (50 + 50 × 10)."}); } },
+      { label: I18N.t({"en":"Very close (4 cm): the sound does not stop","ar":"قريب جداً (4 سم): لا يتوقف الصوت","id":"Sangat dekat (4 cm): suara tidak berhenti"}), test: function (r) { return [6600, 6800, 7100, 7480, 7900].every(function (t) { return r.toneAt(8, t) === 1000; }) || I18N.t({"en":"Below 10 cm use tone(buzzer, 1000); with two numbers, so it keeps sounding.","ar":"تحت 10 سم استخدم tone(buzzer, 1000); برقمين ليستمر الصوت.","id":"Di bawah 10 cm pakai tone(buzzer, 1000); dengan dua angka agar tetap berbunyi."}); } },
+      { label: I18N.t({"en":"Uses <code>map</code> and an <code>if</code> / <code>else</code>","ar":"يستخدم <code>map</code> و<code>if</code> / <code>else</code>","id":"Memakai <code>map</code> dan <code>if</code> / <code>else</code>"}), test: function (r) { return (r.calls.map || 0) >= 1 && /\bif\s*\(/.test(r.nostr) && /\belse\b/.test(r.nostr); } }
     ]
   });
 })();

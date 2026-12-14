@@ -490,7 +490,7 @@ float celsius = kelvin - 273.15;
 
   TaskKit.mount(document.getElementById("turn-celsius"), {
     id: "arduino-3-3-turn-celsius", kind: "turn",
-    title: "Thermometer",
+    title: I18N.t({"en":"Thermometer","ar":"مقياس حرارة","id":"Termometer"}),
     html: I18N.t({"en":"<p>Print the temperature with 1 decimal and <code> C</code>, every second.</p>","ar":"<p>اطبع الحرارة بخانة عشرية واحدة و<code> C</code>، كل ثانية.</p>","id":"<p>Cetak suhu dengan 1 desimal dan <code> C</code>, setiap detik.</p>"}),
     parts: [TEMP], plotter: true,
     example: "24.8 C\n50.2 C\n-0.1 C", exampleTitle: I18N.t({"en":"With readings 153, 205 and 102 the Serial Monitor shows exactly this:","ar":"مع القراءات 153 و205 و102 يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan 153, 205, dan 102, Serial Monitor menampilkan persis ini:"}),
