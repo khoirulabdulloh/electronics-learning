@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="ارتداد المفتاح" data-title-id="Bouncing saklar" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Switch Bouncing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .scope { background: #10261A; border-radius: 12px; border: 2px solid #1B2A41; }
   .scope-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
@@ -22,148 +23,282 @@
   .bigpress.down { background: var(--amp); color: #fff; }
   .contacts { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 2</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 2.5</span>
-      <h1>Switch bouncing</h1>
-      <p>You press a button once, but the board counts 3 presses. Why? The metal contacts inside <mark>bounce</mark>, like a ball. In this lesson you see the bounce and learn two ways to fix it, called <mark>debouncing</mark>.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="240" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="130" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
-        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
-        <g stroke="#1B2A41" stroke-width="3" fill="none">
-          <path d="M120 60 H200"/><path d="M256 60 H380 V205 H120"/>
-          <path d="M120 150 H170"/><path d="M220 150 H290"/><path d="M314 150 H380"/>
-        </g>
-        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
-        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
-        <text x="228" y="80" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
-        <rect x="170" y="140" width="50" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="195" y="132" font-size="11" fill="#4A5A72" text-anchor="middle">R1 220 Ω</text>
-        <path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 136 l10 -10" fill="none"/><path d="M308 122 L300 124 L306 130 Z" stroke="none"/><path d="M305 136 l10 -10" fill="none"/><path d="M319 122 L311 124 L317 130 Z" stroke="none"/></g><line x1="314" y1="136" x2="314" y2="164" stroke="#1B2A41" stroke-width="3"/>
-        <text x="302" y="182" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="middle">LED</text>
-        <circle cx="380" cy="150" r="4" fill="#1B2A41"/>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#bounce">1. One press, many clicks</a></li>
-      <li><a href="#wait">2. Fix 1: wait 50 ms</a></li>
-      <li><a href="#timer">3. Fix 2: a millis() timer</a></li>
-      <li><a href="#real">4. Real boards and Tinkercad</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>The circuit from Lesson 2.4</b><span>Button on pin 2 (to GND), LED + 220 Ω on pin 9. The drawings are below.</span></div>
-      <div><b>A real board is best</b><span>Tinkercad buttons are perfect and never bounce (Part 4).</span></div>
-    </div>
-    <h3>The circuit: 1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="240" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="130" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
-        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
-        <g stroke="#1B2A41" stroke-width="3" fill="none">
-          <path d="M120 60 H200"/><path d="M256 60 H380 V205 H120"/>
-          <path d="M120 150 H170"/><path d="M220 150 H290"/><path d="M314 150 H380"/>
-        </g>
-        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
-        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
-        <text x="228" y="80" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
-        <rect x="170" y="140" width="50" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="195" y="132" font-size="11" fill="#4A5A72" text-anchor="middle">R1 220 Ω</text>
-        <path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 136 l10 -10" fill="none"/><path d="M308 122 L300 124 L306 130 Z" stroke="none"/><path d="M305 136 l10 -10" fill="none"/><path d="M319 122 L311 124 L317 130 Z" stroke="none"/></g><line x1="314" y1="136" x2="314" y2="164" stroke="#1B2A41" stroke-width="3"/>
-        <text x="302" y="182" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="middle">LED</text>
-        <circle cx="380" cy="150" r="4" fill="#1B2A41"/>
-      </svg>
-      <figcaption>Schematic.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring25" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring on the breadboard: button across the middle gap with legs in columns 3 and 5; pin 2 to 3a; black wire 5a to the minus rail; pin 9 to 12a, resistor 12c to 16c, LED long leg 16e, short leg 17e; black wire 17a to the minus rail; GND to the minus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The same circuit as Lesson 2.4.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins25" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 2 button, pin 9 LED circuit, GND minus rail"></svg>
-      <figcaption>Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>blue</td><td>board pin 2</td><td>column 3, row a (button, left side)</td></tr>
-      <tr><td>2</td><td>black</td><td>column 5, row a (button, right side)</td><td>− rail</td></tr>
-      <tr><td>3</td><td>orange</td><td>board pin 9</td><td>column 12, row a (resistor 12c – 16c, LED long leg 16e)</td></tr>
-      <tr><td>4</td><td>black</td><td>column 17, row a (LED short leg 17e)</td><td>− rail</td></tr>
-      <tr><td>5</td><td>black</td><td>board GND</td><td>− rail</td></tr>
-    </tbody></table></div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Bounce</strong> – the contacts touch and jump apart a few times in the first milliseconds</li>
-      <li><strong>Millisecond (ms)</strong> – 1/1000 of a second</li>
-      <li><strong>Debounce</strong> – a trick in code that ignores the bouncing</li>
-      <li><strong>millis()</strong> – the number of milliseconds since the board started</li>
-      <li><strong>Blocking</strong> – code that stops everything while it waits, like <code>delay()</code></li>
-    </ul>
-  </section>
-
-  <section class="part" id="bounce">
-    <span class="part-num">Part 1</span>
-    <h2>One press, many clicks</h2>
-    <p class="lead">When you press a button, two pieces of metal hit each other. They <mark>bounce apart and touch again</mark> a few times, all in about 1 to 5 ms. You cannot see it, but the board reads the pin thousands of times per second, so it sees every bounce.</p>
-    <div class="lab">
-      <h3>Try it: the button on an oscilloscope</h3>
-      <p>An oscilloscope draws the voltage over time. Press the button below and look at the first milliseconds. Then compare the two counters.</p>
-      <svg class="scope" id="scope" viewBox="0 0 640 230" role="img" aria-label="Oscilloscope: the voltage on pin 2 over 20 milliseconds">
-        <g stroke="#1F4A31" stroke-width="1" id="grid"></g>
-        <text x="14" y="42" font-size="12" fill="#9ECE6A">5 V (HIGH)</text>
-        <text x="14" y="200" font-size="12" fill="#9ECE6A">0 V (LOW)</text>
-        <polyline id="trace" fill="none" stroke="#5BE37D" stroke-width="3" points="70,50 630,50"/>
-        <text x="350" y="224" font-size="11" fill="#9ECE6A" text-anchor="middle" id="scopeX">0 ms ……… time ……… 20 ms</text>
-        <text x="620" y="24" font-size="12" font-weight="700" fill="#FFE45C" text-anchor="end" id="scopeMsg"></text>
-      </svg>
-      <div class="scope-row">
-        <button type="button" class="bigpress" id="bPress">Hold to press</button>
-        <button type="button" class="btn" id="bReset">⟲ Reset counters</button>
-      </div>
-      <div class="counters">
-        <div class="counter bad"><b>Code without debounce counts:</b><span id="cNaive">0</span></div>
-        <div class="counter good"><b>Code with debounce counts:</b><span id="cGood">0</span></div>
-        <div class="counter"><b>You really pressed:</b><span id="cReal">0</span></div>
-      </div>
-      <p id="bExplain" aria-live="polite" style="margin:10px 0 0"></p>
-    </div>
-    <div class="note"><strong>Why it matters</strong>A counter jumps by 3 instead of 1, and an on/off switch may end up in the wrong state. Every real project with a button needs debouncing.</div>
-    <div id="turn-bounce"></div>
-  </section>
-
-  <section class="part" id="wait">
-    <span class="part-num">Part 2</span>
-    <h2>Fix 1: wait until the bouncing is over</h2>
-    <p class="lead">The simplest fix: when the reading changes, <mark>wait 50 ms and read again</mark>. By then the bouncing has stopped (it only lasts a few ms).</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 2</span>
+<span class="crumb" lang="ar">Arduino · الجزء 2</span>
+<span class="crumb" lang="id">Arduino · Bagian 2</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 2.5</span>
+<span class="part-num" lang="ar">الدرس 2.5</span>
+<span class="part-num" lang="id">Pelajaran 2.5</span>
+<h1 lang="en">Switch bouncing</h1>
+<h1 lang="ar">ارتداد المفتاح</h1>
+<h1 lang="id">Bouncing saklar</h1>
+<p lang="en">You press a button once, but the board counts 3 presses. Why? The metal contacts inside <mark>bounce</mark>, like a ball. In this lesson you see the bounce and learn two ways to fix it, called <mark>debouncing</mark>.</p>
+<p lang="ar">تضغط زراً مرة واحدة، لكن اللوحة تعدّ 3 ضغطات. لماذا؟ الملامسات المعدنية في الداخل <mark>ترتد</mark> مثل الكرة. في هذا الدرس ترى الارتداد وتتعلم طريقتين لعلاجه تسميان <mark>إزالة الارتداد (debouncing)</mark>.</p>
+<p lang="id">Kamu menekan tombol sekali, tetapi papan menghitung 3 tekanan. Mengapa? Kontak logam di dalamnya <mark>memantul</mark> seperti bola. Di pelajaran ini kamu melihat pantulannya dan belajar dua cara memperbaikinya, disebut <mark>debouncing</mark>.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="440"></rect>
+<rect fill="#E0F3F4" height="190" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="130">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="70" y="78">(INPUT_PULLUP)</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M120 60 H200"></path><path d="M256 60 H380 V205 H120"></path>
+<path d="M120 150 H170"></path><path d="M220 150 H290"></path><path d="M314 150 H380"></path>
+</g>
+<circle cx="200" cy="60" fill="#1B2A41" r="4"></circle><circle cx="256" cy="60" fill="#1B2A41" r="4"></circle>
+<line stroke="#1B2A41" stroke-width="3" x1="196" x2="260" y1="44" y2="44"></line><line stroke="#1B2A41" stroke-width="3" x1="228" x2="228" y1="44" y2="32"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="228" y="80">S1 button</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="228" y="80">الزر S1</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="228" y="80">tombol S1</text>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="50" x="170" y="140"></rect>
+<text fill="#4A5A72" font-size="11" text-anchor="middle" x="195" y="132">R1 220 Ω</text>
+<path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 136 l10 -10" fill="none"></path><path d="M308 122 L300 124 L306 130 Z" stroke="none"></path><path d="M305 136 l10 -10" fill="none"></path><path d="M319 122 L311 124 L317 130 Z" stroke="none"></path></g><line stroke="#1B2A41" stroke-width="3" x1="314" x2="314" y1="136" y2="164"></line>
+<text fill="#C62F2F" font-size="11" font-weight="700" text-anchor="middle" x="302" y="182">LED</text>
+<circle cx="380" cy="150" fill="#1B2A41" r="4"></circle>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#bounce" lang="en">1. One press, many clicks</a>
+<a href="#bounce" lang="ar">1. ضغطة واحدة، نقرات كثيرة</a>
+<a href="#bounce" lang="id">1. Satu tekanan, banyak klik</a></li>
+<li><a href="#wait" lang="en">2. Fix 1: wait 50 ms</a>
+<a href="#wait" lang="ar">2. الحل 1: انتظر 50 ms</a>
+<a href="#wait" lang="id">2. Perbaikan 1: tunggu 50 ms</a></li>
+<li><a href="#timer" lang="en">3. Fix 2: a millis() timer</a>
+<a href="#timer" lang="ar">3. الحل 2: مؤقّت millis()</a>
+<a href="#timer" lang="id">3. Perbaikan 2: timer millis()</a></li>
+<li><a href="#real" lang="en">4. Real boards and Tinkercad</a>
+<a href="#real" lang="ar">4. اللوحات الحقيقية وTinkercad</a>
+<a href="#real" lang="id">4. Papan asli dan Tinkercad</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">The circuit from Lesson 2.4</b>
+<b lang="ar">الدارة من الدرس 2.4</b>
+<b lang="id">Rangkaian dari Pelajaran 2.4</b><span lang="en">Button on pin 2 (to GND), LED + 220 Ω on pin 9. The drawings are below.</span>
+<span lang="ar">زر على الدبوس 2 (إلى GND)، و LED + 220 Ω على الدبوس 9. الرسومات أدناه.</span>
+<span lang="id">Tombol di pin 2 (ke GND), LED + 220 Ω di pin 9. Gambarnya ada di bawah.</span></div>
+<div><b lang="en">A real board is best</b>
+<b lang="ar">اللوحة الحقيقية أفضل</b>
+<b lang="id">Papan asli lebih baik</b><span lang="en">Tinkercad buttons are perfect and never bounce (Part 4).</span>
+<span lang="ar">أزرار Tinkercad مثالية ولا ترتد أبداً (الجزء 4).</span>
+<span lang="id">Tombol Tinkercad sempurna dan tidak pernah bouncing (Bagian 4).</span></div>
+</div>
+<h3 lang="en">The circuit: 1. Schematic</h3>
+<h3 lang="ar">الدارة: 1. المخطط</h3>
+<h3 lang="id">Rangkaian: 1. Skema</h3>
+<figure style="max-width:560px">
+<svg viewbox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="440"></rect>
+<rect fill="#E0F3F4" height="190" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="130">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="154">9</text><text x="114" y="209">GND</text></g>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="70" y="78">(INPUT_PULLUP)</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M120 60 H200"></path><path d="M256 60 H380 V205 H120"></path>
+<path d="M120 150 H170"></path><path d="M220 150 H290"></path><path d="M314 150 H380"></path>
+</g>
+<circle cx="200" cy="60" fill="#1B2A41" r="4"></circle><circle cx="256" cy="60" fill="#1B2A41" r="4"></circle>
+<line stroke="#1B2A41" stroke-width="3" x1="196" x2="260" y1="44" y2="44"></line><line stroke="#1B2A41" stroke-width="3" x1="228" x2="228" y1="44" y2="32"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="228" y="80">S1 button</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="228" y="80">الزر S1</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="228" y="80">tombol S1</text>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="50" x="170" y="140"></rect>
+<text fill="#4A5A72" font-size="11" text-anchor="middle" x="195" y="132">R1 220 Ω</text>
+<path d="M290 138 V162 L314 150 Z" fill="#FBE6E6" stroke="#1B2A41" stroke-width="3"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 136 l10 -10" fill="none"></path><path d="M308 122 L300 124 L306 130 Z" stroke="none"></path><path d="M305 136 l10 -10" fill="none"></path><path d="M319 122 L311 124 L317 130 Z" stroke="none"></path></g><line stroke="#1B2A41" stroke-width="3" x1="314" x2="314" y1="136" y2="164"></line>
+<text fill="#C62F2F" font-size="11" font-weight="700" text-anchor="middle" x="302" y="182">LED</text>
+<circle cx="380" cy="150" fill="#1B2A41" r="4"></circle>
+</svg>
+<figcaption lang="en">Schematic.</figcaption>
+<figcaption lang="ar">المخطط.</figcaption>
+<figcaption lang="id">Skema.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring on the breadboard: button across the middle gap with legs in columns 3 and 5; pin 2 to 3a; black wire 5a to the minus rail; pin 9 to 12a, resistor 12c to 16c, LED long leg 16e, short leg 17e; black wire 17a to the minus rail; GND to the minus rail" data-label-ar="التوصيل على لوحة التجارب: الزر عبر الفجوة الوسطى بأرجل في العمودين 3 و5؛ الدبوس 2 إلى 3a؛ سلك أسود 5a إلى سكة السالب؛ الدبوس 9 إلى 12a، مقاومة 12c إلى 16c، الساق الطويلة للـ LED 16e والقصيرة 17e؛ سلك أسود 17a إلى سكة السالب؛ و GND إلى سكة السالب" data-label-id="Pengkabelan di breadboard: tombol melintasi celah tengah dengan kaki di kolom 3 dan 5; pin 2 ke 3a; kabel hitam 5a ke rel minus; pin 9 ke 12a, resistor 12c ke 16c, kaki panjang LED 16e, kaki pendek 17e; kabel hitam 17a ke rel minus; GND ke rel minus" id="wiring25" role="img" viewbox="0 0 800 330" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The same circuit as Lesson 2.4.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم. هي نفس دارة الدرس 2.4.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya. Rangkaiannya sama dengan Pelajaran 2.4.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pin 2 button, pin 9 LED circuit, GND minus rail" data-label-ar="خريطة الدبابيس: الدبوس 2 الزر، والدبوس 9 دارة الـ LED، و GND سكة السالب" data-label-id="Peta pin: pin 2 tombol, pin 9 rangkaian LED, GND rel minus" id="pins25" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: أي دبوس في اللوحة نستخدمه وبماذا يتصل. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Peta pin: pin mana di papan yang dipakai dan ke mana ia terhubung. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board pin 2</td>
+<td lang="ar">دبوس اللوحة 2</td>
+<td lang="id">pin papan 2</td><td lang="en">column 3, row a (button, left side)</td>
+<td lang="ar">العمود 3، الصف a (الزر، الجانب الأيسر)</td>
+<td lang="id">kolom 3, baris a (tombol, sisi kiri)</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 5, row a (button, right side)</td>
+<td lang="ar">العمود 5، الصف a (الزر، الجانب الأيمن)</td>
+<td lang="id">kolom 5, baris a (tombol, sisi kanan)</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>3</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 9</td>
+<td lang="ar">دبوس اللوحة 9</td>
+<td lang="id">pin papan 9</td><td lang="en">column 12, row a (resistor 12c – 16c, LED long leg 16e)</td>
+<td lang="ar">العمود 12، الصف a (المقاومة 12c – 16c، الساق الطويلة للـ LED 16e)</td>
+<td lang="id">kolom 12, baris a (resistor 12c – 16c, kaki panjang LED 16e)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 17, row a (LED short leg 17e)</td>
+<td lang="ar">العمود 17، الصف a (الساق القصيرة للـ LED 17e)</td>
+<td lang="id">kolom 17, baris a (kaki pendek LED 17e)</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>5</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+</tbody></table></div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Bounce</strong> – the contacts touch and jump apart a few times in the first milliseconds</li>
+<li lang="ar"><strong>الارتداد (Bounce)</strong> – تتلامس الملامسات وتتباعد عدة مرات في الميلي ثواني الأولى</li>
+<li lang="id"><strong>Bounce (pantulan)</strong> – kontak saling menyentuh dan terpental beberapa kali dalam milidetik pertama</li>
+<li lang="en"><strong>Millisecond (ms)</strong> – 1/1000 of a second</li>
+<li lang="ar"><strong>ميلي ثانية (ms)</strong> – 1/1000 من الثانية</li>
+<li lang="id"><strong>Milidetik (ms)</strong> – 1/1000 detik</li>
+<li lang="en"><strong>Debounce</strong> – a trick in code that ignores the bouncing</li>
+<li lang="ar"><strong>إزالة الارتداد (Debounce)</strong> – حيلة في الكود تتجاهل الارتداد</li>
+<li lang="id"><strong>Debounce</strong> – trik di kode yang mengabaikan pantulan</li>
+<li lang="en"><strong>millis()</strong> – the number of milliseconds since the board started</li>
+<li lang="ar"><strong>millis()</strong> – عدد الميلي ثواني منذ بدء تشغيل اللوحة</li>
+<li lang="id"><strong>millis()</strong> – jumlah milidetik sejak papan mulai menyala</li>
+<li lang="en"><strong>Blocking</strong> – code that stops everything while it waits, like <code>delay()</code></li>
+<li lang="ar"><strong>الحجب (Blocking)</strong> – كود يوقف كل شيء أثناء انتظاره، مثل <code>delay()</code></li>
+<li lang="id"><strong>Blocking</strong> – kode yang menghentikan semuanya saat menunggu, seperti <code>delay()</code></li>
+</ul>
+</section>
+<section class="part" id="bounce">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">One press, many clicks</h2>
+<h2 lang="ar">ضغطة واحدة، نقرات كثيرة</h2>
+<h2 lang="id">Satu tekanan, banyak klik</h2>
+<p class="lead" lang="en">When you press a button, two pieces of metal hit each other. They <mark>bounce apart and touch again</mark> a few times, all in about 1 to 5 ms. You cannot see it, but the board reads the pin thousands of times per second, so it sees every bounce.</p>
+<p class="lead" lang="ar">عندما تضغط زراً تصطدم قطعتان من المعدن. <mark>ترتدان وتتلامسان من جديد</mark> عدة مرات، كل ذلك في نحو 1 إلى 5 ms. لا تراه، لكن اللوحة تقرأ الدبوس آلاف المرات في الثانية، فترى كل ارتداد.</p>
+<p class="lead" lang="id">Saat kamu menekan tombol, dua keping logam bertabrakan. Keduanya <mark>terpental dan menyentuh lagi</mark> beberapa kali, semua dalam sekitar 1 sampai 5 ms. Kamu tidak melihatnya, tetapi papan membaca pin ribuan kali per detik, jadi ia melihat setiap pantulan.</p>
+<div class="lab">
+<h3 lang="en">Try it: the button on an oscilloscope</h3>
+<h3 lang="ar">جرّب: الزر على راسم الإشارة</h3>
+<h3 lang="id">Coba: tombol di osiloskop</h3>
+<p lang="en">An oscilloscope draws the voltage over time. Press the button below and look at the first milliseconds. Then compare the two counters.</p>
+<p lang="ar">يرسم راسم الإشارة الجهد مع الزمن. اضغط الزر أدناه وانظر إلى الميلي ثواني الأولى. ثم قارن العدّادين.</p>
+<p lang="id">Osiloskop menggambar tegangan terhadap waktu. Tekan tombol di bawah dan lihat milidetik pertama. Lalu bandingkan kedua penghitung.</p>
+<svg aria-label="Oscilloscope: the voltage on pin 2 over 20 milliseconds" class="scope" data-label-ar="راسم الإشارة: الجهد على الدبوس 2 خلال 20 ميلي ثانية" data-label-id="Osiloskop: tegangan di pin 2 selama 20 milidetik" id="scope" role="img" viewbox="0 0 640 230">
+<g id="grid" stroke="#1F4A31" stroke-width="1"></g>
+<text fill="#9ECE6A" font-size="12" lang="en" x="14" y="42">5 V (HIGH)</text>
+<text fill="#9ECE6A" font-size="12" lang="ar" x="14" y="42">5 V (HIGH)</text>
+<text fill="#9ECE6A" font-size="12" lang="id" x="14" y="42">5 V (HIGH)</text>
+<text fill="#9ECE6A" font-size="12" lang="en" x="14" y="200">0 V (LOW)</text>
+<text fill="#9ECE6A" font-size="12" lang="ar" x="14" y="200">0 V (LOW)</text>
+<text fill="#9ECE6A" font-size="12" lang="id" x="14" y="200">0 V (LOW)</text>
+<polyline fill="none" id="trace" points="70,50 630,50" stroke="#5BE37D" stroke-width="3"></polyline>
+<text fill="#9ECE6A" font-size="11" id="scopeX" lang="en" text-anchor="middle" x="350" y="224">0 ms ……… time ……… 20 ms</text>
+<text fill="#9ECE6A" font-size="11" id="scopeX" lang="ar" text-anchor="middle" x="350" y="224">0 ms ……… الزمن ……… 20 ms</text>
+<text fill="#9ECE6A" font-size="11" id="scopeX" lang="id" text-anchor="middle" x="350" y="224">0 ms ……… waktu ……… 20 ms</text>
+<text fill="#FFE45C" font-size="12" font-weight="700" id="scopeMsg" text-anchor="end" x="620" y="24"></text>
+</svg>
+<div class="scope-row">
+<button class="bigpress" id="bPress" lang="en" type="button">Hold to press</button>
+<button class="bigpress" id="bPress" lang="ar" type="button">اضغط باستمرار</button>
+<button class="bigpress" id="bPress" lang="id" type="button">Tahan untuk menekan</button>
+<button class="btn" id="bReset" lang="en" type="button">⟲ Reset counters</button>
+<button class="btn" id="bReset" lang="ar" type="button">⟲ تصفير العدّادين</button>
+<button class="btn" id="bReset" lang="id" type="button">⟲ Setel ulang penghitung</button>
+</div>
+<div class="counters">
+<div class="counter bad"><b lang="en">Code without debounce counts:</b>
+<b lang="ar">كود بلا إزالة الارتداد يعدّ:</b>
+<b lang="id">Kode tanpa debounce menghitung:</b><span id="cNaive">0</span></div>
+<div class="counter good"><b lang="en">Code with debounce counts:</b>
+<b lang="ar">كود مع إزالة الارتداد يعدّ:</b>
+<b lang="id">Kode dengan debounce menghitung:</b><span id="cGood">0</span></div>
+<div class="counter"><b lang="en">You really pressed:</b>
+<b lang="ar">ضغطت فعلاً:</b>
+<b lang="id">Kamu benar-benar menekan:</b><span id="cReal">0</span></div>
+</div>
+<p aria-live="polite" id="bExplain" style="margin:10px 0 0"></p>
+</div>
+<div class="note" lang="en"><strong>Why it matters</strong>A counter jumps by 3 instead of 1, and an on/off switch may end up in the wrong state. Every real project with a button needs debouncing.</div>
+<div class="note" lang="ar"><strong>لماذا يهم هذا</strong>يقفز العدّاد بمقدار 3 بدل 1، وقد ينتهي مفتاح التشغيل/الإيقاف في الحالة الخاطئة. كل مشروع حقيقي فيه زر يحتاج إزالة الارتداد.</div>
+<div class="note" lang="id"><strong>Mengapa ini penting</strong>Penghitung melompat 3 bukan 1, dan saklar hidup/mati bisa berakhir di keadaan yang salah. Setiap proyek nyata dengan tombol butuh debouncing.</div>
+<div id="turn-bounce"></div>
+</section>
+<section class="part" id="wait">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Fix 1: wait until the bouncing is over</h2>
+<h2 lang="ar">الحل 1: انتظر حتى ينتهي الارتداد</h2>
+<h2 lang="id">Perbaikan 1: tunggu sampai pantulan selesai</h2>
+<p class="lead" lang="en">The simplest fix: when the reading changes, <mark>wait 50 ms and read again</mark>. By then the bouncing has stopped (it only lasts a few ms).</p>
+<p class="lead" lang="ar">أبسط حل: عندما تتغير القراءة، <mark>انتظر 50 ms واقرأ من جديد</mark>. عندها يكون الارتداد قد توقف (يدوم بضع ms فقط).</p>
+<p class="lead" lang="id">Perbaikan paling sederhana: saat bacaan berubah, <mark>tunggu 50 ms lalu baca lagi</mark>. Saat itu pantulan sudah berhenti (hanya berlangsung beberapa ms).</p>
+<pre data-hl="">
 // Lesson 2.5 - count presses, debounce with delay
 const int buttonPin = 2;
 int presses = 0;
@@ -180,7 +315,7 @@ void loop() {
     delay(50);                     // wait until the bouncing is over
     now = digitalRead(buttonPin);  // read again: now it is steady
   }
-  if (last == HIGH && now == LOW) {
+  if (last == HIGH &amp;&amp; now == LOW) {
     presses = presses + 1;
     Serial.print("Presses: ");
     Serial.println(presses);
@@ -188,15 +323,22 @@ void loop() {
   last = now;
 }
 </pre>
-    <p>This works well. Its weak point: during the 50 ms <code>delay</code> the board does nothing else. That is fine for most beginner projects.</p>
-    <div id="turn-wait"></div>
-  </section>
-
-  <section class="part" id="timer">
-    <span class="part-num">Part 3</span>
-    <h2>Fix 2: a millis() timer</h2>
-    <p class="lead">Without <code>delay</code>, the board can keep doing other things. The idea: <mark>trust a new reading only when it has not changed for 50 ms</mark>. <code>millis()</code> tells you how long it has been.</p>
-<pre data-hl>
+<p lang="en">This works well. Its weak point: during the 50 ms <code>delay</code> the board does nothing else. That is fine for most beginner projects.</p>
+<p lang="ar">يعمل هذا جيداً. نقطة ضعفه: خلال <code>delay</code> الـ 50 ms لا تفعل اللوحة شيئاً آخر. هذا مقبول في معظم مشاريع المبتدئين.</p>
+<p lang="id">Ini bekerja baik. Kelemahannya: selama <code>delay</code> 50 ms papan tidak melakukan hal lain. Itu tidak masalah untuk kebanyakan proyek pemula.</p>
+<div id="turn-wait"></div>
+</section>
+<section class="part" id="timer">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Fix 2: a millis() timer</h2>
+<h2 lang="ar">الحل 2: مؤقّت millis()</h2>
+<h2 lang="id">Perbaikan 2: timer millis()</h2>
+<p class="lead" lang="en">Without <code>delay</code>, the board can keep doing other things. The idea: <mark>trust a new reading only when it has not changed for 50 ms</mark>. <code>millis()</code> tells you how long it has been.</p>
+<p class="lead" lang="ar">بدون <code>delay</code> تستطيع اللوحة متابعة أشياء أخرى. الفكرة: <mark>لا تثق بقراءة جديدة إلا إذا لم تتغير 50 ms</mark>. تخبرك <code>millis()</code> كم مضى من الوقت.</p>
+<p class="lead" lang="id">Tanpa <code>delay</code>, papan bisa terus mengerjakan hal lain. Idenya: <mark>percayai bacaan baru hanya jika tidak berubah selama 50 ms</mark>. <code>millis()</code> memberi tahu sudah berapa lama.</p>
+<pre data-hl="">
 // Lesson 2.5 - debounce with millis()
 const int buttonPin = 2;
 int presses = 0;
@@ -214,7 +356,7 @@ void loop() {
   if (reading != lastReading) {           // it moved (maybe a bounce)
     lastChange = millis();                // start the 50 ms clock again
   }
-  if (millis() - lastChange > 50) {       // quiet for 50 ms: it is real
+  if (millis() - lastChange &gt; 50) {       // quiet for 50 ms: it is real
     if (reading != stableState) {
       stableState = reading;
       if (stableState == LOW) {           // a real press
@@ -227,65 +369,146 @@ void loop() {
   lastReading = reading;
 }
 </pre>
-    <div class="note"><strong>unsigned long</strong>Time numbers get big fast: after 33 seconds, millis() is already too big for an <code>int</code>. So we use <code>unsigned long</code>, a box for very big positive numbers.</div>
-    <div id="turn-timer"></div>
-  </section>
-
-  <section class="part" id="real">
-    <span class="part-num">Part 4</span>
-    <h2>Real boards, Tinkercad, and the right wait time</h2>
-    <ol class="steps">
-      <li><b>On a real board:</b> upload the counter from Lesson 2.4 (no debounce). Press slowly 10 times. You will probably see more than 10. Then upload Fix 1 or Fix 2: exactly 10.</li>
-      <li><b>In Tinkercad:</b> the button never bounces, so both versions count right. Use the same circuit as Lesson 2.4 and test that your debounce code still works.</li>
-      <li><b>The wait time:</b> 20 to 50 ms is usual. Too short, and some bounces get through. Too long, and quick presses get lost.</li>
-    </ol>
-    <div id="turn-real"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: a reliable on/off switch</h2>
-    <p class="lead">Your switch from Lesson 2.4 now has to work with a real, bouncing button. Build it, test it on a real board if you can, then check it here.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-5"></span></p>
-    <ul class="checklist" data-key="arduino-2-5">
-      <li><label><input type="checkbox"><span><span class="q">It still counts 2 or 3 per press.</span><span class="fix">Make the wait longer (50 ms). In Fix 1, read the pin again after the delay. In Fix 2, update <code>lastChange</code> every time the reading moves.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It counts when I release the button.</span><span class="fix">Count only when the steady state becomes LOW (pressed), not on every change.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Quick presses are missed.</span><span class="fix">The wait time is too long. Try 20 to 50 ms.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It never counts (Fix 2).</span><span class="fix">Check the <code>&gt; 50</code> test and that <code>lastReading = reading;</code> is at the end of loop(). Use <code>unsigned long</code> for times.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What is switch bouncing?</summary><div class="answer">When you press a button, its metal contacts touch and jump apart a few times in the first milliseconds. The board can read each bounce as a press.</div></details>
-    <details><summary>2. How long does bouncing usually last?</summary><div class="answer">About 1 to 5 ms (sometimes up to 20 ms).</div></details>
-    <details><summary>3. What is the weak point of debouncing with <code>delay(50)</code>?</summary><div class="answer">The board does nothing else during the delay (it is blocking).</div></details>
-    <details><summary>4. Why do we store times in <code>unsigned long</code>?</summary><div class="answer">millis() quickly becomes bigger than an int can hold.</div></details>
-    <details><summary>5. Why can you not see bouncing in Tinkercad?</summary><div class="answer">Tinkercad's simulated button is perfect: it never bounces.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>Fix 1</td><td><code>if (now != last) { delay(50); now = digitalRead(pin); }</code></td></tr>
-        <tr><td>Fix 2</td><td>reading moved → <code>lastChange = millis();</code>; quiet for 50 ms → trust it</td></tr>
-        <tr><td>Wait time</td><td>20–50 ms</td></tr>
-        <tr><td><code>unsigned long</code></td><td>Box for times from millis()</td></tr>
-      </tbody></table>
-    </div>
-    <div class="note"><strong>Part 2 done!</strong>You can now control LEDs (on, off, dim) and read buttons reliably. Part 3 adds sensors.</div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="2-4-push-button.html"><small>&larr; Previous lesson</small>2.4 Push button</a>
-    <a class="next" href="3-1-turn-a-knob.html"><small>Part 2 done! Next lesson &rarr;</small>3.1 Turn a knob</a>
-  </nav>
-  <footer>Arduino · Part 2 · Lesson 2.5</footer>
+<div class="note" lang="en"><strong>unsigned long</strong>Time numbers get big fast: after 33 seconds, millis() is already too big for an <code>int</code>. So we use <code>unsigned long</code>, a box for very big positive numbers.</div>
+<div class="note" lang="ar"><strong>unsigned long</strong>تكبر أرقام الزمن بسرعة: بعد 33 ثانية يصبح millis() أكبر من أن يتسع له <code>int</code>. لذلك نستخدم <code>unsigned long</code>، صندوقاً للأعداد الموجبة الكبيرة جداً.</div>
+<div class="note" lang="id"><strong>unsigned long</strong>Angka waktu cepat membesar: setelah 33 detik, millis() sudah terlalu besar untuk <code>int</code>. Jadi kita pakai <code>unsigned long</code>, kotak untuk bilangan positif yang sangat besar.</div>
+<div id="turn-timer"></div>
+</section>
+<section class="part" id="real">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Real boards, Tinkercad, and the right wait time</h2>
+<h2 lang="ar">اللوحات الحقيقية وTinkercad والانتظار المناسب</h2>
+<h2 lang="id">Papan asli, Tinkercad, dan waktu tunggu yang tepat</h2>
+<ol class="steps">
+<li lang="en"><b>On a real board:</b> upload the counter from Lesson 2.4 (no debounce). Press slowly 10 times. You will probably see more than 10. Then upload Fix 1 or Fix 2: exactly 10.</li>
+<li lang="ar"><b>على لوحة حقيقية:</b> ارفع عدّاد الدرس 2.4 (بلا إزالة الارتداد). اضغط ببطء 10 مرات. غالباً سترى أكثر من 10. ثم ارفع الحل 1 أو 2: ستحصل على 10 بالضبط.</li>
+<li lang="id"><b>Di papan asli:</b> unggah penghitung dari Pelajaran 2.4 (tanpa debounce). Tekan pelan 10 kali. Kemungkinan kamu melihat lebih dari 10. Lalu unggah Perbaikan 1 atau 2: tepat 10.</li>
+<li lang="en"><b>In Tinkercad:</b> the button never bounces, so both versions count right. Use the same circuit as Lesson 2.4 and test that your debounce code still works.</li>
+<li lang="ar"><b>في Tinkercad:</b> لا يرتد الزر أبداً، فتعدّ النسختان صحيحاً. استخدم دارة الدرس 2.4 نفسها واختبر أن كود إزالة الارتداد ما زال يعمل.</li>
+<li lang="id"><b>Di Tinkercad:</b> tombol tidak pernah bouncing, jadi kedua versi menghitung dengan benar. Pakai rangkaian yang sama dengan Pelajaran 2.4 dan uji bahwa kode debounce-mu tetap bekerja.</li>
+<li lang="en"><b>The wait time:</b> 20 to 50 ms is usual. Too short, and some bounces get through. Too long, and quick presses get lost.</li>
+<li lang="ar"><b>زمن الانتظار:</b> المعتاد 20 إلى 50 ms. إن كان قصيراً جداً تمرّ بعض الارتدادات. وإن كان طويلاً جداً تضيع الضغطات السريعة.</li>
+<li lang="id"><b>Waktu tunggu:</b> biasanya 20 sampai 50 ms. Terlalu pendek, sebagian pantulan lolos. Terlalu panjang, tekanan cepat hilang.</li>
+</ol>
+<div id="turn-real"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: a reliable on/off switch</h2>
+<h2 lang="ar">مشروع الاختبار: مفتاح تشغيل/إيقاف موثوق</h2>
+<h2 lang="id">Proyek uji: saklar hidup/mati yang andal</h2>
+<p class="lead" lang="en">Your switch from Lesson 2.4 now has to work with a real, bouncing button. Build it, test it on a real board if you can, then check it here.</p>
+<p class="lead" lang="ar">يجب أن يعمل مفتاحك من الدرس 2.4 الآن مع زر حقيقي يرتد. ابنِه، واختبره على لوحة حقيقية إن أمكن، ثم تحقق منه هنا.</p>
+<p class="lead" lang="id">Saklarmu dari Pelajaran 2.4 sekarang harus bekerja dengan tombol asli yang bouncing. Buat, uji di papan asli jika bisa, lalu periksa di sini.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-5"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-2-5"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-2-5"></span></p>
+<ul class="checklist" data-key="arduino-2-5">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It still counts 2 or 3 per press.</span>
+<span class="q" lang="ar">ما زال يعدّ 2 أو 3 لكل ضغطة.</span>
+<span class="q" lang="id">Masih menghitung 2 atau 3 per tekanan.</span><span class="fix" lang="en">Make the wait longer (50 ms). In Fix 1, read the pin again after the delay. In Fix 2, update <code>lastChange</code> every time the reading moves.</span>
+<span class="fix" lang="ar">اجعل الانتظار أطول (50 ms). في الحل 1 اقرأ الدبوس من جديد بعد التأخير. في الحل 2 حدّث <code>lastChange</code> كلما تحركت القراءة.</span>
+<span class="fix" lang="id">Perpanjang waktu tunggu (50 ms). Di Perbaikan 1, baca pin lagi setelah jeda. Di Perbaikan 2, perbarui <code>lastChange</code> setiap kali bacaan bergerak.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It counts when I release the button.</span>
+<span class="q" lang="ar">يعدّ عندما أترك الزر.</span>
+<span class="q" lang="id">Menghitung saat aku melepas tombol.</span><span class="fix" lang="en">Count only when the steady state becomes LOW (pressed), not on every change.</span>
+<span class="fix" lang="ar">عدّ فقط عندما تصبح الحالة المستقرة LOW (مضغوط)، لا عند كل تغيير.</span>
+<span class="fix" lang="id">Hitung hanya saat keadaan stabil menjadi LOW (ditekan), bukan di setiap perubahan.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Quick presses are missed.</span>
+<span class="q" lang="ar">تضيع الضغطات السريعة.</span>
+<span class="q" lang="id">Tekanan cepat terlewat.</span><span class="fix" lang="en">The wait time is too long. Try 20 to 50 ms.</span>
+<span class="fix" lang="ar">زمن الانتظار طويل جداً. جرّب 20 إلى 50 ms.</span>
+<span class="fix" lang="id">Waktu tunggu terlalu panjang. Coba 20 sampai 50 ms.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It never counts (Fix 2).</span>
+<span class="q" lang="ar">لا يعدّ أبداً (الحل 2).</span>
+<span class="q" lang="id">Tidak pernah menghitung (Perbaikan 2).</span><span class="fix" lang="en">Check the <code>&gt; 50</code> test and that <code>lastReading = reading;</code> is at the end of loop(). Use <code>unsigned long</code> for times.</span>
+<span class="fix" lang="ar">تحقق من اختبار <code>&gt; 50</code> ومن أن <code>lastReading = reading;</code> في نهاية loop(). استخدم <code>unsigned long</code> للأزمنة.</span>
+<span class="fix" lang="id">Periksa tes <code>&gt; 50</code> dan pastikan <code>lastReading = reading;</code> ada di akhir loop(). Pakai <code>unsigned long</code> untuk waktu.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What is switch bouncing?</summary>
+<summary lang="ar">1. ما ارتداد المفتاح؟</summary>
+<summary lang="id">1. Apa itu bouncing saklar?</summary><div class="answer" lang="en">When you press a button, its metal contacts touch and jump apart a few times in the first milliseconds. The board can read each bounce as a press.</div>
+<div class="answer" lang="ar">عندما تضغط زراً تتلامس ملامساته المعدنية وتتباعد عدة مرات في الميلي ثواني الأولى. قد تقرأ اللوحة كل ارتداد كضغطة.</div>
+<div class="answer" lang="id">Saat kamu menekan tombol, kontak logamnya bersentuhan dan terpental beberapa kali dalam milidetik pertama. Papan bisa membaca tiap pantulan sebagai satu tekanan.</div></details>
+<details><summary lang="en">2. How long does bouncing usually last?</summary>
+<summary lang="ar">2. كم يدوم الارتداد عادةً؟</summary>
+<summary lang="id">2. Berapa lama bouncing biasanya berlangsung?</summary><div class="answer" lang="en">About 1 to 5 ms (sometimes up to 20 ms).</div>
+<div class="answer" lang="ar">نحو 1 إلى 5 ms (وأحياناً حتى 20 ms).</div>
+<div class="answer" lang="id">Sekitar 1 sampai 5 ms (kadang sampai 20 ms).</div></details>
+<details><summary lang="en">3. What is the weak point of debouncing with <code>delay(50)</code>?</summary>
+<summary lang="ar">3. ما نقطة ضعف إزالة الارتداد بـ <code>delay(50)</code>؟</summary>
+<summary lang="id">3. Apa kelemahan debounce dengan <code>delay(50)</code>?</summary><div class="answer" lang="en">The board does nothing else during the delay (it is blocking).</div>
+<div class="answer" lang="ar">لا تفعل اللوحة شيئاً آخر أثناء التأخير (إنها محجوبة).</div>
+<div class="answer" lang="id">Papan tidak melakukan hal lain selama jeda (ia terblokir).</div></details>
+<details><summary lang="en">4. Why do we store times in <code>unsigned long</code>?</summary>
+<summary lang="ar">4. لماذا نخزّن الأزمنة في <code>unsigned long</code>؟</summary>
+<summary lang="id">4. Mengapa kita menyimpan waktu di <code>unsigned long</code>?</summary><div class="answer" lang="en">millis() quickly becomes bigger than an int can hold.</div>
+<div class="answer" lang="ar">يصبح millis() بسرعة أكبر مما يتسع له int.</div>
+<div class="answer" lang="id">millis() cepat menjadi lebih besar dari yang muat di int.</div></details>
+<details><summary lang="en">5. Why can you not see bouncing in Tinkercad?</summary>
+<summary lang="ar">5. لماذا لا ترى الارتداد في Tinkercad؟</summary>
+<summary lang="id">5. Mengapa kamu tidak melihat bouncing di Tinkercad?</summary><div class="answer" lang="en">Tinkercad's simulated button is perfect: it never bounces.</div>
+<div class="answer" lang="ar">زر Tinkercad المحاكى مثالي: لا يرتد أبداً.</div>
+<div class="answer" lang="id">Tombol simulasi Tinkercad itu sempurna: tidak pernah bouncing.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td lang="en">Fix 1</td>
+<td lang="ar">الحل 1</td>
+<td lang="id">Perbaikan 1</td><td><code>if (now != last) { delay(50); now = digitalRead(pin); }</code></td></tr>
+<tr><td lang="en">Fix 2</td>
+<td lang="ar">الحل 2</td>
+<td lang="id">Perbaikan 2</td><td lang="en">reading moved → <code>lastChange = millis();</code>; quiet for 50 ms → trust it</td>
+<td lang="ar">تحركت القراءة ← <code>lastChange = millis();</code>؛ هادئة 50 ms ← ثق بها</td>
+<td lang="id">bacaan bergerak → <code>lastChange = millis();</code>; tenang 50 ms → percayai</td></tr>
+<tr><td lang="en">Wait time</td>
+<td lang="ar">زمن الانتظار</td>
+<td lang="id">Waktu tunggu</td><td lang="en">20–50 ms</td>
+<td lang="ar">20–50 ms</td>
+<td lang="id">20–50 ms</td></tr>
+<tr><td><code>unsigned long</code></td><td lang="en">Box for times from millis()</td>
+<td lang="ar">صندوق لأزمنة millis()</td>
+<td lang="id">Kotak untuk waktu dari millis()</td></tr>
+</tbody></table>
+</div>
+<div class="note" lang="en"><strong>Part 2 done!</strong>You can now control LEDs (on, off, dim) and read buttons reliably. Part 3 adds sensors.</div>
+<div class="note" lang="ar"><strong>انتهى الجزء 2!</strong>أصبحت تتحكم في الـ LED (تشغيل، إطفاء، تعتيم) وتقرأ الأزرار بموثوقية. يضيف الجزء 3 الحسّاسات.</div>
+<div class="note" lang="id"><strong>Bagian 2 selesai!</strong>Kamu sekarang bisa mengontrol LED (nyala, mati, redup) dan membaca tombol dengan andal. Bagian 3 menambahkan sensor.</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="2-4-push-button.html" lang="en"><small>← Previous lesson</small>2.4 Push button</a>
+<a href="2-4-push-button.html" lang="ar"><small>→ الدرس السابق</small>2.4 زر الضغط</a>
+<a href="2-4-push-button.html" lang="id"><small>← Pelajaran sebelumnya</small>2.4 Tombol tekan</a>
+<a class="next" href="3-1-turn-a-knob.html" lang="en"><small>Part 2 done! Next lesson →</small>3.1 Turn a knob</a>
+<a class="next" href="3-1-turn-a-knob.html" lang="ar"><small>انتهى الجزء 2! الدرس التالي ←</small>3.1 أدِر المقبض</a>
+<a class="next" href="3-1-turn-a-knob.html" lang="id"><small>Bagian 2 selesai! Pelajaran berikutnya →</small>3.1 Putar knop</a>
+</nav>
+<footer lang="en">Arduino · Part 2 · Lesson 2.5</footer>
+<footer lang="ar">Arduino · الجزء 2 · الدرس 2.5</footer>
+<footer lang="id">Arduino · Bagian 2 · Pelajaran 2.5</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -298,7 +521,7 @@ Circuit.wiring(document.getElementById("wiring25"), {
            { from: "D9", to: "12a", color: "#D9621E", lane: 1, n: 3 }, { from: "17a", to: "T-17", color: "#1B2A41", n: 4 },
            { from: "GND", to: "T-28", color: "#1B2A41", lane: 2, n: 5 } ]
 });
-Circuit.pinmap(document.getElementById("pins25"), { y: 96, pins: [ { pin: "GND", text: "− rail (button + LED)", color: "#1B2A41" }, { pin: "D9", text: "R1 220 Ω → LED", color: "#D9621E" }, { pin: "D2", text: "button S1 (INPUT_PULLUP)", color: "#2563C9" } ] });
+Circuit.pinmap(document.getElementById("pins25"), { y: 96, pins: [ { pin: "GND", text: I18N.t({"en":"− rail (button + LED)","ar":"سكة − (الزر + LED)","id":"rel − (tombol + LED)"}), color: "#1B2A41" }, { pin: "D9", text: "R1 220 Ω → LED", color: "#D9621E" }, { pin: "D2", text: I18N.t({"en":"button S1 (INPUT_PULLUP)","ar":"الزر S1 (INPUT_PULLUP)","id":"tombol S1 (INPUT_PULLUP)"}), color: "#2563C9" } ] });
 </script>
 <script>
 (function () {
@@ -322,7 +545,7 @@ Circuit.pinmap(document.getElementById("pins25"), { y: 96, pins: [ { pin: "GND",
     pts.push(X(20) + "," + (lv ? HI : LO));
     document.getElementById("trace").setAttribute("points", pts.join(" "));
     var falls = edges.filter(function (e, i) { return i > 0 && e[1] === 0; }).length;
-    document.getElementById("scopeMsg").textContent = label + ": " + (edges.length - 1) + " changes in " + edges[edges.length - 1][0].toFixed(1) + " ms";
+    document.getElementById("scopeMsg").textContent = label + ": " + I18N.f({en:"{n} changes in {t} ms",ar:"{n} تغيّراً في {t} ms",id:"{n} perubahan dalam {t} ms"},{n:(edges.length - 1),t:edges[edges.length - 1][0].toFixed(1)});
     return falls;
   }
   function update(msg) {
@@ -338,21 +561,21 @@ Circuit.pinmap(document.getElementById("pins25"), { y: 96, pins: [ { pin: "GND",
     isDown = true; btn.classList.add("down");
     var edges = bounceEdges(1, 0), falls = draw(edges, "Press");
     real++; naive += falls; good++;
-    update("The pin went LOW " + falls + " times in a few ms. Without debounce each one counts as a press. With debounce, the code waits until the pin is steady and counts 1.");
+    update(I18N.f({en:"The pin went LOW {n} times in a few ms. Without debounce each one counts as a press. With debounce, the code waits until the pin is steady and counts 1.",ar:"نزل الدبوس إلى LOW {n} مرات في بضع ms. بدون إزالة الارتداد تُعدّ كل مرة ضغطة. ومع إزالة الارتداد ينتظر الكود حتى يستقر الدبوس ويعدّ 1.",id:"Pin turun ke LOW {n} kali dalam beberapa ms. Tanpa debounce, tiap kali dihitung satu tekanan. Dengan debounce, kode menunggu sampai pin stabil dan menghitung 1."},{n:falls}));
   }
   function up() {
     if (!isDown) return;
     isDown = false; btn.classList.remove("down");
     var edges = bounceEdges(0, 1), falls = draw(edges, "Release");
     naive += falls;
-    update("Releasing bounces too: the pin dropped back to LOW " + falls + " time" + (falls === 1 ? "" : "s") + " for a moment. Without debounce even that counts as a press!");
+    update(I18N.f({en:"Releasing bounces too: the pin dropped back to LOW {n} time(s) for a moment. Without debounce even that counts as a press!",ar:"الترك يرتد أيضاً: عاد الدبوس إلى LOW {n} مرة للحظة. بدون إزالة الارتداد تُعدّ حتى هذه ضغطة!",id:"Melepas juga bouncing: pin sempat kembali ke LOW {n} kali sesaat. Tanpa debounce, itu pun dihitung satu tekanan!"},{n:falls}));
   }
   btn.addEventListener("pointerdown", down);
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { btn.addEventListener(ev, up); });
   btn.addEventListener("keydown", function (e) { if ((e.key === " " || e.key === "Enter") && !e.repeat) down(e); });
   btn.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") up(); });
-  document.getElementById("bReset").addEventListener("click", function () { real = naive = good = 0; update("Hold the button, then let go."); });
-  update("Hold the button, then let go.");
+  document.getElementById("bReset").addEventListener("click", function () { real = naive = good = 0; update(I18N.t({"en":"Hold the button, then let go.","ar":"اضغط الزر ثم اتركه.","id":"Tekan tombol, lalu lepaskan."})); });
+  update(I18N.t({"en":"Hold the button, then let go.","ar":"اضغط الزر ثم اتركه.","id":"Tekan tombol, lalu lepaskan."}));
 })();
 </script>
 <script src="../assets/arduino-sim.js"></script>
@@ -361,7 +584,7 @@ Circuit.pinmap(document.getElementById("pins25"), { y: 96, pins: [ { pin: "GND",
 (function () {
   "use strict";
   var h = TaskKit.h;
-  var PARTS = [{ type: "button", pin: 2, label: "button (bounces)" }, { type: "led", pin: 9, color: "#E2412E", label: "red LED" }];
+  var PARTS = [{ type: "button", pin: 2, label: I18N.t({"en":"button (bounces)","ar":"الزر (يرتد)","id":"tombol (bouncing)"}) }, { type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"red LED","ar":"LED أحمر","id":"LED merah"}) }];
   function bouncy(list) { return list.map(function (p) { return { pin: 2, at: p[0], dur: p[1], bounce: true }; }); }
   function counts(r) { return r.lines.filter(function (x) { return /Presses:/.test(x); }).map(function (x) { return x.trim(); }); }
   function want(n) { var a = []; for (var i = 1; i <= n; i++) a.push("Presses: " + i); return a.join(","); }
@@ -369,80 +592,80 @@ Circuit.pinmap(document.getElementById("pins25"), { y: 96, pins: [ { pin: "GND",
 
   TaskKit.mount(document.getElementById("turn-bounce"), {
     id: "arduino-2-5-turn-see", kind: "turn",
-    title: "See the bounce in numbers",
-    html: "<p>Print the time (<code>millis()</code>) and the reading <b>every time the reading changes</b>. With a bouncing button you will see several changes only 1 ms apart. Do not debounce yet.</p>",
-    parts: [{ type: "button", pin: 2, label: "button (bounces)" }],
-    example: "300 ms: 0\n301 ms: 1\n302 ms: 0\n303 ms: 1\n304 ms: 0\n...", exampleTitle: "Your output should look like this (the numbers will differ):", exampleNote: "The checker presses once, at about 300 ms, for 400 ms.",
+    title: I18N.t({"en":"See the bounce in numbers","ar":"شاهد الارتداد بالأرقام","id":"Lihat bouncing dalam angka"}),
+    html: I18N.t({"en":"<p>Print the time (<code>millis()</code>) and the reading <b>every time the reading changes</b>. With a bouncing button you will see several changes only 1 ms apart. Do not debounce yet.</p>","ar":"<p>اطبع الزمن (<code>millis()</code>) والقراءة <b>في كل مرة تتغير فيها القراءة</b>. مع زر يرتد سترى عدة تغيرات بينها 1 ms فقط. لا تُزل الارتداد بعد.</p>","id":"<p>Cetak waktu (<code>millis()</code>) dan bacaan <b>setiap kali bacaan berubah</b>. Dengan tombol yang bouncing, kamu akan melihat beberapa perubahan hanya berjarak 1 ms. Jangan lakukan debounce dulu.</p>"}),
+    parts: [{ type: "button", pin: 2, label: I18N.t({"en":"button (bounces)","ar":"الزر (يرتد)","id":"tombol (bouncing)"}) }],
+    example: "300 ms: 0\n301 ms: 1\n302 ms: 0\n303 ms: 1\n304 ms: 0\n...", exampleTitle: I18N.t({"en":"Your output should look like this (the numbers will differ):","ar":"يجب أن يبدو خرجك هكذا (الأرقام ستختلف):","id":"Keluaranmu harus tampak seperti ini (angkanya akan berbeda):"}), exampleNote: I18N.t({"en":"The checker presses once, at about 300 ms, for 400 ms.","ar":"يضغط المدقق مرة واحدة عند نحو 300 ms لمدة 400 ms.","id":"Pemeriksa menekan sekali, sekitar 300 ms, selama 400 ms."}),
     starter: "int last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int now = digitalRead(2);\n  // if it changed: print millis(), \" ms: \" and now\n\n  last = now;\n}\n",
     run: { loops: 10, presses: bouncy([[300, 400]]), untilMs: 1000 },
     hints: ["if (now != last) { ... }", "Serial.print(millis()); Serial.print(\" ms: \"); Serial.println(now);"],
     checks: [
-      { label: "Prints one line per change, like <code>300 ms: 0</code>", test: function (r) { return r.lines.length >= 4 && r.lines.every(function (l) { return /^\d+ ms: [01]$/.test(l.trim()); }) || "Each line: the time, \" ms: \", and 0 or 1."; } },
-      { label: "Shows the bounce: more than 2 changes for one press", test: function (r) { return r.lines.length > 2 || "Only " + r.lines.length + " changes. Print every change, without debouncing."; } },
-      { label: "Prints only when the reading changes", test: function (r) { var v = r.lines.map(function (l) { return l.trim().slice(-1); }); for (var i = 1; i < v.length; i++) if (v[i] === v[i - 1]) return "Two lines in a row show " + v[i] + ": print only changes."; return r.lines.length < 30 || "Too many lines: print only when now != last."; } }
+      { label: I18N.t({"en":"Prints one line per change, like <code>300 ms: 0</code>","ar":"يطبع سطراً لكل تغيّر، مثل <code>300 ms: 0</code>","id":"Mencetak satu baris per perubahan, seperti <code>300 ms: 0</code>"}), test: function (r) { return r.lines.length >= 4 && r.lines.every(function (l) { return /^\d+ ms: [01]$/.test(l.trim()); }) || I18N.t({"en":"Each line: the time, \" ms: \", and 0 or 1.","ar":"كل سطر: الزمن، \" ms: \"، ثم 0 أو 1.","id":"Tiap baris: waktu, \" ms: \", lalu 0 atau 1."}); } },
+      { label: I18N.t({"en":"Shows the bounce: more than 2 changes for one press","ar":"يُظهر الارتداد: أكثر من تغييرين لضغطة واحدة","id":"Menunjukkan bouncing: lebih dari 2 perubahan untuk satu tekanan"}), test: function (r) { return r.lines.length > 2 || I18N.f({en:"Only {n} changes. Print every change, without debouncing.",ar:"{n} تغييرات فقط. اطبع كل تغيير بدون إزالة الارتداد.",id:"Hanya {n} perubahan. Cetak setiap perubahan, tanpa debounce."},{n:r.lines.length}); } },
+      { label: I18N.t({"en":"Prints only when the reading changes","ar":"يطبع فقط عندما تتغير القراءة","id":"Mencetak hanya saat bacaan berubah"}), test: function (r) { var v = r.lines.map(function (l) { return l.trim().slice(-1); }); for (var i = 1; i < v.length; i++) if (v[i] === v[i - 1]) return I18N.f({en:"Two lines in a row show {v}: print only changes.",ar:"سطران متتاليان يظهران {v}: اطبع التغييرات فقط.",id:"Dua baris berturut-turut menunjukkan {v}: cetak hanya perubahan."},{v:v[i]}); return r.lines.length < 30 || I18N.t({"en":"Too many lines: print only when now != last.","ar":"أسطر كثيرة: اطبع فقط عندما now != last.","id":"Terlalu banyak baris: cetak hanya saat now != last."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-wait"), {
     id: "arduino-2-5-turn-delay", kind: "turn",
-    title: "Count right with delay",
-    html: "<p>This counter counts too many because the button bounces. Add <b>Fix 1</b> (wait 50 ms and read again) so it counts each press exactly once.</p>",
+    title: I18N.t({"en":"Count right with delay","ar":"عدّ بشكل صحيح مع delay","id":"Hitung dengan benar memakai delay"}),
+    html: I18N.t({"en":"<p>This counter counts too many because the button bounces. Add <b>Fix 1</b> (wait 50 ms and read again) so it counts each press exactly once.</p>","ar":"<p>يعدّ هذا العدّاد أكثر من اللازم لأن الزر يرتد. أضف <b>الحل 1</b> (انتظر 50 ms واقرأ من جديد) ليعدّ كل ضغطة مرة واحدة بالضبط.</p>","id":"<p>Penghitung ini menghitung terlalu banyak karena tombolnya bouncing. Tambahkan <b>Perbaikan 1</b> (tunggu 50 ms lalu baca lagi) agar tiap tekanan terhitung tepat sekali.</p>"}),
     parts: PARTS,
-    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4", exampleTitle: "With 4 presses, the Serial Monitor must show exactly this:",
+    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4", exampleTitle: I18N.t({"en":"With 4 presses, the Serial Monitor must show exactly this:","ar":"مع 4 ضغطات يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Dengan 4 tekanan, Serial Monitor harus menampilkan persis ini:"}),
     starter: "const int buttonPin = 2;\nint presses = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(buttonPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int now = digitalRead(buttonPin);\n  if (last == HIGH && now == LOW) {\n    presses = presses + 1;\n    Serial.print(\"Presses: \");\n    Serial.println(presses);\n  }\n  last = now;\n}\n",
     run: { loops: 10, presses: B4, untilMs: 3000 },
-    hints: ["Click Check first: it counts about 5 per press.", "After int now = ..., add: if (now != last) { delay(50); now = digitalRead(buttonPin); }"],
+    hints: [I18N.t({"en":"Click Check first: it counts about 5 per press.","ar":"انقر Check أولاً: يعدّ نحو 5 لكل ضغطة.","id":"Klik Check dulu: ia menghitung sekitar 5 per tekanan."}), "After int now = ..., add: if (now != last) { delay(50); now = digitalRead(buttonPin); }"],
     checks: [
-      { label: "Counts exactly 4 for 4 bouncing presses", test: function (r) { var c = counts(r); return c.join(",") === want(4) || "It counted " + c.length + " presses."; } },
-      { label: "Uses <code>delay</code> and reads the pin again", test: function (r) { return (r.calls.delay || 0) >= 1 && (r.calls.digitalRead || 0) >= 2 || "Wait with delay(50), then read the pin again."; } }
+      { label: I18N.t({"en":"Counts exactly 4 for 4 bouncing presses","ar":"يعدّ 4 بالضبط لـ 4 ضغطات مرتدّة","id":"Menghitung tepat 4 untuk 4 tekanan yang bouncing"}), test: function (r) { var c = counts(r); return c.join(",") === want(4) || I18N.f({en:"It counted {n} presses.",ar:"عدّ {n} ضغطات.",id:"Menghitung {n} tekanan."},{n:c.length}); } },
+      { label: I18N.t({"en":"Uses <code>delay</code> and reads the pin again","ar":"يستخدم <code>delay</code> ويقرأ الدبوس من جديد","id":"Memakai <code>delay</code> dan membaca pin lagi"}), test: function (r) { return (r.calls.delay || 0) >= 1 && (r.calls.digitalRead || 0) >= 2 || I18N.t({"en":"Wait with delay(50), then read the pin again.","ar":"انتظر بـ delay(50) ثم اقرأ الدبوس من جديد.","id":"Tunggu dengan delay(50), lalu baca pin lagi."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-timer"), {
     id: "arduino-2-5-turn-millis", kind: "turn",
-    title: "Debounce and blink at the same time",
-    html: "<p>Use <b>Fix 2</b> (the millis() timer) to count presses. At the same time the LED on pin 9 must blink steadily: it changes every 250 ms, also while you press. That is why you may not use <code>delay</code> here.</p>",
+    title: I18N.t({"en":"Debounce and blink at the same time","ar":"إزالة الارتداد والوميض في الوقت نفسه","id":"Debounce dan berkedip bersamaan"}),
+    html: I18N.t({"en":"<p>Use <b>Fix 2</b> (the millis() timer) to count presses. At the same time the LED on pin 9 must blink steadily: it changes every 250 ms, also while you press. That is why you may not use <code>delay</code> here.</p>","ar":"<p>استخدم <b>الحل 2</b> (مؤقّت millis()) لعدّ الضغطات. وفي الوقت نفسه يجب أن يومض الـ LED على الدبوس 9 بانتظام: يتغير كل 250 ms، حتى أثناء الضغط. لذلك لا يجوز لك استخدام <code>delay</code> هنا.</p>","id":"<p>Pakai <b>Perbaikan 2</b> (timer millis()) untuk menghitung tekanan. Pada saat yang sama LED di pin 9 harus berkedip teratur: berubah tiap 250 ms, juga saat kamu menekan. Karena itu kamu tidak boleh memakai <code>delay</code> di sini.</p>"}),
     parts: PARTS,
-    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4", exampleTitle: "With 4 presses, the Serial Monitor must show exactly this (and the LED keeps blinking):",
+    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4", exampleTitle: I18N.t({"en":"With 4 presses, the Serial Monitor must show exactly this (and the LED keeps blinking):","ar":"مع 4 ضغطات يجب أن يعرض Serial Monitor هذا بالضبط (ويستمر الـ LED في الوميض):","id":"Dengan 4 tekanan, Serial Monitor harus menampilkan persis ini (dan LED terus berkedip):"}),
     starter: "const int buttonPin = 2;\nconst int ledPin = 9;\nint presses = 0;\nint stableState = HIGH;\nint lastReading = HIGH;\nunsigned long lastChange = 0;\nunsigned long lastBlink = 0;\nbool ledOn = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(buttonPin, INPUT_PULLUP);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  // 1. blink: every 250 ms switch the LED\n  if (millis() - lastBlink >= 250) {\n    lastBlink = millis();\n    ledOn = !ledOn;\n    digitalWrite(ledPin, ledOn);\n  }\n\n  // 2. the button: copy Fix 2 here\n\n}\n",
     run: { loops: 10, presses: B4, untilMs: 3000 },
-    hints: ["The blinking part is already done. Add the button code from Part 3 below it.", "Do not use delay() anywhere."],
+    hints: [I18N.t({"en":"The blinking part is already done. Add the button code from Part 3 below it.","ar":"جزء الوميض جاهز. أضف كود الزر من الجزء 3 تحته.","id":"Bagian kedip sudah ada. Tambahkan kode tombol dari Bagian 3 di bawahnya."}), I18N.t({"en":"Do not use delay() anywhere.","ar":"لا تستخدم delay() في أي مكان.","id":"Jangan pakai delay() di mana pun."})],
     checks: [
-      { label: "Counts exactly 4 for 4 bouncing presses", test: function (r) { var c = counts(r); return c.join(",") === want(4) || "It counted " + c.length + " presses."; } },
-      { label: "No <code>delay</code> in the code", test: function (r) { return !(r.calls.delay) || "Remove delay(): use millis()."; } },
-      { label: "The LED keeps blinking every 250 ms", test: function (r) { var ev = r.pinEvents(9); if (ev.length < 10) return "The LED does not blink."; for (var i = 1; i < ev.length; i++) if (Math.abs(ev[i].t - ev[i - 1].t - 250) > 3) return "One blink step took " + (ev[i].t - ev[i - 1].t) + " ms."; return true; } }
+      { label: I18N.t({"en":"Counts exactly 4 for 4 bouncing presses","ar":"يعدّ 4 بالضبط لـ 4 ضغطات مرتدّة","id":"Menghitung tepat 4 untuk 4 tekanan yang bouncing"}), test: function (r) { var c = counts(r); return c.join(",") === want(4) || I18N.f({en:"It counted {n} presses.",ar:"عدّ {n} ضغطات.",id:"Menghitung {n} tekanan."},{n:c.length}); } },
+      { label: I18N.t({"en":"No <code>delay</code> in the code","ar":"لا <code>delay</code> في الكود","id":"Tidak ada <code>delay</code> di kode"}), test: function (r) { return !(r.calls.delay) || I18N.t({"en":"Remove delay(): use millis().","ar":"احذف delay(): استخدم millis().","id":"Hapus delay(): pakai millis()."}); } },
+      { label: I18N.t({"en":"The LED keeps blinking every 250 ms","ar":"يستمر الـ LED في الوميض كل 250 ms","id":"LED terus berkedip tiap 250 ms"}), test: function (r) { var ev = r.pinEvents(9); if (ev.length < 10) return I18N.t({"en":"The LED does not blink.","ar":"الـ LED لا يومض.","id":"LED tidak berkedip."}); for (var i = 1; i < ev.length; i++) if (Math.abs(ev[i].t - ev[i - 1].t - 250) > 3) return I18N.f({en:"One blink step took {n} ms.",ar:"استغرقت خطوة وميض واحدة {n} ms.",id:"Satu langkah kedip memakan {n} ms."},{n:(ev[i].t - ev[i - 1].t)}); return true; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-real"), {
     id: "arduino-2-5-turn-time", kind: "turn",
-    title: "Find a good wait time",
-    html: "<p>This is Fix 2 with <code>debounceDelay = 300</code>. The checker presses <b>fast</b>: 6 short presses of 100 ms, with 100 ms between them. Too many presses get lost. Change only the wait time so all 6 are counted, but bounces are still ignored.</p>",
+    title: I18N.t({"en":"Find a good wait time","ar":"اعثر على زمن انتظار جيد","id":"Temukan waktu tunggu yang baik"}),
+    html: I18N.t({"en":"<p>This is Fix 2 with <code>debounceDelay = 300</code>. The checker presses <b>fast</b>: 6 short presses of 100 ms, with 100 ms between them. Too many presses get lost. Change only the wait time so all 6 are counted, but bounces are still ignored.</p>","ar":"<p>هذا هو الحل 2 مع <code>debounceDelay = 300</code>. يضغط المدقق <b>بسرعة</b>: 6 ضغطات قصيرة مدة كل منها 100 ms، وبينها 100 ms. تضيع ضغطات كثيرة. غيّر زمن الانتظار فقط ليُعدّ الـ 6 كلها مع تجاهل الارتدادات.</p>","id":"<p>Ini Perbaikan 2 dengan <code>debounceDelay = 300</code>. Pemeriksa menekan <b>cepat</b>: 6 tekanan pendek masing-masing 100 ms, dengan jeda 100 ms. Terlalu banyak tekanan hilang. Ubah hanya waktu tunggu supaya keenamnya terhitung, tetapi pantulan tetap diabaikan.</p>"}),
     parts: PARTS,
-    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nPresses: 6", exampleTitle: "The Serial Monitor must show exactly this:",
+    example: "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nPresses: 6", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "const int buttonPin = 2;\nint presses = 0;\nint stableState = HIGH;\nint lastReading = HIGH;\nunsigned long lastChange = 0;\nunsigned long debounceDelay = 300;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(buttonPin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int reading = digitalRead(buttonPin);\n  if (reading != lastReading) {\n    lastChange = millis();\n  }\n  if (millis() - lastChange > debounceDelay) {\n    if (reading != stableState) {\n      stableState = reading;\n      if (stableState == LOW) {\n        presses = presses + 1;\n        Serial.print(\"Presses: \");\n        Serial.println(presses);\n      }\n    }\n  }\n  lastReading = reading;\n}\n",
     run: { loops: 10, presses: bouncy([[200, 100], [400, 100], [600, 100], [800, 100], [1000, 100], [1200, 100]]), untilMs: 1800 },
-    hints: ["300 ms is longer than each press. Try a usual value: 20 to 50 ms."],
+    hints: [I18N.t({"en":"300 ms is longer than each press. Try a usual value: 20 to 50 ms.","ar":"300 ms أطول من كل ضغطة. جرّب قيمة معتادة: 20 إلى 50 ms.","id":"300 ms lebih lama dari tiap tekanan. Coba nilai yang biasa: 20 sampai 50 ms."})],
     checks: [
-      { label: "All 6 fast presses are counted, once each", test: function (r) { var c = counts(r); return c.join(",") === want(6) || "It counted " + c.length + ". " + (c.length < 6 ? "The wait is too long." : "The wait is too short: bounces get through."); } },
-      { label: "Wait time between 10 and 80 ms", test: function (r) { var m = /debounceDelay\s*=\s*(\d+)/.exec(r.nostr); return m && +m[1] >= 10 && +m[1] <= 80 || "Use a value from 10 to 80 ms."; } }
+      { label: I18N.t({"en":"All 6 fast presses are counted, once each","ar":"تُعدّ الضغطات السريعة الست كلها، كل واحدة مرة","id":"Keenam tekanan cepat terhitung, masing-masing sekali"}), test: function (r) { var c = counts(r); return c.join(",") === want(6) || I18N.f({en:"It counted {n}. ",ar:"عدّ {n}. ",id:"Menghitung {n}. "},{n:c.length}) + (c.length < 6 ? I18N.t({"en":"The wait is too long.","ar":"الانتظار طويل جداً.","id":"Waktu tunggu terlalu panjang."}) : I18N.t({"en":"The wait is too short: bounces get through.","ar":"الانتظار قصير جداً: تمرّ الارتدادات.","id":"Waktu tunggu terlalu pendek: pantulan lolos."})); } },
+      { label: I18N.t({"en":"Wait time between 10 and 80 ms","ar":"زمن الانتظار بين 10 و80 ms","id":"Waktu tunggu antara 10 dan 80 ms"}), test: function (r) { var m = /debounceDelay\s*=\s*(\d+)/.exec(r.nostr); return m && +m[1] >= 10 && +m[1] <= 80 || I18N.t({"en":"Use a value from 10 to 80 ms.","ar":"استخدم قيمة من 10 إلى 80 ms.","id":"Pakai nilai dari 10 sampai 80 ms."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-2-5-test", kind: "project",
-    title: "Reliable on/off switch",
-    html: "<p>Build the on/off switch again (Lesson 2.4): each press switches the LED on pin 9 on or off and prints <code>ON</code> or <code>OFF</code>. This time the button <b>bounces</b>, so you must debounce. Use Fix 1 or Fix 2.</p>",
+    title: I18N.t({"en":"Reliable on/off switch","ar":"مفتاح تشغيل/إيقاف موثوق","id":"Saklar hidup/mati yang andal"}),
+    html: I18N.t({"en":"<p>Build the on/off switch again (Lesson 2.4): each press switches the LED on pin 9 on or off and prints <code>ON</code> or <code>OFF</code>. This time the button <b>bounces</b>, so you must debounce. Use Fix 1 or Fix 2.</p>","ar":"<p>ابنِ مفتاح التشغيل/الإيقاف من جديد (الدرس 2.4): كل ضغطة تشغّل الـ LED على الدبوس 9 أو تطفئه وتطبع <code>ON</code> أو <code>OFF</code>. هذه المرة <b>يرتد</b> الزر، فعليك إزالة الارتداد. استخدم الحل 1 أو 2.</p>","id":"<p>Buat lagi saklar hidup/mati (Pelajaran 2.4): tiap tekanan menyalakan atau mematikan LED di pin 9 dan mencetak <code>ON</code> atau <code>OFF</code>. Kali ini tombolnya <b>bouncing</b>, jadi kamu harus melakukan debounce. Pakai Perbaikan 1 atau 2.</p>"}),
     parts: PARTS,
-    example: "ON\nOFF\nON\nOFF\nON", exampleTitle: "With 5 bouncing presses, the Serial Monitor must show exactly this:", exampleNote: "One of the presses is a long one (1 second).",
+    example: "ON\nOFF\nON\nOFF\nON", exampleTitle: I18N.t({"en":"With 5 bouncing presses, the Serial Monitor must show exactly this:","ar":"مع 5 ضغطات مرتدّة يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Dengan 5 tekanan yang bouncing, Serial Monitor harus menampilkan persis ini:"}), exampleNote: I18N.t({"en":"One of the presses is a long one (1 second).","ar":"إحدى الضغطات طويلة (ثانية واحدة).","id":"Salah satu tekanan panjang (1 detik)."}),
     starter: "// Reliable on/off switch\nconst int buttonPin = 2;\nconst int ledPin = 9;\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 10, presses: bouncy([[300, 200], [900, 1000], [2400, 200], [3000, 150], [3500, 300]]), untilMs: 4300 },
-    hints: ["Start from your Lesson 2.4 switch, or from the Part 2 counter.", "Fix 1: if (now != last) { delay(50); now = digitalRead(buttonPin); }", "On a new press: ledOn = !ledOn; digitalWrite(ledPin, ledOn); then print ON or OFF."],
+    hints: [I18N.t({"en":"Start from your Lesson 2.4 switch, or from the Part 2 counter.","ar":"ابدأ من مفتاح الدرس 2.4 أو من عدّاد الجزء 2.","id":"Mulai dari saklar Pelajaran 2.4 atau penghitung Bagian 2."}), "Fix 1: if (now != last) { delay(50); now = digitalRead(buttonPin); }", I18N.t({"en":"On a new press: ledOn = !ledOn; digitalWrite(ledPin, ledOn); then print ON or OFF.","ar":"عند ضغطة جديدة: ledOn = !ledOn; digitalWrite(ledPin, ledOn); ثم اطبع ON أو OFF.","id":"Saat ada tekanan baru: ledOn = !ledOn; digitalWrite(ledPin, ledOn); lalu cetak ON atau OFF."})],
     checks: [
-      { label: "Prints ON, OFF, ON, OFF, ON", test: function (r) { return h.outIs("ON\nOFF\nON\nOFF\nON")(r) || "Got " + r.lines.length + " lines: " + r.lines.slice(0, 8).join(", "); } },
-      { label: "The LED ends ON", test: function (r) { return r.levelAt(9, r.time) > 0; } },
-      { label: "The LED does not flicker during a press", test: function (r) { var ev = r.pinEvents(9); return ev.length === 5 || "The LED changed " + ev.length + " times for 5 presses."; } },
-      { label: "Uses <code>INPUT_PULLUP</code>", test: function (r) { return r.modes[2] === 2 || "Use pinMode(buttonPin, INPUT_PULLUP);"; } }
+      { label: I18N.t({"en":"Prints ON, OFF, ON, OFF, ON","ar":"يطبع ON، OFF، ON، OFF، ON","id":"Mencetak ON, OFF, ON, OFF, ON"}), test: function (r) { return h.outIs("ON\nOFF\nON\nOFF\nON")(r) || I18N.f({en:"Got {n} lines: {l}",ar:"حصلت على {n} أسطر: {l}",id:"Dapat {n} baris: {l}"},{n:r.lines.length,l:r.lines.slice(0, 8).join(", ")}); } },
+      { label: I18N.t({"en":"The LED ends ON","ar":"ينتهي الـ LED مضاءً (ON)","id":"LED berakhir menyala (ON)"}), test: function (r) { return r.levelAt(9, r.time) > 0; } },
+      { label: I18N.t({"en":"The LED does not flicker during a press","ar":"لا يومض الـ LED أثناء الضغطة","id":"LED tidak berkedip selama tekanan"}), test: function (r) { var ev = r.pinEvents(9); return ev.length === 5 || I18N.f({en:"The LED changed {n} times for 5 presses.",ar:"تغيّر الـ LED {n} مرات مقابل 5 ضغطات.",id:"LED berubah {n} kali untuk 5 tekanan."},{n:ev.length}); } },
+      { label: I18N.t({"en":"Uses <code>INPUT_PULLUP</code>","ar":"يستخدم <code>INPUT_PULLUP</code>","id":"Memakai <code>INPUT_PULLUP</code>"}), test: function (r) { return r.modes[2] === 2 || "Use pinMode(buttonPin, INPUT_PULLUP);"; } }
     ]
   });
 })();
