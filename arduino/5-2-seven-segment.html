@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="شاشة 7 قطع" data-title-id="Layar 7-segmen" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>7-Segment Display</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .seg-lab { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
   .seg-lab svg.big { width: 150px; height: auto; flex: none; }
@@ -26,121 +27,260 @@
   .listbox span.hi { border-color: var(--amp); background: #FFF4E5; }
   .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 5</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 5.2</span>
-      <h1>7-segment display</h1>
-      <p>Seven small LED bars make every digit from 0 to 9, like on a microwave or a scoreboard. You learn <mark>lists</mark> (arrays) to keep the code short, and you build an electronic dice.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="270" fill="#fff"/>
-        <rect x="20" y="20" width="100" height="236" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="40" y="214" font-size="14" font-weight="700" fill="#00878F">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">D7</text><text x="114" y="68">D8</text><text x="114" y="92">D4</text><text x="114" y="116">D3</text><text x="114" y="140">D2</text><text x="114" y="164">D6</text><text x="114" y="188">D5</text><text x="114" y="240">GND</text></g>
-        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C2185B"/><path d="M120 64 H270" stroke="#8C6D3A"/><path d="M120 88 H270" stroke="#1E8C5A"/><path d="M120 112 H270" stroke="#2563C9"/><path d="M120 136 H270" stroke="#7A4BC2"/><path d="M120 160 H270" stroke="#D9621E"/><path d="M120 184 H270" stroke="#D4A400"/><path d="M120 236 H170 M220 236 H270" stroke="#1B2A41"/></g>
-        <rect x="170" y="228" width="50" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
-        <text x="195" y="222" font-size="11" fill="#1B2A41" text-anchor="middle">220 Ω</text>
-        <rect x="270" y="20" width="170" height="236" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="11" fill="#1B2A41"><text x="278" y="44">a</text><text x="278" y="68">b</text><text x="278" y="92">c</text><text x="278" y="116">d</text><text x="278" y="140">e</text><text x="278" y="164">f</text><text x="278" y="188">g</text><text x="278" y="240">COM (−)</text></g>
-        <rect x="326" y="40" width="100" height="160" rx="6" fill="#1B2A41"/>
-        <g fill="#FF3B30"><rect x="350" y="54" width="52" height="9" rx="3"/><rect x="404" y="64" width="9" height="46" rx="3"/><rect x="404" y="122" width="9" height="46" rx="3"/><rect x="350" y="169" width="52" height="9" rx="3"/><rect x="350" y="111" width="52" height="9" rx="3"/></g>
-        <g fill="#4A2E2E"><rect x="339" y="122" width="9" height="46" rx="3"/><rect x="339" y="64" width="9" height="46" rx="3"/></g>
-        <g font-size="10" fill="#B8C2CF" text-anchor="middle"><text x="376" y="51">a</text><text x="420" y="90">b</text><text x="420" y="148">c</text><text x="376" y="192">d</text><text x="332" y="148">e</text><text x="332" y="90">f</text><text x="376" y="108">g</text></g>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: seven LEDs in one</a></li>
-      <li><a href="#lists">2. Lists (arrays)</a></li>
-      <li><a href="#digits">3. Every digit</a></li>
-      <li><a href="#counter">4. A press counter</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1-digit 7-segment display</b><span>Common cathode (often marked 5161AS). In Tinkercad: "7 Segment Display", set to Cathode.</span></div>
-      <div><b>220 Ω resistor + 10 wires</b><span>Plus the push button from Lesson 2.4 for Part 4 and the test project.</span></div>
-      <div><b>No library</b><span>Only <code>digitalWrite</code>, which you already know.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Segment</strong> – one of the 7 LED bars, named a to g</li>
-      <li><strong>Common cathode</strong> – the minus legs of all 7 LEDs are joined in one pin (COM). HIGH on a segment pin = that bar lights up</li>
-      <li><strong>dp</strong> – decimal point, the small dot at the bottom right</li>
-      <li><strong>List (array)</strong> – one name for many values in a row, like <code>segPins</code></li>
-      <li><strong>Index</strong> – the place number in a list. The first place is index <b>0</b></li>
-      <li><strong>2D list</strong> – a list of lists, like a table with rows and columns</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: seven LEDs in one</h2>
-    <p class="lead">The display is <mark>seven LEDs</mark> in one case. Each bar has its own pin. All the minus legs meet in the <b>COM</b> pin, which goes through one 220 Ω resistor to GND.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:580px">
-      <svg viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D7 to a, D8 to b, D4 to c, D3 to d, D2 to e, D6 to f, D5 to g; COM through a 220 ohm resistor to GND">
-        <rect width="460" height="270" fill="#fff"/>
-        <rect x="20" y="20" width="100" height="236" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="40" y="214" font-size="14" font-weight="700" fill="#00878F">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">D7</text><text x="114" y="68">D8</text><text x="114" y="92">D4</text><text x="114" y="116">D3</text><text x="114" y="140">D2</text><text x="114" y="164">D6</text><text x="114" y="188">D5</text><text x="114" y="240">GND</text></g>
-        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C2185B"/><path d="M120 64 H270" stroke="#8C6D3A"/><path d="M120 88 H270" stroke="#1E8C5A"/><path d="M120 112 H270" stroke="#2563C9"/><path d="M120 136 H270" stroke="#7A4BC2"/><path d="M120 160 H270" stroke="#D9621E"/><path d="M120 184 H270" stroke="#D4A400"/><path d="M120 236 H170 M220 236 H270" stroke="#1B2A41"/></g>
-        <rect x="170" y="228" width="50" height="16" fill="#fff" stroke="#1B2A41" stroke-width="2"/>
-        <text x="195" y="222" font-size="11" fill="#1B2A41" text-anchor="middle">220 Ω</text>
-        <rect x="270" y="20" width="170" height="236" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="11" fill="#1B2A41"><text x="278" y="44">a</text><text x="278" y="68">b</text><text x="278" y="92">c</text><text x="278" y="116">d</text><text x="278" y="140">e</text><text x="278" y="164">f</text><text x="278" y="188">g</text><text x="278" y="240">COM (−)</text></g>
-        <rect x="326" y="40" width="100" height="160" rx="6" fill="#1B2A41"/>
-        <g fill="#FF3B30"><rect x="350" y="54" width="52" height="9" rx="3"/><rect x="404" y="64" width="9" height="46" rx="3"/><rect x="404" y="122" width="9" height="46" rx="3"/><rect x="350" y="169" width="52" height="9" rx="3"/><rect x="350" y="111" width="52" height="9" rx="3"/></g>
-        <g fill="#4A2E2E"><rect x="339" y="122" width="9" height="46" rx="3"/><rect x="339" y="64" width="9" height="46" rx="3"/></g>
-        <g font-size="10" fill="#B8C2CF" text-anchor="middle"><text x="376" y="51">a</text><text x="420" y="90">b</text><text x="420" y="148">c</text><text x="376" y="192">d</text><text x="332" y="148">e</text><text x="332" y="90">f</text><text x="376" y="108">g</text></g>
-      </svg>
-      <figcaption>Schematic. Each segment pin goes to one board pin. COM goes through the resistor to GND. Here a, b, c, d and g are on: the digit 3.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring52" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: display across the middle gap in columns 14 to 18; D5 to 14a, D6 to 15a, D7 to 17a, D8 to 18a; D2 to 14j, D3 to 15i, D4 to 17h; 220 ohm resistor from 16a to the top minus rail; board GND to the top minus rail"></svg>
-      <figcaption>Wiring diagram. The display sits across the middle gap, the dot at the bottom right. The wires to the bottom pins go down a free column first. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins52" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pins 2 to 8 to the segments, GND to the minus rail"></svg>
-      <figcaption>Pin map: digital pins <b>2 to 8</b> go to the seven segments, <b>GND</b> (top row) to the − rail. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Board pin</th><th>Colour</th><th>Breadboard</th><th>Segment</th></tr></thead><tbody>
-      <tr><td>2</td><td>purple</td><td>column 14, row j</td><td>e (bottom pin)</td></tr>
-      <tr><td>3</td><td>blue</td><td>column 15, row i</td><td>d (bottom pin)</td></tr>
-      <tr><td>4</td><td>green</td><td>column 17, row h</td><td>c (bottom pin)</td></tr>
-      <tr><td>5</td><td>yellow</td><td>column 14, row a</td><td>g (top pin)</td></tr>
-      <tr><td>6</td><td>orange</td><td>column 15, row a</td><td>f (top pin)</td></tr>
-      <tr><td>7</td><td>pink</td><td>column 17, row a</td><td>a (top pin)</td></tr>
-      <tr><td>8</td><td>brown</td><td>column 18, row a</td><td>b (top pin)</td></tr>
-      <tr><td>GND</td><td>black</td><td>top − rail</td><td>COM through the 220 Ω resistor (16a to − rail)</td></tr>
-    </tbody></table></div>
-    <h3>In Tinkercad</h3>
-    <ol class="steps">
-      <li>Drag in a <b>7 Segment Display</b>. In its settings, choose <b>Cathode</b>.</li>
-      <li>Hover over each pin to see its name (A to G, COM, DP). Wire them like the table.</li>
-      <li>Connect one COM pin through a 220 Ω resistor to GND.</li>
-    </ol>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 5</span>
+<span class="crumb" lang="ar">Arduino · الجزء 5</span>
+<span class="crumb" lang="id">Arduino · Bagian 5</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 5.2</span>
+<span class="part-num" lang="ar">الدرس 5.2</span>
+<span class="part-num" lang="id">Pelajaran 5.2</span>
+<h1 lang="en">7-segment display</h1>
+<h1 lang="ar">شاشة 7 قطع</h1>
+<h1 lang="id">Layar 7-segmen</h1>
+<p lang="en">Seven small LED bars make every digit from 0 to 9, like on a microwave or a scoreboard. You learn <mark>lists</mark> (arrays) to keep the code short, and you build an electronic dice.</p>
+<p lang="ar">سبعة أشرطة LED صغيرة تصنع كل رقم من 0 إلى 9، مثل الميكروويف أو لوحة النتائج. تتعلم <mark>القوائم</mark> (arrays) لتبقى الأكواد قصيرة، وتبني نرداً إلكترونياً.</p>
+<p lang="id">Tujuh batang LED kecil membentuk setiap angka dari 0 sampai 9, seperti di microwave atau papan skor. Kamu belajar <mark>daftar</mark> (array) agar kode tetap pendek, dan membuat dadu elektronik.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 270" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="270" width="460"></rect>
+<rect fill="#E0F3F4" height="236" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="20"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" x="40" y="214">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="44">D7</text><text x="114" y="68">D8</text><text x="114" y="92">D4</text><text x="114" y="116">D3</text><text x="114" y="140">D2</text><text x="114" y="164">D6</text><text x="114" y="188">D5</text><text x="114" y="240">GND</text></g>
+<g fill="none" stroke-width="3"><path d="M120 40 H270" stroke="#C2185B"></path><path d="M120 64 H270" stroke="#8C6D3A"></path><path d="M120 88 H270" stroke="#1E8C5A"></path><path d="M120 112 H270" stroke="#2563C9"></path><path d="M120 136 H270" stroke="#7A4BC2"></path><path d="M120 160 H270" stroke="#D9621E"></path><path d="M120 184 H270" stroke="#D4A400"></path><path d="M120 236 H170 M220 236 H270" stroke="#1B2A41"></path></g>
+<rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="2" width="50" x="170" y="228"></rect>
+<text fill="#1B2A41" font-size="11" text-anchor="middle" x="195" y="222">220 Ω</text>
+<rect fill="#fff" height="236" rx="6" stroke="#1B2A41" stroke-width="3" width="170" x="270" y="20"></rect>
+<g fill="#1B2A41" font-size="11"><text x="278" y="44">a</text><text x="278" y="68">b</text><text x="278" y="92">c</text><text x="278" y="116">d</text><text x="278" y="140">e</text><text x="278" y="164">f</text><text x="278" y="188">g</text><text lang="en" x="278" y="240">COM (−)</text>
+<text lang="ar" x="278" y="240">COM (−)</text>
+<text lang="id" x="278" y="240">COM (−)</text></g>
+<rect fill="#1B2A41" height="160" rx="6" width="100" x="326" y="40"></rect>
+<g fill="#FF3B30"><rect height="9" rx="3" width="52" x="350" y="54"></rect><rect height="46" rx="3" width="9" x="404" y="64"></rect><rect height="46" rx="3" width="9" x="404" y="122"></rect><rect height="9" rx="3" width="52" x="350" y="169"></rect><rect height="9" rx="3" width="52" x="350" y="111"></rect></g>
+<g fill="#4A2E2E"><rect height="46" rx="3" width="9" x="339" y="122"></rect><rect height="46" rx="3" width="9" x="339" y="64"></rect></g>
+<g fill="#B8C2CF" font-size="10" text-anchor="middle"><text x="376" y="51">a</text><text x="420" y="90">b</text><text x="420" y="148">c</text><text x="376" y="192">d</text><text x="332" y="148">e</text><text x="332" y="90">f</text><text x="376" y="108">g</text></g>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: seven LEDs in one</a>
+<a href="#build" lang="ar">1. ابنِ: سبعة LED في واحد</a>
+<a href="#build" lang="id">1. Rangkai: tujuh LED dalam satu</a></li>
+<li><a href="#lists" lang="en">2. Lists (arrays)</a>
+<a href="#lists" lang="ar">2. القوائم (arrays)</a>
+<a href="#lists" lang="id">2. Daftar (array)</a></li>
+<li><a href="#digits" lang="en">3. Every digit</a>
+<a href="#digits" lang="ar">3. كل رقم</a>
+<a href="#digits" lang="id">3. Setiap angka</a></li>
+<li><a href="#counter" lang="en">4. A press counter</a>
+<a href="#counter" lang="ar">4. عدّاد الضغطات</a>
+<a href="#counter" lang="id">4. Penghitung tekanan</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1-digit 7-segment display</b>
+<b lang="ar">شاشة 7 قطع برقم واحد</b>
+<b lang="id">Layar 7-segmen 1 digit</b><span lang="en">Common cathode (often marked 5161AS). In Tinkercad: "7 Segment Display", set to Cathode.</span>
+<span lang="ar">كاثود مشترك (يُكتب عليه غالباً 5161AS). في Tinkercad: "7 Segment Display" مضبوطة على Cathode.</span>
+<span lang="id">Katoda bersama (sering bertanda 5161AS). Di Tinkercad: "7 Segment Display", atur ke Cathode.</span></div>
+<div><b lang="en">220 Ω resistor + 10 wires</b>
+<b lang="ar">مقاومة 220 Ω + 10 أسلاك</b>
+<b lang="id">Resistor 220 Ω + 10 kabel</b><span lang="en">Plus the push button from Lesson 2.4 for Part 4 and the test project.</span>
+<span lang="ar">ومعها زر الضغط من الدرس 2.4 للجزء 4 ومشروع الاختبار.</span>
+<span lang="id">Ditambah tombol tekan dari Pelajaran 2.4 untuk Bagian 4 dan proyek uji.</span></div>
+<div><b lang="en">No library</b>
+<b lang="ar">بدون مكتبة</b>
+<b lang="id">Tanpa pustaka</b><span lang="en">Only <code>digitalWrite</code>, which you already know.</span>
+<span lang="ar">فقط <code>digitalWrite</code> التي تعرفها.</span>
+<span lang="id">Hanya <code>digitalWrite</code> yang sudah kamu kenal.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Segment</strong> – one of the 7 LED bars, named a to g</li>
+<li lang="ar"><strong>القطعة (Segment)</strong> – أحد أشرطة LED السبعة، تسمى a إلى g</li>
+<li lang="id"><strong>Segmen</strong> – salah satu dari 7 batang LED, bernama a sampai g</li>
+<li lang="en"><strong>Common cathode</strong> – the minus legs of all 7 LEDs are joined in one pin (COM). HIGH on a segment pin = that bar lights up</li>
+<li lang="ar"><strong>الكاثود المشترك</strong> – أرجل السالب في الـ LED السبعة كلها موصولة في دبوس واحد (COM). HIGH على دبوس قطعة = يضيء ذلك الشريط</li>
+<li lang="id"><strong>Katoda bersama</strong> – kaki minus ketujuh LED disatukan di satu pin (COM). HIGH pada pin segmen = batang itu menyala</li>
+<li lang="en"><strong>dp</strong> – decimal point, the small dot at the bottom right</li>
+<li lang="ar"><strong>dp</strong> – النقطة العشرية، النقطة الصغيرة أسفل اليمين</li>
+<li lang="id"><strong>dp</strong> – titik desimal, titik kecil di kanan bawah</li>
+<li lang="en"><strong>List (array)</strong> – one name for many values in a row, like <code>segPins</code></li>
+<li lang="ar"><strong>القائمة (List/array)</strong> – اسم واحد لقيم كثيرة في صف، مثل <code>segPins</code></li>
+<li lang="id"><strong>Daftar (array)</strong> – satu nama untuk banyak nilai berderet, seperti <code>segPins</code></li>
+<li lang="en"><strong>Index</strong> – the place number in a list. The first place is index <b>0</b></li>
+<li lang="ar"><strong>الفهرس (Index)</strong> – رقم المكان في القائمة. المكان الأول فهرسه <b>0</b></li>
+<li lang="id"><strong>Indeks (Index)</strong> – nomor tempat dalam daftar. Tempat pertama berindeks <b>0</b></li>
+<li lang="en"><strong>2D list</strong> – a list of lists, like a table with rows and columns</li>
+<li lang="ar"><strong>قائمة ثنائية الأبعاد</strong> – قائمة من القوائم، مثل جدول بصفوف وأعمدة</li>
+<li lang="id"><strong>Daftar 2D</strong> – daftar berisi daftar, seperti tabel dengan baris dan kolom</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: seven LEDs in one</h2>
+<h2 lang="ar">ابنِ: سبعة LED في واحد</h2>
+<h2 lang="id">Rangkai: tujuh LED dalam satu</h2>
+<p class="lead" lang="en">The display is <mark>seven LEDs</mark> in one case. Each bar has its own pin. All the minus legs meet in the <b>COM</b> pin, which goes through one 220 Ω resistor to GND.</p>
+<p class="lead" lang="ar">الشاشة هي <mark>سبعة LED</mark> في علبة واحدة. لكل شريط دبوسه الخاص. وتلتقي كل أرجل السالب في دبوس <b>COM</b> الذي يمر عبر مقاومة 220 Ω واحدة إلى GND.</p>
+<p class="lead" lang="id">Layar ini adalah <mark>tujuh LED</mark> dalam satu casing. Tiap batang punya pin sendiri. Semua kaki minus bertemu di pin <b>COM</b>, yang lewat satu resistor 220 Ω ke GND.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:580px">
+<svg aria-label="Schematic: D7 to a, D8 to b, D4 to c, D3 to d, D2 to e, D6 to f, D5 to g; COM through a 220 ohm resistor to GND" data-label-ar="مخطط: D7 إلى a، و D8 إلى b، و D4 إلى c، و D3 إلى d، و D2 إلى e، و D6 إلى f، و D5 إلى g؛ و COM عبر مقاومة 220 أوم إلى GND" data-label-id="Skema: D7 ke a, D8 ke b, D4 ke c, D3 ke d, D2 ke e, D6 ke f, D5 ke g; COM lewat resistor 220 ohm ke GND" role="img" viewbox="0 0 460 270" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="270" width="460"></rect>
+<rect fill="#E0F3F4" height="236" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="20"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" x="40" y="214">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="44">D7</text><text x="114" y="68">D8</text><text x="114" y="92">D4</text><text x="114" y="116">D3</text><text x="114" y="140">D2</text><text x="114" y="164">D6</text><text x="114" y="188">D5</text><text x="114" y="240">GND</text></g>
+<g fill="none" stroke-width="3"><path d="M120 40 H270" stroke="#C2185B"></path><path d="M120 64 H270" stroke="#8C6D3A"></path><path d="M120 88 H270" stroke="#1E8C5A"></path><path d="M120 112 H270" stroke="#2563C9"></path><path d="M120 136 H270" stroke="#7A4BC2"></path><path d="M120 160 H270" stroke="#D9621E"></path><path d="M120 184 H270" stroke="#D4A400"></path><path d="M120 236 H170 M220 236 H270" stroke="#1B2A41"></path></g>
+<rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="2" width="50" x="170" y="228"></rect>
+<text fill="#1B2A41" font-size="11" text-anchor="middle" x="195" y="222">220 Ω</text>
+<rect fill="#fff" height="236" rx="6" stroke="#1B2A41" stroke-width="3" width="170" x="270" y="20"></rect>
+<g fill="#1B2A41" font-size="11"><text x="278" y="44">a</text><text x="278" y="68">b</text><text x="278" y="92">c</text><text x="278" y="116">d</text><text x="278" y="140">e</text><text x="278" y="164">f</text><text x="278" y="188">g</text><text lang="en" x="278" y="240">COM (−)</text>
+<text lang="ar" x="278" y="240">COM (−)</text>
+<text lang="id" x="278" y="240">COM (−)</text></g>
+<rect fill="#1B2A41" height="160" rx="6" width="100" x="326" y="40"></rect>
+<g fill="#FF3B30"><rect height="9" rx="3" width="52" x="350" y="54"></rect><rect height="46" rx="3" width="9" x="404" y="64"></rect><rect height="46" rx="3" width="9" x="404" y="122"></rect><rect height="9" rx="3" width="52" x="350" y="169"></rect><rect height="9" rx="3" width="52" x="350" y="111"></rect></g>
+<g fill="#4A2E2E"><rect height="46" rx="3" width="9" x="339" y="122"></rect><rect height="46" rx="3" width="9" x="339" y="64"></rect></g>
+<g fill="#B8C2CF" font-size="10" text-anchor="middle"><text x="376" y="51">a</text><text x="420" y="90">b</text><text x="420" y="148">c</text><text x="376" y="192">d</text><text x="332" y="148">e</text><text x="332" y="90">f</text><text x="376" y="108">g</text></g>
+</svg>
+<figcaption lang="en">Schematic. Each segment pin goes to one board pin. COM goes through the resistor to GND. Here a, b, c, d and g are on: the digit 3.</figcaption>
+<figcaption lang="ar">المخطط. يذهب كل دبوس قطعة إلى دبوس في اللوحة. و COM يمر عبر المقاومة إلى GND. هنا a و b و c و d و g تعمل: الرقم 3.</figcaption>
+<figcaption lang="id">Skema. Tiap pin segmen menuju satu pin papan. COM lewat resistor ke GND. Di sini a, b, c, d, dan g menyala: angka 3.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: display across the middle gap in columns 14 to 18; D5 to 14a, D6 to 15a, D7 to 17a, D8 to 18a; D2 to 14j, D3 to 15i, D4 to 17h; 220 ohm resistor from 16a to the top minus rail; board GND to the top minus rail" data-label-ar="التوصيل: الشاشة عبر الفجوة الوسطى في الأعمدة 14 إلى 18؛ D5 إلى 14a، D6 إلى 15a، D7 إلى 17a، D8 إلى 18a؛ D2 إلى 14j، D3 إلى 15i، D4 إلى 17h؛ مقاومة 220 أوم من 16a إلى سكة − العليا؛ GND اللوحة إلى سكة − العليا" data-label-id="Pengkabelan: layar melintasi celah tengah di kolom 14 sampai 18; D5 ke 14a, D6 ke 15a, D7 ke 17a, D8 ke 18a; D2 ke 14j, D3 ke 15i, D4 ke 17h; resistor 220 ohm dari 16a ke rel minus atas; GND papan ke rel minus atas" id="wiring52" role="img" viewbox="0 0 800 420" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. The display sits across the middle gap, the dot at the bottom right. The wires to the bottom pins go down a free column first. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل. تقع الشاشة عبر الفجوة الوسطى، والنقطة أسفل اليمين. تنزل الأسلاك إلى الدبابيس السفلية عبر عمود حر أولاً. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan. Layar berada melintasi celah tengah, titik di kanan bawah. Kabel ke pin bawah turun lewat kolom kosong dulu. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pins 2 to 8 to the segments, GND to the minus rail" data-label-ar="خريطة الدبابيس: الدبابيس 2 إلى 8 إلى القطع، و GND إلى سكة −" data-label-id="Peta pin: pin 2 sampai 8 ke segmen, GND ke rel minus" id="pins52" role="img" viewbox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: digital pins <b>2 to 8</b> go to the seven segments, <b>GND</b> (top row) to the − rail. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: الدبابيس الرقمية <b>2 إلى 8</b> تذهب إلى القطع السبع، و<b>GND</b> (الصف العلوي) إلى سكة −. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: pin digital <b>2 sampai 8</b> menuju tujuh segmen, <b>GND</b> (baris atas) ke rel −. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Board pin</th>
+<th lang="ar">دبوس اللوحة</th>
+<th lang="id">Pin papan</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">Breadboard</th>
+<th lang="ar">لوحة التجارب</th>
+<th lang="id">Breadboard</th><th lang="en">Segment</th>
+<th lang="ar">القطعة</th>
+<th lang="id">Segmen</th></tr></thead><tbody>
+<tr><td>2</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">column 14, row j</td>
+<td lang="ar">العمود 14، الصف j</td>
+<td lang="id">kolom 14, baris j</td><td lang="en">e (bottom pin)</td>
+<td lang="ar">e (الدبوس السفلي)</td>
+<td lang="id">e (pin bawah)</td></tr>
+<tr><td>3</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">column 15, row i</td>
+<td lang="ar">العمود 15، الصف i</td>
+<td lang="id">kolom 15, baris i</td><td lang="en">d (bottom pin)</td>
+<td lang="ar">d (الدبوس السفلي)</td>
+<td lang="id">d (pin bawah)</td></tr>
+<tr><td>4</td><td lang="en">green</td>
+<td lang="ar">أخضر</td>
+<td lang="id">hijau</td><td lang="en">column 17, row h</td>
+<td lang="ar">العمود 17، الصف h</td>
+<td lang="id">kolom 17, baris h</td><td lang="en">c (bottom pin)</td>
+<td lang="ar">c (الدبوس السفلي)</td>
+<td lang="id">c (pin bawah)</td></tr>
+<tr><td>5</td><td lang="en">yellow</td>
+<td lang="ar">أصفر</td>
+<td lang="id">kuning</td><td lang="en">column 14, row a</td>
+<td lang="ar">العمود 14، الصف a</td>
+<td lang="id">kolom 14, baris a</td><td lang="en">g (top pin)</td>
+<td lang="ar">g (الدبوس العلوي)</td>
+<td lang="id">g (pin atas)</td></tr>
+<tr><td>6</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">column 15, row a</td>
+<td lang="ar">العمود 15، الصف a</td>
+<td lang="id">kolom 15, baris a</td><td lang="en">f (top pin)</td>
+<td lang="ar">f (الدبوس العلوي)</td>
+<td lang="id">f (pin atas)</td></tr>
+<tr><td>7</td><td lang="en">pink</td>
+<td lang="ar">وردي</td>
+<td lang="id">merah muda</td><td lang="en">column 17, row a</td>
+<td lang="ar">العمود 17، الصف a</td>
+<td lang="id">kolom 17, baris a</td><td lang="en">a (top pin)</td>
+<td lang="ar">a (الدبوس العلوي)</td>
+<td lang="id">a (pin atas)</td></tr>
+<tr><td>8</td><td lang="en">brown</td>
+<td lang="ar">بني</td>
+<td lang="id">cokelat</td><td lang="en">column 18, row a</td>
+<td lang="ar">العمود 18، الصف a</td>
+<td lang="id">kolom 18, baris a</td><td lang="en">b (top pin)</td>
+<td lang="ar">b (الدبوس العلوي)</td>
+<td lang="id">b (pin atas)</td></tr>
+<tr><td>GND</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td><td lang="en">COM through the 220 Ω resistor (16a to − rail)</td>
+<td lang="ar">COM عبر مقاومة 220 Ω (من 16a إلى سكة −)</td>
+<td lang="id">COM lewat resistor 220 Ω (16a ke rel −)</td></tr>
+</tbody></table></div>
+<h3 lang="en">In Tinkercad</h3>
+<h3 lang="ar">في Tinkercad</h3>
+<h3 lang="id">Di Tinkercad</h3>
+<ol class="steps">
+<li lang="en">Drag in a <b>7 Segment Display</b>. In its settings, choose <b>Cathode</b>.</li>
+<li lang="ar">اسحب <b>7 Segment Display</b>. في إعداداته اختر <b>Cathode</b>.</li>
+<li lang="id">Seret <b>7 Segment Display</b>. Di pengaturannya, pilih <b>Cathode</b>.</li>
+<li lang="en">Hover over each pin to see its name (A to G, COM, DP). Wire them like the table.</li>
+<li lang="ar">مرّر المؤشر فوق كل دبوس لترى اسمه (A إلى G و COM و DP). صِلها كما في الجدول.</li>
+<li lang="id">Arahkan kursor ke tiap pin untuk melihat namanya (A sampai G, COM, DP). Sambungkan seperti di tabel.</li>
+<li lang="en">Connect one COM pin through a 220 Ω resistor to GND.</li>
+<li lang="ar">صِل دبوس COM واحداً عبر مقاومة 220 Ω إلى GND.</li>
+<li lang="id">Sambungkan satu pin COM lewat resistor 220 Ω ke GND.</li>
+</ol>
+<pre data-hl="">
 // Lesson 5.2 - show the digit 1
 void setup() {
   for (int pin = 2; pin &lt;= 8; pin++) {
@@ -153,28 +293,47 @@ void setup() {
 void loop() {
 }
 </pre>
-    <div class="note"><strong>One resistor for all</strong><p>With one resistor on COM, the digit 1 (2 bars) looks a little brighter than 8 (7 bars). That is fine for learning. In real products each segment gets its own resistor.</p></div>
-    <div id="turn-letter"></div>
-  </section>
-
-  <section class="part" id="lists">
-    <span class="part-num">Part 2</span>
-    <h2>Lists (arrays)</h2>
-    <p class="lead">Pin numbers 7, 8, 4, 3 … are hard to remember. A <mark>list</mark> keeps them in order a, b, c, d, e, f, g under one name.</p>
-<pre data-hl>
+<div class="note"><strong lang="en">One resistor for all</strong>
+<strong lang="ar">مقاومة واحدة للجميع</strong>
+<strong lang="id">Satu resistor untuk semua</strong><p lang="en">With one resistor on COM, the digit 1 (2 bars) looks a little brighter than 8 (7 bars). That is fine for learning. In real products each segment gets its own resistor.</p>
+<p lang="ar">مع مقاومة واحدة على COM يبدو الرقم 1 (شريطان) أسطع قليلاً من 8 (7 أشرطة). لا بأس بهذا للتعلم. أما في المنتجات الحقيقية فلكل قطعة مقاومتها.</p>
+<p lang="id">Dengan satu resistor di COM, angka 1 (2 batang) tampak sedikit lebih terang daripada 8 (7 batang). Itu tidak apa-apa untuk belajar. Di produk asli, tiap segmen punya resistornya sendiri.</p></div>
+<div id="turn-letter"></div>
+</section>
+<section class="part" id="lists">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Lists (arrays)</h2>
+<h2 lang="ar">القوائم (arrays)</h2>
+<h2 lang="id">Daftar (array)</h2>
+<p class="lead" lang="en">Pin numbers 7, 8, 4, 3 … are hard to remember. A <mark>list</mark> keeps them in order a, b, c, d, e, f, g under one name.</p>
+<p class="lead" lang="ar">أرقام الدبابيس 7 و8 و4 و3 … يصعب تذكرها. تحفظها <mark>القائمة</mark> بالترتيب a و b و c و d و e و f و g تحت اسم واحد.</p>
+<p class="lead" lang="id">Nomor pin 7, 8, 4, 3 … sulit diingat. Sebuah <mark>daftar</mark> menyimpannya berurutan a, b, c, d, e, f, g dalam satu nama.</p>
+<pre data-hl="">
 int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g
 
 segPins[0]    // = 7, segment a (the first place is 0!)
 segPins[6]    // = 5, segment g (the last place is 6)
 </pre>
-    <div class="lab">
-      <h3>Try it: walk through the list</h3>
-      <div class="listbox" id="lb" aria-live="polite"></div>
-      <div class="kv" id="lbOut">Press "Next index".</div>
-      <div class="row-btns"><button type="button" class="btn" id="lbNext">Next index</button><button type="button" class="btn" id="lbReset">Start again</button></div>
-    </div>
-    <p>A <code>for</code> loop goes through the list. This turns every segment off, then lights them one by one:</p>
-<pre data-hl>
+<div class="lab">
+<h3 lang="en">Try it: walk through the list</h3>
+<h3 lang="ar">جرّب: امشِ عبر القائمة</h3>
+<h3 lang="id">Coba: telusuri daftarnya</h3>
+<div aria-live="polite" class="listbox" id="lb"></div>
+<div class="kv" id="lbOut" lang="en">Press "Next index".</div>
+<div class="kv" id="lbOut" lang="ar">اضغط "Next index".</div>
+<div class="kv" id="lbOut" lang="id">Tekan "Next index".</div>
+<div class="row-btns"><button class="btn" id="lbNext" lang="en" type="button">Next index</button>
+<button class="btn" id="lbNext" lang="ar" type="button">الفهرس التالي</button>
+<button class="btn" id="lbNext" lang="id" type="button">Indeks berikutnya</button><button class="btn" id="lbReset" lang="en" type="button">Start again</button>
+<button class="btn" id="lbReset" lang="ar" type="button">ابدأ من جديد</button>
+<button class="btn" id="lbReset" lang="id" type="button">Mulai lagi</button></div>
+</div>
+<p lang="en">A <code>for</code> loop goes through the list. This turns every segment off, then lights them one by one:</p>
+<p lang="ar">تمر حلقة <code>for</code> عبر القائمة. تطفئ هذه كل قطعة، ثم تضيئها واحدة واحدة:</p>
+<p lang="id">Perulangan <code>for</code> menelusuri daftar. Ini mematikan semua segmen, lalu menyalakannya satu per satu:</p>
+<pre data-hl="">
 int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g
 
 void setup() {
@@ -191,24 +350,31 @@ void loop() {
   }
 }
 </pre>
-    <div id="turn-snake"></div>
-  </section>
-
-  <section class="part" id="digits">
-    <span class="part-num">Part 3</span>
-    <h2>Every digit</h2>
-    <p class="lead">Each digit is a pattern of 7 ones and zeros (1 = on). Put the 10 patterns in a <mark>2D list</mark>: one row per digit, one column per segment.</p>
-    <div class="lab seg-lab">
-      <svg class="big" viewBox="0 0 60 88" role="group" aria-label="Click the segments to switch them on or off" id="segSvg">
-        <rect width="60" height="88" rx="4" fill="#1B2A41"/>
-      </svg>
-      <div class="side">
-        <h3>Try it: click the bars</h3>
-        <div class="kv" id="segOut" aria-live="polite"></div>
-        <div class="row-btns" id="digBtns" role="group" aria-label="Show a digit"></div>
-      </div>
-    </div>
-<pre data-hl>
+<div id="turn-snake"></div>
+</section>
+<section class="part" id="digits">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Every digit</h2>
+<h2 lang="ar">كل رقم</h2>
+<h2 lang="id">Setiap angka</h2>
+<p class="lead" lang="en">Each digit is a pattern of 7 ones and zeros (1 = on). Put the 10 patterns in a <mark>2D list</mark>: one row per digit, one column per segment.</p>
+<p class="lead" lang="ar">كل رقم نمط من 7 واحدات وأصفار (1 = يعمل). ضع الأنماط العشرة في <mark>قائمة ثنائية الأبعاد</mark>: صف لكل رقم، وعمود لكل قطعة.</p>
+<p class="lead" lang="id">Setiap angka adalah pola 7 angka satu dan nol (1 = menyala). Taruh 10 pola dalam <mark>daftar 2D</mark>: satu baris per angka, satu kolom per segmen.</p>
+<div class="lab seg-lab">
+<svg aria-label="Click the segments to switch them on or off" class="big" data-label-ar="انقر القطع لتشغيلها أو إطفائها" data-label-id="Klik segmen untuk menyalakan atau mematikannya" id="segSvg" role="group" viewbox="0 0 60 88">
+<rect fill="#1B2A41" height="88" rx="4" width="60"></rect>
+</svg>
+<div class="side">
+<h3 lang="en">Try it: click the bars</h3>
+<h3 lang="ar">جرّب: انقر الأشرطة</h3>
+<h3 lang="id">Coba: klik batangnya</h3>
+<div aria-live="polite" class="kv" id="segOut"></div>
+<div aria-label="Show a digit" class="row-btns" data-label-ar="اعرض رقماً" data-label-id="Tampilkan sebuah angka" id="digBtns" role="group"></div>
+</div>
+</div>
+<pre data-hl="">
 int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g
 int digits[10][7] = {
   {1, 1, 1, 1, 1, 1, 0},   // 0
@@ -242,20 +408,31 @@ void loop() {
   }
 }
 </pre>
-    <p><code>digits[n][i]</code> means: row <b>n</b> (which digit), column <b>i</b> (which segment). 1 works like HIGH, 0 like LOW.</p>
-    <div id="turn-count"></div>
-  </section>
-
-  <section class="part" id="counter">
-    <span class="part-num">Part 4</span>
-    <h2>A press counter</h2>
-    <p class="lead">Add the push button on <mark>pin 9</mark> (other leg to GND, <code>INPUT_PULLUP</code>, Lesson 2.4). Each press adds 1 on the display.</p>
-    <figure class="wide">
-      <svg id="wiring52b" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the display as in Part 1, plus a push button in 20e and 22e; D9 to 20a; 22a to the top minus rail"></svg>
-      <figcaption>Wiring with the button: D9 → 20a, 22a → − rail. The rest is the same as Part 1. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <p>Count a press only once: remember the last reading and react when it changes from HIGH to LOW.</p>
-<pre data-hl>
+<p lang="en"><code>digits[n][i]</code> means: row <b>n</b> (which digit), column <b>i</b> (which segment). 1 works like HIGH, 0 like LOW.</p>
+<p lang="ar"><code>digits[n][i]</code> تعني: الصف <b>n</b> (أي رقم)، العمود <b>i</b> (أي قطعة). الرقم 1 مثل HIGH، والصفر مثل LOW.</p>
+<p lang="id"><code>digits[n][i]</code> berarti: baris <b>n</b> (angka yang mana), kolom <b>i</b> (segmen yang mana). 1 seperti HIGH, 0 seperti LOW.</p>
+<div id="turn-count"></div>
+</section>
+<section class="part" id="counter">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">A press counter</h2>
+<h2 lang="ar">عدّاد الضغطات</h2>
+<h2 lang="id">Penghitung tekanan</h2>
+<p class="lead" lang="en">Add the push button on <mark>pin 9</mark> (other leg to GND, <code>INPUT_PULLUP</code>, Lesson 2.4). Each press adds 1 on the display.</p>
+<p class="lead" lang="ar">أضف زر الضغط على <mark>الدبوس 9</mark> (الرجل الأخرى إلى GND، و<code>INPUT_PULLUP</code>، الدرس 2.4). كل ضغطة تضيف 1 على الشاشة.</p>
+<p class="lead" lang="id">Tambahkan tombol tekan di <mark>pin 9</mark> (kaki lain ke GND, <code>INPUT_PULLUP</code>, Pelajaran 2.4). Tiap tekanan menambah 1 di layar.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the display as in Part 1, plus a push button in 20e and 22e; D9 to 20a; 22a to the top minus rail" data-label-ar="التوصيل: الشاشة كما في الجزء 1، مع زر ضغط في 20e و22e؛ D9 إلى 20a؛ 22a إلى سكة − العليا" data-label-id="Pengkabelan: layar seperti di Bagian 1, ditambah tombol tekan di 20e dan 22e; D9 ke 20a; 22a ke rel minus atas" id="wiring52b" role="img" viewbox="0 0 800 420" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring with the button: D9 → 20a, 22a → − rail. The rest is the same as Part 1. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">التوصيل مع الزر: D9 ← 20a، و22a ← سكة −. الباقي كما في الجزء 1. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Pengkabelan dengan tombol: D9 → 20a, 22a → rel −. Sisanya sama dengan Bagian 1. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<p lang="en">Count a press only once: remember the last reading and react when it changes from HIGH to LOW.</p>
+<p lang="ar">عُدّ الضغطة مرة واحدة فقط: تذكّر القراءة الأخيرة وتفاعل عندما تتغير من HIGH إلى LOW.</p>
+<p lang="id">Hitung tekanan hanya sekali: ingat bacaan terakhir dan bereaksi saat berubah dari HIGH ke LOW.</p>
+<pre data-hl="">
 int last = HIGH;
 
 void loop() {
@@ -267,56 +444,132 @@ void loop() {
   delay(10);
 }
 </pre>
-    <div id="turn-press"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: electronic dice</h2>
-    <p class="lead">Press the button and the display <mark>rolls</mark>: random digits flash fast, then it stops on a number from 1 to 6. Same wiring as Part 4.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-2"></span></p>
-    <ul class="checklist" data-key="arduino-5-2">
-      <li><label><input type="checkbox"><span><span class="q">Nothing lights up.</span><span class="fix">Check the resistor from COM to the − rail and the GND wire. Is your display common cathode? A common anode display needs COM on 5V and LOW to light.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The digits look wrong (like a 2 that looks like a 5).</span><span class="fix">Two segment wires are swapped. Light the segments one by one (Part 2) and check that they go a, b, c, d, e, f, g.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">One bar never lights.</span><span class="fix">Its wire is in the wrong row, or the pin is not set to OUTPUT. Check that the for loop runs to <code>i &lt; 7</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The display shows random bars or is very dim.</span><span class="fix">You are reading outside the list, for example <code>digits[10]</code>. Rows go from 0 to 9.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">One press counts 5 or more.</span><span class="fix">Only count when the button changes from HIGH to LOW, and add a short <code>delay(10)</code> (Lesson 2.5).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The dice always gives the same numbers after a reset.</span><span class="fix">Add <code>randomSeed(analogRead(A5));</code> in setup(). A free pin gives a different start each time.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Which segments make the digit 7?</summary><div class="answer">a, b and c.</div></details>
-    <details><summary>2. <code>int x[4] = {5, 9, 2, 8};</code> What is <code>x[2]</code>?</summary><div class="answer">2. The places are 0, 1, 2, 3, so x[2] is the third value.</div></details>
-    <details><summary>3. Why do we use a list for the pins?</summary><div class="answer">So a for loop can go through all 7 pins with a few lines, in the order a to g.</div></details>
-    <details><summary>4. In <code>digits[3][6]</code>, what do 3 and 6 mean?</summary><div class="answer">Row 3 (the digit 3), column 6 (segment g).</div></details>
-    <details><summary>5. What does "common cathode" mean?</summary><div class="answer">All the minus legs are joined in COM. COM goes to GND and HIGH lights a segment.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>int segPins[7] = {7, 8, 4, 3, 2, 6, 5};</code></td><td>A list of 7 values</td></tr>
-        <tr><td><code>segPins[0]</code></td><td>The first value (index 0)</td></tr>
-        <tr><td><code>int digits[10][7] = { {…}, … };</code></td><td>2D list: 10 rows, 7 columns</td></tr>
-        <tr><td><code>digits[n][i]</code></td><td>Row n, column i</td></tr>
-        <tr><td><code>for (int i = 0; i &lt; 7; i++)</code></td><td>Go through every place of the list</td></tr>
-        <tr><td><code>random(1, 7)</code></td><td>A random number from 1 to 6</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="5-1-lcd-screen.html"><small>&larr; Previous lesson</small>5.1 LCD screen</a>
-    <a class="next" href="5-3-joystick.html"><small>Next lesson &rarr;</small>5.3 Joystick</a>
-  </nav>
-  <footer>Arduino · Part 5 · Lesson 5.2</footer>
+<div id="turn-press"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: electronic dice</h2>
+<h2 lang="ar">مشروع الاختبار: نرد إلكتروني</h2>
+<h2 lang="id">Proyek uji: dadu elektronik</h2>
+<p class="lead" lang="en">Press the button and the display <mark>rolls</mark>: random digits flash fast, then it stops on a number from 1 to 6. Same wiring as Part 4.</p>
+<p class="lead" lang="ar">اضغط الزر فتُ<mark>دحرج</mark> الشاشة: أرقام عشوائية تومض بسرعة، ثم تتوقف عند رقم من 1 إلى 6. التوصيل نفسه كما في الجزء 4.</p>
+<p class="lead" lang="id">Tekan tombol dan layar <mark>mengocok</mark>: angka acak berkedip cepat, lalu berhenti di angka dari 1 sampai 6. Pengkabelan sama dengan Bagian 4.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-2"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-5-2"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-5-2"></span></p>
+<ul class="checklist" data-key="arduino-5-2">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Nothing lights up.</span>
+<span class="q" lang="ar">لا شيء يضيء.</span>
+<span class="q" lang="id">Tidak ada yang menyala.</span><span class="fix" lang="en">Check the resistor from COM to the − rail and the GND wire. Is your display common cathode? A common anode display needs COM on 5V and LOW to light.</span>
+<span class="fix" lang="ar">تحقق من المقاومة من COM إلى سكة − ومن سلك GND. هل شاشتك كاثود مشترك؟ الشاشة ذات الأنود المشترك تحتاج COM على 5V و LOW للإضاءة.</span>
+<span class="fix" lang="id">Periksa resistor dari COM ke rel − dan kabel GND. Apakah layarmu katoda bersama? Layar anoda bersama butuh COM di 5V dan LOW untuk menyala.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The digits look wrong (like a 2 that looks like a 5).</span>
+<span class="q" lang="ar">الأرقام تبدو خاطئة (مثل 2 تبدو كـ 5).</span>
+<span class="q" lang="id">Angkanya tampak salah (seperti 2 yang tampak seperti 5).</span><span class="fix" lang="en">Two segment wires are swapped. Light the segments one by one (Part 2) and check that they go a, b, c, d, e, f, g.</span>
+<span class="fix" lang="ar">سلكا قطعتين متبادلان. أضئ القطع واحدة واحدة (الجزء 2) وتحقق أنها تسير a و b و c و d و e و f و g.</span>
+<span class="fix" lang="id">Dua kabel segmen tertukar. Nyalakan segmen satu per satu (Bagian 2) dan periksa bahwa urutannya a, b, c, d, e, f, g.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">One bar never lights.</span>
+<span class="q" lang="ar">شريط واحد لا يضيء أبداً.</span>
+<span class="q" lang="id">Satu batang tidak pernah menyala.</span><span class="fix" lang="en">Its wire is in the wrong row, or the pin is not set to OUTPUT. Check that the for loop runs to <code>i &lt; 7</code>.</span>
+<span class="fix" lang="ar">سلكه في الصف الخطأ، أو الدبوس غير مضبوط على OUTPUT. تحقق أن حلقة for تعمل حتى <code>i &lt; 7</code>.</span>
+<span class="fix" lang="id">Kabelnya di baris yang salah, atau pin tidak diatur ke OUTPUT. Periksa bahwa perulangan for berjalan sampai <code>i &lt; 7</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The display shows random bars or is very dim.</span>
+<span class="q" lang="ar">تعرض الشاشة أشرطة عشوائية أو خافتة جداً.</span>
+<span class="q" lang="id">Layar menampilkan batang acak atau sangat redup.</span><span class="fix" lang="en">You are reading outside the list, for example <code>digits[10]</code>. Rows go from 0 to 9.</span>
+<span class="fix" lang="ar">تقرأ خارج القائمة، مثل <code>digits[10]</code>. الصفوف من 0 إلى 9.</span>
+<span class="fix" lang="id">Kamu membaca di luar daftar, misalnya <code>digits[10]</code>. Baris dari 0 sampai 9.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">One press counts 5 or more.</span>
+<span class="q" lang="ar">ضغطة واحدة تُعدّ 5 مرات أو أكثر.</span>
+<span class="q" lang="id">Satu tekanan terhitung 5 kali atau lebih.</span><span class="fix" lang="en">Only count when the button changes from HIGH to LOW, and add a short <code>delay(10)</code> (Lesson 2.5).</span>
+<span class="fix" lang="ar">عُدّ فقط عندما يتغير الزر من HIGH إلى LOW، وأضف <code>delay(10)</code> قصيراً (الدرس 2.5).</span>
+<span class="fix" lang="id">Hitung hanya saat tombol berubah dari HIGH ke LOW, dan tambahkan <code>delay(10)</code> singkat (Pelajaran 2.5).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The dice always gives the same numbers after a reset.</span>
+<span class="q" lang="ar">يعطي النرد الأرقام نفسها دائماً بعد إعادة التشغيل.</span>
+<span class="q" lang="id">Dadu selalu memberi angka yang sama setelah reset.</span><span class="fix" lang="en">Add <code>randomSeed(analogRead(A5));</code> in setup(). A free pin gives a different start each time.</span>
+<span class="fix" lang="ar">أضف <code>randomSeed(analogRead(A5));</code> في setup(). يعطي دبوس حرّ بداية مختلفة كل مرة.</span>
+<span class="fix" lang="id">Tambahkan <code>randomSeed(analogRead(A5));</code> di setup(). Pin yang tidak tersambung memberi awal berbeda tiap kali.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Which segments make the digit 7?</summary>
+<summary lang="ar">1. أي قطع تصنع الرقم 7؟</summary>
+<summary lang="id">1. Segmen mana yang membentuk angka 7?</summary><div class="answer" lang="en">a, b and c.</div>
+<div class="answer" lang="ar">a و b و c.</div>
+<div class="answer" lang="id">a, b, dan c.</div></details>
+<details><summary lang="en">2. <code>int x[4] = {5, 9, 2, 8};</code> What is <code>x[2]</code>?</summary>
+<summary lang="ar">2. <code>int x[4] = {5, 9, 2, 8};</code> كم قيمة <code>x[2]</code>؟</summary>
+<summary lang="id">2. <code>int x[4] = {5, 9, 2, 8};</code> Berapa <code>x[2]</code>?</summary><div class="answer" lang="en">2. The places are 0, 1, 2, 3, so x[2] is the third value.</div>
+<div class="answer" lang="ar">2. الأماكن 0 و1 و2 و3، فـ x[2] هي القيمة الثالثة.</div>
+<div class="answer" lang="id">2. Tempatnya 0, 1, 2, 3, jadi x[2] adalah nilai ketiga.</div></details>
+<details><summary lang="en">3. Why do we use a list for the pins?</summary>
+<summary lang="ar">3. لماذا نستخدم قائمة للدبابيس؟</summary>
+<summary lang="id">3. Mengapa kita memakai daftar untuk pin?</summary><div class="answer" lang="en">So a for loop can go through all 7 pins with a few lines, in the order a to g.</div>
+<div class="answer" lang="ar">لتمر حلقة for على الدبابيس السبعة كلها بأسطر قليلة، بالترتيب من a إلى g.</div>
+<div class="answer" lang="id">Agar perulangan for bisa menelusuri ketujuh pin dengan beberapa baris, berurutan dari a sampai g.</div></details>
+<details><summary lang="en">4. In <code>digits[3][6]</code>, what do 3 and 6 mean?</summary>
+<summary lang="ar">4. في <code>digits[3][6]</code> ماذا يعني 3 و6؟</summary>
+<summary lang="id">4. Di <code>digits[3][6]</code>, apa arti 3 dan 6?</summary><div class="answer" lang="en">Row 3 (the digit 3), column 6 (segment g).</div>
+<div class="answer" lang="ar">الصف 3 (الرقم 3)، العمود 6 (القطعة g).</div>
+<div class="answer" lang="id">Baris 3 (angka 3), kolom 6 (segmen g).</div></details>
+<details><summary lang="en">5. What does "common cathode" mean?</summary>
+<summary lang="ar">5. ماذا يعني "الكاثود المشترك"؟</summary>
+<summary lang="id">5. Apa arti "katoda bersama"?</summary><div class="answer" lang="en">All the minus legs are joined in COM. COM goes to GND and HIGH lights a segment.</div>
+<div class="answer" lang="ar">كل أرجل السالب موصولة في COM. يذهب COM إلى GND ويضيء HIGH القطعة.</div>
+<div class="answer" lang="id">Semua kaki minus disatukan di COM. COM menuju GND dan HIGH menyalakan segmen.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>int segPins[7] = {7, 8, 4, 3, 2, 6, 5};</code></td><td lang="en">A list of 7 values</td>
+<td lang="ar">قائمة من 7 قيم</td>
+<td lang="id">Daftar 7 nilai</td></tr>
+<tr><td><code>segPins[0]</code></td><td lang="en">The first value (index 0)</td>
+<td lang="ar">القيمة الأولى (الفهرس 0)</td>
+<td lang="id">Nilai pertama (indeks 0)</td></tr>
+<tr><td><code>int digits[10][7] = { {…}, … };</code></td><td lang="en">2D list: 10 rows, 7 columns</td>
+<td lang="ar">قائمة ثنائية الأبعاد: 10 صفوف، 7 أعمدة</td>
+<td lang="id">Daftar 2D: 10 baris, 7 kolom</td></tr>
+<tr><td><code>digits[n][i]</code></td><td lang="en">Row n, column i</td>
+<td lang="ar">الصف n، العمود i</td>
+<td lang="id">Baris n, kolom i</td></tr>
+<tr><td><code>for (int i = 0; i &lt; 7; i++)</code></td><td lang="en">Go through every place of the list</td>
+<td lang="ar">مرّ على كل مكان في القائمة</td>
+<td lang="id">Telusuri setiap tempat dalam daftar</td></tr>
+<tr><td><code>random(1, 7)</code></td><td lang="en">A random number from 1 to 6</td>
+<td lang="ar">رقم عشوائي من 1 إلى 6</td>
+<td lang="id">Angka acak dari 1 sampai 6</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="5-1-lcd-screen.html" lang="en"><small>← Previous lesson</small>5.1 LCD screen</a>
+<a href="5-1-lcd-screen.html" lang="ar"><small>→ الدرس السابق</small>5.1 شاشة LCD</a>
+<a href="5-1-lcd-screen.html" lang="id"><small>← Pelajaran sebelumnya</small>5.1 Layar LCD</a>
+<a class="next" href="5-3-joystick.html" lang="en"><small>Next lesson →</small>5.3 Joystick</a>
+<a class="next" href="5-3-joystick.html" lang="ar"><small>الدرس التالي ←</small>5.3 عصا التحكم</a>
+<a class="next" href="5-3-joystick.html" lang="id"><small>Pelajaran berikutnya →</small>5.3 Joystick</a>
+</nav>
+<footer lang="en">Arduino · Part 5 · Lesson 5.2</footer>
+<footer lang="ar">Arduino · الجزء 5 · الدرس 5.2</footer>
+<footer lang="id">Arduino · Bagian 5 · Pelajaran 5.2</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -332,7 +585,7 @@ void loop() {
     parts: [ { type: "seg7", col: 14, on: "abcdg" }, P[1], { type: "button", a: "20e", b: "22e", label: "S1" } ],
     wires: W.concat([ { from: "D9", to: "20a", color: "#00878F", lane: 7 }, { from: "22a", to: "T-22", color: "#1B2A41" }, { from: "GND", to: "T-26", color: "#1B2A41", lane: 8 } ]) });
   Circuit.pinmap(document.getElementById("pins52"), { y: 130, pins: [
-    { pin: "GND", text: "− rail (COM)", color: "#1B2A41" }, { pin: "D8", text: "b", color: "#8C6D3A" }, { pin: "D7", text: "a", color: "#C2185B" },
+    { pin: "GND", text: I18N.t({"en":"− rail (COM)","ar":"سكة − (COM)","id":"rel − (COM)"}), color: "#1B2A41" }, { pin: "D8", text: "b", color: "#8C6D3A" }, { pin: "D7", text: "a", color: "#C2185B" },
     { pin: "D6", text: "f", color: "#D9621E" }, { pin: "D5", text: "g", color: "#D4A400" }, { pin: "D4", text: "c", color: "#1E8C5A" },
     { pin: "D3", text: "d", color: "#2563C9" }, { pin: "D2", text: "e", color: "#7A4BC2" } ] });
 
@@ -341,7 +594,7 @@ void loop() {
   PINS.forEach(function (p, i) { var s = document.createElement("span"); s.innerHTML = "<small>[" + i + "]</small><b>" + p + "</b><small>" + NAMES[i] + "</small>"; lb.appendChild(s); });
   function lbShow() {
     [].forEach.call(lb.children, function (s, i) { s.classList.toggle("hi", i === idx); });
-    lbOut.innerHTML = idx < 0 ? "Press \"Next index\"." : "i = <b>" + idx + "</b> → segPins[" + idx + "] = <b>" + PINS[idx] + "</b> → digitalWrite(" + PINS[idx] + ", HIGH) lights segment <b>" + NAMES[idx] + "</b>" + (idx === 6 ? "<br>i = 7 would be outside the list, so the loop stops at i &lt; 7." : "");
+    lbOut.innerHTML = idx < 0 ? I18N.t({"en":"Press \"Next index\".","ar":"اضغط \"Next index\".","id":"Tekan \"Next index\"."}) : I18N.f({en:"i = <b>{i}</b> → segPins[{i}] = <b>{p}</b> → digitalWrite({p}, HIGH) lights segment <b>{n}</b>",ar:"i = <b>{i}</b> ← segPins[{i}] = <b>{p}</b> ← digitalWrite({p}, HIGH) تضيء القطعة <b>{n}</b>",id:"i = <b>{i}</b> → segPins[{i}] = <b>{p}</b> → digitalWrite({p}, HIGH) menyalakan segmen <b>{n}</b>"},{i:idx,p:PINS[idx],n:NAMES[idx]}) + (idx === 6 ? I18N.t({"en":"<br>i = 7 would be outside the list, so the loop stops at i &lt; 7.","ar":"<br>i = 7 ستكون خارج القائمة، فتتوقف الحلقة عند i &lt; 7.","id":"<br>i = 7 akan berada di luar daftar, jadi perulangan berhenti di i &lt; 7."}) : "");
   }
   document.getElementById("lbNext").addEventListener("click", function () { idx = (idx + 1) % 7; lbShow(); });
   document.getElementById("lbReset").addEventListener("click", function () { idx = -1; lbShow(); });
@@ -352,7 +605,7 @@ void loop() {
   var svg = document.getElementById("segSvg"), out = document.getElementById("segOut"), state = "1111001", els = {};
   NAMES.split("").forEach(function (k, i) {
     var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", SEGP[k]); p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", "Segment " + k);
+    p.setAttribute("d", SEGP[k]); p.setAttribute("tabindex", "0"); p.setAttribute("role", "button"); p.setAttribute("aria-label", I18N.f({en:"Segment {k}",ar:"القطعة {k}",id:"Segmen {k}"},{k:k}));
     function tog() { state = state.slice(0, i) + (state[i] === "1" ? "0" : "1") + state.slice(i + 1); draw(); }
     p.addEventListener("click", tog);
     p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
@@ -361,10 +614,10 @@ void loop() {
   function draw() {
     NAMES.split("").forEach(function (k, i) { els[k].classList.toggle("on", state[i] === "1"); els[k].setAttribute("aria-pressed", state[i] === "1"); });
     var d = DIG.indexOf(state);
-    out.innerHTML = "a b c d e f g<br>{" + state.split("").join(", ") + "}<br>" + (d >= 0 ? "This is the digit <b>" + d + "</b>: row " + d + " of the list." : "Not a digit. Can you make a letter?");
+    out.innerHTML = "a b c d e f g<br>{" + state.split("").join(", ") + "}<br>" + (d >= 0 ? I18N.f({en:"This is the digit <b>{d}</b>: row {d} of the list.",ar:"هذا هو الرقم <b>{d}</b>: الصف {d} من القائمة.",id:"Ini adalah angka <b>{d}</b>: baris {d} dari daftar."},{d:d}) : I18N.t({"en":"Not a digit. Can you make a letter?","ar":"ليس رقماً. هل تستطيع صنع حرف؟","id":"Bukan angka. Bisakah kamu membuat huruf?"}));
   }
   var db = document.getElementById("digBtns");
-  DIG.forEach(function (s, d) { var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = d; b.setAttribute("aria-label", "Show " + d); b.addEventListener("click", function () { state = s; draw(); }); db.appendChild(b); });
+  DIG.forEach(function (s, d) { var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = d; b.setAttribute("aria-label", I18N.f({en:"Show {d}",ar:"اعرض {d}",id:"Tampilkan {d}"},{d:d})); b.addEventListener("click", function () { state = s; draw(); }); db.appendChild(b); });
   draw();
 })();
 </script>
@@ -379,7 +632,7 @@ void loop() {
   var DIG = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
   function segs(r, t) { if (t === undefined) t = r.time; return "abcdefg".split("").filter(function (k) { return r.levelAt(SEGPINS[k], t) > 0; }).join(""); }
   function digitAt(r, t) { return DIG.indexOf(segs(r, t)); }
-  function look(r, t) { var s = segs(r, t), d = DIG.indexOf(s); return s ? "segments " + s + (d >= 0 ? " (the digit " + d + ")" : "") : "nothing"; }
+  function look(r, t) { var s = segs(r, t), d = DIG.indexOf(s); return s ? I18N.f({en:"segments {s}{x}",ar:"القطع {s}{x}",id:"segmen {s}{x}"},{s:s,x:(d >= 0 ? I18N.f({en:" (the digit {d})",ar:" (الرقم {d})",id:" (angka {d})"},{d:d}) : "")}) : I18N.t({en:"nothing",ar:"لا شيء",id:"tidak ada"}); }
   function presses(list) { return list.map(function (p) { return { pin: 9, at: p[0], dur: p[1] }; }); }
   var LIST = "int segPins[7] = {7, 8, 4, 3, 2, 6, 5};   // a b c d e f g\n";
   var TABLE = "int digits[10][7] = {\n  {1, 1, 1, 1, 1, 1, 0},   // 0\n  {0, 1, 1, 0, 0, 0, 0},   // 1\n  {1, 1, 0, 1, 1, 0, 1},   // 2\n  {1, 1, 1, 1, 0, 0, 1},   // 3\n  {0, 1, 1, 0, 0, 1, 1},   // 4\n" +
@@ -390,95 +643,92 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-letter"), {
     id: "arduino-5-2-turn-letter", kind: "turn",
-    title: "Show the letter H",
-    html: "<p>Light the segments that make a capital <b>H</b>. Look at the picture of the segments: which 5 bars do you need?</p>",
+    title: I18N.t({"en":"Show the letter H","ar":"اعرض الحرف H","id":"Tampilkan huruf H"}),
+    html: I18N.t({"en":"<p>Light the segments that make a capital <b>H</b>. Look at the picture of the segments: which 5 bars do you need?</p>","ar":"<p>أضئ القطع التي تصنع الحرف الكبير <b>H</b>. انظر إلى صورة القطع: أي 5 أشرطة تحتاج؟</p>","id":"<p>Nyalakan segmen yang membentuk huruf kapital <b>H</b>. Lihat gambar segmen: 5 batang mana yang kamu butuhkan?</p>"}),
     parts: [SEG],
-    example: " |   |\n |___|\n |   |\n |   |", exampleTitle: "Your display should show an H:",
-    exampleNote: "H uses the two sides on the left (f, e), the two sides on the right (b, c) and the middle bar (g).",
+    example: " |   |\n |___|\n |   |\n |   |", exampleTitle: I18N.t({"en":"Your display should show an H:","ar":"يجب أن تعرض شاشتك H:","id":"Layarmu harus menampilkan H:"}),
+    exampleNote: I18N.t({"en":"H uses the two sides on the left (f, e), the two sides on the right (b, c) and the middle bar (g).","ar":"يستخدم H الضلعين على اليسار (f و e) والضلعين على اليمين (b و c) والشريط الأوسط (g).","id":"H memakai dua sisi kiri (f, e), dua sisi kanan (b, c), dan batang tengah (g)."}),
     starter: "void setup() {\n  for (int pin = 2; pin <= 8; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["H = segments b, c, e, f, g.", "b = pin 8, c = pin 4, e = pin 2, f = pin 6, g = pin 5. digitalWrite(8, HIGH); and so on."],
+    hints: [I18N.t({"en":"H = segments b, c, e, f, g.","ar":"H = القطع b و c و e و f و g.","id":"H = segmen b, c, e, f, g."}), I18N.t({"en":"b = pin 8, c = pin 4, e = pin 2, f = pin 6, g = pin 5. digitalWrite(8, HIGH); and so on.","ar":"b = الدبوس 8، c = الدبوس 4، e = الدبوس 2، f = الدبوس 6، g = الدبوس 5. digitalWrite(8, HIGH); وهكذا.","id":"b = pin 8, c = pin 4, e = pin 2, f = pin 6, g = pin 5. digitalWrite(8, HIGH); dan seterusnya."})],
     checks: [
-      { label: "Right side on (b and c)", test: function (r) { var s = segs(r); return /b/.test(s) && /c/.test(s) || "The display shows " + look(r) + ". b is pin 8, c is pin 4."; } },
-      { label: "Left side on (e and f)", test: function (r) { var s = segs(r); return /e/.test(s) && /f/.test(s) || "The display shows " + look(r) + ". e is pin 2, f is pin 6."; } },
-      { label: "Middle bar on (g), top and bottom off", test: function (r) { return segs(r) === "bcefg" || "The display shows " + look(r) + ". H needs exactly b, c, e, f and g."; } }
+      { label: I18N.t({"en":"Right side on (b and c)","ar":"الجانب الأيمن يعمل (b و c)","id":"Sisi kanan menyala (b dan c)"}), test: function (r) { var s = segs(r); return /b/.test(s) && /c/.test(s) || I18N.f({en:"The display shows {s}. b is pin 8, c is pin 4.",ar:"تعرض الشاشة {s}. b هو الدبوس 8 و c هو الدبوس 4.",id:"Layar menampilkan {s}. b adalah pin 8, c adalah pin 4."},{s:look(r)}); } },
+      { label: I18N.t({"en":"Left side on (e and f)","ar":"الجانب الأيسر يعمل (e و f)","id":"Sisi kiri menyala (e dan f)"}), test: function (r) { var s = segs(r); return /e/.test(s) && /f/.test(s) || I18N.f({en:"The display shows {s}. e is pin 2, f is pin 6.",ar:"تعرض الشاشة {s}. e هو الدبوس 2 و f هو الدبوس 6.",id:"Layar menampilkan {s}. e adalah pin 2, f adalah pin 6."},{s:look(r)}); } },
+      { label: I18N.t({"en":"Middle bar on (g), top and bottom off","ar":"الشريط الأوسط يعمل (g)، والأعلى والأسفل مطفآن","id":"Batang tengah menyala (g), atas dan bawah mati"}), test: function (r) { return segs(r) === "bcefg" || I18N.f({en:"The display shows {s}. H needs exactly b, c, e, f and g.",ar:"تعرض الشاشة {s}. يحتاج H بالضبط إلى b و c و e و f و g.",id:"Layar menampilkan {s}. H butuh tepat b, c, e, f, dan g."},{s:look(r)}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-snake"), {
     id: "arduino-5-2-turn-snake", kind: "turn",
-    title: "Running circle",
-    html: "<p>Make a light run around the edge: <b>a, b, c, d, e, f</b>, then again from a. Only <b>one</b> segment is on at a time, each for <b>200 ms</b>. The middle bar g stays off. Use the list.</p>",
+    title: I18N.t({"en":"Running circle","ar":"دائرة تجري","id":"Lingkaran berlari"}),
+    html: I18N.t({"en":"<p>Make a light run around the edge: <b>a, b, c, d, e, f</b>, then again from a. Only <b>one</b> segment is on at a time, each for <b>200 ms</b>. The middle bar g stays off. Use the list.</p>","ar":"<p>اجعل ضوءاً يجري حول الحافة: <b>a و b و c و d و e و f</b>، ثم من a من جديد. قطعة <b>واحدة</b> فقط تعمل في كل مرة، مدة <b>200 ms</b> لكل منها. يبقى الشريط الأوسط g مطفأً. استخدم القائمة.</p>","id":"<p>Buat cahaya berlari mengelilingi tepi: <b>a, b, c, d, e, f</b>, lalu lagi dari a. Hanya <b>satu</b> segmen menyala setiap saat, masing-masing <b>200 ms</b>. Batang tengah g tetap mati. Pakai daftarnya.</p>"}),
     parts: [SEG],
-    example: "a → b → c → d → e → f → a → b → ...", exampleTitle: "The light runs around like this (200 ms each):",
-    exampleNote: "Segment f is index 5 in the list. Which number must the loop stop before, so g (index 6) is skipped?",
+    example: "a → b → c → d → e → f → a → b → ...", exampleTitle: I18N.t({"en":"The light runs around like this (200 ms each):","ar":"يجري الضوء هكذا (200 ms لكل قطعة):","id":"Cahaya berlari seperti ini (200 ms masing-masing):"}),
+    exampleNote: I18N.t({"en":"Segment f is index 5 in the list. Which number must the loop stop before, so g (index 6) is skipped?","ar":"القطعة f فهرسها 5 في القائمة. قبل أي رقم يجب أن تتوقف الحلقة لتُتخطى g (الفهرس 6)؟","id":"Segmen f berindeks 5 dalam daftar. Perulangan harus berhenti sebelum angka berapa agar g (indeks 6) terlewati?"}),
     starter: LIST + "\nvoid setup() {\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
     run: { loops: 1, untilMs: 1500 },
     hints: ["for (int i = 0; i < 6; i++) { ... }", "Inside: digitalWrite(segPins[i], HIGH); delay(200); digitalWrite(segPins[i], LOW);"],
     checks: [
-      { label: "Uses the list of pins", test: usesList },
-      { label: "Starts with a, then b, then c", test: function (r) { return segs(r, 100) === "a" && segs(r, 300) === "b" && segs(r, 500) === "c" || "At 100 / 300 / 500 ms the display shows " + look(r, 100) + " / " + look(r, 300) + " / " + look(r, 500) + "."; } },
-      { label: "Then d, e, f (one at a time)", test: function (r) { return segs(r, 700) === "d" && segs(r, 900) === "e" && segs(r, 1100) === "f" || "At 700 / 900 / 1100 ms the display shows " + look(r, 700) + " / " + look(r, 900) + " / " + look(r, 1100) + "."; } },
-      { label: "Skips g and starts again at a", test: function (r) { return segs(r, 1300) === "a" || "At 1300 ms the display shows " + look(r, 1300) + ". After f it must go back to a."; } }
+      { label: I18N.t({"en":"Uses the list of pins","ar":"يستخدم قائمة الدبابيس","id":"Memakai daftar pin"}), test: usesList },
+      { label: I18N.t({"en":"Starts with a, then b, then c","ar":"يبدأ بـ a ثم b ثم c","id":"Mulai dengan a, lalu b, lalu c"}), test: function (r) { return segs(r, 100) === "a" && segs(r, 300) === "b" && segs(r, 500) === "c" || "At 100 / 300 / 500 ms the display shows " + look(r, 100) + " / " + look(r, 300) + " / " + look(r, 500) + "."; } },
+      { label: I18N.t({"en":"Then d, e, f (one at a time)","ar":"ثم d و e و f (واحدة في كل مرة)","id":"Lalu d, e, f (satu per satu)"}), test: function (r) { return segs(r, 700) === "d" && segs(r, 900) === "e" && segs(r, 1100) === "f" || "At 700 / 900 / 1100 ms the display shows " + look(r, 700) + " / " + look(r, 900) + " / " + look(r, 1100) + "."; } },
+      { label: I18N.t({"en":"Skips g and starts again at a","ar":"يتخطى g ويبدأ من a من جديد","id":"Melewati g dan mulai lagi dari a"}), test: function (r) { return segs(r, 1300) === "a" || "At 1300 ms the display shows " + look(r, 1300) + ". After f it must go back to a."; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-count"), {
     id: "arduino-5-2-turn-count", kind: "turn",
     title: "Countdown",
-    html: "<p>Count <b>down</b> from 9 to 0, one digit per second, with <code>showDigit()</code>. After 0, start again at 9.</p>",
+    html: I18N.t({"en":"<p>Count <b>down</b> from 9 to 0, one digit per second, with <code>showDigit()</code>. After 0, start again at 9.</p>","ar":"<p>عُدّ <b>تنازلياً</b> من 9 إلى 0، رقماً في الثانية، بـ <code>showDigit()</code>. بعد 0 ابدأ من 9 من جديد.</p>","id":"<p>Hitung <b>mundur</b> dari 9 ke 0, satu angka per detik, dengan <code>showDigit()</code>. Setelah 0, mulai lagi dari 9.</p>"}),
     parts: [SEG],
-    example: "9 → 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1 → 0 → 9 → ...", exampleTitle: "Your display shows (1 second each):",
+    example: "9 → 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1 → 0 → 9 → ...", exampleTitle: I18N.t({"en":"Your display shows (1 second each):","ar":"تعرض شاشتك (ثانية لكل رقم):","id":"Layarmu menampilkan (1 detik masing-masing):"}),
     starter: LIST + TABLE + SHOW + "void setup() {\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
     run: { loops: 1, untilMs: 11000 },
     hints: ["for (int n = 9; n >= 0; n--) { ... }", "Inside: showDigit(n); delay(1000);"],
     checks: [
-      { label: "Starts at 9, then 8", test: function (r) { return digitAt(r, 500) === 9 && digitAt(r, 1500) === 8 || "At 0.5 s and 1.5 s the display shows " + look(r, 500) + " and " + look(r, 1500) + "."; } },
-      { label: "Reaches 0 after 9 seconds", test: function (r) { return digitAt(r, 9500) === 0 || "At 9.5 s the display shows " + look(r, 9500) + "."; } },
-      { label: "Starts again at 9", test: function (r) { return digitAt(r, 10500) === 9 || "At 10.5 s the display shows " + look(r, 10500) + "."; } },
-      { label: "Uses <code>showDigit()</code>", test: function (r) { return (r.calls.showDigit || 0) >= 10 || /showDigit\s*\(\s*\w+\s*\)\s*;/.test(r.clean) || "Call showDigit(n); for each digit."; } }
+      { label: I18N.t({"en":"Starts at 9, then 8","ar":"يبدأ من 9 ثم 8","id":"Mulai dari 9, lalu 8"}), test: function (r) { return digitAt(r, 500) === 9 && digitAt(r, 1500) === 8 || "At 0.5 s and 1.5 s the display shows " + look(r, 500) + " and " + look(r, 1500) + "."; } },
+      { label: I18N.t({"en":"Reaches 0 after 9 seconds","ar":"يصل إلى 0 بعد 9 ثوان","id":"Mencapai 0 setelah 9 detik"}), test: function (r) { return digitAt(r, 9500) === 0 || "At 9.5 s the display shows " + look(r, 9500) + "."; } },
+      { label: I18N.t({"en":"Starts again at 9","ar":"يبدأ من 9 من جديد","id":"Mulai lagi dari 9"}), test: function (r) { return digitAt(r, 10500) === 9 || "At 10.5 s the display shows " + look(r, 10500) + "."; } },
+      { label: I18N.t({"en":"Uses <code>showDigit()</code>","ar":"يستخدم <code>showDigit()</code>","id":"Memakai <code>showDigit()</code>"}), test: function (r) { return (r.calls.showDigit || 0) >= 10 || /showDigit\s*\(\s*\w+\s*\)\s*;/.test(r.clean) || I18N.t({"en":"Call showDigit(n); for each digit.","ar":"استدعِ showDigit(n); لكل رقم.","id":"Panggil showDigit(n); untuk tiap angka."}); } }
     ]
   });
 
   var PR = presses([[500, 150], [900, 150], [1300, 150], [1700, 150], [2100, 150], [2500, 150], [2900, 150], [3300, 150], [3700, 150], [4100, 150], [4500, 150]]);
   TaskKit.mount(document.getElementById("turn-press"), {
     id: "arduino-5-2-turn-press", kind: "turn",
-    title: "Count the presses",
-    html: "<p>Start at <b>0</b> on the display. Each press of the button on pin 9 adds 1. After 9 comes 0 again. Also print <code>Count: 3</code> and so on to the Serial Monitor. Press ▶ Run and click the button.</p>",
+    title: I18N.t({"en":"Count the presses","ar":"عدّ الضغطات","id":"Hitung tekanan"}),
+    html: I18N.t({"en":"<p>Start at <b>0</b> on the display. Each press of the button on pin 9 adds 1. After 9 comes 0 again. Also print <code>Count: 3</code> and so on to the Serial Monitor. Press ▶ Run and click the button.</p>","ar":"<p>ابدأ من <b>0</b> على الشاشة. كل ضغطة على الزر في الدبوس 9 تضيف 1. بعد 9 يأتي 0 من جديد. واطبع أيضاً <code>Count: 3</code> وهكذا في Serial Monitor. اضغط ▶ Run وانقر الزر.</p>","id":"<p>Mulai dari <b>0</b> di layar. Setiap tekanan tombol di pin 9 menambah 1. Setelah 9 datang 0 lagi. Cetak juga <code>Count: 3</code> dan seterusnya ke Serial Monitor. Tekan ▶ Run dan klik tombolnya.</p>"}),
     parts: [SEG, BTN],
-    example: "Count: 1\nCount: 2\nCount: 3\n...\nCount: 9\nCount: 0\nCount: 1", exampleTitle: "The checker presses 11 times. Your Serial Monitor shows:",
-    exampleNote: "The display shows the same number as the last line.",
+    example: "Count: 1\nCount: 2\nCount: 3\n...\nCount: 9\nCount: 0\nCount: 1", exampleTitle: I18N.t({"en":"The checker presses 11 times. Your Serial Monitor shows:","ar":"يضغط المدقق 11 مرة. يعرض Serial Monitor:","id":"Pemeriksa menekan 11 kali. Serial Monitor menampilkan:"}),
+    exampleNote: I18N.t({"en":"The display shows the same number as the last line.","ar":"تعرض الشاشة الرقم نفسه الذي في آخر سطر.","id":"Layar menampilkan angka yang sama dengan baris terakhir."}),
     starter: LIST + TABLE + SHOW + "int count = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(9, INPUT_PULLUP);\n" + SETUP + "  showDigit(count);\n}\n\nvoid loop() {\n  int now = digitalRead(9);\n\n  last = now;\n  delay(10);\n}\n",
     run: { loops: 5, presses: PR, untilMs: 5000 },
     hints: ["if (last == HIGH && now == LOW) { count = count + 1; ... }", "if (count > 9) { count = 0; }", "Then showDigit(count); Serial.print(\"Count: \"); Serial.println(count);"],
     checks: [
-      { label: "Shows 0 at the start", test: function (r) { return digitAt(r, 300) === 0 || "Before the first press the display shows " + look(r, 300) + "."; } },
-      { label: "3 presses: shows 3", test: function (r) { return digitAt(r, 1600) === 3 || "After 3 presses the display shows " + look(r, 1600) + ". Count only when the button changes from HIGH to LOW."; } },
-      { label: "After 9 comes 0", test: function (r) { return digitAt(r, 4400) === 0 && digitAt(r, 4900) === 1 || "After 10 presses the display shows " + look(r, 4400) + " (should be 0), after 11: " + look(r, 4900) + "."; } },
-      { label: "Prints <code>Count: 1</code> … once per press", test: function (r) { var c = r.lines.filter(function (l) { return /^Count: \d$/.test(l.trim()); }); return c.length === 11 && c[9].trim() === "Count: 0" || "Found " + c.length + " lines like \"Count: 1\" (should be 11, the 10th is Count: 0)."; } }
+      { label: I18N.t({"en":"Shows 0 at the start","ar":"يعرض 0 في البداية","id":"Menampilkan 0 di awal"}), test: function (r) { return digitAt(r, 300) === 0 || "Before the first press the display shows " + look(r, 300) + "."; } },
+      { label: I18N.t({"en":"3 presses: shows 3","ar":"3 ضغطات: يعرض 3","id":"3 tekanan: menampilkan 3"}), test: function (r) { return digitAt(r, 1600) === 3 || "After 3 presses the display shows " + look(r, 1600) + ". Count only when the button changes from HIGH to LOW."; } },
+      { label: I18N.t({"en":"After 9 comes 0","ar":"بعد 9 يأتي 0","id":"Setelah 9 datang 0"}), test: function (r) { return digitAt(r, 4400) === 0 && digitAt(r, 4900) === 1 || "After 10 presses the display shows " + look(r, 4400) + " (should be 0), after 11: " + look(r, 4900) + "."; } },
+      { label: I18N.t({"en":"Prints <code>Count: 1</code> … once per press","ar":"يطبع <code>Count: 1</code> … مرة لكل ضغطة","id":"Mencetak <code>Count: 1</code> … sekali per tekanan"}), test: function (r) { var c = r.lines.filter(function (l) { return /^Count: \d$/.test(l.trim()); }); return c.length === 11 && c[9].trim() === "Count: 0" || "Found " + c.length + " lines like \"Count: 1\" (should be 11, the 10th is Count: 0)."; } }
     ]
   });
 
   var DP = presses([[1000, 100], [4000, 100], [7000, 100]]);
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-5-2-test", kind: "project",
-    title: "Electronic dice",
-    html: "<ul><li>At the start, show only the middle bar (<b>g</b>): a dash <code>-</code>.</li>" +
-      "<li>When the button on pin 9 is pressed: <b>roll</b>, showing at least 8 random digits fast (about 80 ms each).</li>" +
-      "<li>Then stop on a random number from <b>1 to 6</b> (<code>random(1, 7)</code>) and print <code>You rolled: 4</code>.</li>" +
-      "<li>The number stays until the next press. The whole roll takes less than 2 seconds.</li></ul>",
+    title: I18N.t({"en":"Electronic dice","ar":"نرد إلكتروني","id":"Dadu elektronik"}),
+    html: I18N.t({"en":"<ul><li>At the start, show only the middle bar (<b>g</b>): a dash <code>-</code>.</li><li>When the button on pin 9 is pressed: <b>roll</b>, showing at least 8 random digits fast (about 80 ms each).</li><li>Then stop on a random number from <b>1 to 6</b> (<code>random(1, 7)</code>) and print <code>You rolled: 4</code>.</li><li>The number stays until the next press. The whole roll takes less than 2 seconds.</li></ul>","ar":"<ul><li>في البداية اعرض الشريط الأوسط فقط (<b>g</b>): شرطة <code>-</code>.</li><li>عندما يُضغط الزر على الدبوس 9: <b>دحرِج</b>، مع عرض 8 أرقام عشوائية على الأقل بسرعة (نحو 80 ms لكل منها).</li><li>ثم توقف عند رقم عشوائي من <b>1 إلى 6</b> (<code>random(1, 7)</code>) واطبع <code>You rolled: 4</code>.</li><li>يبقى الرقم حتى الضغطة التالية. يستغرق الدحرجة كلها أقل من ثانيتين.</li></ul>","id":"<ul><li>Di awal, tampilkan hanya batang tengah (<b>g</b>): tanda strip <code>-</code>.</li><li>Saat tombol di pin 9 ditekan: <b>kocok</b>, menampilkan setidaknya 8 angka acak dengan cepat (sekitar 80 ms masing-masing).</li><li>Lalu berhenti di angka acak dari <b>1 sampai 6</b> (<code>random(1, 7)</code>) dan cetak <code>You rolled: 4</code>.</li><li>Angka bertahan sampai tekanan berikutnya. Seluruh pengocokan memakan kurang dari 2 detik.</li></ul>"}),
     parts: [SEG, BTN],
-    example: "You rolled: 4\nYou rolled: 1\nYou rolled: 6", exampleTitle: "The checker presses 3 times. Your Serial Monitor shows something like this (your numbers are random):",
-    exampleNote: "The display must show the same number as the line you print.",
+    example: "You rolled: 4\nYou rolled: 1\nYou rolled: 6", exampleTitle: I18N.t({"en":"The checker presses 3 times. Your Serial Monitor shows something like this (your numbers are random):","ar":"يضغط المدقق 3 مرات. يعرض Serial Monitor شيئاً كهذا (أرقامك عشوائية):","id":"Pemeriksa menekan 3 kali. Serial Monitor menampilkan sesuatu seperti ini (angkamu acak):"}),
+    exampleNote: I18N.t({"en":"The display must show the same number as the line you print.","ar":"يجب أن تعرض الشاشة الرقم نفسه الذي في السطر الذي تطبعه.","id":"Layar harus menampilkan angka yang sama dengan baris yang kamu cetak."}),
     starter: "// Electronic dice\n" + LIST + TABLE + SHOW + "int last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(9, INPUT_PULLUP);\n" + SETUP + "}\n\nvoid loop() {\n\n}\n",
     run: { loops: 5, presses: DP, untilMs: 9500 },
-    hints: ["The dash: turn all segments off, then digitalWrite(segPins[6], HIGH);", "Roll: for (int i = 0; i < 10; i++) { showDigit(random(0, 10)); delay(80); }", "int n = random(1, 7); showDigit(n); Serial.print(\"You rolled: \"); Serial.println(n);"],
+    hints: [I18N.t({"en":"The dash: turn all segments off, then digitalWrite(segPins[6], HIGH);","ar":"الشرطة: أطفئ كل القطع، ثم digitalWrite(segPins[6], HIGH);","id":"Tanda strip: matikan semua segmen, lalu digitalWrite(segPins[6], HIGH);"}), "Roll: for (int i = 0; i < 10; i++) { showDigit(random(0, 10)); delay(80); }", "int n = random(1, 7); showDigit(n); Serial.print(\"You rolled: \"); Serial.println(n);"],
     checks: [
-      { label: "Shows a dash (only g) at the start", test: function (r) { return segs(r, 900) === "g" || "Before the first press the display shows " + look(r, 900) + "."; } },
-      { label: "Rolls: at least 8 changes after a press", test: function (r) { var n = 0, prev = segs(r, 1000); for (var t = 1020; t <= 2500; t += 10) { var s = segs(r, t); if (s !== prev) { n++; prev = s; } } return n >= 8 || "After the press the display changed only " + n + " times. Show random digits fast in a loop."; } },
-      { label: "Prints <code>You rolled: N</code> once per press, N from 1 to 6", test: function (r) { var c = r.lines.filter(function (l) { return /^You rolled: \d+$/.test(l.trim()); }); return c.length === 3 && c.every(function (l) { var n = +l.trim().slice(12); return n >= 1 && n <= 6; }) || "Found " + c.length + " lines \"You rolled: N\" with N from 1 to 6 (should be 3)." + (r.lines.length ? " First line: \"" + r.lines[0] + "\"." : ""); } },
-      { label: "The display shows the rolled number", test: function (r) { var c = r.lines.filter(function (l) { return /^You rolled: \d+$/.test(l.trim()); }).map(function (l) { return +l.trim().slice(12); }); if (c.length < 3) return "Print the result first."; var at = [3500, 6500, 9400]; for (var i = 0; i < 3; i++) if (digitAt(r, at[i]) !== c[i]) return "Roll " + (i + 1) + ": you printed " + c[i] + " but the display shows " + look(r, at[i]) + "."; return true; } },
-      { label: "Uses <code>random()</code>", test: function (r) { return /random\s*\(/.test(r.clean) || "Use random(1, 7) for the dice."; } }
+      { label: I18N.t({"en":"Shows a dash (only g) at the start","ar":"يعرض شرطة (g فقط) في البداية","id":"Menampilkan strip (hanya g) di awal"}), test: function (r) { return segs(r, 900) === "g" || "Before the first press the display shows " + look(r, 900) + "."; } },
+      { label: I18N.t({"en":"Rolls: at least 8 changes after a press","ar":"يدحرج: 8 تغييرات على الأقل بعد الضغطة","id":"Mengocok: setidaknya 8 perubahan setelah tekanan"}), test: function (r) { var n = 0, prev = segs(r, 1000); for (var t = 1020; t <= 2500; t += 10) { var s = segs(r, t); if (s !== prev) { n++; prev = s; } } return n >= 8 || "After the press the display changed only " + n + " times. Show random digits fast in a loop."; } },
+      { label: I18N.t({"en":"Prints <code>You rolled: N</code> once per press, N from 1 to 6","ar":"يطبع <code>You rolled: N</code> مرة لكل ضغطة، و N من 1 إلى 6","id":"Mencetak <code>You rolled: N</code> sekali per tekanan, N dari 1 sampai 6"}), test: function (r) { var c = r.lines.filter(function (l) { return /^You rolled: \d+$/.test(l.trim()); }); return c.length === 3 && c.every(function (l) { var n = +l.trim().slice(12); return n >= 1 && n <= 6; }) || "Found " + c.length + " lines \"You rolled: N\" with N from 1 to 6 (should be 3)." + (r.lines.length ? " First line: \"" + r.lines[0] + "\"." : ""); } },
+      { label: I18N.t({"en":"The display shows the rolled number","ar":"تعرض الشاشة الرقم الذي خرج","id":"Layar menampilkan angka yang keluar"}), test: function (r) { var c = r.lines.filter(function (l) { return /^You rolled: \d+$/.test(l.trim()); }).map(function (l) { return +l.trim().slice(12); }); if (c.length < 3) return I18N.t({"en":"Print the result first.","ar":"اطبع النتيجة أولاً.","id":"Cetak hasilnya dulu."}); var at = [3500, 6500, 9400]; for (var i = 0; i < 3; i++) if (digitAt(r, at[i]) !== c[i]) return "Roll " + (i + 1) + ": you printed " + c[i] + " but the display shows " + look(r, at[i]) + "."; return true; } },
+      { label: I18N.t({"en":"Uses <code>random()</code>","ar":"يستخدم <code>random()</code>","id":"Memakai <code>random()</code>"}), test: function (r) { return /random\s*\(/.test(r.clean) || I18N.t({"en":"Use random(1, 7) for the dice.","ar":"استخدم random(1, 7) للنرد.","id":"Pakai random(1, 7) untuk dadu."}); } }
     ]
   });
 })();
