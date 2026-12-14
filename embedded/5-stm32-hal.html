@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="نفس الأنماط على STM32" data-title-id="Pola yang sama di STM32">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The same patterns on STM32</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .phrase { display: flex; flex-wrap: wrap; gap: 6px; }
+  .phrase button { font: inherit; font-family: Consolas, monospace; font-size: 0.85rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; padding: 4px 10px; cursor: pointer; direction: ltr; text-align: left; max-width: 100%; overflow-wrap: anywhere; }
+  .phrase button[aria-pressed="true"] { background: var(--marker); }
+  .xl { display: grid; gap: 8px; }
+  .xl .codeline { font-family: Consolas, monospace; font-weight: 700; border-radius: 10px; padding: 8px 12px; direction: ltr; text-align: left; overflow-x: auto; white-space: pre; }
+  .xl .ard { background: #E8F1FB; color: #1B2A41; border: 1.5px solid #9AB9E0; }
+  .xl .hal { background: #17212F; color: #E6EDF3; }
+  .xl small { font-weight: 700; color: var(--ink-soft); }
+  .pin16 { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; direction: ltr; }
+  .pin16 span { border: 1.5px solid var(--line); border-radius: 6px; background: #fff; text-align: center; font-family: Consolas, monospace; font-size: 0.85rem; padding: 2px 0; min-width: 0; }
+  .pin16 span small { display: block; font-size: 0.62rem; color: var(--ink-soft); }
+  .pin16 span.on { background: var(--marker); border-color: var(--ink); font-weight: 800; }
+  @media (max-width: 560px) { .pin16 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+      <h1><span lang="en">The same patterns on STM32</span><span lang="ar">نفس الأنماط على STM32</span><span lang="id">Pola yang sama di STM32</span></h1>
+      <p lang="en">An STM32 is a 32-bit chip. It is faster and has many more pins. But your patterns stay the same: masks, I2C drawers, states and the kitchen clock. <mark>Only the words change.</mark> You learn the new words with the HAL library.</p>
+      <p lang="ar">الـ STM32 شريحة 32 بت. هي أسرع ولها أطراف أكثر بكثير. لكن أنماطك تبقى كما هي: الأقنعة، وأدراج I2C، والحالات، وساعة المطبخ. <mark>فقط الكلمات تتغير.</mark> ستتعلم الكلمات الجديدة مع مكتبة HAL.</p>
+      <p lang="id">STM32 adalah chip 32-bit. Lebih cepat dan pinnya jauh lebih banyak. Tapi polamu tetap sama: mask, laci I2C, state dan jam dapur. <mark>Hanya kata-katanya yang berubah.</mark> Kamu belajar kata-kata baru dengan library HAL.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="40" width="130" height="140" rx="12" fill="#E8F1FB" stroke="#1B2A41" stroke-width="2.5"/>
+        <text x="75" y="70" text-anchor="middle" font-weight="800" font-size="15" fill="#1B2A41">Arduino</text>
+        <g font-family="Consolas, monospace" font-size="11" fill="#1B2A41"><text x="20" y="98">digitalWrite()</text><text x="20" y="120">millis()</text><text x="20" y="142">attachInterrupt()</text><text x="20" y="164">Wire.read()</text></g>
+        <path d="M146 110 H190" stroke="#D9621E" stroke-width="4" marker-end="url(#xa)"/>
+        <defs><marker id="xa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#D9621E"/></marker></defs>
+        <rect x="196" y="40" width="136" height="140" rx="12" fill="#1B2A41"/>
+        <text x="264" y="70" text-anchor="middle" font-weight="800" font-size="15" fill="#FFE45C">STM32 HAL</text>
+        <g font-family="Consolas, monospace" font-size="10" fill="#E6EDF3"><text x="204" y="98">HAL_GPIO_WritePin()</text><text x="204" y="120">HAL_GetTick()</text><text x="204" y="142">..._EXTI_Callback()</text><text x="204" y="164">HAL_I2C_Mem_Read()</text></g>
+        <g fill="#9AA7B8"><rect x="210" y="180" width="6" height="12"/><rect x="226" y="180" width="6" height="12"/><rect x="242" y="180" width="6" height="12"/><rect x="258" y="180" width="6" height="12"/><rect x="274" y="180" width="6" height="12"/><rect x="290" y="180" width="6" height="12"/><rect x="306" y="180" width="6" height="12"/><rect x="210" y="28" width="6" height="12"/><rect x="226" y="28" width="6" height="12"/><rect x="242" y="28" width="6" height="12"/><rect x="258" y="28" width="6" height="12"/><rect x="274" y="28" width="6" height="12"/><rect x="290" y="28" width="6" height="12"/><rect x="306" y="28" width="6" height="12"/></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">Factories, cars and competition boards use 32-bit chips like the STM32. If you know the patterns, you only need a dictionary to move from Arduino to STM32.</p>
+    <p class="lead" lang="ar">المصانع والسيارات ولوحات المسابقات تستخدم شرائح 32 بت مثل STM32. إذا كنت تعرف الأنماط، فأنت تحتاج قاموساً فقط للانتقال من Arduino إلى STM32.</p>
+    <p class="lead" lang="id">Pabrik, mobil dan papan lomba memakai chip 32-bit seperti STM32. Kalau kamu sudah tahu polanya, kamu hanya butuh kamus untuk pindah dari Arduino ke STM32.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Used at WorldSkills</b><span>Recent competition tasks were built on STM32 boards with the HAL library.</span></div>
+      <div><b>CubeMX writes the setup</b><span>You click the pins in a picture. The tool writes the start code for you.</span></div>
+      <div><b>Same four patterns</b><span>Masks (Module 1), I2C (2), states (3), no waiting (4). Nothing new to think, only new words.</span></div>
+      <div><b>Your next course</b><span>This module is the bridge to the ARM course.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>مستخدم في WorldSkills</b><span>مهام المسابقات الحديثة بُنيت على لوحات STM32 مع مكتبة HAL.</span></div>
+      <div><b>CubeMX يكتب الإعداد</b><span>تنقر على الأطراف في صورة. والأداة تكتب كود البداية لك.</span></div>
+      <div><b>نفس الأنماط الأربعة</b><span>الأقنعة (الوحدة 1)، I2C (2)، الحالات (3)، بدون انتظار (4). لا تفكير جديد، فقط كلمات جديدة.</span></div>
+      <div><b>دورتك التالية</b><span>هذه الوحدة هي الجسر إلى دورة ARM.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Dipakai di WorldSkills</b><span>Tugas lomba terbaru dibuat dengan papan STM32 dan library HAL.</span></div>
+      <div><b>CubeMX menulis setup</b><span>Kamu klik pin di gambar. Alatnya menulis kode awal untukmu.</span></div>
+      <div><b>Empat pola yang sama</b><span>Mask (Modul 1), I2C (2), state (3), tanpa menunggu (4). Tidak ada cara pikir baru, hanya kata baru.</span></div>
+      <div><b>Kursus berikutnya</b><span>Modul ini jembatan ke kursus ARM.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>The tasks run STM32 HAL code in a simulator and check it here.</span></div>
+      <div><b>Nucleo board (optional)</b><span>For example NUCLEO-F401RE. Green LED LD2 = PA5, blue button B1 = PC13.</span></div>
+      <div><b>STM32CubeIDE (optional)</b><span>Free from the chip maker: <a class="ext" href="https://www.st.com/en/development-tools/stm32cubeide.html" target="_blank" rel="noopener">STM32CubeIDE download page</a>.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>المهام تشغّل كود STM32 HAL في محاكي وتفحصه هنا.</span></div>
+      <div><b>لوحة Nucleo (اختياري)</b><span>مثلاً NUCLEO-F401RE. الـ LED الأخضر LD2 = PA5، والزر الأزرق B1 = PC13.</span></div>
+      <div><b>STM32CubeIDE (اختياري)</b><span>مجاني من صانع الشريحة: <a class="ext" href="https://www.st.com/en/development-tools/stm32cubeide.html" target="_blank" rel="noopener">صفحة تنزيل STM32CubeIDE</a>.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Tugas menjalankan kode STM32 HAL di simulator dan mengeceknya di sini.</span></div>
+      <div><b>Papan Nucleo (boleh tidak ada)</b><span>Misalnya NUCLEO-F401RE. LED hijau LD2 = PA5, tombol biru B1 = PC13.</span></div>
+      <div><b>STM32CubeIDE (boleh tidak ada)</b><span>Gratis dari pembuat chip: <a class="ext" href="https://www.st.com/en/development-tools/stm32cubeide.html" target="_blank" rel="noopener">halaman unduh STM32CubeIDE</a>.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Finish Modules <a href="1-bits-and-registers.html">1</a> to <a href="4-code-that-never-waits.html">4</a>. Every task here is a task you already solved on the Arduino.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>أنهِ الوحدات من <a href="1-bits-and-registers.html">1</a> إلى <a href="4-code-that-never-waits.html">4</a>. كل مهمة هنا مهمة حللتها من قبل على الـ Arduino.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Selesaikan Modul <a href="1-bits-and-registers.html">1</a> sampai <a href="4-code-that-never-waits.html">4</a>. Setiap tugas di sini adalah tugas yang sudah kamu selesaikan di Arduino.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:720px">
+      <svg viewBox="0 0 640 220" role="img" aria-label="The pin name PA5 means port A, pin 5. In code: GPIOA and GPIO_PIN_5, which is the mask 1 shifted left by 5 = 0x0020." data-label-ar="اسم الطرف PA5 يعني المنفذ A، الطرف 5. في الكود: GPIOA و GPIO_PIN_5، وهو القناع 1 مُزاحاً لليسار 5 مرات = 0x0020." data-label-id="Nama pin PA5 berarti port A, pin 5. Di kode: GPIOA dan GPIO_PIN_5, yaitu mask 1 digeser ke kiri 5 = 0x0020.">
+        <rect width="640" height="220" fill="#fff"/>
+        <g font-family="Consolas, monospace" font-weight="800" text-anchor="middle">
+          <text x="120" y="80" font-size="56" fill="#1B2A41">P<tspan fill="#2563C9">A</tspan><tspan fill="#D9621E">5</tspan></text>
+          <path d="M130 92 V128 H250" stroke="#2563C9" stroke-width="3" fill="none"/>
+          <path d="M156 92 V170 H250" stroke="#D9621E" stroke-width="3" fill="none"/>
+          <text x="260" y="134" font-size="24" fill="#2563C9" text-anchor="start">GPIOA</text>
+          <text x="260" y="176" font-size="24" fill="#D9621E" text-anchor="start">GPIO_PIN_5 = 1 &lt;&lt; 5 = 0x0020</text>
+        </g>
+        <g font-size="13" font-weight="700" fill="#4A5A72">
+          <text x="400" y="134" lang="en">port A (a group of 16 pins)</text><text x="400" y="134" lang="ar">المنفذ A (مجموعة من 16 طرفاً)</text><text x="400" y="134" lang="id">port A (grup 16 pin)</text>
+          <text x="260" y="204" lang="en">a mask with only bit 5 on (Module 1)</text><text x="260" y="204" lang="ar">قناع فيه البت 5 فقط مُشغّل (الوحدة 1)</text><text x="260" y="204" lang="id">mask dengan hanya bit 5 menyala (Modul 1)</text>
+        </g>
+      </svg>
+      <figcaption lang="en">On an Arduino a pin is one number. On an STM32 a pin is a port plus a mask.</figcaption>
+      <figcaption lang="ar">في الـ Arduino الطرف رقم واحد. في الـ STM32 الطرف منفذ مع قناع.</figcaption>
+      <figcaption lang="id">Di Arduino pin adalah satu angka. Di STM32 pin adalah port plus mask.</figcaption>
+    </figure>
+    <div class="note" lang="en"><strong>Our picture for this module</strong>The HAL is <b>a phrase book</b> for a trip abroad. You already know what you want to say ("switch the LED on"). The phrase book tells you how to say it in the new country.</div>
+    <div class="note" lang="ar"><strong>الصورة التي نستخدمها في هذه الوحدة</strong>مكتبة HAL هي <b>كتاب عبارات</b> لرحلة إلى بلد آخر. أنت تعرف مسبقاً ما تريد أن تقول ("شغّل الـ LED"). كتاب العبارات يخبرك كيف تقوله في البلد الجديد.</div>
+    <div class="note" lang="id"><strong>Gambaran kita di modul ini</strong>HAL adalah <b>buku percakapan</b> untuk jalan-jalan ke luar negeri. Kamu sudah tahu apa yang mau kamu katakan ("nyalakan LED"). Buku itu memberi tahu cara mengatakannya di negara baru.</div>
+    <h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>HAL</strong> (hardware abstraction layer) – the chip maker's library: the same function names on every STM32</li>
+      <li><strong>CubeMX</strong> – the setup tool: you choose pin jobs in a picture, it writes the start code (inside STM32CubeIDE)</li>
+      <li><strong>GPIO</strong> – general purpose input/output: a normal digital pin</li>
+      <li><strong>port</strong> – a group of 16 pins: GPIOA, GPIOB, GPIOC…</li>
+      <li><strong>GPIO_PIN_n</strong> – the mask of pin n: <code>1 &lt;&lt; n</code></li>
+      <li><strong>USER CODE BEGIN / END</strong> – comments in the made code. Write only between them, or CubeMX deletes your code.</li>
+      <li><strong>HAL_GetTick()</strong> – milliseconds since start, like <code>millis()</code></li>
+      <li><strong>EXTI</strong> – external interrupt: a pin that rings the doorbell</li>
+      <li><strong>callback</strong> – your function that the HAL calls, for example <code>HAL_GPIO_EXTI_Callback</code></li>
+      <li><strong>handle</strong> – a variable that stands for one peripheral, for example <code>hi2c1</code>. You give it with <code>&amp;</code>: <code>&amp;hi2c1</code>.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>HAL</strong> (hardware abstraction layer) – مكتبة صانع الشريحة: نفس أسماء الدوال في كل STM32</li>
+      <li><strong>CubeMX</strong> – أداة الإعداد: تختار عمل الأطراف في صورة، وهي تكتب كود البداية (داخل STM32CubeIDE)</li>
+      <li><strong>GPIO</strong> – طرف إدخال/إخراج عام: طرف رقمي عادي</li>
+      <li><strong>port</strong> – مجموعة من 16 طرفاً: GPIOA و GPIOB و GPIOC…</li>
+      <li><strong>GPIO_PIN_n</strong> – قناع الطرف n: <code>1 &lt;&lt; n</code></li>
+      <li><strong>USER CODE BEGIN / END</strong> – تعليقات في الكود المصنوع. اكتب بينها فقط، وإلا يحذف CubeMX كودك.</li>
+      <li><strong>HAL_GetTick()</strong> – أجزاء الألف من الثانية منذ البدء، مثل <code>millis()</code></li>
+      <li><strong>EXTI</strong> – مقاطعة خارجية: طرف يقرع جرس الباب</li>
+      <li><strong>callback</strong> – دالتك التي تستدعيها HAL، مثلاً <code>HAL_GPIO_EXTI_Callback</code></li>
+      <li><strong>handle</strong> – متغير يمثّل وحدة طرفية واحدة، مثلاً <code>hi2c1</code>. تعطيه مع <code>&amp;</code>: <code>&amp;hi2c1</code>.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>HAL</strong> (hardware abstraction layer) – library dari pembuat chip: nama fungsi yang sama di setiap STM32</li>
+      <li><strong>CubeMX</strong> – alat setup: kamu memilih tugas pin di gambar, alat itu menulis kode awal (di dalam STM32CubeIDE)</li>
+      <li><strong>GPIO</strong> – general purpose input/output: pin digital biasa</li>
+      <li><strong>port</strong> – grup 16 pin: GPIOA, GPIOB, GPIOC…</li>
+      <li><strong>GPIO_PIN_n</strong> – mask dari pin n: <code>1 &lt;&lt; n</code></li>
+      <li><strong>USER CODE BEGIN / END</strong> – komentar di kode buatan. Tulis hanya di antaranya, atau CubeMX menghapus kodemu.</li>
+      <li><strong>HAL_GetTick()</strong> – milidetik sejak mulai, seperti <code>millis()</code></li>
+      <li><strong>EXTI</strong> – interrupt eksternal: pin yang membunyikan bel pintu</li>
+      <li><strong>callback</strong> – fungsimu yang dipanggil HAL, misalnya <code>HAL_GPIO_EXTI_Callback</code></li>
+      <li><strong>handle</strong> – variabel yang mewakili satu periferal, misalnya <code>hi2c1</code>. Diberikan dengan <code>&amp;</code>: <code>&amp;hi2c1</code>.</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Play first. The rules come in Step 4.</p>
+    <p class="lead" lang="ar">العب أولاً. القواعد في الخطوة 4.</p>
+    <p class="lead" lang="id">Main dulu. Aturannya ada di Langkah 4.</p>
+    <div class="lab">
+      <h3><span lang="en">Try it: the phrase book</span><span lang="ar">جرّب: كتاب العبارات</span><span lang="id">Coba: buku percakapan</span></h3>
+      <p lang="en">Click an Arduino line. See how you say it on an STM32.</p>
+      <p lang="ar">انقر على سطر Arduino. شاهد كيف تقوله على STM32.</p>
+      <p lang="id">Klik satu baris Arduino. Lihat cara mengatakannya di STM32.</p>
+      <div class="phrase" id="phrases" role="group" aria-label="Arduino"></div>
+      <div class="xl" style="margin-top:12px">
+        <small>Arduino</small><div class="codeline ard" id="xArd"></div>
+        <small>STM32 HAL</small><div class="codeline hal" id="xHal"></div>
+        <p id="xNote" style="margin:0;min-height:3em" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="lab">
+      <h3><span lang="en">Try it: from pin name to code</span><span lang="ar">جرّب: من اسم الطرف إلى الكود</span><span lang="id">Coba: dari nama pin ke kode</span></h3>
+      <p lang="en">Type a pin name from a board, for example PA5, PB12 or PC13.</p>
+      <p lang="ar">اكتب اسم طرف من لوحة، مثلاً PA5 أو PB12 أو PC13.</p>
+      <p lang="id">Ketik nama pin dari papan, misalnya PA5, PB12 atau PC13.</p>
+      <div class="lab-row oplab">
+        <label><span lang="en">Pin:</span><span lang="ar">الطرف:</span><span lang="id">Pin:</span> <input id="pinIn" value="PA5" size="6" autocomplete="off" spellcheck="false" style="direction:ltr"></label>
+      </div>
+      <div class="pin16" id="pinBits" aria-hidden="true"></div>
+      <div class="xl" style="margin-top:10px"><div class="codeline hal" id="pinCode"></div><p id="pinNote" style="margin:0;min-height:1.6em" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+
+    <h3><span lang="en">A. Where your code goes</span><span lang="ar">أ. أين يذهب كودك</span><span lang="id">A. Di mana kodemu ditulis</span></h3>
+    <p lang="en">CubeMX makes <code>main.c</code>. It is like <code>setup()</code> and <code>loop()</code> inside one <code>main()</code>. Write only between the USER CODE comments.</p>
+    <p lang="ar">CubeMX يصنع <code>main.c</code>. هو مثل <code>setup()</code> و <code>loop()</code> داخل <code>main()</code> واحدة. اكتب فقط بين تعليقات USER CODE.</p>
+    <p lang="id">CubeMX membuat <code>main.c</code>. Isinya seperti <code>setup()</code> dan <code>loop()</code> di dalam satu <code>main()</code>. Tulis hanya di antara komentar USER CODE.</p>
+<pre data-hl>
+#include "main.h"
+
+/* USER CODE BEGIN PV */
+uint32_t last = 0;            // your global variables
+/* USER CODE END PV */
+
+int main(void)
+{
+  HAL_Init();                 // made by CubeMX
+  SystemClock_Config();
+  MX_GPIO_Init();             // the pins you clicked
+  MX_USART2_UART_Init();      // the serial port to the PC
+
+  /* USER CODE BEGIN 2 */
+  printf("ready\r\n");        // = setup(): runs once
+  /* USER CODE END 2 */
+
+  while (1)                   // = loop(): runs forever
+  {
+    /* USER CODE BEGIN 3 */
+    if (HAL_GetTick() - last >= 500) {
+      last += 500;
+      HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5);
+    }
+    /* USER CODE END 3 */
+  }
+}
+</pre>
+
+    <h3><span lang="en">B. The phrase book</span><span lang="ar">ب. كتاب العبارات</span><span lang="id">B. Buku percakapan</span></h3>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th>Arduino</th><th>STM32 HAL</th></tr></thead>
+        <tbody>
+          <tr><td><code>pinMode(13, OUTPUT);</code></td><td>CubeMX: PA5 → GPIO_Output</td></tr>
+          <tr><td><code>digitalWrite(13, HIGH);</code></td><td><code>HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);</code></td></tr>
+          <tr><td><code>digitalRead(2) == LOW</code></td><td><code>HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_13) == GPIO_PIN_RESET</code></td></tr>
+          <tr><td><code>delay(500);</code></td><td><code>HAL_Delay(500);</code></td></tr>
+          <tr><td><code>millis()</code></td><td><code>HAL_GetTick()</code></td></tr>
+          <tr><td><code>Serial.println(n);</code></td><td><code>printf("%d\r\n", n);</code></td></tr>
+          <tr><td><code>attachInterrupt(…, f, FALLING);</code></td><td>CubeMX: PC13 → GPIO_EXTI13 + <code>void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)</code></td></tr>
+          <tr><td><code>Wire.requestFrom(0x68, 3);</code></td><td><code>HAL_I2C_Mem_Read(&amp;hi2c1, 0x68 &lt;&lt; 1, 0x00, I2C_MEMADD_SIZE_8BIT, buf, 3, 100);</code></td></tr>
+          <tr><td><code>byte</code>, <code>unsigned long</code></td><td><code>uint8_t</code>, <code>uint32_t</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3><span lang="en">C. Three things are really different</span><span lang="ar">ج. ثلاثة أشياء مختلفة فعلاً</span><span lang="id">C. Tiga hal yang benar-benar berbeda</span></h3>
+    <ol class="steps" lang="en">
+      <li><b>The pin is a mask.</b> <code>GPIO_PIN_5</code> is <code>0x0020</code>, not 5. So you can switch two pins at once: <code>GPIO_PIN_5 | GPIO_PIN_6</code>.</li>
+      <li><b>The I2C address has 8 bits.</b> HAL wants the address shifted left: <code>0x68 &lt;&lt; 1</code> = <code>0xD0</code>. One call does "open drawer + read".</li>
+      <li><b>printf needs a newline <code>\r\n</code>.</b> In CubeIDE you connect printf to the UART once (Level up). On this page it goes to the terminal.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li><b>الطرف قناع.</b> <code>GPIO_PIN_5</code> يساوي <code>0x0020</code> وليس 5. لذلك تستطيع تشغيل طرفين معاً: <code>GPIO_PIN_5 | GPIO_PIN_6</code>.</li>
+      <li><b>عنوان I2C من 8 بتات.</b> HAL تريد العنوان مُزاحاً لليسار: <code>0x68 &lt;&lt; 1</code> = <code>0xD0</code>. استدعاء واحد يقوم بـ "افتح الدرج + اقرأ".</li>
+      <li><b>printf تحتاج سطراً جديداً <code>\r\n</code>.</b> في CubeIDE توصّل printf بالـ UART مرة واحدة (ارتقِ مستوى). في هذه الصفحة تذهب إلى الطرفية.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li><b>Pin adalah mask.</b> <code>GPIO_PIN_5</code> adalah <code>0x0020</code>, bukan 5. Jadi kamu bisa menyalakan dua pin sekaligus: <code>GPIO_PIN_5 | GPIO_PIN_6</code>.</li>
+      <li><b>Alamat I2C 8-bit.</b> HAL butuh alamat yang digeser ke kiri: <code>0x68 &lt;&lt; 1</code> = <code>0xD0</code>. Satu panggilan melakukan "buka laci + baca".</li>
+      <li><b>printf butuh baris baru <code>\r\n</code>.</b> Di CubeIDE kamu menghubungkan printf ke UART sekali saja (Naik level). Di halaman ini hasilnya masuk ke terminal.</li>
+    </ol>
+    <p class="note" lang="en"><strong>The Nucleo button</strong>B1 (PC13) has a pull-up on the board. Not pressed = <code>GPIO_PIN_SET</code>, pressed = <code>GPIO_PIN_RESET</code>. Like <code>INPUT_PULLUP</code> on the Arduino.</p>
+    <p class="note" lang="ar"><strong>زر الـ Nucleo</strong>الزر B1 (PC13) له مقاومة رفع على اللوحة. غير مضغوط = <code>GPIO_PIN_SET</code>، مضغوط = <code>GPIO_PIN_RESET</code>. مثل <code>INPUT_PULLUP</code> في الـ Arduino.</p>
+    <p class="note" lang="id"><strong>Tombol Nucleo</strong>B1 (PC13) punya pull-up di papan. Tidak ditekan = <code>GPIO_PIN_SET</code>, ditekan = <code>GPIO_PIN_RESET</code>. Seperti <code>INPUT_PULLUP</code> di Arduino.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">The simulator runs a Nucleo board: LD2 on PA5, B1 on PC13, printf goes to the terminal. In CubeIDE, paste only the lines between the USER CODE comments.</p>
+    <p class="lead" lang="ar">المحاكي يشغّل لوحة Nucleo: LD2 على PA5، و B1 على PC13، و printf تذهب إلى الطرفية. في CubeIDE الصق فقط الأسطر بين تعليقات USER CODE.</p>
+    <p class="lead" lang="id">Simulator menjalankan papan Nucleo: LD2 di PA5, B1 di PC13, printf masuk ke terminal. Di CubeIDE, tempel hanya baris di antara komentar USER CODE.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Two pins with one mask (middle school)</span><span lang="ar">طرفان بقناع واحد (المرحلة المتوسطة)</span><span lang="id">Dua pin dengan satu mask (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">The stair light on STM32 (vocational school)</span><span lang="ar">ضوء الدرج على STM32 (المدرسة المهنية)</span><span lang="id">Lampu tangga di STM32 (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Read the clock chip with HAL I2C (university and competitions)</span><span lang="ar">اقرأ شريحة الساعة بـ HAL I2C (الجامعة والمسابقات)</span><span lang="id">Baca chip jam dengan HAL I2C (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+        <div id="l3"></div>
+        <p lang="en">On a real board, connect printf to the UART once. Put this in <code>main.c</code> between <code>USER CODE BEGIN 0</code> and <code>END 0</code>:</p>
+        <p lang="ar">على لوحة حقيقية، وصّل printf بالـ UART مرة واحدة. ضع هذا في <code>main.c</code> بين <code>USER CODE BEGIN 0</code> و <code>END 0</code>:</p>
+        <p lang="id">Di papan asli, hubungkan printf ke UART sekali saja. Taruh ini di <code>main.c</code> di antara <code>USER CODE BEGIN 0</code> dan <code>END 0</code>:</p>
+<pre data-hl>
+int __io_putchar(int ch)      // printf sends every letter here
+{
+  HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  return ch;
+}
+</pre>
+        <p class="note" lang="en"><strong>Faster than HAL</strong>Inside, <code>HAL_GPIO_WritePin</code> writes one register: <code>GPIOA-&gt;BSRR = GPIO_PIN_5;</code> (set) or <code>GPIOA-&gt;BSRR = GPIO_PIN_5 &lt;&lt; 16;</code> (reset). That is Module 1 again: a drawer with switches.</p>
+        <p class="note" lang="ar"><strong>أسرع من HAL</strong>في الداخل، <code>HAL_GPIO_WritePin</code> تكتب في سجل واحد: <code>GPIOA-&gt;BSRR = GPIO_PIN_5;</code> (تشغيل) أو <code>GPIOA-&gt;BSRR = GPIO_PIN_5 &lt;&lt; 16;</code> (إطفاء). هذه هي الوحدة 1 مرة أخرى: درج فيه مفاتيح.</p>
+        <p class="note" lang="id"><strong>Lebih cepat dari HAL</strong>Di dalamnya, <code>HAL_GPIO_WritePin</code> menulis satu register: <code>GPIOA-&gt;BSRR = GPIO_PIN_5;</code> (set) atau <code>GPIOA-&gt;BSRR = GPIO_PIN_5 &lt;&lt; 16;</code> (reset). Itu Modul 1 lagi: laci berisi saklar.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Most STM32 problems are in the CubeMX setup, not in your code.</span><span lang="ar">معظم مشاكل STM32 في إعداد CubeMX، وليست في كودك.</span><span lang="id">Kebanyakan masalah STM32 ada di setup CubeMX, bukan di kodemu.</span> <span class="check-progress" data-for="embedded-5"></span></p>
+    <ul class="checklist" data-key="embedded-5">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">My code is gone after "Generate Code"?</span><span class="fix">It was outside the USER CODE BEGIN/END comments. Always write between them.</span></span><span lang="ar"><span class="q">كودي اختفى بعد "Generate Code"؟</span><span class="fix">كان خارج تعليقات USER CODE BEGIN/END. اكتب دائماً بينها.</span></span><span lang="id"><span class="q">Kodeku hilang setelah "Generate Code"?</span><span class="fix">Kodenya ada di luar komentar USER CODE BEGIN/END. Selalu tulis di antaranya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED does nothing?</span><span class="fix">In CubeMX, is the pin GPIO_Output? Port and mask must match: PA5 = <code>GPIOA, GPIO_PIN_5</code>. Not <code>5</code>.</span></span><span lang="ar"><span class="q">الـ LED لا يفعل شيئاً؟</span><span class="fix">في CubeMX، هل الطرف GPIO_Output؟ المنفذ والقناع يجب أن يتطابقا: PA5 = <code>GPIOA, GPIO_PIN_5</code>. وليس <code>5</code>.</span></span><span lang="id"><span class="q">LED tidak bereaksi?</span><span class="fix">Di CubeMX, apakah pin-nya GPIO_Output? Port dan mask harus cocok: PA5 = <code>GPIOA, GPIO_PIN_5</code>. Bukan <code>5</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The callback never runs?</span><span class="fix">In CubeMX set the pin to GPIO_EXTIn and switch the EXTI line on in NVIC. Spell the name exactly: <code>HAL_GPIO_EXTI_Callback</code>.</span></span><span lang="ar"><span class="q">الـ callback لا تعمل أبداً؟</span><span class="fix">في CubeMX اجعل الطرف GPIO_EXTIn وفعّل خط EXTI في NVIC. اكتب الاسم بالضبط: <code>HAL_GPIO_EXTI_Callback</code>.</span></span><span lang="id"><span class="q">Callback tidak pernah jalan?</span><span class="fix">Di CubeMX jadikan pin GPIO_EXTIn dan nyalakan jalur EXTI di NVIC. Tulis namanya persis: <code>HAL_GPIO_EXTI_Callback</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The board hangs in the callback?</span><span class="fix"><code>HAL_Delay()</code> inside a callback can wait forever. Set a flag and do the work in <code>while (1)</code>.</span></span><span lang="ar"><span class="q">اللوحة تعلق داخل الـ callback؟</span><span class="fix"><code>HAL_Delay()</code> داخل callback قد تنتظر إلى الأبد. ارفع علامة (flag) واعمل الشغل في <code>while (1)</code>.</span></span><span lang="id"><span class="q">Papan macet di callback?</span><span class="fix"><code>HAL_Delay()</code> di dalam callback bisa menunggu selamanya. Pasang flag dan kerjakan di <code>while (1)</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">HAL_I2C_Mem_Read gives HAL_ERROR?</span><span class="fix">Use the 8-bit address: <code>0x68 &lt;&lt; 1</code>. Check pull-ups, SDA/SCL pins in CubeMX and that I2C1 is on.</span></span><span lang="ar"><span class="q">HAL_I2C_Mem_Read تعطي HAL_ERROR؟</span><span class="fix">استخدم العنوان ذا 8 بتات: <code>0x68 &lt;&lt; 1</code>. افحص مقاومات الرفع، وأطراف SDA/SCL في CubeMX، وأن I2C1 مُفعّل.</span></span><span lang="id"><span class="q">HAL_I2C_Mem_Read memberi HAL_ERROR?</span><span class="fix">Pakai alamat 8-bit: <code>0x68 &lt;&lt; 1</code>. Cek pull-up, pin SDA/SCL di CubeMX dan I2C1 sudah aktif.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">printf shows nothing on the PC?</span><span class="fix">Add <code>__io_putchar</code> (Level up), end the text with <code>\r\n</code>, and set the terminal to the UART speed (often 115200).</span></span><span lang="ar"><span class="q">printf لا تُظهر شيئاً على الحاسوب؟</span><span class="fix">أضف <code>__io_putchar</code> (ارتقِ مستوى)، وأنهِ النص بـ <code>\r\n</code>، واضبط الطرفية على سرعة الـ UART (غالباً 115200).</span></span><span lang="id"><span class="q">printf tidak menampilkan apa-apa di PC?</span><span class="fix">Tambahkan <code>__io_putchar</code> (Naik level), akhiri teks dengan <code>\r\n</code>, dan atur terminal ke kecepatan UART (sering 115200).</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-code-that-never-waits.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. Code that never waits</span><span lang="ar">4. كود لا ينتظر</span><span lang="id">4. Kode yang tidak menunggu</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to the course &rarr;</span><span lang="ar">العودة إلى الدورة &larr;</span><span lang="id">Kembali ke kursus &rarr;</span></small><span lang="en">All modules done: next, the ARM course</span><span lang="ar">انتهت كل الوحدات: التالي دورة ARM</span><span lang="id">Semua modul selesai: berikutnya kursus ARM</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="5-stm32-hal.js"></script>
+</body>
+</html>
