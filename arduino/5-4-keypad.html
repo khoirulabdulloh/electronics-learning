@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="لوحة المفاتيح" data-title-id="Keypad" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Keypad</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .mx-lab { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
   .mx-lab svg { width: 260px; max-width: 100%; height: auto; flex: none; }
@@ -24,113 +25,238 @@
   .kv { font-family: Consolas, monospace; font-size: 1rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
   .kv b { color: var(--amp); }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 5</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 5.4</span>
-      <h1>Keypad</h1>
-      <p>16 buttons with only 8 wires. The keypad lets people type numbers into your project. At the end you build a <mark>code lock</mark> that opens a servo door when the right code is typed.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="290" fill="#fff"/>
-        <rect x="20" y="16" width="80" height="264" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="60" y="272" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="44">D2</text><text x="94" y="74">D3</text><text x="94" y="104">D4</text><text x="94" y="134">D5</text><text x="94" y="174">D6</text><text x="94" y="199">D7</text><text x="94" y="224">D8</text><text x="94" y="249">D9</text></g>
-        <g stroke-width="2.5" fill="none"><path d="M100 40 H440" stroke="#2563C9"/><path d="M100 70 H440" stroke="#1E8C5A"/><path d="M100 100 H440" stroke="#7A4BC2"/><path d="M100 130 H440" stroke="#D4A400"/><path d="M100 170 H250 V25" stroke="#00878F"/><path d="M100 195 H300 V25" stroke="#8C6D3A"/><path d="M100 220 H350 V25" stroke="#C2185B"/><path d="M100 245 H400 V25" stroke="#8C99AB"/></g>
-        <g font-size="10" fill="#4A5A72"><text x="140" y="35">row 1</text><text x="140" y="65">row 2</text><text x="140" y="95">row 3</text><text x="140" y="125">row 4</text></g>
-        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="250" y="16">col 1</text><text x="300" y="16">col 2</text><text x="350" y="16">col 3</text><text x="400" y="16">col 4</text></g>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle"><rect x="239" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="44">1</text><rect x="289" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="44">2</text><rect x="339" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="44">3</text><rect x="389" y="30" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="44">A</text><rect x="239" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="74">4</text><rect x="289" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="74">5</text><rect x="339" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="74">6</text><rect x="389" y="60" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="74">B</text><rect x="239" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="104">7</text><rect x="289" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="104">8</text><rect x="339" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="104">9</text><rect x="389" y="90" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="104">C</text><rect x="239" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="134">*</text><rect x="289" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="134">0</text><rect x="339" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="134">#</text><rect x="389" y="120" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="134">D</text></g>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: 16 keys, 8 wires</a></li>
-      <li><a href="#react">2. Different keys, different jobs</a></li>
-      <li><a href="#number">3. Type a number</a></li>
-      <li><a href="#remember">4. Remember the keys</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>4×4 keypad</b><span>A flat keypad with 8 pins (1 2 3 A … * 0 # D). In Tinkercad: "Keypad 4x4".</span></div>
-      <div><b>8 jumper wires</b><span>Plus the servo from Lesson 4.3 for the test project.</span></div>
-      <div><b>A library</b><span>"Keypad" by Mark Stanley and Alexander Brevig, in Arduino IDE 2.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Matrix</strong> – buttons in rows and columns. Each key joins one row wire to one column wire</li>
-      <li><strong>Scanning</strong> – the library checks the rows one by one, very fast, to find which key is down</li>
-      <li><strong>Keymap</strong> – a 2D list that says which letter sits at each row and column</li>
-      <li><strong>NO_KEY</strong> – what <code>getKey()</code> gives when no key was pressed</li>
-      <li><strong>char</strong> – one letter or sign, like <code>'5'</code> or <code>'#'</code>. Note: <code>'5'</code> is a sign, not the number 5</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: 16 keys, 8 wires</h2>
-    <p class="lead">Each key sits where a <mark>row wire</mark> crosses a <mark>column wire</mark>. Press it and the two wires touch. 4 rows + 4 columns = 8 wires for 16 keys.</p>
-    <div class="lab mx-lab">
-      <svg viewBox="0 0 260 250" id="mx" role="group" aria-label="Keypad matrix: click a key">
-        <rect width="260" height="250" fill="#fff"/>
-      </svg>
-      <div class="side">
-        <h3>Try it: press a key</h3>
-        <div class="kv" id="mxOut" aria-live="polite">Click a key.</div>
-      </div>
-    </div>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:580px">
-      <svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D2 to D5 to rows 1 to 4, D6 to D9 to columns 1 to 4 of the keypad matrix">
-        <rect width="460" height="290" fill="#fff"/>
-        <rect x="20" y="16" width="80" height="264" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="60" y="272" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="44">D2</text><text x="94" y="74">D3</text><text x="94" y="104">D4</text><text x="94" y="134">D5</text><text x="94" y="174">D6</text><text x="94" y="199">D7</text><text x="94" y="224">D8</text><text x="94" y="249">D9</text></g>
-        <g stroke-width="2.5" fill="none"><path d="M100 40 H440" stroke="#2563C9"/><path d="M100 70 H440" stroke="#1E8C5A"/><path d="M100 100 H440" stroke="#7A4BC2"/><path d="M100 130 H440" stroke="#D4A400"/><path d="M100 170 H250 V25" stroke="#00878F"/><path d="M100 195 H300 V25" stroke="#8C6D3A"/><path d="M100 220 H350 V25" stroke="#C2185B"/><path d="M100 245 H400 V25" stroke="#8C99AB"/></g>
-        <g font-size="10" fill="#4A5A72"><text x="140" y="35">row 1</text><text x="140" y="65">row 2</text><text x="140" y="95">row 3</text><text x="140" y="125">row 4</text></g>
-        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="250" y="16">col 1</text><text x="300" y="16">col 2</text><text x="350" y="16">col 3</text><text x="400" y="16">col 4</text></g>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle"><rect x="239" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="44">1</text><rect x="289" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="44">2</text><rect x="339" y="30" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="44">3</text><rect x="389" y="30" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="44">A</text><rect x="239" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="74">4</text><rect x="289" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="74">5</text><rect x="339" y="60" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="74">6</text><rect x="389" y="60" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="74">B</text><rect x="239" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="104">7</text><rect x="289" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="104">8</text><rect x="339" y="90" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="104">9</text><rect x="389" y="90" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="104">C</text><rect x="239" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="250" y="134">*</text><rect x="289" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="300" y="134">0</text><rect x="339" y="120" width="22" height="20" rx="3" fill="#F4F1EA" stroke="#1B2A41"/><text x="350" y="134">#</text><rect x="389" y="120" width="22" height="20" rx="3" fill="#FFD27A" stroke="#1B2A41"/><text x="400" y="134">D</text></g>
-      </svg>
-      <figcaption>Schematic. Pins 2–5 go to the 4 row wires, pins 6–9 to the 4 column wires. No resistors: the library uses the pull-ups inside the board.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring54" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: keypad plug in 8h to 15h (R1 R2 R3 R4 C1 C2 C3 C4); D2 to D9 to 8f to 15f"></svg>
-      <figcaption>Wiring diagram. Hold the keypad with the keys facing you: the 8 pins are R1 R2 R3 R4 C1 C2 C3 C4 from left to right. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins54" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pins 2 to 5 to rows 1 to 4, pins 6 to 9 to columns 1 to 4"></svg>
-      <figcaption>Pin map: <b>2, 3, 4, 5</b> = rows, <b>6, 7, 8, 9</b> = columns. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Keypad pin</th><th>Colour</th><th>Breadboard</th><th>Board</th></tr></thead><tbody>
-      <tr><td>R1, R2, R3, R4</td><td>blue, green, purple, yellow</td><td>8f, 9f, 10f, 11f</td><td>2, 3, 4, 5</td></tr>
-      <tr><td>C1, C2, C3, C4</td><td>teal, brown, pink, grey</td><td>12f, 13f, 14f, 15f</td><td>6, 7, 8, 9</td></tr>
-    </tbody></table></div>
-    <h3>Install the library (Arduino IDE 2)</h3>
-    <ol class="steps">
-      <li>Click the <span class="ui">Library Manager</span> icon on the left (the books).</li>
-      <li>Search for <b>Keypad</b> and install the one by <b>Mark Stanley, Alexander Brevig</b>.</li>
-      <li>In Tinkercad: drag in <b>Keypad 4x4</b>. The library is already there.</li>
-    </ol>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 5</span>
+<span class="crumb" lang="ar">Arduino · الجزء 5</span>
+<span class="crumb" lang="id">Arduino · Bagian 5</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 5.4</span>
+<span class="part-num" lang="ar">الدرس 5.4</span>
+<span class="part-num" lang="id">Pelajaran 5.4</span>
+<h1 lang="en">Keypad</h1>
+<h1 lang="ar">لوحة المفاتيح</h1>
+<h1 lang="id">Keypad</h1>
+<p lang="en">16 buttons with only 8 wires. The keypad lets people type numbers into your project. At the end you build a <mark>code lock</mark> that opens a servo door when the right code is typed.</p>
+<p lang="ar">16 زراً بـ 8 أسلاك فقط. لوحة المفاتيح تتيح للناس كتابة أرقام في مشروعك. في النهاية تبني <mark>قفل رمز</mark> يفتح باب سيرفو عند كتابة الرمز الصحيح.</p>
+<p lang="id">16 tombol hanya dengan 8 kabel. Keypad memungkinkan orang mengetik angka ke proyekmu. Di akhir kamu membuat <mark>kunci kode</mark> yang membuka pintu servo saat kode yang benar diketik.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 290" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="290" width="460"></rect>
+<rect fill="#E0F3F4" height="264" rx="8" stroke="#00878F" stroke-width="2" width="80" x="20" y="16"></rect>
+<text fill="#00878F" font-size="13" font-weight="700" text-anchor="middle" x="60" y="272">Arduino</text>
+<g fill="#1B2A41" font-size="11" font-weight="700" text-anchor="end"><text x="94" y="44">D2</text><text x="94" y="74">D3</text><text x="94" y="104">D4</text><text x="94" y="134">D5</text><text x="94" y="174">D6</text><text x="94" y="199">D7</text><text x="94" y="224">D8</text><text x="94" y="249">D9</text></g>
+<g fill="none" stroke-width="2.5"><path d="M100 40 H440" stroke="#2563C9"></path><path d="M100 70 H440" stroke="#1E8C5A"></path><path d="M100 100 H440" stroke="#7A4BC2"></path><path d="M100 130 H440" stroke="#D4A400"></path><path d="M100 170 H250 V25" stroke="#00878F"></path><path d="M100 195 H300 V25" stroke="#8C6D3A"></path><path d="M100 220 H350 V25" stroke="#C2185B"></path><path d="M100 245 H400 V25" stroke="#8C99AB"></path></g>
+<g fill="#4A5A72" font-size="10"><text lang="en" x="140" y="35">row 1</text>
+<text lang="ar" x="140" y="35">الصف 1</text>
+<text lang="id" x="140" y="35">baris 1</text><text lang="en" x="140" y="65">row 2</text>
+<text lang="ar" x="140" y="65">الصف 2</text>
+<text lang="id" x="140" y="65">baris 2</text><text lang="en" x="140" y="95">row 3</text>
+<text lang="ar" x="140" y="95">الصف 3</text>
+<text lang="id" x="140" y="95">baris 3</text><text lang="en" x="140" y="125">row 4</text>
+<text lang="ar" x="140" y="125">الصف 4</text>
+<text lang="id" x="140" y="125">baris 4</text></g>
+<g fill="#4A5A72" font-size="10" text-anchor="middle"><text lang="en" x="250" y="16">col 1</text>
+<text lang="ar" x="250" y="16">العمود 1</text>
+<text lang="id" x="250" y="16">kolom 1</text><text lang="en" x="300" y="16">col 2</text>
+<text lang="ar" x="300" y="16">العمود 2</text>
+<text lang="id" x="300" y="16">kolom 2</text><text lang="en" x="350" y="16">col 3</text>
+<text lang="ar" x="350" y="16">العمود 3</text>
+<text lang="id" x="350" y="16">kolom 3</text><text lang="en" x="400" y="16">col 4</text>
+<text lang="ar" x="400" y="16">العمود 4</text>
+<text lang="id" x="400" y="16">kolom 4</text></g>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle"><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="30"></rect><text x="250" y="44">1</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="30"></rect><text x="300" y="44">2</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="30"></rect><text x="350" y="44">3</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="30"></rect><text x="400" y="44">A</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="60"></rect><text x="250" y="74">4</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="60"></rect><text x="300" y="74">5</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="60"></rect><text x="350" y="74">6</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="60"></rect><text x="400" y="74">B</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="90"></rect><text x="250" y="104">7</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="90"></rect><text x="300" y="104">8</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="90"></rect><text x="350" y="104">9</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="90"></rect><text x="400" y="104">C</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="120"></rect><text x="250" y="134">*</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="120"></rect><text x="300" y="134">0</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="120"></rect><text x="350" y="134">#</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="120"></rect><text x="400" y="134">D</text></g>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: 16 keys, 8 wires</a>
+<a href="#build" lang="ar">1. ابنِ: 16 مفتاحاً، 8 أسلاك</a>
+<a href="#build" lang="id">1. Rangkai: 16 tombol, 8 kabel</a></li>
+<li><a href="#react" lang="en">2. Different keys, different jobs</a>
+<a href="#react" lang="ar">2. مفاتيح مختلفة، مهام مختلفة</a>
+<a href="#react" lang="id">2. Tombol berbeda, tugas berbeda</a></li>
+<li><a href="#number" lang="en">3. Type a number</a>
+<a href="#number" lang="ar">3. اكتب رقماً</a>
+<a href="#number" lang="id">3. Ketik angka</a></li>
+<li><a href="#remember" lang="en">4. Remember the keys</a>
+<a href="#remember" lang="ar">4. تذكّر المفاتيح</a>
+<a href="#remember" lang="id">4. Ingat tombolnya</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">4×4 keypad</b>
+<b lang="ar">لوحة مفاتيح 4×4</b>
+<b lang="id">Keypad 4×4</b><span lang="en">A flat keypad with 8 pins (1 2 3 A … * 0 # D). In Tinkercad: "Keypad 4x4".</span>
+<span lang="ar">لوحة مفاتيح مسطّحة بـ 8 دبابيس (1 2 3 A … * 0 # D). في Tinkercad: "Keypad 4x4".</span>
+<span lang="id">Keypad datar dengan 8 pin (1 2 3 A … * 0 # D). Di Tinkercad: "Keypad 4x4".</span></div>
+<div><b lang="en">8 jumper wires</b>
+<b lang="ar">8 أسلاك توصيل</b>
+<b lang="id">8 kabel jumper</b><span lang="en">Plus the servo from Lesson 4.3 for the test project.</span>
+<span lang="ar">إضافة إلى السيرفو من الدرس 4.3 لمشروع الاختبار.</span>
+<span lang="id">Ditambah servo dari Pelajaran 4.3 untuk proyek uji.</span></div>
+<div><b lang="en">A library</b>
+<b lang="ar">مكتبة</b>
+<b lang="id">Pustaka</b><span lang="en">"Keypad" by Mark Stanley and Alexander Brevig, in Arduino IDE 2.</span>
+<span lang="ar">"Keypad" من Mark Stanley و Alexander Brevig، في Arduino IDE 2.</span>
+<span lang="id">"Keypad" oleh Mark Stanley dan Alexander Brevig, di Arduino IDE 2.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Matrix</strong> – buttons in rows and columns. Each key joins one row wire to one column wire</li>
+<li lang="ar"><strong>المصفوفة</strong> – أزرار في صفوف وأعمدة. كل مفتاح يصل سلك صف بسلك عمود</li>
+<li lang="id"><strong>Matriks</strong> – tombol dalam baris dan kolom. Setiap tombol menghubungkan satu kabel baris ke satu kabel kolom</li>
+<li lang="en"><strong>Scanning</strong> – the library checks the rows one by one, very fast, to find which key is down</li>
+<li lang="ar"><strong>المسح</strong> – تفحص المكتبة الصفوف واحداً واحداً بسرعة كبيرة لتعرف أي مفتاح مضغوط</li>
+<li lang="id"><strong>Pemindaian</strong> – pustaka memeriksa baris satu per satu, sangat cepat, untuk tahu tombol mana yang ditekan</li>
+<li lang="en"><strong>Keymap</strong> – a 2D list that says which letter sits at each row and column</li>
+<li lang="ar"><strong>خريطة المفاتيح</strong> – قائمة ثنائية الأبعاد تحدد أي حرف في كل صف وعمود</li>
+<li lang="id"><strong>Keymap</strong> – daftar 2D yang menunjukkan huruf mana di setiap baris dan kolom</li>
+<li lang="en"><strong>NO_KEY</strong> – what <code>getKey()</code> gives when no key was pressed</li>
+<li lang="ar"><strong>NO_KEY</strong> – ما تعطيه <code>getKey()</code> عندما لا يُضغط أي مفتاح</li>
+<li lang="id"><strong>NO_KEY</strong> – yang diberikan <code>getKey()</code> saat tidak ada tombol ditekan</li>
+<li lang="en"><strong>char</strong> – one letter or sign, like <code>'5'</code> or <code>'#'</code>. Note: <code>'5'</code> is a sign, not the number 5</li>
+<li lang="ar"><strong>char</strong> – حرف أو علامة واحدة مثل <code>'5'</code> أو <code>'#'</code>. انتبه: <code>'5'</code> علامة وليست الرقم 5</li>
+<li lang="id"><strong>char</strong> – satu huruf atau tanda, seperti <code>'5'</code> atau <code>'#'</code>. Perhatikan: <code>'5'</code> adalah tanda, bukan angka 5</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: 16 keys, 8 wires</h2>
+<h2 lang="ar">ابنِ: 16 مفتاحاً، 8 أسلاك</h2>
+<h2 lang="id">Rangkai: 16 tombol, 8 kabel</h2>
+<p class="lead" lang="en">Each key sits where a <mark>row wire</mark> crosses a <mark>column wire</mark>. Press it and the two wires touch. 4 rows + 4 columns = 8 wires for 16 keys.</p>
+<p class="lead" lang="ar">كل مفتاح يقع حيث يتقاطع <mark>سلك صف</mark> مع <mark>سلك عمود</mark>. اضغطه فيتلامس السلكان. 4 صفوف + 4 أعمدة = 8 أسلاك لـ 16 مفتاحاً.</p>
+<p class="lead" lang="id">Setiap tombol berada di tempat <mark>kabel baris</mark> bersilangan dengan <mark>kabel kolom</mark>. Tekan dan kedua kabel bersentuhan. 4 baris + 4 kolom = 8 kabel untuk 16 tombol.</p>
+<div class="lab mx-lab">
+<svg aria-label="Keypad matrix: click a key" data-label-ar="مصفوفة لوحة المفاتيح: انقر على مفتاح" data-label-id="Matriks keypad: klik sebuah tombol" id="mx" role="group" viewbox="0 0 260 250">
+<rect fill="#fff" height="250" width="260"></rect>
+</svg>
+<div class="side">
+<h3 lang="en">Try it: press a key</h3>
+<h3 lang="ar">جرّبها: اضغط مفتاحاً</h3>
+<h3 lang="id">Coba: tekan tombol</h3>
+<div aria-live="polite" class="kv" id="mxOut" lang="en">Click a key.</div>
+<div aria-live="polite" class="kv" id="mxOut" lang="ar">انقر على مفتاح.</div>
+<div aria-live="polite" class="kv" id="mxOut" lang="id">Klik sebuah tombol.</div>
+</div>
+</div>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:580px">
+<svg aria-label="Schematic: D2 to D5 to rows 1 to 4, D6 to D9 to columns 1 to 4 of the keypad matrix" data-label-ar="المخطط: D2 إلى D5 إلى الصفوف 1 إلى 4، وD6 إلى D9 إلى الأعمدة 1 إلى 4 في مصفوفة لوحة المفاتيح" data-label-id="Skema: D2 sampai D5 ke baris 1 sampai 4, D6 sampai D9 ke kolom 1 sampai 4 matriks keypad" role="img" viewbox="0 0 460 290" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="290" width="460"></rect>
+<rect fill="#E0F3F4" height="264" rx="8" stroke="#00878F" stroke-width="2" width="80" x="20" y="16"></rect>
+<text fill="#00878F" font-size="13" font-weight="700" text-anchor="middle" x="60" y="272">Arduino</text>
+<g fill="#1B2A41" font-size="11" font-weight="700" text-anchor="end"><text x="94" y="44">D2</text><text x="94" y="74">D3</text><text x="94" y="104">D4</text><text x="94" y="134">D5</text><text x="94" y="174">D6</text><text x="94" y="199">D7</text><text x="94" y="224">D8</text><text x="94" y="249">D9</text></g>
+<g fill="none" stroke-width="2.5"><path d="M100 40 H440" stroke="#2563C9"></path><path d="M100 70 H440" stroke="#1E8C5A"></path><path d="M100 100 H440" stroke="#7A4BC2"></path><path d="M100 130 H440" stroke="#D4A400"></path><path d="M100 170 H250 V25" stroke="#00878F"></path><path d="M100 195 H300 V25" stroke="#8C6D3A"></path><path d="M100 220 H350 V25" stroke="#C2185B"></path><path d="M100 245 H400 V25" stroke="#8C99AB"></path></g>
+<g fill="#4A5A72" font-size="10"><text lang="en" x="140" y="35">row 1</text>
+<text lang="ar" x="140" y="35">الصف 1</text>
+<text lang="id" x="140" y="35">baris 1</text><text lang="en" x="140" y="65">row 2</text>
+<text lang="ar" x="140" y="65">الصف 2</text>
+<text lang="id" x="140" y="65">baris 2</text><text lang="en" x="140" y="95">row 3</text>
+<text lang="ar" x="140" y="95">الصف 3</text>
+<text lang="id" x="140" y="95">baris 3</text><text lang="en" x="140" y="125">row 4</text>
+<text lang="ar" x="140" y="125">الصف 4</text>
+<text lang="id" x="140" y="125">baris 4</text></g>
+<g fill="#4A5A72" font-size="10" text-anchor="middle"><text lang="en" x="250" y="16">col 1</text>
+<text lang="ar" x="250" y="16">العمود 1</text>
+<text lang="id" x="250" y="16">kolom 1</text><text lang="en" x="300" y="16">col 2</text>
+<text lang="ar" x="300" y="16">العمود 2</text>
+<text lang="id" x="300" y="16">kolom 2</text><text lang="en" x="350" y="16">col 3</text>
+<text lang="ar" x="350" y="16">العمود 3</text>
+<text lang="id" x="350" y="16">kolom 3</text><text lang="en" x="400" y="16">col 4</text>
+<text lang="ar" x="400" y="16">العمود 4</text>
+<text lang="id" x="400" y="16">kolom 4</text></g>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle"><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="30"></rect><text x="250" y="44">1</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="30"></rect><text x="300" y="44">2</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="30"></rect><text x="350" y="44">3</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="30"></rect><text x="400" y="44">A</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="60"></rect><text x="250" y="74">4</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="60"></rect><text x="300" y="74">5</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="60"></rect><text x="350" y="74">6</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="60"></rect><text x="400" y="74">B</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="90"></rect><text x="250" y="104">7</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="90"></rect><text x="300" y="104">8</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="90"></rect><text x="350" y="104">9</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="90"></rect><text x="400" y="104">C</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="239" y="120"></rect><text x="250" y="134">*</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="289" y="120"></rect><text x="300" y="134">0</text><rect fill="#F4F1EA" height="20" rx="3" stroke="#1B2A41" width="22" x="339" y="120"></rect><text x="350" y="134">#</text><rect fill="#FFD27A" height="20" rx="3" stroke="#1B2A41" width="22" x="389" y="120"></rect><text x="400" y="134">D</text></g>
+</svg>
+<figcaption lang="en">Schematic. Pins 2–5 go to the 4 row wires, pins 6–9 to the 4 column wires. No resistors: the library uses the pull-ups inside the board.</figcaption>
+<figcaption lang="ar">المخطط. الدبابيس 2–5 إلى أسلاك الصفوف الأربعة، والدبابيس 6–9 إلى أسلاك الأعمدة الأربعة. لا مقاومات: تستخدم المكتبة المقاومات الرافعة داخل اللوحة.</figcaption>
+<figcaption lang="id">Skema. Pin 2–5 ke 4 kabel baris, pin 6–9 ke 4 kabel kolom. Tanpa resistor: pustaka memakai pull-up di dalam papan.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: keypad plug in 8h to 15h (R1 R2 R3 R4 C1 C2 C3 C4); D2 to D9 to 8f to 15f" data-label-ar="التوصيل: قابس لوحة المفاتيح في 8h إلى 15h (R1 R2 R3 R4 C1 C2 C3 C4)؛ D2 إلى D9 إلى 8f إلى 15f" data-label-id="Pengkabelan: colokan keypad di 8h sampai 15h (R1 R2 R3 R4 C1 C2 C3 C4); D2 sampai D9 ke 8f sampai 15f" id="wiring54" role="img" viewbox="0 0 800 400" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. Hold the keypad with the keys facing you: the 8 pins are R1 R2 R3 R4 C1 C2 C3 C4 from left to right. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">مخطط التوصيل. أمسك لوحة المفاتيح والمفاتيح نحوك: الدبابيس الثمانية هي R1 R2 R3 R4 C1 C2 C3 C4 من اليسار إلى اليمين. على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Diagram pengkabelan. Pegang keypad dengan tombol menghadap kamu: 8 pin adalah R1 R2 R3 R4 C1 C2 C3 C4 dari kiri ke kanan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pins 2 to 5 to rows 1 to 4, pins 6 to 9 to columns 1 to 4" data-label-ar="خريطة الدبابيس: الدبابيس 2 إلى 5 إلى الصفوف 1 إلى 4، والدبابيس 6 إلى 9 إلى الأعمدة 1 إلى 4" data-label-id="Peta pin: pin 2 sampai 5 ke baris 1 sampai 4, pin 6 sampai 9 ke kolom 1 sampai 4" id="pins54" role="img" viewbox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: <b>2, 3, 4, 5</b> = rows, <b>6, 7, 8, 9</b> = columns. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: <b>2, 3, 4, 5</b> = الصفوف، <b>6, 7, 8, 9</b> = الأعمدة. على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: <b>2, 3, 4, 5</b> = baris, <b>6, 7, 8, 9</b> = kolom. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Keypad pin</th>
+<th lang="ar">دبوس لوحة المفاتيح</th>
+<th lang="id">Pin keypad</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">Breadboard</th>
+<th lang="ar">لوحة التجارب</th>
+<th lang="id">Breadboard</th><th lang="en">Board</th>
+<th lang="ar">اللوحة</th>
+<th lang="id">Papan</th></tr></thead><tbody>
+<tr><td>R1, R2, R3, R4</td><td lang="en">blue, green, purple, yellow</td>
+<td lang="ar">أزرق، أخضر، بنفسجي، أصفر</td>
+<td lang="id">biru, hijau, ungu, kuning</td><td>8f, 9f, 10f, 11f</td><td>2, 3, 4, 5</td></tr>
+<tr><td>C1, C2, C3, C4</td><td lang="en">teal, brown, pink, grey</td>
+<td lang="ar">فيروزي، بني، وردي، رمادي</td>
+<td lang="id">tosca, cokelat, merah muda, abu-abu</td><td>12f, 13f, 14f, 15f</td><td>6, 7, 8, 9</td></tr>
+</tbody></table></div>
+<h3 lang="en">Install the library (Arduino IDE 2)</h3>
+<h3 lang="ar">ثبّت المكتبة (Arduino IDE 2)</h3>
+<h3 lang="id">Pasang pustaka (Arduino IDE 2)</h3>
+<ol class="steps">
+<li lang="en">Click the <span class="ui">Library Manager</span> icon on the left (the books).</li>
+<li lang="ar">انقر أيقونة <span class="ui">Library Manager</span> على اليسار (الكتب).</li>
+<li lang="id">Klik ikon <span class="ui">Library Manager</span> di kiri (buku-buku).</li>
+<li lang="en">Search for <b>Keypad</b> and install the one by <b>Mark Stanley, Alexander Brevig</b>.</li>
+<li lang="ar">ابحث عن <b>Keypad</b> وثبّت تلك التي من <b>Mark Stanley, Alexander Brevig</b>.</li>
+<li lang="id">Cari <b>Keypad</b> dan pasang yang dari <b>Mark Stanley, Alexander Brevig</b>.</li>
+<li lang="en">In Tinkercad: drag in <b>Keypad 4x4</b>. The library is already there.</li>
+<li lang="ar">في Tinkercad: اسحب <b>Keypad 4x4</b>. المكتبة موجودة فيه أصلاً.</li>
+<li lang="id">Di Tinkercad: seret <b>Keypad 4x4</b>. Pustakanya sudah ada.</li>
+</ol>
+<pre data-hl="">
 // Lesson 5.4 - which key?
 #include &lt;Keypad.h&gt;
 
@@ -157,15 +283,22 @@ void loop() {
   }
 }
 </pre>
-    <p><code>byte</code> is a small whole number (0 … 255), good for pin numbers. <code>getKey()</code> gives each press <b>once</b>, so you do not need the HIGH-to-LOW trick from Lesson 2.4.</p>
-    <div id="turn-keys"></div>
-  </section>
-
-  <section class="part" id="react">
-    <span class="part-num">Part 2</span>
-    <h2>Different keys, different jobs</h2>
-    <p class="lead">A key is a <code>char</code>. Compare it with single quotes: <code>key == '#'</code>. Digits are in order, so <mark><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></mark> means "any digit".</p>
-<pre data-hl>
+<p lang="en"><code>byte</code> is a small whole number (0 … 255), good for pin numbers. <code>getKey()</code> gives each press <b>once</b>, so you do not need the HIGH-to-LOW trick from Lesson 2.4.</p>
+<p lang="ar"><code>byte</code> عدد صحيح صغير (0 … 255)، مناسب لأرقام الدبابيس. تعطي <code>getKey()</code> كل ضغطة <b>مرة واحدة</b>، فلا تحتاج إلى حيلة HIGH إلى LOW من الدرس 2.4.</p>
+<p lang="id"><code>byte</code> adalah bilangan bulat kecil (0 … 255), cocok untuk nomor pin. <code>getKey()</code> memberi tiap tekanan <b>sekali saja</b>, jadi kamu tidak perlu trik HIGH ke LOW dari Pelajaran 2.4.</p>
+<div id="turn-keys"></div>
+</section>
+<section class="part" id="react">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Different keys, different jobs</h2>
+<h2 lang="ar">مفاتيح مختلفة، مهام مختلفة</h2>
+<h2 lang="id">Tombol berbeda, tugas berbeda</h2>
+<p class="lead" lang="en">A key is a <code>char</code>. Compare it with single quotes: <code>key == '#'</code>. Digits are in order, so <mark><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></mark> means "any digit".</p>
+<p class="lead" lang="ar">المفتاح هو <code>char</code>. قارنه بعلامتي اقتباس مفردتين: <code>key == '#'</code>. الأرقام مرتبة، لذا <mark><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></mark> تعني "أي رقم".</p>
+<p class="lead" lang="id">Sebuah tombol adalah <code>char</code>. Bandingkan dengan tanda kutip tunggal: <code>key == '#'</code>. Angka berurutan, jadi <mark><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></mark> berarti "angka apa saja".</p>
+<pre data-hl="">
 if (key == '#') {
   Serial.println("Enter");
 } else if (key == '*') {
@@ -175,19 +308,26 @@ if (key == '#') {
   Serial.println(key);
 }
 </pre>
-    <div id="turn-react"></div>
-  </section>
-
-  <section class="part" id="number">
-    <span class="part-num">Part 3</span>
-    <h2>Type a number</h2>
-    <p class="lead">The key <code>'4'</code> is a sign, not the number 4. <mark><code>key - '0'</code></mark> turns it into a number. To add a digit at the end: multiply by 10 and add.</p>
-    <div class="scroll"><table><thead><tr><th>You press</th><th>number = number * 10 + digit</th></tr></thead><tbody>
-      <tr><td>4</td><td>0 * 10 + 4 = <b>4</b></td></tr>
-      <tr><td>2</td><td>4 * 10 + 2 = <b>42</b></td></tr>
-      <tr><td>7</td><td>42 * 10 + 7 = <b>427</b></td></tr>
-    </tbody></table></div>
-<pre data-hl>
+<div id="turn-react"></div>
+</section>
+<section class="part" id="number">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Type a number</h2>
+<h2 lang="ar">اكتب رقماً</h2>
+<h2 lang="id">Ketik angka</h2>
+<p class="lead" lang="en">The key <code>'4'</code> is a sign, not the number 4. <mark><code>key - '0'</code></mark> turns it into a number. To add a digit at the end: multiply by 10 and add.</p>
+<p class="lead" lang="ar">المفتاح <code>'4'</code> علامة وليس الرقم 4. <mark><code>key - '0'</code></mark> تحوّله إلى رقم. لإضافة رقم في النهاية: اضرب في 10 ثم أضف.</p>
+<p class="lead" lang="id">Tombol <code>'4'</code> adalah tanda, bukan angka 4. <mark><code>key - '0'</code></mark> mengubahnya menjadi angka. Untuk menambah angka di akhir: kalikan 10 lalu tambahkan.</p>
+<div class="scroll"><table><thead><tr><th lang="en">You press</th>
+<th lang="ar">تضغط</th>
+<th lang="id">Kamu menekan</th><th>number = number * 10 + digit</th></tr></thead><tbody>
+<tr><td>4</td><td>0 * 10 + 4 = <b>4</b></td></tr>
+<tr><td>2</td><td>4 * 10 + 2 = <b>42</b></td></tr>
+<tr><td>7</td><td>42 * 10 + 7 = <b>427</b></td></tr>
+</tbody></table></div>
+<pre data-hl="">
 int number = 0;
 
 // ... in loop():
@@ -195,14 +335,19 @@ if (key &gt;= '0' &amp;&amp; key &lt;= '9') {
   number = number * 10 + (key - '0');
 }
 </pre>
-    <div id="turn-number"></div>
-  </section>
-
-  <section class="part" id="remember">
-    <span class="part-num">Part 4</span>
-    <h2>Remember the keys</h2>
-    <p class="lead">For a code like 1234 you need to keep each key. Put them in a <mark>list of chars</mark> and count how many you have.</p>
-<pre data-hl>
+<div id="turn-number"></div>
+</section>
+<section class="part" id="remember">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Remember the keys</h2>
+<h2 lang="ar">تذكّر المفاتيح</h2>
+<h2 lang="id">Ingat tombolnya</h2>
+<p class="lead" lang="en">For a code like 1234 you need to keep each key. Put them in a <mark>list of chars</mark> and count how many you have.</p>
+<p class="lead" lang="ar">لرمز مثل 1234 تحتاج إلى حفظ كل مفتاح. ضعها في <mark>قائمة من char</mark> وعُدّ كم عندك.</p>
+<p class="lead" lang="id">Untuk kode seperti 1234 kamu perlu menyimpan setiap tombol. Taruh di <mark>daftar char</mark> dan hitung berapa yang kamu punya.</p>
+<pre data-hl="">
 char typed[4];          // room for 4 keys
 int count = 0;          // how many are in the list
 
@@ -220,8 +365,10 @@ if (count == 4) {
   count = 0;            // start again
 }
 </pre>
-    <p>Compare two lists place by place with a <code>for</code> loop. If one place is different, the code is wrong.</p>
-<pre data-hl>
+<p lang="en">Compare two lists place by place with a <code>for</code> loop. If one place is different, the code is wrong.</p>
+<p lang="ar">قارن قائمتين مكاناً بمكان بحلقة <code>for</code>. إذا اختلف مكان واحد فالرمز خاطئ.</p>
+<p lang="id">Bandingkan dua daftar tempat demi tempat dengan putaran <code>for</code>. Jika satu tempat berbeda, kodenya salah.</p>
+<pre data-hl="">
 char secret[4] = {'1', '2', '3', '4'};
 bool same = true;
 for (int i = 0; i &lt; 4; i++) {
@@ -230,60 +377,132 @@ for (int i = 0; i &lt; 4; i++) {
   }
 }
 </pre>
-    <div id="turn-remember"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: code lock</h2>
-    <p class="lead">A door that opens only with the code <mark>1234</mark>. The servo on <b>pin 10</b> is the bolt: 0° = locked, 90° = open.</p>
-    <figure class="wide">
-      <svg id="wiring54b" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the keypad as in Part 1, plus the servo plug in 19c to 21c; D10 to 21a; 19a to the top minus rail; 20a to the top plus rail; rails joined at the left; board GND and 5V to the bottom rails"></svg>
-      <figcaption>Wiring for the code lock: the keypad (bottom half) and the servo (top half, signal to D10). Board GND and 5V go to the rails. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-4"></span></p>
-    <ul class="checklist" data-key="arduino-5-4">
-      <li><label><input type="checkbox"><span><span class="q">"Keypad.h: No such file".</span><span class="fix">Install the library: Library Manager → Keypad (Mark Stanley, Alexander Brevig).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Nothing is printed.</span><span class="fix">Check that <code>Serial.begin(9600);</code> is in setup() and that you print only when <code>key != NO_KEY</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The wrong keys come out (5 prints 8).</span><span class="fix">Rows and columns are swapped or the plug is turned around. Swap <code>rowPins</code> and <code>colPins</code>, or turn the plug.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">One whole row or column does nothing.</span><span class="fix">That wire is loose or in the wrong column of the breadboard.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The number is far too big (4 then 2 gives 5250).</span><span class="fix">Use <code>key - '0'</code>. Without it you add the sign code of '2' (50), not 2.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The right code says "Wrong code".</span><span class="fix">Set <code>count = 0</code> after every # and after *. Old keys may still be in the list.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. How many wires does a 4×4 keypad need? Why not 16?</summary><div class="answer">8. Each key joins one of 4 row wires to one of 4 column wires.</div></details>
-    <details><summary>2. What is <code>'7' - '0'</code>?</summary><div class="answer">The number 7.</div></details>
-    <details><summary>3. You press 3, 0, 5. What is <code>number</code>?</summary><div class="answer">305: 0 → 3 → 30 → 305.</div></details>
-    <details><summary>4. What does <code>getKey()</code> give when no key was pressed?</summary><div class="answer"><code>NO_KEY</code>.</div></details>
-    <details><summary>5. Why do we reset <code>count</code> to 0 after #?</summary><div class="answer">So the next code starts at place 0 of the list again.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>#include &lt;Keypad.h&gt;</code></td><td>The keypad library</td></tr>
-        <tr><td><code>Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);</code></td><td>Make the keypad</td></tr>
-        <tr><td><code>char key = keypad.getKey();</code></td><td>The key, once per press</td></tr>
-        <tr><td><code>if (key != NO_KEY)</code></td><td>A key was pressed</td></tr>
-        <tr><td><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></td><td>Any digit</td></tr>
-        <tr><td><code>key - '0'</code></td><td>The digit as a number</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="5-3-joystick.html"><small>&larr; Previous lesson</small>5.3 Joystick</a>
-    <a class="next" href="6-1-reaction-game.html"><small>Next lesson &rarr;</small>6.1 Reaction game</a>
-  </nav>
-  <footer>Arduino · Part 5 · Lesson 5.4</footer>
+<div id="turn-remember"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: code lock</h2>
+<h2 lang="ar">مشروع الاختبار: قفل الرمز</h2>
+<h2 lang="id">Proyek uji: kunci kode</h2>
+<p class="lead" lang="en">A door that opens only with the code <mark>1234</mark>. The servo on <b>pin 10</b> is the bolt: 0° = locked, 90° = open.</p>
+<p class="lead" lang="ar">باب لا يُفتح إلا بالرمز <mark>1234</mark>. السيرفو على <b>الدبوس 10</b> هو المزلاج: 0° = مقفل، 90° = مفتوح.</p>
+<p class="lead" lang="id">Pintu yang hanya terbuka dengan kode <mark>1234</mark>. Servo di <b>pin 10</b> adalah selotnya: 0° = terkunci, 90° = terbuka.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the keypad as in Part 1, plus the servo plug in 19c to 21c; D10 to 21a; 19a to the top minus rail; 20a to the top plus rail; rails joined at the left; board GND and 5V to the bottom rails" data-label-ar="التوصيل: لوحة المفاتيح كما في الجزء 1، مع قابس السيرفو في 19c إلى 21c؛ D10 إلى 21a؛ 19a إلى سكة − العليا؛ 20a إلى سكة + العليا؛ السكتان موصولتان عند اليسار؛ GND و5V اللوحة إلى السكتين السفليتين" data-label-id="Pengkabelan: keypad seperti di Bagian 1, ditambah colokan servo di 19c sampai 21c; D10 ke 21a; 19a ke rel minus atas; 20a ke rel plus atas; rel disambung di kiri; GND dan 5V papan ke rel bawah" id="wiring54b" role="img" viewbox="0 0 800 400" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring for the code lock: the keypad (bottom half) and the servo (top half, signal to D10). Board GND and 5V go to the rails. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">التوصيل لقفل الرمز: لوحة المفاتيح (النصف السفلي) والسيرفو (النصف العلوي، الإشارة إلى D10). GND و5V اللوحة إلى السكتين. على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Pengkabelan kunci kode: keypad (setengah bawah) dan servo (setengah atas, sinyal ke D10). GND dan 5V papan ke rel. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-4"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-5-4"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-5-4"></span></p>
+<ul class="checklist" data-key="arduino-5-4">
+<li><label><input type="checkbox"/><span><span class="q">"Keypad.h: No such file".</span><span class="fix" lang="en">Install the library: Library Manager → Keypad (Mark Stanley, Alexander Brevig).</span>
+<span class="fix" lang="ar">ثبّت المكتبة: Library Manager ← Keypad (Mark Stanley, Alexander Brevig).</span>
+<span class="fix" lang="id">Pasang pustaka: Library Manager → Keypad (Mark Stanley, Alexander Brevig).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Nothing is printed.</span>
+<span class="q" lang="ar">لا شيء يُطبع.</span>
+<span class="q" lang="id">Tidak ada yang tercetak.</span><span class="fix" lang="en">Check that <code>Serial.begin(9600);</code> is in setup() and that you print only when <code>key != NO_KEY</code>.</span>
+<span class="fix" lang="ar">تأكد من وجود <code>Serial.begin(9600);</code> في setup() ومن أنك تطبع فقط عندما <code>key != NO_KEY</code>.</span>
+<span class="fix" lang="id">Pastikan <code>Serial.begin(9600);</code> ada di setup() dan kamu mencetak hanya saat <code>key != NO_KEY</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The wrong keys come out (5 prints 8).</span>
+<span class="q" lang="ar">تخرج مفاتيح خاطئة (5 تطبع 8).</span>
+<span class="q" lang="id">Tombol yang keluar salah (5 mencetak 8).</span><span class="fix" lang="en">Rows and columns are swapped or the plug is turned around. Swap <code>rowPins</code> and <code>colPins</code>, or turn the plug.</span>
+<span class="fix" lang="ar">الصفوف والأعمدة مقلوبة أو القابس معكوس. بدّل <code>rowPins</code> و<code>colPins</code>، أو اقلب القابس.</span>
+<span class="fix" lang="id">Baris dan kolom tertukar atau colokan terbalik. Tukar <code>rowPins</code> dan <code>colPins</code>, atau balik colokannya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">One whole row or column does nothing.</span>
+<span class="q" lang="ar">صف كامل أو عمود كامل لا يعمل.</span>
+<span class="q" lang="id">Satu baris atau kolom penuh tidak bekerja.</span><span class="fix" lang="en">That wire is loose or in the wrong column of the breadboard.</span>
+<span class="fix" lang="ar">ذلك السلك مفكوك أو في عمود خاطئ من لوحة التجارب.</span>
+<span class="fix" lang="id">Kabel itu longgar atau ada di kolom breadboard yang salah.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The number is far too big (4 then 2 gives 5250).</span>
+<span class="q" lang="ar">الرقم كبير جداً (4 ثم 2 تعطي 5250).</span>
+<span class="q" lang="id">Angkanya jauh terlalu besar (4 lalu 2 menjadi 5250).</span><span class="fix" lang="en">Use <code>key - '0'</code>. Without it you add the sign code of '2' (50), not 2.</span>
+<span class="fix" lang="ar">استخدم <code>key - '0'</code>. بدونها تجمع رمز العلامة '2' (50) وليس 2.</span>
+<span class="fix" lang="id">Pakai <code>key - '0'</code>. Tanpanya kamu menambah kode tanda '2' (50), bukan 2.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The right code says "Wrong code".</span>
+<span class="q" lang="ar">الرمز الصحيح يقول "Wrong code".</span>
+<span class="q" lang="id">Kode yang benar malah "Wrong code".</span><span class="fix" lang="en">Set <code>count = 0</code> after every # and after *. Old keys may still be in the list.</span>
+<span class="fix" lang="ar">اجعل <code>count = 0</code> بعد كل # وبعد *. قد تبقى مفاتيح قديمة في القائمة.</span>
+<span class="fix" lang="id">Set <code>count = 0</code> setelah setiap # dan setelah *. Tombol lama mungkin masih ada di daftar.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. How many wires does a 4×4 keypad need? Why not 16?</summary>
+<summary lang="ar">1. كم سلكاً تحتاج لوحة مفاتيح 4×4؟ لماذا لا 16؟</summary>
+<summary lang="id">1. Berapa kabel yang dibutuhkan keypad 4×4? Mengapa bukan 16?</summary><div class="answer" lang="en">8. Each key joins one of 4 row wires to one of 4 column wires.</div>
+<div class="answer" lang="ar">8. كل مفتاح يصل أحد أسلاك الصفوف الأربعة بأحد أسلاك الأعمدة الأربعة.</div>
+<div class="answer" lang="id">8. Setiap tombol menghubungkan satu dari 4 kabel baris ke satu dari 4 kabel kolom.</div></details>
+<details><summary lang="en">2. What is <code>'7' - '0'</code>?</summary>
+<summary lang="ar">2. ما قيمة <code>'7' - '0'</code>؟</summary>
+<summary lang="id">2. Berapa <code>'7' - '0'</code>?</summary><div class="answer" lang="en">The number 7.</div>
+<div class="answer" lang="ar">الرقم 7.</div>
+<div class="answer" lang="id">Angka 7.</div></details>
+<details><summary lang="en">3. You press 3, 0, 5. What is <code>number</code>?</summary>
+<summary lang="ar">3. تضغط 3 ثم 0 ثم 5. ما قيمة <code>number</code>؟</summary>
+<summary lang="id">3. Kamu menekan 3, 0, 5. Berapa <code>number</code>?</summary><div class="answer">305: 0 → 3 → 30 → 305.</div></details>
+<details><summary lang="en">4. What does <code>getKey()</code> give when no key was pressed?</summary>
+<summary lang="ar">4. ماذا تعطي <code>getKey()</code> عندما لا يُضغط أي مفتاح؟</summary>
+<summary lang="id">4. Apa yang diberikan <code>getKey()</code> saat tidak ada tombol ditekan?</summary><div class="answer"><code>NO_KEY</code>.</div></details>
+<details><summary lang="en">5. Why do we reset <code>count</code> to 0 after #?</summary>
+<summary lang="ar">5. لماذا نعيد <code>count</code> إلى 0 بعد #؟</summary>
+<summary lang="id">5. Mengapa kita mengembalikan <code>count</code> ke 0 setelah #?</summary><div class="answer" lang="en">So the next code starts at place 0 of the list again.</div>
+<div class="answer" lang="ar">ليبدأ الرمز التالي من المكان 0 في القائمة مجدداً.</div>
+<div class="answer" lang="id">Supaya kode berikutnya mulai lagi dari tempat 0 di daftar.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>#include &lt;Keypad.h&gt;</code></td><td lang="en">The keypad library</td>
+<td lang="ar">مكتبة لوحة المفاتيح</td>
+<td lang="id">Pustaka keypad</td></tr>
+<tr><td><code>Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);</code></td><td lang="en">Make the keypad</td>
+<td lang="ar">أنشئ لوحة المفاتيح</td>
+<td lang="id">Membuat keypad</td></tr>
+<tr><td><code>char key = keypad.getKey();</code></td><td lang="en">The key, once per press</td>
+<td lang="ar">المفتاح، مرة واحدة لكل ضغطة</td>
+<td lang="id">Tombolnya, sekali per tekanan</td></tr>
+<tr><td><code>if (key != NO_KEY)</code></td><td lang="en">A key was pressed</td>
+<td lang="ar">ضُغط مفتاح</td>
+<td lang="id">Sebuah tombol ditekan</td></tr>
+<tr><td><code>key &gt;= '0' &amp;&amp; key &lt;= '9'</code></td><td lang="en">Any digit</td>
+<td lang="ar">أي رقم</td>
+<td lang="id">Angka apa saja</td></tr>
+<tr><td><code>key - '0'</code></td><td lang="en">The digit as a number</td>
+<td lang="ar">الرقم كعدد</td>
+<td lang="id">Angka sebagai bilangan</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="5-3-joystick.html" lang="en"><small>← Previous lesson</small>5.3 Joystick</a>
+<a href="5-3-joystick.html" lang="ar"><small>→ الدرس السابق</small>5.3 عصا التحكم</a>
+<a href="5-3-joystick.html" lang="id"><small>← Pelajaran sebelumnya</small>5.3 Joystick</a>
+<a class="next" href="6-1-reaction-game.html" lang="en"><small>Next lesson →</small>6.1 Reaction game</a>
+<a class="next" href="6-1-reaction-game.html" lang="ar"><small>الدرس التالي ←</small>6.1 لعبة ردّ الفعل</a>
+<a class="next" href="6-1-reaction-game.html" lang="id"><small>Pelajaran berikutnya →</small>6.1 Game refleks</a>
+</nav>
+<footer lang="en">Arduino · Part 5 · Lesson 5.4</footer>
+<footer lang="ar">Arduino · الجزء 5 · الدرس 5.4</footer>
+<footer lang="id">Arduino · Bagian 5 · Pelajaran 5.4</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -300,7 +519,7 @@ for (int i = 0; i &lt; 4; i++) {
       { from: "19a", to: "T-19", color: "#1B2A41" }, { from: "20a", to: "T+20", color: "#C62F2F" },
       { from: "GND2", to: "B-4", color: "#1B2A41", lane: 0 }, { from: "5V", to: "B+5", color: "#C62F2F", lane: 1 } ]) });
   var NM = ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"];
-  Circuit.pinmap(document.getElementById("pins54"), { y: 130, pins: COL.map(function (c, i) { return { pin: "D" + (i + 2), text: "keypad " + NM[i], color: c }; }) });
+  Circuit.pinmap(document.getElementById("pins54"), { y: 130, pins: COL.map(function (c, i) { return { pin: "D" + (i + 2), text: I18N.f({en:"keypad {n}",ar:"لوحة المفاتيح {n}",id:"keypad {n}"},{n:NM[i]}), color: c }; }) });
 
   /* matrix lab */
   var svg = document.getElementById("mx"), out = document.getElementById("mxOut"), NS = "http://www.w3.org/2000/svg";
@@ -314,13 +533,13 @@ for (int i = 0; i &lt; 4; i++) {
   }
   LAB.forEach(function (row, r) {
     row.split("").forEach(function (lab, c) {
-      var g = mk("g", { "class": "key", tabindex: 0, role: "button", "aria-label": "Key " + lab });
+      var g = mk("g", { "class": "key", tabindex: 0, role: "button", "aria-label": I18N.f({en:"Key {k}",ar:"المفتاح {k}",id:"Tombol {k}"},{k:lab}) });
       mk("rect", { x: 55 + c * 50, y: 26 + r * 50, width: 30, height: 28, rx: 5 }, g);
       var tx = mk("text", { x: 70 + c * 50, y: 45 + r * 50, "font-size": 14, "font-weight": 700, fill: "#1B2A41", "text-anchor": "middle" }, g); tx.textContent = lab;
       function press() {
         keys.forEach(function (k) { k.classList.remove("on"); }); g.classList.add("on");
         rows.forEach(function (w, k) { w.classList.toggle("on", k === r); }); cols.forEach(function (w, k) { w.classList.toggle("on", k === c); });
-        out.innerHTML = "Row <b>R" + (r + 1) + "</b> (pin " + (r + 2) + ") touches column <b>C" + (c + 1) + "</b> (pin " + (c + 6) + ").<br>keys[" + r + "][" + c + "] = <b>'" + lab + "'</b> → getKey() gives '" + lab + "'";
+        out.innerHTML = I18N.f({en:"Row <b>R{r}</b> (pin {pr}) touches column <b>C{c}</b> (pin {pc}).<br>keys[{r0}][{c0}] = <b>'{k}'</b> → getKey() gives '{k}'",ar:"الصف <b>R{r}</b> (الدبوس {pr}) يلمس العمود <b>C{c}</b> (الدبوس {pc}).<br>keys[{r0}][{c0}] = <b>'{k}'</b> ← تعطي getKey() القيمة '{k}'",id:"Baris <b>R{r}</b> (pin {pr}) menyentuh kolom <b>C{c}</b> (pin {pc}).<br>keys[{r0}][{c0}] = <b>'{k}'</b> → getKey() memberi '{k}'"},{r:(r + 1),pr:(r + 2),c:(c + 1),pc:(c + 6),r0:r,c0:c,k:lab});
       }
       g.addEventListener("click", press);
       g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
@@ -339,71 +558,71 @@ for (int i = 0; i &lt; 4; i++) {
     "byte rowPins[ROWS] = {2, 3, 4, 5};\nbyte colPins[COLS] = {6, 7, 8, 9};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\n";
   function K(list, gap) { var t = 300; return list.split("").map(function (k) { var e = [t, k]; t += gap || 200; return e; }); }
   function L(r) { return r.lines.map(function (l) { return l.trim(); }).filter(function (l) { return l; }); }
-  function seq(r, want, what) { var l = L(r); for (var i = 0; i < want.length; i++) if (l[i] !== want[i]) return (what || "Line " + (i + 1)) + " should be \"" + want[i] + "\" but is \"" + (l[i] === undefined ? "(nothing)" : l[i]) + "\"."; return true; }
+  function seq(r, want, what) { var l = L(r); for (var i = 0; i < want.length; i++) if (l[i] !== want[i]) return I18N.f({en:"{w} should be \"{x}\" but is \"{y}\".",ar:"{w} يجب أن يكون \"{x}\" لكنه \"{y}\".",id:"{w} seharusnya \"{x}\" tetapi ternyata \"{y}\"."},{w:(what || I18N.f({en:"Line {n}",ar:"السطر {n}",id:"Baris {n}"},{n:i + 1})),x:want[i],y:(l[i] === undefined ? I18N.t({"en": "(nothing)", "ar": "(لا شيء)", "id": "(tidak ada)"}) : l[i])}); return true; }
   var LOOP = "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key != NO_KEY) {\n\n  }\n}\n";
 
   TaskKit.mount(document.getElementById("turn-keys"), {
     id: "arduino-5-4-turn-keys", kind: "turn",
-    title: "Say which key",
-    html: "<p>For every key pressed, print <code>Key: 5</code> (with the key that was pressed). Press ▶ Run and click the keys under the code.</p>",
+    title: I18N.t({"en":"Say which key","ar":"اذكر المفتاح","id":"Sebutkan tombolnya"}),
+    html: I18N.t({"en":"<p>For every key pressed, print <code>Key: 5</code> (with the key that was pressed). Press ▶ Run and click the keys under the code.</p>","ar":"<p>لكل مفتاح يُضغط اطبع <code>Key: 5</code> (مع المفتاح الذي ضُغط). اضغط ▶ Run وانقر على المفاتيح تحت الشيفرة.</p>","id":"<p>Untuk setiap tombol yang ditekan, cetak <code>Key: 5</code> (dengan tombol yang ditekan). Tekan ▶ Run dan klik tombol di bawah kode.</p>"}),
     parts: [KPD],
-    example: "Key: 1\nKey: 5\nKey: #\nKey: D", exampleTitle: "The checker presses 1, 5, #, D. Your output:",
+    example: "Key: 1\nKey: 5\nKey: #\nKey: D", exampleTitle: I18N.t({"en":"The checker presses 1, 5, #, D. Your output:","ar":"يضغط المدقّق 1 و5 و# وD. مخرجاتك:","id":"Pemeriksa menekan 1, 5, #, D. Keluaranmu:"}),
     starter: HEAD + LOOP,
     run: { loops: 1, keys: K("15#D"), untilMs: 1300 },
-    hints: ["Inside the if: Serial.print(\"Key: \");", "Then Serial.println(key);"],
+    hints: [I18N.t({"en":"Inside the if: Serial.print(\"Key: \");","ar":"داخل if: Serial.print(\"Key: \");","id":"Di dalam if: Serial.print(\"Key: \");"}), I18N.t({"en":"Then Serial.println(key);","ar":"ثم Serial.println(key);","id":"Lalu Serial.println(key);"})],
     checks: [
-      { label: "Prints <code>Key: 1</code> and <code>Key: 5</code>", test: function (r) { return seq(r, ["Key: 1", "Key: 5"]); } },
-      { label: "Also the signs: <code>Key: #</code>, <code>Key: D</code>", test: function (r) { var s = seq(r, ["Key: 1", "Key: 5", "Key: #", "Key: D"]); return s === true && L(r).length === 4 || (s === true ? "Found " + L(r).length + " lines (should be 4). Print only when key != NO_KEY." : s); } }
+      { label: I18N.t({"en":"Prints <code>Key: 1</code> and <code>Key: 5</code>","ar":"يطبع <code>Key: 1</code> و<code>Key: 5</code>","id":"Mencetak <code>Key: 1</code> dan <code>Key: 5</code>"}), test: function (r) { return seq(r, ["Key: 1", "Key: 5"]); } },
+      { label: I18N.t({"en":"Also the signs: <code>Key: #</code>, <code>Key: D</code>","ar":"وكذلك العلامات: <code>Key: #</code> و<code>Key: D</code>","id":"Juga tandanya: <code>Key: #</code>, <code>Key: D</code>"}), test: function (r) { var s = seq(r, ["Key: 1", "Key: 5", "Key: #", "Key: D"]); return s === true && L(r).length === 4 || (s === true ? I18N.f({en:"Found {n} lines (should be 4). Print only when key != NO_KEY.",ar:"وجدت {n} أسطر (المفروض 4). اطبع فقط عندما key != NO_KEY.",id:"Ditemukan {n} baris (seharusnya 4). Cetak hanya saat key != NO_KEY."},{n:L(r).length}) : s); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-react"), {
     id: "arduino-5-4-turn-react", kind: "turn",
-    title: "Sort the keys",
-    html: "<p>Print <code>Digit 7</code> for a digit, <code>Letter B</code> for A, B, C or D, <code>Star</code> for * and <code>Hash</code> for #.</p>",
+    title: I18N.t({"en":"Sort the keys","ar":"رتّب المفاتيح","id":"Urutkan tombolnya"}),
+    html: I18N.t({"en":"<p>Print <code>Digit 7</code> for a digit, <code>Letter B</code> for A, B, C or D, <code>Star</code> for * and <code>Hash</code> for #.</p>","ar":"<p>اطبع <code>Digit 7</code> للرقم، و<code>Letter B</code> لـ A أو B أو C أو D، و<code>Star</code> لـ * و<code>Hash</code> لـ #.</p>","id":"<p>Cetak <code>Digit 7</code> untuk angka, <code>Letter B</code> untuk A, B, C atau D, <code>Star</code> untuk * dan <code>Hash</code> untuk #.</p>"}),
     parts: [KPD],
-    example: "Digit 7\nLetter B\nStar\nDigit 0\nHash\nLetter D", exampleTitle: "The checker presses 7, B, *, 0, #, D. Your output:",
-    exampleNote: "Letters are in order too: key >= 'A' && key <= 'D'.",
+    example: "Digit 7\nLetter B\nStar\nDigit 0\nHash\nLetter D", exampleTitle: I18N.t({"en":"The checker presses 7, B, *, 0, #, D. Your output:","ar":"يضغط المدقّق 7 وB و* و0 و# وD. مخرجاتك:","id":"Pemeriksa menekan 7, B, *, 0, #, D. Keluaranmu:"}),
+    exampleNote: I18N.t({"en":"Letters are in order too: key >= 'A' && key <= 'D'.","ar":"الحروف مرتبة أيضاً: key >= 'A' && key <= 'D'.","id":"Huruf juga berurutan: key >= 'A' && key <= 'D'."}),
     starter: HEAD + LOOP,
     run: { loops: 1, keys: K("7B*0#D"), untilMs: 1700 },
     hints: ["if (key >= '0' && key <= '9') { Serial.print(\"Digit \"); Serial.println(key); }", "else if (key >= 'A' && key <= 'D') { Serial.print(\"Letter \"); Serial.println(key); }", "else if (key == '*') { ... } else if (key == '#') { ... }"],
     checks: [
-      { label: "Digits: <code>Digit 7</code>, <code>Digit 0</code>", test: function (r) { var l = L(r); return l[0] === "Digit 7" && l[3] === "Digit 0" || "Lines 1 and 4 are \"" + (l[0] || "") + "\" and \"" + (l[3] || "") + "\"."; } },
-      { label: "Letters: <code>Letter B</code>, <code>Letter D</code>", test: function (r) { var l = L(r); return l[1] === "Letter B" && l[5] === "Letter D" || "Lines 2 and 6 are \"" + (l[1] || "") + "\" and \"" + (l[5] || "") + "\"."; } },
-      { label: "<code>Star</code> and <code>Hash</code>", test: function (r) { var l = L(r); return l[2] === "Star" && l[4] === "Hash" && l.length === 6 || "Lines 3 and 5 are \"" + (l[2] || "") + "\" and \"" + (l[4] || "") + "\" (" + l.length + " lines in total, should be 6)."; } }
+      { label: I18N.t({"en":"Digits: <code>Digit 7</code>, <code>Digit 0</code>","ar":"الأرقام: <code>Digit 7</code> و<code>Digit 0</code>","id":"Angka: <code>Digit 7</code>, <code>Digit 0</code>"}), test: function (r) { var l = L(r); return l[0] === "Digit 7" && l[3] === "Digit 0" || I18N.f({en:"Lines 1 and 4 are \"{a}\" and \"{b}\".",ar:"السطران 1 و4 هما \"{a}\" و\"{b}\".",id:"Baris 1 dan 4 adalah \"{a}\" dan \"{b}\"."},{a:(l[0] || ""),b:(l[3] || "")}); } },
+      { label: I18N.t({"en":"Letters: <code>Letter B</code>, <code>Letter D</code>","ar":"الحروف: <code>Letter B</code> و<code>Letter D</code>","id":"Huruf: <code>Letter B</code>, <code>Letter D</code>"}), test: function (r) { var l = L(r); return l[1] === "Letter B" && l[5] === "Letter D" || I18N.f({en:"Lines 2 and 6 are \"{a}\" and \"{b}\".",ar:"السطران 2 و6 هما \"{a}\" و\"{b}\".",id:"Baris 2 dan 6 adalah \"{a}\" dan \"{b}\"."},{a:(l[1] || ""),b:(l[5] || "")}); } },
+      { label: I18N.t({"en":"<code>Star</code> and <code>Hash</code>","ar":"<code>Star</code> و<code>Hash</code>","id":"<code>Star</code> dan <code>Hash</code>"}), test: function (r) { var l = L(r); return l[2] === "Star" && l[4] === "Hash" && l.length === 6 || I18N.f({en:"Lines 3 and 5 are \"{a}\" and \"{b}\" ({n} lines in total, should be 6).",ar:"السطران 3 و5 هما \"{a}\" و\"{b}\" ({n} أسطر في المجموع، المفروض 6).",id:"Baris 3 dan 5 adalah \"{a}\" dan \"{b}\" (total {n} baris, seharusnya 6)."},{a:(l[2] || ""),b:(l[4] || ""),n:l.length}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-number"), {
     id: "arduino-5-4-turn-number", kind: "turn",
-    title: "Number entry",
-    html: "<p>Build a number from the digits. <b>#</b> prints <code>Number: 42</code> and starts again from 0. <b>*</b> prints <code>Cleared</code> and starts again from 0.</p>",
+    title: I18N.t({"en":"Number entry","ar":"إدخال رقم","id":"Memasukkan angka"}),
+    html: I18N.t({"en":"<p>Build a number from the digits. <b>#</b> prints <code>Number: 42</code> and starts again from 0. <b>*</b> prints <code>Cleared</code> and starts again from 0.</p>","ar":"<p>ابنِ رقماً من الأرقام. المفتاح <b>#</b> يطبع <code>Number: 42</code> ويبدأ من 0 مجدداً. المفتاح <b>*</b> يطبع <code>Cleared</code> ويبدأ من 0 مجدداً.</p>","id":"<p>Susun angka dari digit-digitnya. <b>#</b> mencetak <code>Number: 42</code> dan mulai lagi dari 0. <b>*</b> mencetak <code>Cleared</code> dan mulai lagi dari 0.</p>"}),
     parts: [KPD],
-    example: "Number: 42\nNumber: 7\nCleared\nNumber: 305", exampleTitle: "The checker presses 4 2 # 7 # 1 2 * 3 0 5 #. Your output:",
+    example: "Number: 42\nNumber: 7\nCleared\nNumber: 305", exampleTitle: I18N.t({"en":"The checker presses 4 2 # 7 # 1 2 * 3 0 5 #. Your output:","ar":"يضغط المدقّق 4 2 # 7 # 1 2 * 3 0 5 #. مخرجاتك:","id":"Pemeriksa menekan 4 2 # 7 # 1 2 * 3 0 5 #. Keluaranmu:"}),
     starter: HEAD + "int number = 0;\n\n" + LOOP,
     run: { loops: 1, keys: K("42#7#12*305#"), untilMs: 2800 },
     hints: ["if (key >= '0' && key <= '9') { number = number * 10 + (key - '0'); }", "if (key == '#') { Serial.print(\"Number: \"); Serial.println(number); number = 0; }", "if (key == '*') { Serial.println(\"Cleared\"); number = 0; }"],
     checks: [
-      { label: "4 2 # → <code>Number: 42</code>", test: function (r) { return L(r)[0] === "Number: 42" || "Line 1 is \"" + (L(r)[0] || "") + "\". Use key - '0' and number * 10."; } },
-      { label: "Starts again: 7 # → <code>Number: 7</code>", test: function (r) { return L(r)[1] === "Number: 7" || "Line 2 is \"" + (L(r)[1] || "") + "\". Set number = 0 after #."; } },
-      { label: "* clears: <code>Cleared</code>, then <code>Number: 305</code>", test: function (r) { return seq(r, ["Number: 42", "Number: 7", "Cleared", "Number: 305"]); } }
+      { label: I18N.t({"en":"4 2 # → <code>Number: 42</code>","ar":"4 2 # ← <code>Number: 42</code>","id":"4 2 # → <code>Number: 42</code>"}), test: function (r) { return L(r)[0] === "Number: 42" || I18N.f({en:"Line 1 is \"{a}\". Use key - '0' and number * 10.",ar:"السطر 1 هو \"{a}\". استخدم key - '0' وnumber * 10.",id:"Baris 1 adalah \"{a}\". Pakai key - '0' dan number * 10."},{a:(L(r)[0] || "")}); } },
+      { label: I18N.t({"en":"Starts again: 7 # → <code>Number: 7</code>","ar":"يبدأ من جديد: 7 # ← <code>Number: 7</code>","id":"Mulai lagi: 7 # → <code>Number: 7</code>"}), test: function (r) { return L(r)[1] === "Number: 7" || I18N.f({en:"Line 2 is \"{a}\". Set number = 0 after #.",ar:"السطر 2 هو \"{a}\". اجعل number = 0 بعد #.",id:"Baris 2 adalah \"{a}\". Set number = 0 setelah #."},{a:(L(r)[1] || "")}); } },
+      { label: I18N.t({"en":"* clears: <code>Cleared</code>, then <code>Number: 305</code>","ar":"* تمسح: <code>Cleared</code>، ثم <code>Number: 305</code>","id":"* menghapus: <code>Cleared</code>, lalu <code>Number: 305</code>"}), test: function (r) { return seq(r, ["Number: 42", "Number: 7", "Cleared", "Number: 305"]); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-remember"), {
     id: "arduino-5-4-turn-remember", kind: "turn",
     title: "Backwards",
-    html: "<p>Keep the digits in a list <code>char typed[4]</code>. When 4 digits are in, print them <b>backwards</b> like <code>Backwards: 4321</code>, then start again.</p>",
+    html: I18N.t({"en":"<p>Keep the digits in a list <code>char typed[4]</code>. When 4 digits are in, print them <b>backwards</b> like <code>Backwards: 4321</code>, then start again.</p>","ar":"<p>احفظ الأرقام في قائمة <code>char typed[4]</code>. عندما تصير 4 أرقام اطبعها <b>معكوسة</b> مثل <code>Backwards: 4321</code>، ثم ابدأ من جديد.</p>","id":"<p>Simpan digit di daftar <code>char typed[4]</code>. Saat sudah 4 digit, cetak <b>terbalik</b> seperti <code>Backwards: 4321</code>, lalu mulai lagi.</p>"}),
     parts: [KPD],
-    example: "Backwards: 4321\nBackwards: 0897", exampleTitle: "The checker presses 1 2 3 4 7 9 8 0. Your output:",
-    exampleNote: "Go through the list from place 3 down to place 0.",
+    example: "Backwards: 4321\nBackwards: 0897", exampleTitle: I18N.t({"en":"The checker presses 1 2 3 4 7 9 8 0. Your output:","ar":"يضغط المدقّق 1 2 3 4 7 9 8 0. مخرجاتك:","id":"Pemeriksa menekan 1 2 3 4 7 9 8 0. Keluaranmu:"}),
+    exampleNote: I18N.t({"en":"Go through the list from place 3 down to place 0.","ar":"مرّ على القائمة من المكان 3 نزولاً إلى المكان 0.","id":"Telusuri daftar dari tempat 3 turun ke tempat 0."}),
     starter: HEAD + "char typed[4];\nint count = 0;\n\n" + LOOP,
     run: { loops: 1, keys: K("12347980"), untilMs: 2000 },
     hints: ["if (key >= '0' && key <= '9') { typed[count] = key; count++; }", "if (count == 4) { Serial.print(\"Backwards: \"); for (int i = 3; i >= 0; i--) { Serial.print(typed[i]); } Serial.println(); count = 0; }"],
     checks: [
-      { label: "Uses a list", test: function (r) { return /\w+\s*\[\s*\w+\s*\]\s*=\s*key/.test(r.clean) || "Store each key in the list: typed[count] = key;"; } },
-      { label: "First code: <code>Backwards: 4321</code>", test: function (r) { return L(r)[0] === "Backwards: 4321" || "Line 1 is \"" + (L(r)[0] || "") + "\"."; } },
-      { label: "Starts again: <code>Backwards: 0897</code>", test: function (r) { return L(r)[1] === "Backwards: 0897" && L(r).length === 2 || "Line 2 is \"" + (L(r)[1] || "") + "\" (" + L(r).length + " lines, should be 2). Set count = 0 after printing."; } }
+      { label: I18N.t({"en":"Uses a list","ar":"يستخدم قائمة","id":"Memakai daftar"}), test: function (r) { return /\w+\s*\[\s*\w+\s*\]\s*=\s*key/.test(r.clean) || "Store each key in the list: typed[count] = key;"; } },
+      { label: I18N.t({"en":"First code: <code>Backwards: 4321</code>","ar":"الرمز الأول: <code>Backwards: 4321</code>","id":"Kode pertama: <code>Backwards: 4321</code>"}), test: function (r) { return L(r)[0] === "Backwards: 4321" || I18N.f({en:"Line 1 is \"{a}\".",ar:"السطر 1 هو \"{a}\".",id:"Baris 1 adalah \"{a}\"."},{a:(L(r)[0] || "")}); } },
+      { label: I18N.t({"en":"Starts again: <code>Backwards: 0897</code>","ar":"يبدأ من جديد: <code>Backwards: 0897</code>","id":"Mulai lagi: <code>Backwards: 0897</code>"}), test: function (r) { return L(r)[1] === "Backwards: 0897" && L(r).length === 2 || I18N.f({en:"Line 2 is \"{a}\" ({n} lines, should be 2). Set count = 0 after printing.",ar:"السطر 2 هو \"{a}\" ({n} أسطر، المفروض 2). اجعل count = 0 بعد الطباعة.",id:"Baris 2 adalah \"{a}\" ({n} baris, seharusnya 2). Set count = 0 setelah mencetak."},{a:(L(r)[1] || ""),n:L(r).length}); } }
     ]
   });
 
@@ -411,22 +630,19 @@ for (int i = 0; i &lt; 4; i++) {
             [2300, "1"], [2500, "2"], [2700, "3"], [2900, "4"], [3100, "#"], [6600, "1"], [6800, "2"], [7000, "3"], [7200, "#"]];
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-5-4-test", kind: "project",
-    title: "Code lock",
-    html: "<ul><li>At the start: servo on pin 10 at <b>0°</b> (locked), print <code>Enter code</code>.</li>" +
-      "<li>Digits go into a list (at most 4).</li>" +
-      "<li><b>*</b> prints <code>Cleared</code> and empties the list.</li>" +
-      "<li><b>#</b> checks: exactly 4 digits and all equal to <b>1234</b> → print <code>Open</code>, servo to 90°, wait 3 seconds, servo to 0°, print <code>Locked</code>. Otherwise print <code>Wrong code</code>. Either way the list starts empty again.</li></ul>",
-    parts: [KPD, { type: "servo", pin: 10, label: "door bolt" }],
-    example: "Enter code\nWrong code\nCleared\nOpen\nLocked\nWrong code", exampleTitle: "The checker types 1235#, 12*, 1234#, 123#. Your output:",
-    exampleNote: "123# is wrong too: only 3 digits.",
+    title: I18N.t({"en":"Code lock","ar":"قفل الرمز","id":"Kunci kode"}),
+    html: I18N.t({"en":"<ul><li>At the start: servo on pin 10 at <b>0°</b> (locked), print <code>Enter code</code>.</li><li>Digits go into a list (at most 4).</li><li><b>*</b> prints <code>Cleared</code> and empties the list.</li><li><b>#</b> checks: exactly 4 digits and all equal to <b>1234</b> → print <code>Open</code>, servo to 90°, wait 3 seconds, servo to 0°, print <code>Locked</code>. Otherwise print <code>Wrong code</code>. Either way the list starts empty again.</li></ul>","ar":"<ul><li>عند البداية: السيرفو على الدبوس 10 عند <b>0°</b> (مقفل)، واطبع <code>Enter code</code>.</li><li>الأرقام تدخل في قائمة (4 على الأكثر).</li><li><b>*</b> تطبع <code>Cleared</code> وتفرّغ القائمة.</li><li><b>#</b> تفحص: 4 أرقام بالضبط وكلها تساوي <b>1234</b> ← اطبع <code>Open</code>، السيرفو إلى 90°، انتظر 3 ثوانٍ، السيرفو إلى 0°، اطبع <code>Locked</code>. وإلا اطبع <code>Wrong code</code>. في الحالتين تبدأ القائمة فارغة من جديد.</li></ul>","id":"<ul><li>Saat mulai: servo di pin 10 pada <b>0°</b> (terkunci), cetak <code>Enter code</code>.</li><li>Digit masuk ke daftar (paling banyak 4).</li><li><b>*</b> mencetak <code>Cleared</code> dan mengosongkan daftar.</li><li><b>#</b> memeriksa: tepat 4 digit dan semuanya sama dengan <b>1234</b> → cetak <code>Open</code>, servo ke 90°, tunggu 3 detik, servo ke 0°, cetak <code>Locked</code>. Jika tidak, cetak <code>Wrong code</code>. Dalam kedua kasus daftar mulai kosong lagi.</li></ul>"}),
+    parts: [KPD, { type: "servo", pin: 10, label: I18N.t({"en":"door bolt","ar":"مزلاج الباب","id":"selot pintu"}) }],
+    example: "Enter code\nWrong code\nCleared\nOpen\nLocked\nWrong code", exampleTitle: I18N.t({"en":"The checker types 1235#, 12*, 1234#, 123#. Your output:","ar":"يكتب المدقّق 1235# و12* و1234# و123#. مخرجاتك:","id":"Pemeriksa mengetik 1235#, 12*, 1234#, 123#. Keluaranmu:"}),
+    exampleNote: I18N.t({"en":"123# is wrong too: only 3 digits.","ar":"123# خاطئة أيضاً: 3 أرقام فقط.","id":"123# juga salah: hanya 3 digit."}),
     starter: "// Code lock\n#include <Servo.h>\n" + HEAD + "Servo bolt;\nchar secret[4] = {'1', '2', '3', '4'};\nchar typed[4];\nint count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  bolt.attach(10);\n  bolt.write(0);\n\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (key != NO_KEY) {\n\n  }\n}\n",
     run: { loops: 1, keys: TK, untilMs: 7600 },
     hints: ["Digit: if (count < 4) { typed[count] = key; count++; }", "On #: bool same = (count == 4); then the for loop: if (typed[i] != secret[i]) { same = false; }", "if (same) { Serial.println(\"Open\"); bolt.write(90); delay(3000); bolt.write(0); Serial.println(\"Locked\"); } else { Serial.println(\"Wrong code\"); } count = 0;"],
     checks: [
-      { label: "Starts locked (0°) and prints <code>Enter code</code>", test: function (r) { return r.servoAt(10, 200) === 0 && L(r)[0] === "Enter code" || "At the start the bolt is at " + (r.servoAt(10, 200) === null ? "no angle" : r.servoAt(10, 200) + "°") + " and line 1 is \"" + (L(r)[0] || "") + "\"."; } },
-      { label: "1235# → <code>Wrong code</code>, 12* → <code>Cleared</code>", test: function (r) { return seq(r, ["Enter code", "Wrong code", "Cleared"]); } },
-      { label: "1234# → <code>Open</code>, bolt at 90° for 3 s", test: function (r) { var s = seq(r, ["Enter code", "Wrong code", "Cleared", "Open"]); if (s !== true) return s; return r.servoAt(10, 3500) === 90 && r.servoAt(10, 5900) === 90 || "After 1234# the bolt is at " + r.servoAt(10, 3500) + "° (3.5 s) and " + r.servoAt(10, 5900) + "° (5.9 s). It should stay at 90° for 3 s."; } },
-      { label: "Then <code>Locked</code> at 0°, and 123# is wrong", test: function (r) { var s = seq(r, ["Enter code", "Wrong code", "Cleared", "Open", "Locked", "Wrong code"]); if (s !== true) return s; return r.servoAt(10, 6500) === 0 && L(r).length === 6 || "After 3 s the bolt should go back to 0° (it is at " + r.servoAt(10, 6500) + "°)."; } }
+      { label: I18N.t({"en":"Starts locked (0°) and prints <code>Enter code</code>","ar":"يبدأ مقفلاً (0°) ويطبع <code>Enter code</code>","id":"Mulai terkunci (0°) dan mencetak <code>Enter code</code>"}), test: function (r) { return r.servoAt(10, 200) === 0 && L(r)[0] === "Enter code" || I18N.f({en:"At the start the bolt is at {a} and line 1 is \"{b}\".",ar:"عند البداية المزلاج عند {a} والسطر 1 هو \"{b}\".",id:"Saat mulai selot ada di {a} dan baris 1 adalah \"{b}\"."},{a:(r.servoAt(10, 200) === null ? I18N.t({"en":"no angle","ar":"بلا زاوية","id":"tanpa sudut"}) : r.servoAt(10, 200) + "°"),b:(L(r)[0] || "")}); } },
+      { label: I18N.t({"en":"1235# → <code>Wrong code</code>, 12* → <code>Cleared</code>","ar":"1235# ← <code>Wrong code</code>، 12* ← <code>Cleared</code>","id":"1235# → <code>Wrong code</code>, 12* → <code>Cleared</code>"}), test: function (r) { return seq(r, ["Enter code", "Wrong code", "Cleared"]); } },
+      { label: I18N.t({"en":"1234# → <code>Open</code>, bolt at 90° for 3 s","ar":"1234# ← <code>Open</code>، المزلاج عند 90° لمدة 3 ث","id":"1234# → <code>Open</code>, selot di 90° selama 3 d"}), test: function (r) { var s = seq(r, ["Enter code", "Wrong code", "Cleared", "Open"]); if (s !== true) return s; return r.servoAt(10, 3500) === 90 && r.servoAt(10, 5900) === 90 || I18N.f({en:"After 1234# the bolt is at {a}° (3.5 s) and {b}° (5.9 s). It should stay at 90° for 3 s.",ar:"بعد 1234# المزلاج عند {a}° (3.5 ث) و{b}° (5.9 ث). يجب أن يبقى عند 90° لمدة 3 ث.",id:"Setelah 1234# selot ada di {a}° (3,5 d) dan {b}° (5,9 d). Seharusnya tetap di 90° selama 3 d."},{a:r.servoAt(10, 3500),b:r.servoAt(10, 5900)}); } },
+      { label: I18N.t({"en":"Then <code>Locked</code> at 0°, and 123# is wrong","ar":"ثم <code>Locked</code> عند 0°، و123# خاطئة","id":"Lalu <code>Locked</code> di 0°, dan 123# salah"}), test: function (r) { var s = seq(r, ["Enter code", "Wrong code", "Cleared", "Open", "Locked", "Wrong code"]); if (s !== true) return s; return r.servoAt(10, 6500) === 0 && L(r).length === 6 || I18N.f({en:"After 3 s the bolt should go back to 0° (it is at {a}°).",ar:"بعد 3 ث يجب أن يعود المزلاج إلى 0° (هو عند {a}°).",id:"Setelah 3 d selot harus kembali ke 0° (sekarang di {a}°)."},{a:r.servoAt(10, 6500)}); } }
     ]
   });
 })();
