@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="دوالّك الخاصة" data-title-id="Fungsi Buatanmu Sendiri" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Your Own Functions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .fnparts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
   .fnparts div { border: 2px solid; border-radius: 14px; padding: 10px 14px; }
@@ -26,131 +27,222 @@
   .morse-out { font-family: Consolas, monospace; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.15em; min-height: 1.6em; word-break: break-all; }
   .morse-now { min-height: 1.6em; color: var(--ink-soft); }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 1</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 1.6</span>
-      <h1>Your own functions</h1>
-      <p>A <mark>function</mark> is a group of code lines with a name. Write it once, then use it again and again by its name. You already use functions: <code>Serial.println()</code> and <code>delay()</code>. Now you make your own.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="40" width="130" height="140" rx="10" fill="#17212F"/>
-        <g font-family="Consolas, monospace" font-size="12">
-          <text x="32" y="66" fill="#E6EDF3">void loop() {</text>
-          <text x="44" y="88" fill="#7DCFFF">letterS();</text>
-          <text x="44" y="108" fill="#7DCFFF">letterO();</text>
-          <text x="44" y="128" fill="#7DCFFF">letterS();</text>
-          <text x="32" y="150" fill="#E6EDF3">}</text>
-        </g>
-        <path d="M150 90 C 190 90, 190 80, 214 80" stroke="#D9621E" stroke-width="3" fill="none"/>
-        <circle cx="260" cy="80" r="34" fill="#FFE45C"/>
-        <circle cx="260" cy="80" r="50" fill="#FFE45C" opacity="0.3"/>
-        <text x="260" y="160" font-size="26" font-weight="800" fill="#1B2A41" text-anchor="middle" letter-spacing="4">··· — — — ···</text>
-        <text x="260" y="186" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">S  O  S</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#make">1. Make a function</a></li>
-      <li><a href="#jump">2. Jump in, jump back</a></li>
-      <li><a href="#project">3. Project: SOS light</a></li>
-      <li><a href="#return">4. Functions that answer</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Tinkercad or Arduino IDE 2</b><span>Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span></div>
-      <div><b>No wiring</b><span>We use the L light on the board.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Function</strong> – a group of code lines with a name</li>
-      <li><strong>Call</strong> – use a function by writing its name, like <code>dot();</code></li>
-      <li><strong>Parameter</strong> – a value you give to a function, inside the <code>( )</code></li>
-      <li><strong>return</strong> – the answer a function gives back</li>
-      <li><strong>void</strong> – "gives nothing back"</li>
-      <li><strong>Morse code</strong> – letters made of short (·) and long (—) signals</li>
-    </ul>
-  </section>
-
-  <section class="part" id="make">
-    <span class="part-num">Part 1</span>
-    <h2>Make a function</h2>
-    <p class="lead">A function has <mark>four parts</mark>. Write it <b>outside</b> setup() and loop(), for example below them.</p>
-    <div class="bigfn"><span class="a">void</span> <span class="b">printStars</span>(<span class="c">int n</span>) {
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 1</span>
+<span class="crumb" lang="ar">Arduino · الجزء 1</span>
+<span class="crumb" lang="id">Arduino · Bagian 1</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 1.6</span>
+<span class="part-num" lang="ar">الدرس 1.6</span>
+<span class="part-num" lang="id">Pelajaran 1.6</span>
+<h1 lang="en">Your own functions</h1>
+<h1 lang="ar">دوالّك الخاصة</h1>
+<h1 lang="id">Fungsi buatanmu sendiri</h1>
+<p lang="en">A <mark>function</mark> is a group of code lines with a name. Write it once, then use it again and again by its name. You already use functions: <code>Serial.println()</code> and <code>delay()</code>. Now you make your own.</p>
+<p lang="ar">الـ <mark>function</mark> (الدالة) مجموعة من أسطر الكود لها اسم. تكتبها مرة واحدة ثم تستخدمها مراراً باسمها. أنت تستخدم دوال بالفعل: <code>Serial.println()</code> و <code>delay()</code>. والآن ستصنع دوالّك.</p>
+<p lang="id"><mark>Function</mark> (fungsi) adalah sekelompok baris kode yang punya nama. Tulis sekali, lalu pakai berulang-ulang dengan namanya. Kamu sudah memakai fungsi: <code>Serial.println()</code> dan <code>delay()</code>. Sekarang kamu membuat fungsimu sendiri.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#17212F" height="140" rx="10" width="130" x="20" y="40"></rect>
+<g font-family="Consolas, monospace" font-size="12">
+<text fill="#E6EDF3" x="32" y="66">void loop() {</text>
+<text fill="#7DCFFF" x="44" y="88">letterS();</text>
+<text fill="#7DCFFF" x="44" y="108">letterO();</text>
+<text fill="#7DCFFF" x="44" y="128">letterS();</text>
+<text fill="#E6EDF3" x="32" y="150">}</text>
+</g>
+<path d="M150 90 C 190 90, 190 80, 214 80" fill="none" stroke="#D9621E" stroke-width="3"></path>
+<circle cx="260" cy="80" fill="#FFE45C" r="34"></circle>
+<circle cx="260" cy="80" fill="#FFE45C" opacity="0.3" r="50"></circle>
+<text fill="#1B2A41" font-size="26" font-weight="800" letter-spacing="4" text-anchor="middle" x="260" y="160">··· — — — ···</text>
+<text fill="#1B2A41" font-size="14" font-weight="700" text-anchor="middle" x="260" y="186">S  O  S</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#make" lang="en">1. Make a function</a>
+<a href="#make" lang="ar">1. اصنع دالة</a>
+<a href="#make" lang="id">1. Buat sebuah fungsi</a></li>
+<li><a href="#jump" lang="en">2. Jump in, jump back</a>
+<a href="#jump" lang="ar">2. اقفز إلى الداخل ثم ارجع</a>
+<a href="#jump" lang="id">2. Lompat masuk, lompat kembali</a></li>
+<li><a href="#project" lang="en">3. Project: SOS light</a>
+<a href="#project" lang="ar">3. مشروع: ضوء SOS</a>
+<a href="#project" lang="id">3. Proyek: lampu SOS</a></li>
+<li><a href="#return" lang="en">4. Functions that answer</a>
+<a href="#return" lang="ar">4. دوال تعطي جواباً</a>
+<a href="#return" lang="id">4. Fungsi yang memberi jawaban</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Tinkercad or Arduino IDE 2</b>
+<b lang="ar">Tinkercad أو Arduino IDE 2</b>
+<b lang="id">Tinkercad atau Arduino IDE 2</b><span lang="en">Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span>
+<span lang="ar">مثل <a href="1-1-talk-to-your-computer.html">الدرس 1.1</a>.</span>
+<span lang="id">Sama seperti <a href="1-1-talk-to-your-computer.html">Pelajaran 1.1</a>.</span></div>
+<div><b lang="en">No wiring</b>
+<b lang="ar">بلا توصيل</b>
+<b lang="id">Tanpa rangkaian</b><span lang="en">We use the L light on the board.</span>
+<span lang="ar">نستخدم ضوء L الموجود على اللوحة.</span>
+<span lang="id">Kita memakai lampu L di papan.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Function</strong> – a group of code lines with a name</li>
+<li lang="ar"><strong>Function</strong> (دالة) – مجموعة من أسطر الكود لها اسم</li>
+<li lang="id"><strong>Function</strong> (fungsi) – sekelompok baris kode yang punya nama</li>
+<li lang="en"><strong>Call</strong> – use a function by writing its name, like <code>dot();</code></li>
+<li lang="ar"><strong>Call</strong> (استدعاء) – استخدام الدالة بكتابة اسمها، مثل <code>dot();</code></li>
+<li lang="id"><strong>Call</strong> (memanggil) – memakai fungsi dengan menulis namanya, seperti <code>dot();</code></li>
+<li lang="en"><strong>Parameter</strong> – a value you give to a function, inside the <code>( )</code></li>
+<li lang="ar"><strong>Parameter</strong> (معامل) – قيمة تعطيها للدالة داخل <code>( )</code></li>
+<li lang="id"><strong>Parameter</strong> – nilai yang kamu berikan ke fungsi, di dalam <code>( )</code></li>
+<li lang="en"><strong>return</strong> – the answer a function gives back</li>
+<li lang="ar"><strong>return</strong> – الجواب الذي تعيده الدالة</li>
+<li lang="id"><strong>return</strong> – jawaban yang dikembalikan fungsi</li>
+<li lang="en"><strong>void</strong> – "gives nothing back"</li>
+<li lang="ar"><strong>void</strong> – «لا تُعيد شيئاً»</li>
+<li lang="id"><strong>void</strong> – “tidak mengembalikan apa-apa”</li>
+<li lang="en"><strong>Morse code</strong> – letters made of short (·) and long (—) signals</li>
+<li lang="ar"><strong>Morse code</strong> (شيفرة مورس) – حروف مصنوعة من إشارات قصيرة (·) وطويلة (—)</li>
+<li lang="id"><strong>Morse code</strong> (kode Morse) – huruf yang dibuat dari sinyal pendek (·) dan panjang (—)</li>
+</ul>
+</section>
+<section class="part" id="make">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Make a function</h2>
+<h2 lang="ar">اصنع دالة</h2>
+<h2 lang="id">Buat sebuah fungsi</h2>
+<p class="lead" lang="en">A function has <mark>four parts</mark>. Write it <b>outside</b> setup() and loop(), for example below them.</p>
+<p class="lead" lang="ar">للدالة <mark>أربعة أجزاء</mark>. اكتبها <b>خارج</b> setup() و loop()، مثلاً تحتهما.</p>
+<p class="lead" lang="id">Sebuah fungsi punya <mark>empat bagian</mark>. Tulis <b>di luar</b> setup() dan loop(), misalnya di bawahnya.</p>
+<div class="bigfn"><span class="a">void</span> <span class="b">printStars</span>(<span class="c">int n</span>) {
 <span class="d">  for (int i = 0; i &lt; n; i++) {
     Serial.print("*");
   }
   Serial.println();</span>
 }</div>
-    <div class="fnparts">
-      <div class="a"><b>1. What it gives back</b><p><code>void</code> = nothing. <code>int</code> = a whole number (Part 4).</p></div>
-      <div class="b"><b>2. Name</b><p>Says what it does. Same rules as variable names.</p></div>
-      <div class="c"><b>3. Parameters</b><p>Values it needs, in <code>( )</code>. Can be empty: <code>()</code>.</p></div>
-      <div class="d"><b>4. Body</b><p>The code lines between <code>{ }</code>.</p></div>
-    </div>
-    <p>To <b>call</b> it, write its name and the value: <code>printStars(5);</code> prints <code>*****</code>. <code>printStars(2);</code> prints <code>**</code>.</p>
-    <div class="note"><strong>Why use functions?</strong>Shorter code, fewer mistakes, and easy changes: fix the function once and every call is fixed.</div>
-    <div id="turn-make"></div>
-  </section>
-
-  <section class="part" id="jump">
-    <span class="part-num">Part 2</span>
-    <h2>Jump in, jump back</h2>
-    <p class="lead">When the board meets a call, it <mark>jumps into the function</mark>, runs it, and then <mark>jumps back</mark> to the line after the call.</p>
-    <div class="lab" data-player="jump">
-      <h3>Try it: follow the jumps</h3>
-      <p>Watch the yellow bar jump down into <code>printStars</code> and back up into <code>setup()</code>.</p>
-      <script type="application/json">
+<div class="fnparts">
+<div class="a"><b lang="en">1. What it gives back</b>
+<b lang="ar">1. ما تعيده</b>
+<b lang="id">1. Apa yang dikembalikan</b><p lang="en"><code>void</code> = nothing. <code>int</code> = a whole number (Part 4).</p>
+<p lang="ar"><code>void</code> = لا شيء. و <code>int</code> = عدد صحيح (الجزء 4).</p>
+<p lang="id"><code>void</code> = tidak ada. <code>int</code> = bilangan bulat (Bagian 4).</p></div>
+<div class="b"><b lang="en">2. Name</b>
+<b lang="ar">2. الاسم</b>
+<b lang="id">2. Nama</b><p lang="en">Says what it does. Same rules as variable names.</p>
+<p lang="ar">يقول ماذا تفعل. وقواعده كقواعد أسماء المتغيرات.</p>
+<p lang="id">Menjelaskan apa yang dilakukannya. Aturannya sama seperti nama variabel.</p></div>
+<div class="c"><b lang="en">3. Parameters</b>
+<b lang="ar">3. المعاملات</b>
+<b lang="id">3. Parameter</b><p lang="en">Values it needs, in <code>( )</code>. Can be empty: <code>()</code>.</p>
+<p lang="ar">القيم التي تحتاجها، داخل <code>( )</code>. ويمكن أن تكون فارغة: <code>()</code>.</p>
+<p lang="id">Nilai yang dibutuhkannya, di dalam <code>( )</code>. Boleh kosong: <code>()</code>.</p></div>
+<div class="d"><b lang="en">4. Body</b>
+<b lang="ar">4. الجسم</b>
+<b lang="id">4. Isi</b><p lang="en">The code lines between <code>{ }</code>.</p>
+<p lang="ar">أسطر الكود بين <code>{ }</code>.</p>
+<p lang="id">Baris kode di antara <code>{ }</code>.</p></div>
+</div>
+<p lang="en">To <b>call</b> it, write its name and the value: <code>printStars(5);</code> prints <code>*****</code>. <code>printStars(2);</code> prints <code>**</code>.</p>
+<p lang="ar">لـ <b>تستدعيها</b> اكتب اسمها والقيمة: <code>printStars(5);</code> تطبع <code>*****</code>. و <code>printStars(2);</code> تطبع <code>**</code>.</p>
+<p lang="id">Untuk <b>memanggilnya</b>, tulis namanya dan nilainya: <code>printStars(5);</code> mencetak <code>*****</code>. <code>printStars(2);</code> mencetak <code>**</code>.</p>
+<div class="note" lang="en"><strong>Why use functions?</strong>Shorter code, fewer mistakes, and easy changes: fix the function once and every call is fixed.</div>
+<div class="note" lang="ar"><strong>لماذا نستخدم الدوال؟</strong>كود أقصر، وأخطاء أقل، وتعديل أسهل: تصلح الدالة مرة واحدة فيُصلح كل استدعاء.</div>
+<div class="note" lang="id"><strong>Kenapa memakai fungsi?</strong>Kode lebih pendek, kesalahan lebih sedikit, dan mudah diubah: perbaiki fungsinya sekali dan setiap panggilan ikut benar.</div>
+<div id="turn-make"></div>
+</section>
+<section class="part" id="jump">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Jump in, jump back</h2>
+<h2 lang="ar">اقفز إلى الداخل ثم ارجع</h2>
+<h2 lang="id">Lompat masuk, lompat kembali</h2>
+<p class="lead" lang="en">When the board meets a call, it <mark>jumps into the function</mark>, runs it, and then <mark>jumps back</mark> to the line after the call.</p>
+<p class="lead" lang="ar">عندما تصادف اللوحة استدعاءً فإنها <mark>تقفز إلى داخل الدالة</mark> وتشغّلها ثم <mark>ترجع</mark> إلى السطر الذي بعد الاستدعاء.</p>
+<p class="lead" lang="id">Saat papan bertemu sebuah panggilan, ia <mark>melompat masuk ke fungsi</mark>, menjalankannya, lalu <mark>melompat kembali</mark> ke baris setelah panggilan itu.</p>
+<div class="lab" data-player="jump">
+<h3 lang="en">Try it: follow the jumps</h3>
+<h3 lang="ar">جرّب: تابع القفزات</h3>
+<h3 lang="id">Coba: ikuti lompatannya</h3>
+<p lang="en">Watch the yellow bar jump down into <code>printStars</code> and back up into <code>setup()</code>.</p>
+<p lang="ar">شاهد الشريط الأصفر يقفز إلى داخل <code>printStars</code> ثم يرجع إلى <code>setup()</code>.</p>
+<p lang="id">Lihat garis kuning melompat masuk ke <code>printStars</code> lalu kembali ke <code>setup()</code>.</p>
+<script type="application/json">
       {
         "code": ["void setup() {", "  Serial.begin(9600);", "  printStars(3);", "  Serial.println(\"Hi!\");", "  printStars(5);", "}", "", "void loop() {", "}", "", "void printStars(int n) {", "  for (int i = 0; i < n; i++) {", "    Serial.print(\"*\");", "  }", "  Serial.println();", "}"],
         "speed": 700,
         "steps": [
-          {"line": 2, "note": "Start the Serial connection."},
-          {"line": 3, "note": "A call: <code>printStars(3)</code>. The board remembers this place and jumps into the function."},
-          {"line": 11, "vars": {"n": 3}, "note": "Inside printStars. The parameter <b>n</b> gets the value <b>3</b>."},
-          {"line": 13, "vars": {"n": 3, "i": 0}, "out": "*", "note": "Round 1: print *"},
-          {"line": 13, "vars": {"n": 3, "i": 1}, "out": "*", "note": "Round 2: print *"},
-          {"line": 13, "vars": {"n": 3, "i": 2}, "out": "*", "note": "Round 3: print *. Then i = 3, and 3 &lt; 3 is false: the loop ends."},
-          {"line": 15, "vars": {"n": 3}, "out": "\n", "note": "<code>Serial.println()</code> with nothing inside: just a new line."},
-          {"line": 16, "vars": {}, "note": "End of the function. Jump <b>back</b> to the line after the call."},
-          {"line": 4, "out": "Hi!\n", "note": "Back in setup(): print <b>Hi!</b>"},
-          {"line": 5, "note": "Another call, now with 5."},
-          {"line": 11, "vars": {"n": 5}, "note": "Same function, new value: n = <b>5</b>."},
-          {"line": 13, "vars": {"n": 5, "i": 4}, "out": "*****", "note": "The loop runs 5 times: <b>*****</b> (shown in one step)."},
-          {"line": 15, "vars": {"n": 5}, "out": "\n", "note": "New line."},
-          {"line": 16, "vars": {}, "note": "Jump back to setup(). One function, used twice, with different results."},
-          {"line": 6, "note": "End of setup()."}
+          {"line": 2, "note": {"en":"Start the Serial connection.","ar":"ابدأ اتصال Serial.","id":"Mulai sambungan Serial."}},
+          {"line": 3, "note": {"en":"A call: <code>printStars(3)</code>. The board remembers this place and jumps into the function.","ar":"استدعاء: <code>printStars(3)</code>. تتذكر اللوحة هذا المكان وتقفز إلى داخل الدالة.","id":"Sebuah panggilan: <code>printStars(3)</code>. Papan mengingat tempat ini dan melompat masuk ke fungsi."}},
+          {"line": 11, "vars": {"n": 3}, "note": {"en":"Inside printStars. The parameter <b>n</b> gets the value <b>3</b>.","ar":"داخل printStars. المعامل <b>n</b> يأخذ القيمة <b>3</b>.","id":"Di dalam printStars. Parameter <b>n</b> mendapat nilai <b>3</b>."}},
+          {"line": 13, "vars": {"n": 3, "i": 0}, "out": "*", "note": {"en":"Round 1: print *","ar":"الدورة 1: اطبع *","id":"Putaran 1: cetak *"}},
+          {"line": 13, "vars": {"n": 3, "i": 1}, "out": "*", "note": {"en":"Round 2: print *","ar":"الدورة 2: اطبع *","id":"Putaran 2: cetak *"}},
+          {"line": 13, "vars": {"n": 3, "i": 2}, "out": "*", "note": {"en":"Round 3: print *. Then i = 3, and 3 &lt; 3 is false: the loop ends.","ar":"الدورة 3: اطبع *. ثم i = 3، و 3 &lt; 3 خاطئة: تنتهي الحلقة.","id":"Putaran 3: cetak *. Lalu i = 3, dan 3 &lt; 3 salah: perulangan berakhir."}},
+          {"line": 15, "vars": {"n": 3}, "out": "\n", "note": {"en":"<code>Serial.println()</code> with nothing inside: just a new line.","ar":"الأمر <code>Serial.println()</code> بلا شيء داخله: سطر جديد فقط.","id":"<code>Serial.println()</code> tanpa isi: hanya baris baru."}},
+          {"line": 16, "vars": {}, "note": {"en":"End of the function. Jump <b>back</b> to the line after the call.","ar":"نهاية الدالة. نقفز <b>عائدين</b> إلى السطر الذي بعد الاستدعاء.","id":"Akhir fungsi. Lompat <b>kembali</b> ke baris setelah pemanggilan."}},
+          {"line": 4, "out": "Hi!\n", "note": {"en":"Back in setup(): print <b>Hi!</b>","ar":"العودة إلى setup(): اطبع <b>Hi!</b>","id":"Kembali di setup(): cetak <b>Hi!</b>"}},
+          {"line": 5, "note": {"en":"Another call, now with 5.","ar":"استدعاء آخر، الآن بالقيمة 5.","id":"Panggilan lain, sekarang dengan 5."}},
+          {"line": 11, "vars": {"n": 5}, "note": {"en":"Same function, new value: n = <b>5</b>.","ar":"الدالة نفسها بقيمة جديدة: n = <b>5</b>.","id":"Fungsi yang sama, nilai baru: n = <b>5</b>."}},
+          {"line": 13, "vars": {"n": 5, "i": 4}, "out": "*****", "note": {"en":"The loop runs 5 times: <b>*****</b> (shown in one step).","ar":"تعمل الحلقة 5 مرات: <b>*****</b> (تظهر في خطوة واحدة).","id":"Perulangan berjalan 5 kali: <b>*****</b> (ditampilkan dalam satu langkah)."}},
+          {"line": 15, "vars": {"n": 5}, "out": "\n", "note": {"en":"New line.","ar":"سطر جديد.","id":"Baris baru."}},
+          {"line": 16, "vars": {}, "note": {"en":"Jump back to setup(). One function, used twice, with different results.","ar":"نقفز عائدين إلى setup(). دالة واحدة استُخدمت مرتين بنتيجتين مختلفتين.","id":"Lompat kembali ke setup(). Satu fungsi, dipakai dua kali, dengan hasil berbeda."}},
+          {"line": 6, "note": {"en":"End of setup().","ar":"نهاية setup().","id":"Akhir setup()."}}
         ]
       }
       </script>
-    </div>
-    <div id="turn-jump"></div>
-  </section>
-
-  <section class="part" id="project">
-    <span class="part-num">Part 3</span>
-    <h2>Project: SOS light</h2>
-    <p class="lead">SOS is the famous call for help in Morse code: <b>··· — — — ···</b> (S = three short, O = three long). Functions make the code easy to read: <code>dot()</code>, <code>dash()</code>, <code>letterS()</code>, <code>letterO()</code>.</p>
-    <div class="note"><strong>Wiring: none</strong>The L light on the board (pin 13) does the signalling.</div>
-<pre data-hl>
+</div>
+<div id="turn-jump"></div>
+</section>
+<section class="part" id="project">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Project: SOS light</h2>
+<h2 lang="ar">مشروع: ضوء SOS</h2>
+<h2 lang="id">Proyek: lampu SOS</h2>
+<p class="lead" lang="en">SOS is the famous call for help in Morse code: <b>··· — — — ···</b> (S = three short, O = three long). Functions make the code easy to read: <code>dot()</code>, <code>dash()</code>, <code>letterS()</code>, <code>letterO()</code>.</p>
+<p class="lead" lang="ar">SOS هي نداء الاستغاثة المشهور في شيفرة مورس: <b>··· — — — ···</b> (S = ثلاث قصيرة، O = ثلاث طويلة). الدوال تجعل الكود سهل القراءة: <code>dot()</code> و <code>dash()</code> و <code>letterS()</code> و <code>letterO()</code>.</p>
+<p class="lead" lang="id">SOS adalah seruan minta tolong yang terkenal dalam kode Morse: <b>··· — — — ···</b> (S = tiga pendek, O = tiga panjang). Fungsi membuat kode mudah dibaca: <code>dot()</code>, <code>dash()</code>, <code>letterS()</code>, <code>letterO()</code>.</p>
+<div class="note" lang="en"><strong>Wiring: none</strong>The L light on the board (pin 13) does the signalling.</div>
+<div class="note" lang="ar"><strong>التوصيل: لا يوجد</strong>ضوء L على اللوحة (الدبوس 13) هو الذي يرسل الإشارات.</div>
+<div class="note" lang="id"><strong>Rangkaian: tidak ada</strong>Lampu L di papan (pin 13) yang mengirim sinyalnya.</div>
+<pre data-hl="">
 // Lesson 1.6 - SOS light
 int unit = 200;                  // length of a short signal in ms
 
@@ -193,36 +285,69 @@ void letterO() {
   delay(unit * 2);
 }
 </pre>
-    <div class="lab">
-      <h3>Try it: run loop() once</h3>
-      <p>The light blinks with the same timing as the code. The text is what the Serial Monitor shows.</p>
-      <div class="morse">
-        <div class="bulb" id="bulb">L</div>
-        <div>
-          <div class="morse-out" id="mOut" aria-live="polite"></div>
-          <div class="morse-now" id="mNow">Press Run.</div>
-        </div>
-      </div>
-      <div class="lab-row"><button type="button" class="btn go" id="mRun">▶ Run loop() once</button>
-        <label>unit = <select id="mUnit"><option value="100">100 ms (fast)</option><option value="200" selected>200 ms</option><option value="400">400 ms (slow)</option></select></label></div>
-    </div>
-    <div class="pair">
-      <div class="card"><h4>In Tinkercad</h4><ol class="steps"><li>Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li><li><span class="ui">Start Simulation</span>. Watch the L light and the <span class="ui">Serial Monitor</span>.</li></ol></div>
-      <div class="card"><h4>In Arduino IDE 2</h4><ol class="steps"><li>New sketch, paste, <b>Upload</b>.</li><li>Watch the L light. Open the Serial Monitor to see <code>...---...</code></li></ol></div>
-    </div>
-    <h3>Challenge</h3>
-    <ol class="steps">
-      <li>Change only <code>unit</code> to 100. Why does everything get faster, even the gaps?</li>
-      <li>Your initials in Morse: write <code>letterA()</code> (· —) or other letters you need, and call them in loop().</li>
-    </ol>
-    <div id="turn-sos"></div>
-  </section>
-
-  <section class="part" id="return">
-    <span class="part-num">Part 4</span>
-    <h2>Functions that answer</h2>
-    <p class="lead">Some functions <mark>give back an answer</mark> with <code>return</code>. Instead of <code>void</code> you write the type of the answer, for example <code>int</code>.</p>
-<pre data-hl>
+<div class="lab">
+<h3 lang="en">Try it: run loop() once</h3>
+<h3 lang="ar">جرّب: شغّل loop() مرة واحدة</h3>
+<h3 lang="id">Coba: jalankan loop() sekali</h3>
+<p lang="en">The light blinks with the same timing as the code. The text is what the Serial Monitor shows.</p>
+<p lang="ar">يومض الضوء بنفس توقيت الكود. والنص هو ما يعرضه Serial Monitor.</p>
+<p lang="id">Lampu berkedip dengan waktu yang sama seperti kode. Teksnya adalah yang ditampilkan Serial Monitor.</p>
+<div class="morse">
+<div class="bulb" id="bulb">L</div>
+<div>
+<div aria-live="polite" class="morse-out" id="mOut"></div>
+<div class="morse-now" id="mNow" lang="en">Press Run.</div>
+<div class="morse-now" id="mNow" lang="ar">اضغط تشغيل.</div>
+<div class="morse-now" id="mNow" lang="id">Tekan Jalankan.</div>
+</div>
+</div>
+<div class="lab-row"><button class="btn go" id="mRun" lang="en" type="button">▶ Run loop() once</button>
+<button class="btn go" id="mRun" lang="ar" type="button">▶ شغّل loop() مرة واحدة</button>
+<button class="btn go" id="mRun" lang="id" type="button">▶ Jalankan loop() sekali</button>
+<label lang="en">unit = <select id="mUnit"><option value="100">100 ms (fast)</option><option selected="" value="200">200 ms</option><option value="400">400 ms (slow)</option></select></label>
+<label lang="ar">الوحدة = <select id="mUnit"><option value="100">100 ms (سريع)</option><option selected="" value="200">200 ms</option><option value="400">400 ms (بطيء)</option></select></label>
+<label lang="id">unit = <select id="mUnit"><option value="100">100 ms (cepat)</option><option selected="" value="200">200 ms</option><option value="400">400 ms (lambat)</option></select></label></div>
+</div>
+<div class="pair">
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><ol class="steps"><li lang="en">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li>
+<li lang="ar">Arduino Uno R3 ← <span class="ui">Code</span> ← <span class="ui">Text</span>، ثم الصق.</li>
+<li lang="id">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, lalu tempel.</li><li lang="en"><span class="ui">Start Simulation</span>. Watch the L light and the <span class="ui">Serial Monitor</span>.</li>
+<li lang="ar"><span class="ui">Start Simulation</span>. راقب ضوء L و <span class="ui">Serial Monitor</span>.</li>
+<li lang="id"><span class="ui">Start Simulation</span>. Perhatikan lampu L dan <span class="ui">Serial Monitor</span>.</li></ol></div>
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><ol class="steps"><li lang="en">New sketch, paste, <b>Upload</b>.</li>
+<li lang="ar">أنشئ sketch جديداً، والصق، ثم <b>Upload</b>.</li>
+<li lang="id">Buat sketch baru, tempel, lalu <b>Upload</b>.</li><li lang="en">Watch the L light. Open the Serial Monitor to see <code>...---...</code></li>
+<li lang="ar">راقب ضوء L. وافتح Serial Monitor لترى <code>...---...</code></li>
+<li lang="id">Perhatikan lampu L. Buka Serial Monitor untuk melihat <code>...---...</code></li></ol></div>
+</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<ol class="steps">
+<li lang="en">Change only <code>unit</code> to 100. Why does everything get faster, even the gaps?</li>
+<li lang="ar">غيّر <code>unit</code> فقط إلى 100. لماذا يصبح كل شيء أسرع، حتى الفواصل؟</li>
+<li lang="id">Ubah hanya <code>unit</code> menjadi 100. Kenapa semuanya jadi lebih cepat, termasuk jedanya?</li>
+<li lang="en">Your initials in Morse: write <code>letterA()</code> (· —) or other letters you need, and call them in loop().</li>
+<li lang="ar">أحرفك الأولى بشيفرة مورس: اكتب <code>letterA()</code> (· —) أو الأحرف الأخرى التي تحتاجها، واستدعها في loop().</li>
+<li lang="id">Inisialmu dalam Morse: tulis <code>letterA()</code> (· —) atau huruf lain yang kamu butuhkan, lalu panggil di loop().</li>
+</ol>
+<div id="turn-sos"></div>
+</section>
+<section class="part" id="return">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Functions that answer</h2>
+<h2 lang="ar">دوال تعطي جواباً</h2>
+<h2 lang="id">Fungsi yang memberi jawaban</h2>
+<p class="lead" lang="en">Some functions <mark>give back an answer</mark> with <code>return</code>. Instead of <code>void</code> you write the type of the answer, for example <code>int</code>.</p>
+<p class="lead" lang="ar">بعض الدوال <mark>تُعيد جواباً</mark> بالأمر <code>return</code>. وبدل <code>void</code> تكتب نوع الجواب، مثل <code>int</code>.</p>
+<p class="lead" lang="id">Beberapa fungsi <mark>mengembalikan jawaban</mark> dengan <code>return</code>. Sebagai ganti <code>void</code>, kamu menulis tipe jawabannya, misalnya <code>int</code>.</p>
+<pre data-hl="">
 int square(int x) {          // gives back a whole number
   return x * x;
 }
@@ -237,75 +362,148 @@ void setup() {
 void loop() {
 }
 </pre>
-    <div class="lab" data-player="ret">
-      <h3>Try it: where does the answer go?</h3>
-      <script type="application/json">
+<div class="lab" data-player="ret">
+<h3 lang="en">Try it: where does the answer go?</h3>
+<h3 lang="ar">جرّب: إلى أين يذهب الجواب؟</h3>
+<h3 lang="id">Coba: ke mana jawabannya pergi?</h3>
+<script type="application/json">
       {
         "code": ["int square(int x) {", "  return x * x;", "}", "", "void setup() {", "  Serial.begin(9600);", "  int a = square(4);", "  Serial.println(a);", "}"],
         "steps": [
-          {"line": 6, "note": "setup() starts. Open Serial."},
-          {"line": 7, "note": "To fill box a, the board must first call <code>square(4)</code>."},
-          {"line": 1, "vars": {"x": 4}, "note": "Jump into square. x = <b>4</b>."},
-          {"line": 2, "vars": {"x": 4}, "note": "4 × 4 = 16. <code>return</code> sends <b>16</b> back and leaves the function."},
-          {"line": 7, "vars": {"a": 16}, "note": "Back in setup(). The answer 16 goes into box <b>a</b>."},
-          {"line": 8, "out": "16\n", "note": "Print a: <b>16</b>."}
+          {"line": 6, "note": {"en":"setup() starts. Open Serial.","ar":"تبدأ setup(). افتح Serial.","id":"setup() mulai. Buka Serial."}},
+          {"line": 7, "note": {"en":"To fill box a, the board must first call <code>square(4)</code>.","ar":"لملء الصندوق a يجب أن تستدعي اللوحة أولاً <code>square(4)</code>.","id":"Untuk mengisi kotak a, papan harus lebih dulu memanggil <code>square(4)</code>."}},
+          {"line": 1, "vars": {"x": 4}, "note": {"en":"Jump into square. x = <b>4</b>.","ar":"القفز إلى square. x = <b>4</b>.","id":"Lompat masuk ke square. x = <b>4</b>."}},
+          {"line": 2, "vars": {"x": 4}, "note": {"en":"4 × 4 = 16. <code>return</code> sends <b>16</b> back and leaves the function.","ar":"4 × 4 = 16. الأمر <code>return</code> يرسل <b>16</b> عائداً ويغادر الدالة.","id":"4 × 4 = 16. <code>return</code> mengirim <b>16</b> kembali dan keluar dari fungsi."}},
+          {"line": 7, "vars": {"a": 16}, "note": {"en":"Back in setup(). The answer 16 goes into box <b>a</b>.","ar":"العودة إلى setup(). الجواب 16 يدخل الصندوق <b>a</b>.","id":"Kembali di setup(). Jawaban 16 masuk ke kotak <b>a</b>."}},
+          {"line": 8, "out": "16\n", "note": {"en":"Print a: <b>16</b>.","ar":"اطبع a: <b>16</b>.","id":"Cetak a: <b>16</b>."}}
         ]
       }
       </script>
-    </div>
-    <div id="turn-return"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: Morse: HI</h2>
-    <p class="lead">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-6"></span></p>
-    <ul class="checklist" data-key="arduino-1-6">
-      <li><label><input type="checkbox"><span><span class="q">"'dot' was not declared in this scope".</span><span class="fix">Check that the name is spelled the same in the call and in the function. Capital letters matter. The function must be outside setup() and loop().</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">"a function-definition is not allowed here".</span><span class="fix">You put a function inside another one. Check the <code>{ }</code>: close setup() or loop() with <code>}</code> before you start the new function.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The function never runs.</span><span class="fix">Writing a function does not run it. You must <b>call</b> it, like <code>letterS();</code>, inside setup() or loop(). Do not forget the <code>()</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">"too few arguments to function".</span><span class="fix">The function needs a value: <code>printStars(5);</code>, not <code>printStars();</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The answer is always 0 or nothing.</span><span class="fix">Did you write <code>return</code>? Is the type <code>int</code>, not <code>void</code>? Did you save the answer: <code>int a = square(4);</code>?</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What does <code>void</code> mean in <code>void dot()</code>?</summary><div class="answer">The function gives nothing back.</div></details>
-    <details><summary>2. What does <code>printStars(4);</code> print?</summary><div class="answer"><code>****</code> and a new line.</div></details>
-    <details><summary>3. Write a function <code>double2</code> that gives back a number times 2.</summary><div class="answer"><code>int double2(int x) { return x * 2; }</code></div></details>
-    <details><summary>4. After a function ends, where does the board continue?</summary><div class="answer">At the line right after the call.</div></details>
-    <details><summary>5. In the SOS code, what must you change to make it slower, and why is that easy?</summary><div class="answer">Only <code>unit</code>, for example to 400. All delays use <code>unit</code>, so everything changes together.</div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td><code>void name() { … }</code></td><td>Make a function (outside setup and loop)</td></tr>
-          <tr><td><code>name();</code></td><td>Call it</td></tr>
-          <tr><td><code>void name(int n) { … }</code></td><td>Function with a parameter</td></tr>
-          <tr><td><code>name(5);</code></td><td>Call it with a value</td></tr>
-          <tr><td><code>int f(int x) { return x * x; }</code></td><td>Function that gives an answer back</td></tr>
-          <tr><td><code>int a = f(4);</code></td><td>Save the answer in a box</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><strong>Part 1 done!</strong>You can now print, calculate, decide, repeat, read input and organise code with functions. In Part 2 you connect real LEDs and buttons.</div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="1-5-type-to-your-board.html"><small>&larr; Previous lesson</small>1.5 Type to your board</a>
-    <a class="next" href="2-1-first-led-circuit.html"><small>Part 1 done! Next lesson &rarr;</small>2.1 Your first LED circuit</a>
-  </nav>
-  <footer>Arduino · Part 1 · Lesson 1.6</footer>
+</div>
+<div id="turn-return"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: Morse: HI</h2>
+<h2 lang="ar">مشروع الاختبار: مورس: HI</h2>
+<h2 lang="id">Proyek uji: Morse: HI</h2>
+<p class="lead" lang="en">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
+<p class="lead" lang="ar">أظهر ما تعلمته في هذا الدرس. ابنِه أولاً في Tinkercad أو على لوحتك، ثم ضع الكود هنا واضغط <b>Check my code</b>. عندما تظهر ✓ أمام كل سطر يكون الدرس قد اكتمل.</p>
+<p class="lead" lang="id">Tunjukkan yang sudah kamu pelajari di pelajaran ini. Buat dulu di Tinkercad atau di papanmu, lalu taruh kodenya di sini dan klik <b>Cek kode saya</b>. Kalau setiap baris sudah ✓, pelajaran ini selesai.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-6"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-1-6"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-1-6"></span></p>
+<ul class="checklist" data-key="arduino-1-6">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"'dot' was not declared in this scope".</span>
+<span class="q" lang="ar">"'dot' was not declared in this scope".</span>
+<span class="q" lang="id">"'dot' was not declared in this scope".</span><span class="fix" lang="en">Check that the name is spelled the same in the call and in the function. Capital letters matter. The function must be outside setup() and loop().</span>
+<span class="fix" lang="ar">تأكد أن الاسم مكتوب بالطريقة نفسها في الاستدعاء وفي الدالة. حالة الأحرف مهمة. ويجب أن تكون الدالة خارج setup() و loop().</span>
+<span class="fix" lang="id">Pastikan namanya dieja sama di pemanggilan dan di fungsinya. Huruf besar-kecil penting. Fungsinya harus ada di luar setup() dan loop().</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"a function-definition is not allowed here".</span>
+<span class="q" lang="ar">"a function-definition is not allowed here".</span>
+<span class="q" lang="id">"a function-definition is not allowed here".</span><span class="fix" lang="en">You put a function inside another one. Check the <code>{ }</code>: close setup() or loop() with <code>}</code> before you start the new function.</span>
+<span class="fix" lang="ar">وضعت دالة داخل دالة أخرى. افحص <code>{ }</code>: أغلق setup() أو loop() بـ <code>}</code> قبل أن تبدأ الدالة الجديدة.</span>
+<span class="fix" lang="id">Kamu menaruh fungsi di dalam fungsi lain. Periksa <code>{ }</code>: tutup setup() atau loop() dengan <code>}</code> sebelum memulai fungsi yang baru.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The function never runs.</span>
+<span class="q" lang="ar">الدالة لا تعمل أبداً.</span>
+<span class="q" lang="id">Fungsinya tidak pernah berjalan.</span><span class="fix" lang="en">Writing a function does not run it. You must <b>call</b> it, like <code>letterS();</code>, inside setup() or loop(). Do not forget the <code>()</code>.</span>
+<span class="fix" lang="ar">كتابة الدالة لا تشغّلها. يجب أن <b>تستدعيها</b>، مثل <code>letterS();</code>، داخل setup() أو loop(). ولا تنسَ <code>()</code>.</span>
+<span class="fix" lang="id">Menulis fungsi tidak menjalankannya. Kamu harus <b>memanggilnya</b>, seperti <code>letterS();</code>, di dalam setup() atau loop(). Jangan lupa <code>()</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"too few arguments to function".</span>
+<span class="q" lang="ar">"too few arguments to function".</span>
+<span class="q" lang="id">"too few arguments to function".</span><span class="fix" lang="en">The function needs a value: <code>printStars(5);</code>, not <code>printStars();</code>.</span>
+<span class="fix" lang="ar">الدالة تحتاج إلى قيمة: <code>printStars(5);</code> وليس <code>printStars();</code>.</span>
+<span class="fix" lang="id">Fungsi itu butuh sebuah nilai: <code>printStars(5);</code>, bukan <code>printStars();</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The answer is always 0 or nothing.</span>
+<span class="q" lang="ar">الجواب دائماً 0 أو لا شيء.</span>
+<span class="q" lang="id">Jawabannya selalu 0 atau tidak ada.</span><span class="fix" lang="en">Did you write <code>return</code>? Is the type <code>int</code>, not <code>void</code>? Did you save the answer: <code>int a = square(4);</code>?</span>
+<span class="fix" lang="ar">هل كتبت <code>return</code>؟ هل النوع <code>int</code> وليس <code>void</code>؟ هل حفظت الجواب: <code>int a = square(4);</code>؟</span>
+<span class="fix" lang="id">Apakah kamu menulis <code>return</code>? Apakah tipenya <code>int</code>, bukan <code>void</code>? Apakah kamu menyimpan jawabannya: <code>int a = square(4);</code>?</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What does <code>void</code> mean in <code>void dot()</code>?</summary>
+<summary lang="ar">1. ماذا تعني <code>void</code> في <code>void dot()</code>؟</summary>
+<summary lang="id">1. Apa arti <code>void</code> di <code>void dot()</code>?</summary><div class="answer" lang="en">The function gives nothing back.</div>
+<div class="answer" lang="ar">الدالة لا تُعيد شيئاً.</div>
+<div class="answer" lang="id">Fungsi tidak mengembalikan apa-apa.</div></details>
+<details><summary lang="en">2. What does <code>printStars(4);</code> print?</summary>
+<summary lang="ar">2. ماذا تطبع <code>printStars(4);</code>؟</summary>
+<summary lang="id">2. Apa yang dicetak <code>printStars(4);</code>?</summary><div class="answer" lang="en"><code>****</code> and a new line.</div>
+<div class="answer" lang="ar"><code>****</code> وسطر جديد.</div>
+<div class="answer" lang="id"><code>****</code> dan satu baris baru.</div></details>
+<details><summary lang="en">3. Write a function <code>double2</code> that gives back a number times 2.</summary>
+<summary lang="ar">3. اكتب دالة <code>double2</code> تعيد عدداً مضروباً في 2.</summary>
+<summary lang="id">3. Tulis fungsi <code>double2</code> yang mengembalikan sebuah angka dikali 2.</summary><div class="answer"><code>int double2(int x) { return x * 2; }</code></div></details>
+<details><summary lang="en">4. After a function ends, where does the board continue?</summary>
+<summary lang="ar">4. بعد انتهاء الدالة، أين تواصل اللوحة؟</summary>
+<summary lang="id">4. Setelah sebuah fungsi selesai, di mana papan melanjutkan?</summary><div class="answer" lang="en">At the line right after the call.</div>
+<div class="answer" lang="ar">عند السطر الذي بعد الاستدعاء مباشرة.</div>
+<div class="answer" lang="id">Di baris tepat setelah pemanggilan.</div></details>
+<details><summary lang="en">5. In the SOS code, what must you change to make it slower, and why is that easy?</summary>
+<summary lang="ar">5. في كود SOS، ماذا يجب أن تغيّر لتجعله أبطأ، ولماذا هذا سهل؟</summary>
+<summary lang="id">5. Pada kode SOS, apa yang harus diubah supaya lebih lambat, dan kenapa itu mudah?</summary><div class="answer" lang="en">Only <code>unit</code>, for example to 400. All delays use <code>unit</code>, so everything changes together.</div>
+<div class="answer" lang="ar"><code>unit</code> فقط، مثلاً إلى 400. كل التأخيرات تستخدم <code>unit</code>، فيتغير كل شيء معاً.</div>
+<div class="answer" lang="id">Hanya <code>unit</code>, misalnya menjadi 400. Semua jeda memakai <code>unit</code>, jadi semuanya berubah bersama.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td><code>void name() { … }</code></td><td lang="en">Make a function (outside setup and loop)</td>
+<td lang="ar">اصنع دالة (خارج setup و loop)</td>
+<td lang="id">Buat fungsi (di luar setup dan loop)</td></tr>
+<tr><td><code>name();</code></td><td lang="en">Call it</td>
+<td lang="ar">استدعِها</td>
+<td lang="id">Panggil fungsinya</td></tr>
+<tr><td><code>void name(int n) { … }</code></td><td lang="en">Function with a parameter</td>
+<td lang="ar">دالة بمعامل</td>
+<td lang="id">Fungsi dengan parameter</td></tr>
+<tr><td><code>name(5);</code></td><td lang="en">Call it with a value</td>
+<td lang="ar">استدعِها بقيمة</td>
+<td lang="id">Panggil dengan sebuah nilai</td></tr>
+<tr><td><code>int f(int x) { return x * x; }</code></td><td lang="en">Function that gives an answer back</td>
+<td lang="ar">دالة تعيد جواباً</td>
+<td lang="id">Fungsi yang mengembalikan jawaban</td></tr>
+<tr><td><code>int a = f(4);</code></td><td lang="en">Save the answer in a box</td>
+<td lang="ar">احفظ الجواب في صندوق</td>
+<td lang="id">Simpan jawabannya di sebuah kotak</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note" lang="en"><strong>Part 1 done!</strong>You can now print, calculate, decide, repeat, read input and organise code with functions. In Part 2 you connect real LEDs and buttons.</div>
+<div class="note" lang="ar"><strong>انتهى الجزء 1!</strong>أصبحت تستطيع الآن الطباعة والحساب واتخاذ القرار والتكرار وقراءة المُدخلات وتنظيم الكود بالدوال. في الجزء 2 ستوصّل LED وأزراراً حقيقية.</div>
+<div class="note" lang="id"><strong>Bagian 1 selesai!</strong>Sekarang kamu bisa mencetak, menghitung, memutuskan, mengulang, membaca masukan, dan merapikan kode dengan fungsi. Di Bagian 2 kamu menghubungkan LED dan tombol sungguhan.</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="1-5-type-to-your-board.html" lang="en"><small>← Previous lesson</small>1.5 Type to your board</a>
+<a href="1-5-type-to-your-board.html" lang="ar"><small>→ الدرس السابق</small>1.5 اكتب إلى لوحتك</a>
+<a href="1-5-type-to-your-board.html" lang="id"><small>← Pelajaran sebelumnya</small>1.5 Ketik ke papanmu</a>
+<a class="next" href="2-1-first-led-circuit.html" lang="en"><small>Part 1 done! Next lesson →</small>2.1 Your first LED circuit</a>
+<a class="next" href="2-1-first-led-circuit.html" lang="ar"><small>انتهى الجزء 1! الدرس التالي ←</small>2.1 أول دارة LED لك</a>
+<a class="next" href="2-1-first-led-circuit.html" lang="id"><small>Bagian 1 selesai! Pelajaran berikutnya →</small>2.1 Rangkaian LED pertamamu</a>
+</nav>
+<footer lang="en">Arduino · Part 1 · Lesson 1.6</footer>
+<footer lang="ar">Arduino · الجزء 1 · الدرس 1.6</footer>
+<footer lang="id">Arduino · Bagian 1 · Pelajaran 1.6</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/arduino-sim.js"></script>
@@ -317,87 +515,87 @@ void loop() {
   function lines(r) { return r.lines.map(function (l) { return l.trim(); }); }
   function hasFn(name, params) {
     return function (r) {
-      if (r.funcs.indexOf(name) < 0) return "Make a function called " + name + " (outside setup and loop).";
-      if (params !== undefined && !new RegExp("\\b" + name + "\\s*\\(\\s*" + (params ? "(int|long|float)\\s+\\w+" + (params > 1 ? "\\s*,\\s*(int|long|float)\\s+\\w+" : "") : "(void)?") + "\\s*\\)\\s*\\{").test(r.nostr)) return name + " needs " + (params || "no") + " value" + (params === 1 ? "" : "s") + " in its ( ).";
+      if (r.funcs.indexOf(name) < 0) return I18N.f({"en": "Make a function called {name} (outside setup and loop).", "ar": "اصنع دالة اسمها {name} (خارج setup و loop).", "id": "Buat fungsi bernama {name} (di luar setup dan loop)."}, { name: name });
+      if (params !== undefined && !new RegExp("\\b" + name + "\\s*\\(\\s*" + (params ? "(int|long|float)\\s+\\w+" + (params > 1 ? "\\s*,\\s*(int|long|float)\\s+\\w+" : "") : "(void)?") + "\\s*\\)\\s*\\{").test(r.nostr)) return I18N.f({"en": "{name} needs {n} value(s) in its ( ).", "ar": "الدالة {name} تحتاج إلى {n} من القيم داخل ( ).", "id": "{name} membutuhkan {n} nilai di dalam ( )."}, { name: name, n: params || 0 });
       return true;
     };
   }
 
   TaskKit.mount(document.getElementById("turn-make"), {
     id: "arduino-1-6-turn-make", kind: "turn",
-    title: "A line of dashes",
-    html: "<p>Make a function <code>printLine(int n)</code> that prints <code>n</code> dashes (<code>-</code>) and then starts a new line. In setup(), call it two times: with 10 and with 4.</p>",
-    example: "----------\n----", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"A line of dashes","ar":"سطر من الشرطات","id":"Satu baris garis"}),
+    html: I18N.t({"en":"<p>Make a function <code>printLine(int n)</code> that prints <code>n</code> dashes (<code>-</code>) and then starts a new line. In setup(), call it two times: with 10 and with 4.</p>","ar":"<p>اصنع دالة <code>printLine(int n)</code> تطبع <code>n</code> شرطة (<code>-</code>) ثم تبدأ سطراً جديداً. في setup() استدعها مرتين: بالعدد 10 ثم بالعدد 4.</p>","id":"<p>Buat fungsi <code>printLine(int n)</code> yang mencetak <code>n</code> tanda strip (<code>-</code>) lalu memulai baris baru. Di setup(), panggil dua kali: dengan 10 dan dengan 4.</p>"}),
+    example: "----------\n----", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  printLine(10);\n  printLine(4);\n}\n\nvoid loop() {\n}\n\n// make printLine here\n",
     run: { loops: 2 },
-    hints: ["void printLine(int n) { ... }", "Inside: for (int i = 0; i < n; i++) { Serial.print(\"-\"); } then Serial.println();"],
+    hints: [I18N.t({"en":"void printLine(int n) { ... }","ar":"void printLine(int n) { ... }","id":"void printLine(int n) { ... }"}), I18N.t({"en":"Inside: for (int i = 0; i < n; i++) { Serial.print(\"-\"); } then Serial.println();","ar":"في الداخل: for (int i = 0; i < n; i++) { Serial.print(\"-\"); } ثم Serial.println();","id":"Di dalam: for (int i = 0; i < n; i++) { Serial.print(\"-\"); } lalu Serial.println();"})],
     checks: [
-      { label: "Prints 10 dashes, then 4 dashes", test: h.outIs("----------\n----") },
-      { label: "Has a function <code>printLine</code> with one value", test: hasFn("printLine", 1) },
-      { label: "Works for other numbers too: printLine(7)", test: function (r) { var rr = r.rerun(function (c) { return c.replace(/printLine\s*\(\s*4\s*\)\s*;/, "printLine(7);"); }); return rr.lines[1] === "-------" || "Use n in the loop, so the number of dashes can change."; } }
+      { label: I18N.t({"en":"Prints 10 dashes, then 4 dashes","ar":"يطبع 10 شرطات ثم 4 شرطات","id":"Mencetak 10 strip, lalu 4 strip"}), test: h.outIs("----------\n----") },
+      { label: I18N.t({"en":"Has a function <code>printLine</code> with one value","ar":"فيه دالة <code>printLine</code> بقيمة واحدة","id":"Ada fungsi <code>printLine</code> dengan satu nilai"}), test: hasFn("printLine", 1) },
+      { label: I18N.t({"en":"Works for other numbers too: printLine(7)","ar":"يعمل مع أعداد أخرى أيضاً: printLine(7)","id":"Berfungsi juga untuk angka lain: printLine(7)"}), test: function (r) { var rr = r.rerun(function (c) { return c.replace(/printLine\s*\(\s*4\s*\)\s*;/, "printLine(7);"); }); return rr.lines[1] === "-------" || I18N.t({"en":"Use n in the loop, so the number of dashes can change.","ar":"استخدم n في الحلقة، حتى يتغير عدد الشرطات.","id":"Pakai n di dalam perulangan, supaya jumlah strip bisa berubah."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-jump"), {
     id: "arduino-1-6-turn-jump", kind: "turn",
-    title: "Say hello three times",
-    html: "<p>Make a function <code>greet()</code> that prints two lines: <code>Hello!</code> and <code>How are you?</code>. Call it <b>3 times</b> in setup().</p>",
-    example: "Hello!\nHow are you?\nHello!\nHow are you?\nHello!\nHow are you?", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"Say hello three times","ar":"قل مرحباً ثلاث مرات","id":"Ucapkan halo tiga kali"}),
+    html: I18N.t({"en":"<p>Make a function <code>greet()</code> that prints two lines: <code>Hello!</code> and <code>How are you?</code>. Call it <b>3 times</b> in setup().</p>","ar":"<p>اصنع دالة <code>greet()</code> تطبع سطرين: <code>Hello!</code> و <code>How are you?</code>. استدعها <b>3 مرات</b> في setup().</p>","id":"<p>Buat fungsi <code>greet()</code> yang mencetak dua baris: <code>Hello!</code> dan <code>How are you?</code>. Panggil <b>3 kali</b> di setup().</p>"}),
+    example: "Hello!\nHow are you?\nHello!\nHow are you?\nHello!\nHow are you?", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["void greet() { Serial.println(\"Hello!\"); Serial.println(\"How are you?\"); }", "Call it with greet(); three times."],
+    hints: [I18N.t({"en":"void greet() { Serial.println(\"Hello!\"); Serial.println(\"How are you?\"); }","ar":"void greet() { Serial.println(\"Hello!\"); Serial.println(\"How are you?\"); }","id":"void greet() { Serial.println(\"Hello!\"); Serial.println(\"How are you?\"); }"}), I18N.t({"en":"Call it with greet(); three times.","ar":"استدعها بالأمر greet(); ثلاث مرات.","id":"Panggil dengan greet(); tiga kali."})],
     checks: [
-      { label: "Prints the 6 lines exactly", test: h.outIs("Hello!\nHow are you?\nHello!\nHow are you?\nHello!\nHow are you?") },
-      { label: "Has a function <code>greet()</code>, called 3 times", test: function (r) { var f = hasFn("greet")(r); return f !== true ? f : (r.calls.greet || 0) >= 3 || "Call greet(); three times."; } },
-      { label: "Only 2 <code>println</code> lines in the code", test: function (r) { return (r.calls["Serial.println"] || 0) <= 2 || "Put the two println lines only inside greet()."; } }
+      { label: I18N.t({"en":"Prints the 6 lines exactly","ar":"يطبع الأسطر الستة بالضبط","id":"Mencetak enam baris persis"}), test: h.outIs("Hello!\nHow are you?\nHello!\nHow are you?\nHello!\nHow are you?") },
+      { label: I18N.t({"en":"Has a function <code>greet()</code>, called 3 times","ar":"فيه دالة <code>greet()</code> تُستدعى 3 مرات","id":"Ada fungsi <code>greet()</code> yang dipanggil 3 kali"}), test: function (r) { var f = hasFn("greet")(r); return f !== true ? f : (r.calls.greet || 0) >= 3 || I18N.t({"en":"Call greet(); three times.","ar":"استدعِ greet(); ثلاث مرات.","id":"Panggil greet(); tiga kali."}); } },
+      { label: I18N.t({"en":"Only 2 <code>println</code> lines in the code","ar":"سطرا <code>println</code> فقط في الكود","id":"Hanya 2 baris <code>println</code> di dalam kode"}), test: function (r) { return (r.calls["Serial.println"] || 0) <= 2 || I18N.t({"en":"Put the two println lines only inside greet().","ar":"ضع سطري println داخل greet() فقط.","id":"Taruh dua baris println hanya di dalam greet()."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-sos"), {
     id: "arduino-1-6-turn-sos", kind: "turn",
-    title: "Blink a number",
-    html: "<p>Make a function <code>blinkTimes(int n)</code> that blinks the L light <code>n</code> times (on 300 ms, off 300 ms) and prints a <code>*</code> for each blink. In setup(), call <code>blinkTimes(3);</code></p>",
-    example: "***", exampleTitle: "The Serial Monitor shows (and the L light blinks 3 times):",
+    title: I18N.t({"en":"Blink a number","ar":"اجعل الضوء يومض عدداً","id":"Kedipkan sejumlah angka"}),
+    html: I18N.t({"en":"<p>Make a function <code>blinkTimes(int n)</code> that blinks the L light <code>n</code> times (on 300 ms, off 300 ms) and prints a <code>*</code> for each blink. In setup(), call <code>blinkTimes(3);</code></p>","ar":"<p>اصنع دالة <code>blinkTimes(int n)</code> تجعل ضوء L يومض <code>n</code> مرة (يعمل 300 ms ثم ينطفئ 300 ms) وتطبع <code>*</code> لكل وميضة. في setup() استدعِ <code>blinkTimes(3);</code></p>","id":"<p>Buat fungsi <code>blinkTimes(int n)</code> yang membuat lampu L berkedip <code>n</code> kali (nyala 300 ms, mati 300 ms) dan mencetak <code>*</code> untuk setiap kedipan. Di setup(), panggil <code>blinkTimes(3);</code></p>"}),
+    example: "***", exampleTitle: I18N.t({"en":"The Serial Monitor shows (and the L light blinks 3 times):","ar":"يعرض Serial Monitor (ويومض ضوء L ثلاث مرات):","id":"Serial Monitor menampilkan (dan lampu L berkedip 3 kali):"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n  blinkTimes(3);\n}\n\nvoid loop() {\n}\n\n// make blinkTimes here\n",
     run: { loops: 2 },
-    hints: ["void blinkTimes(int n) { for (int i = 0; i < n; i++) { ... } }", "Inside the loop: HIGH, print \"*\", delay(300), LOW, delay(300)."],
+    hints: [I18N.t({"en":"void blinkTimes(int n) { for (int i = 0; i < n; i++) { ... } }","ar":"void blinkTimes(int n) { for (int i = 0; i < n; i++) { ... } }","id":"void blinkTimes(int n) { for (int i = 0; i < n; i++) { ... } }"}), I18N.t({"en":"Inside the loop: HIGH, print \"*\", delay(300), LOW, delay(300).","ar":"داخل الحلقة: HIGH، ثم اطبع \"*\"، ثم delay(300)، ثم LOW، ثم delay(300).","id":"Di dalam perulangan: HIGH, cetak \"*\", delay(300), LOW, delay(300)."})],
     checks: [
-      { label: "Prints <code>***</code>", test: h.outIs("***") },
-      { label: "The L light goes on 3 times", test: function (r) { return r.ledOn === 3 || "The light went on " + r.ledOn + " times."; } },
-      { label: "Has <code>blinkTimes</code> with one value", test: hasFn("blinkTimes", 1) },
-      { label: "blinkTimes(5) blinks 5 times", test: function (r) { var rr = r.rerun(function (c) { return c.replace(/blinkTimes\s*\(\s*3\s*\)\s*;/, "blinkTimes(5);"); }); return rr.ledOn === 5 || "Use n in the loop."; } }
+      { label: I18N.t({"en":"Prints <code>***</code>","ar":"يطبع <code>***</code>","id":"Mencetak <code>***</code>"}), test: h.outIs("***") },
+      { label: I18N.t({"en":"The L light goes on 3 times","ar":"ضوء L يعمل 3 مرات","id":"Lampu L menyala 3 kali"}), test: function (r) { return r.ledOn === 3 || I18N.f({"en": "The light went on {n} times.", "ar": "أضاء الضوء {n} مرات.", "id": "Lampu menyala {n} kali."}, { n: r.ledOn }); } },
+      { label: I18N.t({"en":"Has <code>blinkTimes</code> with one value","ar":"فيه <code>blinkTimes</code> بقيمة واحدة","id":"Ada <code>blinkTimes</code> dengan satu nilai"}), test: hasFn("blinkTimes", 1) },
+      { label: I18N.t({"en":"blinkTimes(5) blinks 5 times","ar":"blinkTimes(5) تومض 5 مرات","id":"blinkTimes(5) berkedip 5 kali"}), test: function (r) { var rr = r.rerun(function (c) { return c.replace(/blinkTimes\s*\(\s*3\s*\)\s*;/, "blinkTimes(5);"); }); return rr.ledOn === 5 || I18N.t({"en":"Use n in the loop.","ar":"استخدم n في الحلقة.","id":"Pakai n di dalam perulangan."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-return"), {
     id: "arduino-1-6-turn-return", kind: "turn",
-    title: "Area of a rectangle",
-    html: "<p>Make a function <code>area(int w, int h)</code> that <b>gives back</b> w × h with <code>return</code>. Print <code>area(4, 5)</code> and <code>area(7, 3)</code>.</p>",
-    example: "20\n21", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"Area of a rectangle","ar":"مساحة المستطيل","id":"Luas persegi panjang"}),
+    html: I18N.t({"en":"<p>Make a function <code>area(int w, int h)</code> that <b>gives back</b> w × h with <code>return</code>. Print <code>area(4, 5)</code> and <code>area(7, 3)</code>.</p>","ar":"<p>اصنع دالة <code>area(int w, int h)</code> <b>تعيد</b> w × h بالأمر <code>return</code>. اطبع <code>area(4, 5)</code> و <code>area(7, 3)</code>.</p>","id":"<p>Buat fungsi <code>area(int w, int h)</code> yang <b>mengembalikan</b> w × h dengan <code>return</code>. Cetak <code>area(4, 5)</code> dan <code>area(7, 3)</code>.</p>"}),
+    example: "20\n21", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  Serial.println(area(4, 5));\n  Serial.println(area(7, 3));\n}\n\nvoid loop() {\n}\n\n// make area here\n",
     run: { loops: 2 },
-    hints: ["int area(int w, int h) { ... }", "Inside: return w * h;"],
+    hints: [I18N.t({"en":"int area(int w, int h) { ... }","ar":"int area(int w, int h) { ... }","id":"int area(int w, int h) { ... }"}), I18N.t({"en":"Inside: return w * h;","ar":"في الداخل: return w * h;","id":"Di dalam: return w * h;"})],
     checks: [
-      { label: "Prints 20 and 21", test: h.outIs("20\n21") },
-      { label: "<code>area</code> has two values and uses <code>return</code>", test: function (r) { var f = hasFn("area", 2)(r); return f !== true ? f : /\breturn\b/.test(r.nostr) || "Use return to give the answer back."; } },
-      { label: "Does not print inside area()", test: function (r) { return (r.calls["Serial.println"] || 0) + (r.calls["Serial.print"] || 0) <= 2 || "area() should only give the answer back. setup() prints it."; } }
+      { label: I18N.t({"en":"Prints 20 and 21","ar":"يطبع 20 و 21","id":"Mencetak 20 dan 21"}), test: h.outIs("20\n21") },
+      { label: I18N.t({"en":"<code>area</code> has two values and uses <code>return</code>","ar":"<code>area</code> فيها قيمتان وتستخدم <code>return</code>","id":"<code>area</code> punya dua nilai dan memakai <code>return</code>"}), test: function (r) { var f = hasFn("area", 2)(r); return f !== true ? f : /\breturn\b/.test(r.nostr) || I18N.t({"en":"Use return to give the answer back.","ar":"استخدم return لإعادة الجواب.","id":"Pakai return untuk mengembalikan jawabannya."}); } },
+      { label: I18N.t({"en":"Does not print inside area()","ar":"لا يطبع داخل area()","id":"Tidak mencetak di dalam area()"}), test: function (r) { return (r.calls["Serial.println"] || 0) + (r.calls["Serial.print"] || 0) <= 2 || I18N.t({"en":"area() should only give the answer back. setup() prints it.","ar":"يجب أن تُعيد area() الجواب فقط. و setup() هي التي تطبعه.","id":"area() hanya boleh mengembalikan jawaban. setup() yang mencetaknya."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-6-test", kind: "project",
-    title: "Morse: HI",
-    html: "<p>Send the word <b>HI</b> in Morse code with the L light. <b>H</b> is four short signals (<code>....</code>) and <b>I</b> is two short signals (<code>..</code>). Make the functions <code>dot()</code>, <code>letterH()</code> and <code>letterI()</code>. <code>letterH()</code> and <code>letterI()</code> must use <code>dot()</code>. Print a space between the letters.</p>",
-    example: ".... ..", exampleTitle: "The Serial Monitor must show exactly this (once):", exampleNote: "The L light blinks 6 times. Put the calls in setup(), so it runs once.",
+    title: I18N.t({"en":"Morse: HI","ar":"مورس: HI","id":"Morse: HI"}),
+    html: I18N.t({"en":"<p>Send the word <b>HI</b> in Morse code with the L light. <b>H</b> is four short signals (<code>....</code>) and <b>I</b> is two short signals (<code>..</code>). Make the functions <code>dot()</code>, <code>letterH()</code> and <code>letterI()</code>. <code>letterH()</code> and <code>letterI()</code> must use <code>dot()</code>. Print a space between the letters.</p>","ar":"<p>أرسل كلمة <b>HI</b> بشيفرة مورس بضوء L. الحرف <b>H</b> أربع إشارات قصيرة (<code>....</code>) والحرف <b>I</b> إشارتان قصيرتان (<code>..</code>). اصنع الدوال <code>dot()</code> و <code>letterH()</code> و <code>letterI()</code>. ويجب أن تستخدم <code>letterH()</code> و <code>letterI()</code> الدالة <code>dot()</code>. اطبع مسافة بين الحرفين.</p>","id":"<p>Kirim kata <b>HI</b> dalam kode Morse dengan lampu L. <b>H</b> adalah empat sinyal pendek (<code>....</code>) dan <b>I</b> adalah dua sinyal pendek (<code>..</code>). Buat fungsi <code>dot()</code>, <code>letterH()</code>, dan <code>letterI()</code>. <code>letterH()</code> dan <code>letterI()</code> harus memakai <code>dot()</code>. Cetak satu spasi di antara huruf.</p>"}),
+    example: ".... ..", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this (once):","ar":"يجب أن يعرض Serial Monitor هذا بالضبط (مرة واحدة):","id":"Serial Monitor harus menampilkan persis ini (sekali):"}), exampleNote: I18N.t({"en":"The L light blinks 6 times. Put the calls in setup(), so it runs once.","ar":"يومض ضوء L 6 مرات. ضع الاستدعاءات في setup() حتى تعمل مرة واحدة.","id":"Lampu L berkedip 6 kali. Taruh pemanggilan di setup() supaya berjalan sekali."}),
     starter: "// Morse: HI\nint unit = 200;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Copy dot() from the SOS project.", "void letterH() { dot(); dot(); dot(); dot(); }", "In setup(): letterH(); Serial.print(\" \"); letterI(); Serial.println();"],
+    hints: [I18N.t({"en":"Copy dot() from the SOS project.","ar":"انسخ dot() من مشروع SOS.","id":"Salin dot() dari proyek SOS."}), I18N.t({"en":"void letterH() { dot(); dot(); dot(); dot(); }","ar":"void letterH() { dot(); dot(); dot(); dot(); }","id":"void letterH() { dot(); dot(); dot(); dot(); }"}), I18N.t({"en":"In setup(): letterH(); Serial.print(\" \"); letterI(); Serial.println();","ar":"في setup(): letterH(); Serial.print(\" \"); letterI(); Serial.println();","id":"Di setup(): letterH(); Serial.print(\" \"); letterI(); Serial.println();"})],
     checks: [
-      { label: "Prints <code>.... ..</code>", test: h.outIs(".... ..") },
-      { label: "The L light blinks 6 times", test: function (r) { return r.ledOn === 6 || "The light went on " + r.ledOn + " times."; } },
-      { label: "Has the functions <code>dot</code>, <code>letterH</code> and <code>letterI</code>", test: function (r) { var miss = ["dot", "letterH", "letterI"].filter(function (n) { return r.funcs.indexOf(n) < 0; }); return !miss.length || "Missing: " + miss.join(", "); } },
-      { label: "letterH and letterI use <code>dot()</code>", test: function (r) { return (r.calls.dot || 0) >= 2 && !/letterH\s*\(\s*\)\s*\{[^}]*Serial\.print/.test(r.nostr) || "Call dot() inside letterH() and letterI()."; } },
-      { label: "Only <code>dot()</code> switches the light", test: function (r) { return (r.calls.digitalWrite || 0) <= 2 || "Write digitalWrite only inside dot()."; } }
+      { label: I18N.t({"en":"Prints <code>.... ..</code>","ar":"يطبع <code>.... ..</code>","id":"Mencetak <code>.... ..</code>"}), test: h.outIs(".... ..") },
+      { label: I18N.t({"en":"The L light blinks 6 times","ar":"يومض ضوء L 6 مرات","id":"Lampu L berkedip 6 kali"}), test: function (r) { return r.ledOn === 6 || I18N.f({"en": "The light went on {n} times.", "ar": "أضاء الضوء {n} مرات.", "id": "Lampu menyala {n} kali."}, { n: r.ledOn }); } },
+      { label: I18N.t({"en":"Has the functions <code>dot</code>, <code>letterH</code> and <code>letterI</code>","ar":"فيه الدوال <code>dot</code> و <code>letterH</code> و <code>letterI</code>","id":"Ada fungsi <code>dot</code>, <code>letterH</code>, dan <code>letterI</code>"}), test: function (r) { var miss = ["dot", "letterH", "letterI"].filter(function (n) { return r.funcs.indexOf(n) < 0; }); return !miss.length || "Missing: " + miss.join(", "); } },
+      { label: I18N.t({"en":"letterH and letterI use <code>dot()</code>","ar":"letterH و letterI تستخدمان <code>dot()</code>","id":"letterH dan letterI memakai <code>dot()</code>"}), test: function (r) { return (r.calls.dot || 0) >= 2 && !/letterH\s*\(\s*\)\s*\{[^}]*Serial\.print/.test(r.nostr) || I18N.t({"en":"Call dot() inside letterH() and letterI().","ar":"استدعِ dot() داخل letterH() و letterI().","id":"Panggil dot() di dalam letterH() dan letterI()."}); } },
+      { label: I18N.t({"en":"Only <code>dot()</code> switches the light","ar":"<code>dot()</code> وحدها تشغّل الضوء وتطفئه","id":"Hanya <code>dot()</code> yang menyalakan dan mematikan lampu"}), test: function (r) { return (r.calls.digitalWrite || 0) <= 2 || I18N.t({"en":"Write digitalWrite only inside dot().","ar":"اكتب digitalWrite داخل dot() فقط.","id":"Tulis digitalWrite hanya di dalam dot()."}); } }
     ]
   });
 })();
@@ -429,7 +627,7 @@ void loop() {
     now.textContent = "Serial.println() → new line, then delay(2000)";
     await wait(600);
     busy = false; run.disabled = false;
-    now.textContent = "Done: that was one run of loop(). On the board it repeats forever.";
+    now.textContent = I18N.t({"en":"Done: that was one run of loop(). On the board it repeats forever.","ar":"انتهى: كان هذا تشغيلاً واحداً لـ loop(). وعلى اللوحة الحقيقية تتكرر إلى الأبد.","id":"Selesai: itu satu kali jalan loop(). Di papan sungguhan ia berulang selamanya."});
   });
 })();
 </script>
