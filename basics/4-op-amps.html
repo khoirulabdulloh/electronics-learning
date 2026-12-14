@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="المضخّم التشغيلي: مكبّرات ومقارنات" data-title-id="Op-amp: penguat dan pembanding">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Op-amps: amplifiers and comparators</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">Op-amps: amplifiers and comparators</span><span lang="ar">المضخّم التشغيلي: مكبّرات ومقارنات</span><span lang="id">Op-amp: penguat dan pembanding</span></h1>
+      <p lang="en">An op-amp makes a small signal big, or answers one question: "Is this voltage higher than that one?" <mark>Two resistors set the gain. The output can never go past the supply.</mark></p>
+      <p lang="ar">المضخّم التشغيلي يجعل الإشارة الصغيرة كبيرة، أو يجيب عن سؤال واحد: "هل هذا الجهد أعلى من ذاك؟" <mark>مقاومتان تحددان الكسب. والخرج لا يتجاوز التغذية أبداً.</mark></p>
+      <p lang="id">Op-amp membesarkan sinyal kecil, atau menjawab satu pertanyaan: "Apakah tegangan ini lebih tinggi dari yang itu?" <mark>Dua resistor menentukan penguatan. Output tidak pernah melewati tegangan catu.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <path d="M110 50 V170 L230 110 Z" fill="#F5F9FD" stroke="#1B2A41" stroke-width="4"/>
+        <text x="122" y="86" font-size="22" font-weight="800" fill="#1B2A41">−</text><text x="120" y="148" font-size="22" font-weight="800" fill="#1B2A41">+</text>
+        <path d="M60 80 H110 M60 140 H110 M230 110 H300" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M14 140 q 11 -16 22 0 t 22 0" stroke="#2563C9" stroke-width="3" fill="none"/>
+        <path d="M246 110 q 12 -56 24 0 t 24 0" stroke="#D9621E" stroke-width="4" fill="none" transform="translate(0,-60)"/>
+        <rect x="150" y="16" width="60" height="18" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><path d="M90 80 V25 H150 M210 25 H260 V110" stroke="#1B2A41" stroke-width="3" fill="none"/>
+        <text x="180" y="200" font-size="18" font-weight="800" fill="#1B2A41" text-anchor="middle">G = 1 + Rf ÷ Rg</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">A microphone gives a few millivolts. A temperature sensor gives 10 mV per degree. A microcontroller wants 0 to 5 V. The op-amp is the bridge between them.</p>
+    <p class="lead" lang="ar">الميكروفون يعطي بضعة مللي فولت. حسّاس الحرارة يعطي 10 mV لكل درجة. المتحكم الدقيق يريد من 0 إلى 5 V. المضخّم التشغيلي هو الجسر بينهما.</p>
+    <p class="lead" lang="id">Mikrofon memberi beberapa milivolt. Sensor suhu memberi 10 mV per derajat. Mikrokontroler ingin 0 sampai 5 V. Op-amp adalah jembatan di antaranya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Amplify</b><span>Make a sensor signal big enough to measure.</span></div>
+      <div><b>Buffer</b><span>Read a voltage without changing it.</span></div>
+      <div><b>Compare</b><span>Turn on a fan when it is hotter than a set point.</span></div>
+      <div><b>Competitions</b><span>Op-amp stages come back every year: gain, filter, comparator.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>كبّر</b><span>اجعل إشارة الحسّاس كبيرة بما يكفي للقياس.</span></div>
+      <div><b>عازل (buffer)</b><span>اقرأ جهداً بدون أن تغيّره.</span></div>
+      <div><b>قارن</b><span>شغّل مروحة عندما تكون الحرارة أعلى من نقطة محددة.</span></div>
+      <div><b>المسابقات</b><span>مراحل المضخّم التشغيلي تعود كل سنة: كسب، مرشح، مقارن.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Menguatkan</b><span>Membuat sinyal sensor cukup besar untuk diukur.</span></div>
+      <div><b>Buffer</b><span>Membaca tegangan tanpa mengubahnya.</span></div>
+      <div><b>Membandingkan</b><span>Menyalakan kipas saat lebih panas dari titik setel.</span></div>
+      <div><b>Lomba</b><span>Tahap op-amp muncul setiap tahun: penguatan, filter, pembanding.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>An op-amp with input and output waves, and checked tasks.</span></div>
+      <div><b>Modules 1 and 2</b><span>Voltage divider, E12 values.</span></div>
+      <div><b>Lab (optional)</b><span>±12 V supply, an op-amp such as LM358 or TL072, resistors, function generator, oscilloscope.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>مضخّم تشغيلي مع موجات الدخل والخرج، ومهام تُفحص.</span></div>
+      <div><b>الوحدتان 1 و 2</b><span>مقسّم الجهد، قيم E12.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مصدر ±12 V، مضخّم تشغيلي مثل LM358 أو TL072، مقاومات، مولّد إشارات، راسم إشارة.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Op-amp dengan gelombang input dan output, dan tugas yang dicek.</span></div>
+      <div><b>Modul 1 dan 2</b><span>Pembagi tegangan, nilai E12.</span></div>
+      <div><b>Lab (pilihan)</b><span>Sumber ±12 V, op-amp seperti LM358 atau TL072, resistor, function generator, osiloskop.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <ul class="words" lang="en">
+      <li><strong>Op-amp</strong> – a chip with two inputs and one output. It looks at the difference between the inputs.</li>
+      <li><strong>+ input (non-inverting)</strong> – if it goes up, the output goes up.</li>
+      <li><strong>− input (inverting)</strong> – if it goes up, the output goes down.</li>
+      <li><strong>Supply rails</strong> – the supply of the op-amp, for example +12 V and −12 V. The output stays between them.</li>
+      <li><strong>Gain (G)</strong> – how many times bigger the output is than the input. No unit.</li>
+      <li><strong>Feedback</strong> – a resistor from the output back to the − input. It keeps the gain small and steady.</li>
+      <li><strong>Golden rule</strong> – with feedback, the op-amp moves its output until both inputs have the same voltage.</li>
+      <li><strong>Buffer (voltage follower)</strong> – gain 1. It copies a voltage, but takes almost no current from it.</li>
+      <li><strong>Clipping (saturation)</strong> – the output wants to go further than the rails. The tops of the wave are cut flat.</li>
+      <li><strong>Rail-to-rail</strong> – an op-amp whose output can go very close to the rails. Others stop 1 to 2 V before.</li>
+      <li><strong>Comparator</strong> – an op-amp with no feedback. Output high if + is higher than −, otherwise low.</li>
+      <li><strong>Hysteresis</strong> – two switching points, one to switch on and one to switch off. It stops the output from shaking.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>المضخّم التشغيلي (op-amp)</strong> – شريحة لها مدخلان وخرج واحد. تنظر إلى الفرق بين المدخلين.</li>
+      <li><strong>المدخل + (غير العاكس)</strong> – إذا ارتفع، يرتفع الخرج.</li>
+      <li><strong>المدخل − (العاكس)</strong> – إذا ارتفع، ينخفض الخرج.</li>
+      <li><strong>خطوط التغذية (rails)</strong> – تغذية المضخّم، مثلاً +12 V و −12 V. الخرج يبقى بينهما.</li>
+      <li><strong>الكسب (G)</strong> – كم مرة يكون الخرج أكبر من الدخل. بدون وحدة.</li>
+      <li><strong>التغذية الراجعة (feedback)</strong> – مقاومة من الخرج إلى المدخل −. تجعل الكسب صغيراً وثابتاً.</li>
+      <li><strong>القاعدة الذهبية</strong> – مع التغذية الراجعة، يحرّك المضخّم خرجه حتى يصبح للمدخلين نفس الجهد.</li>
+      <li><strong>العازل (buffer / تابع الجهد)</strong> – كسب 1. ينسخ الجهد، لكنه لا يسحب منه تياراً تقريباً.</li>
+      <li><strong>القص (clipping / إشباع)</strong> – الخرج يريد أن يتجاوز خطوط التغذية. تُقص قمم الموجة مسطحة.</li>
+      <li><strong>Rail-to-rail</strong> – مضخّم يقترب خرجه جداً من خطوط التغذية. غيره يتوقف قبلها بـ 1 إلى 2 V.</li>
+      <li><strong>المقارن (comparator)</strong> – مضخّم بدون تغذية راجعة. الخرج مرتفع إذا كان + أعلى من −، وإلا منخفض.</li>
+      <li><strong>التخلّف (hysteresis)</strong> – نقطتا تبديل، واحدة للتشغيل وواحدة للفصل. تمنع الخرج من الارتجاف.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Op-amp</strong> – chip dengan dua input dan satu output. Ia melihat selisih kedua input.</li>
+      <li><strong>Input + (non-inverting)</strong> – kalau naik, output naik.</li>
+      <li><strong>Input − (inverting)</strong> – kalau naik, output turun.</li>
+      <li><strong>Rail catu</strong> – catu op-amp, misalnya +12 V dan −12 V. Output tetap di antaranya.</li>
+      <li><strong>Penguatan (G, gain)</strong> – berapa kali output lebih besar dari input. Tanpa satuan.</li>
+      <li><strong>Umpan balik (feedback)</strong> – resistor dari output kembali ke input −. Membuat penguatan kecil dan stabil.</li>
+      <li><strong>Aturan emas</strong> – dengan umpan balik, op-amp menggeser output sampai kedua input bertegangan sama.</li>
+      <li><strong>Buffer (pengikut tegangan)</strong> – penguatan 1. Menyalin tegangan, tapi hampir tidak mengambil arus darinya.</li>
+      <li><strong>Clipping (saturasi)</strong> – output ingin melewati rail. Puncak gelombang terpotong datar.</li>
+      <li><strong>Rail-to-rail</strong> – op-amp yang outputnya bisa sangat dekat ke rail. Yang lain berhenti 1 sampai 2 V sebelumnya.</li>
+      <li><strong>Pembanding (comparator)</strong> – op-amp tanpa umpan balik. Output tinggi kalau + lebih tinggi dari −, selain itu rendah.</li>
+      <li><strong>Histeresis</strong> – dua titik pindah, satu untuk menyala dan satu untuk mati. Mencegah output bergetar.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Blue is the input, orange is the output. The supply is ±12 V. Choose a circuit and change the resistors and the input.</p>
+    <p class="lead" lang="ar">الأزرق هو الدخل، والبرتقالي هو الخرج. التغذية ±12 V. اختر دائرة وغيّر المقاومات والدخل.</p>
+    <p class="lead" lang="id">Biru adalah input, oranye adalah output. Catunya ±12 V. Pilih rangkaian dan ubah resistor serta inputnya.</p>
+    <div class="lab">
+      <h3><span lang="en">The op-amp bench</span><span lang="ar">طاولة المضخّم التشغيلي</span><span lang="id">Meja kerja op-amp</span></h3>
+      <div id="opTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Non-inverting with Rf = 100 kΩ and Rg = 10 kΩ: what happens to the tops of the wave? In "inverting", where is the output when the input is at its top?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>غير عاكس مع Rf = 100 kΩ و Rg = 10 kΩ: ماذا يحدث لقمم الموجة؟ في "عاكس"، أين الخرج عندما يكون الدخل في قمته؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Non-inverting dengan Rf = 100 kΩ dan Rg = 10 kΩ: apa yang terjadi pada puncak gelombang? Di "inverting", di mana output saat input di puncaknya?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">With feedback: <b>the two inputs have the same voltage, and no current goes into them.</b> Every formula below comes from these two rules.</p>
+    <p class="lead" lang="ar">مع التغذية الراجعة: <b>للمدخلين نفس الجهد، ولا يدخلهما أي تيار.</b> كل قاعدة في الأسفل تأتي من هاتين القاعدتين.</p>
+    <p class="lead" lang="id">Dengan umpan balik: <b>kedua input bertegangan sama, dan tidak ada arus yang masuk ke keduanya.</b> Semua rumus di bawah berasal dari dua aturan ini.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Circuit</span><span lang="ar">الدائرة</span><span lang="id">Rangkaian</span></th><th><span lang="en">Gain</span><span lang="ar">الكسب</span><span lang="id">Penguatan</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Non-inverting (signal into +)</span><span lang="ar">غير عاكس (الإشارة إلى +)</span><span lang="id">Non-inverting (sinyal ke +)</span></td><td><code>G = 1 + Rf ÷ Rg</code></td><td><code>1 + 47k ÷ 10k = 5.7</code></td></tr>
+        <tr><td><span lang="en">Inverting (signal into − through Rin)</span><span lang="ar">عاكس (الإشارة إلى − عبر Rin)</span><span lang="id">Inverting (sinyal ke − lewat Rin)</span></td><td><code>G = − Rf ÷ Rin</code></td><td><code>− 22k ÷ 10k = −2.2</code></td></tr>
+        <tr><td><span lang="en">Buffer (output to −)</span><span lang="ar">عازل (الخرج إلى −)</span><span lang="id">Buffer (output ke −)</span></td><td><code>G = 1</code></td><td><code>Vout = Vin</code></td></tr>
+        <tr><td><span lang="en">Comparator (no feedback)</span><span lang="ar">مقارن (بدون تغذية راجعة)</span><span lang="id">Pembanding (tanpa umpan balik)</span></td><td><code>V+ &gt; V− → high</code></td><td><code>3.1 V &gt; 2.5 V → high</code></td></tr>
+      </tbody></table></div>
+    <p lang="en">Then always check the rails: <code>Vout = G × Vin</code>, but never more than about <b>supply − 1.5 V</b> (or the rail for a rail-to-rail op-amp).</p>
+    <p lang="ar">ثم افحص خطوط التغذية دائماً: <code>Vout = G × Vin</code>، لكن ليس أكثر من حوالي <b>التغذية − 1.5 V</b> (أو خط التغذية لمضخّم rail-to-rail).</p>
+    <p lang="id">Lalu selalu cek rail: <code>Vout = G × Vin</code>, tapi tidak pernah lebih dari sekitar <b>catu − 1,5 V</b> (atau rail-nya untuk op-amp rail-to-rail).</p>
+    <svg class="bench-pic" viewBox="0 0 560 220" role="img" aria-label="Left: non-inverting amplifier, signal into +, Rf from output to −, Rg from − to GND. Right: inverting amplifier, signal through Rin into −, Rf from output to −, + to GND." data-label-ar="يسار: مكبّر غير عاكس، الإشارة إلى +، و Rf من الخرج إلى −، و Rg من − إلى GND. يمين: مكبّر عاكس، الإشارة عبر Rin إلى −، و Rf من الخرج إلى −، و + إلى GND." data-label-id="Kiri: penguat non-inverting, sinyal ke +, Rf dari output ke −, Rg dari − ke GND. Kanan: penguat inverting, sinyal lewat Rin ke −, Rf dari output ke −, + ke GND.">
+      <g stroke="#1B2A41" stroke-width="3" fill="none">
+        <path d="M90 70 V170 L180 120 Z" fill="#F5F9FD"/><path d="M180 120 H240 M20 145 H90 M90 95 H70 V40 H110 M150 40 H210 V120 M70 95 V140 M70 176 V200"/>
+        <path d="M370 70 V170 L460 120 Z" fill="#F5F9FD"/><path d="M460 120 H530 M350 95 H370 M350 145 H370 M350 145 V200 M290 95 H300 M340 95 H350 M350 95 V40 H390 M430 40 H500 V120"/>
+      </g>
+      <g font-size="18" font-weight="800" fill="#1B2A41"><text x="98" y="102">−</text><text x="97" y="152">+</text><text x="378" y="102">−</text><text x="377" y="152">+</text></g>
+      <g fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2.5"><rect x="110" y="30" width="40" height="20"/><rect x="60" y="140" width="20" height="36"/><rect x="390" y="30" width="40" height="20"/><rect x="300" y="85" width="40" height="20"/></g>
+      <g font-size="13" font-weight="800" fill="#7A4BC2"><text x="130" y="24" text-anchor="middle">Rf</text><text x="54" y="164" text-anchor="end">Rg</text><text x="410" y="24" text-anchor="middle">Rf</text><text x="320" y="78" text-anchor="middle">Rin</text></g>
+      <g font-size="13" font-weight="700" fill="#1B2A41"><text x="70" y="216" text-anchor="middle">GND</text><text x="350" y="216" text-anchor="middle">GND</text><text x="16" y="138">Vin</text><text x="284" y="88" text-anchor="end">Vin</text><text x="244" y="114">Vout</text><text x="528" y="112" text-anchor="end">Vout</text></g>
+      <g font-size="14" font-weight="800" fill="#2563C9"><text x="140" y="196" text-anchor="middle">1 + Rf ÷ Rg</text><text x="440" y="196" text-anchor="middle">− Rf ÷ Rin</text></g>
+    </svg>
+    <p class="note warn" lang="en"><strong>Feedback goes to −</strong>The feedback resistor must go to the − input. To the + input it becomes a comparator with hysteresis, not an amplifier.</p>
+    <p class="note warn" lang="ar"><strong>التغذية الراجعة إلى −</strong>مقاومة التغذية الراجعة يجب أن تذهب إلى المدخل −. إلى المدخل + تصبح مقارناً بتخلّف وليس مكبّراً.</p>
+    <p class="note warn" lang="id"><strong>Umpan balik ke −</strong>Resistor umpan balik harus ke input −. Kalau ke input +, rangkaian menjadi pembanding dengan histeresis, bukan penguat.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">The op-amp runs on ±12 V. Its output reaches at most ±10.5 V. Gain has no unit: type only the number.</p>
+    <p class="lead" lang="ar">المضخّم يعمل على ±12 V. خرجه يصل إلى ±10.5 V على الأكثر. الكسب بدون وحدة: اكتب الرقم فقط.</p>
+    <p class="lead" lang="id">Op-amp bekerja di ±12 V. Outputnya paling jauh ±10,5 V. Penguatan tanpa satuan: ketik angkanya saja.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Why a buffer? (middle school)</span><span lang="ar">لماذا العازل؟ (المرحلة المتوسطة)</span><span lang="id">Kenapa buffer? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Design for a given gain (vocational school)</span><span lang="ar">صمّم لكسب محدد (المدرسة المهنية)</span><span lang="id">Rancang untuk penguatan tertentu (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Schmitt trigger thresholds (university and competitions)</span><span lang="ar">عتبات قادح شميت (الجامعة والمسابقات)</span><span lang="id">Ambang Schmitt trigger (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Design a non-inverting amplifier with gain 5.7 (E12 values). Draw it with pin numbers from the datasheet. Time: 15 minutes.</li>
+      <li>Build it on ±12 V. Input: 1 kHz sine, 1 Vpp. Show input on CH1 and output on CH2 and save the capture.</li>
+      <li>Pass: measured gain within 5 % of 5.7, no clipping, capture named like <code>B1_T1_C07_GAIN.png</code>. Then raise the input until the output clips and write the clipping voltage.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>صمّم مكبّراً غير عاكس بكسب 5.7 (قيم E12). ارسمه مع أرقام الأطراف من الـ datasheet. الوقت: 15 دقيقة.</li>
+      <li>ابنِه على ±12 V. الدخل: موجة جيبية 1 kHz و 1 Vpp. اعرض الدخل على CH1 والخرج على CH2 واحفظ اللقطة.</li>
+      <li>النجاح: الكسب المقاس ضمن 5 % من 5.7، بدون قص، واللقطة باسم مثل <code>B1_T1_C07_GAIN.png</code>. ثم ارفع الدخل حتى يُقص الخرج واكتب جهد القص.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Rancang penguat non-inverting dengan penguatan 5,7 (nilai E12). Gambar dengan nomor pin dari datasheet. Waktu: 15 menit.</li>
+      <li>Rakit di ±12 V. Input: sinus 1 kHz, 1 Vpp. Tampilkan input di CH1 dan output di CH2 lalu simpan capture.</li>
+      <li>Lulus: penguatan terukur dalam 5 % dari 5,7, tanpa clipping, capture bernama seperti <code>B1_T1_C07_GAIN.png</code>. Lalu naikkan input sampai output terpotong dan tulis tegangan clipping-nya.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-4"></span></p>
+    <ul class="checklist" data-key="basics-4">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output sits at +10 V or −10 V all the time?</span><span class="fix">The feedback is missing or goes to the + input. Or the gain × input is bigger than the rails.</span></span><span lang="ar"><span class="q">الخرج ثابت على +10 V أو −10 V طوال الوقت؟</span><span class="fix">التغذية الراجعة مفقودة أو تذهب إلى المدخل +. أو الكسب × الدخل أكبر من خطوط التغذية.</span></span><span lang="id"><span class="q">Output diam di +10 V atau −10 V terus?</span><span class="fix">Umpan balik hilang atau masuk ke input +. Atau penguatan × input lebih besar dari rail.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The gain is wrong by exactly 1?</span><span class="fix">You used the inverting formula for a non-inverting circuit, or the other way round.</span></span><span lang="ar"><span class="q">الكسب خاطئ بفرق 1 بالضبط؟</span><span class="fix">استخدمت قاعدة العاكس لدائرة غير عاكسة، أو العكس.</span></span><span lang="id"><span class="q">Penguatan salah tepat 1?</span><span class="fix">Kamu memakai rumus inverting untuk rangkaian non-inverting, atau sebaliknya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">On a single 5 V supply the output cannot go below 0 V?</span><span class="fix">Right: it stays between the rails. Shift the signal to the middle (2.5 V) or use ± supplies.</span></span><span lang="ar"><span class="q">مع تغذية واحدة 5 V لا ينزل الخرج تحت 0 V؟</span><span class="fix">صحيح: يبقى بين خطوط التغذية. انقل الإشارة إلى المنتصف (2.5 V) أو استخدم تغذية ±.</span></span><span lang="id"><span class="q">Dengan catu tunggal 5 V output tidak bisa di bawah 0 V?</span><span class="fix">Benar: ia tetap di antara rail. Geser sinyal ke tengah (2,5 V) atau pakai catu ±.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The comparator output shakes when the input is near the set point?</span><span class="fix">Noise crosses the set point many times. Add hysteresis: a big resistor from the output to the + input.</span></span><span lang="ar"><span class="q">خرج المقارن يرتجف عندما يقترب الدخل من نقطة الضبط؟</span><span class="fix">الضجيج يعبر نقطة الضبط مرات كثيرة. أضف تخلّفاً: مقاومة كبيرة من الخرج إلى المدخل +.</span></span><span lang="id"><span class="q">Output pembanding bergetar saat input dekat titik setel?</span><span class="fix">Derau melewati titik setel berkali-kali. Tambah histeresis: resistor besar dari output ke input +.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The chip gets warm and nothing works?</span><span class="fix">Check the pin numbers and the supply pins with the datasheet. V+ and V− swapped will kill the chip.</span></span><span lang="ar"><span class="q">الشريحة تسخن ولا شيء يعمل؟</span><span class="fix">افحص أرقام الأطراف وأطراف التغذية مع الـ datasheet. تبديل V+ و V− يقتل الشريحة.</span></span><span lang="id"><span class="q">Chip hangat dan tidak ada yang bekerja?</span><span class="fix">Cek nomor pin dan pin catu dengan datasheet. V+ dan V− tertukar akan merusak chip.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-diodes-and-transistor-switches.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. Diodes, LEDs and transistor switches</span><span lang="ar">3. الدايود والـ LED ومفاتيح الترانزستور</span><span lang="id">3. Dioda, LED dan saklar transistor</span></a>
+    <a class="next" href="5-555-timer-and-pwm.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">5. The 555 timer and PWM</span><span lang="ar">5. المؤقّت 555 والـ PWM</span><span lang="id">5. Timer 555 dan PWM</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="4-op-amps.js"></script>
+</body>
+</html>

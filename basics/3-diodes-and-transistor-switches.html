@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الدايود والـ LED ومفاتيح الترانزستور" data-title-id="Dioda, LED dan saklar transistor">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Diodes, LEDs and transistor switches</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">Diodes, LEDs and transistor switches</span><span lang="ar">الدايود والـ LED ومفاتيح الترانزستور</span><span lang="id">Dioda, LED dan saklar transistor</span></h1>
+      <p lang="en">A diode is a one-way door. A transistor is a switch that a small current or voltage opens. <mark>With these two, a tiny chip pin can safely switch a motor, a lamp or a relay.</mark></p>
+      <p lang="ar">الدايود باب في اتجاه واحد. والترانزستور مفتاح يفتحه تيار أو جهد صغير. <mark>بهذين الاثنين، يستطيع طرف شريحة صغير أن يشغّل محركاً أو مصباحاً أو مُرحّلاً بأمان.</mark></p>
+      <p lang="id">Dioda adalah pintu satu arah. Transistor adalah saklar yang dibuka oleh arus atau tegangan kecil. <mark>Dengan keduanya, pin chip yang kecil bisa menyalakan motor, lampu atau relay dengan aman.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <path d="M30 60 H80 M120 60 H170" stroke="#1B2A41" stroke-width="4"/>
+        <path d="M80 40 V80 L120 60 Z" fill="#F2B8B8" stroke="#1B2A41" stroke-width="3"/><path d="M120 40 V80" stroke="#1B2A41" stroke-width="4"/>
+        <g stroke="#C62F2F" stroke-width="3" fill="#C62F2F"><path d="M106 34 L120 16"/><path d="M120 16 l-8 2 l5 6 z"/><path d="M120 38 L134 20"/><path d="M134 20 l-8 2 l5 6 z"/></g>
+        <circle cx="250" cy="130" r="48" fill="#F5F9FD" stroke="#1B2A41" stroke-width="4"/>
+        <path d="M236 104 V156" stroke="#1B2A41" stroke-width="6"/><path d="M190 130 H236" stroke="#1B2A41" stroke-width="4"/>
+        <path d="M236 116 L266 96 V70 M236 144 L266 164 V200" stroke="#1B2A41" stroke-width="4" fill="none"/>
+        <path d="M266 164 l-14 -2 l6 -10 z" fill="#1B2A41"/>
+        <text x="180" y="122" font-size="15" font-weight="800" fill="#2563C9">B</text><text x="276" y="88" font-size="15" font-weight="800" fill="#2563C9">C</text><text x="276" y="196" font-size="15" font-weight="800" fill="#2563C9">E</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">A microcontroller pin gives about 20 mA. A motor needs 2 A, 100 times more. If you connect the motor straight to the pin, the chip dies. A transistor sits in the middle and does the heavy work.</p>
+    <p class="lead" lang="ar">طرف المتحكم الدقيق يعطي حوالي 20 mA. المحرك يحتاج 2 A، أي 100 مرة أكثر. إذا وصلت المحرك مباشرة بالطرف، تموت الشريحة. الترانزستور يجلس في الوسط ويقوم بالعمل الثقيل.</p>
+    <p class="lead" lang="id">Pin mikrokontroler memberi sekitar 20 mA. Motor butuh 2 A, 100 kali lebih besar. Kalau motor disambung langsung ke pin, chip rusak. Transistor duduk di tengah dan melakukan kerja berat.</p>
+    <div class="why-grid" lang="en">
+      <div><b>LEDs that live long</b><span>The right resistor for every LED colour.</span></div>
+      <div><b>Switch big loads</b><span>Motors, lamps, relays, heaters from a 5 V pin.</span></div>
+      <div><b>Protect your circuit</b><span>A diode stops reverse voltage and coil spikes.</span></div>
+      <div><b>Competitions</b><span>Driver stages appear in almost every design task.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>LED يعيش طويلاً</b><span>المقاومة الصحيحة لكل لون LED.</span></div>
+      <div><b>شغّل أحمالاً كبيرة</b><span>محركات ومصابيح ومُرحّلات وسخّانات من طرف 5 V.</span></div>
+      <div><b>احمِ دائرتك</b><span>الدايود يوقف الجهد العكسي وقفزات الملفات.</span></div>
+      <div><b>المسابقات</b><span>مراحل القيادة تظهر في كل مهمة تصميم تقريباً.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>LED awet</b><span>Resistor yang tepat untuk setiap warna LED.</span></div>
+      <div><b>Saklar beban besar</b><span>Motor, lampu, relay, pemanas dari pin 5 V.</span></div>
+      <div><b>Lindungi rangkaian</b><span>Dioda menahan tegangan terbalik dan lonjakan kumparan.</span></div>
+      <div><b>Lomba</b><span>Tahap driver muncul di hampir semua soal desain.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>An LED and a transistor switch with sliders, and checked tasks.</span></div>
+      <div><b>Modules 1 and 2</b><span>Ohm's law, power, E12 values.</span></div>
+      <div><b>Lab (optional)</b><span>5 V and 12 V supply, LEDs, NPN transistor (BC337 or 2N2222), logic-level N-MOSFET, 1N4007 diode, small DC motor.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>LED ومفتاح ترانزستور بمنزلقات، ومهام تُفحص.</span></div>
+      <div><b>الوحدتان 1 و 2</b><span>قانون أوم، القدرة، قيم E12.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مصدر 5 V و 12 V، ‏LEDs، ترانزستور NPN ‏(BC337 أو 2N2222)، ‏N-MOSFET من نوع logic-level، دايود 1N4007، محرك DC صغير.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>LED dan saklar transistor dengan slider, dan tugas yang dicek.</span></div>
+      <div><b>Modul 1 dan 2</b><span>Hukum Ohm, daya, nilai E12.</span></div>
+      <div><b>Lab (pilihan)</b><span>Sumber 5 V dan 12 V, LED, transistor NPN (BC337 atau 2N2222), N-MOSFET logic-level, dioda 1N4007, motor DC kecil.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <ul class="words" lang="en">
+      <li><strong>Diode</strong> – lets current go one way only, from the <b>anode</b> (+) to the <b>cathode</b> (−, the stripe).</li>
+      <li><strong>Forward voltage V<sub>F</sub></strong> – the voltage a diode "uses" when it conducts. Silicon diode about 0.7 V. Red LED about 2 V, blue or white about 3 V.</li>
+      <li><strong>LED</strong> – a diode that gives light. It always needs a resistor to limit the current.</li>
+      <li><strong>Zener diode</strong> – conducts backwards at a fixed voltage, for example 5.1 V. Used as a simple voltage reference.</li>
+      <li><strong>Rectifier</strong> – diodes that turn AC (back and forth) into DC (one way).</li>
+      <li><strong>BJT (NPN transistor)</strong> – three legs: <b>base</b>, <b>collector</b>, <b>emitter</b>. A small base current lets a big collector current flow.</li>
+      <li><strong>Gain h<sub>FE</sub></strong> – how many times bigger the collector current can be than the base current, for example 100.</li>
+      <li><strong>Saturation</strong> – the transistor is fully ON, like a closed switch. It stays cool.</li>
+      <li><strong>MOSFET (N-channel)</strong> – three legs: <b>gate</b>, <b>drain</b>, <b>source</b>. A voltage on the gate (no current) switches it on.</li>
+      <li><strong>R<sub>DS(on)</sub></strong> – the resistance of a MOSFET when it is ON. Small is good: less heat.</li>
+      <li><strong>Logic-level MOSFET</strong> – a MOSFET that is fully ON with only 4.5 V or 5 V on the gate.</li>
+      <li><strong>Flyback diode</strong> – a diode across a coil (motor, relay). It catches the spike when the coil is switched off.</li>
+      <li><strong>Low-side switch</strong> – the transistor is between the load and GND.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الدايود (diode)</strong> – يسمح للتيار بالمرور في اتجاه واحد فقط، من <b>المصعد (anode)</b> (+) إلى <b>المهبط (cathode)</b> (−، الشريط).</li>
+      <li><strong>الجهد الأمامي V<sub>F</sub></strong> – الجهد الذي "يستهلكه" الدايود عندما يوصل. دايود السيليكون حوالي 0.7 V. ‏LED الأحمر حوالي 2 V، والأزرق أو الأبيض حوالي 3 V.</li>
+      <li><strong>LED</strong> – دايود يعطي ضوءاً. يحتاج دائماً مقاومة تحدد التيار.</li>
+      <li><strong>دايود زينر (zener)</strong> – يوصل بالعكس عند جهد ثابت، مثلاً 5.1 V. يُستخدم كمرجع جهد بسيط.</li>
+      <li><strong>المقوّم (rectifier)</strong> – دايودات تحوّل التيار المتناوب AC (ذهاباً وإياباً) إلى مستمر DC (اتجاه واحد).</li>
+      <li><strong>الترانزستور BJT ‏(NPN)</strong> – ثلاث أرجل: <b>القاعدة (base)</b>، <b>المجمّع (collector)</b>، <b>الباعث (emitter)</b>. تيار قاعدة صغير يسمح بتيار مجمّع كبير.</li>
+      <li><strong>الكسب h<sub>FE</sub></strong> – كم مرة يمكن أن يكون تيار المجمّع أكبر من تيار القاعدة، مثلاً 100.</li>
+      <li><strong>الإشباع (saturation)</strong> – الترانزستور يعمل بالكامل، مثل مفتاح مغلق. يبقى بارداً.</li>
+      <li><strong>الـ MOSFET (قناة N)</strong> – ثلاث أرجل: <b>البوابة (gate)</b>، <b>المصرف (drain)</b>، <b>المنبع (source)</b>. جهد على البوابة (بدون تيار) يشغّله.</li>
+      <li><strong>R<sub>DS(on)</sub></strong> – مقاومة الـ MOSFET عندما يعمل. الصغيرة أفضل: حرارة أقل.</li>
+      <li><strong>MOSFET من نوع logic-level</strong> – يعمل بالكامل بجهد 4.5 V أو 5 V فقط على البوابة.</li>
+      <li><strong>دايود الحماية (flyback)</strong> – دايود على طرفي ملف (محرك، مُرحّل). يلتقط القفزة عند فصل الملف.</li>
+      <li><strong>مفتاح الجهة المنخفضة (low-side)</strong> – الترانزستور بين الحِمل و GND.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Dioda</strong> – arus hanya boleh lewat satu arah, dari <b>anoda</b> (+) ke <b>katoda</b> (−, yang bergaris).</li>
+      <li><strong>Tegangan maju V<sub>F</sub></strong> – tegangan yang "dipakai" dioda saat menghantar. Dioda silikon sekitar 0,7 V. LED merah sekitar 2 V, biru atau putih sekitar 3 V.</li>
+      <li><strong>LED</strong> – dioda yang memancarkan cahaya. Selalu butuh resistor untuk membatasi arus.</li>
+      <li><strong>Dioda zener</strong> – menghantar terbalik pada tegangan tetap, misalnya 5,1 V. Dipakai sebagai acuan tegangan sederhana.</li>
+      <li><strong>Penyearah (rectifier)</strong> – dioda yang mengubah AC (bolak-balik) menjadi DC (satu arah).</li>
+      <li><strong>BJT (transistor NPN)</strong> – tiga kaki: <b>basis</b>, <b>kolektor</b>, <b>emitor</b>. Arus basis kecil membiarkan arus kolektor besar mengalir.</li>
+      <li><strong>Penguatan h<sub>FE</sub></strong> – berapa kali arus kolektor bisa lebih besar dari arus basis, misalnya 100.</li>
+      <li><strong>Saturasi</strong> – transistor menyala penuh, seperti saklar tertutup. Tetap dingin.</li>
+      <li><strong>MOSFET (kanal N)</strong> – tiga kaki: <b>gate</b>, <b>drain</b>, <b>source</b>. Tegangan di gate (tanpa arus) menyalakannya.</li>
+      <li><strong>R<sub>DS(on)</sub></strong> – hambatan MOSFET saat menyala. Kecil itu bagus: panas lebih sedikit.</li>
+      <li><strong>MOSFET logic-level</strong> – MOSFET yang menyala penuh hanya dengan 4,5 V atau 5 V di gate.</li>
+      <li><strong>Dioda flyback</strong> – dioda di kedua ujung kumparan (motor, relay). Ia menangkap lonjakan saat kumparan diputus.</li>
+      <li><strong>Saklar low-side</strong> – transistor berada di antara beban dan GND.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">First the LED: choose a supply and a resistor. Then the transistor: switch the input on and find the smallest base resistor that makes the lamp fully bright.</p>
+    <p class="lead" lang="ar">أولاً الـ LED: اختر المصدر والمقاومة. ثم الترانزستور: شغّل المدخل وابحث عن أصغر مقاومة قاعدة تجعل المصباح مضيئاً بالكامل.</p>
+    <p class="lead" lang="id">Pertama LED: pilih sumber dan resistor. Lalu transistor: nyalakan input dan cari resistor basis yang membuat lampu terang penuh.</p>
+    <div class="lab">
+      <h3><span lang="en">An LED and its resistor</span><span lang="ar">LED ومقاومته</span><span lang="id">LED dan resistornya</span></h3>
+      <div id="ledTry"></div>
+    </div>
+    <div class="lab">
+      <h3><span lang="en">An NPN transistor switches a 100 mA lamp</span><span lang="ar">ترانزستور NPN يشغّل مصباح 100 mA</span><span lang="id">Transistor NPN menyalakan lampu 100 mA</span></h3>
+      <div id="bjtTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Make R<sub>B</sub> big (100 kΩ). The lamp is dim and the transistor gets hot. Why? Which R<sub>B</sub> gives "fully ON"?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل R<sub>B</sub> كبيرة (100 kΩ). المصباح خافت والترانزستور يسخن. لماذا؟ أي R<sub>B</sub> تعطي "يعمل بالكامل"؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Buat R<sub>B</sub> besar (100 kΩ). Lampu redup dan transistor panas. Kenapa? R<sub>B</sub> berapa yang memberi "menyala penuh"?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Job</span><span lang="ar">المهمة</span><span lang="id">Tugas</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">LED resistor</span><span lang="ar">مقاومة الـ LED</span><span lang="id">Resistor LED</span></td><td><code>R = (Vs − VF) ÷ I</code></td><td><code>(5 − 2) ÷ 10 mA = 300 Ω</code></td></tr>
+        <tr><td><span lang="en">Base current (BJT)</span><span lang="ar">تيار القاعدة (BJT)</span><span lang="id">Arus basis (BJT)</span></td><td><code>IB = IC ÷ 10</code></td><td><code>100 mA ÷ 10 = 10 mA</code></td></tr>
+        <tr><td><span lang="en">Base resistor</span><span lang="ar">مقاومة القاعدة</span><span lang="id">Resistor basis</span></td><td><code>RB = (Vin − 0.7) ÷ IB</code></td><td><code>4.3 V ÷ 10 mA = 430 Ω</code></td></tr>
+        <tr><td><span lang="en">MOSFET heat</span><span lang="ar">حرارة الـ MOSFET</span><span lang="id">Panas MOSFET</span></td><td><code>P = I² × RDS(on)</code></td><td><code>2² × 0.03 = 0.12 W</code></td></tr>
+        <tr><td><span lang="en">Half-wave rectifier</span><span lang="ar">مقوّم نصف موجة</span><span lang="id">Penyearah setengah gelombang</span></td><td><code>Vdc,peak = Vpeak − 0.7</code></td><td><code>12 − 0.7 = 11.3 V</code></td></tr>
+        <tr><td><span lang="en">Bridge rectifier</span><span lang="ar">مقوّم قنطرة</span><span lang="id">Penyearah jembatan</span></td><td><code>Vdc,peak = Vpeak − 1.4</code></td><td><code>12 − 1.4 = 10.6 V</code></td></tr>
+      </tbody></table></div>
+    <h3><span lang="en">Why IB = IC ÷ 10, and not IC ÷ hFE?</span><span lang="ar">لماذا IB = IC ÷ 10 وليس IC ÷ hFE؟</span><span lang="id">Kenapa IB = IC ÷ 10, bukan IC ÷ hFE?</span></h3>
+    <p lang="en">h<sub>FE</sub> changes from part to part and with temperature. If you give "just enough" base current, the transistor is only half ON: it gets hot. Giving 10 times more than needed makes sure it is fully ON (saturated).</p>
+    <p lang="ar">‏h<sub>FE</sub> يتغير من قطعة لأخرى ومع الحرارة. إذا أعطيت تيار قاعدة "يكفي بالكاد"، يعمل الترانزستور نصف تشغيل فقط: فيسخن. إعطاء 10 مرات أكثر من اللازم يضمن أنه يعمل بالكامل (مشبع).</p>
+    <p lang="id">h<sub>FE</sub> berbeda dari satu komponen ke komponen lain dan berubah dengan suhu. Kalau arus basis "pas-pasan", transistor hanya setengah menyala: jadi panas. Memberi 10 kali lebih banyak memastikan ia menyala penuh (saturasi).</p>
+    <h3><span lang="en">Choosing a MOSFET: read the right line</span><span lang="ar">اختيار MOSFET: اقرأ السطر الصحيح</span><span lang="id">Memilih MOSFET: baca baris yang benar</span></h3>
+    <p lang="en">The datasheet gives R<sub>DS(on)</sub> "at V<sub>GS</sub> = 10 V" and sometimes "at V<sub>GS</sub> = 4.5 V". Your gate only gets the voltage of your pin (5 V or 3.3 V). Use the line that matches it. V<sub>GS(th)</sub> is only where it <i>starts</i> to turn on, not where it is fully on.</p>
+    <p lang="ar">الـ datasheet تعطي R<sub>DS(on)</sub> "عند V<sub>GS</sub> = 10 V" وأحياناً "عند V<sub>GS</sub> = 4.5 V". بوابتك تأخذ فقط جهد طرفك (5 V أو 3.3 V). استخدم السطر الذي يطابقه. ‏V<sub>GS(th)</sub> هو فقط حيث <i>يبدأ</i> بالعمل، وليس حيث يعمل بالكامل.</p>
+    <p lang="id">Datasheet memberi R<sub>DS(on)</sub> "pada V<sub>GS</sub> = 10 V" dan kadang "pada V<sub>GS</sub> = 4,5 V". Gate-mu hanya mendapat tegangan pinmu (5 V atau 3,3 V). Pakai baris yang cocok. V<sub>GS(th)</sub> hanya titik <i>mulai</i> menyala, bukan menyala penuh.</p>
+    <svg class="bench-pic" viewBox="0 0 520 240" role="img" aria-label="Low-side MOSFET switch: +12 V, motor, drain; source to GND; gate through 100 Ω from the pin, 10 kΩ from gate to GND; a flyback diode across the motor with the stripe at +12 V." data-label-ar="مفتاح MOSFET في الجهة المنخفضة: ‏+12 V، المحرك، المصرف؛ المنبع إلى GND؛ البوابة عبر 100 Ω من الطرف، و 10 kΩ من البوابة إلى GND؛ دايود حماية على المحرك والشريط عند +12 V." data-label-id="Saklar MOSFET low-side: +12 V, motor, drain; source ke GND; gate lewat 100 Ω dari pin, 10 kΩ dari gate ke GND; dioda flyback di kedua ujung motor dengan garis di +12 V.">
+      <text x="300" y="22" font-size="14" font-weight="800" fill="#C62F2F" text-anchor="middle">+12 V</text>
+      <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M300 30 V50 M300 110 V140 M300 200 V222 M260 222 H340"/><path d="M300 40 H380 V60 M380 100 V125 H300"/><path d="M60 170 H110 M150 170 H230 M200 170 V180 M200 216 V222 H260"/></g>
+      <circle cx="300" cy="80" r="30" fill="#F5F9FD" stroke="#1B2A41" stroke-width="3"/><text x="300" y="86" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">M</text>
+      <path d="M366 100 H394 L380 70 Z" fill="#fff" stroke="#1B2A41" stroke-width="2.5"/><path d="M366 70 H394" stroke="#1B2A41" stroke-width="3"/>
+      <text x="400" y="90" font-size="13" font-weight="700" fill="#1B2A41">D1</text>
+      <path d="M248 150 V190" stroke="#1B2A41" stroke-width="4"/><path d="M230 170 H248 M258 145 V195" stroke="#1B2A41" stroke-width="3"/>
+      <path d="M258 150 H300 V140 M258 190 H300 V200 M258 170 H300 V190" stroke="#1B2A41" stroke-width="3" fill="none"/><path d="M262 170 l10 -6 v12 z" fill="#1B2A41"/>
+      <rect x="110" y="160" width="40" height="20" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2.5"/><text x="130" y="152" font-size="12" font-weight="700" fill="#7A4BC2" text-anchor="middle">100 Ω</text>
+      <rect x="190" y="180" width="20" height="36" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2.5"/><text x="184" y="204" font-size="12" font-weight="700" fill="#7A4BC2" text-anchor="end">10 kΩ</text>
+      <text x="56" y="174" font-size="13" font-weight="800" fill="#2563C9" text-anchor="end">pin</text>
+      <g font-size="12" font-weight="800" fill="#2563C9"><text x="308" y="136">D</text><text x="308" y="214">S</text><text x="226" y="162" text-anchor="end">G</text></g>
+      <text x="300" y="238" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">GND</text>
+    </svg>
+    <p class="note warn" lang="en"><strong>Always a flyback diode on a coil</strong>Motor, relay, solenoid: put a diode across it, stripe (cathode) to the + side. Without it, the switch-off spike can be 100 V or more and kills the transistor.</p>
+    <p class="note warn" lang="ar"><strong>دائماً دايود حماية على الملف</strong>محرك، مُرحّل، ملف لولبي: ضع دايوداً على طرفيه، والشريط (المهبط) إلى الجهة +. بدونه، قفزة الفصل قد تكون 100 V أو أكثر وتقتل الترانزستور.</p>
+    <p class="note warn" lang="id"><strong>Selalu pasang dioda flyback pada kumparan</strong>Motor, relay, solenoid: pasang dioda di kedua ujungnya, garis (katoda) ke sisi +. Tanpa dioda, lonjakan saat diputus bisa 100 V atau lebih dan merusak transistor.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Work it out on paper, then type the number and the unit.</p>
+    <p class="lead" lang="ar">احسبها على الورق، ثم اكتب الرقم والوحدة.</p>
+    <p class="lead" lang="id">Hitung di kertas, lalu ketik angka dan satuannya.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A blue LED on a 9 V battery (middle school)</span><span lang="ar">‏LED أزرق على بطارية 9 V (المرحلة المتوسطة)</span><span lang="id">LED biru pada baterai 9 V (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A zener voltage reference (vocational school)</span><span lang="ar">مرجع جهد بدايود زينر (المدرسة المهنية)</span><span lang="id">Acuan tegangan zener (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">How hot does the MOSFET get? (university and competitions)</span><span lang="ar">كم يسخن الـ MOSFET؟ (الجامعة والمسابقات)</span><span lang="id">Seberapa panas MOSFET-nya? (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Calculate R<sub>B</sub> for an NPN that switches a 12 V, about 100 mA load from a 5 V signal. Draw the circuit with a flyback diode. Time: 10 minutes.</li>
+      <li>Build it. Current limit 200 mA. Measure V<sub>BE</sub>, V<sub>CE</sub> (ON) and the load current.</li>
+      <li>Pass: V<sub>CE</sub> is below 0.3 V when ON (saturated), the diode stripe is at +12 V, all values have units.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>احسب R<sub>B</sub> لترانزستور NPN يشغّل حِملاً 12 V وحوالي 100 mA من إشارة 5 V. ارسم الدائرة مع دايود حماية. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة. حد التيار 200 mA. قِس V<sub>BE</sub> و V<sub>CE</sub> (في حالة التشغيل) وتيار الحِمل.</li>
+      <li>النجاح: V<sub>CE</sub> أقل من 0.3 V في حالة التشغيل (مشبع)، شريط الدايود عند +12 V، كل القيم لها وحدات.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Hitung R<sub>B</sub> untuk NPN yang menyalakan beban 12 V, sekitar 100 mA dari sinyal 5 V. Gambar rangkaiannya dengan dioda flyback. Waktu: 10 menit.</li>
+      <li>Rakit. Batas arus 200 mA. Ukur V<sub>BE</sub>, V<sub>CE</sub> (saat ON) dan arus beban.</li>
+      <li>Lulus: V<sub>CE</sub> di bawah 0,3 V saat ON (saturasi), garis dioda di +12 V, semua nilai bersatuan.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-3"></span></p>
+    <ul class="checklist" data-key="basics-3">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED does not light?</span><span class="fix">It is the wrong way round: the long leg (anode) goes to +. Test it with the diode test of your meter.</span></span><span lang="ar"><span class="q">الـ LED لا يضيء؟</span><span class="fix">إنه مقلوب: الرِجل الطويلة (المصعد) إلى +. افحصه باختبار الدايود في جهازك.</span></span><span lang="id"><span class="q">LED tidak menyala?</span><span class="fix">Terbalik: kaki panjang (anoda) ke +. Tes dengan tes dioda di meter.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The transistor gets hot and the load is weak?</span><span class="fix">Not saturated. Measure V<sub>CE</sub>: more than 0.5 V means too little base current. Make R<sub>B</sub> smaller.</span></span><span lang="ar"><span class="q">الترانزستور يسخن والحِمل ضعيف؟</span><span class="fix">غير مشبع. قِس V<sub>CE</sub>: أكثر من 0.5 V يعني تيار قاعدة قليل جداً. صغّر R<sub>B</sub>.</span></span><span lang="id"><span class="q">Transistor panas dan bebannya lemah?</span><span class="fix">Belum saturasi. Ukur V<sub>CE</sub>: lebih dari 0,5 V berarti arus basis kurang. Perkecil R<sub>B</sub>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The MOSFET gets hot at 5 V gate voltage?</span><span class="fix">It is not a logic-level type. Check R<sub>DS(on)</sub> at V<sub>GS</sub> = 4.5 V in the datasheet.</span></span><span lang="ar"><span class="q">الـ MOSFET يسخن مع جهد بوابة 5 V؟</span><span class="fix">ليس من نوع logic-level. افحص R<sub>DS(on)</sub> عند V<sub>GS</sub> = 4.5 V في الـ datasheet.</span></span><span lang="id"><span class="q">MOSFET panas dengan tegangan gate 5 V?</span><span class="fix">Bukan tipe logic-level. Cek R<sub>DS(on)</sub> pada V<sub>GS</sub> = 4,5 V di datasheet.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The MOSFET switches on by itself when the board resets?</span><span class="fix">The gate is floating. Add 10 kΩ from gate to source (GND).</span></span><span lang="ar"><span class="q">الـ MOSFET يعمل وحده عند إعادة تشغيل اللوحة؟</span><span class="fix">البوابة عائمة. أضف 10 kΩ من البوابة إلى المنبع (GND).</span></span><span lang="id"><span class="q">MOSFET menyala sendiri saat papan reset?</span><span class="fix">Gate mengambang. Tambah 10 kΩ dari gate ke source (GND).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The transistor died after switching a motor or relay?</span><span class="fix">No flyback diode, or it is the wrong way round. Stripe to the + side of the coil.</span></span><span lang="ar"><span class="q">مات الترانزستور بعد تشغيل محرك أو مُرحّل؟</span><span class="fix">لا يوجد دايود حماية، أو هو مقلوب. الشريط إلى الجهة + من الملف.</span></span><span lang="id"><span class="q">Transistor rusak setelah menyalakan motor atau relay?</span><span class="fix">Tidak ada dioda flyback, atau terbalik. Garis ke sisi + kumparan.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-passive-parts-and-rc.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Passive parts and RC timing</span><span lang="ar">2. القطع السلبية وتوقيت RC</span><span lang="id">2. Komponen pasif dan waktu RC</span></a>
+    <a class="next" href="4-op-amps.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. Op-amps: amplifiers and comparators</span><span lang="ar">4. المضخّم التشغيلي: مكبّرات ومقارنات</span><span lang="id">4. Op-amp: penguat dan pembanding</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="3-diodes-and-transistor-switches.js"></script>
+</body>
+</html>

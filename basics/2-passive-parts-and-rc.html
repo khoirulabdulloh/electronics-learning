@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="القطع السلبية وتوقيت RC" data-title-id="Komponen pasif dan waktu RC">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Passive parts and RC timing</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Passive parts and RC timing</span><span lang="ar">القطع السلبية وتوقيت RC</span><span lang="id">Komponen pasif dan waktu RC</span></h1>
+      <p lang="en">Read the value of a resistor or capacitor, pick a value that you can buy, and use R and C as a clock. <mark>τ = R × C: after one τ the capacitor is 63 % full, after five τ it is full.</mark></p>
+      <p lang="ar">اقرأ قيمة مقاومة أو مكثف، واختر قيمة يمكنك شراؤها، واستخدم R و C كساعة. <mark>τ = R × C: بعد τ واحد يمتلئ المكثف 63 %، وبعد خمسة τ يمتلئ.</mark></p>
+      <p lang="id">Baca nilai resistor atau kapasitor, pilih nilai yang bisa dibeli, dan pakai R dan C sebagai jam. <mark>τ = R × C: setelah satu τ kapasitor terisi 63 %, setelah lima τ penuh.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <path d="M40 180 H310 M40 180 V30" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M40 180 C 80 70, 140 46, 310 40" stroke="#2563C9" stroke-width="5" fill="none"/>
+        <path d="M94 180 V84 H40" stroke="#D9621E" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+        <text x="94" y="200" font-size="16" font-weight="800" fill="#D9621E" text-anchor="middle">τ</text>
+        <text x="50" y="76" font-size="14" font-weight="800" fill="#D9621E">63 %</text>
+        <text x="300" y="200" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="end">5τ</text>
+        <rect x="190" y="110" width="76" height="20" rx="8" fill="#C79A5A"/><rect x="202" y="110" width="6" height="20" fill="#F2C744"/><rect x="214" y="110" width="6" height="20" fill="#7A4BC2"/><rect x="226" y="110" width="6" height="20" fill="#C62F2F"/><rect x="250" y="110" width="5" height="20" fill="#D4AF37"/>
+        <path d="M170 120 H190 M266 120 H286" stroke="#9AA7B8" stroke-width="3"/>
+        <text x="228" y="152" font-size="14" font-weight="800" fill="#1B2A41" text-anchor="middle">4.7 kΩ</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">Your sum says 15.9 kΩ, but the shop has no 15.9 kΩ. A capacitor pops because its voltage is too low. A button sends ten clicks instead of one. This module fixes all three.</p>
+    <p class="lead" lang="ar">حسابك يقول 15.9 kΩ، لكن المتجر لا يبيع 15.9 kΩ. مكثف ينفجر لأن جهده المقنّن صغير جداً. زر يرسل عشر نقرات بدل واحدة. هذه الوحدة تحل المشاكل الثلاث.</p>
+    <p class="lead" lang="id">Hitunganmu 15,9 kΩ, tapi toko tidak menjual 15,9 kΩ. Kapasitor meletus karena rating tegangannya terlalu rendah. Tombol mengirim sepuluh klik, bukan satu. Modul ini membereskan ketiganya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Read parts</b><span>Colour bands and SMD codes, without a meter.</span></div>
+      <div><b>Buy real values</b><span>E12 and E24 lists: the values that exist.</span></div>
+      <div><b>Make time</b><span>Delays, blink rates and debounce from R and C.</span></div>
+      <div><b>Clean signals</b><span>An RC filter takes away fast noise.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>اقرأ القطع</b><span>حلقات الألوان وأكواد SMD، بدون جهاز قياس.</span></div>
+      <div><b>اشترِ قيماً حقيقية</b><span>قوائم E12 و E24: القيم الموجودة فعلاً.</span></div>
+      <div><b>اصنع الوقت</b><span>تأخير وسرعة وميض وإزالة الارتداد من R و C.</span></div>
+      <div><b>نظّف الإشارات</b><span>مرشح RC يزيل الضجيج السريع.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Baca komponen</b><span>Gelang warna dan kode SMD, tanpa meter.</span></div>
+      <div><b>Beli nilai nyata</b><span>Daftar E12 dan E24: nilai yang benar-benar ada.</span></div>
+      <div><b>Buat waktu</b><span>Tunda, kecepatan kedip dan debounce dari R dan C.</span></div>
+      <div><b>Bersihkan sinyal</b><span>Filter RC menghilangkan derau cepat.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>A capacitor you can charge with sliders, and checked tasks.</span></div>
+      <div><b>Module 1</b><span>Ohm's law and prefixes (k, m, µ, n).</span></div>
+      <div><b>Lab (optional)</b><span>9 V supply, 10 kΩ, 100 µF / 25 V, multimeter, stopwatch.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>مكثف تشحنه بالمنزلقات، ومهام تُفحص.</span></div>
+      <div><b>الوحدة 1</b><span>قانون أوم والبادئات (k و m و µ و n).</span></div>
+      <div><b>المختبر (اختياري)</b><span>مصدر 9 V، و 10 kΩ، و 100 µF / 25 V، وجهاز قياس، وساعة توقيت.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Kapasitor yang bisa diisi dengan slider, dan tugas yang dicek.</span></div>
+      <div><b>Modul 1</b><span>Hukum Ohm dan awalan (k, m, µ, n).</span></div>
+      <div><b>Lab (pilihan)</b><span>Sumber 9 V, 10 kΩ, 100 µF / 25 V, multimeter, stopwatch.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">A capacitor is like a small water tank. A resistor is the thin pipe that fills it.</p>
+    <p class="lead" lang="ar">المكثف مثل خزان ماء صغير. والمقاومة هي الأنبوب الرفيع الذي يملؤه.</p>
+    <p class="lead" lang="id">Kapasitor seperti tangki air kecil. Resistor adalah pipa kecil yang mengisinya.</p>
+    <ul class="words" lang="en">
+      <li><strong>Passive part</strong> – a part that needs no power to work: resistor, capacitor, inductor.</li>
+      <li><strong>Colour code</strong> – coloured bands on a resistor. Digit, digit, multiplier, tolerance.</li>
+      <li><strong>Tolerance</strong> – how far the real value may be from the printed value. Gold = ±5 %.</li>
+      <li><strong>E12 / E24</strong> – lists of values you can buy: 1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2 (× 10, × 100 …).</li>
+      <li><strong>SMD code</strong> – a number printed on a tiny part. <code>472</code> = 47 and two zeros = 4700 Ω. <code>R</code> is the decimal point: <code>4R7</code> = 4.7 Ω.</li>
+      <li><strong>Capacitor (C, farad F)</strong> – stores charge. Usual sizes: pF, nF, µF.</li>
+      <li><strong>Voltage rating</strong> – the highest voltage a capacitor can take. Printed on it, for example 25 V.</li>
+      <li><strong>Electrolytic</strong> – a big capacitor with + and −. The stripe marks the − leg. The wrong way round, it can burst.</li>
+      <li><strong>Inductor (L, henry H)</strong> – a coil. It does not like changes of current. When you switch it off, it makes a big voltage spike.</li>
+      <li><strong>Time constant τ (tau)</strong> – τ = R × C, in seconds. After 1 τ the capacitor has 63 % of the voltage.</li>
+      <li><strong>Low-pass filter</strong> – R then C to GND. Slow signals pass, fast ones get smaller.</li>
+      <li><strong>Cut-off frequency f<sub>c</sub></strong> – where the filter starts to work: f<sub>c</sub> = 1 ÷ (2π × R × C).</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>قطعة سلبية (passive)</strong> – قطعة لا تحتاج تغذية لتعمل: مقاومة، مكثف، ملف.</li>
+      <li><strong>كود الألوان</strong> – حلقات ملونة على المقاومة. رقم، رقم، مضاعِف، سماحية.</li>
+      <li><strong>السماحية (tolerance)</strong> – كم يمكن أن تبعد القيمة الحقيقية عن المطبوعة. الذهبي = ±5 %.</li>
+      <li><strong>E12 / E24</strong> – قوائم قيم يمكنك شراؤها: 1.0، 1.2، 1.5، 1.8، 2.2، 2.7، 3.3، 3.9، 4.7، 5.6، 6.8، 8.2 (× 10، × 100 …).</li>
+      <li><strong>كود SMD</strong> – رقم مطبوع على قطعة صغيرة جداً. <code>472</code> = 47 وصفران = 4700 Ω. الحرف <code>R</code> هو الفاصلة: <code>4R7</code> = 4.7 Ω.</li>
+      <li><strong>المكثف (C، فاراد F)</strong> – يخزّن الشحنة. الأحجام المعتادة: pF و nF و µF.</li>
+      <li><strong>الجهد المقنّن (voltage rating)</strong> – أعلى جهد يتحمله المكثف. مطبوع عليه، مثلاً 25 V.</li>
+      <li><strong>المكثف الإلكتروليتي</strong> – مكثف كبير له + و −. الشريط يحدد الرِجل −. إذا وُضع مقلوباً قد ينفجر.</li>
+      <li><strong>الملف (L، هنري H)</strong> – لفّة سلك. لا يحب تغيّر التيار. عندما تفصله يصنع قفزة جهد كبيرة.</li>
+      <li><strong>ثابت الزمن τ (تاو)</strong> – τ = R × C بالثواني. بعد τ واحد يصبح في المكثف 63 % من الجهد.</li>
+      <li><strong>مرشح تمرير منخفض (low-pass)</strong> – R ثم C إلى GND. الإشارات البطيئة تمر، والسريعة تصغر.</li>
+      <li><strong>تردد القطع f<sub>c</sub></strong> – حيث يبدأ المرشح بالعمل: f<sub>c</sub> = 1 ÷ (2π × R × C).</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Komponen pasif</strong> – komponen yang tidak butuh catu untuk bekerja: resistor, kapasitor, induktor.</li>
+      <li><strong>Kode warna</strong> – gelang berwarna di resistor. Digit, digit, pengali, toleransi.</li>
+      <li><strong>Toleransi</strong> – seberapa jauh nilai asli boleh berbeda dari nilai tertulis. Emas = ±5 %.</li>
+      <li><strong>E12 / E24</strong> – daftar nilai yang bisa dibeli: 1,0, 1,2, 1,5, 1,8, 2,2, 2,7, 3,3, 3,9, 4,7, 5,6, 6,8, 8,2 (× 10, × 100 …).</li>
+      <li><strong>Kode SMD</strong> – angka yang tercetak di komponen kecil. <code>472</code> = 47 dan dua nol = 4700 Ω. <code>R</code> adalah koma: <code>4R7</code> = 4,7 Ω.</li>
+      <li><strong>Kapasitor (C, farad F)</strong> – menyimpan muatan. Ukuran biasa: pF, nF, µF.</li>
+      <li><strong>Rating tegangan</strong> – tegangan tertinggi yang boleh untuk kapasitor. Tercetak di badannya, misalnya 25 V.</li>
+      <li><strong>Elektrolit (elco)</strong> – kapasitor besar dengan + dan −. Garis menandai kaki −. Kalau terbalik, bisa meledak.</li>
+      <li><strong>Induktor (L, henry H)</strong> – kumparan. Ia tidak suka perubahan arus. Saat diputus, ia membuat lonjakan tegangan besar.</li>
+      <li><strong>Konstanta waktu τ (tau)</strong> – τ = R × C, dalam detik. Setelah 1 τ kapasitor berisi 63 % tegangan.</li>
+      <li><strong>Filter low-pass</strong> – R lalu C ke GND. Sinyal lambat lewat, yang cepat mengecil.</li>
+      <li><strong>Frekuensi potong f<sub>c</sub></strong> – titik filter mulai bekerja: f<sub>c</sub> = 1 ÷ (2π × R × C).</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">The switch closes at time 0. The capacitor fills through R. Change R and C. Move the time slider and watch the dot on the curve.</p>
+    <p class="lead" lang="ar">المفتاح يُغلق عند الزمن 0. المكثف يمتلئ عبر R. غيّر R و C. حرّك منزلق الزمن وراقب النقطة على المنحنى.</p>
+    <p class="lead" lang="id">Saklar menutup pada waktu 0. Kapasitor terisi lewat R. Ubah R dan C. Geser slider waktu dan lihat titik pada kurva.</p>
+    <div class="lab">
+      <h3><span lang="en">Charge a capacitor</span><span lang="ar">اشحن مكثفاً</span><span lang="id">Isi kapasitor</span></h3>
+      <div id="rcTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Put the time slider on 1 τ. What percent do you see? Double R: what happens to τ? Double C: and now?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>ضع منزلق الزمن على 1 τ. ما النسبة التي تراها؟ ضاعف R: ماذا يحدث لـ τ؟ ضاعف C: والآن؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Taruh slider waktu di 1 τ. Berapa persen yang terlihat? Jadikan R dua kali: apa yang terjadi pada τ? Jadikan C dua kali: lalu?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <h3><span lang="en">Read the colour code</span><span lang="ar">اقرأ كود الألوان</span><span lang="id">Baca kode warna</span></h3>
+    <p lang="en">Hold the gold band on the right. Read from the left: <b>digit, digit, number of zeros</b>. Yellow (4) violet (7) red (2 zeros) = 4700 Ω = 4.7 kΩ.</p>
+    <p lang="ar">أمسك الحلقة الذهبية على اليمين. اقرأ من اليسار: <b>رقم، رقم، عدد الأصفار</b>. أصفر (4) بنفسجي (7) أحمر (صفران) = 4700 Ω = 4.7 kΩ.</p>
+    <p lang="id">Pegang gelang emas di kanan. Baca dari kiri: <b>digit, digit, jumlah nol</b>. Kuning (4) ungu (7) merah (2 nol) = 4700 Ω = 4,7 kΩ.</p>
+    <div class="scroll"><table class="ltr" style="min-width:520px">
+      <thead><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+      <tbody><tr>
+        <td style="background:#1B1B1B;color:#fff">black</td><td style="background:#8B4A1C;color:#fff">brown</td><td style="background:#C62F2F;color:#fff">red</td><td style="background:#F08A24">orange</td><td style="background:#F2C744">yellow</td><td style="background:#2E9E4F;color:#fff">green</td><td style="background:#2563C9;color:#fff">blue</td><td style="background:#7A4BC2;color:#fff">violet</td><td style="background:#8A8F98;color:#fff">grey</td><td style="background:#fff">white</td>
+      </tr></tbody></table></div>
+    <h3><span lang="en">RC timing</span><span lang="ar">توقيت RC</span><span lang="id">Waktu RC</span></h3>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Time</span><span lang="ar">الزمن</span><span lang="id">Waktu</span></th><th>1 τ</th><th>2 τ</th><th>3 τ</th><th>5 τ</th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Charging: Vc = V × (1 − e<sup>−t/τ</sup>)</span><span lang="ar">الشحن: Vc = V × (1 − e<sup>−t/τ</sup>)</span><span lang="id">Mengisi: Vc = V × (1 − e<sup>−t/τ</sup>)</span></td><td>63 %</td><td>86 %</td><td>95 %</td><td>99 %</td></tr>
+        <tr><td><span lang="en">Discharging: Vc = V × e<sup>−t/τ</sup></span><span lang="ar">التفريغ: Vc = V × e<sup>−t/τ</sup></span><span lang="id">Membuang: Vc = V × e<sup>−t/τ</sup></span></td><td>37 %</td><td>14 %</td><td>5 %</td><td>1 %</td></tr>
+      </tbody></table></div>
+    <p lang="en">Units work out by themselves: kΩ × µF = ms, Ω × µF = µs, kΩ × nF = µs. Example: 10 kΩ × 100 µF = 1000 ms = 1 s.</p>
+    <p lang="ar">الوحدات تُحل وحدها: kΩ × µF = ms، و Ω × µF = µs، و kΩ × nF = µs. مثال: 10 kΩ × 100 µF = 1000 ms = 1 s.</p>
+    <p lang="id">Satuan beres sendiri: kΩ × µF = ms, Ω × µF = µs, kΩ × nF = µs. Contoh: 10 kΩ × 100 µF = 1000 ms = 1 s.</p>
+    <h3><span lang="en">Rules for choosing parts</span><span lang="ar">قواعد اختيار القطع</span><span lang="id">Aturan memilih komponen</span></h3>
+    <ul lang="en">
+      <li>Your sum gives an odd value? Take the <b>nearest E12 value</b> and work out the result again.</li>
+      <li>Capacitor voltage rating: <b>at least 1.5 × the highest voltage</b> in the circuit (2 × is better).</li>
+      <li>Electrolytic: the <b>stripe goes to the lower voltage</b> (−).</li>
+      <li>Inductor or relay coil switched off: expect a spike. Module 3 shows the diode that stops it.</li>
+    </ul>
+    <ul lang="ar">
+      <li>حسابك يعطي قيمة غريبة؟ خذ <b>أقرب قيمة E12</b> واحسب النتيجة من جديد.</li>
+      <li>الجهد المقنّن للمكثف: <b>على الأقل 1.5 × أعلى جهد</b> في الدائرة (و 2 × أفضل).</li>
+      <li>الإلكتروليتي: <b>الشريط إلى الجهد الأقل</b> (−).</li>
+      <li>عند فصل ملف أو ملف مُرحّل: توقّع قفزة جهد. الوحدة 3 تُظهر الدايود الذي يوقفها.</li>
+    </ul>
+    <ul lang="id">
+      <li>Hitunganmu memberi nilai aneh? Ambil <b>nilai E12 terdekat</b> dan hitung ulang hasilnya.</li>
+      <li>Rating tegangan kapasitor: <b>minimal 1,5 × tegangan tertinggi</b> di rangkaian (2 × lebih baik).</li>
+      <li>Elco: <b>garis ke tegangan yang lebih rendah</b> (−).</li>
+      <li>Induktor atau kumparan relay diputus: ada lonjakan. Modul 3 menunjukkan dioda yang menahannya.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Type the number and the unit. Type µ as µ or u, Ω as Ω or ohm.</p>
+    <p class="lead" lang="ar">اكتب الرقم والوحدة. اكتب µ كـ µ أو u، و Ω كـ Ω أو ohm.</p>
+    <p class="lead" lang="id">Ketik angka dan satuannya. Ketik µ sebagai µ atau u, Ω sebagai Ω atau ohm.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Pick a safe capacitor (middle school)</span><span lang="ar">اختر مكثفاً آمناً (المرحلة المتوسطة)</span><span lang="id">Pilih kapasitor yang aman (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Empty a capacitor (vocational school)</span><span lang="ar">فرّغ مكثفاً (المدرسة المهنية)</span><span lang="id">Kosongkan kapasitor (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Design a 1 kHz filter with real parts (university and competitions)</span><span lang="ar">صمّم مرشح 1 kHz بقطع حقيقية (الجامعة والمسابقات)</span><span lang="id">Rancang filter 1 kHz dengan komponen nyata (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict: 9 V, R = 10 kΩ, C = 100 µF. Write τ and the voltage after 1 τ. Time: 5 minutes.</li>
+      <li>Build it with the capacitor empty (short it with a 100 Ω resistor first). Start the stopwatch when you connect 9 V. Stop it when the meter shows your 1 τ voltage.</li>
+      <li>Pass: the time is within 20 % of τ (electrolytics have a wide tolerance), and the stripe is on the GND side.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع: 9 V، و R = 10 kΩ، و C = 100 µF. اكتب τ والجهد بعد τ واحد. الوقت: 5 دقائق.</li>
+      <li>ابنِ الدائرة والمكثف فارغ (فرّغه أولاً بمقاومة 100 Ω). شغّل ساعة التوقيت عندما توصل 9 V. أوقفها عندما يعرض الجهاز جهد τ الذي توقعته.</li>
+      <li>النجاح: الزمن ضمن 20 % من τ (المكثفات الإلكتروليتية سماحيتها واسعة)، والشريط في جهة GND.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi: 9 V, R = 10 kΩ, C = 100 µF. Tulis τ dan tegangan setelah 1 τ. Waktu: 5 menit.</li>
+      <li>Rakit dengan kapasitor kosong (kosongkan dulu dengan resistor 100 Ω). Mulai stopwatch saat 9 V disambung. Hentikan saat meter menunjukkan tegangan 1 τ milikmu.</li>
+      <li>Lulus: waktunya dalam 20 % dari τ (elco punya toleransi lebar), dan garisnya di sisi GND.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-2"></span></p>
+    <ul class="checklist" data-key="basics-2">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your colour-code value is 10 times wrong?</span><span class="fix">The third band is the number of zeros, not a digit. Red = 2 zeros, orange = 3 zeros.</span></span><span lang="ar"><span class="q">قيمة كود الألوان خاطئة 10 مرات؟</span><span class="fix">الحلقة الثالثة هي عدد الأصفار وليست رقماً. الأحمر = صفران، والبرتقالي = 3 أصفار.</span></span><span lang="id"><span class="q">Nilai kode warnamu salah 10 kali?</span><span class="fix">Gelang ketiga adalah jumlah nol, bukan digit. Merah = 2 nol, oranye = 3 nol.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">τ comes out 1000 times wrong?</span><span class="fix">Use the unit pairs: kΩ × µF = ms. Or change everything to Ω and F first.</span></span><span lang="ar"><span class="q">τ خاطئة 1000 مرة؟</span><span class="fix">استخدم أزواج الوحدات: kΩ × µF = ms. أو حوّل كل شيء إلى Ω و F أولاً.</span></span><span lang="id"><span class="q">τ salah 1000 kali?</span><span class="fix">Pakai pasangan satuan: kΩ × µF = ms. Atau ubah semuanya ke Ω dan F dulu.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The capacitor never reaches the supply voltage in the lab?</span><span class="fix">The meter itself takes current (about 10 MΩ). With a very big R, the meter works like a divider.</span></span><span lang="ar"><span class="q">المكثف لا يصل أبداً إلى جهد المصدر في المختبر؟</span><span class="fix">جهاز القياس نفسه يسحب تياراً (حوالي 10 MΩ). مع R كبيرة جداً، يعمل الجهاز مثل مقسّم.</span></span><span lang="id"><span class="q">Kapasitor tidak pernah mencapai tegangan sumber di lab?</span><span class="fix">Meter sendiri mengambil arus (sekitar 10 MΩ). Dengan R sangat besar, meter bekerja seperti pembagi.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">An electrolytic got warm or bulged?</span><span class="fix">Switch off at once. It is the wrong way round, or its voltage rating is too low.</span></span><span lang="ar"><span class="q">مكثف إلكتروليتي سخن أو انتفخ؟</span><span class="fix">افصل الكهرباء فوراً. إنه مقلوب، أو جهده المقنّن صغير جداً.</span></span><span lang="id"><span class="q">Elco jadi hangat atau menggembung?</span><span class="fix">Matikan segera. Elco terbalik, atau rating tegangannya terlalu rendah.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The SMD code has a letter?</span><span class="fix">R is the decimal point (4R7 = 4.7 Ω). Codes like 01C use the EIA-96 table: look it up in a datasheet.</span></span><span lang="ar"><span class="q">كود SMD فيه حرف؟</span><span class="fix">الحرف R هو الفاصلة (4R7 = 4.7 Ω). أكواد مثل 01C تستخدم جدول EIA-96: ابحث عنه في الـ datasheet.</span></span><span lang="id"><span class="q">Kode SMD ada hurufnya?</span><span class="fix">R adalah koma (4R7 = 4,7 Ω). Kode seperti 01C memakai tabel EIA-96: cari di datasheet.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-ohm-power-kirchhoff.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Ohm's law, power and Kirchhoff</span><span lang="ar">1. قانون أوم والقدرة وكيرشوف</span><span lang="id">1. Hukum Ohm, daya dan Kirchhoff</span></a>
+    <a class="next" href="3-diodes-and-transistor-switches.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. Diodes, LEDs and transistor switches</span><span lang="ar">3. الدايود والـ LED ومفاتيح الترانزستور</span><span lang="id">3. Dioda, LED dan saklar transistor</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="2-passive-parts-and-rc.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="قانون أوم والقدرة وكيرشوف" data-title-id="Hukum Ohm, daya dan Kirchhoff">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Ohm's law, power and Kirchhoff</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Ohm's law, power and Kirchhoff</span><span lang="ar">قانون أوم والقدرة وكيرشوف</span><span lang="id">Hukum Ohm, daya dan Kirchhoff</span></h1>
+      <p lang="en">Three small rules explain almost every circuit. <mark>V = I × R tells you the current. P = V × I tells you the heat. Kirchhoff tells you how voltage and current share out.</mark></p>
+      <p lang="ar">ثلاث قواعد صغيرة تشرح تقريباً كل دائرة. <mark>V = I × R يخبرك بالتيار. P = V × I يخبرك بالحرارة. وكيرشوف يخبرك كيف يتوزع الجهد والتيار.</mark></p>
+      <p lang="id">Tiga aturan kecil menjelaskan hampir semua rangkaian. <mark>V = I × R memberi tahu arusnya. P = V × I memberi tahu panasnya. Kirchhoff memberi tahu cara tegangan dan arus terbagi.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <path d="M60 50 H280 V170 H60 Z" fill="none" stroke="#1B2A41" stroke-width="4"/>
+        <rect x="40" y="92" width="40" height="40" fill="#fff"/>
+        <path d="M40 100 H80" stroke="#2563C9" stroke-width="5"/><path d="M50 116 H70" stroke="#2563C9" stroke-width="9"/>
+        <text x="22" y="90" font-size="18" font-weight="800" fill="#C62F2F">+</text>
+        <rect x="120" y="38" width="60" height="24" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/>
+        <rect x="262" y="80" width="36" height="60" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/>
+        <text x="150" y="28" font-size="16" font-weight="800" fill="#7A4BC2" text-anchor="middle">R1</text>
+        <text x="312" y="116" font-size="16" font-weight="800" fill="#7A4BC2">R2</text>
+        <path d="M200 50 l-12 -7 v14 z" fill="#D9621E"/><text x="214" y="38" font-size="18" font-weight="800" fill="#D9621E">I</text>
+        <text x="170" y="118" font-size="24" font-weight="800" fill="#1B2A41" text-anchor="middle">V = I × R</text>
+        <text x="170" y="150" font-size="18" font-weight="700" fill="#D9621E" text-anchor="middle">P = V × I</text>
+        <text x="170" y="204" font-size="14" font-weight="700" fill="#2563C9" text-anchor="middle">V1 + V2 = V</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">A resistor gets so hot that it smells. An LED dies in one second. A sensor gives the wrong voltage. All three come from the same small sums.</p>
+    <p class="lead" lang="ar">مقاومة تسخن حتى تصدر رائحة. LED يموت في ثانية واحدة. حسّاس يعطي جهداً خاطئاً. الثلاثة تأتي من نفس الحسابات الصغيرة.</p>
+    <p class="lead" lang="id">Resistor panas sampai berbau. LED mati dalam satu detik. Sensor memberi tegangan yang salah. Ketiganya berasal dari hitungan kecil yang sama.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Pick a resistor</b><span>How many ohms so the current is safe?</span></div>
+      <div><b>Pick its power rating</b><span>1/4 W or 1/2 W? Too small means too hot.</span></div>
+      <div><b>Check a measurement</b><span>The voltages in a loop must add up. If not, something is wrong.</span></div>
+      <div><b>Competitions</b><span>Every design task starts with these sums.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>اختر مقاومة</b><span>كم أوم ليكون التيار آمناً؟</span></div>
+      <div><b>اختر قدرتها</b><span>1/4 W أم 1/2 W؟ الأصغر من اللازم يعني حرارة زائدة.</span></div>
+      <div><b>افحص قياساً</b><span>الجهود في الحلقة يجب أن يكون مجموعها صحيحاً. إذا لم يكن، فهناك خطأ.</span></div>
+      <div><b>المسابقات</b><span>كل مهمة تصميم تبدأ بهذه الحسابات.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Pilih resistor</b><span>Berapa ohm supaya arusnya aman?</span></div>
+      <div><b>Pilih rating dayanya</b><span>1/4 W atau 1/2 W? Terlalu kecil berarti terlalu panas.</span></div>
+      <div><b>Cek hasil ukur</b><span>Tegangan dalam satu loop harus cocok jumlahnya. Kalau tidak, ada yang salah.</span></div>
+      <div><b>Lomba</b><span>Setiap soal desain dimulai dengan hitungan ini.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply, multimeter, resistors 1 kΩ, 2.2 kΩ, 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة، جهاز قياس، مقاومات 1 kΩ و 2.2 kΩ و 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply, multimeter, resistor 1 kΩ, 2,2 kΩ, 4,7 kΩ.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>You should know volts, amps, ohms and the prefixes m and k. If not, read <a href="1-basic-electronics.html">Basic electronics, made simple</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>يجب أن تعرف الفولت والأمبير والأوم والبادئتين m و k. إذا لم تعرفها، اقرأ <a href="1-basic-electronics.html">الإلكترونيات الأساسية ببساطة</a> أولاً.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kamu perlu tahu volt, ampere, ohm dan awalan m dan k. Kalau belum, baca <a href="1-basic-electronics.html">Dasar elektronika, dibuat mudah</a> dulu.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Think of water in pipes. The pump pushes, the water flows, a thin pipe blocks.</p>
+    <p class="lead" lang="ar">فكّر في الماء داخل الأنابيب. المضخة تدفع، والماء يتدفق، والأنبوب الرفيع يعيق.</p>
+    <p class="lead" lang="id">Bayangkan air di dalam pipa. Pompa mendorong, air mengalir, pipa kecil menghambat.</p>
+    <ul class="words" lang="en">
+      <li><strong>Voltage (V, volt)</strong> – the push. Like the pump.</li>
+      <li><strong>Current (I, ampere A)</strong> – the flow. 1 mA = 0.001 A.</li>
+      <li><strong>Resistance (R, ohm Ω)</strong> – the blocking. Like a thin pipe. 1 kΩ = 1000 Ω.</li>
+      <li><strong>Power (P, watt W)</strong> – how fast a part turns electricity into heat or light.</li>
+      <li><strong>Power rating</strong> – the most power a part can take. Common resistors: 1/4 W (0.25 W).</li>
+      <li><strong>Series</strong> – parts in one line, one after the other. The same current goes through all of them.</li>
+      <li><strong>Parallel</strong> – parts side by side, between the same two points. They all get the same voltage.</li>
+      <li><strong>Node</strong> – a point where two or more wires meet.</li>
+      <li><strong>Loop</strong> – a closed path round the circuit, back to where you started.</li>
+      <li><strong>KVL (Kirchhoff's voltage law)</strong> – round a loop, the voltage drops add up to the supply voltage.</li>
+      <li><strong>KCL (Kirchhoff's current law)</strong> – at a node, current in = current out.</li>
+      <li><strong>Voltage divider</strong> – two resistors in series. The middle point gives a smaller voltage.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الجهد (V، فولت)</strong> – الدفع. مثل المضخة.</li>
+      <li><strong>التيار (I، أمبير A)</strong> – التدفق. 1 mA = 0.001 A.</li>
+      <li><strong>المقاومة (R، أوم Ω)</strong> – الإعاقة. مثل أنبوب رفيع. 1 kΩ = 1000 Ω.</li>
+      <li><strong>القدرة (P، واط W)</strong> – سرعة تحويل القطعة للكهرباء إلى حرارة أو ضوء.</li>
+      <li><strong>القدرة المقنّنة (power rating)</strong> – أكبر قدرة تتحملها القطعة. المقاومات الشائعة: 1/4 W (0.25 W).</li>
+      <li><strong>التوالي (series)</strong> – قطع في خط واحد، واحدة بعد الأخرى. نفس التيار يمر فيها كلها.</li>
+      <li><strong>التوازي (parallel)</strong> – قطع جنباً إلى جنب، بين نفس النقطتين. كلها تأخذ نفس الجهد.</li>
+      <li><strong>العقدة (node)</strong> – نقطة يلتقي فيها سلكان أو أكثر.</li>
+      <li><strong>الحلقة (loop)</strong> – مسار مغلق حول الدائرة، يعود إلى حيث بدأت.</li>
+      <li><strong>KVL (قانون كيرشوف للجهد)</strong> – حول الحلقة، مجموع هبوط الجهد يساوي جهد المصدر.</li>
+      <li><strong>KCL (قانون كيرشوف للتيار)</strong> – عند العقدة، التيار الداخل = التيار الخارج.</li>
+      <li><strong>مقسّم الجهد (voltage divider)</strong> – مقاومتان على التوالي. النقطة الوسطى تعطي جهداً أصغر.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Tegangan (V, volt)</strong> – dorongan. Seperti pompa.</li>
+      <li><strong>Arus (I, ampere A)</strong> – aliran. 1 mA = 0,001 A.</li>
+      <li><strong>Hambatan (R, ohm Ω)</strong> – penghambat. Seperti pipa kecil. 1 kΩ = 1000 Ω.</li>
+      <li><strong>Daya (P, watt W)</strong> – seberapa cepat komponen mengubah listrik menjadi panas atau cahaya.</li>
+      <li><strong>Rating daya</strong> – daya terbesar yang boleh diterima komponen. Resistor biasa: 1/4 W (0,25 W).</li>
+      <li><strong>Seri</strong> – komponen dalam satu jalur, berurutan. Arus yang sama melewati semuanya.</li>
+      <li><strong>Paralel</strong> – komponen berdampingan, di antara dua titik yang sama. Semua mendapat tegangan yang sama.</li>
+      <li><strong>Node (titik simpul)</strong> – titik tempat dua kabel atau lebih bertemu.</li>
+      <li><strong>Loop</strong> – jalur tertutup keliling rangkaian, kembali ke titik awal.</li>
+      <li><strong>KVL (hukum tegangan Kirchhoff)</strong> – dalam satu loop, jumlah tegangan jatuh sama dengan tegangan sumber.</li>
+      <li><strong>KCL (hukum arus Kirchhoff)</strong> – di sebuah node, arus masuk = arus keluar.</li>
+      <li><strong>Pembagi tegangan (voltage divider)</strong> – dua resistor seri. Titik tengahnya memberi tegangan lebih kecil.</li>
+    </ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Move the sliders. Watch the current, the power and the colour of R1. Then look at V1 and V2: they always add up to V.</p>
+    <p class="lead" lang="ar">حرّك المنزلقات. راقب التيار والقدرة ولون R1. ثم انظر إلى V1 و V2: مجموعهما دائماً يساوي V.</p>
+    <p class="lead" lang="id">Geser slider. Perhatikan arus, daya dan warna R1. Lalu lihat V1 dan V2: jumlahnya selalu sama dengan V.</p>
+    <div class="lab">
+      <h3><span lang="en">Two resistors in series</span><span lang="ar">مقاومتان على التوالي</span><span lang="id">Dua resistor seri</span></h3>
+      <div id="ohmTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Make R1 small and V big. When does R1 turn red (more than 0.25 W)? What happens to the current when you double R2?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل R1 صغيرة و V كبيراً. متى تصبح R1 حمراء (أكثر من 0.25 W)؟ ماذا يحدث للتيار عندما تضاعف R2؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Buat R1 kecil dan V besar. Kapan R1 menjadi merah (lebih dari 0,25 W)? Apa yang terjadi pada arus kalau R2 dijadikan dua kali?</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">Always in the same order: <b>1. total resistance → 2. current → 3. each voltage → 4. each power.</b></p>
+    <p class="lead" lang="ar">دائماً بنفس الترتيب: <b>1. المقاومة الكلية ← 2. التيار ← 3. كل جهد ← 4. كل قدرة.</b></p>
+    <p class="lead" lang="id">Selalu dengan urutan yang sama: <b>1. hambatan total → 2. arus → 3. setiap tegangan → 4. setiap daya.</b></p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Current</span><span lang="ar">التيار</span><span lang="id">Arus</span></td><td><code>I = V ÷ R</code></td><td><code>9 V ÷ 1 kΩ = 9 mA</code></td></tr>
+        <tr><td><span lang="en">Voltage</span><span lang="ar">الجهد</span><span lang="id">Tegangan</span></td><td><code>V = I × R</code></td><td><code>2 mA × 4.7 kΩ = 9.4 V</code></td></tr>
+        <tr><td><span lang="en">Resistance</span><span lang="ar">المقاومة</span><span lang="id">Hambatan</span></td><td><code>R = V ÷ I</code></td><td><code>3 V ÷ 10 mA = 300 Ω</code></td></tr>
+        <tr><td><span lang="en">Power</span><span lang="ar">القدرة</span><span lang="id">Daya</span></td><td><code>P = V × I = I² × R = V² ÷ R</code></td><td><code>9 V × 9 mA = 81 mW</code></td></tr>
+        <tr><td><span lang="en">Series total</span><span lang="ar">المجموع على التوالي</span><span lang="id">Total seri</span></td><td><code>R = R1 + R2</code></td><td><code>1 k + 2.2 k = 3.2 kΩ</code></td></tr>
+        <tr><td><span lang="en">Parallel total</span><span lang="ar">المجموع على التوازي</span><span lang="id">Total paralel</span></td><td><code>R = R1 × R2 ÷ (R1 + R2)</code></td><td><code>1 k ∥ 1 k = 500 Ω</code></td></tr>
+        <tr><td><span lang="en">Divider</span><span lang="ar">المقسّم</span><span lang="id">Pembagi</span></td><td><code>Vout = Vin × R2 ÷ (R1 + R2)</code></td><td><code>10 V × 1 k ÷ 2 k = 5 V</code></td></tr>
+      </tbody></table></div>
+    <h3><span lang="en">Kirchhoff in one picture</span><span lang="ar">كيرشوف في صورة واحدة</span><span lang="id">Kirchhoff dalam satu gambar</span></h3>
+    <p lang="en"><b>KVL:</b> walk round the loop. Each resistor takes a part of the voltage. The parts add up to the supply: <code>V1 + V2 = V</code>. <b>KCL:</b> water cannot disappear at a T-piece. What flows in, flows out: <code>I1 = I2 + I3</code>.</p>
+    <p lang="ar"><b>KVL:</b> امشِ حول الحلقة. كل مقاومة تأخذ جزءاً من الجهد. الأجزاء مجموعها يساوي المصدر: <code>V1 + V2 = V</code>. <b>KCL:</b> الماء لا يختفي عند وصلة T. ما يدخل يخرج: <code>I1 = I2 + I3</code>.</p>
+    <p lang="id"><b>KVL:</b> berjalanlah keliling loop. Setiap resistor mengambil sebagian tegangan. Jumlah bagian-bagian itu sama dengan sumber: <code>V1 + V2 = V</code>. <b>KCL:</b> air tidak bisa hilang di sambungan T. Yang masuk, keluar: <code>I1 = I2 + I3</code>.</p>
+    <svg class="bench-pic" viewBox="0 0 560 200" role="img" aria-label="Left: a loop with a supply V and two resistors, V1 + V2 = V. Right: a node with I1 coming in and I2 and I3 going out, I1 = I2 + I3." data-label-ar="يسار: حلقة فيها مصدر V ومقاومتان، V1 + V2 = V. يمين: عقدة يدخلها I1 ويخرج منها I2 و I3، I1 = I2 + I3." data-label-id="Kiri: loop dengan sumber V dan dua resistor, V1 + V2 = V. Kanan: node dengan I1 masuk dan I2, I3 keluar, I1 = I2 + I3.">
+      <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M40 40 H250 V160 H40 Z"/></g>
+      <rect x="28" y="80" width="24" height="40" fill="#fff"/><path d="M28 88 H52" stroke="#2563C9" stroke-width="4"/><path d="M34 104 H46" stroke="#2563C9" stroke-width="8"/>
+      <text x="14" y="104" font-size="15" font-weight="800" fill="#2563C9" text-anchor="middle">V</text>
+      <rect x="110" y="28" width="56" height="24" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="138" y="76" font-size="14" font-weight="800" fill="#7A4BC2" text-anchor="middle">V1</text>
+      <rect x="238" y="72" width="24" height="56" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="226" y="104" font-size="14" font-weight="800" fill="#7A4BC2" text-anchor="end">V2</text>
+      <text x="145" y="188" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">V1 + V2 = V</text>
+      <g stroke="#1B2A41" stroke-width="3"><path d="M330 100 H430 M430 100 L510 50 M430 100 L510 150"/></g><circle cx="430" cy="100" r="7" fill="#1B2A41"/>
+      <g fill="#D9621E"><path d="M380 100 l-12 -7 v14 z"/><path d="M478 70 l-14 2 l7 11 z"/><path d="M478 130 l-7 -11 l-7 11 z" transform="rotate(-20 478 130)"/></g>
+      <g font-size="15" font-weight="800" fill="#D9621E"><text x="360" y="88">I1</text><text x="490" y="46">I2</text><text x="490" y="172">I3</text></g>
+      <text x="430" y="188" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">I1 = I2 + I3</text>
+    </svg>
+    <h3><span lang="en">Choose the power rating: margin ×2</span><span lang="ar">اختر القدرة المقنّنة: هامش ×2</span><span lang="id">Pilih rating daya: margin ×2</span></h3>
+    <p lang="en">Work out P. Multiply by 2. Choose the next rating that is bigger: 0.125 W, 0.25 W, 0.5 W, 1 W, 2 W. A resistor at its full rating is too hot to touch.</p>
+    <p lang="ar">احسب P. اضربها في 2. اختر القدرة التالية الأكبر: 0.125 W، 0.25 W، 0.5 W، 1 W، 2 W. المقاومة عند قدرتها الكاملة ساخنة جداً لا يمكن لمسها.</p>
+    <p lang="id">Hitung P. Kalikan 2. Pilih rating berikutnya yang lebih besar: 0,125 W, 0,25 W, 0,5 W, 1 W, 2 W. Resistor yang bekerja di rating penuh terlalu panas untuk disentuh.</p>
+    <p class="note warn" lang="en"><strong>The loaded divider</strong>Vout = Vin × R2 ÷ (R1 + R2) is only true when nothing takes current from the middle point. A load in parallel with R2 makes R2 smaller, so Vout drops.</p>
+    <p class="note warn" lang="ar"><strong>المقسّم مع حِمل</strong>القاعدة Vout = Vin × R2 ÷ (R1 + R2) صحيحة فقط عندما لا يسحب شيء تياراً من النقطة الوسطى. الحِمل على التوازي مع R2 يجعل R2 أصغر، فينخفض Vout.</p>
+    <p class="note warn" lang="id"><strong>Pembagi dengan beban</strong>Vout = Vin × R2 ÷ (R1 + R2) hanya benar kalau tidak ada yang mengambil arus dari titik tengah. Beban yang paralel dengan R2 membuat R2 lebih kecil, jadi Vout turun.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">More push, more flow (middle school)</span><span lang="ar">دفع أكثر، تدفق أكثر (المرحلة المتوسطة)</span><span lang="id">Dorongan lebih, aliran lebih (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">The divider with a load (vocational school)</span><span lang="ar">المقسّم مع حِمل (المدرسة المهنية)</span><span lang="id">Pembagi dengan beban (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Mixed circuit and power budget (university and competitions)</span><span lang="ar">دائرة مختلطة وميزانية القدرة (الجامعة والمسابقات)</span><span lang="id">Rangkaian campuran dan anggaran daya (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 10 V supply, R1 = 1 kΩ and R2 = 4.7 kΩ in series. Write I, V1, V2, P1 and P2 on the answer sheet. Time: 10 minutes.</li>
+      <li>Build it. Current limit 20 mA. Measure V1, V2 (across) and I (in series). Time: 20 minutes.</li>
+      <li>Pass: every value has a unit, V1 + V2 is within 2 % of the supply, and each measured value is within 5 % of your prediction.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: مصدر 10 V، و R1 = 1 kΩ و R2 = 4.7 kΩ على التوالي. اكتب I و V1 و V2 و P1 و P2 في ورقة الإجابة. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة. حد التيار 20 mA. قِس V1 و V2 (على التوازي) و I (على التوالي). الوقت: 20 دقيقة.</li>
+      <li>النجاح: كل قيمة لها وحدة، و V1 + V2 ضمن 2 % من المصدر، وكل قيمة مقاسة ضمن 5 % من توقّعك.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: sumber 10 V, R1 = 1 kΩ dan R2 = 4,7 kΩ seri. Tulis I, V1, V2, P1 dan P2 di lembar jawaban. Waktu: 10 menit.</li>
+      <li>Rakit. Batas arus 20 mA. Ukur V1, V2 (paralel) dan I (seri). Waktu: 20 menit.</li>
+      <li>Lulus: semua nilai bersatuan, V1 + V2 dalam 2 % dari sumber, dan setiap hasil ukur dalam 5 % dari prediksimu.</li>
+    </ol>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-1"></span></p>
+    <ul class="checklist" data-key="basics-1">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your answer is 1000 times too big or too small?</span><span class="fix">Check the prefixes. Change kΩ to Ω and mA to A before you divide, or use V ÷ kΩ = mA.</span></span><span lang="ar"><span class="q">إجابتك أكبر أو أصغر 1000 مرة؟</span><span class="fix">افحص البادئات. حوّل kΩ إلى Ω و mA إلى A قبل القسمة، أو استخدم V ÷ kΩ = mA.</span></span><span lang="id"><span class="q">Jawabanmu 1000 kali terlalu besar atau kecil?</span><span class="fix">Cek awalan. Ubah kΩ ke Ω dan mA ke A sebelum membagi, atau pakai V ÷ kΩ = mA.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The voltages in the loop do not add up?</span><span class="fix">You may have used a different current for each resistor. In series, the current is the same everywhere.</span></span><span lang="ar"><span class="q">الجهود في الحلقة مجموعها غير صحيح؟</span><span class="fix">ربما استخدمت تياراً مختلفاً لكل مقاومة. على التوالي، التيار نفسه في كل مكان.</span></span><span lang="id"><span class="q">Jumlah tegangan di loop tidak cocok?</span><span class="fix">Mungkin kamu memakai arus berbeda untuk setiap resistor. Di rangkaian seri, arusnya sama di mana-mana.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The parallel total is bigger than the smallest resistor?</span><span class="fix">That cannot be. Parallel is always smaller than the smallest one. Check R1 × R2 ÷ (R1 + R2).</span></span><span lang="ar"><span class="q">مجموع التوازي أكبر من أصغر مقاومة؟</span><span class="fix">هذا مستحيل. التوازي دائماً أصغر من الأصغر. افحص R1 × R2 ÷ (R1 + R2).</span></span><span lang="id"><span class="q">Total paralel lebih besar dari resistor terkecil?</span><span class="fix">Tidak mungkin. Paralel selalu lebih kecil dari yang terkecil. Cek R1 × R2 ÷ (R1 + R2).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A resistor gets hot in the lab?</span><span class="fix">Work out P = I² × R. If it is more than half the rating, use a bigger rating or a bigger R.</span></span><span lang="ar"><span class="q">مقاومة تسخن في المختبر؟</span><span class="fix">احسب P = I² × R. إذا كانت أكثر من نصف القدرة المقنّنة، استخدم قدرة أكبر أو مقاومة أكبر.</span></span><span lang="id"><span class="q">Resistor panas di lab?</span><span class="fix">Hitung P = I² × R. Kalau lebih dari setengah rating, pakai rating lebih besar atau R lebih besar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The measured divider voltage is lower than the sum?</span><span class="fix">Something takes current from the middle point (a load, or a meter with low resistance). Work it out with the load in parallel with R2.</span></span><span lang="ar"><span class="q">جهد المقسّم المقاس أقل من الحساب؟</span><span class="fix">شيء ما يسحب تياراً من النقطة الوسطى (حِمل، أو جهاز بمقاومة صغيرة). احسبه مع الحِمل على التوازي مع R2.</span></span><span lang="id"><span class="q">Tegangan pembagi yang terukur lebih rendah dari hitungan?</span><span class="fix">Ada yang mengambil arus dari titik tengah (beban, atau meter dengan hambatan kecil). Hitung dengan beban paralel dengan R2.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Course</span><span lang="ar">&rarr; الدورة</span><span lang="id">&larr; Kursus</span></small><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a>
+    <a class="next" href="2-passive-parts-and-rc.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. Passive parts and RC timing</span><span lang="ar">2. القطع السلبية وتوقيت RC</span><span lang="id">2. Komponen pasif dan waktu RC</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="1-ohm-power-kirchhoff.js"></script>
+</body>
+</html>
