@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="حسّاس الحرارة" data-title-id="Sensor suhu" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Temperature Sensor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .t-lab { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; }
   .t-lab input[type=range] { width: 100%; accent-color: var(--red); }
@@ -17,128 +18,245 @@
   .steps-calc b { color: var(--red); }
   @media (max-width: 600px) { .t-lab { grid-template-columns: 1fr; justify-items: center; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 3</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 3.3</span>
-      <h1>Temperature sensor</h1>
-      <p>The <mark>TMP36</mark> gives a voltage that goes up by 10 mV for every degree. The board reads it, and with a small formula you get the temperature in °C. You build a thermometer with warning lights.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="96" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H300 V80"/><path d="M120 120 H260"/><path d="M300 160 V195 H120"/></g>
-        <rect x="260" y="80" width="80" height="80" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="304" y="110" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">TMP36</text>
-        <text x="322" y="134" font-size="10" fill="#4A5A72" text-anchor="middle">U1</text>
-        <g font-size="10" fill="#4A5A72"><text x="306" y="94">+Vs</text><text x="264" y="136">Vout</text><text x="306" y="154">GND</text></g>
-        <text x="190" y="112" font-size="10" fill="#7A4BC2" text-anchor="middle">Vout → A0</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#sensor">1. Meet the TMP36</a></li>
-      <li><a href="#celsius">2. From reading to °C</a></li>
-      <li><a href="#hot">3. Too hot!</a></li>
-      <li><a href="#tinkercad">4. Tinkercad and kits</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 temperature sensor TMP36</b><span>Looks like a small black half-cylinder with 3 legs. In Tinkercad: "Temperature Sensor [TMP36]".</span></div>
-      <div><b>LEDs on pins 8, 9, 10</b><span>From <a href="2-2-traffic-light.html">Lesson 2.2</a> (Part 3 and the test project).</span></div>
-      <div><b>Kit with a thermistor?</b><span>The Freenove kit uses a thermistor instead. See Part 4.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>TMP36</strong> – a temperature sensor chip: 0.5 V at 0 °C, plus 10 mV (0.01 V) for each °C</li>
-      <li><strong>mV (millivolt)</strong> – 1/1000 of a volt</li>
-      <li><strong>Formula</strong> – a rule to calculate something, here: °C = (volts − 0.5) × 100</li>
-      <li><strong>Thermistor</strong> – a resistor that changes with temperature (used in some kits)</li>
-    </ul>
-  </section>
-
-  <section class="part" id="sensor">
-    <span class="part-num">Part 1</span>
-    <h2>Meet the TMP36</h2>
-    <p class="lead">Hold it with the <mark>flat side facing you</mark>: left leg = +5V, middle leg = signal (to A0), right leg = GND. If you swap + and GND, it gets very hot: unplug at once!</p>
-    <div class="lab">
-      <h3>Try it: change the temperature</h3>
-      <div class="t-lab">
-        <svg viewBox="0 0 120 220" width="120" role="img" aria-label="Thermometer">
-          <rect x="46" y="14" width="28" height="150" rx="14" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <rect id="tFill" x="53" y="100" width="14" height="70" rx="7" fill="#C62F2F"/>
-          <circle cx="60" cy="182" r="24" fill="#C62F2F" stroke="#1B2A41" stroke-width="3"/>
-          <text id="tTxt" x="60" y="188" font-size="13" font-weight="800" fill="#fff" text-anchor="middle"></text>
-        </svg>
-        <div>
-          <label for="tSel"><b>Temperature:</b> <span id="tVal"></span></label>
-          <input type="range" id="tSel" min="-10" max="50" value="24">
-          <div class="steps-calc" id="tCalc" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-
-    <h3>1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to the TMP36 +Vs pin, Vout to A0, GND pin to GND">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="96" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H300 V80"/><path d="M120 120 H260"/><path d="M300 160 V195 H120"/></g>
-        <rect x="260" y="80" width="80" height="80" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="304" y="110" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">TMP36</text>
-        <text x="322" y="134" font-size="10" fill="#4A5A72" text-anchor="middle">U1</text>
-        <g font-size="10" fill="#4A5A72"><text x="306" y="94">+Vs</text><text x="264" y="136">Vout</text><text x="306" y="154">GND</text></g>
-        <text x="190" y="112" font-size="10" fill="#7A4BC2" text-anchor="middle">Vout → A0</text>
-      </svg>
-      <figcaption>Schematic. The TMP36 needs power (+Vs and GND) and gives its voltage on Vout.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring33" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: TMP36 legs in 3h (+), 4h (out) and 5h (GND), flat side facing you; 3j to the plus rail, 5j to the minus rail; A0 to 4j; board GND and 5V to the rails"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. The flat side of the TMP36 faces you (towards row j). On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins33" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: 5V, GND and A0"></svg>
-      <figcaption>Pin map: 5V, GND and A0 on the bottom row of the board. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>red</td><td>column 3, row j (TMP36 + leg)</td><td>bottom + rail</td></tr>
-      <tr><td>2</td><td>black</td><td>column 5, row j (TMP36 GND leg)</td><td>bottom − rail</td></tr>
-      <tr><td>3</td><td>purple</td><td>board A0</td><td>column 4, row j (TMP36 middle leg)</td></tr>
-      <tr><td>4</td><td>black</td><td>board GND</td><td>bottom − rail</td></tr>
-      <tr><td>5</td><td>red</td><td>board 5V</td><td>bottom + rail</td></tr>
-    </tbody></table></div>
-    <div id="turn-sensor"></div>
-  </section>
-
-  <section class="part" id="celsius">
-    <span class="part-num">Part 2</span>
-    <h2>From reading to °C</h2>
-    <p class="lead">Two steps: first <mark>reading → volts</mark> (like Lesson 3.1), then <mark>volts → °C</mark> with the TMP36 formula.</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 3</span>
+<span class="crumb" lang="ar">Arduino · الجزء 3</span>
+<span class="crumb" lang="id">Arduino · Bagian 3</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 3.3</span>
+<span class="part-num" lang="ar">الدرس 3.3</span>
+<span class="part-num" lang="id">Pelajaran 3.3</span>
+<h1 lang="en">Temperature sensor</h1>
+<h1 lang="ar">حسّاس الحرارة</h1>
+<h1 lang="id">Sensor suhu</h1>
+<p lang="en">The <mark>TMP36</mark> gives a voltage that goes up by 10 mV for every degree. The board reads it, and with a small formula you get the temperature in °C. You build a thermometer with warning lights.</p>
+<p lang="ar">يعطي <mark>TMP36</mark> جهداً يزيد 10 mV مع كل درجة. تقرؤه اللوحة، وبمعادلة صغيرة تحصل على الحرارة بالدرجات المئوية °C. ستبني مقياس حرارة بأضواء تحذير.</p>
+<p lang="id"><mark>TMP36</mark> memberi tegangan yang naik 10 mV setiap derajat. Papan membacanya, dan dengan rumus kecil kamu mendapat suhu dalam °C. Kamu membuat termometer dengan lampu peringatan.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="96">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H300 V80"></path><path d="M120 120 H260"></path><path d="M300 160 V195 H120"></path></g>
+<rect fill="#fff" height="80" rx="6" stroke="#1B2A41" stroke-width="3" width="80" x="260" y="80"></rect>
+<text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="304" y="110">TMP36</text>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="322" y="134">U1</text>
+<g fill="#4A5A72" font-size="10"><text x="306" y="94">+Vs</text><text x="264" y="136">Vout</text><text x="306" y="154">GND</text></g>
+<text fill="#7A4BC2" font-size="10" lang="en" text-anchor="middle" x="190" y="112">Vout → A0</text>
+<text fill="#7A4BC2" font-size="10" lang="ar" text-anchor="middle" x="190" y="112">Vout ← A0</text>
+<text fill="#7A4BC2" font-size="10" lang="id" text-anchor="middle" x="190" y="112">Vout → A0</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#sensor" lang="en">1. Meet the TMP36</a>
+<a href="#sensor" lang="ar">1. تعرّف على TMP36</a>
+<a href="#sensor" lang="id">1. Kenali TMP36</a></li>
+<li><a href="#celsius" lang="en">2. From reading to °C</a>
+<a href="#celsius" lang="ar">2. من القراءة إلى °C</a>
+<a href="#celsius" lang="id">2. Dari bacaan ke °C</a></li>
+<li><a href="#hot" lang="en">3. Too hot!</a>
+<a href="#hot" lang="ar">3. حارّ جداً!</a>
+<a href="#hot" lang="id">3. Terlalu panas!</a></li>
+<li><a href="#tinkercad" lang="en">4. Tinkercad and kits</a>
+<a href="#tinkercad" lang="ar">4. Tinkercad والمجموعات</a>
+<a href="#tinkercad" lang="id">4. Tinkercad dan kit</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 temperature sensor TMP36</b>
+<b lang="ar">حسّاس حرارة TMP36 واحد</b>
+<b lang="id">1 sensor suhu TMP36</b><span lang="en">Looks like a small black half-cylinder with 3 legs. In Tinkercad: "Temperature Sensor [TMP36]".</span>
+<span lang="ar">يشبه نصف أسطوانة سوداء صغيرة بثلاث أرجل. في Tinkercad: "Temperature Sensor [TMP36]".</span>
+<span lang="id">Tampak seperti setengah tabung hitam kecil dengan 3 kaki. Di Tinkercad: "Temperature Sensor [TMP36]".</span></div>
+<div><b lang="en">LEDs on pins 8, 9, 10</b>
+<b lang="ar">LED على الدبابيس 8 و9 و10</b>
+<b lang="id">LED di pin 8, 9, 10</b><span lang="en">From <a href="2-2-traffic-light.html">Lesson 2.2</a> (Part 3 and the test project).</span>
+<span lang="ar">من <a href="2-2-traffic-light.html">الدرس 2.2</a> (الجزء 3 ومشروع الاختبار).</span>
+<span lang="id">Dari <a href="2-2-traffic-light.html">Pelajaran 2.2</a> (Bagian 3 dan proyek uji).</span></div>
+<div><b lang="en">Kit with a thermistor?</b>
+<b lang="ar">مجموعة فيها ثرميستور؟</b>
+<b lang="id">Kit dengan termistor?</b><span lang="en">The Freenove kit uses a thermistor instead. See Part 4.</span>
+<span lang="ar">تستخدم مجموعة Freenove ثرميستور بدلاً منه. انظر الجزء 4.</span>
+<span lang="id">Kit Freenove memakai termistor. Lihat Bagian 4.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>TMP36</strong> – a temperature sensor chip: 0.5 V at 0 °C, plus 10 mV (0.01 V) for each °C</li>
+<li lang="ar"><strong>TMP36</strong> – شريحة حسّاس حرارة: 0.5 V عند 0 °C، وتزيد 10 mV (0.01 V) لكل °C</li>
+<li lang="id"><strong>TMP36</strong> – chip sensor suhu: 0,5 V pada 0 °C, ditambah 10 mV (0,01 V) setiap °C</li>
+<li lang="en"><strong>mV (millivolt)</strong> – 1/1000 of a volt</li>
+<li lang="ar"><strong>mV (ميلي فولت)</strong> – 1/1000 من الفولت</li>
+<li lang="id"><strong>mV (milivolt)</strong> – 1/1000 volt</li>
+<li lang="en"><strong>Formula</strong> – a rule to calculate something, here: °C = (volts − 0.5) × 100</li>
+<li lang="ar"><strong>المعادلة</strong> – قاعدة لحساب شيء، هنا: °C = (الفولت − 0.5) × 100</li>
+<li lang="id"><strong>Rumus</strong> – aturan untuk menghitung sesuatu, di sini: °C = (volt − 0,5) × 100</li>
+<li lang="en"><strong>Thermistor</strong> – a resistor that changes with temperature (used in some kits)</li>
+<li lang="ar"><strong>الثرميستور (Thermistor)</strong> – مقاومة تتغير مع الحرارة (تُستخدم في بعض المجموعات)</li>
+<li lang="id"><strong>Termistor</strong> – resistor yang berubah mengikuti suhu (dipakai di beberapa kit)</li>
+</ul>
+</section>
+<section class="part" id="sensor">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Meet the TMP36</h2>
+<h2 lang="ar">تعرّف على TMP36</h2>
+<h2 lang="id">Kenali TMP36</h2>
+<p class="lead" lang="en">Hold it with the <mark>flat side facing you</mark>: left leg = +5V, middle leg = signal (to A0), right leg = GND. If you swap + and GND, it gets very hot: unplug at once!</p>
+<p class="lead" lang="ar">أمسكه و<mark>الجانب المسطح نحوك</mark>: الرجل اليسرى = +5V، الوسطى = الإشارة (إلى A0)، اليمنى = GND. إن بدّلت + و GND يسخن كثيراً: افصله فوراً!</p>
+<p class="lead" lang="id">Pegang dengan <mark>sisi datar menghadapmu</mark>: kaki kiri = +5V, tengah = sinyal (ke A0), kanan = GND. Kalau + dan GND tertukar, ia jadi sangat panas: cabut segera!</p>
+<div class="lab">
+<h3 lang="en">Try it: change the temperature</h3>
+<h3 lang="ar">جرّب: غيّر الحرارة</h3>
+<h3 lang="id">Coba: ubah suhunya</h3>
+<div class="t-lab">
+<svg aria-label="Thermometer" data-label-ar="مقياس حرارة" data-label-id="Termometer" role="img" viewbox="0 0 120 220" width="120">
+<rect fill="#fff" height="150" rx="14" stroke="#1B2A41" stroke-width="3" width="28" x="46" y="14"></rect>
+<rect fill="#C62F2F" height="70" id="tFill" rx="7" width="14" x="53" y="100"></rect>
+<circle cx="60" cy="182" fill="#C62F2F" r="24" stroke="#1B2A41" stroke-width="3"></circle>
+<text fill="#fff" font-size="13" font-weight="800" id="tTxt" text-anchor="middle" x="60" y="188"></text>
+</svg>
+<div>
+<label for="tSel"><b lang="en">Temperature:</b>
+<b lang="ar">الحرارة:</b>
+<b lang="id">Suhu:</b> <span id="tVal"></span></label>
+<input id="tSel" max="50" min="-10" type="range" value="24"/>
+<div aria-live="polite" class="steps-calc" id="tCalc"></div>
+</div>
+</div>
+</div>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: 5V to the TMP36 +Vs pin, Vout to A0, GND pin to GND" data-label-ar="مخطط: 5V إلى طرف +Vs في TMP36، و Vout إلى A0، وطرف GND إلى GND" data-label-id="Skema: 5V ke pin +Vs TMP36, Vout ke A0, pin GND ke GND" role="img" viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="96">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H300 V80"></path><path d="M120 120 H260"></path><path d="M300 160 V195 H120"></path></g>
+<rect fill="#fff" height="80" rx="6" stroke="#1B2A41" stroke-width="3" width="80" x="260" y="80"></rect>
+<text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="304" y="110">TMP36</text>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="322" y="134">U1</text>
+<g fill="#4A5A72" font-size="10"><text x="306" y="94">+Vs</text><text x="264" y="136">Vout</text><text x="306" y="154">GND</text></g>
+<text fill="#7A4BC2" font-size="10" lang="en" text-anchor="middle" x="190" y="112">Vout → A0</text>
+<text fill="#7A4BC2" font-size="10" lang="ar" text-anchor="middle" x="190" y="112">Vout ← A0</text>
+<text fill="#7A4BC2" font-size="10" lang="id" text-anchor="middle" x="190" y="112">Vout → A0</text>
+</svg>
+<figcaption lang="en">Schematic. The TMP36 needs power (+Vs and GND) and gives its voltage on Vout.</figcaption>
+<figcaption lang="ar">المخطط. يحتاج TMP36 إلى طاقة (+Vs و GND) ويعطي جهده على Vout.</figcaption>
+<figcaption lang="id">Skema. TMP36 butuh daya (+Vs dan GND) dan memberi tegangannya di Vout.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: TMP36 legs in 3h (+), 4h (out) and 5h (GND), flat side facing you; 3j to the plus rail, 5j to the minus rail; A0 to 4j; board GND and 5V to the rails" data-label-ar="التوصيل: أرجل TMP36 في 3h (+) و4h (خرج) و5h (GND)، والجانب المسطح نحوك؛ 3j إلى سكة +، 5j إلى سكة −؛ A0 إلى 4j؛ GND و5V اللوحة إلى السكتين" data-label-id="Pengkabelan: kaki TMP36 di 3h (+), 4h (out), 5h (GND), sisi datar menghadapmu; 3j ke rel plus, 5j ke rel minus; A0 ke 4j; GND dan 5V papan ke rel" id="wiring33" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. The flat side of the TMP36 faces you (towards row j). On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. الجانب المسطح من TMP36 نحوك (باتجاه الصف j). على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Sisi datar TMP36 menghadapmu (ke arah baris j). Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: 5V, GND and A0" data-label-ar="خريطة الدبابيس: 5V و GND و A0" data-label-id="Peta pin: 5V, GND, dan A0" id="pins33" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: 5V, GND and A0 on the bottom row of the board. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: 5V و GND و A0 في الصف السفلي من اللوحة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: 5V, GND, dan A0 di baris bawah papan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 3, row j (TMP36 + leg)</td>
+<td lang="ar">العمود 3، الصف j (رجل + في TMP36)</td>
+<td lang="id">kolom 3, baris j (kaki + TMP36)</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 5, row j (TMP36 GND leg)</td>
+<td lang="ar">العمود 5، الصف j (رجل GND في TMP36)</td>
+<td lang="id">kolom 5, baris j (kaki GND TMP36)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>3</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">board A0</td>
+<td lang="ar">A0 اللوحة</td>
+<td lang="id">A0 papan</td><td lang="en">column 4, row j (TMP36 middle leg)</td>
+<td lang="ar">العمود 4، الصف j (الرجل الوسطى في TMP36)</td>
+<td lang="id">kolom 4, baris j (kaki tengah TMP36)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>5</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">board 5V</td>
+<td lang="ar">5V اللوحة</td>
+<td lang="id">5V papan</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+</tbody></table></div>
+<div id="turn-sensor"></div>
+</section>
+<section class="part" id="celsius">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">From reading to °C</h2>
+<h2 lang="ar">من القراءة إلى °C</h2>
+<h2 lang="id">Dari bacaan ke °C</h2>
+<p class="lead" lang="en">Two steps: first <mark>reading → volts</mark> (like Lesson 3.1), then <mark>volts → °C</mark> with the TMP36 formula.</p>
+<p class="lead" lang="ar">خطوتان: أولاً <mark>قراءة ← فولت</mark> (مثل الدرس 3.1)، ثم <mark>فولت ← °C</mark> بمعادلة TMP36.</p>
+<p class="lead" lang="id">Dua langkah: pertama <mark>bacaan → volt</mark> (seperti Pelajaran 3.1), lalu <mark>volt → °C</mark> dengan rumus TMP36.</p>
+<pre data-hl="">
 // Lesson 3.3 - thermometer
 void setup() {
   Serial.begin(9600);
@@ -153,85 +271,165 @@ void loop() {
   delay(1000);
 }
 </pre>
-    <p><code>Serial.print(celsius, 1)</code> prints the number with <b>1 decimal</b>, like <code>24.8</code>.</p>
-    <div id="turn-celsius"></div>
-  </section>
-
-  <section class="part" id="hot">
-    <span class="part-num">Part 3</span>
-    <h2>Too hot!</h2>
-    <p class="lead">Use an <code>if</code> with the temperature, like with the light sensor. Add the red LED on pin 10 (top half of the breadboard) as a warning light.</p>
-    <figure class="wide">
-      <svg id="wiring33b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the TMP36 circuit in the bottom half, plus three LEDs on pins 8, 9 and 10 in the top half, as in Lesson 2.2"></svg>
-      <figcaption>Wiring: TMP36 (bottom half) + the three LEDs from Lesson 2.2 (top half: pin 8 green, pin 9 yellow, pin 10 red). On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div id="turn-hot"></div>
-  </section>
-
-  <section class="part" id="tinkercad">
-    <span class="part-num">Part 4</span>
-    <h2>In Tinkercad, and kits with a thermistor</h2>
-    <ol class="steps">
-      <li>In Tinkercad, search <b>Temperature Sensor [TMP36]</b> and put it on the breadboard. Hover over its legs: <b>Power</b>, <b>Vout</b>, <b>GND</b>.</li>
-      <li>Wire Power → + rail, GND → − rail, Vout → <b>A0</b>.</li>
-      <li>Start the simulation and <b>click the sensor</b>: a temperature slider appears.</li>
-    </ol>
-    <div class="note"><strong>Freenove kit: a thermistor instead of a TMP36</strong>
-      <p>The kit's thermistor (10 kΩ) is used like the light sensor: a voltage divider with a 10 kΩ resistor (thermistor to 5V, resistor to GND, middle point to A0). The formula is harder, so just copy it:</p>
-    </div>
-<pre data-hl>
+<p lang="en"><code>Serial.print(celsius, 1)</code> prints the number with <b>1 decimal</b>, like <code>24.8</code>.</p>
+<p lang="ar">تطبع <code>Serial.print(celsius, 1)</code> الرقم بـ <b>خانة عشرية واحدة</b>، مثل <code>24.8</code>.</p>
+<p lang="id"><code>Serial.print(celsius, 1)</code> mencetak angka dengan <b>1 desimal</b>, seperti <code>24.8</code>.</p>
+<div id="turn-celsius"></div>
+</section>
+<section class="part" id="hot">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Too hot!</h2>
+<h2 lang="ar">حارّ جداً!</h2>
+<h2 lang="id">Terlalu panas!</h2>
+<p class="lead" lang="en">Use an <code>if</code> with the temperature, like with the light sensor. Add the red LED on pin 10 (top half of the breadboard) as a warning light.</p>
+<p class="lead" lang="ar">استخدم <code>if</code> مع الحرارة، مثل حسّاس الضوء. أضف الـ LED الأحمر على الدبوس 10 (النصف العلوي من لوحة التجارب) كضوء تحذير.</p>
+<p class="lead" lang="id">Pakai <code>if</code> dengan suhu, seperti pada sensor cahaya. Tambahkan LED merah di pin 10 (setengah atas breadboard) sebagai lampu peringatan.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the TMP36 circuit in the bottom half, plus three LEDs on pins 8, 9 and 10 in the top half, as in Lesson 2.2" data-label-ar="التوصيل: دارة TMP36 في النصف السفلي، مع ثلاثة LED على الدبابيس 8 و9 و10 في النصف العلوي، كما في الدرس 2.2" data-label-id="Pengkabelan: rangkaian TMP36 di setengah bawah, ditambah tiga LED di pin 8, 9, 10 di setengah atas, seperti di Pelajaran 2.2" id="wiring33b" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring: TMP36 (bottom half) + the three LEDs from Lesson 2.2 (top half: pin 8 green, pin 9 yellow, pin 10 red). On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">التوصيل: TMP36 (النصف السفلي) + الـ LED الثلاثة من الدرس 2.2 (النصف العلوي: الدبوس 8 أخضر، 9 أصفر، 10 أحمر). على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Pengkabelan: TMP36 (setengah bawah) + tiga LED dari Pelajaran 2.2 (setengah atas: pin 8 hijau, pin 9 kuning, pin 10 merah). Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div id="turn-hot"></div>
+</section>
+<section class="part" id="tinkercad">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">In Tinkercad, and kits with a thermistor</h2>
+<h2 lang="ar">في Tinkercad، ومجموعات فيها ثرميستور</h2>
+<h2 lang="id">Di Tinkercad, dan kit dengan termistor</h2>
+<ol class="steps">
+<li lang="en">In Tinkercad, search <b>Temperature Sensor [TMP36]</b> and put it on the breadboard. Hover over its legs: <b>Power</b>, <b>Vout</b>, <b>GND</b>.</li>
+<li lang="ar">في Tinkercad ابحث عن <b>Temperature Sensor [TMP36]</b> وضعه على لوحة التجارب. مرّر المؤشر فوق أرجله: <b>Power</b> و<b>Vout</b> و<b>GND</b>.</li>
+<li lang="id">Di Tinkercad, cari <b>Temperature Sensor [TMP36]</b> dan letakkan di breadboard. Arahkan kursor ke kakinya: <b>Power</b>, <b>Vout</b>, <b>GND</b>.</li>
+<li lang="en">Wire Power → + rail, GND → − rail, Vout → <b>A0</b>.</li>
+<li lang="ar">صِل Power ← سكة +، و GND ← سكة −، و Vout ← <b>A0</b>.</li>
+<li lang="id">Sambungkan Power → rel +, GND → rel −, Vout → <b>A0</b>.</li>
+<li lang="en">Start the simulation and <b>click the sensor</b>: a temperature slider appears.</li>
+<li lang="ar">ابدأ المحاكاة و<b>انقر الحسّاس</b>: يظهر شريط تمرير للحرارة.</li>
+<li lang="id">Mulai simulasi dan <b>klik sensornya</b>: slider suhu muncul.</li>
+</ol>
+<div class="note"><strong lang="en">Freenove kit: a thermistor instead of a TMP36</strong>
+<strong lang="ar">مجموعة Freenove: ثرميستور بدل TMP36</strong>
+<strong lang="id">Kit Freenove: termistor, bukan TMP36</strong>
+<p lang="en">The kit's thermistor (10 kΩ) is used like the light sensor: a voltage divider with a 10 kΩ resistor (thermistor to 5V, resistor to GND, middle point to A0). The formula is harder, so just copy it:</p>
+<p lang="ar">يُستخدم ثرميستور المجموعة (10 kΩ) مثل حسّاس الضوء: مقسّم جهد مع مقاومة 10 kΩ (الثرميستور إلى 5V، والمقاومة إلى GND، والنقطة الوسطى إلى A0). المعادلة أصعب، فانسخها فقط:</p>
+<p lang="id">Termistor kit (10 kΩ) dipakai seperti sensor cahaya: pembagi tegangan dengan resistor 10 kΩ (termistor ke 5V, resistor ke GND, titik tengah ke A0). Rumusnya lebih sulit, jadi salin saja:</p>
+</div>
+<pre data-hl="">
 // Thermistor (10 kOhm, B = 3950) in a divider with 10 kOhm
 int reading = analogRead(A0);
 float r = 10000.0 * reading / (1023 - reading);            // thermistor resistance
 float kelvin = 1 / (1 / 298.15 + log(r / 10000) / 3950);  // the B formula
 float celsius = kelvin - 273.15;
 </pre>
-    <div id="turn-tinker"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: comfort thermometer</h2>
-    <p class="lead">A thermometer that tells you if the room is comfortable, with three lights. Use the circuit from Part 3 (TMP36 on A0, LEDs on pins 8, 9, 10).</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-3"></span></p>
-    <ul class="checklist" data-key="arduino-3-3">
-      <li><label><input type="checkbox"><span><span class="q">The sensor gets hot.</span><span class="fix">Unplug at once! + and GND are swapped. Flat side facing you: left = +5V, right = GND.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The temperature is far too high or −50 °C.</span><span class="fix">Check the formula: <code>(volts - 0.5) * 100</code>, and use 5.0 with a point. Is the middle leg on A0?</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The number jumps by 0.5 °C up and down.</span><span class="fix">That is normal: one step of analogRead is about 0.5 °C. Lesson 3.4 shows how to smooth it.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It shows the same wrong value always.</span><span class="fix">Is the sensor a TMP36? An LM35 needs the formula <code>volts * 100</code> (no − 0.5).</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What voltage does the TMP36 give at 0 °C?</summary><div class="answer">0.5 V.</div></details>
-    <details><summary>2. How much does the voltage change for 1 °C?</summary><div class="answer">10 mV = 0.01 V.</div></details>
-    <details><summary>3. The voltage is 0.75 V. What is the temperature?</summary><div class="answer">(0.75 − 0.5) × 100 = 25 °C.</div></details>
-    <details><summary>4. How do you print a float with 1 decimal?</summary><div class="answer"><code>Serial.print(celsius, 1);</code></div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>Legs (flat side to you)</td><td>left +5V · middle → A0 · right GND</td></tr>
-        <tr><td>Step 1</td><td><code>float volts = reading * 5.0 / 1023;</code></td></tr>
-        <tr><td>Step 2</td><td><code>float celsius = (volts - 0.5) * 100;</code></td></tr>
-        <tr><td>1 decimal</td><td><code>Serial.print(celsius, 1);</code></td></tr>
-        <tr><td>Fahrenheit</td><td><code>celsius * 9 / 5 + 32</code></td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="3-2-light-sensor.html"><small>&larr; Previous lesson</small>3.2 Light sensor</a>
-    <a class="next" href="3-4-make-readings-useful.html"><small>Next lesson &rarr;</small>3.4 Make readings useful</a>
-  </nav>
-  <footer>Arduino · Part 3 · Lesson 3.3</footer>
+<div id="turn-tinker"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: comfort thermometer</h2>
+<h2 lang="ar">مشروع الاختبار: مقياس حرارة الراحة</h2>
+<h2 lang="id">Proyek uji: termometer kenyamanan</h2>
+<p class="lead" lang="en">A thermometer that tells you if the room is comfortable, with three lights. Use the circuit from Part 3 (TMP36 on A0, LEDs on pins 8, 9, 10).</p>
+<p class="lead" lang="ar">مقياس حرارة يخبرك إن كانت الغرفة مريحة، بثلاثة أضواء. استخدم دارة الجزء 3 (TMP36 على A0، و LED على الدبابيس 8 و9 و10).</p>
+<p class="lead" lang="id">Termometer yang memberi tahu apakah ruangan nyaman, dengan tiga lampu. Pakai rangkaian dari Bagian 3 (TMP36 di A0, LED di pin 8, 9, 10).</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-3"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-3-3"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-3-3"></span></p>
+<ul class="checklist" data-key="arduino-3-3">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The sensor gets hot.</span>
+<span class="q" lang="ar">الحسّاس يسخن.</span>
+<span class="q" lang="id">Sensornya panas.</span><span class="fix" lang="en">Unplug at once! + and GND are swapped. Flat side facing you: left = +5V, right = GND.</span>
+<span class="fix" lang="ar">افصله فوراً! + و GND متبادلان. الجانب المسطح نحوك: اليسار = +5V، اليمين = GND.</span>
+<span class="fix" lang="id">Cabut segera! + dan GND tertukar. Sisi datar menghadapmu: kiri = +5V, kanan = GND.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The temperature is far too high or −50 °C.</span>
+<span class="q" lang="ar">الحرارة مرتفعة جداً أو −50 °C.</span>
+<span class="q" lang="id">Suhunya jauh terlalu tinggi atau −50 °C.</span><span class="fix" lang="en">Check the formula: <code>(volts - 0.5) * 100</code>, and use 5.0 with a point. Is the middle leg on A0?</span>
+<span class="fix" lang="ar">تحقق من المعادلة: <code>(volts - 0.5) * 100</code>، واستخدم 5.0 بنقطة. هل الرجل الوسطى على A0؟</span>
+<span class="fix" lang="id">Periksa rumusnya: <code>(volts - 0.5) * 100</code>, dan pakai 5.0 dengan titik. Apakah kaki tengah di A0?</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The number jumps by 0.5 °C up and down.</span>
+<span class="q" lang="ar">يقفز الرقم 0.5 °C صعوداً وهبوطاً.</span>
+<span class="q" lang="id">Angkanya melompat 0,5 °C naik turun.</span><span class="fix" lang="en">That is normal: one step of analogRead is about 0.5 °C. Lesson 3.4 shows how to smooth it.</span>
+<span class="fix" lang="ar">هذا طبيعي: خطوة واحدة من analogRead تساوي نحو 0.5 °C. يوضح الدرس 3.4 كيف تنعّمه.</span>
+<span class="fix" lang="id">Itu normal: satu langkah analogRead sekitar 0,5 °C. Pelajaran 3.4 menunjukkan cara menghaluskannya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It shows the same wrong value always.</span>
+<span class="q" lang="ar">يظهر دائماً القيمة الخاطئة نفسها.</span>
+<span class="q" lang="id">Selalu menampilkan nilai salah yang sama.</span><span class="fix" lang="en">Is the sensor a TMP36? An LM35 needs the formula <code>volts * 100</code> (no − 0.5).</span>
+<span class="fix" lang="ar">هل الحسّاس TMP36؟ يحتاج LM35 إلى المعادلة <code>volts * 100</code> (بدون − 0.5).</span>
+<span class="fix" lang="id">Apakah sensornya TMP36? LM35 memakai rumus <code>volts * 100</code> (tanpa − 0,5).</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What voltage does the TMP36 give at 0 °C?</summary>
+<summary lang="ar">1. كم الجهد الذي يعطيه TMP36 عند 0 °C؟</summary>
+<summary lang="id">1. Berapa tegangan yang diberikan TMP36 pada 0 °C?</summary><div class="answer">0.5 V.</div></details>
+<details><summary lang="en">2. How much does the voltage change for 1 °C?</summary>
+<summary lang="ar">2. كم يتغير الجهد لكل 1 °C؟</summary>
+<summary lang="id">2. Berapa perubahan tegangan untuk 1 °C?</summary><div class="answer" lang="en">10 mV = 0.01 V.</div>
+<div class="answer" lang="ar">10 mV = 0.01 V.</div>
+<div class="answer" lang="id">10 mV = 0,01 V.</div></details>
+<details><summary lang="en">3. The voltage is 0.75 V. What is the temperature?</summary>
+<summary lang="ar">3. الجهد 0.75 V. كم الحرارة؟</summary>
+<summary lang="id">3. Tegangannya 0,75 V. Berapa suhunya?</summary><div class="answer">(0.75 − 0.5) × 100 = 25 °C.</div></details>
+<details><summary lang="en">4. How do you print a float with 1 decimal?</summary>
+<summary lang="ar">4. كيف تطبع عدداً عشرياً بخانة عشرية واحدة؟</summary>
+<summary lang="id">4. Bagaimana mencetak float dengan 1 desimal?</summary><div class="answer"><code>Serial.print(celsius, 1);</code></div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td lang="en">Legs (flat side to you)</td>
+<td lang="ar">الأرجل (الجانب المسطح نحوك)</td>
+<td lang="id">Kaki (sisi datar menghadapmu)</td><td lang="en">left +5V · middle → A0 · right GND</td>
+<td lang="ar">اليسار +5V · الوسط ← A0 · اليمين GND</td>
+<td lang="id">kiri +5V · tengah → A0 · kanan GND</td></tr>
+<tr><td lang="en">Step 1</td>
+<td lang="ar">الخطوة 1</td>
+<td lang="id">Langkah 1</td><td><code>float volts = reading * 5.0 / 1023;</code></td></tr>
+<tr><td lang="en">Step 2</td>
+<td lang="ar">الخطوة 2</td>
+<td lang="id">Langkah 2</td><td><code>float celsius = (volts - 0.5) * 100;</code></td></tr>
+<tr><td lang="en">1 decimal</td>
+<td lang="ar">خانة عشرية واحدة</td>
+<td lang="id">1 desimal</td><td><code>Serial.print(celsius, 1);</code></td></tr>
+<tr><td lang="en">Fahrenheit</td>
+<td lang="ar">فهرنهايت</td>
+<td lang="id">Fahrenheit</td><td><code>celsius * 9 / 5 + 32</code></td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="3-2-light-sensor.html" lang="en"><small>← Previous lesson</small>3.2 Light sensor</a>
+<a href="3-2-light-sensor.html" lang="ar"><small>→ الدرس السابق</small>3.2 حسّاس الضوء</a>
+<a href="3-2-light-sensor.html" lang="id"><small>← Pelajaran sebelumnya</small>3.2 Sensor cahaya</a>
+<a class="next" href="3-4-make-readings-useful.html" lang="en"><small>Next lesson →</small>3.4 Make readings useful</a>
+<a class="next" href="3-4-make-readings-useful.html" lang="ar"><small>الدرس التالي ←</small>3.4 اجعل القراءات مفيدة</a>
+<a class="next" href="3-4-make-readings-useful.html" lang="id"><small>Pelajaran berikutnya →</small>3.4 Membuat pembacaan jadi berguna</a>
+</nav>
+<footer lang="en">Arduino · Part 3 · Lesson 3.3</footer>
+<footer lang="ar">Arduino · الجزء 3 · الدرس 3.3</footer>
+<footer lang="id">Arduino · Bagian 3 · Pelajaran 3.3</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -242,7 +440,7 @@ float celsius = kelvin - 273.15;
   var TW = [ { from: "3j", to: "B+3", color: "#C62F2F", n: 1, badge: [370, 262] }, { from: "5j", to: "B-5", color: "#1B2A41", n: 2, badge: [428, 262] },
              { from: "A0", to: "4j", color: "#7A4BC2", lane: 0, n: 3 }, { from: "GND2", to: "B-13", color: "#1B2A41", lane: 1, n: 4 }, { from: "5V", to: "B+25", color: "#C62F2F", lane: 2, n: 5 } ];
   Circuit.wiring(document.getElementById("wiring33"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: TP, wires: TW });
-  Circuit.pinmap(document.getElementById("pins33"), { y: 40, pins: [ { pin: "5V", text: "+ rail → TMP36 left leg", color: "#C62F2F" }, { pin: "GND2", text: "− rail → TMP36 right leg", color: "#1B2A41" }, { pin: "A0", text: "TMP36 middle leg (Vout)", color: "#7A4BC2" } ] });
+  Circuit.pinmap(document.getElementById("pins33"), { y: 40, pins: [ { pin: "5V", text: I18N.t({"en":"+ rail → TMP36 left leg","ar":"سكة + ← الرجل اليسرى لـ TMP36","id":"rel + → kaki kiri TMP36"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rail → TMP36 right leg","ar":"سكة − ← الرجل اليمنى لـ TMP36","id":"rel − → kaki kanan TMP36"}), color: "#1B2A41" }, { pin: "A0", text: I18N.t({"en":"TMP36 middle leg (Vout)","ar":"الرجل الوسطى لـ TMP36 (Vout)","id":"kaki tengah TMP36 (Vout)"}), color: "#7A4BC2" } ] });
   Circuit.wiring(document.getElementById("wiring33b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 },
     parts: TP.concat([ { type: "res", from: "10c", to: "13c", ohm: 220 }, { type: "led", anode: "13e", cathode: "14e", color: "#2EB872", label: "pin 8", up: false },
                        { type: "res", from: "17c", to: "20c", ohm: 220 }, { type: "led", anode: "20e", cathode: "21e", color: "#F2C230", label: "pin 9", up: false },
@@ -260,7 +458,7 @@ float celsius = kelvin - 273.15;
     document.getElementById("tTxt").textContent = t + "°";
     var hgt = 12 + (t + 10) / 60 * 130;
     document.getElementById("tFill").setAttribute("y", 170 - hgt); document.getElementById("tFill").setAttribute("height", hgt);
-    document.getElementById("tCalc").innerHTML = "Sensor voltage: 0.5 + " + t + " × 0.01 = <b>" + V.toFixed(2) + " V</b><br>analogRead(A0) → <b>" + raw + "</b><br>volts = " + raw + " × 5.0 / 1023 = <b>" + v2.toFixed(3) + "</b><br>celsius = (" + v2.toFixed(3) + " − 0.5) × 100 = <b>" + c.toFixed(1) + " °C</b>";
+    document.getElementById("tCalc").innerHTML = I18N.f({en:"Sensor voltage: 0.5 + {t} × 0.01 = <b>{V} V</b><br>analogRead(A0) → <b>{raw}</b><br>volts = {raw} × 5.0 / 1023 = <b>{v2}</b><br>celsius = ({v2} − 0.5) × 100 = <b>{c} °C</b>",ar:"جهد الحسّاس: 0.5 + {t} × 0.01 = <b>{V} V</b><br>analogRead(A0) ← <b>{raw}</b><br>volts = {raw} × 5.0 / 1023 = <b>{v2}</b><br>celsius = ({v2} − 0.5) × 100 = <b>{c} °C</b>",id:"Tegangan sensor: 0,5 + {t} × 0,01 = <b>{V} V</b><br>analogRead(A0) → <b>{raw}</b><br>volts = {raw} × 5.0 / 1023 = <b>{v2}</b><br>celsius = ({v2} − 0.5) × 100 = <b>{c} °C</b>"},{t:t,V:V.toFixed(2),raw:raw,v2:v2.toFixed(3),c:c.toFixed(1)});
   }
   sel.addEventListener("input", upd); upd();
 })();
@@ -277,80 +475,77 @@ float celsius = kelvin - 273.15;
 
   TaskKit.mount(document.getElementById("turn-sensor"), {
     id: "arduino-3-3-turn-raw", kind: "turn",
-    title: "Raw reading and volts",
-    html: "<p>Every second, print the raw reading and the voltage with 3 decimals, like <code>153 = 0.748 V</code>. (Tip: <code>Serial.print(volts, 3)</code>.)</p>",
+    title: I18N.t({"en":"Raw reading and volts","ar":"القراءة الخام والفولت","id":"Bacaan mentah dan volt"}),
+    html: I18N.t({"en":"<p>Every second, print the raw reading and the voltage with 3 decimals, like <code>153 = 0.748 V</code>. (Tip: <code>Serial.print(volts, 3)</code>.)</p>","ar":"<p>اطبع كل ثانية القراءة الخام والجهد بثلاث خانات عشرية، مثل <code>153 = 0.748 V</code>. (تلميح: <code>Serial.print(volts, 3)</code>.)</p>","id":"<p>Setiap detik, cetak bacaan mentah dan tegangan dengan 3 desimal, seperti <code>153 = 0.748 V</code>. (Tip: <code>Serial.print(volts, 3)</code>.)</p>"}),
     parts: [TEMP],
-    example: "153 = 0.748 V\n102 = 0.499 V", exampleTitle: "With readings 153 and 102 the Serial Monitor shows exactly this:",
+    example: "153 = 0.748 V\n102 = 0.499 V", exampleTitle: I18N.t({"en":"With readings 153 and 102 the Serial Monitor shows exactly this:","ar":"مع القراءتين 153 و102 يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan 153 dan 102, Serial Monitor menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int reading = analogRead(A0);\n\n  delay(1000);\n}\n",
     run: { loops: 2, analog: { A0: [[0, 153], [800, 102]] } },
     hints: ["float volts = reading * 5.0 / 1023;", "Serial.print(reading); Serial.print(\" = \"); Serial.print(volts, 3); Serial.println(\" V\");"],
     checks: [
-      { label: "Prints <code>153 = 0.748 V</code> and <code>102 = 0.499 V</code>", test: h.outIs("153 = 0.748 V\n102 = 0.499 V") },
-      { label: "Uses <code>float</code>", test: h.codeHas(/\bfloat\b/) }
+      { label: I18N.t({"en":"Prints <code>153 = 0.748 V</code> and <code>102 = 0.499 V</code>","ar":"يطبع <code>153 = 0.748 V</code> و<code>102 = 0.499 V</code>","id":"Mencetak <code>153 = 0.748 V</code> dan <code>102 = 0.499 V</code>"}), test: h.outIs("153 = 0.748 V\n102 = 0.499 V") },
+      { label: I18N.t({"en":"Uses <code>float</code>","ar":"يستخدم <code>float</code>","id":"Memakai <code>float</code>"}), test: h.codeHas(/\bfloat\b/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-celsius"), {
     id: "arduino-3-3-turn-celsius", kind: "turn",
     title: "Thermometer",
-    html: "<p>Print the temperature with 1 decimal and <code> C</code>, every second.</p>",
+    html: I18N.t({"en":"<p>Print the temperature with 1 decimal and <code> C</code>, every second.</p>","ar":"<p>اطبع الحرارة بخانة عشرية واحدة و<code> C</code>، كل ثانية.</p>","id":"<p>Cetak suhu dengan 1 desimal dan <code> C</code>, setiap detik.</p>"}),
     parts: [TEMP], plotter: true,
-    example: "24.8 C\n50.2 C\n-0.1 C", exampleTitle: "With readings 153, 205 and 102 the Serial Monitor shows exactly this:",
+    example: "24.8 C\n50.2 C\n-0.1 C", exampleTitle: I18N.t({"en":"With readings 153, 205 and 102 the Serial Monitor shows exactly this:","ar":"مع القراءات 153 و205 و102 يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan 153, 205, dan 102, Serial Monitor menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n  delay(1000);\n}\n",
     run: { loops: 3, analog: { A0: [[0, 153], [800, 205], [1800, 102]] } },
     hints: ["float volts = analogRead(A0) * 5.0 / 1023;", "float celsius = (volts - 0.5) * 100;", "Serial.print(celsius, 1); Serial.println(\" C\");"],
     checks: [
-      { label: "Prints 24.8 C, 50.2 C, -0.1 C", test: function (r) { return h.outIs("24.8 C\n50.2 C\n-0.1 C")(r) || "Got: " + r.lines.slice(0, 3).join(", "); } },
-      { label: "Uses the TMP36 formula <code>(volts - 0.5) * 100</code>", test: h.codeHas(/-\s*0\.5\s*\)\s*\*\s*100/) }
+      { label: I18N.t({"en":"Prints 24.8 C, 50.2 C, -0.1 C","ar":"يطبع 24.8 C و50.2 C و-0.1 C","id":"Mencetak 24.8 C, 50.2 C, -0.1 C"}), test: function (r) { return h.outIs("24.8 C\n50.2 C\n-0.1 C")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 3).join(", "); } },
+      { label: I18N.t({"en":"Uses the TMP36 formula <code>(volts - 0.5) * 100</code>","ar":"يستخدم معادلة TMP36 <code>(volts - 0.5) * 100</code>","id":"Memakai rumus TMP36 <code>(volts - 0.5) * 100</code>"}), test: h.codeHas(/-\s*0\.5\s*\)\s*\*\s*100/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-hot"), {
     id: "arduino-3-3-turn-hot", kind: "turn",
-    title: "Heat warning",
-    html: "<p>When the temperature is <b>above 30 °C</b>, switch on the red LED (pin 10) and print <code>Too hot!</code>. Otherwise the LED is off and you print the temperature. Check every second.</p>",
+    title: I18N.t({"en":"Heat warning","ar":"تحذير الحرارة","id":"Peringatan panas"}),
+    html: I18N.t({"en":"<p>When the temperature is <b>above 30 °C</b>, switch on the red LED (pin 10) and print <code>Too hot!</code>. Otherwise the LED is off and you print the temperature. Check every second.</p>","ar":"<p>عندما تكون الحرارة <b>فوق 30 °C</b> شغّل الـ LED الأحمر (الدبوس 10) واطبع <code>Too hot!</code>. وإلا فالـ LED مطفأ وتطبع الحرارة. افحص كل ثانية.</p>","id":"<p>Saat suhu <b>di atas 30 °C</b>, nyalakan LED merah (pin 10) dan cetak <code>Too hot!</code>. Kalau tidak, LED mati dan kamu mencetak suhunya. Periksa setiap detik.</p>"}),
     parts: [TEMP, LEDS[2]],
-    example: "24.8\nToo hot!\n29.7", exampleTitle: "With 24.8 °C, 35.5 °C and 29.7 °C the Serial Monitor shows exactly this:",
+    example: "24.8\nToo hot!\n29.7", exampleTitle: I18N.t({"en":"With 24.8 °C, 35.5 °C and 29.7 °C the Serial Monitor shows exactly this:","ar":"مع 24.8 °C و35.5 °C و29.7 °C يعرض Serial Monitor هذا بالضبط:","id":"Dengan 24,8 °C, 35,5 °C, dan 29,7 °C, Serial Monitor menampilkan persis ini:"}),
     starter: "const int redPin = 10;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(redPin, OUTPUT);\n}\n\nvoid loop() {\n  float volts = analogRead(A0) * 5.0 / 1023;\n  float celsius = (volts - 0.5) * 100;\n\n  delay(1000);\n}\n",
     run: { loops: 3, analog: { A0: [[0, 153], [800, 175], [1800, 163]] } },
-    hints: ["if (celsius > 30) { LED on, print Too hot! } else { LED off, Serial.println(celsius, 1); }"],
+    hints: [I18N.t({"en":"if (celsius > 30) { LED on, print Too hot! } else { LED off, Serial.println(celsius, 1); }","ar":"if (celsius > 30) { LED يعمل، اطبع Too hot! } else { LED مطفأ، Serial.println(celsius, 1); }","id":"if (celsius > 30) { LED nyala, cetak Too hot! } else { LED mati, Serial.println(celsius, 1); }"})],
     checks: [
-      { label: "Prints 24.8, Too hot!, 29.7", test: function (r) { return h.outIs("24.8\nToo hot!\n29.7")(r) || "Got: " + r.lines.slice(0, 3).join(", "); } },
-      { label: "Red LED on only while it is too hot", test: function (r) { return r.levelAt(10, 500) === 0 && r.levelAt(10, 1500) > 0 && r.levelAt(10, r.time) === 0 || "The red LED must be on only at 35.5 °C."; } }
+      { label: I18N.t({"en":"Prints 24.8, Too hot!, 29.7","ar":"يطبع 24.8 و Too hot! و 29.7","id":"Mencetak 24.8, Too hot!, 29.7"}), test: function (r) { return h.outIs("24.8\nToo hot!\n29.7")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 3).join(", "); } },
+      { label: I18N.t({"en":"Red LED on only while it is too hot","ar":"الـ LED الأحمر يعمل فقط عندما يكون حارّاً جداً","id":"LED merah menyala hanya saat terlalu panas"}), test: function (r) { return r.levelAt(10, 500) === 0 && r.levelAt(10, 1500) > 0 && r.levelAt(10, r.time) === 0 || I18N.t({"en":"The red LED must be on only at 35.5 °C.","ar":"يجب أن يعمل الـ LED الأحمر عند 35.5 °C فقط.","id":"LED merah harus menyala hanya pada 35,5 °C."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-tinker"), {
     id: "arduino-3-3-turn-fahrenheit", kind: "turn",
-    title: "Celsius and Fahrenheit",
-    html: "<p>Print the temperature in °C and in °F on one line, with 1 decimal each, like <code>24.8 C = 76.6 F</code>. °F = °C × 9 / 5 + 32. Careful: write <code>9.0 / 5</code> so the maths has decimals.</p>",
+    title: I18N.t({"en":"Celsius and Fahrenheit","ar":"مئوية وفهرنهايت","id":"Celsius dan Fahrenheit"}),
+    html: I18N.t({"en":"<p>Print the temperature in °C and in °F on one line, with 1 decimal each, like <code>24.8 C = 76.6 F</code>. °F = °C × 9 / 5 + 32. Careful: write <code>9.0 / 5</code> so the maths has decimals.</p>","ar":"<p>اطبع الحرارة بـ °C وبـ °F في سطر واحد، بخانة عشرية واحدة لكل منهما، مثل <code>24.8 C = 76.6 F</code>. °F = °C × 9 / 5 + 32. انتبه: اكتب <code>9.0 / 5</code> لتكون العملية بكسور عشرية.</p>","id":"<p>Cetak suhu dalam °C dan °F dalam satu baris, masing-masing 1 desimal, seperti <code>24.8 C = 76.6 F</code>. °F = °C × 9 / 5 + 32. Hati-hati: tulis <code>9.0 / 5</code> agar hitungannya punya desimal.</p>"}),
     parts: [TEMP],
-    example: "24.8 C = 76.6 F\n-0.1 C = 31.7 F", exampleTitle: "With readings 153 and 102 the Serial Monitor shows exactly this:",
+    example: "24.8 C = 76.6 F\n-0.1 C = 31.7 F", exampleTitle: I18N.t({"en":"With readings 153 and 102 the Serial Monitor shows exactly this:","ar":"مع القراءتين 153 و102 يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan 153 dan 102, Serial Monitor menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float volts = analogRead(A0) * 5.0 / 1023;\n  float celsius = (volts - 0.5) * 100;\n\n  delay(1000);\n}\n",
     run: { loops: 2, analog: { A0: [[0, 153], [800, 102]] } },
-    hints: ["float f = celsius * 9.0 / 5 + 32;", "print celsius (1 decimal), \" C = \", f (1 decimal), \" F\"."],
+    hints: ["float f = celsius * 9.0 / 5 + 32;", I18N.t({"en":"print celsius (1 decimal), \" C = \", f (1 decimal), \" F\".","ar":"اطبع celsius (خانة عشرية واحدة)، ثم \" C = \"، ثم f (خانة عشرية واحدة)، ثم \" F\".","id":"Cetak celsius (1 desimal), \" C = \", f (1 desimal), \" F\"."})],
     checks: [
-      { label: "Prints <code>24.8 C = 76.6 F</code> and <code>-0.1 C = 31.7 F</code>", test: function (r) { return h.outIs("24.8 C = 76.6 F\n-0.1 C = 31.7 F")(r) || "Got: " + r.lines.slice(0, 2).join(", "); } }
+      { label: I18N.t({"en":"Prints <code>24.8 C = 76.6 F</code> and <code>-0.1 C = 31.7 F</code>","ar":"يطبع <code>24.8 C = 76.6 F</code> و<code>-0.1 C = 31.7 F</code>","id":"Mencetak <code>24.8 C = 76.6 F</code> dan <code>-0.1 C = 31.7 F</code>"}), test: function (r) { return h.outIs("24.8 C = 76.6 F\n-0.1 C = 31.7 F")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 2).join(", "); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-3-3-test", kind: "project",
-    title: "Comfort thermometer",
-    html: "<p>Every second, measure the temperature and show it with the three LEDs. Only one LED is on at a time:</p>" +
-      "<div class=\"scroll\"><table><thead><tr><th>Temperature</th><th>LED</th><th>Print (1 decimal)</th></tr></thead><tbody>" +
-      "<tr><td>below 18 °C</td><td>none</td><td><code>15.0 C cold</code></td></tr><tr><td>18 to 24.9 °C</td><td>green (pin 8)</td><td><code>21.8 C comfortable</code></td></tr>" +
-      "<tr><td>25 to 29.9 °C</td><td>yellow (pin 9)</td><td><code>26.7 C warm</code></td></tr><tr><td>30 °C or more</td><td>red (pin 10)</td><td><code>35.5 C hot</code></td></tr></tbody></table></div>",
+    title: I18N.t({"en":"Comfort thermometer","ar":"مقياس حرارة الراحة","id":"Termometer kenyamanan"}),
+    html: I18N.t({"en":"<p>Every second, measure the temperature and show it with the three LEDs. Only one LED is on at a time:</p><div class=\"scroll\"><table><thead><tr><th>Temperature</th><th>LED</th><th>Print (1 decimal)</th></tr></thead><tbody><tr><td>below 18 °C</td><td>none</td><td><code>15.0 C cold</code></td></tr><tr><td>18 to 24.9 °C</td><td>green (pin 8)</td><td><code>21.8 C comfortable</code></td></tr><tr><td>25 to 29.9 °C</td><td>yellow (pin 9)</td><td><code>26.7 C warm</code></td></tr><tr><td>30 °C or more</td><td>red (pin 10)</td><td><code>35.5 C hot</code></td></tr></tbody></table></div>","ar":"<p>كل ثانية قِس الحرارة واعرضها بالـ LED الثلاثة. يعمل LED واحد فقط في كل مرة:</p><div class=\"scroll\"><table><thead><tr><th>الحرارة</th><th>LED</th><th>اطبع (خانة عشرية)</th></tr></thead><tbody><tr><td>أقل من 18 °C</td><td>لا شيء</td><td><code>15.0 C cold</code></td></tr><tr><td>18 إلى 24.9 °C</td><td>أخضر (الدبوس 8)</td><td><code>21.8 C comfortable</code></td></tr><tr><td>25 إلى 29.9 °C</td><td>أصفر (الدبوس 9)</td><td><code>26.7 C warm</code></td></tr><tr><td>30 °C أو أكثر</td><td>أحمر (الدبوس 10)</td><td><code>35.5 C hot</code></td></tr></tbody></table></div>","id":"<p>Setiap detik, ukur suhu dan tampilkan dengan tiga LED. Hanya satu LED menyala pada satu waktu:</p><div class=\"scroll\"><table><thead><tr><th>Suhu</th><th>LED</th><th>Cetak (1 desimal)</th></tr></thead><tbody><tr><td>di bawah 18 °C</td><td>tidak ada</td><td><code>15.0 C cold</code></td></tr><tr><td>18 sampai 24,9 °C</td><td>hijau (pin 8)</td><td><code>21.8 C comfortable</code></td></tr><tr><td>25 sampai 29,9 °C</td><td>kuning (pin 9)</td><td><code>26.7 C warm</code></td></tr><tr><td>30 °C atau lebih</td><td>merah (pin 10)</td><td><code>35.5 C hot</code></td></tr></tbody></table></div>"}),
     parts: [TEMP].concat(LEDS),
-    example: "15.0 C cold\n21.8 C comfortable\n26.7 C warm\n35.5 C hot", exampleTitle: "With four different temperatures the Serial Monitor shows exactly this:",
+    example: "15.0 C cold\n21.8 C comfortable\n26.7 C warm\n35.5 C hot", exampleTitle: I18N.t({"en":"With four different temperatures the Serial Monitor shows exactly this:","ar":"مع أربع درجات حرارة مختلفة يعرض Serial Monitor هذا بالضبط:","id":"Dengan empat suhu berbeda, Serial Monitor menampilkan persis ini:"}),
     starter: "// Comfort thermometer\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 4, analog: { A0: [[0, 133], [800, 147], [1800, 157], [2800, 175]] } },
-    hints: ["Start with the thermometer from Part 2 and pinMode for pins 8, 9, 10.", "Switch all three LEDs off first, then use if / else if to switch on one and print the word.", "Serial.print(celsius, 1); Serial.print(\" C \"); Serial.println(\"comfortable\");"],
+    hints: [I18N.t({"en":"Start with the thermometer from Part 2 and pinMode for pins 8, 9, 10.","ar":"ابدأ بمقياس الحرارة من الجزء 2 و pinMode للدبابيس 8 و9 و10.","id":"Mulai dari termometer Bagian 2 dan pinMode untuk pin 8, 9, 10."}), I18N.t({"en":"Switch all three LEDs off first, then use if / else if to switch on one and print the word.","ar":"أطفئ الـ LED الثلاثة أولاً، ثم استخدم if / else if لتشغيل واحد وطباعة الكلمة.","id":"Matikan ketiga LED dulu, lalu pakai if / else if untuk menyalakan satu dan mencetak katanya."}), "Serial.print(celsius, 1); Serial.print(\" C \"); Serial.println(\"comfortable\");"],
     checks: [
-      { label: "Prints the four lines exactly", test: function (r) { return h.outIs("15.0 C cold\n21.8 C comfortable\n26.7 C warm\n35.5 C hot")(r) || "Got: " + r.lines.slice(0, 4).join(" / "); } },
-      { label: "Cold: no LED on", test: function (r) { return [8, 9, 10].every(function (p) { return r.levelAt(p, 500) === 0; }) || "At 15 °C all LEDs must be off."; } },
-      { label: "Comfortable: only green; warm: only yellow; hot: only red", test: function (r) { function on(t) { return [8, 9, 10].map(function (p) { return r.levelAt(p, t) > 0 ? 1 : 0; }).join(""); } return on(1500) === "100" && on(2500) === "010" && on(r.time) === "001" || "LEDs (green, yellow, red) were: " + on(1500) + ", " + on(2500) + ", " + on(r.time) + "."; } },
-      { label: "Pins 8, 9, 10 are outputs", test: function (r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || "Add pinMode for pins 8, 9 and 10."; } }
+      { label: I18N.t({"en":"Prints the four lines exactly","ar":"يطبع الأسطر الأربعة بالضبط","id":"Mencetak keempat baris persis"}), test: function (r) { return h.outIs("15.0 C cold\n21.8 C comfortable\n26.7 C warm\n35.5 C hot")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 4).join(" / "); } },
+      { label: I18N.t({"en":"Cold: no LED on","ar":"بارد: لا LED يعمل","id":"Dingin: tidak ada LED menyala"}), test: function (r) { return [8, 9, 10].every(function (p) { return r.levelAt(p, 500) === 0; }) || I18N.t({"en":"At 15 °C all LEDs must be off.","ar":"عند 15 °C يجب أن تكون كل الـ LED مطفأة.","id":"Pada 15 °C semua LED harus mati."}); } },
+      { label: I18N.t({"en":"Comfortable: only green; warm: only yellow; hot: only red","ar":"مريح: الأخضر فقط؛ دافئ: الأصفر فقط؛ حارّ: الأحمر فقط","id":"Nyaman: hanya hijau; hangat: hanya kuning; panas: hanya merah"}), test: function (r) { function on(t) { return [8, 9, 10].map(function (p) { return r.levelAt(p, t) > 0 ? 1 : 0; }).join(""); } return on(1500) === "100" && on(2500) === "010" && on(r.time) === "001" || I18N.f({en:"LEDs (green, yellow, red) were: {a}, {b}, {c}.",ar:"كانت الـ LED (أخضر، أصفر، أحمر): {a}، {b}، {c}.",id:"LED (hijau, kuning, merah) adalah: {a}, {b}, {c}."},{a:on(1500),b:on(2500),c:on(r.time)}); } },
+      { label: I18N.t({"en":"Pins 8, 9, 10 are outputs","ar":"الدبابيس 8 و9 و10 مخارج","id":"Pin 8, 9, 10 adalah output"}), test: function (r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || I18N.t({"en":"Add pinMode for pins 8, 9 and 10.","ar":"أضف pinMode للدبابيس 8 و9 و10.","id":"Tambahkan pinMode untuk pin 8, 9, dan 10."}); } }
     ]
   });
 })();
