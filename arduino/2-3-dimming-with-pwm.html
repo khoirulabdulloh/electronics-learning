@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="التعتيم بواسطة PWM" data-title-id="Meredupkan dengan PWM" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Dimming with PWM</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .pwm-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; }
   .pwm-row input[type=range] { flex: 1 1 220px; accent-color: var(--amp); }
@@ -17,146 +18,272 @@
   .pwm-grid { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: center; }
   @media (max-width: 600px) { .pwm-grid { grid-template-columns: 1fr; justify-items: center; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 2</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 2.3</span>
-      <h1>Dimming with PWM</h1>
-      <p>So far an LED was only on or off. Now you make it <mark>half bright, a little bright, or fade slowly</mark>, like a breathing light. The trick is called PWM.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="220" fill="#fff"/>
-        <rect x="20" y="30" width="90" height="170" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="65" y="100" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="104" y="64">~9</text><text x="104" y="134">~10</text><text x="104" y="189">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none">
-          <path d="M110 60 H160 M210 60 H290 M314 60 H380"/>
-          <path d="M110 130 H160 M210 130 H290 M314 130 H380" stroke-dasharray="8 5"/>
-          <path d="M380 60 V185 H110"/>
-        </g>
-        <g fill="#fff" stroke="#1B2A41" stroke-width="3"><rect x="160" y="50" width="50" height="20"/><rect x="160" y="120" width="50" height="20"/></g>
-        <g font-size="11" fill="#4A5A72" text-anchor="middle"><text x="185" y="44">R1 220 Ω</text><text x="185" y="114">R2 220 Ω</text></g>
-        <g stroke="#1B2A41" stroke-width="3"><path d="M290 48 V72 L314 60 Z" fill="#FBE6E6"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 46 l10 -10" fill="none"/><path d="M308 32 L300 34 L306 40 Z" stroke="none"/><path d="M305 46 l10 -10" fill="none"/><path d="M319 32 L311 34 L317 40 Z" stroke="none"/></g><line x1="314" y1="46" x2="314" y2="74"/>
-          <path d="M290 118 V142 L314 130 Z" fill="#E6EFFC"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 116 l10 -10" fill="none"/><path d="M308 102 L300 104 L306 110 Z" stroke="none"/><path d="M305 116 l10 -10" fill="none"/><path d="M319 102 L311 104 L317 110 Z" stroke="none"/></g><line x1="314" y1="116" x2="314" y2="144"/></g>
-        <g font-size="11" font-weight="700" text-anchor="middle"><text x="302" y="85" fill="#C62F2F">red LED</text><text x="302" y="155" fill="#2563C9">blue LED (Part 4)</text></g>
-        <circle cx="380" cy="130" r="4" fill="#1B2A41"/>
-        <text x="420" y="210" font-size="11" fill="#4A5A72" text-anchor="middle">PWM pins: ~</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#pwm">1. What is PWM?</a></li>
-      <li><a href="#write">2. analogWrite</a></li>
-      <li><a href="#fade">3. Fade in and out</a></li>
-      <li><a href="#tinkercad">4. ~ pins and Tinkercad</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>The circuit from Lesson 2.1</b><span>LED + 220 Ω on <b>pin 9</b>. The drawings are below.</span></div>
-      <div><b>Optional: a second LED</b><span>On pin 10, for Part 4.</span></div>
-    </div>
-    <h3>The circuit: 1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 9 through a 220 ohm resistor to the red LED; pin 10 through a 220 ohm resistor to the blue LED (optional, for Part 4); both LEDs to GND">
-        <rect width="460" height="220" fill="#fff"/>
-        <rect x="20" y="30" width="90" height="170" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="65" y="100" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="104" y="64">~9</text><text x="104" y="134">~10</text><text x="104" y="189">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none">
-          <path d="M110 60 H160 M210 60 H290 M314 60 H380"/>
-          <path d="M110 130 H160 M210 130 H290 M314 130 H380" stroke-dasharray="8 5"/>
-          <path d="M380 60 V185 H110"/>
-        </g>
-        <g fill="#fff" stroke="#1B2A41" stroke-width="3"><rect x="160" y="50" width="50" height="20"/><rect x="160" y="120" width="50" height="20"/></g>
-        <g font-size="11" fill="#4A5A72" text-anchor="middle"><text x="185" y="44">R1 220 Ω</text><text x="185" y="114">R2 220 Ω</text></g>
-        <g stroke="#1B2A41" stroke-width="3"><path d="M290 48 V72 L314 60 Z" fill="#FBE6E6"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 46 l10 -10" fill="none"/><path d="M308 32 L300 34 L306 40 Z" stroke="none"/><path d="M305 46 l10 -10" fill="none"/><path d="M319 32 L311 34 L317 40 Z" stroke="none"/></g><line x1="314" y1="46" x2="314" y2="74"/>
-          <path d="M290 118 V142 L314 130 Z" fill="#E6EFFC"/><g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M294 116 l10 -10" fill="none"/><path d="M308 102 L300 104 L306 110 Z" stroke="none"/><path d="M305 116 l10 -10" fill="none"/><path d="M319 102 L311 104 L317 110 Z" stroke="none"/></g><line x1="314" y1="116" x2="314" y2="144"/></g>
-        <g font-size="11" font-weight="700" text-anchor="middle"><text x="302" y="85" fill="#C62F2F">red LED</text><text x="302" y="155" fill="#2563C9">blue LED (Part 4)</text></g>
-        <circle cx="380" cy="130" r="4" fill="#1B2A41"/>
-        <text x="420" y="210" font-size="11" fill="#4A5A72" text-anchor="middle">PWM pins: ~</text>
-      </svg>
-      <figcaption>Schematic.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring23" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring on the breadboard: pin 9 to 3a, resistor 3c to 7c, red LED long leg 7e, short leg 8e, black wire 8a to the minus rail; pin 10 to 11a, resistor 11c to 15c, blue LED 15e and 16e, black wire 16a to the minus rail; GND to the minus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The red LED is the circuit from Lesson 2.1. The blue LED on pin 10 is only needed in Part 4.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins23" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 9 red LED, pin 10 blue LED, GND minus rail"></svg>
-      <figcaption>Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>orange</td><td>board pin 9</td><td>column 3, row a (R1 3c – 7c, red LED long leg 7e)</td></tr>
-      <tr><td>2</td><td>black</td><td>column 8, row a (red LED short leg 8e)</td><td>− rail</td></tr>
-      <tr><td>3</td><td>blue</td><td>board pin 10 (Part 4)</td><td>column 11, row a (R2 11c – 15c, blue LED long leg 15e)</td></tr>
-      <tr><td>4</td><td>black</td><td>column 16, row a (blue LED short leg 16e)</td><td>− rail</td></tr>
-      <tr><td>5</td><td>black</td><td>board GND</td><td>− rail</td></tr>
-    </tbody></table></div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>PWM</strong> – Pulse Width Modulation: switching on and off very fast to make "in-between" power</li>
-      <li><strong>Duty cycle</strong> – how much of the time the pin is on, in %</li>
-      <li><strong>analogWrite</strong> – sets a PWM level from 0 (off) to 255 (fully on)</li>
-      <li><strong>~ pin</strong> – a pin that can do PWM: 3, 5, 6, 9, 10, 11</li>
-      <li><strong>Fade</strong> – change the brightness slowly</li>
-    </ul>
-  </section>
-
-  <section class="part" id="pwm">
-    <span class="part-num">Part 1</span>
-    <h2>What is PWM?</h2>
-    <p class="lead">A pin can only give 5 V or 0 V. But it can switch <mark>on and off about 490 times every second</mark>. Your eyes see the average: if the pin is on half of the time, the LED looks half as bright.</p>
-    <div class="lab">
-      <h3>Try it: change the PWM level</h3>
-      <div class="pwm-row">
-        <label for="pwmSel"><b>analogWrite(9,</b></label>
-        <input type="range" id="pwmSel" min="0" max="255" value="64" aria-label="PWM level 0 to 255">
-        <span class="pwm-val" id="pwmVal"></span>
-      </div>
-      <div class="pwm-grid">
-        <svg class="diagram" viewBox="0 0 420 170" role="img" aria-label="Voltage on pin 9 over time: a square wave">
-          <rect width="420" height="170" fill="#fff"/>
-          <line x1="40" y1="30" x2="40" y2="140" stroke="#C9D2DE"/><line x1="40" y1="140" x2="410" y2="140" stroke="#C9D2DE"/>
-          <text x="34" y="44" font-size="12" text-anchor="end" fill="#4A5A72">5 V</text><text x="34" y="144" font-size="12" text-anchor="end" fill="#4A5A72">0 V</text>
-          <path id="pwmWave" stroke="#D9621E" stroke-width="3" fill="none"/>
-          <text x="225" y="162" font-size="12" text-anchor="middle" fill="#4A5A72">time → (each block is about 2 ms)</text>
-        </svg>
-        <svg viewBox="0 0 150 150" width="150" role="img" aria-label="LED brightness">
-          <circle id="pwmGlow" cx="75" cy="70" r="50" fill="#E2412E" opacity="0"/>
-          <path id="pwmLed" d="M55 70 a20 20 0 0 1 40 0 V100 H55 Z" fill="#7A2A20" stroke="#1B2A41" stroke-width="2"/>
-          <line x1="67" y1="100" x2="67" y2="140" stroke="#8C99AB" stroke-width="3"/><line x1="83" y1="100" x2="83" y2="132" stroke="#8C99AB" stroke-width="3"/>
-        </svg>
-      </div>
-      <p id="pwmTxt" aria-live="polite" style="margin:8px 0 0"></p>
-    </div>
-    <div id="turn-pwm"></div>
-  </section>
-
-  <section class="part" id="write">
-    <span class="part-num">Part 2</span>
-    <h2>analogWrite: 0 to 255</h2>
-    <p class="lead"><code>analogWrite(pin, value)</code> sets the brightness. <mark>0 = off, 128 = about half, 255 = fully on</mark>. You still need <code>pinMode(pin, OUTPUT)</code>.</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 2</span>
+<span class="crumb" lang="ar">Arduino · الجزء 2</span>
+<span class="crumb" lang="id">Arduino · Bagian 2</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 2.3</span>
+<span class="part-num" lang="ar">الدرس 2.3</span>
+<span class="part-num" lang="id">Pelajaran 2.3</span>
+<h1 lang="en">Dimming with PWM</h1>
+<h1 lang="ar">التعتيم بواسطة PWM</h1>
+<h1 lang="id">Meredupkan dengan PWM</h1>
+<p lang="en">So far an LED was only on or off. Now you make it <mark>half bright, a little bright, or fade slowly</mark>, like a breathing light. The trick is called PWM.</p>
+<p lang="ar">حتى الآن كان الـ LED إما يعمل أو ينطفئ. الآن ستجعله <mark>نصف ساطع، أو ساطعاً قليلاً، أو يخفت ببطء</mark> مثل ضوء يتنفس. تسمى الحيلة PWM.</p>
+<p lang="id">Sampai sekarang LED hanya nyala atau mati. Sekarang kamu membuatnya <mark>setengah terang, sedikit terang, atau meredup pelan-pelan</mark> seperti lampu yang bernapas. Triknya bernama PWM.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="220" width="460"></rect>
+<rect fill="#E0F3F4" height="170" rx="8" stroke="#00878F" stroke-width="2" width="90" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="65" y="100">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="104" y="64">~9</text><text x="104" y="134">~10</text><text x="104" y="189">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M110 60 H160 M210 60 H290 M314 60 H380"></path>
+<path d="M110 130 H160 M210 130 H290 M314 130 H380" stroke-dasharray="8 5"></path>
+<path d="M380 60 V185 H110"></path>
+</g>
+<g fill="#fff" stroke="#1B2A41" stroke-width="3"><rect height="20" width="50" x="160" y="50"></rect><rect height="20" width="50" x="160" y="120"></rect></g>
+<g fill="#4A5A72" font-size="11" text-anchor="middle"><text x="185" y="44">R1 220 Ω</text><text x="185" y="114">R2 220 Ω</text></g>
+<g stroke="#1B2A41" stroke-width="3"><path d="M290 48 V72 L314 60 Z" fill="#FBE6E6"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 46 l10 -10" fill="none"></path><path d="M308 32 L300 34 L306 40 Z" stroke="none"></path><path d="M305 46 l10 -10" fill="none"></path><path d="M319 32 L311 34 L317 40 Z" stroke="none"></path></g><line x1="314" x2="314" y1="46" y2="74"></line>
+<path d="M290 118 V142 L314 130 Z" fill="#E6EFFC"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 116 l10 -10" fill="none"></path><path d="M308 102 L300 104 L306 110 Z" stroke="none"></path><path d="M305 116 l10 -10" fill="none"></path><path d="M319 102 L311 104 L317 110 Z" stroke="none"></path></g><line x1="314" x2="314" y1="116" y2="144"></line></g>
+<g font-size="11" font-weight="700" text-anchor="middle"><text fill="#C62F2F" lang="en" x="302" y="85">red LED</text>
+<text fill="#C62F2F" lang="ar" x="302" y="85">LED أحمر</text>
+<text fill="#C62F2F" lang="id" x="302" y="85">LED merah</text><text fill="#2563C9" lang="en" x="302" y="155">blue LED (Part 4)</text>
+<text fill="#2563C9" lang="ar" x="302" y="155">LED أزرق (الجزء 4)</text>
+<text fill="#2563C9" lang="id" x="302" y="155">LED biru (Bagian 4)</text></g>
+<circle cx="380" cy="130" fill="#1B2A41" r="4"></circle>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="420" y="210">PWM pins: ~</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="420" y="210">دبابيس PWM: ~</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="420" y="210">Pin PWM: ~</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#pwm" lang="en">1. What is PWM?</a>
+<a href="#pwm" lang="ar">1. ما هو PWM؟</a>
+<a href="#pwm" lang="id">1. Apa itu PWM?</a></li>
+<li><a href="#write" lang="en">2. analogWrite</a>
+<a href="#write" lang="ar">2. analogWrite</a>
+<a href="#write" lang="id">2. analogWrite</a></li>
+<li><a href="#fade" lang="en">3. Fade in and out</a>
+<a href="#fade" lang="ar">3. ظهور واختفاء تدريجي</a>
+<a href="#fade" lang="id">3. Memudar masuk dan keluar</a></li>
+<li><a href="#tinkercad" lang="en">4. ~ pins and Tinkercad</a>
+<a href="#tinkercad" lang="ar">4. دبابيس ~ و Tinkercad</a>
+<a href="#tinkercad" lang="id">4. Pin ~ dan Tinkercad</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">The circuit from Lesson 2.1</b>
+<b lang="ar">دارة الدرس 2.1</b>
+<b lang="id">Rangkaian dari Pelajaran 2.1</b><span lang="en">LED + 220 Ω on <b>pin 9</b>. The drawings are below.</span>
+<span lang="ar">LED + 220 Ω على <b>الدبوس 9</b>. الرسومات أدناه.</span>
+<span lang="id">LED + 220 Ω di <b>pin 9</b>. Gambarnya ada di bawah.</span></div>
+<div><b lang="en">Optional: a second LED</b>
+<b lang="ar">اختياري: LED ثانٍ</b>
+<b lang="id">Opsional: LED kedua</b><span lang="en">On pin 10, for Part 4.</span>
+<span lang="ar">على الدبوس 10، للجزء 4.</span>
+<span lang="id">Di pin 10, untuk Bagian 4.</span></div>
+</div>
+<h3 lang="en">The circuit: 1. Schematic</h3>
+<h3 lang="ar">الدارة: 1. المخطط</h3>
+<h3 lang="id">Rangkaian: 1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: pin 9 through a 220 ohm resistor to the red LED; pin 10 through a 220 ohm resistor to the blue LED (optional, for Part 4); both LEDs to GND" data-label-ar="مخطط: الدبوس 9 عبر مقاومة 220 أوم إلى LED أحمر؛ والدبوس 10 عبر مقاومة 220 أوم إلى LED أزرق (اختياري للجزء 4)؛ وكلا الـ LED إلى GND" data-label-id="Skema: pin 9 lewat resistor 220 ohm ke LED merah; pin 10 lewat resistor 220 ohm ke LED biru (opsional, untuk Bagian 4); kedua LED ke GND" role="img" viewbox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="220" width="460"></rect>
+<rect fill="#E0F3F4" height="170" rx="8" stroke="#00878F" stroke-width="2" width="90" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="65" y="100">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="104" y="64">~9</text><text x="104" y="134">~10</text><text x="104" y="189">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M110 60 H160 M210 60 H290 M314 60 H380"></path>
+<path d="M110 130 H160 M210 130 H290 M314 130 H380" stroke-dasharray="8 5"></path>
+<path d="M380 60 V185 H110"></path>
+</g>
+<g fill="#fff" stroke="#1B2A41" stroke-width="3"><rect height="20" width="50" x="160" y="50"></rect><rect height="20" width="50" x="160" y="120"></rect></g>
+<g fill="#4A5A72" font-size="11" text-anchor="middle"><text x="185" y="44">R1 220 Ω</text><text x="185" y="114">R2 220 Ω</text></g>
+<g stroke="#1B2A41" stroke-width="3"><path d="M290 48 V72 L314 60 Z" fill="#FBE6E6"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 46 l10 -10" fill="none"></path><path d="M308 32 L300 34 L306 40 Z" stroke="none"></path><path d="M305 46 l10 -10" fill="none"></path><path d="M319 32 L311 34 L317 40 Z" stroke="none"></path></g><line x1="314" x2="314" y1="46" y2="74"></line>
+<path d="M290 118 V142 L314 130 Z" fill="#E6EFFC"></path><g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M294 116 l10 -10" fill="none"></path><path d="M308 102 L300 104 L306 110 Z" stroke="none"></path><path d="M305 116 l10 -10" fill="none"></path><path d="M319 102 L311 104 L317 110 Z" stroke="none"></path></g><line x1="314" x2="314" y1="116" y2="144"></line></g>
+<g font-size="11" font-weight="700" text-anchor="middle"><text fill="#C62F2F" lang="en" x="302" y="85">red LED</text>
+<text fill="#C62F2F" lang="ar" x="302" y="85">LED أحمر</text>
+<text fill="#C62F2F" lang="id" x="302" y="85">LED merah</text><text fill="#2563C9" lang="en" x="302" y="155">blue LED (Part 4)</text>
+<text fill="#2563C9" lang="ar" x="302" y="155">LED أزرق (الجزء 4)</text>
+<text fill="#2563C9" lang="id" x="302" y="155">LED biru (Bagian 4)</text></g>
+<circle cx="380" cy="130" fill="#1B2A41" r="4"></circle>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="420" y="210">PWM pins: ~</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="420" y="210">دبابيس PWM: ~</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="420" y="210">Pin PWM: ~</text>
+</svg>
+<figcaption lang="en">Schematic.</figcaption>
+<figcaption lang="ar">المخطط.</figcaption>
+<figcaption lang="id">Skema.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring on the breadboard: pin 9 to 3a, resistor 3c to 7c, red LED long leg 7e, short leg 8e, black wire 8a to the minus rail; pin 10 to 11a, resistor 11c to 15c, blue LED 15e and 16e, black wire 16a to the minus rail; GND to the minus rail" data-label-ar="التوصيل على لوحة التجارب: الدبوس 9 إلى 3a، مقاومة من 3c إلى 7c، الساق الطويلة للـ LED الأحمر في 7e والقصيرة في 8e، سلك أسود من 8a إلى سكة −؛ الدبوس 10 إلى 11a، مقاومة من 11c إلى 15c، LED أزرق في 15e و16e، سلك أسود من 16a إلى سكة −؛ و GND إلى سكة −" data-label-id="Pengkabelan di breadboard: pin 9 ke 3a, resistor 3c ke 7c, kaki panjang LED merah di 7e, kaki pendek di 8e, kabel hitam 8a ke rel minus; pin 10 ke 11a, resistor 11c ke 15c, LED biru di 15e dan 16e, kabel hitam 16a ke rel minus; GND ke rel minus" id="wiring23" role="img" viewbox="0 0 800 330" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The red LED is the circuit from Lesson 2.1. The blue LED on pin 10 is only needed in Part 4.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم. الـ LED الأحمر هو دارة الدرس 2.1. أما الـ LED الأزرق على الدبوس 10 فنحتاجه في الجزء 4 فقط.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya. LED merah adalah rangkaian Pelajaran 2.1. LED biru di pin 10 baru dibutuhkan di Bagian 4.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pin 9 red LED, pin 10 blue LED, GND minus rail" data-label-ar="خريطة الدبابيس: الدبوس 9 LED أحمر، الدبوس 10 LED أزرق، و GND سكة −" data-label-id="Peta pin: pin 9 LED merah, pin 10 LED biru, GND rel minus" id="pins23" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: أي دبوس في اللوحة نستخدمه وبماذا يتصل. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Peta pin: pin mana di papan yang dipakai dan ke mana ia terhubung. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 9</td>
+<td lang="ar">دبوس اللوحة 9</td>
+<td lang="id">pin papan 9</td><td lang="en">column 3, row a (R1 3c – 7c, red LED long leg 7e)</td>
+<td lang="ar">العمود 3، الصف a (R1 3c – 7c، الساق الطويلة للـ LED الأحمر 7e)</td>
+<td lang="id">kolom 3, baris a (R1 3c – 7c, kaki panjang LED merah 7e)</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 8, row a (red LED short leg 8e)</td>
+<td lang="ar">العمود 8، الصف a (الساق القصيرة للـ LED الأحمر 8e)</td>
+<td lang="id">kolom 8, baris a (kaki pendek LED merah 8e)</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>3</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board pin 10 (Part 4)</td>
+<td lang="ar">دبوس اللوحة 10 (الجزء 4)</td>
+<td lang="id">pin papan 10 (Bagian 4)</td><td lang="en">column 11, row a (R2 11c – 15c, blue LED long leg 15e)</td>
+<td lang="ar">العمود 11، الصف a (R2 11c – 15c، الساق الطويلة للـ LED الأزرق 15e)</td>
+<td lang="id">kolom 11, baris a (R2 11c – 15c, kaki panjang LED biru 15e)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 16, row a (blue LED short leg 16e)</td>
+<td lang="ar">العمود 16، الصف a (الساق القصيرة للـ LED الأزرق 16e)</td>
+<td lang="id">kolom 16, baris a (kaki pendek LED biru 16e)</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>5</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND في اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+</tbody></table></div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>PWM</strong> – Pulse Width Modulation: switching on and off very fast to make "in-between" power</li>
+<li lang="ar"><strong>PWM</strong> – تعديل عرض النبضة (Pulse Width Modulation): تشغيل وإطفاء بسرعة كبيرة لصنع طاقة «بينية»</li>
+<li lang="id"><strong>PWM</strong> – Pulse Width Modulation: menyala dan mati sangat cepat untuk menghasilkan daya “di antara”</li>
+<li lang="en"><strong>Duty cycle</strong> – how much of the time the pin is on, in %</li>
+<li lang="ar"><strong>Duty cycle</strong> (دورة العمل) – نسبة الوقت التي يكون فيها الدبوس مشغّلاً، بالنسبة المئوية</li>
+<li lang="id"><strong>Duty cycle</strong> – berapa lama pin menyala dari seluruh waktu, dalam %</li>
+<li lang="en"><strong>analogWrite</strong> – sets a PWM level from 0 (off) to 255 (fully on)</li>
+<li lang="ar"><strong>analogWrite</strong> – يضبط مستوى PWM من 0 (مطفأ) إلى 255 (يعمل بالكامل)</li>
+<li lang="id"><strong>analogWrite</strong> – mengatur level PWM dari 0 (mati) sampai 255 (menyala penuh)</li>
+<li lang="en"><strong>~ pin</strong> – a pin that can do PWM: 3, 5, 6, 9, 10, 11</li>
+<li lang="ar"><strong>دبوس ~</strong> – دبوس يستطيع عمل PWM: 3 و 5 و 6 و 9 و 10 و 11</li>
+<li lang="id"><strong>Pin ~</strong> – pin yang bisa PWM: 3, 5, 6, 9, 10, 11</li>
+<li lang="en"><strong>Fade</strong> – change the brightness slowly</li>
+<li lang="ar"><strong>Fade</strong> (تدرّج) – تغيير السطوع ببطء</li>
+<li lang="id"><strong>Fade</strong> (memudar) – mengubah kecerahan pelan-pelan</li>
+</ul>
+</section>
+<section class="part" id="pwm">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">What is PWM?</h2>
+<h2 lang="ar">ما هو PWM؟</h2>
+<h2 lang="id">Apa itu PWM?</h2>
+<p class="lead" lang="en">A pin can only give 5 V or 0 V. But it can switch <mark>on and off about 490 times every second</mark>. Your eyes see the average: if the pin is on half of the time, the LED looks half as bright.</p>
+<p class="lead" lang="ar">لا يستطيع الدبوس إلا أن يعطي 5 V أو 0 V. لكنه يستطيع أن <mark>يشغّل ويطفئ نحو 490 مرة في كل ثانية</mark>. وعيناك ترى المتوسط: إذا كان الدبوس يعمل نصف الوقت يبدو الـ LED نصف ساطع.</p>
+<p class="lead" lang="id">Sebuah pin hanya bisa memberi 5 V atau 0 V. Tetapi ia bisa <mark>menyala dan mati sekitar 490 kali setiap detik</mark>. Matamu melihat rata-ratanya: kalau pin menyala separuh waktu, LED tampak setengah terang.</p>
+<div class="lab">
+<h3 lang="en">Try it: change the PWM level</h3>
+<h3 lang="ar">جرّب: غيّر مستوى PWM</h3>
+<h3 lang="id">Coba: ubah level PWM</h3>
+<div class="pwm-row">
+<label for="pwmSel"><b lang="en">analogWrite(9,</b>
+<b lang="ar">analogWrite(9,</b>
+<b lang="id">analogWrite(9,</b></label>
+<input aria-label="PWM level 0 to 255" data-label-ar="مستوى PWM من 0 إلى 255" data-label-id="Level PWM 0 sampai 255" id="pwmSel" max="255" min="0" type="range" value="64"/>
+<span class="pwm-val" id="pwmVal"></span>
+</div>
+<div class="pwm-grid">
+<svg aria-label="Voltage on pin 9 over time: a square wave" class="diagram" data-label-ar="الجهد على الدبوس 9 عبر الزمن: موجة مربعة" data-label-id="Tegangan di pin 9 sepanjang waktu: gelombang persegi" role="img" viewbox="0 0 420 170">
+<rect fill="#fff" height="170" width="420"></rect>
+<line stroke="#C9D2DE" x1="40" x2="40" y1="30" y2="140"></line><line stroke="#C9D2DE" x1="40" x2="410" y1="140" y2="140"></line>
+<text fill="#4A5A72" font-size="12" text-anchor="end" x="34" y="44">5 V</text><text fill="#4A5A72" font-size="12" text-anchor="end" x="34" y="144">0 V</text>
+<path fill="none" id="pwmWave" stroke="#D9621E" stroke-width="3"></path>
+<text fill="#4A5A72" font-size="12" lang="en" text-anchor="middle" x="225" y="162">time → (each block is about 2 ms)</text>
+<text fill="#4A5A72" font-size="12" lang="ar" text-anchor="middle" x="225" y="162">الزمن ← (كل مربع نحو 2 ms)</text>
+<text fill="#4A5A72" font-size="12" lang="id" text-anchor="middle" x="225" y="162">waktu → (setiap blok sekitar 2 ms)</text>
+</svg>
+<svg aria-label="LED brightness" data-label-ar="سطوع الـ LED" data-label-id="Kecerahan LED" role="img" viewbox="0 0 150 150" width="150">
+<circle cx="75" cy="70" fill="#E2412E" id="pwmGlow" opacity="0" r="50"></circle>
+<path d="M55 70 a20 20 0 0 1 40 0 V100 H55 Z" fill="#7A2A20" id="pwmLed" stroke="#1B2A41" stroke-width="2"></path>
+<line stroke="#8C99AB" stroke-width="3" x1="67" x2="67" y1="100" y2="140"></line><line stroke="#8C99AB" stroke-width="3" x1="83" x2="83" y1="100" y2="132"></line>
+</svg>
+</div>
+<p aria-live="polite" id="pwmTxt" style="margin:8px 0 0"></p>
+</div>
+<div id="turn-pwm"></div>
+</section>
+<section class="part" id="write">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">analogWrite: 0 to 255</h2>
+<h2 lang="ar">analogWrite: من 0 إلى 255</h2>
+<h2 lang="id">analogWrite: 0 sampai 255</h2>
+<p class="lead" lang="en"><code>analogWrite(pin, value)</code> sets the brightness. <mark>0 = off, 128 = about half, 255 = fully on</mark>. You still need <code>pinMode(pin, OUTPUT)</code>.</p>
+<p class="lead" lang="ar">الأمر <code>analogWrite(pin, value)</code> يضبط السطوع. <mark>0 = مطفأ، 128 = نحو النصف، 255 = يعمل بالكامل</mark>. وما زلت تحتاج إلى <code>pinMode(pin, OUTPUT)</code>.</p>
+<p class="lead" lang="id"><code>analogWrite(pin, value)</code> mengatur kecerahan. <mark>0 = mati, 128 = sekitar setengah, 255 = menyala penuh</mark>. Kamu tetap butuh <code>pinMode(pin, OUTPUT)</code>.</p>
+<pre data-hl="">
 // Lesson 2.3 - three brightness levels
 const int ledPin = 9;          // a ~ pin!
 
@@ -173,14 +300,19 @@ void loop() {
   delay(1000);
 }
 </pre>
-    <div id="turn-write"></div>
-  </section>
-
-  <section class="part" id="fade">
-    <span class="part-num">Part 3</span>
-    <h2>Fade in and out</h2>
-    <p class="lead">Change the level a little bit, many times, with a <code>for</code> loop. The LED <mark>fades in slowly</mark>. A second loop counts down to fade out.</p>
-<pre data-hl>
+<div id="turn-write"></div>
+</section>
+<section class="part" id="fade">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Fade in and out</h2>
+<h2 lang="ar">ظهور واختفاء تدريجي</h2>
+<h2 lang="id">Memudar masuk dan keluar</h2>
+<p class="lead" lang="en">Change the level a little bit, many times, with a <code>for</code> loop. The LED <mark>fades in slowly</mark>. A second loop counts down to fade out.</p>
+<p class="lead" lang="ar">غيّر المستوى قليلاً قليلاً، مرات كثيرة، بحلقة <code>for</code>. فيظهر الـ LED <mark>تدريجياً وببطء</mark>. وحلقة ثانية تعدّ تنازلياً ليختفي.</p>
+<p class="lead" lang="id">Ubah levelnya sedikit demi sedikit, berkali-kali, dengan perulangan <code>for</code>. LED <mark>muncul pelan-pelan</mark>. Perulangan kedua menghitung mundur supaya LED memudar keluar.</p>
+<pre data-hl="">
 // Lesson 2.3 - breathing light
 const int ledPin = 9;
 
@@ -189,75 +321,150 @@ void setup() {
 }
 
 void loop() {
-  for (int level = 0; level <= 255; level = level + 5) {
+  for (int level = 0; level &lt;= 255; level = level + 5) {
     analogWrite(ledPin, level);   // a bit brighter
     delay(20);
   }
-  for (int level = 255; level >= 0; level = level - 5) {
+  for (int level = 255; level &gt;= 0; level = level - 5) {
     analogWrite(ledPin, level);   // a bit darker
     delay(20);
   }
 }
 </pre>
-    <p>52 steps × 20 ms ≈ 1 second up, and 1 second down. Press ▶ Run in a task to see it.</p>
-    <div id="turn-fade"></div>
-  </section>
-
-  <section class="part" id="tinkercad">
-    <span class="part-num">Part 4</span>
-    <h2>Only ~ pins can dim, and Tinkercad</h2>
-    <p class="lead">PWM only works on the pins with a <mark>~ next to the number: 3, 5, 6, 9, 10, 11</mark>. On other pins, <code>analogWrite</code> can only switch fully on (128 or more) or off.</p>
-    <ol class="steps">
-      <li>In Tinkercad, open your circuit from Lesson 2.1 (LED + 220 Ω on pin 9).</li>
-      <li>Paste the breathing light code and click <span class="ui">Start Simulation</span>. The LED fades in and out.</li>
-      <li>Move the orange wire to pin 8 and change <code>ledPin</code> to 8. Start again: no fading, it just blinks. Pin 8 has no ~.</li>
-      <li>Move it back to a ~ pin.</li>
-    </ol>
-    <div id="turn-tinker"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: sunrise lamp</h2>
-    <p class="lead">A wake-up lamp that gets brighter slowly, like the sun coming up. Build it in Tinkercad or on your board, then check it here.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-3"></span></p>
-    <ul class="checklist" data-key="arduino-2-3">
-      <li><label><input type="checkbox"><span><span class="q">The LED only blinks, it does not fade.</span><span class="fix">Use a ~ pin (3, 5, 6, 9, 10, 11), both for the wire and in the code.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The fade is too fast to see.</span><span class="fix">Make the delay inside the loop longer (for example 30 ms), or use smaller steps.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED jumps from bright to off.</span><span class="fix">Did you add a second loop that counts down? A number above 255 or below 0 does not work: check the loop limits.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Nothing lights.</span><span class="fix">Check the circuit with the checklist in <a href="2-1-first-led-circuit.html#help">Lesson 2.1</a>.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What does <code>analogWrite(9, 0);</code> do? And <code>analogWrite(9, 255);</code>?</summary><div class="answer">0 = off. 255 = fully on.</div></details>
-    <details><summary>2. Which value gives about half brightness?</summary><div class="answer">About 128 (half of 255).</div></details>
-    <details><summary>3. Which pins can do PWM?</summary><div class="answer">The ~ pins: 3, 5, 6, 9, 10 and 11.</div></details>
-    <details><summary>4. How does PWM make "half" power if the pin can only give 5 V or 0 V?</summary><div class="answer">It switches on and off very fast. On for half the time looks like half brightness.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>analogWrite(pin, 0…255);</code></td><td>Brightness: 0 off, 255 full</td></tr>
-        <tr><td>~ pins</td><td>3, 5, 6, 9, 10, 11</td></tr>
-        <tr><td>Fade in</td><td><code>for (level = 0; level &lt;= 255; level += 5)</code></td></tr>
-        <tr><td>Fade out</td><td><code>for (level = 255; level &gt;= 0; level -= 5)</code></td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="2-2-traffic-light.html"><small>&larr; Previous lesson</small>2.2 Many LEDs: traffic light</a>
-    <a class="next" href="2-4-push-button.html"><small>Next lesson &rarr;</small>2.4 Push button</a>
-  </nav>
-  <footer>Arduino · Part 2 · Lesson 2.3</footer>
+<p lang="en">52 steps × 20 ms ≈ 1 second up, and 1 second down. Press ▶ Run in a task to see it.</p>
+<p lang="ar">52 خطوة × 20 ms ≈ ثانية للصعود وثانية للنزول. اضغط ▶ Run في مهمة لترى ذلك.</p>
+<p lang="id">52 langkah × 20 ms ≈ 1 detik naik dan 1 detik turun. Tekan ▶ Jalankan di sebuah tugas untuk melihatnya.</p>
+<div id="turn-fade"></div>
+</section>
+<section class="part" id="tinkercad">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Only ~ pins can dim, and Tinkercad</h2>
+<h2 lang="ar">دبابيس ~ فقط تُعتّم، و Tinkercad</h2>
+<h2 lang="id">Hanya pin ~ yang bisa meredup, dan Tinkercad</h2>
+<p class="lead" lang="en">PWM only works on the pins with a <mark>~ next to the number: 3, 5, 6, 9, 10, 11</mark>. On other pins, <code>analogWrite</code> can only switch fully on (128 or more) or off.</p>
+<p class="lead" lang="ar">يعمل PWM فقط على الدبابيس التي بجانب رقمها <mark>~ : 3 و 5 و 6 و 9 و 10 و 11</mark>. وعلى الدبابيس الأخرى يستطيع <code>analogWrite</code> فقط أن يشغّل بالكامل (128 فأكثر) أو يطفئ.</p>
+<p class="lead" lang="id">PWM hanya bekerja di pin yang punya <mark>~ di sebelah angkanya: 3, 5, 6, 9, 10, 11</mark>. Di pin lain, <code>analogWrite</code> hanya bisa menyala penuh (128 atau lebih) atau mati.</p>
+<ol class="steps">
+<li lang="en">In Tinkercad, open your circuit from Lesson 2.1 (LED + 220 Ω on pin 9).</li>
+<li lang="ar">في Tinkercad افتح دارتك من الدرس 2.1 (LED + 220 Ω على الدبوس 9).</li>
+<li lang="id">Di Tinkercad, buka rangkaianmu dari Pelajaran 2.1 (LED + 220 Ω di pin 9).</li>
+<li lang="en">Paste the breathing light code and click <span class="ui">Start Simulation</span>. The LED fades in and out.</li>
+<li lang="ar">الصق كود الضوء المتنفس واضغط <span class="ui">Start Simulation</span>. يظهر الـ LED ويختفي تدريجياً.</li>
+<li lang="id">Tempel kode lampu bernapas dan klik <span class="ui">Start Simulation</span>. LED memudar masuk dan keluar.</li>
+<li lang="en">Move the orange wire to pin 8 and change <code>ledPin</code> to 8. Start again: no fading, it just blinks. Pin 8 has no ~.</li>
+<li lang="ar">انقل السلك البرتقالي إلى الدبوس 8 وغيّر <code>ledPin</code> إلى 8. شغّل من جديد: لا يوجد تدرّج، بل يومض فقط. فالدبوس 8 ليس فيه ~.</li>
+<li lang="id">Pindahkan kabel oranye ke pin 8 dan ubah <code>ledPin</code> menjadi 8. Mulai lagi: tidak memudar, hanya berkedip. Pin 8 tidak punya ~.</li>
+<li lang="en">Move it back to a ~ pin.</li>
+<li lang="ar">أعده إلى دبوس ~.</li>
+<li lang="id">Kembalikan ke pin ~.</li>
+</ol>
+<div id="turn-tinker"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: sunrise lamp</h2>
+<h2 lang="ar">مشروع الاختبار: مصباح الشروق</h2>
+<h2 lang="id">Proyek uji: lampu matahari terbit</h2>
+<p class="lead" lang="en">A wake-up lamp that gets brighter slowly, like the sun coming up. Build it in Tinkercad or on your board, then check it here.</p>
+<p class="lead" lang="ar">مصباح إيقاظ يزداد سطوعه ببطء كأن الشمس تشرق. ابنِه في Tinkercad أو على لوحتك، ثم افحصه هنا.</p>
+<p class="lead" lang="id">Lampu pembangun tidur yang makin terang pelan-pelan, seperti matahari terbit. Buat di Tinkercad atau di papanmu, lalu cek di sini.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-3"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-2-3"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-2-3"></span></p>
+<ul class="checklist" data-key="arduino-2-3">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED only blinks, it does not fade.</span>
+<span class="q" lang="ar">الـ LED يومض فقط ولا يتدرّج.</span>
+<span class="q" lang="id">LED hanya berkedip, tidak memudar.</span><span class="fix" lang="en">Use a ~ pin (3, 5, 6, 9, 10, 11), both for the wire and in the code.</span>
+<span class="fix" lang="ar">استخدم دبوس ~ (3 أو 5 أو 6 أو 9 أو 10 أو 11)، للسلك وفي الكود.</span>
+<span class="fix" lang="id">Pakai pin ~ (3, 5, 6, 9, 10, 11), baik untuk kabelnya maupun di kode.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The fade is too fast to see.</span>
+<span class="q" lang="ar">التدرّج سريع جداً فلا يُرى.</span>
+<span class="q" lang="id">Pemudarannya terlalu cepat untuk dilihat.</span><span class="fix" lang="en">Make the delay inside the loop longer (for example 30 ms), or use smaller steps.</span>
+<span class="fix" lang="ar">اجعل التأخير داخل الحلقة أطول (مثلاً 30 ms)، أو استخدم خطوات أصغر.</span>
+<span class="fix" lang="id">Buat jeda di dalam perulangan lebih lama (misalnya 30 ms), atau pakai langkah yang lebih kecil.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED jumps from bright to off.</span>
+<span class="q" lang="ar">الـ LED يقفز من الساطع إلى المطفأ.</span>
+<span class="q" lang="id">LED melompat dari terang ke mati.</span><span class="fix" lang="en">Did you add a second loop that counts down? A number above 255 or below 0 does not work: check the loop limits.</span>
+<span class="fix" lang="ar">هل أضفت حلقة ثانية تعدّ تنازلياً؟ العدد فوق 255 أو تحت 0 لا يعمل: افحص حدود الحلقة.</span>
+<span class="fix" lang="id">Apakah kamu menambahkan perulangan kedua yang menghitung mundur? Angka di atas 255 atau di bawah 0 tidak berfungsi: periksa batas perulangannya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Nothing lights.</span>
+<span class="q" lang="ar">لا شيء يضيء.</span>
+<span class="q" lang="id">Tidak ada yang menyala.</span><span class="fix" lang="en">Check the circuit with the checklist in <a href="2-1-first-led-circuit.html#help">Lesson 2.1</a>.</span>
+<span class="fix" lang="ar">افحص الدارة بقائمة الفحص في <a href="2-1-first-led-circuit.html#help">الدرس 2.1</a>.</span>
+<span class="fix" lang="id">Periksa rangkaiannya dengan daftar periksa di <a href="2-1-first-led-circuit.html#help">Pelajaran 2.1</a>.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What does <code>analogWrite(9, 0);</code> do? And <code>analogWrite(9, 255);</code>?</summary>
+<summary lang="ar">1. ماذا يفعل <code>analogWrite(9, 0);</code>؟ وماذا يفعل <code>analogWrite(9, 255);</code>؟</summary>
+<summary lang="id">1. Apa yang dilakukan <code>analogWrite(9, 0);</code>? Dan <code>analogWrite(9, 255);</code>?</summary><div class="answer" lang="en">0 = off. 255 = fully on.</div>
+<div class="answer" lang="ar">0 = مطفأ. 255 = يعمل بالكامل.</div>
+<div class="answer" lang="id">0 = mati. 255 = menyala penuh.</div></details>
+<details><summary lang="en">2. Which value gives about half brightness?</summary>
+<summary lang="ar">2. أي قيمة تعطي نصف السطوع تقريباً؟</summary>
+<summary lang="id">2. Nilai berapa yang memberi setengah kecerahan?</summary><div class="answer" lang="en">About 128 (half of 255).</div>
+<div class="answer" lang="ar">نحو 128 (نصف 255).</div>
+<div class="answer" lang="id">Sekitar 128 (setengah dari 255).</div></details>
+<details><summary lang="en">3. Which pins can do PWM?</summary>
+<summary lang="ar">3. أي دبابيس تستطيع عمل PWM؟</summary>
+<summary lang="id">3. Pin mana yang bisa PWM?</summary><div class="answer" lang="en">The ~ pins: 3, 5, 6, 9, 10 and 11.</div>
+<div class="answer" lang="ar">دبابيس ~: 3 و 5 و 6 و 9 و 10 و 11.</div>
+<div class="answer" lang="id">Pin ~: 3, 5, 6, 9, 10, dan 11.</div></details>
+<details><summary lang="en">4. How does PWM make "half" power if the pin can only give 5 V or 0 V?</summary>
+<summary lang="ar">4. كيف يصنع PWM طاقة «نصفية» إذا كان الدبوس لا يعطي إلا 5 V أو 0 V؟</summary>
+<summary lang="id">4. Bagaimana PWM membuat daya “setengah” kalau pin hanya bisa memberi 5 V atau 0 V?</summary><div class="answer" lang="en">It switches on and off very fast. On for half the time looks like half brightness.</div>
+<div class="answer" lang="ar">يشغّل ويطفئ بسرعة كبيرة. والعمل نصف الوقت يبدو كنصف السطوع.</div>
+<div class="answer" lang="id">Ia menyala dan mati sangat cepat. Menyala separuh waktu tampak seperti setengah terang.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>analogWrite(pin, 0…255);</code></td><td lang="en">Brightness: 0 off, 255 full</td>
+<td lang="ar">السطوع: 0 مطفأ، 255 كامل</td>
+<td lang="id">Kecerahan: 0 mati, 255 penuh</td></tr>
+<tr><td lang="en">~ pins</td>
+<td lang="ar">دبابيس ~</td>
+<td lang="id">Pin ~</td><td>3, 5, 6, 9, 10, 11</td></tr>
+<tr><td lang="en">Fade in</td>
+<td lang="ar">ظهور تدريجي</td>
+<td lang="id">Memudar masuk</td><td><code>for (level = 0; level &lt;= 255; level += 5)</code></td></tr>
+<tr><td lang="en">Fade out</td>
+<td lang="ar">اختفاء تدريجي</td>
+<td lang="id">Memudar keluar</td><td><code>for (level = 255; level &gt;= 0; level -= 5)</code></td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="2-2-traffic-light.html" lang="en"><small>← Previous lesson</small>2.2 Many LEDs: traffic light</a>
+<a href="2-2-traffic-light.html" lang="ar"><small>→ الدرس السابق</small>2.2 عدة LED: إشارة مرور</a>
+<a href="2-2-traffic-light.html" lang="id"><small>← Pelajaran sebelumnya</small>2.2 Banyak LED: lampu lalu lintas</a>
+<a class="next" href="2-4-push-button.html" lang="en"><small>Next lesson →</small>2.4 Push button</a>
+<a class="next" href="2-4-push-button.html" lang="ar"><small>الدرس التالي ←</small>2.4 زر الضغط</a>
+<a class="next" href="2-4-push-button.html" lang="id"><small>Pelajaran berikutnya →</small>2.4 Tombol tekan</a>
+</nav>
+<footer lang="en">Arduino · Part 2 · Lesson 2.3</footer>
+<footer lang="ar">Arduino · الجزء 2 · الدرس 2.3</footer>
+<footer lang="id">Arduino · Bagian 2 · Pelajaran 2.3</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -270,7 +477,7 @@ Circuit.wiring(document.getElementById("wiring23"), {
            { from: "D10", to: "11a", color: "#2563C9", lane: 1, n: 3 }, { from: "16a", to: "T-16", color: "#1B2A41", n: 4 },
            { from: "GND", to: "T-28", color: "#1B2A41", lane: 2, n: 5 } ]
 });
-Circuit.pinmap(document.getElementById("pins23"), { y: 96, pins: [ { pin: "GND", text: "− rail (both LEDs)", color: "#1B2A41" }, { pin: "D10", text: "R2 → blue LED (Part 4)", color: "#2563C9" }, { pin: "D9", text: "R1 → red LED", color: "#D9621E" } ] });
+Circuit.pinmap(document.getElementById("pins23"), { y: 96, pins: [ { pin: "GND", text: I18N.t({"en":"− rail (both LEDs)","ar":"سكة − (للـ LED كليهما)","id":"rel − (kedua LED)"}), color: "#1B2A41" }, { pin: "D10", text: I18N.t({"en":"R2 → blue LED (Part 4)","ar":"R2 ← LED أزرق (الجزء 4)","id":"R2 → LED biru (Bagian 4)"}), color: "#2563C9" }, { pin: "D9", text: I18N.t({"en":"R1 → red LED","ar":"R1 ← LED أحمر","id":"R1 → LED merah"}), color: "#D9621E" } ] });
 </script>
 <script>
 (function () {
@@ -288,7 +495,7 @@ Circuit.pinmap(document.getElementById("pins23"), { y: 96, pins: [ { pin: "GND",
     document.getElementById("pwmVal").textContent = v + ")  → " + Math.round(duty * 100) + "% on";
     document.getElementById("pwmGlow").setAttribute("opacity", (duty * 0.6).toFixed(2));
     document.getElementById("pwmLed").setAttribute("fill", v === 0 ? "#7A2A20" : "rgb(" + Math.round(122 + duty * 104) + "," + Math.round(42 + duty * 23) + "," + Math.round(32 + duty * 14) + ")");
-    document.getElementById("pwmTxt").textContent = v === 0 ? "Always off: the LED is dark." : v === 255 ? "Always on: full brightness." : "On " + Math.round(duty * 100) + "% of the time, off " + (100 - Math.round(duty * 100)) + "%. Your eyes see a " + (duty < 0.35 ? "dim" : duty < 0.7 ? "medium" : "bright") + " light.";
+    document.getElementById("pwmTxt").textContent = v === 0 ? I18N.t({"en":"Always off: the LED is dark.","ar":"مطفأ دائماً: الـ LED مظلم.","id":"Selalu mati: LED gelap."}) : v === 255 ? I18N.t({"en":"Always on: full brightness.","ar":"يعمل دائماً: بسطوع كامل.","id":"Selalu nyala: kecerahan penuh."}) : I18N.f({"en": "On {a}% of the time, off {b}%. Your eyes see a {w} light.", "ar": "يعمل {a}% من الوقت ويطفأ {b}%. وعيناك ترى ضوءاً {w}.", "id": "Menyala {a}% dari waktu, mati {b}%. Matamu melihat cahaya yang {w}."}, { a: Math.round(duty * 100), b: 100 - Math.round(duty * 100), w: duty < 0.35 ? I18N.t({en:"dim",ar:"خافتاً",id:"redup"}) : duty < 0.7 ? I18N.t({en:"medium",ar:"متوسطاً",id:"sedang"}) : I18N.t({en:"bright",ar:"ساطعاً",id:"terang"}) });
   }
   sel.addEventListener("input", draw); draw();
 })();
@@ -299,88 +506,88 @@ Circuit.pinmap(document.getElementById("pins23"), { y: 96, pins: [ { pin: "GND",
 (function () {
   "use strict";
   var h = TaskKit.h;
-  var LED9 = [{ type: "led", pin: 9, color: "#E2412E", label: "red LED" }];
+  var LED9 = [{ type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"red LED","ar":"LED أحمر","id":"LED merah"}) }];
   function near(a, b, tol) { return Math.abs(a - b) <= (tol || 3); }
   function levels(r, pin) { return r.pinEvents(pin).map(function (e) { return { t: e.t, l: e.level }; }); }
-  function usesPwm(r) { return (r.calls.analogWrite || 0) >= 1 || "Use analogWrite to set the brightness."; }
+  function usesPwm(r) { return (r.calls.analogWrite || 0) >= 1 || I18N.t({"en":"Use analogWrite to set the brightness.","ar":"استخدم analogWrite لضبط السطوع.","id":"Pakai analogWrite untuk mengatur kecerahan."}); }
 
   TaskKit.mount(document.getElementById("turn-pwm"), {
     id: "arduino-2-3-turn-quarter", kind: "turn",
-    title: "A quarter bright",
-    html: "<p>Make the LED on pin 9 shine at about <b>a quarter</b> of full brightness (25 % on) and stay like that. Use the slider above to find the number.</p>",
+    title: I18N.t({"en":"A quarter bright","ar":"ربع السطوع","id":"Seperempat terang"}),
+    html: I18N.t({"en":"<p>Make the LED on pin 9 shine at about <b>a quarter</b> of full brightness (25 % on) and stay like that. Use the slider above to find the number.</p>","ar":"<p>اجعل الـ LED على الدبوس 9 يتوهج بنحو <b>ربع</b> السطوع الكامل (25 % عمل) ويبقى هكذا. استخدم المنزلق أعلاه لتجد العدد.</p>","id":"<p>Buat LED di pin 9 menyala sekitar <b>seperempat</b> kecerahan penuh (25 % menyala) dan tetap begitu. Pakai slider di atas untuk menemukan angkanya.</p>"}),
     parts: LED9,
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the LED glows softly, about 25 % bright.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the LED glows softly, about 25 % bright.","ar":"النتيجة: يتوهج الـ LED بلطف، بنحو 25 % من السطوع.","id":"Hasil: LED menyala lembut, sekitar 25 % terang."}),
     starter: "void setup() {\n  pinMode(9, OUTPUT);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["255 is 100 %. A quarter of 255 is about 64.", "analogWrite(9, 64);"],
+    hints: [I18N.t({"en":"255 is 100 %. A quarter of 255 is about 64.","ar":"255 تعني 100 %. وربع 255 يساوي نحو 64.","id":"255 berarti 100 %. Seperempat dari 255 sekitar 64."}), I18N.t({"en":"analogWrite(9, 64);","ar":"analogWrite(9, 64);","id":"analogWrite(9, 64);"})],
     checks: [
-      { label: "Pin 9 is set to about 25 % (60 to 68)", test: function (r) { var l = r.levelAt(9, r.time); return l >= 60 && l <= 68 || "The level is " + l + ". A quarter of 255 is about 64."; } },
-      { label: "Uses <code>analogWrite</code>", test: usesPwm }
+      { label: I18N.t({"en":"Pin 9 is set to about 25 % (60 to 68)","ar":"الدبوس 9 مضبوط على نحو 25 % (من 60 إلى 68)","id":"Pin 9 diatur sekitar 25 % (60 sampai 68)"}), test: function (r) { var l = r.levelAt(9, r.time); return l >= 60 && l <= 68 || I18N.f({"en": "The level is {l}. A quarter of 255 is about 64.", "ar": "المستوى هو {l}. وربع 255 يساوي نحو 64.", "id": "Levelnya {l}. Seperempat dari 255 sekitar 64."}, { l: l }); } },
+      { label: I18N.t({"en":"Uses <code>analogWrite</code>","ar":"يستخدم <code>analogWrite</code>","id":"Memakai <code>analogWrite</code>"}), test: usesPwm }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-write"), {
     id: "arduino-2-3-turn-steps", kind: "turn",
-    title: "Four steps up",
-    html: "<p>Make the LED go through four brightness steps, 1 second each: <b>0, 85, 170, 255</b>, then start again. Print each level when you set it.</p>",
+    title: I18N.t({"en":"Four steps up","ar":"أربع درجات صعوداً","id":"Empat langkah naik"}),
+    html: I18N.t({"en":"<p>Make the LED go through four brightness steps, 1 second each: <b>0, 85, 170, 255</b>, then start again. Print each level when you set it.</p>","ar":"<p>اجعل الـ LED يمر بأربع درجات سطوع، كل واحدة ثانية: <b>0 و 85 و 170 و 255</b>، ثم يبدأ من جديد. اطبع كل مستوى عندما تضبطه.</p>","id":"<p>Buat LED melewati empat tingkat kecerahan, masing-masing 1 detik: <b>0, 85, 170, 255</b>, lalu mulai lagi. Cetak setiap level saat kamu mengaturnya.</p>"}),
     parts: LED9,
-    example: "0\n85\n170\n255\n0\n85\n...", exampleTitle: "Your output should look like this:",
+    example: "0\n85\n170\n255\n0\n85\n...", exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"}),
     starter: "const int ledPin = 9;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 2 },
-    hints: ["analogWrite(ledPin, 85); Serial.println(85); delay(1000);", "Or with a loop: for (int level = 0; level <= 255; level = level + 85) { ... }"],
+    hints: [I18N.t({"en":"analogWrite(ledPin, 85); Serial.println(85); delay(1000);","ar":"analogWrite(ledPin, 85); Serial.println(85); delay(1000);","id":"analogWrite(ledPin, 85); Serial.println(85); delay(1000);"}), I18N.t({"en":"Or with a loop: for (int level = 0; level <= 255; level = level + 85) { ... }","ar":"أو بحلقة: for (int level = 0; level <= 255; level = level + 85) { ... }","id":"Atau dengan perulangan: for (int level = 0; level <= 255; level = level + 85) { ... }"})],
     checks: [
-      { label: "Levels 0, 85, 170, 255, each for 1 second", test: function (r) { var l = levels(r, 9); var want = [0, 85, 170, 255]; for (var i = 0; i < 4; i++) { if (!l[i] || l[i].l !== want[i]) return "The levels are: " + l.slice(0, 5).map(function (x) { return x.l; }).join(", ") + "."; if (i && !near(l[i].t - l[i - 1].t, 1000)) return "Each step should last 1000 ms."; } return true; } },
-      { label: "Prints each level", test: function (r) { return r.lines.slice(0, 4).map(function (x) { return x.trim(); }).join(",") === "0,85,170,255" || "Your first lines: " + r.lines.slice(0, 4).join(", "); } },
-      { label: "Uses <code>analogWrite</code>", test: usesPwm }
+      { label: I18N.t({"en":"Levels 0, 85, 170, 255, each for 1 second","ar":"المستويات 0 و 85 و 170 و 255، كل منها ثانية","id":"Level 0, 85, 170, 255, masing-masing 1 detik"}), test: function (r) { var l = levels(r, 9); var want = [0, 85, 170, 255]; for (var i = 0; i < 4; i++) { if (!l[i] || l[i].l !== want[i]) return I18N.f({"en": "The levels are: {list}.", "ar": "المستويات هي: {list}.", "id": "Levelnya: {list}."}, { list: l.slice(0, 5).map(function (x) { return x.l; }).join(", ") }); if (i && !near(l[i].t - l[i - 1].t, 1000)) return I18N.t({"en":I18N.f({"en": "Each step should last 1000 ms.", "ar": "يجب أن تستمر كل خطوة 1000 ms.", "id": "Setiap langkah harus berlangsung 1000 ms."}, {}),"ar":"يجب أن تستمر كل خطوة 1000 ms.","id":"Setiap langkah harus berlangsung 1000 ms."}); } return true; } },
+      { label: I18N.t({"en":"Prints each level","ar":"يطبع كل مستوى","id":"Mencetak setiap level"}), test: function (r) { return r.lines.slice(0, 4).map(function (x) { return x.trim(); }).join(",") === "0,85,170,255" || I18N.t({"en": "Your first lines: ", "ar": "أول أسطرك: ", "id": "Baris pertamamu: "}) + r.lines.slice(0, 4).join(", "); } },
+      { label: I18N.t({"en":"Uses <code>analogWrite</code>","ar":"يستخدم <code>analogWrite</code>","id":"Memakai <code>analogWrite</code>"}), test: usesPwm }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-fade"), {
     id: "arduino-2-3-turn-slow", kind: "turn",
-    title: "A slow breath",
-    html: "<p>Make the breathing light slower: fading in should take about <b>2 seconds</b>, and fading out also about 2 seconds. Keep the steps of 5.</p>",
+    title: I18N.t({"en":"A slow breath","ar":"تنفّس بطيء","id":"Napas yang lambat"}),
+    html: I18N.t({"en":"<p>Make the breathing light slower: fading in should take about <b>2 seconds</b>, and fading out also about 2 seconds. Keep the steps of 5.</p>","ar":"<p>اجعل الضوء المتنفس أبطأ: يجب أن يستغرق الظهور نحو <b>ثانيتين</b>، والاختفاء نحو ثانيتين أيضاً. أبقِ الخطوات 5.</p>","id":"<p>Buat lampu bernapas lebih lambat: memudar masuk harus memakan waktu sekitar <b>2 detik</b>, dan memudar keluar juga sekitar 2 detik. Biarkan langkahnya 5.</p>"}),
     parts: LED9,
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the LED fades in for 2 s, then out for 2 s, and again.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the LED fades in for 2 s, then out for 2 s, and again.","ar":"النتيجة: يظهر الـ LED في ثانيتين ثم يختفي في ثانيتين، ويعيد.","id":"Hasil: LED memudar masuk 2 detik, lalu keluar 2 detik, dan mengulang."}),
     starter: "const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  for (int level = 0; level <= 255; level = level + 5) {\n    analogWrite(ledPin, level);\n    delay(20);\n  }\n  for (int level = 255; level >= 0; level = level - 5) {\n    analogWrite(ledPin, level);\n    delay(20);\n  }\n}\n",
     run: { loops: 2 },
-    hints: ["52 steps × 20 ms is about 1 second. What delay gives 2 seconds?", "Change both delay(20) to delay(40)."],
+    hints: [I18N.t({"en":"52 steps × 20 ms is about 1 second. What delay gives 2 seconds?","ar":"52 خطوة × 20 ms تساوي نحو ثانية. أي تأخير يعطي ثانيتين؟","id":"52 langkah × 20 ms sekitar 1 detik. Jeda berapa yang menghasilkan 2 detik?"}), I18N.t({"en":"Change both delay(20) to delay(40).","ar":"غيّر كلا delay(20) إلى delay(40).","id":"Ubah kedua delay(20) menjadi delay(40)."})],
     checks: [
-      { label: "Fading in takes about 2 seconds", test: function (r) { var l = levels(r, 9); var top = l.filter(function (x) { return x.l === 255; })[0]; return top && near(top.t, 2000, 150) || "The LED reaches full brightness after " + (top ? top.t : "?") + " ms."; } },
-      { label: "Fading out takes about 2 seconds too", test: function (r) { var l = levels(r, 9); var top = l.filter(function (x) { return x.l === 255; })[0]; var zero = top && l.filter(function (x) { return x.l === 0 && x.t > top.t; })[0]; return zero && near(zero.t - top.t, 2000, 150) || "Fading out takes " + (zero && top ? zero.t - top.t : "?") + " ms."; } },
-      { label: "Goes smoothly in steps of 5", test: function (r) { var l = levels(r, 9).slice(0, 20); for (var i = 1; i < l.length; i++) if (Math.abs(l[i].l - l[i - 1].l) > 6) return "The level jumps from " + l[i - 1].l + " to " + l[i].l + "."; return true; } }
+      { label: I18N.t({"en":"Fading in takes about 2 seconds","ar":"الظهور يستغرق نحو ثانيتين","id":"Memudar masuk memakan waktu sekitar 2 detik"}), test: function (r) { var l = levels(r, 9); var top = l.filter(function (x) { return x.l === 255; })[0]; return top && near(top.t, 2000, 150) || I18N.f({"en": "The LED reaches full brightness after {t} ms.", "ar": "يصل الـ LED إلى السطوع الكامل بعد {t} ms.", "id": "LED mencapai kecerahan penuh setelah {t} ms."}, { t: top ? top.t : "?" }); } },
+      { label: I18N.t({"en":"Fading out takes about 2 seconds too","ar":"الاختفاء يستغرق نحو ثانيتين أيضاً","id":"Memudar keluar juga sekitar 2 detik"}), test: function (r) { var l = levels(r, 9); var top = l.filter(function (x) { return x.l === 255; })[0]; var zero = top && l.filter(function (x) { return x.l === 0 && x.t > top.t; })[0]; return zero && near(zero.t - top.t, 2000, 150) || I18N.f({"en": "Fading out takes {t} ms.", "ar": "الاختفاء التدريجي يستغرق {t} ms.", "id": "Memudar keluar memakan waktu {t} ms."}, { t: zero && top ? zero.t - top.t : "?" }); } },
+      { label: I18N.t({"en":"Goes smoothly in steps of 5","ar":"يسير بسلاسة بخطوات 5","id":"Berjalan mulus dengan langkah 5"}), test: function (r) { var l = levels(r, 9).slice(0, 20); for (var i = 1; i < l.length; i++) if (Math.abs(l[i].l - l[i - 1].l) > 6) return I18N.f({"en": "The level jumps from {a} to {b}.", "ar": "يقفز المستوى من {a} إلى {b}.", "id": "Level melompat dari {a} ke {b}."}, { a: l[i - 1].l, b: l[i].l }); return true; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-tinker"), {
     id: "arduino-2-3-turn-two", kind: "turn",
-    title: "Two LEDs, opposite fades",
-    html: "<p>A second LED is on <b>pin 10</b>. When the LED on pin 9 gets brighter, the LED on pin 10 gets darker, and the other way round. Tip: use one loop and <code>255 - level</code> for the second LED.</p>",
+    title: I18N.t({"en":"Two LEDs, opposite fades","ar":"مصباحان بتدرّج متعاكس","id":"Dua LED, pemudaran berlawanan"}),
+    html: I18N.t({"en":"<p>A second LED is on <b>pin 10</b>. When the LED on pin 9 gets brighter, the LED on pin 10 gets darker, and the other way round. Tip: use one loop and <code>255 - level</code> for the second LED.</p>","ar":"<p>يوجد LED ثانٍ على <b>الدبوس 10</b>. عندما يزداد سطوع الـ LED على الدبوس 9 يقل سطوع الـ LED على الدبوس 10، والعكس. نصيحة: استخدم حلقة واحدة و <code>255 - level</code> للـ LED الثاني.</p>","id":"<p>LED kedua ada di <b>pin 10</b>. Saat LED di pin 9 makin terang, LED di pin 10 makin redup, dan sebaliknya. Tips: pakai satu perulangan dan <code>255 - level</code> untuk LED kedua.</p>"}),
     parts: [{ type: "led", pin: 9, color: "#E2412E", label: "red" }, { type: "led", pin: 10, color: "#2563C9", label: "blue" }],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: red fades in while blue fades out, then the other way.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: red fades in while blue fades out, then the other way.","ar":"النتيجة: يظهر الأحمر بينما يختفي الأزرق، ثم العكس.","id":"Hasil: merah memudar masuk sementara biru memudar keluar, lalu sebaliknya."}),
     starter: "void setup() {\n  pinMode(9, OUTPUT);\n  pinMode(10, OUTPUT);\n}\n\nvoid loop() {\n  for (int level = 0; level <= 255; level = level + 5) {\n    analogWrite(9, level);\n\n    delay(20);\n  }\n  for (int level = 255; level >= 0; level = level - 5) {\n    analogWrite(9, level);\n\n    delay(20);\n  }\n}\n",
     run: { loops: 2 },
-    hints: ["Add analogWrite(10, 255 - level); in both loops."],
+    hints: [I18N.t({"en":"Add analogWrite(10, 255 - level); in both loops.","ar":"أضف analogWrite(10, 255 - level); في الحلقتين.","id":"Tambahkan analogWrite(10, 255 - level); di kedua perulangan."})],
     checks: [
-      { label: "Pin 10 always does the opposite of pin 9", test: function (r) { var ev = r.pinEvents(9); if (ev.length < 20) return "Pin 9 does not fade."; for (var i = 0; i < ev.length; i += 7) { var t = ev[i].t; if (Math.abs(r.levelAt(9, t) + r.levelAt(10, t) - 255) > 6) return "At " + t + " ms: pin 9 = " + r.levelAt(9, t) + ", pin 10 = " + r.levelAt(10, t) + ". Together they should make 255."; } return true; } },
-      { label: "Both pins use PWM (they are ~ pins)", test: function (r) { return (r.calls.analogWrite || 0) >= 3 || "Use analogWrite for pin 10 too."; } }
+      { label: I18N.t({"en":"Pin 10 always does the opposite of pin 9","ar":"الدبوس 10 يفعل دائماً عكس الدبوس 9","id":"Pin 10 selalu melakukan kebalikan dari pin 9"}), test: function (r) { var ev = r.pinEvents(9); if (ev.length < 20) return I18N.t({"en":"Pin 9 does not fade.","ar":"الدبوس 9 لا يتدرّج.","id":"Pin 9 tidak memudar."}); for (var i = 0; i < ev.length; i += 7) { var t = ev[i].t; if (Math.abs(r.levelAt(9, t) + r.levelAt(10, t) - 255) > 6) return I18N.f({"en": "At {t} ms: pin 9 = {a}, pin 10 = {b}. Together they should make 255.", "ar": "عند {t} ms: الدبوس 9 = {a}، الدبوس 10 = {b}. يجب أن يكون مجموعهما 255.", "id": "Pada {t} ms: pin 9 = {a}, pin 10 = {b}. Jumlahnya harus 255."}, { t: t, a: r.levelAt(9, t), b: r.levelAt(10, t) }); } return true; } },
+      { label: I18N.t({"en":"Both pins use PWM (they are ~ pins)","ar":"كلا الدبوسين يستخدمان PWM (فهما دبوسا ~)","id":"Kedua pin memakai PWM (keduanya pin ~)"}), test: function (r) { return (r.calls.analogWrite || 0) >= 3 || I18N.t({"en":"Use analogWrite for pin 10 too.","ar":"استخدم analogWrite للدبوس 10 أيضاً.","id":"Pakai analogWrite untuk pin 10 juga."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-2-3-test", kind: "project",
-    title: "Sunrise lamp",
-    html: "<p>When the board starts, the lamp on pin 9 slowly gets brighter, from 0 to 255 in steps of 5, with <b>100 ms</b> per step (that takes about 5 seconds). When it is fully bright, print <code>Good morning!</code> once and stay fully on. Use a <code>for</code> loop and a name for the pin.</p>",
+    title: I18N.t({"en":"Sunrise lamp","ar":"مصباح الشروق","id":"Lampu matahari terbit"}),
+    html: I18N.t({"en":"<p>When the board starts, the lamp on pin 9 slowly gets brighter, from 0 to 255 in steps of 5, with <b>100 ms</b> per step (that takes about 5 seconds). When it is fully bright, print <code>Good morning!</code> once and stay fully on. Use a <code>for</code> loop and a name for the pin.</p>","ar":"<p>عندما تبدأ اللوحة يزداد سطوع المصباح على الدبوس 9 ببطء، من 0 إلى 255 بخطوات 5، بمعدل <b>100 ms</b> للخطوة (نحو 5 ثوانٍ). وعندما يصل إلى السطوع الكامل اطبع <code>Good morning!</code> مرة واحدة وأبقِه يعمل بالكامل. استخدم حلقة <code>for</code> واسماً للدبوس.</p>","id":"<p>Saat papan mulai, lampu di pin 9 pelan-pelan makin terang, dari 0 sampai 255 dengan langkah 5, <b>100 ms</b> per langkah (sekitar 5 detik). Saat sudah terang penuh, cetak <code>Good morning!</code> sekali dan biarkan menyala penuh. Pakai perulangan <code>for</code> dan nama untuk pinnya.</p>"}),
     parts: [{ type: "led", pin: 9, color: "#F2A830", label: "lamp" }],
-    example: "Good morning!", exampleTitle: "The Serial Monitor shows this once, when the lamp is fully on:", exampleNote: "The lamp gets brighter for about 5 seconds before the message.",
+    example: "Good morning!", exampleTitle: I18N.t({"en":"The Serial Monitor shows this once, when the lamp is fully on:","ar":"يعرض Serial Monitor هذا مرة واحدة، عندما يعمل المصباح بالكامل:","id":"Serial Monitor menampilkan ini sekali, saat lampu sudah menyala penuh:"}), exampleNote: I18N.t({"en":"The lamp gets brighter for about 5 seconds before the message.","ar":"يزداد سطوع المصباح نحو 5 ثوانٍ قبل ظهور الرسالة.","id":"Lampu makin terang selama sekitar 5 detik sebelum pesan muncul."}),
     starter: "// Sunrise lamp\n\nvoid setup() {\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 3 },
-    hints: ["Everything happens once, so put it in setup().", "for (int level = 0; level <= 255; level = level + 5) { analogWrite(lampPin, level); delay(100); }", "After the loop: Serial.println(\"Good morning!\");"],
+    hints: [I18N.t({"en":"Everything happens once, so put it in setup().","ar":"كل شيء يحدث مرة واحدة، فضعه في setup().","id":"Semuanya terjadi sekali, jadi taruh di setup()."}), I18N.t({"en":"for (int level = 0; level <= 255; level = level + 5) { analogWrite(lampPin, level); delay(100); }","ar":"for (int level = 0; level <= 255; level = level + 5) { analogWrite(lampPin, level); delay(100); }","id":"for (int level = 0; level <= 255; level = level + 5) { analogWrite(lampPin, level); delay(100); }"}), I18N.t({"en":"After the loop: Serial.println(\"Good morning!\");","ar":"بعد الحلقة: Serial.println(\"Good morning!\");","id":"Setelah perulangan: Serial.println(\"Good morning!\");"})],
     checks: [
-      { label: "Starts dark and gets brighter step by step (+5)", test: function (r) { var l = levels(r, 9); if (l.length < 40) return "The lamp does not get brighter in small steps."; for (var i = 1; i < l.length; i++) if (l[i].l - l[i - 1].l !== 5) return "Step " + i + " goes from " + l[i - 1].l + " to " + l[i].l + "."; return l[0].l === 0 || "Start at 0."; } },
-      { label: "Ends fully bright (255) and stays on", test: function (r) { return r.levelAt(9, r.time) === 255; } },
-      { label: "Takes about 5 seconds (100 ms per step)", test: function (r) { var l = levels(r, 9); var top = l.filter(function (x) { return x.l === 255; })[0]; return top && near(top.t, 5100, 200) || "Full brightness after " + (top ? top.t : "?") + " ms."; } },
-      { label: "Prints <code>Good morning!</code> once, at the end", test: function (r) { var l = levels(r, 9); return h.outIs("Good morning!")(r) || "Print only Good morning!, once, after the loop."; } },
-      { label: "Uses a <code>for</code> loop and a pin name", test: function (r) { return /\bfor\s*\(/.test(r.nostr) && /const\s+int\s+\w+\s*=\s*9/.test(r.nostr) || "Use const int lampPin = 9; and a for loop."; } }
+      { label: I18N.t({"en":"Starts dark and gets brighter step by step (+5)","ar":"يبدأ مظلماً ويزداد سطوعه خطوة خطوة (+5)","id":"Mulai gelap dan makin terang langkah demi langkah (+5)"}), test: function (r) { var l = levels(r, 9); if (l.length < 40) return I18N.t({"en":"The lamp does not get brighter in small steps.","ar":"لا يزداد سطوع المصباح بخطوات صغيرة.","id":"Lampu tidak makin terang dengan langkah kecil."}); for (var i = 1; i < l.length; i++) if (l[i].l - l[i - 1].l !== 5) return I18N.f({"en": "Step {i} goes from {a} to {b}.", "ar": "الخطوة {i} تنتقل من {a} إلى {b}.", "id": "Langkah {i} berubah dari {a} ke {b}."}, { i: i, a: l[i - 1].l, b: l[i].l }); return l[0].l === 0 || I18N.t({"en":"Start at 0.","ar":"ابدأ من 0.","id":"Mulai dari 0."}); } },
+      { label: I18N.t({"en":"Ends fully bright (255) and stays on","ar":"ينتهي بسطوع كامل (255) ويبقى يعمل","id":"Berakhir terang penuh (255) dan tetap menyala"}), test: function (r) { return r.levelAt(9, r.time) === 255; } },
+      { label: I18N.t({"en":"Takes about 5 seconds (100 ms per step)","ar":"يستغرق نحو 5 ثوانٍ (100 ms لكل خطوة)","id":"Memakan waktu sekitar 5 detik (100 ms per langkah)"}), test: function (r) { var l = levels(r, 9); var top = l.filter(function (x) { return x.l === 255; })[0]; return top && near(top.t, 5100, 200) || I18N.f({"en": "Full brightness after {t} ms.", "ar": "السطوع الكامل بعد {t} ms.", "id": "Kecerahan penuh setelah {t} ms."}, { t: top ? top.t : "?" }); } },
+      { label: I18N.t({"en":"Prints <code>Good morning!</code> once, at the end","ar":"يطبع <code>Good morning!</code> مرة واحدة في النهاية","id":"Mencetak <code>Good morning!</code> sekali di akhir"}), test: function (r) { var l = levels(r, 9); return h.outIs("Good morning!")(r) || I18N.t({"en":"Print only Good morning!, once, after the loop.","ar":"اطبع Good morning! فقط، مرة واحدة، بعد الحلقة.","id":"Cetak hanya Good morning!, sekali, setelah perulangan."}); } },
+      { label: I18N.t({"en":"Uses a <code>for</code> loop and a pin name","ar":"يستخدم حلقة <code>for</code> واسماً للدبوس","id":"Memakai perulangan <code>for</code> dan nama pin"}), test: function (r) { return /\bfor\s*\(/.test(r.nostr) && /const\s+int\s+\w+\s*=\s*9/.test(r.nostr) || I18N.t({"en":"Use const int lampPin = 9; and a for loop.","ar":"استخدم const int lampPin = 9; وحلقة for.","id":"Pakai const int lampPin = 9; dan perulangan for."}); } }
     ]
   });
 })();
