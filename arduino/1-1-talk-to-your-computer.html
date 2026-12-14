@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="تحدّث مع حاسوبك" data-title-id="Bicara dengan Komputermu" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Talk to Your Computer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .bugs { margin: 0; background: #17212F; color: #E6EDF3; border-radius: 12px; padding: 10px 0; font-family: Consolas, "Courier New", monospace; font-size: 0.98rem; line-height: 1.7; overflow-x: auto; }
   .bugs button { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 4px solid transparent; padding: 0 14px 0 0; cursor: pointer; white-space: pre; }
@@ -24,143 +25,229 @@
   .baud .bar select { font: inherit; font-size: 0.9rem; border: 1.5px solid var(--ink); border-radius: 8px; padding: 2px 6px; background: #fff; }
   .baud pre { margin: 0; min-height: 90px; padding: 8px 10px; font-family: Consolas, "Courier New", monospace; font-size: 1rem; white-space: pre-wrap; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 1</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 1.1</span>
-      <h1>Talk to your computer</h1>
-      <p>Your board can send text to your computer. You read it in the <mark>Serial Monitor</mark>. In this lesson you make the board print your own name card, and you learn to fix the most common mistakes.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="16" y="50" width="110" height="80" rx="8" fill="#00878F"/>
-        <rect x="8" y="64" width="22" height="20" fill="#B8C2CF"/>
-        <rect x="50" y="56" width="66" height="8" fill="#1B2A41"/>
-        <rect x="56" y="96" width="50" height="14" fill="#1B2A41"/>
-        <path d="M130 90 C 160 90, 160 110, 186 110" stroke="#1B2A41" stroke-width="4" fill="none"/>
-        <g fill="#D9621E"><circle cx="146" cy="92" r="4"/><circle cx="160" cy="100" r="4"/><circle cx="174" cy="108" r="4"/></g>
-        <rect x="186" y="30" width="140" height="150" rx="8" fill="#17212F"/>
-        <text x="196" y="50" font-size="10" fill="#8B98A9">Serial Monitor</text>
-        <g font-family="Consolas, monospace" font-size="11" fill="#9ECE6A">
-          <text x="196" y="74">==============</text>
-          <text x="196" y="92">  Name: Sara</text>
-          <text x="196" y="110">  Class: 7B</text>
-          <text x="196" y="128">  Favourite: 7</text>
-          <text x="196" y="146">==============</text>
-        </g>
-        <text x="96" y="196" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">Board → text → you</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#flow">1. setup() and loop()</a></li>
-      <li><a href="#print">2. print and println</a></li>
-      <li><a href="#project">3. Project: name card</a></li>
-      <li><a href="#bugs">4. Bug hunt</a></li>
-      <li><a href="#baud">5. Speed must match</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Tinkercad</b><span>An Arduino Uno R3 in a circuit. See <a href="0-2-tinkercad-first-simulation.html">Lesson 0.2</a>.</span></div>
-      <div><b>Or: Arduino IDE 2 + board</b><span>Board plugged in with USB. See <a href="0-1-install-arduino-ide.html">Lesson 0.1</a>.</span></div>
-      <div><b>No wiring</b><span>Only the board. Nothing to plug in.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Code</strong> – instructions for the board, written in a language it understands</li>
-      <li><strong>Statement</strong> – one instruction. It ends with <code>;</code></li>
-      <li><strong>Function</strong> – a named group of statements, like <code>setup()</code></li>
-      <li><strong>Text (string)</strong> – letters inside <code>" "</code>, printed exactly as written</li>
-      <li><strong>Comment</strong> – a note for people after <code>//</code>. The board ignores it</li>
-      <li><strong>Error</strong> – a mistake that stops the code from being uploaded</li>
-      <li><strong>Baud rate</strong> – the speed of the Serial connection, like <code>9600</code></li>
-    </ul>
-  </section>
-
-  <section class="part" id="flow">
-    <span class="part-num">Part 1</span>
-    <h2>setup() runs once, loop() runs forever</h2>
-    <p class="lead">Every sketch has two parts. <mark>setup() runs one time</mark> when the board starts. Then <mark>loop() runs again and again</mark>, until you switch the board off.</p>
-
-    <div class="lab" data-player="flow">
-      <h3>Try it: watch the board run the code</h3>
-      <p>The yellow bar shows the line the board is running now. Watch where it goes after the last line of <code>loop()</code>.</p>
-      <script type="application/json">
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 1</span>
+<span class="crumb" lang="ar">Arduino · الجزء 1</span>
+<span class="crumb" lang="id">Arduino · Bagian 1</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 1.1</span>
+<span class="part-num" lang="ar">الدرس 1.1</span>
+<span class="part-num" lang="id">Pelajaran 1.1</span>
+<h1 lang="en">Talk to your computer</h1>
+<h1 lang="ar">تحدّث مع حاسوبك</h1>
+<h1 lang="id">Bicara dengan komputermu</h1>
+<p lang="en">Your board can send text to your computer. You read it in the <mark>Serial Monitor</mark>. In this lesson you make the board print your own name card, and you learn to fix the most common mistakes.</p>
+<p lang="ar">تستطيع لوحتك إرسال نص إلى حاسوبك. تقرأه في <mark>Serial Monitor</mark>. في هذا الدرس تجعل اللوحة تطبع بطاقة باسمك، وتتعلم إصلاح أكثر الأخطاء شيوعاً.</p>
+<p lang="id">Papanmu bisa mengirim teks ke komputermu. Kamu membacanya di <mark>Serial Monitor</mark>. Di pelajaran ini kamu membuat papan mencetak kartu namamu sendiri, dan belajar memperbaiki kesalahan yang paling sering terjadi.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#00878F" height="80" rx="8" width="110" x="16" y="50"></rect>
+<rect fill="#B8C2CF" height="20" width="22" x="8" y="64"></rect>
+<rect fill="#1B2A41" height="8" width="66" x="50" y="56"></rect>
+<rect fill="#1B2A41" height="14" width="50" x="56" y="96"></rect>
+<path d="M130 90 C 160 90, 160 110, 186 110" fill="none" stroke="#1B2A41" stroke-width="4"></path>
+<g fill="#D9621E"><circle cx="146" cy="92" r="4"></circle><circle cx="160" cy="100" r="4"></circle><circle cx="174" cy="108" r="4"></circle></g>
+<rect fill="#17212F" height="150" rx="8" width="140" x="186" y="30"></rect>
+<text fill="#8B98A9" font-size="10" x="196" y="50">Serial Monitor</text>
+<g fill="#9ECE6A" font-family="Consolas, monospace" font-size="11">
+<text x="196" y="74">==============</text>
+<text x="196" y="92">  Name: Sara</text>
+<text x="196" y="110">  Class: 7B</text>
+<text x="196" y="128">  Favourite: 7</text>
+<text x="196" y="146">==============</text>
+</g>
+<text fill="#1B2A41" font-size="14" font-weight="700" lang="en" text-anchor="middle" x="96" y="196">Board → text → you</text>
+<text fill="#1B2A41" font-size="14" font-weight="700" lang="ar" text-anchor="middle" x="96" y="196">اللوحة ← نص ← أنت</text>
+<text fill="#1B2A41" font-size="14" font-weight="700" lang="id" text-anchor="middle" x="96" y="196">Papan → teks → kamu</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#flow" lang="en">1. setup() and loop()</a>
+<a href="#flow" lang="ar">1. setup() و loop()</a>
+<a href="#flow" lang="id">1. setup() dan loop()</a></li>
+<li><a href="#print" lang="en">2. print and println</a>
+<a href="#print" lang="ar">2. print و println</a>
+<a href="#print" lang="id">2. print dan println</a></li>
+<li><a href="#project" lang="en">3. Project: name card</a>
+<a href="#project" lang="ar">3. مشروع: بطاقة الاسم</a>
+<a href="#project" lang="id">3. Proyek: kartu nama</a></li>
+<li><a href="#bugs" lang="en">4. Bug hunt</a>
+<a href="#bugs" lang="ar">4. صيد الأخطاء</a>
+<a href="#bugs" lang="id">4. Berburu bug</a></li>
+<li><a href="#baud" lang="en">5. Speed must match</a>
+<a href="#baud" lang="ar">5. يجب أن تتطابق السرعة</a>
+<a href="#baud" lang="id">5. Kecepatan harus sama</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b>Tinkercad</b><span lang="en">An Arduino Uno R3 in a circuit. See <a href="0-2-tinkercad-first-simulation.html">Lesson 0.2</a>.</span>
+<span lang="ar">لوحة Arduino Uno R3 في دارة. انظر <a href="0-2-tinkercad-first-simulation.html">الدرس 0.2</a>.</span>
+<span lang="id">Sebuah Arduino Uno R3 di dalam rangkaian. Lihat <a href="0-2-tinkercad-first-simulation.html">Pelajaran 0.2</a>.</span></div>
+<div><b lang="en">Or: Arduino IDE 2 + board</b>
+<b lang="ar">أو: Arduino IDE 2 + لوحة</b>
+<b lang="id">Atau: Arduino IDE 2 + papan</b><span lang="en">Board plugged in with USB. See <a href="0-1-install-arduino-ide.html">Lesson 0.1</a>.</span>
+<span lang="ar">اللوحة موصولة بكابل USB. انظر <a href="0-1-install-arduino-ide.html">الدرس 0.1</a>.</span>
+<span lang="id">Papan terhubung dengan USB. Lihat <a href="0-1-install-arduino-ide.html">Pelajaran 0.1</a>.</span></div>
+<div><b lang="en">No wiring</b>
+<b lang="ar">بلا توصيل</b>
+<b lang="id">Tanpa rangkaian</b><span lang="en">Only the board. Nothing to plug in.</span>
+<span lang="ar">اللوحة فقط. لا شيء لتوصيله.</span>
+<span lang="id">Hanya papannya. Tidak ada yang dipasang.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Code</strong> – instructions for the board, written in a language it understands</li>
+<li lang="ar"><strong>Code</strong> (كود) – تعليمات للوحة، مكتوبة بلغة تفهمها</li>
+<li lang="id"><strong>Code</strong> (kode) – perintah untuk papan, ditulis dalam bahasa yang dimengertinya</li>
+<li lang="en"><strong>Statement</strong> – one instruction. It ends with <code>;</code></li>
+<li lang="ar"><strong>Statement</strong> (جملة أمر) – تعليمة واحدة. تنتهي بـ <code>;</code></li>
+<li lang="id"><strong>Statement</strong> (pernyataan) – satu perintah. Diakhiri dengan <code>;</code></li>
+<li lang="en"><strong>Function</strong> – a named group of statements, like <code>setup()</code></li>
+<li lang="ar"><strong>Function</strong> (دالة) – مجموعة جمل لها اسم، مثل <code>setup()</code></li>
+<li lang="id"><strong>Function</strong> (fungsi) – sekelompok pernyataan yang punya nama, seperti <code>setup()</code></li>
+<li lang="en"><strong>Text (string)</strong> – letters inside <code>" "</code>, printed exactly as written</li>
+<li lang="ar"><strong>Text (string)</strong> (نص) – حروف بين <code>" "</code> تُطبع كما هي بالضبط</li>
+<li lang="id"><strong>Text (string)</strong> (teks) – huruf di dalam <code>" "</code>, dicetak persis seperti ditulis</li>
+<li lang="en"><strong>Comment</strong> – a note for people after <code>//</code>. The board ignores it</li>
+<li lang="ar"><strong>Comment</strong> (تعليق) – ملاحظة للناس بعد <code>//</code>. تتجاهلها اللوحة</li>
+<li lang="id"><strong>Comment</strong> (komentar) – catatan untuk manusia setelah <code>//</code>. Papan mengabaikannya</li>
+<li lang="en"><strong>Error</strong> – a mistake that stops the code from being uploaded</li>
+<li lang="ar"><strong>Error</strong> (خطأ) – غلطة تمنع رفع الكود</li>
+<li lang="id"><strong>Error</strong> (kesalahan) – kekeliruan yang menghentikan kode untuk diunggah</li>
+<li lang="en"><strong>Baud rate</strong> – the speed of the Serial connection, like <code>9600</code></li>
+<li lang="ar"><strong>Baud rate</strong> (معدل الباود) – سرعة اتصال Serial، مثل <code>9600</code></li>
+<li lang="id"><strong>Baud rate</strong> – kecepatan sambungan Serial, misalnya <code>9600</code></li>
+</ul>
+</section>
+<section class="part" id="flow">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">setup() runs once, loop() runs forever</h2>
+<h2 lang="ar">setup() تعمل مرة واحدة، و loop() تعمل إلى الأبد</h2>
+<h2 lang="id">setup() berjalan sekali, loop() berjalan selamanya</h2>
+<p class="lead" lang="en">Every sketch has two parts. <mark>setup() runs one time</mark> when the board starts. Then <mark>loop() runs again and again</mark>, until you switch the board off.</p>
+<p class="lead" lang="ar">لكل sketch جزآن. <mark>setup() تعمل مرة واحدة</mark> عند بدء اللوحة. ثم <mark>loop() تعمل مراراً وتكراراً</mark> حتى تطفئ اللوحة.</p>
+<p class="lead" lang="id">Setiap sketch punya dua bagian. <mark>setup() berjalan satu kali</mark> saat papan mulai. Lalu <mark>loop() berjalan berulang-ulang</mark> sampai papan dimatikan.</p>
+<div class="lab" data-player="flow">
+<h3 lang="en">Try it: watch the board run the code</h3>
+<h3 lang="ar">جرّب: شاهد اللوحة تشغّل الكود</h3>
+<h3 lang="id">Coba: lihat papan menjalankan kode</h3>
+<p lang="en">The yellow bar shows the line the board is running now. Watch where it goes after the last line of <code>loop()</code>.</p>
+<p lang="ar">الشريط الأصفر يُظهر السطر الذي تشغّله اللوحة الآن. لاحظ أين يذهب بعد آخر سطر في <code>loop()</code>.</p>
+<p lang="id">Garis kuning menunjukkan baris yang sedang dijalankan papan. Perhatikan ke mana ia pergi setelah baris terakhir <code>loop()</code>.</p>
+<script type="application/json">
       {
         "code": ["void setup() {", "  Serial.begin(9600);", "  Serial.println(\"Hello!\");", "}", "", "void loop() {", "  Serial.println(\"Again...\");", "  delay(1000);", "}"],
         "steps": [
-          {"line": 1, "note": "The board switches on. It always starts with <code>setup()</code>."},
-          {"line": 2, "note": "<code>Serial.begin(9600);</code> opens the connection to the computer, at speed 9600."},
-          {"line": 3, "out": "Hello!\n", "note": "<code>println</code> sends <b>Hello!</b> to the Serial Monitor."},
-          {"line": 4, "note": "The end of <code>setup()</code>. It will <b>never</b> run again."},
-          {"line": 6, "note": "Now <code>loop()</code> starts."},
-          {"line": 7, "out": "Again...\n", "note": "It prints <b>Again...</b>"},
-          {"line": 8, "note": "<code>delay(1000);</code> waits 1000 milliseconds = 1 second."},
-          {"line": 9, "note": "The end of <code>loop()</code>. Watch: it jumps <b>back to the top of loop()</b>, not to setup()."},
-          {"line": 7, "out": "Again...\n", "note": "Second time round: <b>Again...</b>"},
-          {"line": 8, "note": "Wait 1 second."},
-          {"line": 9, "note": "Back to the top of <code>loop()</code> again."},
-          {"line": 7, "out": "Again...\n", "note": "Third time. This goes on <b>forever</b>. Hello! was printed only once."}
+          {"line": 1, "note": {"en":"The board switches on. It always starts with <code>setup()</code>.","ar":"تشتغل اللوحة. وتبدأ دائماً بـ <code>setup()</code>.","id":"Papan menyala. Selalu dimulai dari <code>setup()</code>."}},
+          {"line": 2, "note": {"en":"<code>Serial.begin(9600);</code> opens the connection to the computer, at speed 9600.","ar":"الأمر <code>Serial.begin(9600);</code> يفتح الاتصال بالحاسوب بسرعة 9600.","id":"<code>Serial.begin(9600);</code> membuka sambungan ke komputer dengan kecepatan 9600."}},
+          {"line": 3, "out": "Hello!\n", "note": {"en":"<code>println</code> sends <b>Hello!</b> to the Serial Monitor.","ar":"الأمر <code>println</code> يرسل <b>Hello!</b> إلى Serial Monitor.","id":"<code>println</code> mengirim <b>Hello!</b> ke Serial Monitor."}},
+          {"line": 4, "note": {"en":"The end of <code>setup()</code>. It will <b>never</b> run again.","ar":"نهاية <code>setup()</code>. لن تعمل مرة أخرى <b>أبداً</b>.","id":"Akhir <code>setup()</code>. Bagian ini <b>tidak akan</b> berjalan lagi."}},
+          {"line": 6, "note": {"en":"Now <code>loop()</code> starts.","ar":"الآن تبدأ <code>loop()</code>.","id":"Sekarang <code>loop()</code> mulai."}},
+          {"line": 7, "out": "Again...\n", "note": {"en":"It prints <b>Again...</b>","ar":"تطبع <b>Again...</b>","id":"Mencetak <b>Again...</b>"}},
+          {"line": 8, "note": {"en":"<code>delay(1000);</code> waits 1000 milliseconds = 1 second.","ar":"الأمر <code>delay(1000);</code> ينتظر 1000 ميلي ثانية = ثانية واحدة.","id":"<code>delay(1000);</code> menunggu 1000 milidetik = 1 detik."}},
+          {"line": 9, "note": {"en":"The end of <code>loop()</code>. Watch: it jumps <b>back to the top of loop()</b>, not to setup().","ar":"نهاية <code>loop()</code>. انتبه: يقفز <b>إلى أعلى loop()</b> وليس إلى setup().","id":"Akhir <code>loop()</code>. Perhatikan: ia melompat <b>kembali ke atas loop()</b>, bukan ke setup()."}},
+          {"line": 7, "out": "Again...\n", "note": {"en":"Second time round: <b>Again...</b>","ar":"الدورة الثانية: <b>Again...</b>","id":"Putaran kedua: <b>Again...</b>"}},
+          {"line": 8, "note": {"en":"Wait 1 second.","ar":"انتظر ثانية واحدة.","id":"Tunggu 1 detik."}},
+          {"line": 9, "note": {"en":"Back to the top of <code>loop()</code> again.","ar":"عودة إلى أعلى <code>loop()</code> مرة أخرى.","id":"Kembali lagi ke atas <code>loop()</code>."}},
+          {"line": 7, "out": "Again...\n", "note": {"en":"Third time. This goes on <b>forever</b>. Hello! was printed only once.","ar":"المرة الثالثة. يستمر هذا <b>إلى الأبد</b>. وقد طُبعت Hello! مرة واحدة فقط.","id":"Kali ketiga. Ini berlanjut <b>selamanya</b>. Hello! hanya dicetak sekali."}}
         ]
       }
       </script>
-    </div>
-    <div class="note"><strong>Curly brackets { }</strong>Everything between <code>{</code> and <code>}</code> belongs to that function. Every <code>{</code> needs a matching <code>}</code>.</div>
-    <div id="turn-flow"></div>
-  </section>
-
-  <section class="part" id="print">
-    <span class="part-num">Part 2</span>
-    <h2>print and println</h2>
-    <p class="lead"><code>Serial.print</code> stays on the same line. <code>Serial.println</code> (say "print line") <mark>goes to a new line after the text</mark>.</p>
-
-    <div class="lab" data-player="print">
-      <h3>Try it: guess first, then run</h3>
-      <p>Before you press the button, guess what each line prints. Look closely at the last two lines.</p>
-      <script type="application/json">
+</div>
+<div class="note" lang="en"><strong>Curly brackets { }</strong>Everything between <code>{</code> and <code>}</code> belongs to that function. Every <code>{</code> needs a matching <code>}</code>.</div>
+<div class="note" lang="ar"><strong>الأقواس المعقوفة { }</strong>كل ما بين <code>{</code> و <code>}</code> يتبع تلك الدالة. كل <code>{</code> يحتاج إلى <code>}</code> يقابله.</div>
+<div class="note" lang="id"><strong>Kurung kurawal { }</strong>Semua yang ada di antara <code>{</code> dan <code>}</code> milik fungsi itu. Setiap <code>{</code> butuh <code>}</code> pasangannya.</div>
+<div id="turn-flow"></div>
+</section>
+<section class="part" id="print">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">print and println</h2>
+<h2 lang="ar">print و println</h2>
+<h2 lang="id">print dan println</h2>
+<p class="lead" lang="en"><code>Serial.print</code> stays on the same line. <code>Serial.println</code> (say "print line") <mark>goes to a new line after the text</mark>.</p>
+<p class="lead" lang="ar">الأمر <code>Serial.print</code> يبقى في السطر نفسه. أما <code>Serial.println</code> (اقرأها «print line») فـ <mark>ينتقل إلى سطر جديد بعد النص</mark>.</p>
+<p class="lead" lang="id"><code>Serial.print</code> tetap di baris yang sama. <code>Serial.println</code> (dibaca “print line”) <mark>pindah ke baris baru setelah teks</mark>.</p>
+<div class="lab" data-player="print">
+<h3 lang="en">Try it: guess first, then run</h3>
+<h3 lang="ar">جرّب: خمّن أولاً ثم شغّل</h3>
+<h3 lang="id">Coba: tebak dulu, lalu jalankan</h3>
+<p lang="en">Before you press the button, guess what each line prints. Look closely at the last two lines.</p>
+<p lang="ar">قبل أن تضغط الزر، خمّن ماذا يطبع كل سطر. انتبه جيداً إلى آخر سطرين.</p>
+<p lang="id">Sebelum menekan tombol, tebak apa yang dicetak tiap baris. Perhatikan baik-baik dua baris terakhir.</p>
+<script type="application/json">
       {
         "code": ["void setup() {", "  Serial.begin(9600);", "  Serial.print(\"Red \");", "  Serial.print(\"Green \");", "  Serial.println(\"Blue\");", "  Serial.println(\"Yellow\");", "  Serial.println(5 + 3);", "  Serial.println(\"5 + 3\");", "}", "", "void loop() {", "}"],
         "steps": [
-          {"line": 2, "note": "Open the Serial connection."},
-          {"line": 3, "out": "Red ", "note": "<code>print</code>: <b>Red</b> and a space. The cursor stays on this line."},
-          {"line": 4, "out": "Green ", "note": "<b>Green</b> goes on the <b>same line</b>."},
-          {"line": 5, "out": "Blue\n", "note": "<code>println</code>: <b>Blue</b>, then a new line."},
-          {"line": 6, "out": "Yellow\n", "note": "<b>Yellow</b> starts on the new line, then another new line."},
-          {"line": 7, "out": "8\n", "note": "No quotes: the board <b>calculates</b> 5 + 3 and prints <b>8</b>."},
-          {"line": 8, "out": "5 + 3\n", "note": "With quotes it is <b>text</b>, printed exactly as written: <b>5 + 3</b>."},
-          {"line": 9, "note": "End of setup(). <code>loop()</code> is empty, so nothing more happens."}
+          {"line": 2, "note": {"en":"Open the Serial connection.","ar":"افتح اتصال Serial.","id":"Buka sambungan Serial."}},
+          {"line": 3, "out": "Red ", "note": {"en":"<code>print</code>: <b>Red</b> and a space. The cursor stays on this line.","ar":"الأمر <code>print</code>: <b>Red</b> ثم مسافة. يبقى المؤشر في هذا السطر.","id":"<code>print</code>: <b>Red</b> dan satu spasi. Kursor tetap di baris ini."}},
+          {"line": 4, "out": "Green ", "note": {"en":"<b>Green</b> goes on the <b>same line</b>.","ar":"تأتي <b>Green</b> في <b>السطر نفسه</b>.","id":"<b>Green</b> ada di <b>baris yang sama</b>."}},
+          {"line": 5, "out": "Blue\n", "note": {"en":"<code>println</code>: <b>Blue</b>, then a new line.","ar":"الأمر <code>println</code>: <b>Blue</b> ثم سطر جديد.","id":"<code>println</code>: <b>Blue</b>, lalu baris baru."}},
+          {"line": 6, "out": "Yellow\n", "note": {"en":"<b>Yellow</b> starts on the new line, then another new line.","ar":"تبدأ <b>Yellow</b> في السطر الجديد، ثم سطر جديد آخر.","id":"<b>Yellow</b> mulai di baris baru, lalu pindah ke baris baru lagi."}},
+          {"line": 7, "out": "8\n", "note": {"en":"No quotes: the board <b>calculates</b> 5 + 3 and prints <b>8</b>.","ar":"بلا علامات اقتباس: اللوحة <b>تحسب</b> 5 + 3 وتطبع <b>8</b>.","id":"Tanpa tanda kutip: papan <b>menghitung</b> 5 + 3 dan mencetak <b>8</b>."}},
+          {"line": 8, "out": "5 + 3\n", "note": {"en":"With quotes it is <b>text</b>, printed exactly as written: <b>5 + 3</b>.","ar":"مع علامات الاقتباس يكون <b>نصاً</b> يُطبع كما كُتب: <b>5 + 3</b>.","id":"Dengan tanda kutip itu <b>teks</b>, dicetak persis seperti ditulis: <b>5 + 3</b>."}},
+          {"line": 9, "note": {"en":"End of setup(). <code>loop()</code> is empty, so nothing more happens.","ar":"نهاية setup(). الدالة <code>loop()</code> فارغة، فلا يحدث شيء بعد ذلك.","id":"Akhir setup(). <code>loop()</code> kosong, jadi tidak ada lagi yang terjadi."}}
         ]
       }
       </script>
-    </div>
-    <div class="note"><strong>Remember</strong><p><code>"in quotes"</code> = text, printed exactly. <code>no quotes</code> = numbers or maths, the board works it out.</p></div>
-    <div id="turn-print"></div>
-  </section>
-
-  <section class="part" id="project">
-    <span class="part-num">Part 3</span>
-    <h2>Project: your name card</h2>
-    <p class="lead">Make the board print a name card about you. Change the text to your own name, class and favourite number.</p>
-    <div class="note"><strong>Wiring: none</strong>This project only uses the board and the USB cable (or the board in Tinkercad).</div>
-
-<pre data-hl>
+</div>
+<div class="note"><strong lang="en">Remember</strong>
+<strong lang="ar">تذكّر</strong>
+<strong lang="id">Ingat</strong><p lang="en"><code>"in quotes"</code> = text, printed exactly. <code>no quotes</code> = numbers or maths, the board works it out.</p>
+<p lang="ar"><code>"بين علامتين"</code> = نص يُطبع كما هو. <code>بدون علامات</code> = أعداد أو حساب، واللوحة تحسبه.</p>
+<p lang="id"><code>"dalam tanda kutip"</code> = teks, dicetak persis. <code>tanpa tanda kutip</code> = angka atau hitungan, papan yang menghitungnya.</p></div>
+<div id="turn-print"></div>
+</section>
+<section class="part" id="project">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Project: your name card</h2>
+<h2 lang="ar">مشروع: بطاقة اسمك</h2>
+<h2 lang="id">Proyek: kartu namamu</h2>
+<p class="lead" lang="en">Make the board print a name card about you. Change the text to your own name, class and favourite number.</p>
+<p class="lead" lang="ar">اجعل اللوحة تطبع بطاقة عنك. غيّر النص ليحمل اسمك وصفّك ورقمك المفضل.</p>
+<p class="lead" lang="id">Buat papan mencetak kartu nama tentang dirimu. Ubah teksnya menjadi namamu, kelasmu, dan angka favoritmu.</p>
+<div class="note" lang="en"><strong>Wiring: none</strong>This project only uses the board and the USB cable (or the board in Tinkercad).</div>
+<div class="note" lang="ar"><strong>التوصيل: لا يوجد</strong>هذا المشروع يستخدم اللوحة وكابل USB فقط (أو اللوحة في Tinkercad).</div>
+<div class="note" lang="id"><strong>Rangkaian: tidak ada</strong>Proyek ini hanya memakai papan dan kabel USB (atau papan di Tinkercad).</div>
+<pre data-hl="">
 // Lesson 1.1 - my name card
 void setup() {
   Serial.begin(9600);                 // start the Serial connection
@@ -176,132 +263,275 @@ void loop() {
   // nothing here: the card is printed only once
 }
 </pre>
-
-    <div class="pair">
-      <div class="card">
-        <h4>In Tinkercad</h4>
-        <ol class="steps">
-          <li>Open a circuit with an <b>Arduino Uno R3</b>.</li>
-          <li><span class="ui">Code</span> → <span class="ui">Text</span>. Delete the old code and paste yours.</li>
-          <li>Click <span class="ui">Start Simulation</span>.</li>
-          <li>Click <span class="ui">Serial Monitor</span> at the bottom of the Code panel.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h4>In Arduino IDE 2</h4>
-        <ol class="steps">
-          <li><span class="ui">File</span> → <span class="ui">New Sketch</span>. Paste the code.</li>
-          <li>Pick <b>Arduino Uno</b> and its port. Click <b>Upload</b> (→).</li>
-          <li>Click the <b>Serial Monitor</b> icon (top right).</li>
-          <li>Check that the speed drop-down says <b>9600 baud</b>.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="note"><strong>Missed it?</strong>The card is printed only once, in <code>setup()</code>. On a real board press the <b>RESET</b> button to print it again. In Tinkercad, stop and start the simulation.</div>
-    <h3>Challenge</h3>
-    <p>Move all the <code>Serial.println</code> lines of the card from <code>setup()</code> into <code>loop()</code> (keep <code>Serial.begin</code> in setup). Add <code>delay(2000);</code> at the end of loop. What happens now?</p>
-    <div id="turn-card"></div>
-  </section>
-
-  <section class="part" id="bugs">
-    <span class="part-num">Part 4</span>
-    <h2>Bug hunt: find the mistakes</h2>
-    <p class="lead">A mistake in code is called a <mark>bug</mark>. When you click Verify or Upload, the IDE shows an error message in orange. It tells you <b>what</b> is wrong and on <b>which line</b>.</p>
-
-    <div class="lab">
-      <h3>Try it: this sketch has 3 bugs. Click each line that has one.</h3>
-      <div class="bugs" id="bugCode"></div>
-      <div class="bug-out" id="bugOut" aria-live="polite"><b>Bugs found: 0 of 3.</b> Click a line you think is wrong.</div>
-      <div class="lab-row"><button type="button" class="btn" id="bugReset">⟲ Start again</button></div>
-    </div>
-    <div class="note warn"><strong>Read the first error first</strong>One mistake can cause many error lines. Fix the <b>first</b> one, click Verify again, and repeat.</div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>The IDE says …</th><th>It usually means …</th></tr></thead>
-        <tbody>
-          <tr><td><code>expected ';' before …</code></td><td>A <code>;</code> is missing at the end of the line <b>before</b>.</td></tr>
-          <tr><td><code>'…' was not declared in this scope</code></td><td>A word is spelled wrong, or has the wrong capital letters.</td></tr>
-          <tr><td><code>missing terminating " character</code></td><td>Text has an opening <code>"</code> but no closing <code>"</code>.</td></tr>
-          <tr><td><code>expected '}' at end of input</code></td><td>A <code>}</code> is missing at the end.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="turn-bugs"></div>
-  </section>
-
-  <section class="part" id="baud">
-    <span class="part-num">Part 5</span>
-    <h2>The speed must match</h2>
-    <p class="lead">The number in <code>Serial.begin(9600)</code> is the speed. The Serial Monitor must use <mark>the same speed</mark>, or you see strange symbols.</p>
-    <div class="lab">
-      <h3>Try it: change the Serial Monitor speed</h3>
-      <p>The board runs <code>Serial.begin(9600);</code> and prints <b>Hello!</b> Choose a speed in the Serial Monitor.</p>
-      <div class="baud">
-        <div class="player-mon">
-          <div class="bar"><span>Serial Monitor</span>
-            <label>Speed <select id="baudSel" aria-label="Serial Monitor speed"><option>300 baud</option><option>4800 baud</option><option selected>9600 baud</option><option>115200 baud</option></select></label>
-          </div>
-          <pre id="baudOut" aria-live="polite"></pre>
-        </div>
-      </div>
-    </div>
-    <p>In Arduino IDE 2 the speed drop-down is on the right side of the Serial Monitor. Tinkercad always matches the speed for you.</p>
-    <div id="turn-baud"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: my name card</h2>
-    <p class="lead">Show what you learned. Build it in Tinkercad or on your board first, then paste your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-1"></span></p>
-    <ul class="checklist" data-key="arduino-1-1">
-      <li><label><input type="checkbox"><span><span class="q">An orange error appears.</span><span class="fix">Read the first error line and its line number. Check <code>;</code> at the end of each statement, matching <code>" "</code>, <code>( )</code> and <code>{ }</code>, and capital letters (<code>Serial</code>).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The Serial Monitor is empty.</span><span class="fix">Is <code>Serial.begin(9600);</code> in <code>setup()</code>? Did the upload finish ("Done uploading")? Press RESET to print the card again.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">I see strange symbols like ⸮⸮.</span><span class="fix">Set the Serial Monitor speed to <b>9600 baud</b>, the same as <code>Serial.begin</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">All the text is on one long line.</span><span class="fix">Use <code>println</code> (with "ln") when you want a new line.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The text prints again and again.</span><span class="fix">Your print lines are in <code>loop()</code>. Move them to <code>setup()</code> to print once.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Upload fails.</span><span class="fix">Check the board and port in the board selector. Close other programs that use the port. See the checklist in <a href="0-1-install-arduino-ide.html#help">Lesson 0.1</a>.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Which runs only once: <code>setup()</code> or <code>loop()</code>?</summary><div class="answer"><code>setup()</code>. It runs once when the board starts. <code>loop()</code> repeats forever.</div></details>
-    <details><summary>2. What does this print? <code>Serial.print("Hi "); Serial.println("there");</code></summary><div class="answer"><b>Hi there</b> on one line, then a new line.</div></details>
-    <details><summary>3. What is the difference between <code>Serial.println(2 + 2);</code> and <code>Serial.println("2 + 2");</code>?</summary><div class="answer">The first prints <b>4</b> (the board calculates). The second prints the text <b>2 + 2</b>.</div></details>
-    <details><summary>4. The IDE says <code>expected ';' before 'Serial'</code>. Where is the mistake?</summary><div class="answer">A <code>;</code> is missing at the end of the line <b>before</b> the line that starts with <code>Serial</code>.</div></details>
-    <details><summary>5. You see ⸮⸮⸮ in the Serial Monitor. What do you change?</summary><div class="answer">Set the Serial Monitor speed to the same number as in <code>Serial.begin()</code>, for example 9600 baud.</div></details>
-    <details><summary>6. Is <code>// say hello</code> sent to the board?</summary><div class="answer">No. It is a comment, a note for people. The board ignores it.</div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td><code>setup()</code></td><td>Runs once at the start</td></tr>
-          <tr><td><code>loop()</code></td><td>Runs again and again</td></tr>
-          <tr><td><code>Serial.begin(9600);</code></td><td>Start the Serial connection (in setup)</td></tr>
-          <tr><td><code>Serial.print(…);</code></td><td>Print, stay on the same line</td></tr>
-          <tr><td><code>Serial.println(…);</code></td><td>Print, then go to a new line</td></tr>
-          <tr><td><code>"text"</code> / <code>5 + 3</code></td><td>Text is printed as written / maths is calculated</td></tr>
-          <tr><td><code>// note</code></td><td>Comment: ignored by the board</td></tr>
-          <tr><td><code>;</code></td><td>Ends every statement</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="0-3-board-and-breadboard.html"><small>&larr; Previous lesson</small>0.3 Meet your board and breadboard</a>
-    <a class="next" href="1-2-variables-and-maths.html"><small>Next lesson &rarr;</small>1.2 Variables and maths</a>
-  </nav>
-  <footer>Arduino · Part 1 · Lesson 1.1</footer>
+<div class="pair">
+<div class="card">
+<h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4>
+<ol class="steps">
+<li lang="en">Open a circuit with an <b>Arduino Uno R3</b>.</li>
+<li lang="ar">افتح دارة فيها <b>Arduino Uno R3</b>.</li>
+<li lang="id">Buka rangkaian dengan <b>Arduino Uno R3</b>.</li>
+<li lang="en"><span class="ui">Code</span> → <span class="ui">Text</span>. Delete the old code and paste yours.</li>
+<li lang="ar"><span class="ui">Code</span> ← <span class="ui">Text</span>. احذف الكود القديم والصق كودك.</li>
+<li lang="id"><span class="ui">Code</span> → <span class="ui">Text</span>. Hapus kode lama dan tempel kodemu.</li>
+<li lang="en">Click <span class="ui">Start Simulation</span>.</li>
+<li lang="ar">اضغط <span class="ui">Start Simulation</span>.</li>
+<li lang="id">Klik <span class="ui">Start Simulation</span>.</li>
+<li lang="en">Click <span class="ui">Serial Monitor</span> at the bottom of the Code panel.</li>
+<li lang="ar">اضغط <span class="ui">Serial Monitor</span> أسفل لوحة Code.</li>
+<li lang="id">Klik <span class="ui">Serial Monitor</span> di bagian bawah panel Code.</li>
+</ol>
+</div>
+<div class="card">
+<h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4>
+<ol class="steps">
+<li lang="en"><span class="ui">File</span> → <span class="ui">New Sketch</span>. Paste the code.</li>
+<li lang="ar"><span class="ui">File</span> ← <span class="ui">New Sketch</span>. الصق الكود.</li>
+<li lang="id"><span class="ui">File</span> → <span class="ui">New Sketch</span>. Tempel kodenya.</li>
+<li lang="en">Pick <b>Arduino Uno</b> and its port. Click <b>Upload</b> (→).</li>
+<li lang="ar">اختر <b>Arduino Uno</b> ومنفذه. اضغط <b>Upload</b> (←).</li>
+<li lang="id">Pilih <b>Arduino Uno</b> dan portnya. Klik <b>Upload</b> (→).</li>
+<li lang="en">Click the <b>Serial Monitor</b> icon (top right).</li>
+<li lang="ar">اضغط أيقونة <b>Serial Monitor</b> (أعلى اليمين).</li>
+<li lang="id">Klik ikon <b>Serial Monitor</b> (kanan atas).</li>
+<li lang="en">Check that the speed drop-down says <b>9600 baud</b>.</li>
+<li lang="ar">تأكد أن القائمة المنسدلة للسرعة تقول <b>9600 baud</b>.</li>
+<li lang="id">Pastikan menu kecepatan tertulis <b>9600 baud</b>.</li>
+</ol>
+</div>
+</div>
+<div class="note" lang="en"><strong>Missed it?</strong>The card is printed only once, in <code>setup()</code>. On a real board press the <b>RESET</b> button to print it again. In Tinkercad, stop and start the simulation.</div>
+<div class="note" lang="ar"><strong>فاتتك؟</strong>البطاقة تُطبع مرة واحدة فقط، في <code>setup()</code>. في لوحة حقيقية اضغط زر <b>RESET</b> لطباعتها من جديد. في Tinkercad أوقف المحاكاة وشغّلها من جديد.</div>
+<div class="note" lang="id"><strong>Terlewat?</strong>Kartunya hanya dicetak sekali, di <code>setup()</code>. Di papan asli tekan tombol <b>RESET</b> untuk mencetaknya lagi. Di Tinkercad, hentikan lalu mulai lagi simulasinya.</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<p lang="en">Move all the <code>Serial.println</code> lines of the card from <code>setup()</code> into <code>loop()</code> (keep <code>Serial.begin</code> in setup). Add <code>delay(2000);</code> at the end of loop. What happens now?</p>
+<p lang="ar">انقل كل أسطر <code>Serial.println</code> الخاصة بالبطاقة من <code>setup()</code> إلى <code>loop()</code> (وأبقِ <code>Serial.begin</code> في setup). أضف <code>delay(2000);</code> في نهاية loop. ماذا يحدث الآن؟</p>
+<p lang="id">Pindahkan semua baris <code>Serial.println</code> kartu dari <code>setup()</code> ke <code>loop()</code> (biarkan <code>Serial.begin</code> di setup). Tambahkan <code>delay(2000);</code> di akhir loop. Apa yang terjadi sekarang?</p>
+<div id="turn-card"></div>
+</section>
+<section class="part" id="bugs">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Bug hunt: find the mistakes</h2>
+<h2 lang="ar">صيد الأخطاء: اعثر على الغلطات</h2>
+<h2 lang="id">Berburu bug: temukan kesalahannya</h2>
+<p class="lead" lang="en">A mistake in code is called a <mark>bug</mark>. When you click Verify or Upload, the IDE shows an error message in orange. It tells you <b>what</b> is wrong and on <b>which line</b>.</p>
+<p class="lead" lang="ar">الغلطة في الكود تسمى <mark>bug</mark>. عندما تضغط Verify أو Upload تُظهر IDE رسالة خطأ باللون البرتقالي. تخبرك <b>ما</b> الخطأ وفي <b>أي سطر</b>.</p>
+<p class="lead" lang="id">Kesalahan di dalam kode disebut <mark>bug</mark>. Saat kamu klik Verify atau Upload, IDE menampilkan pesan error berwarna oranye. Pesan itu memberi tahu <b>apa</b> yang salah dan di <b>baris</b> mana.</p>
+<div class="lab">
+<h3 lang="en">Try it: this sketch has 3 bugs. Click each line that has one.</h3>
+<h3 lang="ar">جرّب: في هذا الـ sketch ثلاثة أخطاء. اضغط كل سطر فيه خطأ.</h3>
+<h3 lang="id">Coba: sketch ini punya 3 bug. Klik setiap baris yang ada bug-nya.</h3>
+<div class="bugs" id="bugCode"></div>
+<div aria-live="polite" class="bug-out" id="bugOut" lang="en"><b>Bugs found: 0 of 3.</b> Click a line you think is wrong.</div>
+<div aria-live="polite" class="bug-out" id="bugOut" lang="ar"><b>الأخطاء التي وُجدت: 0 من 3.</b> اضغط سطراً تظن أنه خاطئ.</div>
+<div aria-live="polite" class="bug-out" id="bugOut" lang="id"><b>Bug ditemukan: 0 dari 3.</b> Klik baris yang menurutmu salah.</div>
+<div class="lab-row"><button class="btn" id="bugReset" type="button">⟲ Start again</button></div>
+</div>
+<div class="note warn" lang="en"><strong>Read the first error first</strong>One mistake can cause many error lines. Fix the <b>first</b> one, click Verify again, and repeat.</div>
+<div class="note warn" lang="ar"><strong>اقرأ أول خطأ أولاً</strong>غلطة واحدة قد تسبب أسطر أخطاء كثيرة. أصلح <b>الأول</b>، ثم اضغط Verify من جديد، وكرّر.</div>
+<div class="note warn" lang="id"><strong>Baca error pertama dulu</strong>Satu kesalahan bisa menimbulkan banyak baris error. Perbaiki yang <b>pertama</b>, klik Verify lagi, lalu ulangi.</div>
+<div class="scroll">
+<table>
+<thead><tr><th lang="en">The IDE says …</th>
+<th lang="ar">تقول IDE …</th>
+<th lang="id">IDE bilang …</th><th lang="en">It usually means …</th>
+<th lang="ar">وهذا يعني غالباً …</th>
+<th lang="id">Biasanya artinya …</th></tr></thead>
+<tbody>
+<tr><td><code>expected ';' before …</code></td><td lang="en">A <code>;</code> is missing at the end of the line <b>before</b>.</td>
+<td lang="ar">ينقص <code>;</code> في نهاية السطر <b>الذي قبله</b>.</td>
+<td lang="id">Kurang <code>;</code> di akhir baris <b>sebelumnya</b>.</td></tr>
+<tr><td><code>'…' was not declared in this scope</code></td><td lang="en">A word is spelled wrong, or has the wrong capital letters.</td>
+<td lang="ar">كلمة مكتوبة خطأ، أو حالة أحرفها خاطئة.</td>
+<td lang="id">Ada kata yang salah eja, atau huruf besar-kecilnya salah.</td></tr>
+<tr><td><code>missing terminating " character</code></td><td lang="en">Text has an opening <code>"</code> but no closing <code>"</code>.</td>
+<td lang="ar">في النص <code>"</code> افتتاحية بلا <code>"</code> إغلاق.</td>
+<td lang="id">Teks punya <code>"</code> pembuka tetapi tidak punya <code>"</code> penutup.</td></tr>
+<tr><td><code>expected '}' at end of input</code></td><td lang="en">A <code>}</code> is missing at the end.</td>
+<td lang="ar">ينقص <code>}</code> في النهاية.</td>
+<td lang="id">Kurang <code>}</code> di bagian akhir.</td></tr>
+</tbody>
+</table>
+</div>
+<div id="turn-bugs"></div>
+</section>
+<section class="part" id="baud">
+<span class="part-num" lang="en">Part 5</span>
+<span class="part-num" lang="ar">الجزء 5</span>
+<span class="part-num" lang="id">Bagian 5</span>
+<h2 lang="en">The speed must match</h2>
+<h2 lang="ar">يجب أن تتطابق السرعة</h2>
+<h2 lang="id">Kecepatan harus sama</h2>
+<p class="lead" lang="en">The number in <code>Serial.begin(9600)</code> is the speed. The Serial Monitor must use <mark>the same speed</mark>, or you see strange symbols.</p>
+<p class="lead" lang="ar">الرقم في <code>Serial.begin(9600)</code> هو السرعة. ويجب أن يستخدم Serial Monitor <mark>السرعة نفسها</mark>، وإلا ظهرت رموز غريبة.</p>
+<p class="lead" lang="id">Angka di <code>Serial.begin(9600)</code> adalah kecepatannya. Serial Monitor harus memakai <mark>kecepatan yang sama</mark>, kalau tidak kamu melihat simbol aneh.</p>
+<div class="lab">
+<h3 lang="en">Try it: change the Serial Monitor speed</h3>
+<h3 lang="ar">جرّب: غيّر سرعة Serial Monitor</h3>
+<h3 lang="id">Coba: ubah kecepatan Serial Monitor</h3>
+<p lang="en">The board runs <code>Serial.begin(9600);</code> and prints <b>Hello!</b> Choose a speed in the Serial Monitor.</p>
+<p lang="ar">تشغّل اللوحة <code>Serial.begin(9600);</code> وتطبع <b>Hello!</b> اختر سرعة في Serial Monitor.</p>
+<p lang="id">Papan menjalankan <code>Serial.begin(9600);</code> dan mencetak <b>Hello!</b> Pilih kecepatan di Serial Monitor.</p>
+<div class="baud">
+<div class="player-mon">
+<div class="bar"><span>Serial Monitor</span>
+<label lang="en">Speed <select aria-label="Serial Monitor speed" id="baudSel"><option>300 baud</option><option>4800 baud</option><option selected="">9600 baud</option><option>115200 baud</option></select></label>
+<label lang="ar">السرعة <select aria-label="Serial Monitor speed" id="baudSel"><option>300 baud</option><option>4800 baud</option><option selected="">9600 baud</option><option>115200 baud</option></select></label>
+<label lang="id">Kecepatan <select aria-label="Serial Monitor speed" id="baudSel"><option>300 baud</option><option>4800 baud</option><option selected="">9600 baud</option><option>115200 baud</option></select></label>
+</div>
+<pre aria-live="polite" id="baudOut"></pre>
+</div>
+</div>
+</div>
+<p lang="en">In Arduino IDE 2 the speed drop-down is on the right side of the Serial Monitor. Tinkercad always matches the speed for you.</p>
+<p lang="ar">في Arduino IDE 2 توجد قائمة السرعة في الجانب الأيمن من Serial Monitor. أما Tinkercad فيطابق السرعة تلقائياً دائماً.</p>
+<p lang="id">Di Arduino IDE 2 menu kecepatan ada di sisi kanan Serial Monitor. Tinkercad selalu menyamakan kecepatannya untukmu.</p>
+<div id="turn-baud"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: my name card</h2>
+<h2 lang="ar">مشروع الاختبار: بطاقة اسمي</h2>
+<h2 lang="id">Proyek uji: kartu namaku</h2>
+<p class="lead" lang="en">Show what you learned. Build it in Tinkercad or on your board first, then paste your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
+<p class="lead" lang="ar">أظهر ما تعلمته. ابنِه أولاً في Tinkercad أو على لوحتك، ثم الصق الكود هنا واضغط <b>Check my code</b>. عندما تظهر ✓ أمام كل سطر يكون الدرس قد اكتمل.</p>
+<p class="lead" lang="id">Tunjukkan yang sudah kamu pelajari. Buat dulu di Tinkercad atau di papanmu, lalu tempel kodenya di sini dan klik <b>Cek kode saya</b>. Kalau setiap baris sudah ✓, pelajaran ini selesai.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-1"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-1-1"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-1-1"></span></p>
+<ul class="checklist" data-key="arduino-1-1">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">An orange error appears.</span>
+<span class="q" lang="ar">يظهر خطأ برتقالي.</span>
+<span class="q" lang="id">Muncul error berwarna oranye.</span><span class="fix" lang="en">Read the first error line and its line number. Check <code>;</code> at the end of each statement, matching <code>" "</code>, <code>( )</code> and <code>{ }</code>, and capital letters (<code>Serial</code>).</span>
+<span class="fix" lang="ar">اقرأ أول سطر خطأ ورقم السطر. تحقق من <code>;</code> في نهاية كل جملة، ومن تطابق <code>" "</code> و <code>( )</code> و <code>{ }</code>، ومن حالة الأحرف (<code>Serial</code>).</span>
+<span class="fix" lang="id">Baca baris error pertama dan nomor barisnya. Periksa <code>;</code> di akhir setiap pernyataan, pasangan <code>" "</code>, <code>( )</code> dan <code>{ }</code>, serta huruf besar-kecil (<code>Serial</code>).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The Serial Monitor is empty.</span>
+<span class="q" lang="ar">Serial Monitor فارغ.</span>
+<span class="q" lang="id">Serial Monitor kosong.</span><span class="fix" lang="en">Is <code>Serial.begin(9600);</code> in <code>setup()</code>? Did the upload finish ("Done uploading")? Press RESET to print the card again.</span>
+<span class="fix" lang="ar">هل <code>Serial.begin(9600);</code> موجودة في <code>setup()</code>؟ هل انتهى الرفع ("Done uploading")؟ اضغط RESET لطباعة البطاقة من جديد.</span>
+<span class="fix" lang="id">Apakah <code>Serial.begin(9600);</code> ada di <code>setup()</code>? Apakah unggahan sudah selesai ("Done uploading")? Tekan RESET untuk mencetak kartu lagi.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">I see strange symbols like ⸮⸮.</span>
+<span class="q" lang="ar">أرى رموزاً غريبة مثل ⸮⸮.</span>
+<span class="q" lang="id">Aku melihat simbol aneh seperti ⸮⸮.</span><span class="fix" lang="en">Set the Serial Monitor speed to <b>9600 baud</b>, the same as <code>Serial.begin</code>.</span>
+<span class="fix" lang="ar">اضبط سرعة Serial Monitor على <b>9600 baud</b>، مثل <code>Serial.begin</code>.</span>
+<span class="fix" lang="id">Atur kecepatan Serial Monitor ke <b>9600 baud</b>, sama dengan <code>Serial.begin</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">All the text is on one long line.</span>
+<span class="q" lang="ar">كل النص في سطر واحد طويل.</span>
+<span class="q" lang="id">Semua teks ada di satu baris panjang.</span><span class="fix" lang="en">Use <code>println</code> (with "ln") when you want a new line.</span>
+<span class="fix" lang="ar">استخدم <code>println</code> (مع "ln") عندما تريد سطراً جديداً.</span>
+<span class="fix" lang="id">Pakai <code>println</code> (dengan "ln") kalau kamu ingin baris baru.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The text prints again and again.</span>
+<span class="q" lang="ar">النص يُطبع مراراً وتكراراً.</span>
+<span class="q" lang="id">Teksnya tercetak berulang-ulang.</span><span class="fix" lang="en">Your print lines are in <code>loop()</code>. Move them to <code>setup()</code> to print once.</span>
+<span class="fix" lang="ar">أسطر الطباعة عندك في <code>loop()</code>. انقلها إلى <code>setup()</code> لتُطبع مرة واحدة.</span>
+<span class="fix" lang="id">Baris cetakmu ada di <code>loop()</code>. Pindahkan ke <code>setup()</code> supaya tercetak sekali.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Upload fails.</span>
+<span class="q" lang="ar">فشل الرفع.</span>
+<span class="q" lang="id">Unggahan gagal.</span><span class="fix" lang="en">Check the board and port in the board selector. Close other programs that use the port. See the checklist in <a href="0-1-install-arduino-ide.html#help">Lesson 0.1</a>.</span>
+<span class="fix" lang="ar">تحقق من اللوحة والمنفذ في محدد اللوحات. أغلق البرامج الأخرى التي تستخدم المنفذ. انظر قائمة الفحص في <a href="0-1-install-arduino-ide.html#help">الدرس 0.1</a>.</span>
+<span class="fix" lang="id">Periksa papan dan port di pemilih papan. Tutup program lain yang memakai port itu. Lihat daftar periksa di <a href="0-1-install-arduino-ide.html#help">Pelajaran 0.1</a>.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Which runs only once: <code>setup()</code> or <code>loop()</code>?</summary>
+<summary lang="ar">1. أيهما يعمل مرة واحدة فقط: <code>setup()</code> أم <code>loop()</code>؟</summary>
+<summary lang="id">1. Mana yang hanya berjalan sekali: <code>setup()</code> atau <code>loop()</code>?</summary><div class="answer" lang="en"><code>setup()</code>. It runs once when the board starts. <code>loop()</code> repeats forever.</div>
+<div class="answer" lang="ar"><code>setup()</code>. تعمل مرة واحدة عند بدء اللوحة. أما <code>loop()</code> فتتكرر إلى الأبد.</div>
+<div class="answer" lang="id"><code>setup()</code>. Berjalan sekali saat papan mulai. <code>loop()</code> berulang selamanya.</div></details>
+<details><summary lang="en">2. What does this print? <code>Serial.print("Hi "); Serial.println("there");</code></summary>
+<summary lang="ar">2. ماذا تطبع هذه الأوامر؟ <code>Serial.print("Hi "); Serial.println("there");</code></summary>
+<summary lang="id">2. Apa yang dicetak ini? <code>Serial.print("Hi "); Serial.println("there");</code></summary><div class="answer" lang="en"><b>Hi there</b> on one line, then a new line.</div>
+<div class="answer" lang="ar"><b>Hi there</b> في سطر واحد، ثم سطر جديد.</div>
+<div class="answer" lang="id"><b>Hi there</b> dalam satu baris, lalu baris baru.</div></details>
+<details><summary lang="en">3. What is the difference between <code>Serial.println(2 + 2);</code> and <code>Serial.println("2 + 2");</code>?</summary>
+<summary lang="ar">3. ما الفرق بين <code>Serial.println(2 + 2);</code> و <code>Serial.println("2 + 2");</code>؟</summary>
+<summary lang="id">3. Apa beda <code>Serial.println(2 + 2);</code> dan <code>Serial.println("2 + 2");</code>?</summary><div class="answer" lang="en">The first prints <b>4</b> (the board calculates). The second prints the text <b>2 + 2</b>.</div>
+<div class="answer" lang="ar">الأول يطبع <b>4</b> (اللوحة تحسب). والثاني يطبع النص <b>2 + 2</b>.</div>
+<div class="answer" lang="id">Yang pertama mencetak <b>4</b> (papan menghitung). Yang kedua mencetak teks <b>2 + 2</b>.</div></details>
+<details><summary lang="en">4. The IDE says <code>expected ';' before 'Serial'</code>. Where is the mistake?</summary>
+<summary lang="ar">4. تقول IDE: <code>expected ';' before 'Serial'</code>. أين الخطأ؟</summary>
+<summary lang="id">4. IDE bilang <code>expected ';' before 'Serial'</code>. Di mana kesalahannya?</summary><div class="answer" lang="en">A <code>;</code> is missing at the end of the line <b>before</b> the line that starts with <code>Serial</code>.</div>
+<div class="answer" lang="ar">ينقص <code>;</code> في نهاية السطر <b>الذي قبل</b> السطر الذي يبدأ بـ <code>Serial</code>.</div>
+<div class="answer" lang="id">Kurang <code>;</code> di akhir baris <b>sebelum</b> baris yang diawali <code>Serial</code>.</div></details>
+<details><summary lang="en">5. You see ⸮⸮⸮ in the Serial Monitor. What do you change?</summary>
+<summary lang="ar">5. ترى ⸮⸮⸮ في Serial Monitor. ماذا تغيّر؟</summary>
+<summary lang="id">5. Kamu melihat ⸮⸮⸮ di Serial Monitor. Apa yang kamu ubah?</summary><div class="answer" lang="en">Set the Serial Monitor speed to the same number as in <code>Serial.begin()</code>, for example 9600 baud.</div>
+<div class="answer" lang="ar">اضبط سرعة Serial Monitor على الرقم نفسه في <code>Serial.begin()</code>، مثلاً 9600 baud.</div>
+<div class="answer" lang="id">Atur kecepatan Serial Monitor ke angka yang sama dengan di <code>Serial.begin()</code>, misalnya 9600 baud.</div></details>
+<details><summary lang="en">6. Is <code>// say hello</code> sent to the board?</summary>
+<summary lang="ar">6. هل يُرسَل <code>// say hello</code> إلى اللوحة؟</summary>
+<summary lang="id">6. Apakah <code>// say hello</code> dikirim ke papan?</summary><div class="answer" lang="en">No. It is a comment, a note for people. The board ignores it.</div>
+<div class="answer" lang="ar">لا. هذا تعليق، ملاحظة للناس. تتجاهله اللوحة.</div>
+<div class="answer" lang="id">Tidak. Itu komentar, catatan untuk manusia. Papan mengabaikannya.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td><code>setup()</code></td><td lang="en">Runs once at the start</td>
+<td lang="ar">يعمل مرة واحدة في البداية</td>
+<td lang="id">Berjalan sekali di awal</td></tr>
+<tr><td><code>loop()</code></td><td lang="en">Runs again and again</td>
+<td lang="ar">يعمل مراراً وتكراراً</td>
+<td lang="id">Berjalan berulang-ulang</td></tr>
+<tr><td><code>Serial.begin(9600);</code></td><td lang="en">Start the Serial connection (in setup)</td>
+<td lang="ar">ابدأ اتصال Serial (في setup)</td>
+<td lang="id">Mulai sambungan Serial (di setup)</td></tr>
+<tr><td><code>Serial.print(…);</code></td><td lang="en">Print, stay on the same line</td>
+<td lang="ar">اطبع وابقَ في السطر نفسه</td>
+<td lang="id">Cetak, tetap di baris yang sama</td></tr>
+<tr><td><code>Serial.println(…);</code></td><td lang="en">Print, then go to a new line</td>
+<td lang="ar">اطبع ثم انتقل إلى سطر جديد</td>
+<td lang="id">Cetak, lalu pindah ke baris baru</td></tr>
+<tr><td><code>"text"</code> / <code>5 + 3</code></td><td lang="en">Text is printed as written / maths is calculated</td>
+<td lang="ar">النص يُطبع كما كُتب / الحساب يُحسب</td>
+<td lang="id">Teks dicetak seperti ditulis / hitungan dihitung</td></tr>
+<tr><td><code>// note</code></td><td lang="en">Comment: ignored by the board</td>
+<td lang="ar">تعليق: تتجاهله اللوحة</td>
+<td lang="id">Komentar: diabaikan papan</td></tr>
+<tr><td><code>;</code></td><td lang="en">Ends every statement</td>
+<td lang="ar">ينهي كل جملة</td>
+<td lang="id">Mengakhiri setiap pernyataan</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="0-3-board-and-breadboard.html" lang="en"><small>← Previous lesson</small>0.3 Meet your board and breadboard</a>
+<a href="0-3-board-and-breadboard.html" lang="ar"><small>→ الدرس السابق</small>0.3 تعرّف على لوحتك ولوحة التجارب</a>
+<a href="0-3-board-and-breadboard.html" lang="id"><small>← Pelajaran sebelumnya</small>0.3 Kenali papan dan breadboard-mu</a>
+<a class="next" href="1-2-variables-and-maths.html" lang="en"><small>Next lesson →</small>1.2 Variables and maths</a>
+<a class="next" href="1-2-variables-and-maths.html" lang="ar"><small>الدرس التالي ←</small>1.2 المتغيرات والحساب</a>
+<a class="next" href="1-2-variables-and-maths.html" lang="id"><small>Pelajaran berikutnya →</small>1.2 Variabel dan matematika</a>
+</nav>
+<footer lang="en">Arduino · Part 1 · Lesson 1.1</footer>
+<footer lang="ar">Arduino · الجزء 1 · الدرس 1.1</footer>
+<footer lang="id">Arduino · Bagian 1 · Pelajaran 1.1</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/arduino-sim.js"></script>
@@ -314,103 +544,103 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-flow"), {
     id: "arduino-1-1-turn-flow", kind: "turn",
-    title: "Wake up, then beep",
-    html: "<p>Make the board print <code>I am awake!</code> <b>one time</b> at the start. Then it prints <code>Beep</code> again and again, with a 1-second wait after each Beep.</p>",
+    title: {"en":"Wake up, then beep","ar":"استيقظ ثم أطلق صفيراً","id":"Bangun, lalu bunyi bip"},
+    html: {"en":"<p>Make the board print <code>I am awake!</code> <b>one time</b> at the start. Then it prints <code>Beep</code> again and again, with a 1-second wait after each Beep.</p>","ar":"<p>اجعل اللوحة تطبع <code>I am awake!</code> <b>مرة واحدة</b> في البداية. ثم تطبع <code>Beep</code> مراراً وتكراراً، مع انتظار ثانية واحدة بعد كل Beep.</p>","id":"<p>Buat papan mencetak <code>I am awake!</code> <b>satu kali</b> di awal. Lalu mencetak <code>Beep</code> berulang-ulang, dengan jeda 1 detik setelah setiap Beep.</p>"},
     starter: "void setup() {\n  Serial.begin(9600);\n  // print \"I am awake!\" here\n\n}\n\nvoid loop() {\n  // print \"Beep\" here, then wait 1 second\n\n}\n",
     example: "I am awake!\nBeep\nBeep\nBeep\n...",
-    exampleTitle: "Your output should look like this:",
-    exampleNote: "A new <code>Beep</code> appears every second, forever.",
+    exampleTitle: {"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"},
+    exampleNote: {"en":"A new <code>Beep</code> appears every second, forever.","ar":"يظهر <code>Beep</code> جديد كل ثانية، إلى الأبد.","id":"<code>Beep</code> baru muncul setiap detik, selamanya."},
     run: { loops: 4 },
-    hints: ["Things that happen once go in setup(). Things that repeat go in loop().", "Use Serial.println(\"Beep\"); and then delay(1000); inside loop()."],
+    hints: [{"en":"Things that happen once go in setup(). Things that repeat go in loop().","ar":"ما يحدث مرة واحدة يوضع في setup(). وما يتكرر يوضع في loop().","id":"Yang terjadi sekali ditaruh di setup(). Yang berulang ditaruh di loop()."}, {"en":"Use Serial.println(\"Beep\"); and then delay(1000); inside loop().","ar":"استخدم Serial.println(\"Beep\"); ثم delay(1000); داخل loop().","id":"Pakai Serial.println(\"Beep\"); lalu delay(1000); di dalam loop()."}],
     checks: [
-      { label: "The first line is <code>I am awake!</code>", test: function (r) { return lines(r)[0] === "I am awake!" || (r.lines.length ? "Your first line is: " + r.lines[0] : "Nothing was printed."); } },
-      { label: "<code>I am awake!</code> is printed only once", test: function (r) { var n = h.count("I am awake!")(r); return n === 1 || (n > 1 ? "It is printed " + n + " times. Is it inside loop()?" : false); } },
-      { label: "<code>Beep</code> is printed again and again", test: function (r) { return h.count("Beep")(r) >= 3 || "Beep must be inside loop()."; } },
-      { label: "Waits 1 second after each Beep: <code>delay(1000);</code>", test: h.codeHas(/delay\s*\(\s*1000\s*\)/) }
+      { label: {"en":"The first line is <code>I am awake!</code>","ar":"السطر الأول هو <code>I am awake!</code>","id":"Baris pertama adalah <code>I am awake!</code>"}, test: function (r) { return lines(r)[0] === {"en":"I am awake!","ar":"I am awake!","id":"I am awake!"} || (r.lines.length ? "Your first line is: " + r.lines[0] : "Nothing was printed."); } },
+      { label: I18N.t({"en":"<code>I am awake!</code> is printed only once","ar":"<code>I am awake!</code> تُطبع مرة واحدة فقط","id":"<code>I am awake!</code> hanya dicetak sekali"}), test: function (r) { var n = h.count(I18N.t({"en":"I am awake!","ar":"I am awake!","id":"I am awake!"}))(r); return n === 1 || (n > 1 ? "It is printed " + n + I18N.t({"en":" times. Is it inside loop()?","ar":" مرات. هل هي داخل loop()؟","id":" kali. Apakah ada di dalam loop()?"}) : false); } },
+      { label: {"en":"<code>Beep</code> is printed again and again","ar":"<code>Beep</code> تُطبع مراراً وتكراراً","id":"<code>Beep</code> dicetak berulang-ulang"}, test: function (r) { return h.count("Beep")(r) >= 3 || {"en":"Beep must be inside loop().","ar":"يجب أن تكون Beep داخل loop().","id":"Beep harus ada di dalam loop()."}; } },
+      { label: {"en":"Waits 1 second after each Beep: <code>delay(1000);</code>","ar":"ينتظر ثانية بعد كل Beep: <code>delay(1000);</code>","id":"Menunggu 1 detik setelah setiap Beep: <code>delay(1000);</code>"}, test: h.codeHas(/delay\s*\(\s*1000\s*\)/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-print"), {
     id: "arduino-1-1-turn-print", kind: "turn",
-    title: "Three colours on one line",
-    html: "<p>Print three colours on one line, then Yellow, then the answer of <code>5 + 3</code>. Use <code>print</code> for Red and Green. The <b>8</b> must be calculated by the board.</p>",
+    title: {"en":"Three colours on one line","ar":"ثلاثة ألوان في سطر واحد","id":"Tiga warna dalam satu baris"},
+    html: {"en":"<p>Print three colours on one line, then Yellow, then the answer of <code>5 + 3</code>. Use <code>print</code> for Red and Green. The <b>8</b> must be calculated by the board.</p>","ar":"<p>اطبع ثلاثة ألوان في سطر واحد، ثم Yellow، ثم ناتج <code>5 + 3</code>. استخدم <code>print</code> لـ Red و Green. يجب أن تحسب اللوحة العدد <b>8</b>.</p>","id":"<p>Cetak tiga warna dalam satu baris, lalu Yellow, lalu hasil <code>5 + 3</code>. Pakai <code>print</code> untuk Red dan Green. Angka <b>8</b> harus dihitung oleh papan.</p>"},
     example: "Red Green Blue\nYellow\n8",
-    exampleTitle: "The Serial Monitor must show exactly this:",
+    exampleTitle: {"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"},
     starter: "void setup() {\n  Serial.begin(9600);\n  // your code here\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Serial.print(\"Red \"); keeps the cursor on the same line. Do not forget the space after Red.", "Blue needs println, so Yellow starts on a new line.", "For the 8, write Serial.println(5 + 3); with no quotes."],
+    hints: [{"en":"Serial.print(\"Red \"); keeps the cursor on the same line. Do not forget the space after Red.","ar":"Serial.print(\"Red \"); تُبقي المؤشر في السطر نفسه. لا تنسَ المسافة بعد Red.","id":"Serial.print(\"Red \"); membuat kursor tetap di baris yang sama. Jangan lupa spasi setelah Red."}, {"en":"Blue needs println, so Yellow starts on a new line.","ar":"Blue تحتاج println، حتى تبدأ Yellow في سطر جديد.","id":"Blue butuh println, supaya Yellow mulai di baris baru."}, {"en":"For the 8, write Serial.println(5 + 3); with no quotes.","ar":"للعدد 8 اكتب Serial.println(5 + 3); بلا علامات اقتباس.","id":"Untuk angka 8 tulis Serial.println(5 + 3); tanpa tanda kutip."}],
     checks: [
-      { label: "The output is exactly the 3 lines above", test: function (r) { return h.outIs("Red Green Blue\nYellow\n8")(r) || "Check spaces, capital letters and new lines."; } },
-      { label: "Uses <code>Serial.print</code> at least 2 times", test: h.uses("Serial.print", 2) },
-      { label: "The board calculates <code>5 + 3</code> (no quotes)", test: h.codeHas(/5\s*\+\s*3/) }
+      { label: {"en":"The output is exactly the 3 lines above","ar":"النتيجة هي الأسطر الثلاثة أعلاه بالضبط","id":"Hasilnya persis tiga baris di atas"}, test: function (r) { return h.outIs("Red Green Blue\nYellow\n8")(r) || {"en":"Check spaces, capital letters and new lines.","ar":"تحقق من المسافات وحالة الأحرف والأسطر الجديدة.","id":"Periksa spasi, huruf besar-kecil, dan baris baru."}; } },
+      { label: {"en":"Uses <code>Serial.print</code> at least 2 times","ar":"يستخدم <code>Serial.print</code> مرتين على الأقل","id":"Memakai <code>Serial.print</code> paling sedikit 2 kali"}, test: h.uses("Serial.print", 2) },
+      { label: {"en":"The board calculates <code>5 + 3</code> (no quotes)","ar":"اللوحة تحسب <code>5 + 3</code> (بلا علامات اقتباس)","id":"Papan menghitung <code>5 + 3</code> (tanpa tanda kutip)"}, test: h.codeHas(/5\s*\+\s*3/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-card"), {
     id: "arduino-1-1-turn-card", kind: "turn",
-    title: "A name card that repeats",
-    html: "<p>Change the name card so it is printed <b>again every 2 seconds</b>. Keep <code>Serial.begin(9600);</code> in setup().</p>",
+    title: {"en":"A name card that repeats","ar":"بطاقة اسم تتكرر","id":"Kartu nama yang berulang"},
+    html: {"en":"<p>Change the name card so it is printed <b>again every 2 seconds</b>. Keep <code>Serial.begin(9600);</code> in setup().</p>","ar":"<p>غيّر بطاقة الاسم لتُطبع <b>من جديد كل ثانيتين</b>. أبقِ <code>Serial.begin(9600);</code> في setup().</p>","id":"<p>Ubah kartu nama supaya dicetak <b>lagi setiap 2 detik</b>. Biarkan <code>Serial.begin(9600);</code> di setup().</p>"},
     starter: "void setup() {\n  Serial.begin(9600);\n  Serial.println(\"==========\");\n  Serial.println(\"  Name: Sara\");\n  Serial.println(\"==========\");\n}\n\nvoid loop() {\n}\n",
     example: "==========\n  Name: Sara\n==========\n==========\n  Name: Sara\n==========\n...",
-    exampleTitle: "Your output should look like this:",
-    exampleNote: "The card appears again every 2 seconds.",
+    exampleTitle: {"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"},
+    exampleNote: {"en":"The card appears again every 2 seconds.","ar":"تظهر البطاقة من جديد كل ثانيتين.","id":"Kartu muncul lagi setiap 2 detik."},
     run: { loops: 3 },
-    hints: ["Move the three println lines from setup() into loop().", "Add delay(2000); at the end of loop()."],
+    hints: [{"en":"Move the three println lines from setup() into loop().","ar":"انقل أسطر println الثلاثة من setup() إلى loop().","id":"Pindahkan tiga baris println dari setup() ke loop()."}, {"en":"Add delay(2000); at the end of loop().","ar":"أضف delay(2000); في نهاية loop().","id":"Tambahkan delay(2000); di akhir loop()."}],
     checks: [
-      { label: "The card is printed more than once", test: function (r) { return h.count("Name:")(r) >= 2 || "The card lines must be in loop()."; } },
-      { label: "Waits 2 seconds: <code>delay(2000);</code>", test: h.codeHas(/delay\s*\(\s*2000\s*\)/) },
-      { label: "Prints a line with <code>Name:</code>", test: h.has("Name:") }
+      { label: {"en":"The card is printed more than once","ar":"البطاقة تُطبع أكثر من مرة","id":"Kartu dicetak lebih dari sekali"}, test: function (r) { return h.count("Name:")(r) >= 2 || {"en":"The card lines must be in loop().","ar":"يجب أن تكون أسطر البطاقة في loop().","id":"Baris-baris kartu harus ada di loop()."}; } },
+      { label: {"en":"Waits 2 seconds: <code>delay(2000);</code>","ar":"ينتظر ثانيتين: <code>delay(2000);</code>","id":"Menunggu 2 detik: <code>delay(2000);</code>"}, test: h.codeHas(/delay\s*\(\s*2000\s*\)/) },
+      { label: {"en":"Prints a line with <code>Name:</code>","ar":"يطبع سطراً فيه <code>Name:</code>","id":"Mencetak baris dengan <code>Name:</code>"}, test: h.has("Name:") }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-bugs"), {
     id: "arduino-1-1-turn-bugs", kind: "turn",
-    title: "Fix the robot",
-    html: "<p>This code has <b>3 bugs</b>. Click <b>Check</b> to see the first error and its line number. Fix it, check again, and repeat.</p>",
+    title: {"en":"Fix the robot","ar":"أصلح الروبوت","id":"Perbaiki robotnya"},
+    html: {"en":"<p>This code has <b>3 bugs</b>. Click <b>Check</b> to see the first error and its line number. Fix it, check again, and repeat.</p>","ar":"<p>في هذا الكود <b>3 أخطاء</b>. اضغط <b>Check</b> لترى أول خطأ ورقم سطره. أصلحه، وافحص من جديد، وكرّر.</p>","id":"<p>Kode ini punya <b>3 bug</b>. Klik <b>Cek</b> untuk melihat error pertama dan nomor barisnya. Perbaiki, cek lagi, lalu ulangi.</p>"},
     example: "Hello, I am a robot\nBeep boop\nReady!",
-    exampleTitle: "When it works, the Serial Monitor shows exactly this:",
+    exampleTitle: {"en":"When it works, the Serial Monitor shows exactly this:","ar":"عندما يعمل، يعرض Serial Monitor هذا بالضبط:","id":"Kalau sudah benar, Serial Monitor menampilkan persis ini:"},
     starter: "void setup() {\n  Serial.begin(9600)\n  Serial.println(\"Hello, I am a robot\");\n  serial.println(\"Beep boop\");\n  Serial.println(\"Ready!);\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Read the red message: it gives the line number.", "Look for a missing ;, a small s that should be a capital S, and a missing \"."],
+    hints: [{"en":"Read the red message: it gives the line number.","ar":"اقرأ الرسالة الحمراء: فيها رقم السطر.","id":"Baca pesan merahnya: di situ ada nomor barisnya."}, {"en":"Look for a missing ;, a small s that should be a capital S, and a missing \".","ar":"ابحث عن ; ناقصة، وعن s صغيرة يجب أن تكون S كبيرة، وعن \" ناقصة.","id":"Cari ; yang hilang, s kecil yang seharusnya S besar, dan \" yang hilang."}],
     checks: [
-      { label: "No errors", test: function () { return true; } },
-      { label: "Prints the 3 lines exactly", test: h.outIs("Hello, I am a robot\nBeep boop\nReady!") }
+      { label: {"en":"No errors","ar":"لا أخطاء","id":"Tidak ada error"}, test: function () { return true; } },
+      { label: {"en":"Prints the 3 lines exactly","ar":"يطبع الأسطر الثلاثة بالضبط","id":"Mencetak tiga baris persis seperti contoh"}, test: h.outIs("Hello, I am a robot\nBeep boop\nReady!") }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-baud"), {
     id: "arduino-1-1-turn-baud", kind: "turn",
-    title: "Go faster",
-    html: "<p>Start the Serial connection at speed <b>115200</b> and print <code>Fast!</code>. (In Arduino IDE you must then set the Serial Monitor to 115200 baud too. The checker always matches the speed.)</p>",
+    title: {"en":"Go faster","ar":"أسرع","id":"Lebih cepat"},
+    html: {"en":"<p>Start the Serial connection at speed <b>115200</b> and print <code>Fast!</code>. (In Arduino IDE you must then set the Serial Monitor to 115200 baud too. The checker always matches the speed.)</p>","ar":"<p>ابدأ اتصال Serial بسرعة <b>115200</b> واطبع <code>Fast!</code>. (في Arduino IDE يجب أن تضبط Serial Monitor على 115200 baud أيضاً. أما الفاحص فيطابق السرعة دائماً.)</p>","id":"<p>Mulai sambungan Serial dengan kecepatan <b>115200</b> dan cetak <code>Fast!</code>. (Di Arduino IDE kamu juga harus mengatur Serial Monitor ke 115200 baud. Pemeriksa di sini selalu menyamakan kecepatannya.)</p>"},
     starter: "void setup() {\n  Serial.begin(9600);\n  Serial.println(\"Slow\");\n}\n\nvoid loop() {\n}\n",
     example: "Fast!",
-    exampleTitle: "The Serial Monitor must show:",
+    exampleTitle: {"en":"The Serial Monitor must show:","ar":"يجب أن يعرض Serial Monitor:","id":"Serial Monitor harus menampilkan:"},
     run: { loops: 2 },
-    hints: ["Change the number inside Serial.begin( ).", "Change the text \"Slow\" to \"Fast!\"."],
+    hints: [{"en":"Change the number inside Serial.begin( ).","ar":"غيّر الرقم داخل Serial.begin( ).","id":"Ubah angka di dalam Serial.begin( )."}, {"en":"Change the text \"Slow\" to \"Fast!\".","ar":"غيّر النص \"Slow\" إلى \"Fast!\".","id":"Ubah teks \"Slow\" menjadi \"Fast!\"."}],
     checks: [
-      { label: "Uses <code>Serial.begin(115200);</code>", test: h.codeHas(/Serial\.begin\s*\(\s*115200\s*\)/) },
-      { label: "Prints <code>Fast!</code>", test: function (r) { return lines(r).indexOf("Fast!") >= 0; } }
+      { label: {"en":"Uses <code>Serial.begin(115200);</code>","ar":"يستخدم <code>Serial.begin(115200);</code>","id":"Memakai <code>Serial.begin(115200);</code>"}, test: h.codeHas(/Serial\.begin\s*\(\s*115200\s*\)/) },
+      { label: {"en":"Prints <code>Fast!</code>","ar":"يطبع <code>Fast!</code>","id":"Mencetak <code>Fast!</code>"}, test: function (r) { return lines(r).indexOf("Fast!") >= 0; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-1-test", kind: "project",
-    title: "My name card",
-    html: "<p>Write a name card about you, from an empty sketch. Use what you learned in all parts of this lesson. Try it in Tinkercad or on your board, then check it here.</p>",
+    title: {"en":"My name card","ar":"بطاقة اسمي","id":"Kartu namaku"},
+    html: {"en":"<p>Write a name card about you, from an empty sketch. Use what you learned in all parts of this lesson. Try it in Tinkercad or on your board, then check it here.</p>","ar":"<p>اكتب بطاقة اسم عنك، من sketch فارغ. استخدم ما تعلمته في كل أجزاء هذا الدرس. جرّبها في Tinkercad أو على لوحتك، ثم افحصها هنا.</p>","id":"<p>Tulis kartu nama tentang dirimu, mulai dari sketch kosong. Pakai yang sudah kamu pelajari di semua bagian pelajaran ini. Coba di Tinkercad atau di papanmu, lalu cek di sini.</p>"},
     starter: "// My name card\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     example: "====================\n  Name: Sara\n  Class: 7B\n  School: Al Noor School\n  Favourite number: 7\n====================",
-    exampleTitle: "Your output should look like this (with your own details):",
-    exampleNote: "You may add more lines. The card is printed <b>once</b> and does not repeat.",
+    exampleTitle: {"en":"Your output should look like this (with your own details):","ar":"يجب أن تبدو نتيجتك هكذا (مع بياناتك أنت):","id":"Hasilmu harus seperti ini (dengan datamu sendiri):"},
+    exampleNote: {"en":"You may add more lines. The card is printed <b>once</b> and does not repeat.","ar":"يمكنك إضافة أسطر أخرى. تُطبع البطاقة <b>مرة واحدة</b> ولا تتكرر.","id":"Kamu boleh menambah baris lain. Kartu dicetak <b>sekali</b> dan tidak berulang."},
     run: { loops: 3 },
-    hints: ["Start with Serial.begin(9600); in setup().", "A border line: Serial.println(\"==========\");", "For the number line: Serial.print(\"Favourite number: \"); then Serial.println(7);", "Everything goes in setup(), so it is printed only once."],
+    hints: [{"en":"Start with Serial.begin(9600); in setup().","ar":"ابدأ بـ Serial.begin(9600); في setup().","id":"Mulai dengan Serial.begin(9600); di setup()."}, {"en":"A border line: Serial.println(\"==========\");","ar":"سطر الإطار: Serial.println(\"==========\");","id":"Baris bingkai: Serial.println(\"==========\");"}, {"en":"For the number line: Serial.print(\"Favourite number: \"); then Serial.println(7);","ar":"لسطر الرقم: Serial.print(\"Favourite number: \"); ثم Serial.println(7);","id":"Untuk baris angka: Serial.print(\"Favourite number: \"); lalu Serial.println(7);"}, {"en":"Everything goes in setup(), so it is printed only once.","ar":"كل شيء في setup()، فيُطبع مرة واحدة فقط.","id":"Semuanya di setup(), jadi dicetak sekali saja."}],
     checks: [
-      { label: "Prints at least 5 lines", test: function (r) { return r.lines.length >= 5 || "You have " + r.lines.length + " lines."; } },
-      { label: "The first and the last line are borders of at least 10 <code>=</code> signs", test: function (r) { var l = lines(r); return l.length > 1 && /^={10,}$/.test(l[0]) && /^={10,}$/.test(l[l.length - 1]); } },
-      { label: "One line starts with <code>Name:</code>", test: function (r) { return lines(r).some(function (l) { return /^Name:\s*\S/.test(l); }); } },
-      { label: "Uses both <code>Serial.print</code> and <code>Serial.println</code>", test: function (r) { return h.uses("Serial.print")(r) && h.uses("Serial.println")(r); } },
-      { label: "Prints a number without quotes, like <code>Serial.println(7);</code>", test: h.codeHas(/Serial\.print(?:ln)?\s*\(\s*[-(]?\s*\d/) },
-      { label: "Has a comment (<code>//</code>)", test: h.comment() },
-      { label: "The card is printed only once", test: function (r) { var n = h.count("Name:")(r); return n <= 1 || "It is printed " + n + " times. Put it in setup()."; } }
+      { label: {"en":"Prints at least 5 lines","ar":"يطبع 5 أسطر على الأقل","id":"Mencetak paling sedikit 5 baris"}, test: function (r) { return r.lines.length >= 5 || "You have " + r.lines.length + " lines."; } },
+      { label: {"en":"The first and the last line are borders of at least 10 <code>=</code> signs","ar":"السطر الأول والأخير إطاران من 10 علامات <code>=</code> على الأقل","id":"Baris pertama dan terakhir adalah bingkai berisi paling sedikit 10 tanda <code>=</code>"}, test: function (r) { var l = lines(r); return l.length > 1 && /^={10,}$/.test(l[0]) && /^={10,}$/.test(l[l.length - 1]); } },
+      { label: {"en":"One line starts with <code>Name:</code>","ar":"سطر واحد يبدأ بـ <code>Name:</code>","id":"Satu baris diawali <code>Name:</code>"}, test: function (r) { return lines(r).some(function (l) { return /^Name:\s*\S/.test(l); }); } },
+      { label: {"en":"Uses both <code>Serial.print</code> and <code>Serial.println</code>","ar":"يستخدم <code>Serial.print</code> و <code>Serial.println</code> معاً","id":"Memakai <code>Serial.print</code> dan <code>Serial.println</code> sekaligus"}, test: function (r) { return h.uses("Serial.print")(r) && h.uses("Serial.println")(r); } },
+      { label: {"en":"Prints a number without quotes, like <code>Serial.println(7);</code>","ar":"يطبع عدداً بلا علامات اقتباس، مثل <code>Serial.println(7);</code>","id":"Mencetak angka tanpa tanda kutip, seperti <code>Serial.println(7);</code>"}, test: h.codeHas(/Serial\.print(?:ln)?\s*\(\s*[-(]?\s*\d/) },
+      { label: {"en":"Has a comment (<code>//</code>)","ar":"فيه تعليق (<code>//</code>)","id":"Ada komentar (<code>//</code>)"}, test: h.comment() },
+      { label: I18N.t({"en":"The card is printed only once","ar":"البطاقة تُطبع مرة واحدة فقط","id":"Kartu hanya dicetak sekali"}), test: function (r) { var n = h.count("Name:")(r); return n <= 1 || "It is printed " + n + I18N.t({"en":" times. Put it in setup().","ar":" مرات. ضعها في setup().","id":" kali. Taruh di setup()."}); } }
     ]
   });
 })();
@@ -421,9 +651,9 @@ void loop() {
   /* bug hunt */
   var lines = [
     { t: "void setup() {" },
-    { t: "  Serial.begin(9600)", bug: "A <b>;</b> is missing at the end of this line.", err: "error: expected ';' before 'serial'", fix: "  Serial.begin(9600);" },
-    { t: "  serial.println(\"My robot\");", bug: "<b>serial</b> must start with a capital letter: <b>Serial</b>.", err: "error: 'serial' was not declared in this scope; did you mean 'Serial'?", fix: "  Serial.println(\"My robot\");" },
-    { t: "  Serial.println(\"is ready);", bug: "The text has an opening <b>\"</b> but no closing <b>\"</b>.", err: "error: missing terminating \" character", fix: "  Serial.println(\"is ready\");" },
+    { t: "  Serial.begin(9600)", bug: {"en":"A <b>;</b> is missing at the end of this line.","ar":"ينقص <b>;</b> في نهاية هذا السطر.","id":"Kurang <b>;</b> di akhir baris ini."}, err: "error: expected ';' before 'serial'", fix: "  Serial.begin(9600);" },
+    { t: "  serial.println(\"My robot\");", bug: {"en":"<b>serial</b> must start with a capital letter: <b>Serial</b>.","ar":"الكلمة <b>serial</b> يجب أن تبدأ بحرف كبير: <b>Serial</b>.","id":"Kata <b>serial</b> harus diawali huruf besar: <b>Serial</b>."}, err: "error: 'serial' was not declared in this scope; did you mean 'Serial'?", fix: "  Serial.println(\"My robot\");" },
+    { t: "  Serial.println(\"is ready);", bug: {"en":"The text has an opening <b>\"</b> but no closing <b>\"</b>.","ar":"في النص <b>\"</b> افتتاحية بلا <b>\"</b> إغلاق.","id":"Teks punya <b>\"</b> pembuka tetapi tidak ada <b>\"</b> penutup."}, err: "error: missing terminating \" character", fix: "  Serial.println(\"is ready\");" },
     { t: "}" },
     { t: "" },
     { t: "void loop() {" },
@@ -437,16 +667,16 @@ void loop() {
       var b = document.createElement("button");
       b.type = "button";
       b.innerHTML = "<i>" + (i + 1) + "</i>" + (window.highlightArduino(l.t) || " ");
-      b.setAttribute("aria-label", "Line " + (i + 1) + ": " + (l.t.trim() || "empty line"));
+      b.setAttribute("aria-label", I18N.t({en:"Line ",ar:"السطر ",id:"Baris "}) + (i + 1) + ": " + (l.t.trim() || I18N.t({en:"empty line",ar:"سطر فارغ",id:"baris kosong"})));
       b.addEventListener("click", function () { pick(b, l, i); });
       box.appendChild(b);
     });
-    out.innerHTML = "<b>Bugs found: 0 of 3.</b> Click a line you think is wrong.";
+    out.innerHTML = I18N.t({"en":"<b>Bugs found: 0 of 3.</b> Click a line you think is wrong.","ar":"<b>الأخطاء التي وُجدت: 0 من 3.</b> اضغط سطراً تظن أنه خاطئ.","id":"<b>Bug ditemukan: 0 dari 3.</b> Klik baris yang menurutmu salah."});
   }
   function pick(b, l, i) {
     if (!l.bug) {
       b.classList.add("fine");
-      out.innerHTML = "<b>Bugs found: " + found + " of 3.</b> Line " + (i + 1) + " is fine. Keep looking!";
+      out.innerHTML = I18N.t({"en":"<b>Bugs found: ","ar":"<b>الأخطاء التي وُجدت: ","id":"<b>Bug ditemukan: "}) + found + I18N.t({"en":" of 3.</b> Line ","ar":" من 3.</b> السطر ","id":" dari 3.</b> Baris "}) + (i + 1) + I18N.t({"en":" is fine. Keep looking!","ar":" سليم. تابع البحث!","id":" sudah benar. Terus cari!"});
       return;
     }
     if (!b.classList.contains("found")) {
@@ -454,9 +684,9 @@ void loop() {
       b.classList.add("found");
       b.innerHTML = "<i>" + (i + 1) + "</i>" + window.highlightArduino(l.fix);
     }
-    out.innerHTML = "<b>Bugs found: " + found + " of 3.</b> Line " + (i + 1) + ": " + l.bug +
+    out.innerHTML = I18N.t({"en":"<b>Bugs found: ","ar":"<b>الأخطاء التي وُجدت: ","id":"<b>Bug ditemukan: "}) + found + I18N.t({"en":" of 3.</b> Line ","ar":" من 3.</b> السطر ","id":" dari 3.</b> Baris "}) + (i + 1) + ": " + I18N.t(l.bug) +
       '<span class="errmsg">' + l.err.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
-      (found === 3 ? "<p><b>All 3 fixed!</b> The green lines show the corrected code.</p>" : "");
+      (found === 3 ? I18N.t({"en":"<p><b>All 3 fixed!</b> The green lines show the corrected code.</p>","ar":"<p><b>أُصلحت الثلاثة!</b> الأسطر الخضراء تُظهر الكود بعد التصحيح.</p>","id":"<p><b>Ketiganya sudah diperbaiki!</b> Baris hijau menunjukkan kode yang sudah benar.</p>"}) : "");
   }
   build();
   document.getElementById("bugReset").addEventListener("click", build);
@@ -466,7 +696,7 @@ void loop() {
   var junk = { "300 baud": "⸮⸮⸮x⸮⸮⸮⸮x⸮⸮⸮", "4800 baud": "⸮H⸮l⸮⸮o⸮⸮", "115200 baud": "⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮⸮" };
   function baud() {
     var v = sel.value;
-    bo.textContent = v === "9600 baud" ? "Hello!\nHello!\nHello!\n\n(Speeds match: clear text.)" : junk[v] + "\n" + junk[v] + "\n\n(Speeds do not match: strange symbols.)";
+    bo.textContent = v === "9600 baud" ? "Hello!\nHello!\nHello!\n\n" + I18N.t({"en": "(Speeds match: clear text.)", "ar": "(السرعتان متطابقتان: نص واضح.)", "id": "(Kecepatan sama: teks jelas.)"}) : junk[v] + "\n" + junk[v] + "\n\n" + I18N.t({"en": "(Speeds do not match: strange symbols.)", "ar": "(السرعتان غير متطابقتين: رموز غريبة.)", "id": "(Kecepatan tidak sama: simbol aneh.)"});
   }
   sel.addEventListener("change", baud);
   baud();
