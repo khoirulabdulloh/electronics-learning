@@ -191,6 +191,8 @@
     var d = UI[lang] || {};
     return fill(Object.prototype.hasOwnProperty.call(d, key) ? d[key] : key, vars);
   }
+  /* text with {name} holes: I18N.f({ en: "Line {n} is fine", ar: "...", id: "..." }, { n: 3 }) */
+  function f(obj, vars) { return fill(t(obj), vars); }
   function t(obj) {
     if (obj == null) return "";
     if (typeof obj === "string") return obj;
@@ -279,5 +281,5 @@
     }
   }
 
-  window.I18N = { lang: lang, dir: (LANGS[lang] || LANGS.en).dir, langs: avail, t: t, ui: ui, apply: apply, isolate: isolate, draft: !!DRAFT[lang] };
+  window.I18N = { lang: lang, dir: (LANGS[lang] || LANGS.en).dir, langs: avail, t: t, f: f, ui: ui, apply: apply, isolate: isolate, draft: !!DRAFT[lang] };
 })();

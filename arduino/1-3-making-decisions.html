@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="اتخاذ القرارات" data-title-id="Membuat Keputusan" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Making Decisions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .temp-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 12px; }
   .temp-row input[type=range] { flex: 1 1 220px; accent-color: var(--amp); }
@@ -25,133 +26,243 @@
   .compare code { font-size: 1.3rem; display: block; margin-bottom: 2px; }
   .compare span { font-size: 0.95rem; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 1</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 1.3</span>
-      <h1>Making decisions</h1>
-      <p>Programs can choose. With <mark>if</mark> and <mark>else</mark> the board checks a question, like "Is it hotter than 25 degrees?", and does different things for yes and no.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <path d="M170 24 l70 46 l-70 46 l-70 -46 z" fill="#FDEEE3" stroke="#D9621E" stroke-width="3"/>
-        <text x="170" y="66" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">temperature</text>
-        <text x="170" y="84" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">&gt; 25 ?</text>
-        <path d="M100 70 H60 V140" stroke="#1E8C5A" stroke-width="3" fill="none"/>
-        <path d="M240 70 H280 V140" stroke="#C62F2F" stroke-width="3" fill="none"/>
-        <text x="78" y="62" font-size="13" font-weight="700" fill="#1E8C5A">yes</text>
-        <text x="252" y="62" font-size="13" font-weight="700" fill="#C62F2F">no</text>
-        <rect x="10" y="140" width="110" height="50" rx="10" fill="#E3F4EB" stroke="#1E8C5A" stroke-width="2"/>
-        <text x="65" y="162" font-size="12" fill="#1B2A41" text-anchor="middle">"Hot. Drink</text>
-        <text x="65" y="178" font-size="12" fill="#1B2A41" text-anchor="middle">water." + light</text>
-        <rect x="220" y="140" width="110" height="50" rx="10" fill="#FBE6E6" stroke="#C62F2F" stroke-width="2"/>
-        <text x="275" y="170" font-size="12" fill="#1B2A41" text-anchor="middle">"Nice weather."</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#if">1. if and else</a></li>
-      <li><a href="#compare">2. Comparing values</a></li>
-      <li><a href="#project">3. Project: weather advice</a></li>
-      <li><a href="#evenodd">4. Project: even or odd blinker</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Tinkercad or Arduino IDE 2</b><span>Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span></div>
-      <div><b>No wiring</b><span>We use the board's own <b>L</b> light (pin 13).</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Condition</strong> – a yes/no question in code, like <code>temperature &gt; 25</code></li>
-      <li><strong>true / false</strong> – the answer to a condition: yes or no</li>
-      <li><strong>if</strong> – do this only when the condition is true</li>
-      <li><strong>else</strong> – otherwise, do this</li>
-      <li><strong>LED_BUILTIN</strong> – the small L light on the board</li>
-      <li><strong>HIGH / LOW</strong> – on / off</li>
-    </ul>
-  </section>
-
-  <section class="part" id="if">
-    <span class="part-num">Part 1</span>
-    <h2>if and else</h2>
-    <p class="lead">The code inside <code>{ }</code> after <code>if</code> runs <mark>only when the condition is true</mark>. The code after <code>else</code> runs when it is false.</p>
-<pre data-hl>
-if (temperature > 25) {
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 1</span>
+<span class="crumb" lang="ar">Arduino · الجزء 1</span>
+<span class="crumb" lang="id">Arduino · Bagian 1</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 1.3</span>
+<span class="part-num" lang="ar">الدرس 1.3</span>
+<span class="part-num" lang="id">Pelajaran 1.3</span>
+<h1 lang="en">Making decisions</h1>
+<h1 lang="ar">اتخاذ القرارات</h1>
+<h1 lang="id">Membuat keputusan</h1>
+<p lang="en">Programs can choose. With <mark>if</mark> and <mark>else</mark> the board checks a question, like "Is it hotter than 25 degrees?", and does different things for yes and no.</p>
+<p lang="ar">تستطيع البرامج أن تختار. بالأمرين <mark>if</mark> و <mark>else</mark> تفحص اللوحة سؤالاً مثل «هل الحرارة أعلى من 25 درجة؟» وتفعل أشياء مختلفة للنعم ولا.</p>
+<p lang="id">Program bisa memilih. Dengan <mark>if</mark> dan <mark>else</mark>, papan memeriksa sebuah pertanyaan, misalnya “Apakah suhunya lebih dari 25 derajat?”, lalu melakukan hal berbeda untuk ya dan tidak.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<path d="M170 24 l70 46 l-70 46 l-70 -46 z" fill="#FDEEE3" stroke="#D9621E" stroke-width="3"></path>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="en" text-anchor="middle" x="170" y="66">temperature</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="ar" text-anchor="middle" x="170" y="66">الحرارة</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="id" text-anchor="middle" x="170" y="66">suhu</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="170" y="84">&gt; 25 ?</text>
+<path d="M100 70 H60 V140" fill="none" stroke="#1E8C5A" stroke-width="3"></path>
+<path d="M240 70 H280 V140" fill="none" stroke="#C62F2F" stroke-width="3"></path>
+<text fill="#1E8C5A" font-size="13" font-weight="700" lang="en" x="78" y="62">yes</text>
+<text fill="#1E8C5A" font-size="13" font-weight="700" lang="ar" x="78" y="62">نعم</text>
+<text fill="#1E8C5A" font-size="13" font-weight="700" lang="id" x="78" y="62">ya</text>
+<text fill="#C62F2F" font-size="13" font-weight="700" lang="en" x="252" y="62">no</text>
+<text fill="#C62F2F" font-size="13" font-weight="700" lang="ar" x="252" y="62">لا</text>
+<text fill="#C62F2F" font-size="13" font-weight="700" lang="id" x="252" y="62">tidak</text>
+<rect fill="#E3F4EB" height="50" rx="10" stroke="#1E8C5A" stroke-width="2" width="110" x="10" y="140"></rect>
+<text fill="#1B2A41" font-size="12" text-anchor="middle" x="65" y="162">"Hot. Drink</text>
+<text fill="#1B2A41" font-size="12" text-anchor="middle" x="65" y="178">water." + light</text>
+<rect fill="#FBE6E6" height="50" rx="10" stroke="#C62F2F" stroke-width="2" width="110" x="220" y="140"></rect>
+<text fill="#1B2A41" font-size="12" text-anchor="middle" x="275" y="170">"Nice weather."</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#if" lang="en">1. if and else</a>
+<a href="#if" lang="ar">1. if و else</a>
+<a href="#if" lang="id">1. if dan else</a></li>
+<li><a href="#compare" lang="en">2. Comparing values</a>
+<a href="#compare" lang="ar">2. مقارنة القيم</a>
+<a href="#compare" lang="id">2. Membandingkan nilai</a></li>
+<li><a href="#project" lang="en">3. Project: weather advice</a>
+<a href="#project" lang="ar">3. مشروع: نصيحة الطقس</a>
+<a href="#project" lang="id">3. Proyek: saran cuaca</a></li>
+<li><a href="#evenodd" lang="en">4. Project: even or odd blinker</a>
+<a href="#evenodd" lang="ar">4. مشروع: وميض زوجي أو فردي</a>
+<a href="#evenodd" lang="id">4. Proyek: kedip genap atau ganjil</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b>Tinkercad or Arduino IDE 2</b><span lang="en">Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span>
+<span lang="ar">مثل <a href="1-1-talk-to-your-computer.html">الدرس 1.1</a>.</span>
+<span lang="id">Sama seperti <a href="1-1-talk-to-your-computer.html">Pelajaran 1.1</a>.</span></div>
+<div><b lang="en">No wiring</b>
+<b lang="ar">بلا توصيل</b>
+<b lang="id">Tanpa rangkaian</b><span lang="en">We use the board's own <b>L</b> light (pin 13).</span>
+<span lang="ar">نستخدم ضوء <b>L</b> الموجود على اللوحة (الدبوس 13).</span>
+<span lang="id">Kita memakai lampu <b>L</b> bawaan papan (pin 13).</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Condition</strong> – a yes/no question in code, like <code>temperature &gt; 25</code></li>
+<li lang="ar"><strong>Condition</strong> (شرط) – سؤال بنعم/لا في الكود، مثل <code>temperature &gt; 25</code></li>
+<li lang="id"><strong>Condition</strong> (kondisi) – pertanyaan ya/tidak di dalam kode, seperti <code>temperature &gt; 25</code></li>
+<li lang="en"><strong>true / false</strong> – the answer to a condition: yes or no</li>
+<li lang="ar"><strong>true / false</strong> – جواب الشرط: نعم أو لا</li>
+<li lang="id"><strong>true / false</strong> – jawaban sebuah kondisi: ya atau tidak</li>
+<li lang="en"><strong>if</strong> – do this only when the condition is true</li>
+<li lang="ar"><strong>if</strong> – افعل هذا فقط عندما يكون الشرط صحيحاً</li>
+<li lang="id"><strong>if</strong> – lakukan ini hanya kalau kondisinya benar</li>
+<li lang="en"><strong>else</strong> – otherwise, do this</li>
+<li lang="ar"><strong>else</strong> – وإلا فافعل هذا</li>
+<li lang="id"><strong>else</strong> – kalau tidak, lakukan ini</li>
+<li lang="en"><strong>LED_BUILTIN</strong> – the small L light on the board</li>
+<li lang="ar"><strong>LED_BUILTIN</strong> – ضوء L الصغير على اللوحة</li>
+<li lang="id"><strong>LED_BUILTIN</strong> – lampu L kecil di papan</li>
+<li lang="en"><strong>HIGH / LOW</strong> – on / off</li>
+<li lang="ar"><strong>HIGH / LOW</strong> – تشغيل / إيقاف</li>
+<li lang="id"><strong>HIGH / LOW</strong> – nyala / mati</li>
+</ul>
+</section>
+<section class="part" id="if">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">if and else</h2>
+<h2 lang="ar">if و else</h2>
+<h2 lang="id">if dan else</h2>
+<p class="lead" lang="en">The code inside <code>{ }</code> after <code>if</code> runs <mark>only when the condition is true</mark>. The code after <code>else</code> runs when it is false.</p>
+<p class="lead" lang="ar">الكود داخل <code>{ }</code> بعد <code>if</code> يعمل <mark>فقط عندما يكون الشرط صحيحاً</mark>. والكود بعد <code>else</code> يعمل عندما يكون الشرط خاطئاً.</p>
+<p class="lead" lang="id">Kode di dalam <code>{ }</code> setelah <code>if</code> berjalan <mark>hanya kalau kondisinya benar</mark>. Kode setelah <code>else</code> berjalan kalau kondisinya salah.</p>
+<pre data-hl="">
+if (temperature &gt; 25) {
   Serial.println("Hot. Drink water.");   // only when it is true
 } else {
   Serial.println("Not hot.");            // only when it is false
 }
 </pre>
-    <p>The board checks the questions from the top. With <code>else if</code> you can ask more questions. <mark>The first true one wins</mark>, and the rest are skipped.</p>
-
-    <div class="lab">
-      <h3>Try it: change the temperature</h3>
-      <p>Move the slider. Green lines run. Faded lines are skipped. The tags show the answer to each question.</p>
-      <div class="temp-row">
-        <label for="tSlider"><b>temperature =</b></label>
-        <input type="range" id="tSlider" min="-5" max="45" value="30">
-        <span class="temp-val" id="tVal">30</span>
-      </div>
-      <div class="player-grid">
-        <pre class="player-code iflines" id="tCode"></pre>
-        <div class="player-side">
-          <div class="player-mon"><div class="bar"><span>Serial Monitor</span><span class="player-led" id="tLed" title="L light">L</span></div><pre id="tOut" aria-live="polite"></pre></div>
-        </div>
-      </div>
-    </div>
-    <div id="turn-if"></div>
-  </section>
-
-  <section class="part" id="compare">
-    <span class="part-num">Part 2</span>
-    <h2>Comparing values</h2>
-    <p class="lead">A condition compares two values. The answer is always <b>true</b> or <b>false</b>.</p>
-    <div class="compare">
-      <div><code>&gt;</code><span>bigger than</span></div>
-      <div><code>&lt;</code><span>smaller than</span></div>
-      <div><code>&gt;=</code><span>bigger than or equal</span></div>
-      <div><code>&lt;=</code><span>smaller than or equal</span></div>
-      <div><code>==</code><span>equal to</span></div>
-      <div><code>!=</code><span>not equal to</span></div>
-    </div>
-    <div class="note danger"><strong>= is not ==</strong>
-      <p><code>=</code> puts a value in a box. <code>==</code> asks "are they equal?". <code>if (score = 10)</code> is a mistake: it puts 10 in the box and is always true. Write <code>if (score == 10)</code>.</p></div>
-    <h3>Two questions at once</h3>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Write</th><th>Means</th><th>Example</th></tr></thead>
-        <tbody>
-          <tr><td><code>&amp;&amp;</code></td><td>and: both must be true</td><td><code>if (t &gt; 15 &amp;&amp; t &lt; 25)</code> → between 15 and 25</td></tr>
-          <tr><td><code>||</code></td><td>or: at least one must be true</td><td><code>if (t &lt; 0 || t &gt; 40)</code> → dangerous</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="turn-compare"></div>
-  </section>
-
-  <section class="part" id="project">
-    <span class="part-num">Part 3</span>
-    <h2>Project: weather advice</h2>
-    <p class="lead">The board gives advice for a temperature, and switches on the <b>L</b> light when it is hot. Later, in Part 3 of the course, a real sensor will give the temperature.</p>
-    <div class="note"><strong>Wiring: none</strong>The L light is built into the board, on pin 13.</div>
-<pre data-hl>
+<p lang="en">The board checks the questions from the top. With <code>else if</code> you can ask more questions. <mark>The first true one wins</mark>, and the rest are skipped.</p>
+<p lang="ar">تفحص اللوحة الأسئلة من الأعلى. بالأمر <code>else if</code> تستطيع أن تسأل أسئلة أكثر. <mark>أول شرط صحيح هو الفائز</mark>، وتُتجاوز البقية.</p>
+<p lang="id">Papan memeriksa pertanyaan dari atas. Dengan <code>else if</code> kamu bisa bertanya lebih banyak. <mark>Yang pertama benar yang menang</mark>, sisanya dilewati.</p>
+<div class="lab">
+<h3 lang="en">Try it: change the temperature</h3>
+<h3 lang="ar">جرّب: غيّر درجة الحرارة</h3>
+<h3 lang="id">Coba: ubah suhunya</h3>
+<p lang="en">Move the slider. Green lines run. Faded lines are skipped. The tags show the answer to each question.</p>
+<p lang="ar">حرّك المنزلق. الأسطر الخضراء تعمل، والباهتة تُتجاوز. العلامات تُظهر جواب كل سؤال.</p>
+<p lang="id">Geser slider-nya. Baris hijau berjalan, baris pudar dilewati. Label menunjukkan jawaban tiap pertanyaan.</p>
+<div class="temp-row">
+<label for="tSlider"><b lang="en">temperature =</b>
+<b lang="ar">الحرارة =</b>
+<b lang="id">suhu =</b></label>
+<input id="tSlider" max="45" min="-5" type="range" value="30"/>
+<span class="temp-val" id="tVal">30</span>
+</div>
+<div class="player-grid">
+<pre class="player-code iflines" id="tCode"></pre>
+<div class="player-side">
+<div class="player-mon"><div class="bar"><span>Serial Monitor</span><span class="player-led" id="tLed" title="L light">L</span></div><pre aria-live="polite" id="tOut"></pre></div>
+</div>
+</div>
+</div>
+<div id="turn-if"></div>
+</section>
+<section class="part" id="compare">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Comparing values</h2>
+<h2 lang="ar">مقارنة القيم</h2>
+<h2 lang="id">Membandingkan nilai</h2>
+<p class="lead" lang="en">A condition compares two values. The answer is always <b>true</b> or <b>false</b>.</p>
+<p class="lead" lang="ar">الشرط يقارن بين قيمتين. والجواب دائماً <b>true</b> أو <b>false</b>.</p>
+<p class="lead" lang="id">Sebuah kondisi membandingkan dua nilai. Jawabannya selalu <b>true</b> atau <b>false</b>.</p>
+<div class="compare">
+<div><code>&gt;</code><span lang="en">bigger than</span>
+<span lang="ar">أكبر من</span>
+<span lang="id">lebih besar dari</span></div>
+<div><code>&lt;</code><span lang="en">smaller than</span>
+<span lang="ar">أصغر من</span>
+<span lang="id">lebih kecil dari</span></div>
+<div><code>&gt;=</code><span lang="en">bigger than or equal</span>
+<span lang="ar">أكبر من أو يساوي</span>
+<span lang="id">lebih besar atau sama dengan</span></div>
+<div><code>&lt;=</code><span lang="en">smaller than or equal</span>
+<span lang="ar">أصغر من أو يساوي</span>
+<span lang="id">lebih kecil atau sama dengan</span></div>
+<div><code>==</code><span lang="en">equal to</span>
+<span lang="ar">يساوي</span>
+<span lang="id">sama dengan</span></div>
+<div><code>!=</code><span lang="en">not equal to</span>
+<span lang="ar">لا يساوي</span>
+<span lang="id">tidak sama dengan</span></div>
+</div>
+<div class="note danger"><strong lang="en">= is not ==</strong>
+<strong lang="ar">= ليست ==</strong>
+<strong lang="id">= bukan ==</strong>
+<p lang="en"><code>=</code> puts a value in a box. <code>==</code> asks "are they equal?". <code>if (score = 10)</code> is a mistake: it puts 10 in the box and is always true. Write <code>if (score == 10)</code>.</p>
+<p lang="ar">العلامة <code>=</code> تضع قيمة في صندوق. أما <code>==</code> فتسأل «هل هما متساويان؟». الكتابة <code>if (score = 10)</code> خطأ: تضع 10 في الصندوق وتكون صحيحة دائماً. اكتب <code>if (score == 10)</code>.</p>
+<p lang="id"><code>=</code> memasukkan nilai ke dalam kotak. <code>==</code> bertanya “apakah keduanya sama?”. <code>if (score = 10)</code> adalah kesalahan: ia memasukkan 10 ke kotak dan selalu benar. Tulis <code>if (score == 10)</code>.</p></div>
+<h3 lang="en">Two questions at once</h3>
+<h3 lang="ar">سؤالان معاً</h3>
+<h3 lang="id">Dua pertanyaan sekaligus</h3>
+<div class="scroll">
+<table>
+<thead><tr><th lang="en">Write</th>
+<th lang="ar">اكتب</th>
+<th lang="id">Tulis</th><th lang="en">Means</th>
+<th lang="ar">يعني</th>
+<th lang="id">Artinya</th><th lang="en">Example</th>
+<th lang="ar">مثال</th>
+<th lang="id">Contoh</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;&amp;</code></td><td lang="en">and: both must be true</td>
+<td lang="ar">و (and): يجب أن يتحقق الاثنان</td>
+<td lang="id">dan (and): keduanya harus benar</td><td lang="en"><code>if (t &gt; 15 &amp;&amp; t &lt; 25)</code> → between 15 and 25</td>
+<td lang="ar"><code>if (t &gt; 15 &amp;&amp; t &lt; 25)</code> ← بين 15 و 25</td>
+<td lang="id"><code>if (t &gt; 15 &amp;&amp; t &lt; 25)</code> → antara 15 dan 25</td></tr>
+<tr><td><code>||</code></td><td lang="en">or: at least one must be true</td>
+<td lang="ar">أو (or): يكفي أن يتحقق واحد</td>
+<td lang="id">atau (or): minimal satu harus benar</td><td lang="en"><code>if (t &lt; 0 || t &gt; 40)</code> → dangerous</td>
+<td lang="ar"><code>if (t &lt; 0 || t &gt; 40)</code> ← خطر</td>
+<td lang="id"><code>if (t &lt; 0 || t &gt; 40)</code> → berbahaya</td></tr>
+</tbody>
+</table>
+</div>
+<div id="turn-compare"></div>
+</section>
+<section class="part" id="project">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Project: weather advice</h2>
+<h2 lang="ar">مشروع: نصيحة الطقس</h2>
+<h2 lang="id">Proyek: saran cuaca</h2>
+<p class="lead" lang="en">The board gives advice for a temperature, and switches on the <b>L</b> light when it is hot. Later, in Part 3 of the course, a real sensor will give the temperature.</p>
+<p class="lead" lang="ar">تعطي اللوحة نصيحة لدرجة حرارة معينة، وتُضيء ضوء <b>L</b> عندما يكون الجو حاراً. وفي الجزء 3 من الدورة سيعطينا حساس حقيقي درجة الحرارة.</p>
+<p class="lead" lang="id">Papan memberi saran untuk suatu suhu, dan menyalakan lampu <b>L</b> kalau cuacanya panas. Nanti di Bagian 3 kursus ini, sensor sungguhan yang memberi suhunya.</p>
+<div class="note" lang="en"><strong>Wiring: none</strong>The L light is built into the board, on pin 13.</div>
+<div class="note" lang="ar"><strong>التوصيل: لا يوجد</strong>ضوء L مدمج في اللوحة على الدبوس 13.</div>
+<div class="note" lang="id"><strong>Rangkaian: tidak ada</strong>Lampu L sudah ada di papan, di pin 13.</div>
+<pre data-hl="">
 // Lesson 1.3 - weather advice
 int temperature = 30;          // try other numbers!
 
@@ -162,13 +273,13 @@ void setup() {
   Serial.print("Temperature: ");
   Serial.println(temperature);
 
-  if (temperature > 35) {
+  if (temperature &gt; 35) {
     Serial.println("Very hot! Stay inside.");
     digitalWrite(LED_BUILTIN, HIGH);   // light on
-  } else if (temperature > 25) {
+  } else if (temperature &gt; 25) {
     Serial.println("Hot. Drink water.");
     digitalWrite(LED_BUILTIN, HIGH);
-  } else if (temperature > 15) {
+  } else if (temperature &gt; 15) {
     Serial.println("Nice weather.");
     digitalWrite(LED_BUILTIN, LOW);    // light off
   } else {
@@ -180,23 +291,46 @@ void setup() {
 void loop() {
 }
 </pre>
-    <div class="pair">
-      <div class="card"><h4>In Tinkercad</h4><ol class="steps"><li>Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li><li><span class="ui">Start Simulation</span> and open the <span class="ui">Serial Monitor</span>. Watch the L light next to pin 13.</li></ol></div>
-      <div class="card"><h4>In Arduino IDE 2</h4><ol class="steps"><li>New sketch, paste, <b>Upload</b>.</li><li>Open the <b>Serial Monitor</b> (9600 baud). Look at the L light on the board.</li></ol></div>
-    </div>
-    <h3>Challenge</h3>
-    <ol class="steps">
-      <li>Change <code>temperature</code> to 10, 20 and 40. Upload each time. Does the advice match the slider lab?</li>
-      <li>Add a new step: below 0 print <b>"Freezing! Stay warm."</b>. Where must the new <code>else if</code> go?</li>
-    </ol>
-    <div id="turn-weather"></div>
-  </section>
-
-  <section class="part" id="evenodd">
-    <span class="part-num">Part 4</span>
-    <h2>Project: even or odd blinker</h2>
-    <p class="lead">Mix this lesson with Lesson 1.2. The counter goes up every second. When the number is <b>even</b>, the light is on. Even numbers have <mark>remainder 0 when you divide by 2</mark>.</p>
-<pre data-hl>
+<div class="pair">
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><ol class="steps"><li lang="en">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li>
+<li lang="ar">Arduino Uno R3 ← <span class="ui">Code</span> ← <span class="ui">Text</span>، ثم الصق.</li>
+<li lang="id">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, lalu tempel.</li><li lang="en"><span class="ui">Start Simulation</span> and open the <span class="ui">Serial Monitor</span>. Watch the L light next to pin 13.</li>
+<li lang="ar"><span class="ui">Start Simulation</span> ثم افتح <span class="ui">Serial Monitor</span>. راقب ضوء L بجانب الدبوس 13.</li>
+<li lang="id"><span class="ui">Start Simulation</span> lalu buka <span class="ui">Serial Monitor</span>. Perhatikan lampu L di dekat pin 13.</li></ol></div>
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><ol class="steps"><li lang="en">New sketch, paste, <b>Upload</b>.</li>
+<li lang="ar">أنشئ sketch جديداً، والصق، ثم <b>Upload</b>.</li>
+<li lang="id">Buat sketch baru, tempel, lalu <b>Upload</b>.</li><li lang="en">Open the <b>Serial Monitor</b> (9600 baud). Look at the L light on the board.</li>
+<li lang="ar">افتح <b>Serial Monitor</b> (9600 baud). انظر إلى ضوء L على اللوحة.</li>
+<li lang="id">Buka <b>Serial Monitor</b> (9600 baud). Lihat lampu L di papan.</li></ol></div>
+</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<ol class="steps">
+<li lang="en">Change <code>temperature</code> to 10, 20 and 40. Upload each time. Does the advice match the slider lab?</li>
+<li lang="ar">غيّر <code>temperature</code> إلى 10 ثم 20 ثم 40. ارفع الكود في كل مرة. هل تطابق النصيحة ما رأيته في المنزلق؟</li>
+<li lang="id">Ubah <code>temperature</code> menjadi 10, 20, lalu 40. Unggah setiap kali. Apakah sarannya cocok dengan slider tadi?</li>
+<li lang="en">Add a new step: below 0 print <b>"Freezing! Stay warm."</b>. Where must the new <code>else if</code> go?</li>
+<li lang="ar">أضف خطوة جديدة: تحت 0 اطبع <b>"Freezing! Stay warm."</b>. أين يجب أن يوضع <code>else if</code> الجديد؟</li>
+<li lang="id">Tambahkan langkah baru: di bawah 0 cetak <b>"Freezing! Stay warm."</b>. Di mana <code>else if</code> yang baru harus ditaruh?</li>
+</ol>
+<div id="turn-weather"></div>
+</section>
+<section class="part" id="evenodd">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Project: even or odd blinker</h2>
+<h2 lang="ar">مشروع: وميض زوجي أو فردي</h2>
+<h2 lang="id">Proyek: kedip genap atau ganjil</h2>
+<p class="lead" lang="en">Mix this lesson with Lesson 1.2. The counter goes up every second. When the number is <b>even</b>, the light is on. Even numbers have <mark>remainder 0 when you divide by 2</mark>.</p>
+<p class="lead" lang="ar">اجمع هذا الدرس مع الدرس 1.2. يزيد العدّاد كل ثانية. عندما يكون العدد <b>زوجياً</b> يضيء الضوء. للأعداد الزوجية <mark>باقي 0 عند القسمة على 2</mark>.</p>
+<p class="lead" lang="id">Gabungkan pelajaran ini dengan Pelajaran 1.2. Penghitung bertambah tiap detik. Kalau angkanya <b>genap</b>, lampu menyala. Bilangan genap <mark>bersisa 0 kalau dibagi 2</mark>.</p>
+<pre data-hl="">
 // Lesson 1.3 - even or odd blinker
 int count = 0;
 
@@ -218,85 +352,158 @@ void loop() {
   delay(1000);
 }
 </pre>
-    <div class="lab" data-player="evenodd">
-      <h3>Try it: run it line by line</h3>
-      <script type="application/json">
+<div class="lab" data-player="evenodd">
+<h3 lang="en">Try it: run it line by line</h3>
+<h3 lang="ar">جرّب: شغّله سطراً بسطر</h3>
+<h3 lang="id">Coba: jalankan baris demi baris</h3>
+<script type="application/json">
       {
         "code": ["void loop() {", "  Serial.print(count);", "  if (count % 2 == 0) {", "    Serial.println(\" is even: light ON\");", "    digitalWrite(LED_BUILTIN, HIGH);", "  } else {", "    Serial.println(\" is odd: light OFF\");", "    digitalWrite(LED_BUILTIN, LOW);", "  }", "  count = count + 1;", "  delay(1000);", "}"],
         "steps": [
-          {"line": 2, "vars": {"count": 0}, "out": "0", "led": false, "note": "Print the count: <b>0</b>."},
-          {"line": 3, "note": "0 % 2 = 0. Is 0 == 0? <b>true</b>, so the if part runs."},
-          {"line": 4, "out": " is even: light ON\n", "note": "Print the rest of the line."},
-          {"line": 5, "led": true, "note": "Light <b>on</b>. The else part is skipped."},
-          {"line": 10, "vars": {"count": 1}, "note": "count becomes <b>1</b>."},
-          {"line": 11, "note": "Wait 1 second, then loop() starts again."},
-          {"line": 2, "out": "1", "note": "Print <b>1</b>."},
-          {"line": 3, "note": "1 % 2 = 1. Is 1 == 0? <b>false</b>, so jump to else."},
-          {"line": 7, "out": " is odd: light OFF\n", "note": "The else part runs."},
-          {"line": 8, "led": false, "note": "Light <b>off</b>."},
-          {"line": 10, "vars": {"count": 2}, "note": "count becomes <b>2</b>."},
-          {"line": 11, "note": "Wait, and again ..."},
-          {"line": 2, "out": "2", "note": "Print <b>2</b>."},
-          {"line": 3, "note": "2 % 2 = 0 → <b>true</b>."},
-          {"line": 4, "out": " is even: light ON\n", "note": "Even again."},
-          {"line": 5, "led": true, "note": "Light <b>on</b>. The light blinks: on, off, on, off ..."}
+          {"line": 2, "vars": {"count": 0}, "out": "0", "led": false, "note": {"en":"Print the count: <b>0</b>.","ar":"اطبع العدّاد: <b>0</b>.","id":"Cetak penghitung: <b>0</b>."}},
+          {"line": 3, "note": {"en":"0 % 2 = 0. Is 0 == 0? <b>true</b>, so the if part runs.","ar":"0 % 2 = 0. هل 0 == 0؟ <b>صحيح</b>، فيعمل جزء if.","id":"0 % 2 = 0. Apakah 0 == 0? <b>true</b>, jadi bagian if berjalan."}},
+          {"line": 4, "out": " is even: light ON\n", "note": {"en":"Print the rest of the line.","ar":"اطبع بقية السطر.","id":"Cetak sisa barisnya."}},
+          {"line": 5, "led": true, "note": {"en":"Light <b>on</b>. The else part is skipped.","ar":"الضوء <b>يعمل</b>. ويُتجاوز جزء else.","id":"Lampu <b>menyala</b>. Bagian else dilewati."}},
+          {"line": 10, "vars": {"count": 1}, "note": {"en":"count becomes <b>1</b>.","ar":"يصبح count <b>1</b>.","id":"count menjadi <b>1</b>."}},
+          {"line": 11, "note": {"en":"Wait 1 second, then loop() starts again.","ar":"انتظر ثانية، ثم تبدأ loop() من جديد.","id":"Tunggu 1 detik, lalu loop() mulai lagi."}},
+          {"line": 2, "out": "1", "note": {"en":"Print <b>1</b>.","ar":"اطبع <b>1</b>.","id":"Cetak <b>1</b>."}},
+          {"line": 3, "note": {"en":"1 % 2 = 1. Is 1 == 0? <b>false</b>, so jump to else.","ar":"1 % 2 = 1. هل 1 == 0؟ <b>خاطئ</b>، فيقفز إلى else.","id":"1 % 2 = 1. Apakah 1 == 0? <b>false</b>, jadi lompat ke else."}},
+          {"line": 7, "out": " is odd: light OFF\n", "note": {"en":"The else part runs.","ar":"يعمل جزء else.","id":"Bagian else berjalan."}},
+          {"line": 8, "led": false, "note": {"en":"Light <b>off</b>.","ar":"الضوء <b>مطفأ</b>.","id":"Lampu <b>mati</b>."}},
+          {"line": 10, "vars": {"count": 2}, "note": {"en":"count becomes <b>2</b>.","ar":"يصبح count <b>2</b>.","id":"count menjadi <b>2</b>."}},
+          {"line": 11, "note": {"en":"Wait, and again ...","ar":"انتظر، ثم من جديد ...","id":"Tunggu, lalu ulang lagi ..."}},
+          {"line": 2, "out": "2", "note": {"en":"Print <b>2</b>.","ar":"اطبع <b>2</b>.","id":"Cetak <b>2</b>."}},
+          {"line": 3, "note": {"en":"2 % 2 = 0 → <b>true</b>.","ar":"2 % 2 = 0 ← <b>صحيح</b>.","id":"2 % 2 = 0 → <b>true</b>."}},
+          {"line": 4, "out": " is even: light ON\n", "note": {"en":"Even again.","ar":"زوجي من جديد.","id":"Genap lagi."}},
+          {"line": 5, "led": true, "note": {"en":"Light <b>on</b>. The light blinks: on, off, on, off ...","ar":"الضوء <b>يعمل</b>. يومض الضوء: يعمل، ينطفئ، يعمل، ينطفئ ...","id":"Lampu <b>menyala</b>. Lampu berkedip: nyala, mati, nyala, mati ..."}}
         ]
       }
       </script>
-    </div>
-    <div id="turn-evenodd"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: Grade report</h2>
-    <p class="lead">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-3"></span></p>
-    <ul class="checklist" data-key="arduino-1-3">
-      <li><label><input type="checkbox"><span><span class="q">The if part always runs.</span><span class="fix">Did you write <code>=</code> instead of <code>==</code>? Is there a <code>;</code> right after <code>if (...)</code>? Remove it: <code>if (x &gt; 5) {</code> with no semicolon.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">"expected '(' before …"</span><span class="fix">The condition needs round brackets: <code>if (temperature &gt; 25)</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">"'else' without a previous 'if'"</span><span class="fix">Check the <code>{ }</code>. <code>else</code> must come right after the <code>}</code> of the if part.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The wrong advice is printed.</span><span class="fix">Order matters: the first true condition wins. Put the biggest number (35) first, then 25, then 15.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The L light does not change.</span><span class="fix">Add <code>pinMode(LED_BUILTIN, OUTPUT);</code> in setup(). Use <code>HIGH</code> and <code>LOW</code> in capital letters.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. <code>int t = 20;</code> Is <code>t &gt; 25</code> true or false?</summary><div class="answer"><b>false</b>. 20 is not bigger than 25.</div></details>
-    <details><summary>2. What is the difference between <code>=</code> and <code>==</code>?</summary><div class="answer"><code>=</code> puts a value into a box. <code>==</code> asks if two values are equal.</div></details>
-    <details><summary>3. With the weather code, what is printed for temperature 25?</summary><div class="answer"><b>Nice weather.</b> 25 &gt; 25 is false (25 is not bigger than 25), but 25 &gt; 15 is true.</div></details>
-    <details><summary>4. How do you check if a number <code>n</code> is odd?</summary><div class="answer"><code>if (n % 2 == 1)</code> or <code>if (n % 2 != 0)</code>.</div></details>
-    <details><summary>5. Write a condition for "t is between 18 and 24".</summary><div class="answer"><code>if (t &gt;= 18 &amp;&amp; t &lt;= 24)</code></div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td><code>if (cond) { … }</code></td><td>Run only when cond is true</td></tr>
-          <tr><td><code>else { … }</code></td><td>Run when it is false</td></tr>
-          <tr><td><code>else if (cond2) { … }</code></td><td>Ask another question. The first true one wins</td></tr>
-          <tr><td><code>&gt; &lt; &gt;= &lt;= == !=</code></td><td>Compare</td></tr>
-          <tr><td><code>&amp;&amp;</code> / <code>||</code></td><td>and / or</td></tr>
-          <tr><td><code>pinMode(LED_BUILTIN, OUTPUT);</code></td><td>Get the L light ready (in setup)</td></tr>
-          <tr><td><code>digitalWrite(LED_BUILTIN, HIGH);</code></td><td>L light on (<code>LOW</code> = off)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="1-2-variables-and-maths.html"><small>&larr; Previous lesson</small>1.2 Variables and maths</a>
-    <a class="next" href="1-4-loops.html"><small>Next lesson &rarr;</small>1.4 Loops</a>
-  </nav>
-  <footer>Arduino · Part 1 · Lesson 1.3</footer>
+</div>
+<div id="turn-evenodd"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: Grade report</h2>
+<h2 lang="ar">مشروع الاختبار: تقرير الدرجات</h2>
+<h2 lang="id">Proyek uji: laporan nilai</h2>
+<p class="lead" lang="en">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
+<p class="lead" lang="ar">أظهر ما تعلمته في هذا الدرس. ابنِه أولاً في Tinkercad أو على لوحتك، ثم ضع الكود هنا واضغط <b>Check my code</b>. عندما تظهر ✓ أمام كل سطر يكون الدرس قد اكتمل.</p>
+<p class="lead" lang="id">Tunjukkan yang sudah kamu pelajari di pelajaran ini. Buat dulu di Tinkercad atau di papanmu, lalu taruh kodenya di sini dan klik <b>Cek kode saya</b>. Kalau setiap baris sudah ✓, pelajaran ini selesai.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-3"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-1-3"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-1-3"></span></p>
+<ul class="checklist" data-key="arduino-1-3">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The if part always runs.</span>
+<span class="q" lang="ar">جزء if يعمل دائماً.</span>
+<span class="q" lang="id">Bagian if selalu berjalan.</span><span class="fix" lang="en">Did you write <code>=</code> instead of <code>==</code>? Is there a <code>;</code> right after <code>if (...)</code>? Remove it: <code>if (x &gt; 5) {</code> with no semicolon.</span>
+<span class="fix" lang="ar">هل كتبت <code>=</code> بدل <code>==</code>؟ هل هناك <code>;</code> بعد <code>if (...)</code> مباشرة؟ احذفها: <code>if (x &gt; 5) {</code> بلا فاصلة منقوطة.</span>
+<span class="fix" lang="id">Apakah kamu menulis <code>=</code> bukan <code>==</code>? Apakah ada <code>;</code> tepat setelah <code>if (...)</code>? Hapus: <code>if (x &gt; 5) {</code> tanpa titik koma.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"expected '(' before …"</span>
+<span class="q" lang="ar">"expected '(' before …"</span>
+<span class="q" lang="id">"expected '(' before …"</span><span class="fix" lang="en">The condition needs round brackets: <code>if (temperature &gt; 25)</code>.</span>
+<span class="fix" lang="ar">الشرط يحتاج إلى أقواس دائرية: <code>if (temperature &gt; 25)</code>.</span>
+<span class="fix" lang="id">Kondisi butuh kurung bulat: <code>if (temperature &gt; 25)</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"'else' without a previous 'if'"</span>
+<span class="q" lang="ar">"'else' without a previous 'if'"</span>
+<span class="q" lang="id">"'else' without a previous 'if'"</span><span class="fix" lang="en">Check the <code>{ }</code>. <code>else</code> must come right after the <code>}</code> of the if part.</span>
+<span class="fix" lang="ar">تحقق من <code>{ }</code>. يجب أن يأتي <code>else</code> مباشرة بعد <code>}</code> الخاصة بجزء if.</span>
+<span class="fix" lang="id">Periksa <code>{ }</code>. <code>else</code> harus tepat setelah <code>}</code> bagian if.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The wrong advice is printed.</span>
+<span class="q" lang="ar">تُطبع نصيحة خاطئة.</span>
+<span class="q" lang="id">Saran yang tercetak salah.</span><span class="fix" lang="en">Order matters: the first true condition wins. Put the biggest number (35) first, then 25, then 15.</span>
+<span class="fix" lang="ar">الترتيب مهم: أول شرط صحيح هو الفائز. ضع أكبر عدد (35) أولاً، ثم 25، ثم 15.</span>
+<span class="fix" lang="id">Urutan penting: kondisi pertama yang benar menang. Taruh angka terbesar (35) dulu, lalu 25, lalu 15.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The L light does not change.</span>
+<span class="q" lang="ar">ضوء L لا يتغير.</span>
+<span class="q" lang="id">Lampu L tidak berubah.</span><span class="fix" lang="en">Add <code>pinMode(LED_BUILTIN, OUTPUT);</code> in setup(). Use <code>HIGH</code> and <code>LOW</code> in capital letters.</span>
+<span class="fix" lang="ar">أضف <code>pinMode(LED_BUILTIN, OUTPUT);</code> في setup(). واستخدم <code>HIGH</code> و <code>LOW</code> بأحرف كبيرة.</span>
+<span class="fix" lang="id">Tambahkan <code>pinMode(LED_BUILTIN, OUTPUT);</code> di setup(). Pakai <code>HIGH</code> dan <code>LOW</code> dengan huruf besar.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. <code>int t = 20;</code> Is <code>t &gt; 25</code> true or false?</summary>
+<summary lang="ar">1. <code>int t = 20;</code> هل <code>t &gt; 25</code> صحيحة أم خاطئة؟</summary>
+<summary lang="id">1. <code>int t = 20;</code> Apakah <code>t &gt; 25</code> benar atau salah?</summary><div class="answer" lang="en"><b>false</b>. 20 is not bigger than 25.</div>
+<div class="answer" lang="ar"><b>خاطئة</b>. العدد 20 ليس أكبر من 25.</div>
+<div class="answer" lang="id"><b>salah</b>. 20 tidak lebih besar dari 25.</div></details>
+<details><summary lang="en">2. What is the difference between <code>=</code> and <code>==</code>?</summary>
+<summary lang="ar">2. ما الفرق بين <code>=</code> و <code>==</code>؟</summary>
+<summary lang="id">2. Apa beda <code>=</code> dan <code>==</code>?</summary><div class="answer" lang="en"><code>=</code> puts a value into a box. <code>==</code> asks if two values are equal.</div>
+<div class="answer" lang="ar">العلامة <code>=</code> تضع قيمة في صندوق. أما <code>==</code> فتسأل هل القيمتان متساويتان.</div>
+<div class="answer" lang="id"><code>=</code> memasukkan nilai ke dalam kotak. <code>==</code> bertanya apakah dua nilai sama.</div></details>
+<details><summary lang="en">3. With the weather code, what is printed for temperature 25?</summary>
+<summary lang="ar">3. في كود الطقس، ماذا يُطبع عندما تكون الحرارة 25؟</summary>
+<summary lang="id">3. Pada kode cuaca, apa yang dicetak untuk suhu 25?</summary><div class="answer" lang="en"><b>Nice weather.</b> 25 &gt; 25 is false (25 is not bigger than 25), but 25 &gt; 15 is true.</div>
+<div class="answer" lang="ar"><b>Nice weather.</b> الشرط 25 &gt; 25 خاطئ (25 ليس أكبر من 25)، لكن 25 &gt; 15 صحيح.</div>
+<div class="answer" lang="id"><b>Nice weather.</b> 25 &gt; 25 salah (25 tidak lebih besar dari 25), tetapi 25 &gt; 15 benar.</div></details>
+<details><summary lang="en">4. How do you check if a number <code>n</code> is odd?</summary>
+<summary lang="ar">4. كيف تفحص أن العدد <code>n</code> فردي؟</summary>
+<summary lang="id">4. Bagaimana memeriksa bahwa bilangan <code>n</code> ganjil?</summary><div class="answer" lang="en"><code>if (n % 2 == 1)</code> or <code>if (n % 2 != 0)</code>.</div>
+<div class="answer" lang="ar"><code>if (n % 2 == 1)</code> أو <code>if (n % 2 != 0)</code>.</div>
+<div class="answer" lang="id"><code>if (n % 2 == 1)</code> atau <code>if (n % 2 != 0)</code>.</div></details>
+<details><summary lang="en">5. Write a condition for "t is between 18 and 24".</summary>
+<summary lang="ar">5. اكتب شرطاً لعبارة «t بين 18 و 24».</summary>
+<summary lang="id">5. Tulis kondisi untuk “t di antara 18 dan 24”.</summary><div class="answer"><code>if (t &gt;= 18 &amp;&amp; t &lt;= 24)</code></div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td><code>if (cond) { … }</code></td><td lang="en">Run only when cond is true</td>
+<td lang="ar">شغّل الكود فقط عندما يكون الشرط صحيحاً</td>
+<td lang="id">Jalankan hanya kalau kondisi benar</td></tr>
+<tr><td><code>else { … }</code></td><td lang="en">Run when it is false</td>
+<td lang="ar">شغّله عندما يكون خاطئاً</td>
+<td lang="id">Jalankan kalau salah</td></tr>
+<tr><td><code>else if (cond2) { … }</code></td><td lang="en">Ask another question. The first true one wins</td>
+<td lang="ar">اسأل سؤالاً آخر. أول شرط صحيح هو الفائز</td>
+<td lang="id">Tanya pertanyaan lain. Yang pertama benar menang</td></tr>
+<tr><td><code>&gt; &lt; &gt;= &lt;= == !=</code></td><td lang="en">Compare</td>
+<td lang="ar">قارن</td>
+<td lang="id">Bandingkan</td></tr>
+<tr><td><code>&amp;&amp;</code> / <code>||</code></td><td lang="en">and / or</td>
+<td lang="ar">و / أو</td>
+<td lang="id">dan / atau</td></tr>
+<tr><td><code>pinMode(LED_BUILTIN, OUTPUT);</code></td><td lang="en">Get the L light ready (in setup)</td>
+<td lang="ar">جهّز ضوء L (في setup)</td>
+<td lang="id">Siapkan lampu L (di setup)</td></tr>
+<tr><td><code>digitalWrite(LED_BUILTIN, HIGH);</code></td><td lang="en">L light on (<code>LOW</code> = off)</td>
+<td lang="ar">ضوء L يعمل (<code>LOW</code> = مطفأ)</td>
+<td lang="id">Lampu L menyala (<code>LOW</code> = mati)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="1-2-variables-and-maths.html" lang="en"><small>← Previous lesson</small>1.2 Variables and maths</a>
+<a href="1-2-variables-and-maths.html" lang="ar"><small>→ الدرس السابق</small>1.2 المتغيرات والحساب</a>
+<a href="1-2-variables-and-maths.html" lang="id"><small>← Pelajaran sebelumnya</small>1.2 Variabel dan matematika</a>
+<a class="next" href="1-4-loops.html" lang="en"><small>Next lesson →</small>1.4 Loops</a>
+<a class="next" href="1-4-loops.html" lang="ar"><small>الدرس التالي ←</small>1.4 الحلقات: كرّر العمل</a>
+<a class="next" href="1-4-loops.html" lang="id"><small>Pelajaran berikutnya →</small>1.4 Perulangan: lakukan lagi</a>
+</nav>
+<footer lang="en">Arduino · Part 1 · Lesson 1.3</footer>
+<footer lang="ar">Arduino · الجزء 1 · الدرس 1.3</footer>
+<footer lang="id">Arduino · Bagian 1 · Pelajaran 1.3</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/arduino-sim.js"></script>
@@ -309,90 +516,87 @@ void loop() {
   function only(name, value, text, opts) {
     return function (r) {
       var rr = r.rerun(h.setVar(name, value), opts);
-      if (rr.missing) return "Keep the line int " + name + " = ...; so the checker can try other values.";
-      if (rr.error) return "With " + name + " = " + value + ": " + rr.error.msg;
-      return rr.lines.join("\n") === text || "With " + name + " = " + value + " it should print only \"" + text + "\", but it prints: " + (rr.lines.join(" / ") || "(nothing)");
+      if (rr.missing) return I18N.f({"en": "Keep the line int {name} = ...; so the checker can try other values.", "ar": "أبقِ السطر int {name} = ...; حتى يستطيع الفاحص تجربة قيم أخرى.", "id": "Pertahankan baris int {name} = ...; supaya pemeriksa bisa mencoba nilai lain."}, { name: name });
+      if (rr.error) return I18N.f({"en": "With {name} = {value}: {msg}", "ar": "عندما {name} = {value}: {msg}", "id": "Dengan {name} = {value}: {msg}"}, { name: name, value: value, msg: rr.error.msg });
+      return rr.lines.join("\n") === text || I18N.f({"en": "With {name} = {value} it should print only \"{text}\", but it prints: {got}", "ar": "عندما {name} = {value} يجب أن يطبع فقط \"{text}\"، لكنه يطبع: {got}", "id": "Dengan {name} = {value} seharusnya hanya mencetak \"{text}\", tetapi yang tercetak: {got}"}, { name: name, value: value, text: text, got: rr.lines.join(" / ") || I18N.t({"en": "(nothing)", "ar": "(لا شيء)", "id": "(tidak ada)"}) });
     };
   }
 
   TaskKit.mount(document.getElementById("turn-if"), {
     id: "arduino-1-3-turn-if", kind: "turn",
-    title: "Pass or fail",
-    html: "<p>A test score is in the box <code>score</code>. Print <code>Pass</code> when the score is <b>50 or more</b>. Otherwise print <code>Fail</code>.</p>",
-    example: "Pass", exampleTitle: "With score = 72 the Serial Monitor shows:", exampleNote: "With score = 30 it shows <code>Fail</code>. The checker tries several scores.",
+    title: I18N.t({"en":"Pass or fail","ar":"نجاح أم رسوب","id":"Lulus atau gagal"}),
+    html: I18N.t({"en":"<p>A test score is in the box <code>score</code>. Print <code>Pass</code> when the score is <b>50 or more</b>. Otherwise print <code>Fail</code>.</p>","ar":"<p>درجة اختبار في الصندوق <code>score</code>. اطبع <code>Pass</code> عندما تكون الدرجة <b>50 أو أكثر</b>. وإلا فاطبع <code>Fail</code>.</p>","id":"<p>Nilai ujian ada di kotak <code>score</code>. Cetak <code>Pass</code> kalau nilainya <b>50 atau lebih</b>. Kalau tidak, cetak <code>Fail</code>.</p>"}),
+    example: "Pass", exampleTitle: I18N.t({"en":"With score = 72 the Serial Monitor shows:","ar":"عندما score = 72 يعرض Serial Monitor:","id":"Dengan score = 72, Serial Monitor menampilkan:"}), exampleNote: I18N.t({"en":"With score = 30 it shows <code>Fail</code>. The checker tries several scores.","ar":"عندما score = 30 يعرض <code>Fail</code>. الفاحص يجرّب عدة درجات.","id":"Dengan score = 30 tampil <code>Fail</code>. Pemeriksa mencoba beberapa nilai."}),
     starter: "int score = 72;\n\nvoid setup() {\n  Serial.begin(9600);\n  // if ... else ...\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["\"50 or more\" is written >= 50.", "if (score >= 50) { ... } else { ... }"],
+    hints: [I18N.t({"en":"\"50 or more\" is written >= 50.","ar":"\"50 أو أكثر\" تُكتب >= 50.","id":"\"50 atau lebih\" ditulis >= 50."}), I18N.t({"en":"if (score >= 50) { ... } else { ... }","ar":"if (score >= 50) { ... } else { ... }","id":"if (score >= 50) { ... } else { ... }"})],
     checks: [
-      { label: "score 72 → <code>Pass</code>", test: only("score", 72, "Pass") },
-      { label: "score 30 → <code>Fail</code>", test: only("score", 30, "Fail") },
-      { label: "score 50 → <code>Pass</code> (exactly 50 passes)", test: only("score", 50, "Pass") },
-      { label: "Uses <code>if</code> and <code>else</code>", test: h.codeHas(/\bif\s*\([\s\S]*\belse\b/) }
+      { label: I18N.t({"en":"score 72 → <code>Pass</code>","ar":"score 72 ← <code>Pass</code>","id":"score 72 → <code>Pass</code>"}), test: only("score", 72, "Pass") },
+      { label: I18N.t({"en":"score 30 → <code>Fail</code>","ar":"score 30 ← <code>Fail</code>","id":"score 30 → <code>Fail</code>"}), test: only("score", 30, "Fail") },
+      { label: I18N.t({"en":"score 50 → <code>Pass</code> (exactly 50 passes)","ar":"score 50 ← <code>Pass</code> (50 بالضبط ينجح)","id":"score 50 → <code>Pass</code> (tepat 50 lulus)"}), test: only("score", 50, "Pass") },
+      { label: I18N.t({"en":"Uses <code>if</code> and <code>else</code>","ar":"يستخدم <code>if</code> و <code>else</code>","id":"Memakai <code>if</code> dan <code>else</code>"}), test: h.codeHas(/\bif\s*\([\s\S]*\belse\b/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-compare"), {
     id: "arduino-1-3-turn-compare", kind: "turn",
-    title: "Same or different?",
-    html: "<p>Compare the boxes <code>a</code> and <code>b</code>. Print <code>Same</code> when they are equal, otherwise <code>Different</code>. Remember: equal is <code>==</code>.</p>",
-    example: "Same", exampleTitle: "With a = 7 and b = 7 the Serial Monitor shows:", exampleNote: "With b = 8 it shows <code>Different</code>.",
+    title: I18N.t({"en":"Same or different?","ar":"متشابهان أم مختلفان؟","id":"Sama atau beda?"}),
+    html: I18N.t({"en":"<p>Compare the boxes <code>a</code> and <code>b</code>. Print <code>Same</code> when they are equal, otherwise <code>Different</code>. Remember: equal is <code>==</code>.</p>","ar":"<p>قارن الصندوقين <code>a</code> و <code>b</code>. اطبع <code>Same</code> عندما يتساويان، وإلا فاطبع <code>Different</code>. تذكّر: التساوي هو <code>==</code>.</p>","id":"<p>Bandingkan kotak <code>a</code> dan <code>b</code>. Cetak <code>Same</code> kalau sama, kalau tidak cetak <code>Different</code>. Ingat: sama dengan ditulis <code>==</code>.</p>"}),
+    example: "Same", exampleTitle: I18N.t({"en":"With a = 7 and b = 7 the Serial Monitor shows:","ar":"عندما a = 7 و b = 7 يعرض Serial Monitor:","id":"Dengan a = 7 dan b = 7, Serial Monitor menampilkan:"}), exampleNote: I18N.t({"en":"With b = 8 it shows <code>Different</code>.","ar":"عندما b = 8 يعرض <code>Different</code>.","id":"Dengan b = 8 tampil <code>Different</code>."}),
     starter: "int a = 7;\nint b = 7;\n\nvoid setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["if (a == b) { ... } else { ... }", "One = puts a value in a box. Two == compare."],
+    hints: [I18N.t({"en":"if (a == b) { ... } else { ... }","ar":"if (a == b) { ... } else { ... }","id":"if (a == b) { ... } else { ... }"}), I18N.t({"en":"One = puts a value in a box. Two == compare.","ar":"علامة = واحدة تضع قيمة في صندوق. علامتان == تقارنان.","id":"Satu = memasukkan nilai ke kotak. Dua == membandingkan."})],
     checks: [
-      { label: "a 7, b 7 → <code>Same</code>", test: only("b", 7, "Same") },
-      { label: "a 7, b 8 → <code>Different</code>", test: only("b", 8, "Different") },
-      { label: "Uses <code>==</code> (or <code>!=</code>)", test: function (r) { return /==|!=/.test(r.nostr) || (/if\s*\(\s*\w+\s*=\s*\w+\s*\)/.test(r.nostr) ? "You wrote = instead of ==." : false); } }
+      { label: I18N.t({"en":"a 7, b 7 → <code>Same</code>","ar":"a 7، b 7 ← <code>Same</code>","id":"a 7, b 7 → <code>Same</code>"}), test: only("b", 7, "Same") },
+      { label: I18N.t({"en":"a 7, b 8 → <code>Different</code>","ar":"a 7، b 8 ← <code>Different</code>","id":"a 7, b 8 → <code>Different</code>"}), test: only("b", 8, "Different") },
+      { label: I18N.t({"en":"Uses <code>==</code> (or <code>!=</code>)","ar":"يستخدم <code>==</code> (أو <code>!=</code>)","id":"Memakai <code>==</code> (atau <code>!=</code>)"}), test: function (r) { return /==|!=/.test(r.nostr) || (/if\s*\(\s*\w+\s*=\s*\w+\s*\)/.test(r.nostr) ? "You wrote = instead of ==." : false); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-weather"), {
     id: "arduino-1-3-turn-weather", kind: "turn",
-    title: "Add a freezing warning",
-    html: "<p>Add a new step to the weather advice: when the temperature is <b>below 0</b>, print <code>Freezing! Stay warm.</code> instead of the cold advice.</p>",
-    example: "Freezing! Stay warm.", exampleTitle: "With temperature = -5 the Serial Monitor shows:",
+    title: I18N.t({"en":"Add a freezing warning","ar":"أضف تحذير التجمّد","id":"Tambahkan peringatan beku"}),
+    html: I18N.t({"en":"<p>Add a new step to the weather advice: when the temperature is <b>below 0</b>, print <code>Freezing! Stay warm.</code> instead of the cold advice.</p>","ar":"<p>أضف خطوة جديدة إلى نصيحة الطقس: عندما تكون الحرارة <b>أقل من 0</b> اطبع <code>Freezing! Stay warm.</code> بدل نصيحة البرد.</p>","id":"<p>Tambahkan langkah baru pada saran cuaca: kalau suhu <b>di bawah 0</b>, cetak <code>Freezing! Stay warm.</code> sebagai pengganti saran dingin.</p>"}),
+    example: "Freezing! Stay warm.", exampleTitle: I18N.t({"en":"With temperature = -5 the Serial Monitor shows:","ar":"عندما temperature = -5 يعرض Serial Monitor:","id":"Dengan temperature = -5, Serial Monitor menampilkan:"}),
     starter: "int temperature = -5;\n\nvoid setup() {\n  Serial.begin(9600);\n  if (temperature > 25) {\n    Serial.println(\"Hot. Drink water.\");\n  } else if (temperature > 15) {\n    Serial.println(\"Nice weather.\");\n  } else {\n    Serial.println(\"Cold. Take a jacket.\");\n  }\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Add another else if before the last else.", "Below 0 is written temperature < 0."],
+    hints: [I18N.t({"en":"Add another else if before the last else.","ar":"أضف else if أخرى قبل else الأخيرة.","id":"Tambahkan else if lain sebelum else yang terakhir."}), I18N.t({"en":"Below 0 is written temperature < 0.","ar":"\"أقل من 0\" تُكتب temperature < 0.","id":"\"Di bawah 0\" ditulis temperature < 0."})],
     checks: [
-      { label: "-5 → <code>Freezing! Stay warm.</code>", test: only("temperature", -5, "Freezing! Stay warm.") },
-      { label: "5 → <code>Cold. Take a jacket.</code>", test: only("temperature", 5, "Cold. Take a jacket.") },
-      { label: "20 → <code>Nice weather.</code> and 30 → <code>Hot. Drink water.</code>", test: function (r) { var a = only("temperature", 20, "Nice weather.")(r), b = only("temperature", 30, "Hot. Drink water.")(r); return a === true ? b : a; } },
-      { label: "0 → <code>Cold. Take a jacket.</code> (0 is not below 0)", test: only("temperature", 0, "Cold. Take a jacket.") }
+      { label: I18N.t({"en":"-5 → <code>Freezing! Stay warm.</code>","ar":"-5 ← <code>Freezing! Stay warm.</code>","id":"-5 → <code>Freezing! Stay warm.</code>"}), test: only("temperature", -5, I18N.t({"en":"Freezing! Stay warm.","ar":"Freezing! Stay warm.","id":"Freezing! Stay warm."})) },
+      { label: I18N.t({"en":"5 → <code>Cold. Take a jacket.</code>","ar":"5 ← <code>Cold. Take a jacket.</code>","id":"5 → <code>Cold. Take a jacket.</code>"}), test: only("temperature", 5, "Cold. Take a jacket.") },
+      { label: I18N.t({"en":"20 → <code>Nice weather.</code> and 30 → <code>Hot. Drink water.</code>","ar":"20 ← <code>Nice weather.</code> و 30 ← <code>Hot. Drink water.</code>","id":"20 → <code>Nice weather.</code> dan 30 → <code>Hot. Drink water.</code>"}), test: function (r) { var a = only("temperature", 20, "Nice weather.")(r), b = only("temperature", 30, "Hot. Drink water.")(r); return a === true ? b : a; } },
+      { label: I18N.t({"en":"0 → <code>Cold. Take a jacket.</code> (0 is not below 0)","ar":"0 ← <code>Cold. Take a jacket.</code> (0 ليس أقل من 0)","id":"0 → <code>Cold. Take a jacket.</code> (0 tidak di bawah 0)"}), test: only("temperature", 0, "Cold. Take a jacket.") }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-evenodd"), {
     id: "arduino-1-3-turn-evenodd", kind: "turn",
     title: "Fizz",
-    html: "<p>The counter starts at 1 and goes up every second. Print the number, but when the number can be divided by 3 (remainder 0), print <code>Fizz</code> instead.</p>",
-    example: "1\n2\nFizz\n4\n5\nFizz\n7\n...", exampleTitle: "Your output should look like this:",
+    html: I18N.t({"en":"<p>The counter starts at 1 and goes up every second. Print the number, but when the number can be divided by 3 (remainder 0), print <code>Fizz</code> instead.</p>","ar":"<p>يبدأ العدّاد من 1 ويزيد كل ثانية. اطبع العدد، لكن عندما يقبل العدد القسمة على 3 (الباقي 0) اطبع <code>Fizz</code> بدلاً منه.</p>","id":"<p>Penghitung mulai dari 1 dan naik tiap detik. Cetak angkanya, tetapi kalau angkanya habis dibagi 3 (sisa 0), cetak <code>Fizz</code> sebagai gantinya.</p>"}),
+    example: "1\n2\nFizz\n4\n5\nFizz\n7\n...", exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"}),
     starter: "int count = 1;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  // print count or Fizz\n\n  count = count + 1;\n  delay(1000);\n}\n",
     run: { loops: 7 },
-    hints: ["count % 3 is the remainder after dividing by 3.", "if (count % 3 == 0) { Serial.println(\"Fizz\"); } else { Serial.println(count); }"],
+    hints: [I18N.t({"en":"count % 3 is the remainder after dividing by 3.","ar":"count % 3 هو الباقي بعد القسمة على 3.","id":"count % 3 adalah sisa setelah dibagi 3."}), I18N.t({"en":"if (count % 3 == 0) { Serial.println(\"Fizz\"); } else { Serial.println(count); }","ar":"if (count % 3 == 0) { Serial.println(\"Fizz\"); } else { Serial.println(count); }","id":"if (count % 3 == 0) { Serial.println(\"Fizz\"); } else { Serial.println(count); }"})],
     checks: [
-      { label: "The first 7 lines are 1, 2, Fizz, 4, 5, Fizz, 7", test: function (r) { return lines(r).slice(0, 7).join(",") === "1,2,Fizz,4,5,Fizz,7" || "Your first lines: " + lines(r).slice(0, 7).join(", "); } },
-      { label: "Uses <code>%</code>", test: h.codeHas(/%\s*3/) }
+      { label: I18N.t({"en":"The first 7 lines are 1, 2, Fizz, 4, 5, Fizz, 7","ar":"أول 7 أسطر هي 1 و 2 و Fizz و 4 و 5 و Fizz و 7","id":"Tujuh baris pertama adalah 1, 2, Fizz, 4, 5, Fizz, 7"}), test: function (r) { return lines(r).slice(0, 7).join(",") === "1,2,Fizz,4,5,Fizz,7" || "Your first lines: " + lines(r).slice(0, 7).join(", "); } },
+      { label: I18N.t({"en":"Uses <code>%</code>","ar":"يستخدم <code>%</code>","id":"Memakai <code>%</code>"}), test: h.codeHas(/%\s*3/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-3-test", kind: "project",
-    title: "Grade report",
-    html: "<p>The box <code>score</code> holds a test score from 0 to 100. Print the score, then the grade. Switch the <b>L light on</b> when the student passed (50 or more) and <b>off</b> when not.</p>" +
-      "<div class=\"scroll\"><table><thead><tr><th>Score</th><th>Grade line</th><th>L light</th></tr></thead><tbody>" +
-      "<tr><td>90 or more</td><td><code>Grade: A</code></td><td>on</td></tr><tr><td>75 to 89</td><td><code>Grade: B</code></td><td>on</td></tr>" +
-      "<tr><td>50 to 74</td><td><code>Grade: C</code></td><td>on</td></tr><tr><td>below 50</td><td><code>Not passed</code></td><td>off</td></tr></tbody></table></div>",
-    example: "Score: 85\nGrade: B", exampleTitle: "With score = 85 the Serial Monitor shows exactly this:", exampleNote: "The checker tries many scores, so test 95, 75, 50 and 30 yourself too.",
+    title: I18N.t({"en":"Grade report","ar":"تقرير الدرجات","id":"Laporan nilai"}),
+    html: I18N.t({"en":"<p>The box <code>score</code> holds a test score from 0 to 100. Print the score, then the grade. Switch the <b>L light on</b> when the student passed (50 or more) and <b>off</b> when not.</p><div class=\"scroll\"><table><thead><tr><th>Score</th><th>Grade line</th><th>L light</th></tr></thead><tbody><tr><td>90 or more</td><td><code>Grade: A</code></td><td>on</td></tr><tr><td>75 to 89</td><td><code>Grade: B</code></td><td>on</td></tr><tr><td>50 to 74</td><td><code>Grade: C</code></td><td>on</td></tr><tr><td>below 50</td><td><code>Not passed</code></td><td>off</td></tr></tbody></table></div>","ar":"<p>الصندوق <code>score</code> يحمل درجة اختبار من 0 إلى 100. اطبع الدرجة ثم التقدير. <b>أضئ ضوء L</b> عندما ينجح الطالب (50 أو أكثر) و<b>أطفئه</b> عندما لا ينجح.</p><div class=\"scroll\"><table><thead><tr><th>الدرجة</th><th>سطر التقدير</th><th>ضوء L</th></tr></thead><tbody><tr><td>90 أو أكثر</td><td><code>Grade: A</code></td><td>يعمل</td></tr><tr><td>من 75 إلى 89</td><td><code>Grade: B</code></td><td>يعمل</td></tr><tr><td>من 50 إلى 74</td><td><code>Grade: C</code></td><td>يعمل</td></tr><tr><td>أقل من 50</td><td><code>Not passed</code></td><td>مطفأ</td></tr></tbody></table></div>","id":"<p>Kotak <code>score</code> berisi nilai ujian dari 0 sampai 100. Cetak nilainya, lalu predikatnya. <b>Nyalakan lampu L</b> kalau siswa lulus (50 atau lebih) dan <b>matikan</b> kalau tidak.</p><div class=\"scroll\"><table><thead><tr><th>Nilai</th><th>Baris predikat</th><th>Lampu L</th></tr></thead><tbody><tr><td>90 atau lebih</td><td><code>Grade: A</code></td><td>nyala</td></tr><tr><td>75 sampai 89</td><td><code>Grade: B</code></td><td>nyala</td></tr><tr><td>50 sampai 74</td><td><code>Grade: C</code></td><td>nyala</td></tr><tr><td>di bawah 50</td><td><code>Not passed</code></td><td>mati</td></tr></tbody></table></div>"}),
+    example: "Score: 85\nGrade: B", exampleTitle: I18N.t({"en":"With score = 85 the Serial Monitor shows exactly this:","ar":"عندما score = 85 يعرض Serial Monitor هذا بالضبط:","id":"Dengan score = 85, Serial Monitor menampilkan persis ini:"}), exampleNote: I18N.t({"en":"The checker tries many scores, so test 95, 75, 50 and 30 yourself too.","ar":"الفاحص يجرّب درجات كثيرة، فجرّب أنت أيضاً 95 و 75 و 50 و 30.","id":"Pemeriksa mencoba banyak nilai, jadi coba juga 95, 75, 50, dan 30 sendiri."}),
     starter: "// Grade report\nint score = 85;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_BUILTIN, OUTPUT);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["First print the score: Serial.print(\"Score: \"); Serial.println(score);", "Check the biggest grade first: if (score >= 90) ... else if (score >= 75) ...", "Light: digitalWrite(LED_BUILTIN, HIGH); in the A, B and C parts, LOW in the else part."],
+    hints: [I18N.t({"en":"First print the score: Serial.print(\"Score: \"); Serial.println(score);","ar":"اطبع الدرجة أولاً: Serial.print(\"Score: \"); Serial.println(score);","id":"Cetak nilainya dulu: Serial.print(\"Score: \"); Serial.println(score);"}), I18N.t({"en":"Check the biggest grade first: if (score >= 90) ... else if (score >= 75) ...","ar":"افحص أكبر تقدير أولاً: if (score >= 90) ... else if (score >= 75) ...","id":"Periksa predikat tertinggi dulu: if (score >= 90) ... else if (score >= 75) ..."}), I18N.t({"en":"Light: digitalWrite(LED_BUILTIN, HIGH); in the A, B and C parts, LOW in the else part.","ar":"الضوء: digitalWrite(LED_BUILTIN, HIGH); في أجزاء A و B و C، و LOW في جزء else.","id":"Lampu: digitalWrite(LED_BUILTIN, HIGH); di bagian A, B, dan C, LOW di bagian else."})],
     checks: [
-      { label: "First line: <code>Score:</code> and the value", test: function (r) { var rr = r.rerun(h.setVar("score", 61)); return !rr.missing && rr.lines[0] === "Score: 61" || "The first line must be Score: and the value of the box."; } },
+      { label: I18N.t({"en":"First line: <code>Score:</code> and the value","ar":"السطر الأول: <code>Score:</code> والقيمة","id":"Baris pertama: <code>Score:</code> dan nilainya"}), test: function (r) { var rr = r.rerun(h.setVar("score", 61)); return !rr.missing && rr.lines[0] === "Score: 61" || "The first line must be Score: and the value of the box."; } },
       { label: "95 → A, 90 → A, 89 → B, 75 → B", test: function (r) { var t = [[95, "Grade: A"], [90, "Grade: A"], [89, "Grade: B"], [75, "Grade: B"]]; for (var i = 0; i < t.length; i++) { var v = h.caseOut("score", t[i][0], t[i][1])(r); if (v !== true) return v; } return true; } },
-      { label: "74 → C, 50 → C, 49 → <code>Not passed</code>, 0 → <code>Not passed</code>", test: function (r) { var t = [[74, "Grade: C"], [50, "Grade: C"], [49, "Not passed"], [0, "Not passed"]]; for (var i = 0; i < t.length; i++) { var v = h.caseOut("score", t[i][0], t[i][1])(r); if (v !== true) return v; } return true; } },
-      { label: "Only one grade line is printed", test: function (r) { var rr = r.rerun(h.setVar("score", 95)); return rr.lines.length === 2 || "With score 95 you print " + rr.lines.length + " lines. Use else if, so only one grade is printed."; } },
-      { label: "L light on when passed, off when not passed", test: function (r) { var a = r.rerun(h.setVar("score", 60)), b = r.rerun(h.setVar("score", 20)); return a.ledLast === 1 && b.ledLast === 0 || "Use digitalWrite(LED_BUILTIN, HIGH) for a pass and LOW for not passed (and pinMode in setup)."; } }
+      { label: I18N.t({"en":"74 → C, 50 → C, 49 → <code>Not passed</code>, 0 → <code>Not passed</code>","ar":"74 ← C، و 50 ← C، و 49 ← <code>Not passed</code>، و 0 ← <code>Not passed</code>","id":"74 → C, 50 → C, 49 → <code>Not passed</code>, 0 → <code>Not passed</code>"}), test: function (r) { var t = [[74, "Grade: C"], [50, "Grade: C"], [49, "Not passed"], [0, "Not passed"]]; for (var i = 0; i < t.length; i++) { var v = h.caseOut("score", t[i][0], t[i][1])(r); if (v !== true) return v; } return true; } },
+      { label: I18N.t({"en":"Only one grade line is printed","ar":"يُطبع سطر تقدير واحد فقط","id":"Hanya satu baris predikat yang dicetak"}), test: function (r) { var rr = r.rerun(h.setVar("score", 95)); return rr.lines.length === 2 || I18N.f({"en": "With score 95 you print {n} lines. Use else if, so only one grade is printed.", "ar": "عندما score = 95 تطبع {n} أسطر. استخدم else if حتى يُطبع تقدير واحد فقط.", "id": "Dengan score 95 kamu mencetak {n} baris. Pakai else if, supaya hanya satu predikat yang dicetak."}, { n: rr.lines.length }); } },
+      { label: I18N.t({"en":"L light on when passed, off when not passed","ar":"ضوء L يعمل عند النجاح ومطفأ عند الرسوب","id":"Lampu L nyala saat lulus, mati saat tidak lulus"}), test: function (r) { var a = r.rerun(h.setVar("score", 60)), b = r.rerun(h.setVar("score", 20)); return a.ledLast === 1 && b.ledLast === 0 || I18N.t({"en":"Use digitalWrite(LED_BUILTIN, HIGH) for a pass and LOW for not passed (and pinMode in setup).","ar":"استخدم digitalWrite(LED_BUILTIN, HIGH) للنجاح و LOW للرسوب (و pinMode في setup).","id":"Pakai digitalWrite(LED_BUILTIN, HIGH) untuk lulus dan LOW untuk tidak lulus (serta pinMode di setup)."}); } }
     ]
   });
 })();

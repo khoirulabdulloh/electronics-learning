@@ -544,103 +544,103 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-flow"), {
     id: "arduino-1-1-turn-flow", kind: "turn",
-    title: {"en":"Wake up, then beep","ar":"استيقظ ثم أطلق صفيراً","id":"Bangun, lalu bunyi bip"},
-    html: {"en":"<p>Make the board print <code>I am awake!</code> <b>one time</b> at the start. Then it prints <code>Beep</code> again and again, with a 1-second wait after each Beep.</p>","ar":"<p>اجعل اللوحة تطبع <code>I am awake!</code> <b>مرة واحدة</b> في البداية. ثم تطبع <code>Beep</code> مراراً وتكراراً، مع انتظار ثانية واحدة بعد كل Beep.</p>","id":"<p>Buat papan mencetak <code>I am awake!</code> <b>satu kali</b> di awal. Lalu mencetak <code>Beep</code> berulang-ulang, dengan jeda 1 detik setelah setiap Beep.</p>"},
+    title: I18N.t({"en":"Wake up, then beep","ar":"استيقظ ثم أطلق صفيراً","id":"Bangun, lalu bunyi bip"}),
+    html: I18N.t({"en":"<p>Make the board print <code>I am awake!</code> <b>one time</b> at the start. Then it prints <code>Beep</code> again and again, with a 1-second wait after each Beep.</p>","ar":"<p>اجعل اللوحة تطبع <code>I am awake!</code> <b>مرة واحدة</b> في البداية. ثم تطبع <code>Beep</code> مراراً وتكراراً، مع انتظار ثانية واحدة بعد كل Beep.</p>","id":"<p>Buat papan mencetak <code>I am awake!</code> <b>satu kali</b> di awal. Lalu mencetak <code>Beep</code> berulang-ulang, dengan jeda 1 detik setelah setiap Beep.</p>"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  // print \"I am awake!\" here\n\n}\n\nvoid loop() {\n  // print \"Beep\" here, then wait 1 second\n\n}\n",
     example: "I am awake!\nBeep\nBeep\nBeep\n...",
-    exampleTitle: {"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"},
-    exampleNote: {"en":"A new <code>Beep</code> appears every second, forever.","ar":"يظهر <code>Beep</code> جديد كل ثانية، إلى الأبد.","id":"<code>Beep</code> baru muncul setiap detik, selamanya."},
+    exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"}),
+    exampleNote: I18N.t({"en":"A new <code>Beep</code> appears every second, forever.","ar":"يظهر <code>Beep</code> جديد كل ثانية، إلى الأبد.","id":"<code>Beep</code> baru muncul setiap detik, selamanya."}),
     run: { loops: 4 },
-    hints: [{"en":"Things that happen once go in setup(). Things that repeat go in loop().","ar":"ما يحدث مرة واحدة يوضع في setup(). وما يتكرر يوضع في loop().","id":"Yang terjadi sekali ditaruh di setup(). Yang berulang ditaruh di loop()."}, {"en":"Use Serial.println(\"Beep\"); and then delay(1000); inside loop().","ar":"استخدم Serial.println(\"Beep\"); ثم delay(1000); داخل loop().","id":"Pakai Serial.println(\"Beep\"); lalu delay(1000); di dalam loop()."}],
+    hints: [I18N.t({"en":"Things that happen once go in setup(). Things that repeat go in loop().","ar":"ما يحدث مرة واحدة يوضع في setup(). وما يتكرر يوضع في loop().","id":"Yang terjadi sekali ditaruh di setup(). Yang berulang ditaruh di loop()."}), I18N.t({"en":"Use Serial.println(\"Beep\"); and then delay(1000); inside loop().","ar":"استخدم Serial.println(\"Beep\"); ثم delay(1000); داخل loop().","id":"Pakai Serial.println(\"Beep\"); lalu delay(1000); di dalam loop()."})],
     checks: [
-      { label: {"en":"The first line is <code>I am awake!</code>","ar":"السطر الأول هو <code>I am awake!</code>","id":"Baris pertama adalah <code>I am awake!</code>"}, test: function (r) { return lines(r)[0] === {"en":"I am awake!","ar":"I am awake!","id":"I am awake!"} || (r.lines.length ? "Your first line is: " + r.lines[0] : "Nothing was printed."); } },
-      { label: I18N.t({"en":"<code>I am awake!</code> is printed only once","ar":"<code>I am awake!</code> تُطبع مرة واحدة فقط","id":"<code>I am awake!</code> hanya dicetak sekali"}), test: function (r) { var n = h.count(I18N.t({"en":"I am awake!","ar":"I am awake!","id":"I am awake!"}))(r); return n === 1 || (n > 1 ? "It is printed " + n + I18N.t({"en":" times. Is it inside loop()?","ar":" مرات. هل هي داخل loop()؟","id":" kali. Apakah ada di dalam loop()?"}) : false); } },
-      { label: {"en":"<code>Beep</code> is printed again and again","ar":"<code>Beep</code> تُطبع مراراً وتكراراً","id":"<code>Beep</code> dicetak berulang-ulang"}, test: function (r) { return h.count("Beep")(r) >= 3 || {"en":"Beep must be inside loop().","ar":"يجب أن تكون Beep داخل loop().","id":"Beep harus ada di dalam loop()."}; } },
-      { label: {"en":"Waits 1 second after each Beep: <code>delay(1000);</code>","ar":"ينتظر ثانية بعد كل Beep: <code>delay(1000);</code>","id":"Menunggu 1 detik setelah setiap Beep: <code>delay(1000);</code>"}, test: h.codeHas(/delay\s*\(\s*1000\s*\)/) }
+      { label: I18N.t({"en":"The first line is <code>I am awake!</code>","ar":"السطر الأول هو <code>I am awake!</code>","id":"Baris pertama adalah <code>I am awake!</code>"}), test: function (r) { return lines(r)[0] === "I am awake!" || (r.lines.length ? "Your first line is: " + r.lines[0] : "Nothing was printed."); } },
+      { label: I18N.t({"en":"<code>I am awake!</code> is printed only once","ar":"<code>I am awake!</code> تُطبع مرة واحدة فقط","id":"<code>I am awake!</code> hanya dicetak sekali"}), test: function (r) { var n = h.count("I am awake!")(r); return n === 1 || (n > 1 ? I18N.f({"en": "It is printed {n} times. Is it inside loop()?", "ar": "تُطبع {n} مرات. هل هي داخل loop()؟", "id": "Dicetak {n} kali. Apakah ada di dalam loop()?"}, { n: n }) : false); } },
+      { label: I18N.t({"en":"<code>Beep</code> is printed again and again","ar":"<code>Beep</code> تُطبع مراراً وتكراراً","id":"<code>Beep</code> dicetak berulang-ulang"}), test: function (r) { return h.count("Beep")(r) >= 3 || I18N.t({"en":"Beep must be inside loop().","ar":"يجب أن تكون Beep داخل loop().","id":"Beep harus ada di dalam loop()."}); } },
+      { label: I18N.t({"en":"Waits 1 second after each Beep: <code>delay(1000);</code>","ar":"ينتظر ثانية بعد كل Beep: <code>delay(1000);</code>","id":"Menunggu 1 detik setelah setiap Beep: <code>delay(1000);</code>"}), test: h.codeHas(/delay\s*\(\s*1000\s*\)/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-print"), {
     id: "arduino-1-1-turn-print", kind: "turn",
-    title: {"en":"Three colours on one line","ar":"ثلاثة ألوان في سطر واحد","id":"Tiga warna dalam satu baris"},
-    html: {"en":"<p>Print three colours on one line, then Yellow, then the answer of <code>5 + 3</code>. Use <code>print</code> for Red and Green. The <b>8</b> must be calculated by the board.</p>","ar":"<p>اطبع ثلاثة ألوان في سطر واحد، ثم Yellow، ثم ناتج <code>5 + 3</code>. استخدم <code>print</code> لـ Red و Green. يجب أن تحسب اللوحة العدد <b>8</b>.</p>","id":"<p>Cetak tiga warna dalam satu baris, lalu Yellow, lalu hasil <code>5 + 3</code>. Pakai <code>print</code> untuk Red dan Green. Angka <b>8</b> harus dihitung oleh papan.</p>"},
+    title: I18N.t({"en":"Three colours on one line","ar":"ثلاثة ألوان في سطر واحد","id":"Tiga warna dalam satu baris"}),
+    html: I18N.t({"en":"<p>Print three colours on one line, then Yellow, then the answer of <code>5 + 3</code>. Use <code>print</code> for Red and Green. The <b>8</b> must be calculated by the board.</p>","ar":"<p>اطبع ثلاثة ألوان في سطر واحد، ثم Yellow، ثم ناتج <code>5 + 3</code>. استخدم <code>print</code> لـ Red و Green. يجب أن تحسب اللوحة العدد <b>8</b>.</p>","id":"<p>Cetak tiga warna dalam satu baris, lalu Yellow, lalu hasil <code>5 + 3</code>. Pakai <code>print</code> untuk Red dan Green. Angka <b>8</b> harus dihitung oleh papan.</p>"}),
     example: "Red Green Blue\nYellow\n8",
-    exampleTitle: {"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"},
+    exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  // your code here\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: [{"en":"Serial.print(\"Red \"); keeps the cursor on the same line. Do not forget the space after Red.","ar":"Serial.print(\"Red \"); تُبقي المؤشر في السطر نفسه. لا تنسَ المسافة بعد Red.","id":"Serial.print(\"Red \"); membuat kursor tetap di baris yang sama. Jangan lupa spasi setelah Red."}, {"en":"Blue needs println, so Yellow starts on a new line.","ar":"Blue تحتاج println، حتى تبدأ Yellow في سطر جديد.","id":"Blue butuh println, supaya Yellow mulai di baris baru."}, {"en":"For the 8, write Serial.println(5 + 3); with no quotes.","ar":"للعدد 8 اكتب Serial.println(5 + 3); بلا علامات اقتباس.","id":"Untuk angka 8 tulis Serial.println(5 + 3); tanpa tanda kutip."}],
+    hints: [I18N.t({"en":"Serial.print(\"Red \"); keeps the cursor on the same line. Do not forget the space after Red.","ar":"Serial.print(\"Red \"); تُبقي المؤشر في السطر نفسه. لا تنسَ المسافة بعد Red.","id":"Serial.print(\"Red \"); membuat kursor tetap di baris yang sama. Jangan lupa spasi setelah Red."}), I18N.t({"en":"Blue needs println, so Yellow starts on a new line.","ar":"Blue تحتاج println، حتى تبدأ Yellow في سطر جديد.","id":"Blue butuh println, supaya Yellow mulai di baris baru."}), I18N.t({"en":"For the 8, write Serial.println(5 + 3); with no quotes.","ar":"للعدد 8 اكتب Serial.println(5 + 3); بلا علامات اقتباس.","id":"Untuk angka 8 tulis Serial.println(5 + 3); tanpa tanda kutip."})],
     checks: [
-      { label: {"en":"The output is exactly the 3 lines above","ar":"النتيجة هي الأسطر الثلاثة أعلاه بالضبط","id":"Hasilnya persis tiga baris di atas"}, test: function (r) { return h.outIs("Red Green Blue\nYellow\n8")(r) || {"en":"Check spaces, capital letters and new lines.","ar":"تحقق من المسافات وحالة الأحرف والأسطر الجديدة.","id":"Periksa spasi, huruf besar-kecil, dan baris baru."}; } },
-      { label: {"en":"Uses <code>Serial.print</code> at least 2 times","ar":"يستخدم <code>Serial.print</code> مرتين على الأقل","id":"Memakai <code>Serial.print</code> paling sedikit 2 kali"}, test: h.uses("Serial.print", 2) },
-      { label: {"en":"The board calculates <code>5 + 3</code> (no quotes)","ar":"اللوحة تحسب <code>5 + 3</code> (بلا علامات اقتباس)","id":"Papan menghitung <code>5 + 3</code> (tanpa tanda kutip)"}, test: h.codeHas(/5\s*\+\s*3/) }
+      { label: I18N.t({"en":"The output is exactly the 3 lines above","ar":"النتيجة هي الأسطر الثلاثة أعلاه بالضبط","id":"Hasilnya persis tiga baris di atas"}), test: function (r) { return h.outIs("Red Green Blue\nYellow\n8")(r) || I18N.t({"en":"Check spaces, capital letters and new lines.","ar":"تحقق من المسافات وحالة الأحرف والأسطر الجديدة.","id":"Periksa spasi, huruf besar-kecil, dan baris baru."}); } },
+      { label: I18N.t({"en":"Uses <code>Serial.print</code> at least 2 times","ar":"يستخدم <code>Serial.print</code> مرتين على الأقل","id":"Memakai <code>Serial.print</code> paling sedikit 2 kali"}), test: h.uses("Serial.print", 2) },
+      { label: I18N.t({"en":"The board calculates <code>5 + 3</code> (no quotes)","ar":"اللوحة تحسب <code>5 + 3</code> (بلا علامات اقتباس)","id":"Papan menghitung <code>5 + 3</code> (tanpa tanda kutip)"}), test: h.codeHas(/5\s*\+\s*3/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-card"), {
     id: "arduino-1-1-turn-card", kind: "turn",
-    title: {"en":"A name card that repeats","ar":"بطاقة اسم تتكرر","id":"Kartu nama yang berulang"},
-    html: {"en":"<p>Change the name card so it is printed <b>again every 2 seconds</b>. Keep <code>Serial.begin(9600);</code> in setup().</p>","ar":"<p>غيّر بطاقة الاسم لتُطبع <b>من جديد كل ثانيتين</b>. أبقِ <code>Serial.begin(9600);</code> في setup().</p>","id":"<p>Ubah kartu nama supaya dicetak <b>lagi setiap 2 detik</b>. Biarkan <code>Serial.begin(9600);</code> di setup().</p>"},
+    title: I18N.t({"en":"A name card that repeats","ar":"بطاقة اسم تتكرر","id":"Kartu nama yang berulang"}),
+    html: I18N.t({"en":"<p>Change the name card so it is printed <b>again every 2 seconds</b>. Keep <code>Serial.begin(9600);</code> in setup().</p>","ar":"<p>غيّر بطاقة الاسم لتُطبع <b>من جديد كل ثانيتين</b>. أبقِ <code>Serial.begin(9600);</code> في setup().</p>","id":"<p>Ubah kartu nama supaya dicetak <b>lagi setiap 2 detik</b>. Biarkan <code>Serial.begin(9600);</code> di setup().</p>"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  Serial.println(\"==========\");\n  Serial.println(\"  Name: Sara\");\n  Serial.println(\"==========\");\n}\n\nvoid loop() {\n}\n",
     example: "==========\n  Name: Sara\n==========\n==========\n  Name: Sara\n==========\n...",
-    exampleTitle: {"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"},
-    exampleNote: {"en":"The card appears again every 2 seconds.","ar":"تظهر البطاقة من جديد كل ثانيتين.","id":"Kartu muncul lagi setiap 2 detik."},
+    exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"}),
+    exampleNote: I18N.t({"en":"The card appears again every 2 seconds.","ar":"تظهر البطاقة من جديد كل ثانيتين.","id":"Kartu muncul lagi setiap 2 detik."}),
     run: { loops: 3 },
-    hints: [{"en":"Move the three println lines from setup() into loop().","ar":"انقل أسطر println الثلاثة من setup() إلى loop().","id":"Pindahkan tiga baris println dari setup() ke loop()."}, {"en":"Add delay(2000); at the end of loop().","ar":"أضف delay(2000); في نهاية loop().","id":"Tambahkan delay(2000); di akhir loop()."}],
+    hints: [I18N.t({"en":"Move the three println lines from setup() into loop().","ar":"انقل أسطر println الثلاثة من setup() إلى loop().","id":"Pindahkan tiga baris println dari setup() ke loop()."}), I18N.t({"en":"Add delay(2000); at the end of loop().","ar":"أضف delay(2000); في نهاية loop().","id":"Tambahkan delay(2000); di akhir loop()."})],
     checks: [
-      { label: {"en":"The card is printed more than once","ar":"البطاقة تُطبع أكثر من مرة","id":"Kartu dicetak lebih dari sekali"}, test: function (r) { return h.count("Name:")(r) >= 2 || {"en":"The card lines must be in loop().","ar":"يجب أن تكون أسطر البطاقة في loop().","id":"Baris-baris kartu harus ada di loop()."}; } },
-      { label: {"en":"Waits 2 seconds: <code>delay(2000);</code>","ar":"ينتظر ثانيتين: <code>delay(2000);</code>","id":"Menunggu 2 detik: <code>delay(2000);</code>"}, test: h.codeHas(/delay\s*\(\s*2000\s*\)/) },
-      { label: {"en":"Prints a line with <code>Name:</code>","ar":"يطبع سطراً فيه <code>Name:</code>","id":"Mencetak baris dengan <code>Name:</code>"}, test: h.has("Name:") }
+      { label: I18N.t({"en":"The card is printed more than once","ar":"البطاقة تُطبع أكثر من مرة","id":"Kartu dicetak lebih dari sekali"}), test: function (r) { return h.count("Name:")(r) >= 2 || I18N.t({"en":"The card lines must be in loop().","ar":"يجب أن تكون أسطر البطاقة في loop().","id":"Baris-baris kartu harus ada di loop()."}); } },
+      { label: I18N.t({"en":"Waits 2 seconds: <code>delay(2000);</code>","ar":"ينتظر ثانيتين: <code>delay(2000);</code>","id":"Menunggu 2 detik: <code>delay(2000);</code>"}), test: h.codeHas(/delay\s*\(\s*2000\s*\)/) },
+      { label: I18N.t({"en":"Prints a line with <code>Name:</code>","ar":"يطبع سطراً فيه <code>Name:</code>","id":"Mencetak baris dengan <code>Name:</code>"}), test: h.has("Name:") }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-bugs"), {
     id: "arduino-1-1-turn-bugs", kind: "turn",
-    title: {"en":"Fix the robot","ar":"أصلح الروبوت","id":"Perbaiki robotnya"},
-    html: {"en":"<p>This code has <b>3 bugs</b>. Click <b>Check</b> to see the first error and its line number. Fix it, check again, and repeat.</p>","ar":"<p>في هذا الكود <b>3 أخطاء</b>. اضغط <b>Check</b> لترى أول خطأ ورقم سطره. أصلحه، وافحص من جديد، وكرّر.</p>","id":"<p>Kode ini punya <b>3 bug</b>. Klik <b>Cek</b> untuk melihat error pertama dan nomor barisnya. Perbaiki, cek lagi, lalu ulangi.</p>"},
+    title: I18N.t({"en":"Fix the robot","ar":"أصلح الروبوت","id":"Perbaiki robotnya"}),
+    html: I18N.t({"en":"<p>This code has <b>3 bugs</b>. Click <b>Check</b> to see the first error and its line number. Fix it, check again, and repeat.</p>","ar":"<p>في هذا الكود <b>3 أخطاء</b>. اضغط <b>Check</b> لترى أول خطأ ورقم سطره. أصلحه، وافحص من جديد، وكرّر.</p>","id":"<p>Kode ini punya <b>3 bug</b>. Klik <b>Cek</b> untuk melihat error pertama dan nomor barisnya. Perbaiki, cek lagi, lalu ulangi.</p>"}),
     example: "Hello, I am a robot\nBeep boop\nReady!",
-    exampleTitle: {"en":"When it works, the Serial Monitor shows exactly this:","ar":"عندما يعمل، يعرض Serial Monitor هذا بالضبط:","id":"Kalau sudah benar, Serial Monitor menampilkan persis ini:"},
+    exampleTitle: I18N.t({"en":"When it works, the Serial Monitor shows exactly this:","ar":"عندما يعمل، يعرض Serial Monitor هذا بالضبط:","id":"Kalau sudah benar, Serial Monitor menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600)\n  Serial.println(\"Hello, I am a robot\");\n  serial.println(\"Beep boop\");\n  Serial.println(\"Ready!);\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: [{"en":"Read the red message: it gives the line number.","ar":"اقرأ الرسالة الحمراء: فيها رقم السطر.","id":"Baca pesan merahnya: di situ ada nomor barisnya."}, {"en":"Look for a missing ;, a small s that should be a capital S, and a missing \".","ar":"ابحث عن ; ناقصة، وعن s صغيرة يجب أن تكون S كبيرة، وعن \" ناقصة.","id":"Cari ; yang hilang, s kecil yang seharusnya S besar, dan \" yang hilang."}],
+    hints: [I18N.t({"en":"Read the red message: it gives the line number.","ar":"اقرأ الرسالة الحمراء: فيها رقم السطر.","id":"Baca pesan merahnya: di situ ada nomor barisnya."}), I18N.t({"en":"Look for a missing ;, a small s that should be a capital S, and a missing \".","ar":"ابحث عن ; ناقصة، وعن s صغيرة يجب أن تكون S كبيرة، وعن \" ناقصة.","id":"Cari ; yang hilang, s kecil yang seharusnya S besar, dan \" yang hilang."})],
     checks: [
-      { label: {"en":"No errors","ar":"لا أخطاء","id":"Tidak ada error"}, test: function () { return true; } },
-      { label: {"en":"Prints the 3 lines exactly","ar":"يطبع الأسطر الثلاثة بالضبط","id":"Mencetak tiga baris persis seperti contoh"}, test: h.outIs("Hello, I am a robot\nBeep boop\nReady!") }
+      { label: I18N.t({"en":"No errors","ar":"لا أخطاء","id":"Tidak ada error"}), test: function () { return true; } },
+      { label: I18N.t({"en":"Prints the 3 lines exactly","ar":"يطبع الأسطر الثلاثة بالضبط","id":"Mencetak tiga baris persis seperti contoh"}), test: h.outIs("Hello, I am a robot\nBeep boop\nReady!") }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-baud"), {
     id: "arduino-1-1-turn-baud", kind: "turn",
-    title: {"en":"Go faster","ar":"أسرع","id":"Lebih cepat"},
-    html: {"en":"<p>Start the Serial connection at speed <b>115200</b> and print <code>Fast!</code>. (In Arduino IDE you must then set the Serial Monitor to 115200 baud too. The checker always matches the speed.)</p>","ar":"<p>ابدأ اتصال Serial بسرعة <b>115200</b> واطبع <code>Fast!</code>. (في Arduino IDE يجب أن تضبط Serial Monitor على 115200 baud أيضاً. أما الفاحص فيطابق السرعة دائماً.)</p>","id":"<p>Mulai sambungan Serial dengan kecepatan <b>115200</b> dan cetak <code>Fast!</code>. (Di Arduino IDE kamu juga harus mengatur Serial Monitor ke 115200 baud. Pemeriksa di sini selalu menyamakan kecepatannya.)</p>"},
+    title: I18N.t({"en":"Go faster","ar":"أسرع","id":"Lebih cepat"}),
+    html: I18N.t({"en":"<p>Start the Serial connection at speed <b>115200</b> and print <code>Fast!</code>. (In Arduino IDE you must then set the Serial Monitor to 115200 baud too. The checker always matches the speed.)</p>","ar":"<p>ابدأ اتصال Serial بسرعة <b>115200</b> واطبع <code>Fast!</code>. (في Arduino IDE يجب أن تضبط Serial Monitor على 115200 baud أيضاً. أما الفاحص فيطابق السرعة دائماً.)</p>","id":"<p>Mulai sambungan Serial dengan kecepatan <b>115200</b> dan cetak <code>Fast!</code>. (Di Arduino IDE kamu juga harus mengatur Serial Monitor ke 115200 baud. Pemeriksa di sini selalu menyamakan kecepatannya.)</p>"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  Serial.println(\"Slow\");\n}\n\nvoid loop() {\n}\n",
     example: "Fast!",
-    exampleTitle: {"en":"The Serial Monitor must show:","ar":"يجب أن يعرض Serial Monitor:","id":"Serial Monitor harus menampilkan:"},
+    exampleTitle: I18N.t({"en":"The Serial Monitor must show:","ar":"يجب أن يعرض Serial Monitor:","id":"Serial Monitor harus menampilkan:"}),
     run: { loops: 2 },
-    hints: [{"en":"Change the number inside Serial.begin( ).","ar":"غيّر الرقم داخل Serial.begin( ).","id":"Ubah angka di dalam Serial.begin( )."}, {"en":"Change the text \"Slow\" to \"Fast!\".","ar":"غيّر النص \"Slow\" إلى \"Fast!\".","id":"Ubah teks \"Slow\" menjadi \"Fast!\"."}],
+    hints: [I18N.t({"en":"Change the number inside Serial.begin( ).","ar":"غيّر الرقم داخل Serial.begin( ).","id":"Ubah angka di dalam Serial.begin( )."}), I18N.t({"en":"Change the text \"Slow\" to \"Fast!\".","ar":"غيّر النص \"Slow\" إلى \"Fast!\".","id":"Ubah teks \"Slow\" menjadi \"Fast!\"."})],
     checks: [
-      { label: {"en":"Uses <code>Serial.begin(115200);</code>","ar":"يستخدم <code>Serial.begin(115200);</code>","id":"Memakai <code>Serial.begin(115200);</code>"}, test: h.codeHas(/Serial\.begin\s*\(\s*115200\s*\)/) },
-      { label: {"en":"Prints <code>Fast!</code>","ar":"يطبع <code>Fast!</code>","id":"Mencetak <code>Fast!</code>"}, test: function (r) { return lines(r).indexOf("Fast!") >= 0; } }
+      { label: I18N.t({"en":"Uses <code>Serial.begin(115200);</code>","ar":"يستخدم <code>Serial.begin(115200);</code>","id":"Memakai <code>Serial.begin(115200);</code>"}), test: h.codeHas(/Serial\.begin\s*\(\s*115200\s*\)/) },
+      { label: I18N.t({"en":"Prints <code>Fast!</code>","ar":"يطبع <code>Fast!</code>","id":"Mencetak <code>Fast!</code>"}), test: function (r) { return lines(r).indexOf("Fast!") >= 0; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-1-test", kind: "project",
-    title: {"en":"My name card","ar":"بطاقة اسمي","id":"Kartu namaku"},
-    html: {"en":"<p>Write a name card about you, from an empty sketch. Use what you learned in all parts of this lesson. Try it in Tinkercad or on your board, then check it here.</p>","ar":"<p>اكتب بطاقة اسم عنك، من sketch فارغ. استخدم ما تعلمته في كل أجزاء هذا الدرس. جرّبها في Tinkercad أو على لوحتك، ثم افحصها هنا.</p>","id":"<p>Tulis kartu nama tentang dirimu, mulai dari sketch kosong. Pakai yang sudah kamu pelajari di semua bagian pelajaran ini. Coba di Tinkercad atau di papanmu, lalu cek di sini.</p>"},
+    title: I18N.t({"en":"My name card","ar":"بطاقة اسمي","id":"Kartu namaku"}),
+    html: I18N.t({"en":"<p>Write a name card about you, from an empty sketch. Use what you learned in all parts of this lesson. Try it in Tinkercad or on your board, then check it here.</p>","ar":"<p>اكتب بطاقة اسم عنك، من sketch فارغ. استخدم ما تعلمته في كل أجزاء هذا الدرس. جرّبها في Tinkercad أو على لوحتك، ثم افحصها هنا.</p>","id":"<p>Tulis kartu nama tentang dirimu, mulai dari sketch kosong. Pakai yang sudah kamu pelajari di semua bagian pelajaran ini. Coba di Tinkercad atau di papanmu, lalu cek di sini.</p>"}),
     starter: "// My name card\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     example: "====================\n  Name: Sara\n  Class: 7B\n  School: Al Noor School\n  Favourite number: 7\n====================",
-    exampleTitle: {"en":"Your output should look like this (with your own details):","ar":"يجب أن تبدو نتيجتك هكذا (مع بياناتك أنت):","id":"Hasilmu harus seperti ini (dengan datamu sendiri):"},
-    exampleNote: {"en":"You may add more lines. The card is printed <b>once</b> and does not repeat.","ar":"يمكنك إضافة أسطر أخرى. تُطبع البطاقة <b>مرة واحدة</b> ولا تتكرر.","id":"Kamu boleh menambah baris lain. Kartu dicetak <b>sekali</b> dan tidak berulang."},
+    exampleTitle: I18N.t({"en":"Your output should look like this (with your own details):","ar":"يجب أن تبدو نتيجتك هكذا (مع بياناتك أنت):","id":"Hasilmu harus seperti ini (dengan datamu sendiri):"}),
+    exampleNote: I18N.t({"en":"You may add more lines. The card is printed <b>once</b> and does not repeat.","ar":"يمكنك إضافة أسطر أخرى. تُطبع البطاقة <b>مرة واحدة</b> ولا تتكرر.","id":"Kamu boleh menambah baris lain. Kartu dicetak <b>sekali</b> dan tidak berulang."}),
     run: { loops: 3 },
-    hints: [{"en":"Start with Serial.begin(9600); in setup().","ar":"ابدأ بـ Serial.begin(9600); في setup().","id":"Mulai dengan Serial.begin(9600); di setup()."}, {"en":"A border line: Serial.println(\"==========\");","ar":"سطر الإطار: Serial.println(\"==========\");","id":"Baris bingkai: Serial.println(\"==========\");"}, {"en":"For the number line: Serial.print(\"Favourite number: \"); then Serial.println(7);","ar":"لسطر الرقم: Serial.print(\"Favourite number: \"); ثم Serial.println(7);","id":"Untuk baris angka: Serial.print(\"Favourite number: \"); lalu Serial.println(7);"}, {"en":"Everything goes in setup(), so it is printed only once.","ar":"كل شيء في setup()، فيُطبع مرة واحدة فقط.","id":"Semuanya di setup(), jadi dicetak sekali saja."}],
+    hints: [I18N.t({"en":"Start with Serial.begin(9600); in setup().","ar":"ابدأ بـ Serial.begin(9600); في setup().","id":"Mulai dengan Serial.begin(9600); di setup()."}), I18N.t({"en":"A border line: Serial.println(\"==========\");","ar":"سطر الإطار: Serial.println(\"==========\");","id":"Baris bingkai: Serial.println(\"==========\");"}), I18N.t({"en":"For the number line: Serial.print(\"Favourite number: \"); then Serial.println(7);","ar":"لسطر الرقم: Serial.print(\"Favourite number: \"); ثم Serial.println(7);","id":"Untuk baris angka: Serial.print(\"Favourite number: \"); lalu Serial.println(7);"}), I18N.t({"en":"Everything goes in setup(), so it is printed only once.","ar":"كل شيء في setup()، فيُطبع مرة واحدة فقط.","id":"Semuanya di setup(), jadi dicetak sekali saja."})],
     checks: [
-      { label: {"en":"Prints at least 5 lines","ar":"يطبع 5 أسطر على الأقل","id":"Mencetak paling sedikit 5 baris"}, test: function (r) { return r.lines.length >= 5 || "You have " + r.lines.length + " lines."; } },
-      { label: {"en":"The first and the last line are borders of at least 10 <code>=</code> signs","ar":"السطر الأول والأخير إطاران من 10 علامات <code>=</code> على الأقل","id":"Baris pertama dan terakhir adalah bingkai berisi paling sedikit 10 tanda <code>=</code>"}, test: function (r) { var l = lines(r); return l.length > 1 && /^={10,}$/.test(l[0]) && /^={10,}$/.test(l[l.length - 1]); } },
-      { label: {"en":"One line starts with <code>Name:</code>","ar":"سطر واحد يبدأ بـ <code>Name:</code>","id":"Satu baris diawali <code>Name:</code>"}, test: function (r) { return lines(r).some(function (l) { return /^Name:\s*\S/.test(l); }); } },
-      { label: {"en":"Uses both <code>Serial.print</code> and <code>Serial.println</code>","ar":"يستخدم <code>Serial.print</code> و <code>Serial.println</code> معاً","id":"Memakai <code>Serial.print</code> dan <code>Serial.println</code> sekaligus"}, test: function (r) { return h.uses("Serial.print")(r) && h.uses("Serial.println")(r); } },
-      { label: {"en":"Prints a number without quotes, like <code>Serial.println(7);</code>","ar":"يطبع عدداً بلا علامات اقتباس، مثل <code>Serial.println(7);</code>","id":"Mencetak angka tanpa tanda kutip, seperti <code>Serial.println(7);</code>"}, test: h.codeHas(/Serial\.print(?:ln)?\s*\(\s*[-(]?\s*\d/) },
-      { label: {"en":"Has a comment (<code>//</code>)","ar":"فيه تعليق (<code>//</code>)","id":"Ada komentar (<code>//</code>)"}, test: h.comment() },
-      { label: I18N.t({"en":"The card is printed only once","ar":"البطاقة تُطبع مرة واحدة فقط","id":"Kartu hanya dicetak sekali"}), test: function (r) { var n = h.count("Name:")(r); return n <= 1 || "It is printed " + n + I18N.t({"en":" times. Put it in setup().","ar":" مرات. ضعها في setup().","id":" kali. Taruh di setup()."}); } }
+      { label: I18N.t({"en":"Prints at least 5 lines","ar":"يطبع 5 أسطر على الأقل","id":"Mencetak paling sedikit 5 baris"}), test: function (r) { return r.lines.length >= 5 || "You have " + r.lines.length + " lines."; } },
+      { label: I18N.t({"en":"The first and the last line are borders of at least 10 <code>=</code> signs","ar":"السطر الأول والأخير إطاران من 10 علامات <code>=</code> على الأقل","id":"Baris pertama dan terakhir adalah bingkai berisi paling sedikit 10 tanda <code>=</code>"}), test: function (r) { var l = lines(r); return l.length > 1 && /^={10,}$/.test(l[0]) && /^={10,}$/.test(l[l.length - 1]); } },
+      { label: I18N.t({"en":"One line starts with <code>Name:</code>","ar":"سطر واحد يبدأ بـ <code>Name:</code>","id":"Satu baris diawali <code>Name:</code>"}), test: function (r) { return lines(r).some(function (l) { return /^Name:\s*\S/.test(l); }); } },
+      { label: I18N.t({"en":"Uses both <code>Serial.print</code> and <code>Serial.println</code>","ar":"يستخدم <code>Serial.print</code> و <code>Serial.println</code> معاً","id":"Memakai <code>Serial.print</code> dan <code>Serial.println</code> sekaligus"}), test: function (r) { return h.uses("Serial.print")(r) && h.uses("Serial.println")(r); } },
+      { label: I18N.t({"en":"Prints a number without quotes, like <code>Serial.println(7);</code>","ar":"يطبع عدداً بلا علامات اقتباس، مثل <code>Serial.println(7);</code>","id":"Mencetak angka tanpa tanda kutip, seperti <code>Serial.println(7);</code>"}), test: h.codeHas(/Serial\.print(?:ln)?\s*\(\s*[-(]?\s*\d/) },
+      { label: I18N.t({"en":"Has a comment (<code>//</code>)","ar":"فيه تعليق (<code>//</code>)","id":"Ada komentar (<code>//</code>)"}), test: h.comment() },
+      { label: I18N.t({"en":"The card is printed only once","ar":"البطاقة تُطبع مرة واحدة فقط","id":"Kartu hanya dicetak sekali"}), test: function (r) { var n = h.count("Name:")(r); return n <= 1 || I18N.f({"en": "It is printed {n} times. Put it in setup().", "ar": "تُطبع {n} مرات. ضعها في setup().", "id": "Dicetak {n} kali. Taruh di setup()."}, { n: n }); } }
     ]
   });
 })();
@@ -651,9 +651,9 @@ void loop() {
   /* bug hunt */
   var lines = [
     { t: "void setup() {" },
-    { t: "  Serial.begin(9600)", bug: {"en":"A <b>;</b> is missing at the end of this line.","ar":"ينقص <b>;</b> في نهاية هذا السطر.","id":"Kurang <b>;</b> di akhir baris ini."}, err: "error: expected ';' before 'serial'", fix: "  Serial.begin(9600);" },
-    { t: "  serial.println(\"My robot\");", bug: {"en":"<b>serial</b> must start with a capital letter: <b>Serial</b>.","ar":"الكلمة <b>serial</b> يجب أن تبدأ بحرف كبير: <b>Serial</b>.","id":"Kata <b>serial</b> harus diawali huruf besar: <b>Serial</b>."}, err: "error: 'serial' was not declared in this scope; did you mean 'Serial'?", fix: "  Serial.println(\"My robot\");" },
-    { t: "  Serial.println(\"is ready);", bug: {"en":"The text has an opening <b>\"</b> but no closing <b>\"</b>.","ar":"في النص <b>\"</b> افتتاحية بلا <b>\"</b> إغلاق.","id":"Teks punya <b>\"</b> pembuka tetapi tidak ada <b>\"</b> penutup."}, err: "error: missing terminating \" character", fix: "  Serial.println(\"is ready\");" },
+    { t: "  Serial.begin(9600)", bug: I18N.t({"en":"A <b>;</b> is missing at the end of this line.","ar":"ينقص <b>;</b> في نهاية هذا السطر.","id":"Kurang <b>;</b> di akhir baris ini."}), err: "error: expected ';' before 'serial'", fix: "  Serial.begin(9600);" },
+    { t: "  serial.println(\"My robot\");", bug: I18N.t({"en":"<b>serial</b> must start with a capital letter: <b>Serial</b>.","ar":"الكلمة <b>serial</b> يجب أن تبدأ بحرف كبير: <b>Serial</b>.","id":"Kata <b>serial</b> harus diawali huruf besar: <b>Serial</b>."}), err: "error: 'serial' was not declared in this scope; did you mean 'Serial'?", fix: "  Serial.println(\"My robot\");" },
+    { t: "  Serial.println(\"is ready);", bug: I18N.t({"en":"The text has an opening <b>\"</b> but no closing <b>\"</b>.","ar":"في النص <b>\"</b> افتتاحية بلا <b>\"</b> إغلاق.","id":"Teks punya <b>\"</b> pembuka tetapi tidak ada <b>\"</b> penutup."}), err: "error: missing terminating \" character", fix: "  Serial.println(\"is ready\");" },
     { t: "}" },
     { t: "" },
     { t: "void loop() {" },
@@ -667,7 +667,7 @@ void loop() {
       var b = document.createElement("button");
       b.type = "button";
       b.innerHTML = "<i>" + (i + 1) + "</i>" + (window.highlightArduino(l.t) || " ");
-      b.setAttribute("aria-label", I18N.t({en:"Line ",ar:"السطر ",id:"Baris "}) + (i + 1) + ": " + (l.t.trim() || I18N.t({en:"empty line",ar:"سطر فارغ",id:"baris kosong"})));
+      b.setAttribute("aria-label", I18N.t({"en": "Line ", "ar": "السطر ", "id": "Baris "}) + (i + 1) + ": " + (l.t.trim() || I18N.t({"en": "empty line", "ar": "سطر فارغ", "id": "baris kosong"})));
       b.addEventListener("click", function () { pick(b, l, i); });
       box.appendChild(b);
     });
@@ -676,7 +676,7 @@ void loop() {
   function pick(b, l, i) {
     if (!l.bug) {
       b.classList.add("fine");
-      out.innerHTML = I18N.t({"en":"<b>Bugs found: ","ar":"<b>الأخطاء التي وُجدت: ","id":"<b>Bug ditemukan: "}) + found + I18N.t({"en":" of 3.</b> Line ","ar":" من 3.</b> السطر ","id":" dari 3.</b> Baris "}) + (i + 1) + I18N.t({"en":" is fine. Keep looking!","ar":" سليم. تابع البحث!","id":" sudah benar. Terus cari!"});
+      out.innerHTML = I18N.f({"en": "<b>Bugs found: {f} of 3.</b> Line {n} is fine. Keep looking!", "ar": "<b>الأخطاء التي وُجدت: {f} من 3.</b> السطر {n} سليم. تابع البحث!", "id": "<b>Bug ditemukan: {f} dari 3.</b> Baris {n} sudah benar. Terus cari!"}, { f: found, n: i + 1 });
       return;
     }
     if (!b.classList.contains("found")) {
@@ -684,7 +684,7 @@ void loop() {
       b.classList.add("found");
       b.innerHTML = "<i>" + (i + 1) + "</i>" + window.highlightArduino(l.fix);
     }
-    out.innerHTML = I18N.t({"en":"<b>Bugs found: ","ar":"<b>الأخطاء التي وُجدت: ","id":"<b>Bug ditemukan: "}) + found + I18N.t({"en":" of 3.</b> Line ","ar":" من 3.</b> السطر ","id":" dari 3.</b> Baris "}) + (i + 1) + ": " + I18N.t(l.bug) +
+    out.innerHTML = I18N.f({"en": "<b>Bugs found: {f} of 3.</b> Line {n}", "ar": "<b>الأخطاء التي وُجدت: {f} من 3.</b> السطر {n}", "id": "<b>Bug ditemukan: {f} dari 3.</b> Baris {n}"}, { f: found, n: i + 1 }) + ": " + I18N.t(l.bug) +
       '<span class="errmsg">' + l.err.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span>" +
       (found === 3 ? I18N.t({"en":"<p><b>All 3 fixed!</b> The green lines show the corrected code.</p>","ar":"<p><b>أُصلحت الثلاثة!</b> الأسطر الخضراء تُظهر الكود بعد التصحيح.</p>","id":"<p><b>Ketiganya sudah diperbaiki!</b> Baris hijau menunjukkan kode yang sudah benar.</p>"}) : "");
   }

@@ -80,6 +80,7 @@ def hotspots(soup):
     return [h for h in soup.find_all(attrs={"data-title": True}) if "hs" in (h.get("class") or [])]
 
 
+FRAGS = []
 STR = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 CODEY = re.compile(r'^\s*(int|void|float|long|byte|if|for|while|else|Serial|delay|digitalWrite|digitalRead|pinMode|analogRead|analogWrite|char|const|#include|lcd|tone|noTone|servo|//|\}|\{)\b|[;{}]\s*$|^[\w.#\[\]\-:>= ]*$')
 SKIPKEYS = {"starter", "example", "id", "kind", "run", "out", "type", "code", "inputs", "keys", "parts", "color", "pin", "i2c", "vars", "line"}
@@ -104,12 +105,32 @@ def js_candidates(soup):
                     depth -= 1
                 j += 1
             forced.append((hm.end(), j))
-        for m in STR.finditer(txt):
-            raw = m.group(1)
-            if any(a <= m.start() < b for a, b in forced):
-                res.append((sc, m.start(), m.end(), json.loads('"' + raw + '"'), "hints"))
+        # string literals, joined when only "+" and white space lie between them
+        lits = [(m.start(), m.end(), m.group(1)) for m in STR.finditer(txt)]
+        groups, cur = [], []
+        for lt in lits:
+            if cur and re.fullmatch(r"\s*\+\s*", txt[cur[-1][1]:lt[0]]):
+                cur.append(lt)
+            else:
+                if cur:
+                    groups.append(cur)
+                cur = [lt]
+        if cur:
+            groups.append(cur)
+        for g in groups:
+            st, en = g[0][0], g[-1][1]
+            raw = "".join(x[2] for x in g)
+            before = txt[max(0, st - 40):st]
+            after = txt[en:en + 6]
+            if any(a <= st < b for a, b in forced):
+                res.append((sc, st, en, json.loads('"' + raw + '"'), "hints"))
                 continue
-            before = txt[max(0, m.start() - 40):m.start()]
+            if re.search(r"(===?|!==?|outIs\(|has\(|count\(|indexOf\(|includes\(|test\()\s*$", before):
+                continue  # compared with program output: keep English
+            if re.search(r"\+\s*$", before) or re.match(r"\s*\+", after):
+                if re.search(r"[A-Za-z]{3,}", raw) and not CODEY.search(raw):
+                    FRAGS.append(raw)
+                continue  # a piece of a sentence built with variables: translate by hand
             km = re.search(r'(\w+)"?\s*:\s*\[?\s*$', before)
             key = km.group(1) if km else ""
             if key in SKIPKEYS or "\\n" in raw and key not in ("html", "note", "intro"):
@@ -118,7 +139,7 @@ def js_candidates(soup):
                 continue
             if CODEY.search(raw) and key not in ("html", "note", "intro", "title", "label", "exampleTitle", "exampleNote"):
                 continue
-            res.append((sc, m.start(), m.end(), json.loads('"' + raw + '"'), key))
+            res.append((sc, st, en, json.loads('"' + raw + '"'), key))
     return res
 
 
@@ -141,6 +162,7 @@ def extract(path, out):
     for i, u in enumerate(units):
         if str(i) in data["units"] and any(c.name in BLOCK for c in u.find_all(True)):
             data["units"][str(i)] = "!BLOCK! " + data["units"][str(i)]
+    data["frag"] = FRAGS
     data["js"] = {str(i): "[" + c[4] + "] " + c[3] for i, c in enumerate(js_candidates(soup))}
     json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(units), "units,", len(labels), "labels")
@@ -194,6 +216,8 @@ def apply(path, tpath):
         txt = sc.string
         for st, en, eng, (ar, idl) in sorted(edits, reverse=True):
             obj = '{"en":%s,"ar":%s,"id":%s}' % tuple(json.dumps(x, ensure_ascii=False) for x in (eng, ar, idl))
+            if sc.get("type") != "application/json":
+                obj = "I18N.t(" + obj + ")"  # plain code: give back the text of the chosen language
             txt = txt[:st] + obj + txt[en:]
         sc.string.replace_with(txt)
     head = soup.head
