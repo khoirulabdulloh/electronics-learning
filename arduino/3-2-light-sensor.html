@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="حسّاس الضوء" data-title-id="Sensor cahaya" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Light Sensor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .ldr-lab { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: center; }
   .ldr-lab input[type=range] { width: 100%; accent-color: var(--marker); }
@@ -19,134 +20,255 @@
   .bar i { display: block; height: 100%; background: var(--volt); width: 0; }
   @media (max-width: 760px) { .ldr-lab { grid-template-columns: 1fr; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 3</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 3.2</span>
-      <h1>Light sensor</h1>
-      <p>A <mark>light sensor (LDR)</mark> changes its resistance with light. Together with a fixed resistor it makes a voltage that the board can read. You build a night light that switches on by itself when it gets dark.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="96" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H300 V64"/><path d="M300 104 V140"/><path d="M300 180 V195 H120"/><path d="M120 120 H300"/></g>
-        <circle cx="300" cy="120" r="4" fill="#1B2A41"/>
-        <rect x="288" y="64" width="24" height="40" fill="#FFF4C2" stroke="#1B2A41" stroke-width="3"/>
-        <g stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M256 62 l18 10" fill="none"/><path d="M280 76 L270 76 L274 69 Z" stroke="none"/><path d="M256 78 l18 10" fill="none"/><path d="M280 92 L270 92 L274 85 Z" stroke="none"/></g>
-        <rect x="288" y="140" width="24" height="40" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="322" y="84" font-size="12" font-weight="700" fill="#1B2A41">LDR</text><text x="322" y="100" font-size="11" fill="#4A5A72">light sensor</text>
-        <text x="322" y="160" font-size="12" font-weight="700" fill="#1B2A41">R1</text><text x="322" y="176" font-size="11" fill="#4A5A72">10 kΩ</text>
-        <text x="210" y="112" font-size="10" fill="#7A4BC2" text-anchor="middle">middle point → A0</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#ldr">1. How it works</a></li>
-      <li><a href="#dark">2. Dark or bright?</a></li>
-      <li><a href="#night">3. Night light</a></li>
-      <li><a href="#tinkercad">4. In Tinkercad</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 light sensor (LDR)</b><span>Also called photoresistor. A small disc with a wavy line.</span></div>
-      <div><b>1 resistor, 10 kΩ</b><span>Colour bands: brown, black, orange.</span></div>
-      <div><b>LED + 220 Ω on pin 9</b><span>From <a href="2-1-first-led-circuit.html">Lesson 2.1</a> (Part 3).</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>LDR</strong> – Light Dependent Resistor: more light = less resistance</li>
-      <li><strong>Voltage divider</strong> – two resistors in a line; the point between them has a voltage in between 0 V and 5 V</li>
-      <li><strong>Threshold</strong> – a border value, for example "below 300 is dark"</li>
-      <li><strong>Calibrate</strong> – measure your own room first, then choose the threshold</li>
-    </ul>
-  </section>
-
-  <section class="part" id="ldr">
-    <span class="part-num">Part 1</span>
-    <h2>How the light sensor works</h2>
-    <p class="lead">The board cannot measure resistance, only voltage. So the LDR and a 10 kΩ resistor make a <mark>voltage divider</mark>: more light → less LDR resistance → <mark>higher voltage on A0</mark> → bigger number.</p>
-    <div class="lab">
-      <h3>Try it: change the light</h3>
-      <div class="ldr-lab">
-        <svg class="diagram" viewBox="0 0 220 200" role="img" aria-label="Sun and light sensor">
-          <rect width="220" height="200" fill="#fff" id="ldrSky"/>
-          <circle id="ldrSun" cx="60" cy="56" r="26" fill="#F2C230"/>
-          <circle cx="140" cy="130" r="30" fill="#F2D3A0" stroke="#8C6D3A" stroke-width="3"/>
-          <path d="M120 116 h40 M120 126 h40 M120 136 h40 M120 146 h40" stroke="#C0392B" stroke-width="3"/>
-          <text x="140" y="186" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">LDR</text>
-        </svg>
-        <div>
-          <label for="lSel"><b>Light in the room:</b></label>
-          <input type="range" id="lSel" min="0" max="100" value="60">
-          <div class="lv" id="lOut" aria-live="polite"></div>
-          <div class="bar" aria-hidden="true"><i id="lBar"></i></div>
-        </div>
-      </div>
-    </div>
-
-    <h3>1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to the light sensor LDR, LDR to the middle point, middle point to A0, 10 kilo-ohm resistor from the middle point to GND">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="96" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H300 V64"/><path d="M300 104 V140"/><path d="M300 180 V195 H120"/><path d="M120 120 H300"/></g>
-        <circle cx="300" cy="120" r="4" fill="#1B2A41"/>
-        <rect x="288" y="64" width="24" height="40" fill="#FFF4C2" stroke="#1B2A41" stroke-width="3"/>
-        <g stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M256 62 l18 10" fill="none"/><path d="M280 76 L270 76 L274 69 Z" stroke="none"/><path d="M256 78 l18 10" fill="none"/><path d="M280 92 L270 92 L274 85 Z" stroke="none"/></g>
-        <rect x="288" y="140" width="24" height="40" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <text x="322" y="84" font-size="12" font-weight="700" fill="#1B2A41">LDR</text><text x="322" y="100" font-size="11" fill="#4A5A72">light sensor</text>
-        <text x="322" y="160" font-size="12" font-weight="700" fill="#1B2A41">R1</text><text x="322" y="176" font-size="11" fill="#4A5A72">10 kΩ</text>
-        <text x="210" y="112" font-size="10" fill="#7A4BC2" text-anchor="middle">middle point → A0</text>
-      </svg>
-      <figcaption>Schematic. The arrows pointing <b>in</b> show light falling on the sensor.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring32" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: LDR from 3i to 5i, 10 kilo-ohm resistor from 5h to 9h; 3j to the plus rail, 9j to the minus rail; A0 to 5j; board GND to the minus rail; board 5V to the plus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. Column 5 is the middle point: LDR, resistor and the A0 wire all meet there. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins32" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: 5V, GND and A0"></svg>
-      <figcaption>Pin map: 5V, GND and A0 on the bottom row of the board. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>red</td><td>column 3, row j (LDR leg)</td><td>bottom + rail</td></tr>
-      <tr><td>2</td><td>black</td><td>column 9, row j (10 kΩ leg)</td><td>bottom − rail</td></tr>
-      <tr><td>3</td><td>purple</td><td>board A0</td><td>column 5, row j (middle point)</td></tr>
-      <tr><td>4</td><td>black</td><td>board GND</td><td>bottom − rail</td></tr>
-      <tr><td>5</td><td>red</td><td>board 5V</td><td>bottom + rail</td></tr>
-    </tbody></table></div>
-    <div id="turn-ldr"></div>
-  </section>
-
-  <section class="part" id="dark">
-    <span class="part-num">Part 2</span>
-    <h2>Dark or bright?</h2>
-    <p class="lead">Every room is different, so first <mark>calibrate</mark>: print the readings, cover the sensor with your hand, and note the numbers. Then choose a <mark>threshold</mark> between "dark" and "bright".</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 3</span>
+<span class="crumb" lang="ar">Arduino · الجزء 3</span>
+<span class="crumb" lang="id">Arduino · Bagian 3</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 3.2</span>
+<span class="part-num" lang="ar">الدرس 3.2</span>
+<span class="part-num" lang="id">Pelajaran 3.2</span>
+<h1 lang="en">Light sensor</h1>
+<h1 lang="ar">حسّاس الضوء</h1>
+<h1 lang="id">Sensor cahaya</h1>
+<p lang="en">A <mark>light sensor (LDR)</mark> changes its resistance with light. Together with a fixed resistor it makes a voltage that the board can read. You build a night light that switches on by itself when it gets dark.</p>
+<p lang="ar"><mark>حسّاس الضوء (LDR)</mark> تتغير مقاومته مع الضوء. مع مقاومة ثابتة يصنع جهداً تستطيع اللوحة قراءته. ستبني ضوء ليل يعمل من تلقاء نفسه عندما يظلم المكان.</p>
+<p lang="id"><mark>Sensor cahaya (LDR)</mark> mengubah hambatannya mengikuti cahaya. Bersama resistor tetap, ia menghasilkan tegangan yang bisa dibaca papan. Kamu akan membuat lampu malam yang menyala sendiri saat gelap.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="96">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H300 V64"></path><path d="M300 104 V140"></path><path d="M300 180 V195 H120"></path><path d="M120 120 H300"></path></g>
+<circle cx="300" cy="120" fill="#1B2A41" r="4"></circle>
+<rect fill="#FFF4C2" height="40" stroke="#1B2A41" stroke-width="3" width="24" x="288" y="64"></rect>
+<g fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M256 62 l18 10" fill="none"></path><path d="M280 76 L270 76 L274 69 Z" stroke="none"></path><path d="M256 78 l18 10" fill="none"></path><path d="M280 92 L270 92 L274 85 Z" stroke="none"></path></g>
+<rect fill="#fff" height="40" stroke="#1B2A41" stroke-width="3" width="24" x="288" y="140"></rect>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="322" y="84">LDR</text><text fill="#4A5A72" font-size="11" lang="en" x="322" y="100">light sensor</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="322" y="100">حسّاس الضوء</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="322" y="100">sensor cahaya</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="322" y="160">R1</text><text fill="#4A5A72" font-size="11" x="322" y="176">10 kΩ</text>
+<text fill="#7A4BC2" font-size="10" lang="en" text-anchor="middle" x="210" y="112">middle point → A0</text>
+<text fill="#7A4BC2" font-size="10" lang="ar" text-anchor="middle" x="210" y="112">النقطة الوسطى ← A0</text>
+<text fill="#7A4BC2" font-size="10" lang="id" text-anchor="middle" x="210" y="112">titik tengah → A0</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#ldr" lang="en">1. How it works</a>
+<a href="#ldr" lang="ar">1. كيف يعمل</a>
+<a href="#ldr" lang="id">1. Cara kerjanya</a></li>
+<li><a href="#dark" lang="en">2. Dark or bright?</a>
+<a href="#dark" lang="ar">2. مظلم أم مضيء؟</a>
+<a href="#dark" lang="id">2. Gelap atau terang?</a></li>
+<li><a href="#night" lang="en">3. Night light</a>
+<a href="#night" lang="ar">3. ضوء الليل</a>
+<a href="#night" lang="id">3. Lampu malam</a></li>
+<li><a href="#tinkercad" lang="en">4. In Tinkercad</a>
+<a href="#tinkercad" lang="ar">4. في Tinkercad</a>
+<a href="#tinkercad" lang="id">4. Di Tinkercad</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 light sensor (LDR)</b>
+<b lang="ar">حسّاس ضوء (LDR) واحد</b>
+<b lang="id">1 sensor cahaya (LDR)</b><span lang="en">Also called photoresistor. A small disc with a wavy line.</span>
+<span lang="ar">يسمى أيضاً المقاومة الضوئية. قرص صغير عليه خط متعرج.</span>
+<span lang="id">Disebut juga fotoresistor. Cakram kecil dengan garis berkelok.</span></div>
+<div><b lang="en">1 resistor, 10 kΩ</b>
+<b lang="ar">مقاومة واحدة 10 kΩ</b>
+<b lang="id">1 resistor 10 kΩ</b><span lang="en">Colour bands: brown, black, orange.</span>
+<span lang="ar">ألوان الحلقات: بني، أسود، برتقالي.</span>
+<span lang="id">Gelang warna: cokelat, hitam, oranye.</span></div>
+<div><b lang="en">LED + 220 Ω on pin 9</b>
+<b lang="ar">LED + 220 Ω على الدبوس 9</b>
+<b lang="id">LED + 220 Ω di pin 9</b><span lang="en">From <a href="2-1-first-led-circuit.html">Lesson 2.1</a> (Part 3).</span>
+<span lang="ar">من <a href="2-1-first-led-circuit.html">الدرس 2.1</a> (الجزء 3).</span>
+<span lang="id">Dari <a href="2-1-first-led-circuit.html">Pelajaran 2.1</a> (Bagian 3).</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>LDR</strong> – Light Dependent Resistor: more light = less resistance</li>
+<li lang="ar"><strong>LDR</strong> – مقاومة تعتمد على الضوء: ضوء أكثر = مقاومة أقل</li>
+<li lang="id"><strong>LDR</strong> – Light Dependent Resistor: lebih banyak cahaya = hambatan lebih kecil</li>
+<li lang="en"><strong>Voltage divider</strong> – two resistors in a line; the point between them has a voltage in between 0 V and 5 V</li>
+<li lang="ar"><strong>مقسّم الجهد</strong> – مقاومتان على خط واحد؛ النقطة بينهما لها جهد بين 0 V و5 V</li>
+<li lang="id"><strong>Pembagi tegangan</strong> – dua resistor berderet; titik di antaranya punya tegangan antara 0 V dan 5 V</li>
+<li lang="en"><strong>Threshold</strong> – a border value, for example "below 300 is dark"</li>
+<li lang="ar"><strong>العتبة (Threshold)</strong> – قيمة حدّية، مثلاً "أقل من 300 يعني مظلم"</li>
+<li lang="id"><strong>Ambang (Threshold)</strong> – nilai batas, misalnya "di bawah 300 berarti gelap"</li>
+<li lang="en"><strong>Calibrate</strong> – measure your own room first, then choose the threshold</li>
+<li lang="ar"><strong>المعايرة (Calibrate)</strong> – قِس غرفتك أولاً ثم اختر العتبة</li>
+<li lang="id"><strong>Kalibrasi</strong> – ukur ruanganmu dulu, lalu pilih ambangnya</li>
+</ul>
+</section>
+<section class="part" id="ldr">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">How the light sensor works</h2>
+<h2 lang="ar">كيف يعمل حسّاس الضوء</h2>
+<h2 lang="id">Cara kerja sensor cahaya</h2>
+<p class="lead" lang="en">The board cannot measure resistance, only voltage. So the LDR and a 10 kΩ resistor make a <mark>voltage divider</mark>: more light → less LDR resistance → <mark>higher voltage on A0</mark> → bigger number.</p>
+<p class="lead" lang="ar">لا تستطيع اللوحة قياس المقاومة، بل الجهد فقط. لذلك تصنع الـ LDR ومقاومة 10 kΩ <mark>مقسّم جهد</mark>: ضوء أكثر ← مقاومة LDR أقل ← <mark>جهد أعلى على A0</mark> ← رقم أكبر.</p>
+<p class="lead" lang="id">Papan tidak bisa mengukur hambatan, hanya tegangan. Jadi LDR dan resistor 10 kΩ membentuk <mark>pembagi tegangan</mark>: lebih banyak cahaya → hambatan LDR lebih kecil → <mark>tegangan di A0 lebih tinggi</mark> → angka lebih besar.</p>
+<div class="lab">
+<h3 lang="en">Try it: change the light</h3>
+<h3 lang="ar">جرّب: غيّر الضوء</h3>
+<h3 lang="id">Coba: ubah cahayanya</h3>
+<div class="ldr-lab">
+<svg aria-label="Sun and light sensor" class="diagram" data-label-ar="الشمس وحسّاس الضوء" data-label-id="Matahari dan sensor cahaya" role="img" viewbox="0 0 220 200">
+<rect fill="#fff" height="200" id="ldrSky" width="220"></rect>
+<circle cx="60" cy="56" fill="#F2C230" id="ldrSun" r="26"></circle>
+<circle cx="140" cy="130" fill="#F2D3A0" r="30" stroke="#8C6D3A" stroke-width="3"></circle>
+<path d="M120 116 h40 M120 126 h40 M120 136 h40 M120 146 h40" stroke="#C0392B" stroke-width="3"></path>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle" x="140" y="186">LDR</text>
+</svg>
+<div>
+<label for="lSel"><b lang="en">Light in the room:</b>
+<b lang="ar">الضوء في الغرفة:</b>
+<b lang="id">Cahaya di ruangan:</b></label>
+<input id="lSel" max="100" min="0" type="range" value="60"/>
+<div aria-live="polite" class="lv" id="lOut"></div>
+<div aria-hidden="true" class="bar"><i id="lBar"></i></div>
+</div>
+</div>
+</div>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: 5V to the light sensor LDR, LDR to the middle point, middle point to A0, 10 kilo-ohm resistor from the middle point to GND" data-label-ar="مخطط: 5V إلى حسّاس الضوء LDR، و LDR إلى النقطة الوسطى، والنقطة الوسطى إلى A0، ومقاومة 10 كيلو أوم من النقطة الوسطى إلى GND" data-label-id="Skema: 5V ke sensor cahaya LDR, LDR ke titik tengah, titik tengah ke A0, resistor 10 kilo-ohm dari titik tengah ke GND" role="img" viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="96">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H300 V64"></path><path d="M300 104 V140"></path><path d="M300 180 V195 H120"></path><path d="M120 120 H300"></path></g>
+<circle cx="300" cy="120" fill="#1B2A41" r="4"></circle>
+<rect fill="#FFF4C2" height="40" stroke="#1B2A41" stroke-width="3" width="24" x="288" y="64"></rect>
+<g fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M256 62 l18 10" fill="none"></path><path d="M280 76 L270 76 L274 69 Z" stroke="none"></path><path d="M256 78 l18 10" fill="none"></path><path d="M280 92 L270 92 L274 85 Z" stroke="none"></path></g>
+<rect fill="#fff" height="40" stroke="#1B2A41" stroke-width="3" width="24" x="288" y="140"></rect>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="322" y="84">LDR</text><text fill="#4A5A72" font-size="11" lang="en" x="322" y="100">light sensor</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="322" y="100">حسّاس الضوء</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="322" y="100">sensor cahaya</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="322" y="160">R1</text><text fill="#4A5A72" font-size="11" x="322" y="176">10 kΩ</text>
+<text fill="#7A4BC2" font-size="10" lang="en" text-anchor="middle" x="210" y="112">middle point → A0</text>
+<text fill="#7A4BC2" font-size="10" lang="ar" text-anchor="middle" x="210" y="112">النقطة الوسطى ← A0</text>
+<text fill="#7A4BC2" font-size="10" lang="id" text-anchor="middle" x="210" y="112">titik tengah → A0</text>
+</svg>
+<figcaption lang="en">Schematic. The arrows pointing <b>in</b> show light falling on the sensor.</figcaption>
+<figcaption lang="ar">المخطط. السهمان المتجهان <b>إلى الداخل</b> يُظهران الضوء الساقط على الحسّاس.</figcaption>
+<figcaption lang="id">Skema. Dua panah yang menuju <b>ke dalam</b> menunjukkan cahaya jatuh pada sensor.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: LDR from 3i to 5i, 10 kilo-ohm resistor from 5h to 9h; 3j to the plus rail, 9j to the minus rail; A0 to 5j; board GND to the minus rail; board 5V to the plus rail" data-label-ar="التوصيل: الـ LDR من 3i إلى 5i، مقاومة 10 كيلو أوم من 5h إلى 9h؛ 3j إلى سكة +، 9j إلى سكة −؛ A0 إلى 5j؛ GND اللوحة إلى سكة −؛ 5V اللوحة إلى سكة +" data-label-id="Pengkabelan: LDR dari 3i ke 5i, resistor 10 kilo-ohm dari 5h ke 9h; 3j ke rel plus, 9j ke rel minus; A0 ke 5j; GND papan ke rel minus; 5V papan ke rel plus" id="wiring32" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. Column 5 is the middle point: LDR, resistor and the A0 wire all meet there. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. العمود 5 هو النقطة الوسطى: يلتقي فيه الـ LDR والمقاومة وسلك A0. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Kolom 5 adalah titik tengah: LDR, resistor, dan kabel A0 bertemu di sana. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: 5V, GND and A0" data-label-ar="خريطة الدبابيس: 5V و GND و A0" data-label-id="Peta pin: 5V, GND, dan A0" id="pins32" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: 5V, GND and A0 on the bottom row of the board. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: 5V و GND و A0 في الصف السفلي من اللوحة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: 5V, GND, dan A0 di baris bawah papan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 3, row j (LDR leg)</td>
+<td lang="ar">العمود 3، الصف j (رجل الـ LDR)</td>
+<td lang="id">kolom 3, baris j (kaki LDR)</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 9, row j (10 kΩ leg)</td>
+<td lang="ar">العمود 9، الصف j (رجل المقاومة 10 kΩ)</td>
+<td lang="id">kolom 9, baris j (kaki resistor 10 kΩ)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>3</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">board A0</td>
+<td lang="ar">A0 اللوحة</td>
+<td lang="id">A0 papan</td><td lang="en">column 5, row j (middle point)</td>
+<td lang="ar">العمود 5، الصف j (النقطة الوسطى)</td>
+<td lang="id">kolom 5, baris j (titik tengah)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>5</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">board 5V</td>
+<td lang="ar">5V اللوحة</td>
+<td lang="id">5V papan</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+</tbody></table></div>
+<div id="turn-ldr"></div>
+</section>
+<section class="part" id="dark">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Dark or bright?</h2>
+<h2 lang="ar">مظلم أم مضيء؟</h2>
+<h2 lang="id">Gelap atau terang?</h2>
+<p class="lead" lang="en">Every room is different, so first <mark>calibrate</mark>: print the readings, cover the sensor with your hand, and note the numbers. Then choose a <mark>threshold</mark> between "dark" and "bright".</p>
+<p class="lead" lang="ar">كل غرفة مختلفة، لذلك <mark>عايِر</mark> أولاً: اطبع القراءات، غطِّ الحسّاس بيدك، ودوّن الأرقام. ثم اختر <mark>عتبة</mark> بين "مظلم" و"مضيء".</p>
+<p class="lead" lang="id">Setiap ruangan berbeda, jadi <mark>kalibrasi</mark> dulu: cetak bacaan, tutup sensor dengan tanganmu, dan catat angkanya. Lalu pilih <mark>ambang</mark> di antara "gelap" dan "terang".</p>
+<pre data-hl="">
 // Lesson 3.2 - dark or bright
 const int threshold = 300;      // choose this for your room
 
@@ -157,7 +279,7 @@ void setup() {
 void loop() {
   int light = analogRead(A0);
   Serial.print(light);
-  if (light < threshold) {
+  if (light &lt; threshold) {
     Serial.println("  dark");
   } else {
     Serial.println("  bright");
@@ -165,18 +287,25 @@ void loop() {
   delay(500);
 }
 </pre>
-    <div id="turn-dark"></div>
-  </section>
-
-  <section class="part" id="night">
-    <span class="part-num">Part 3</span>
-    <h2>Night light</h2>
-    <p class="lead">Add the LED on pin 9 (top half of the breadboard). When it is dark, <mark>the LED goes on by itself</mark>.</p>
-    <figure class="wide">
-      <svg id="wiring32b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the light sensor circuit in the bottom half, plus pin 9 to 12a, resistor 12c to 16c, LED 16e and 17e, black wire 17a to the top minus rail, GND to the top minus rail"></svg>
-      <figcaption>Wiring: light sensor (bottom half) + LED on pin 9 (top half). On a phone, swipe sideways.</figcaption>
-    </figure>
-<pre data-hl>
+<div id="turn-dark"></div>
+</section>
+<section class="part" id="night">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Night light</h2>
+<h2 lang="ar">ضوء الليل</h2>
+<h2 lang="id">Lampu malam</h2>
+<p class="lead" lang="en">Add the LED on pin 9 (top half of the breadboard). When it is dark, <mark>the LED goes on by itself</mark>.</p>
+<p class="lead" lang="ar">أضف الـ LED على الدبوس 9 (النصف العلوي من لوحة التجارب). عندما يظلم المكان <mark>يعمل الـ LED من تلقاء نفسه</mark>.</p>
+<p class="lead" lang="id">Tambahkan LED di pin 9 (setengah atas breadboard). Saat gelap, <mark>LED menyala sendiri</mark>.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the light sensor circuit in the bottom half, plus pin 9 to 12a, resistor 12c to 16c, LED 16e and 17e, black wire 17a to the top minus rail, GND to the top minus rail" data-label-ar="التوصيل: دارة حسّاس الضوء في النصف السفلي، مع الدبوس 9 إلى 12a، مقاومة 12c إلى 16c، LED في 16e و17e، سلك أسود 17a إلى سكة − العليا، و GND إلى سكة − العليا" data-label-id="Pengkabelan: rangkaian sensor cahaya di setengah bawah, ditambah pin 9 ke 12a, resistor 12c ke 16c, LED 16e dan 17e, kabel hitam 17a ke rel minus atas, GND ke rel minus atas" id="wiring32b" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring: light sensor (bottom half) + LED on pin 9 (top half). On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">التوصيل: حسّاس الضوء (النصف السفلي) + LED على الدبوس 9 (النصف العلوي). على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Pengkabelan: sensor cahaya (setengah bawah) + LED di pin 9 (setengah atas). Di ponsel, geser ke samping.</figcaption>
+</figure>
+<pre data-hl="">
 // Lesson 3.2 - night light
 const int ledPin = 9;
 const int threshold = 300;
@@ -187,71 +316,152 @@ void setup() {
 
 void loop() {
   int light = analogRead(A0);
-  if (light < threshold) {
+  if (light &lt; threshold) {
     digitalWrite(ledPin, HIGH);   // dark: light on
   } else {
     digitalWrite(ledPin, LOW);    // bright: light off
   }
 }
 </pre>
-    <div id="turn-night"></div>
-  </section>
-
-  <section class="part" id="tinkercad">
-    <span class="part-num">Part 4</span>
-    <h2>In Tinkercad</h2>
-    <ol class="steps">
-      <li>Add a <b>Photoresistor</b> and a <b>Resistor</b> (set it to 10 kΩ) to the breadboard, like the wiring diagram.</li>
-      <li>Wire 5V and GND to the bottom rails, and the middle point to <b>A0</b>.</li>
-      <li>Start the simulation and <b>click the photoresistor</b>: a slider appears. Move it to change the light.</li>
-      <li>Watch the numbers in the Serial Monitor (or its graph).</li>
-    </ol>
-    <div id="turn-tinker"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: smart night light</h2>
-    <p class="lead">A better night light: the darker the room, the brighter the LED. Use the circuit from Part 3 (light sensor on A0, LED on pin 9).</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-2"></span></p>
-    <ul class="checklist" data-key="arduino-3-2">
-      <li><label><input type="checkbox"><span><span class="q">The reading does not change.</span><span class="fix">Check that A0, the LDR and the 10 kΩ resistor all meet in the same column (the middle point).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">More light makes the number smaller.</span><span class="fix">The LDR and the resistor are swapped. That works too: just turn your if around.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The night light flickers at dusk.</span><span class="fix">The reading is very close to the threshold and jumps across it. Lesson 3.4 shows the fix (hysteresis).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED never goes on.</span><span class="fix">Calibrate: print the readings with your hand over the sensor and choose a threshold between dark and bright.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The night light turns itself off.</span><span class="fix">The LED shines on the sensor! Point it away, or put the sensor further from the LED.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What happens to the LDR's resistance when it gets brighter?</summary><div class="answer">It gets smaller.</div></details>
-    <details><summary>2. Why do we need the 10 kΩ resistor?</summary><div class="answer">To make a voltage divider. The board can only measure voltage, not resistance.</div></details>
-    <details><summary>3. What is a threshold?</summary><div class="answer">A border value. For example: readings below 300 mean "dark".</div></details>
-    <details><summary>4. Why should you calibrate before choosing the threshold?</summary><div class="answer">Every room, sensor and resistor is a bit different, so the numbers are different.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>Circuit</td><td>5V → LDR → middle point → 10 kΩ → GND; middle point → A0</td></tr>
-        <tr><td>More light</td><td>bigger reading (with this wiring)</td></tr>
-        <tr><td>Threshold</td><td><code>if (light &lt; threshold) { dark }</code></td></tr>
-        <tr><td>Inverse map</td><td><code>map(light, 0, 1023, 255, 0)</code> – dark = bright LED</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="3-1-turn-a-knob.html"><small>&larr; Previous lesson</small>3.1 Turn a knob</a>
-    <a class="next" href="3-3-temperature-sensor.html"><small>Next lesson &rarr;</small>3.3 Temperature sensor</a>
-  </nav>
-  <footer>Arduino · Part 3 · Lesson 3.2</footer>
+<div id="turn-night"></div>
+</section>
+<section class="part" id="tinkercad">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">In Tinkercad</h2>
+<h2 lang="ar">في Tinkercad</h2>
+<h2 lang="id">Di Tinkercad</h2>
+<ol class="steps">
+<li lang="en">Add a <b>Photoresistor</b> and a <b>Resistor</b> (set it to 10 kΩ) to the breadboard, like the wiring diagram.</li>
+<li lang="ar">أضف <b>Photoresistor</b> و<b>Resistor</b> (اضبطها على 10 kΩ) إلى لوحة التجارب، كما في رسم التوصيل.</li>
+<li lang="id">Tambahkan <b>Photoresistor</b> dan <b>Resistor</b> (atur ke 10 kΩ) ke breadboard, seperti di gambar pengkabelan.</li>
+<li lang="en">Wire 5V and GND to the bottom rails, and the middle point to <b>A0</b>.</li>
+<li lang="ar">صِل 5V و GND بالسكتين السفليتين، والنقطة الوسطى بـ <b>A0</b>.</li>
+<li lang="id">Sambungkan 5V dan GND ke rel bawah, dan titik tengah ke <b>A0</b>.</li>
+<li lang="en">Start the simulation and <b>click the photoresistor</b>: a slider appears. Move it to change the light.</li>
+<li lang="ar">ابدأ المحاكاة و<b>انقر الـ photoresistor</b>: يظهر شريط تمرير. حرّكه لتغيّر الضوء.</li>
+<li lang="id">Mulai simulasi dan <b>klik photoresistor</b>: slider muncul. Geser untuk mengubah cahaya.</li>
+<li lang="en">Watch the numbers in the Serial Monitor (or its graph).</li>
+<li lang="ar">راقب الأرقام في Serial Monitor (أو رسمه البياني).</li>
+<li lang="id">Perhatikan angka di Serial Monitor (atau grafiknya).</li>
+</ol>
+<div id="turn-tinker"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: smart night light</h2>
+<h2 lang="ar">مشروع الاختبار: ضوء ليل ذكي</h2>
+<h2 lang="id">Proyek uji: lampu malam pintar</h2>
+<p class="lead" lang="en">A better night light: the darker the room, the brighter the LED. Use the circuit from Part 3 (light sensor on A0, LED on pin 9).</p>
+<p class="lead" lang="ar">ضوء ليل أفضل: كلما أظلمت الغرفة سطع الـ LED أكثر. استخدم دارة الجزء 3 (حسّاس الضوء على A0، والـ LED على الدبوس 9).</p>
+<p class="lead" lang="id">Lampu malam yang lebih baik: makin gelap ruangan, makin terang LED. Pakai rangkaian dari Bagian 3 (sensor cahaya di A0, LED di pin 9).</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-2"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-3-2"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-3-2"></span></p>
+<ul class="checklist" data-key="arduino-3-2">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The reading does not change.</span>
+<span class="q" lang="ar">القراءة لا تتغير.</span>
+<span class="q" lang="id">Bacaannya tidak berubah.</span><span class="fix" lang="en">Check that A0, the LDR and the 10 kΩ resistor all meet in the same column (the middle point).</span>
+<span class="fix" lang="ar">تحقق أن A0 والـ LDR ومقاومة 10 kΩ تلتقي كلها في العمود نفسه (النقطة الوسطى).</span>
+<span class="fix" lang="id">Periksa bahwa A0, LDR, dan resistor 10 kΩ bertemu di kolom yang sama (titik tengah).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">More light makes the number smaller.</span>
+<span class="q" lang="ar">ضوء أكثر يجعل الرقم أصغر.</span>
+<span class="q" lang="id">Cahaya lebih banyak membuat angka lebih kecil.</span><span class="fix" lang="en">The LDR and the resistor are swapped. That works too: just turn your if around.</span>
+<span class="fix" lang="ar">الـ LDR والمقاومة متبادلان. هذا يعمل أيضاً: اقلب if فقط.</span>
+<span class="fix" lang="id">LDR dan resistor tertukar. Itu juga bisa: cukup balik if-mu.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The night light flickers at dusk.</span>
+<span class="q" lang="ar">يومض ضوء الليل عند الغسق.</span>
+<span class="q" lang="id">Lampu malam berkedip saat senja.</span><span class="fix" lang="en">The reading is very close to the threshold and jumps across it. Lesson 3.4 shows the fix (hysteresis).</span>
+<span class="fix" lang="ar">القراءة قريبة جداً من العتبة وتقفز فوقها. يوضح الدرس 3.4 الحل (التخلّف hysteresis).</span>
+<span class="fix" lang="id">Bacaannya sangat dekat dengan ambang dan melompat melewatinya. Pelajaran 3.4 menunjukkan perbaikannya (hysteresis).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED never goes on.</span>
+<span class="q" lang="ar">الـ LED لا يعمل أبداً.</span>
+<span class="q" lang="id">LED tidak pernah menyala.</span><span class="fix" lang="en">Calibrate: print the readings with your hand over the sensor and choose a threshold between dark and bright.</span>
+<span class="fix" lang="ar">عايِر: اطبع القراءات ويدك فوق الحسّاس، واختر عتبة بين المظلم والمضيء.</span>
+<span class="fix" lang="id">Kalibrasi: cetak bacaan dengan tanganmu di atas sensor, dan pilih ambang antara gelap dan terang.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The night light turns itself off.</span>
+<span class="q" lang="ar">ضوء الليل يطفئ نفسه.</span>
+<span class="q" lang="id">Lampu malam mematikan dirinya sendiri.</span><span class="fix" lang="en">The LED shines on the sensor! Point it away, or put the sensor further from the LED.</span>
+<span class="fix" lang="ar">الـ LED يضيء على الحسّاس! وجّهه بعيداً، أو ضع الحسّاس بعيداً عن الـ LED.</span>
+<span class="fix" lang="id">LED menyinari sensor! Arahkan menjauh, atau letakkan sensor lebih jauh dari LED.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What happens to the LDR's resistance when it gets brighter?</summary>
+<summary lang="ar">1. ماذا يحدث لمقاومة الـ LDR عندما يزداد الضوء؟</summary>
+<summary lang="id">1. Apa yang terjadi pada hambatan LDR saat makin terang?</summary><div class="answer" lang="en">It gets smaller.</div>
+<div class="answer" lang="ar">تصغر.</div>
+<div class="answer" lang="id">Menjadi lebih kecil.</div></details>
+<details><summary lang="en">2. Why do we need the 10 kΩ resistor?</summary>
+<summary lang="ar">2. لماذا نحتاج مقاومة 10 kΩ؟</summary>
+<summary lang="id">2. Mengapa kita butuh resistor 10 kΩ?</summary><div class="answer" lang="en">To make a voltage divider. The board can only measure voltage, not resistance.</div>
+<div class="answer" lang="ar">لصنع مقسّم جهد. تقيس اللوحة الجهد فقط، لا المقاومة.</div>
+<div class="answer" lang="id">Untuk membuat pembagi tegangan. Papan hanya bisa mengukur tegangan, bukan hambatan.</div></details>
+<details><summary lang="en">3. What is a threshold?</summary>
+<summary lang="ar">3. ما العتبة؟</summary>
+<summary lang="id">3. Apa itu ambang?</summary><div class="answer" lang="en">A border value. For example: readings below 300 mean "dark".</div>
+<div class="answer" lang="ar">قيمة حدّية. مثلاً: القراءات الأقل من 300 تعني "مظلم".</div>
+<div class="answer" lang="id">Nilai batas. Misalnya: bacaan di bawah 300 berarti "gelap".</div></details>
+<details><summary lang="en">4. Why should you calibrate before choosing the threshold?</summary>
+<summary lang="ar">4. لماذا يجب أن تعاير قبل اختيار العتبة؟</summary>
+<summary lang="id">4. Mengapa kamu harus kalibrasi sebelum memilih ambang?</summary><div class="answer" lang="en">Every room, sensor and resistor is a bit different, so the numbers are different.</div>
+<div class="answer" lang="ar">كل غرفة وحسّاس ومقاومة مختلفة قليلاً، فتختلف الأرقام.</div>
+<div class="answer" lang="id">Setiap ruangan, sensor, dan resistor sedikit berbeda, jadi angkanya berbeda.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td lang="en">Circuit</td>
+<td lang="ar">الدارة</td>
+<td lang="id">Rangkaian</td><td lang="en">5V → LDR → middle point → 10 kΩ → GND; middle point → A0</td>
+<td lang="ar">5V ← LDR ← النقطة الوسطى ← 10 kΩ ← GND؛ النقطة الوسطى ← A0</td>
+<td lang="id">5V → LDR → titik tengah → 10 kΩ → GND; titik tengah → A0</td></tr>
+<tr><td lang="en">More light</td>
+<td lang="ar">ضوء أكثر</td>
+<td lang="id">Lebih terang</td><td lang="en">bigger reading (with this wiring)</td>
+<td lang="ar">قراءة أكبر (بهذا التوصيل)</td>
+<td lang="id">bacaan lebih besar (dengan pengkabelan ini)</td></tr>
+<tr><td lang="en">Threshold</td>
+<td lang="ar">العتبة</td>
+<td lang="id">Ambang</td><td><code>if (light &lt; threshold) { dark }</code></td></tr>
+<tr><td lang="en">Inverse map</td>
+<td lang="ar">map معكوسة</td>
+<td lang="id">Map terbalik</td><td lang="en"><code>map(light, 0, 1023, 255, 0)</code> – dark = bright LED</td>
+<td lang="ar"><code>map(light, 0, 1023, 255, 0)</code> – مظلم = LED ساطع</td>
+<td lang="id"><code>map(light, 0, 1023, 255, 0)</code> – gelap = LED terang</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="3-1-turn-a-knob.html" lang="en"><small>← Previous lesson</small>3.1 Turn a knob</a>
+<a href="3-1-turn-a-knob.html" lang="ar"><small>→ الدرس السابق</small>3.1 أدِر المقبض</a>
+<a href="3-1-turn-a-knob.html" lang="id"><small>← Pelajaran sebelumnya</small>3.1 Putar knop</a>
+<a class="next" href="3-3-temperature-sensor.html" lang="en"><small>Next lesson →</small>3.3 Temperature sensor</a>
+<a class="next" href="3-3-temperature-sensor.html" lang="ar"><small>الدرس التالي ←</small>3.3 حساس الحرارة</a>
+<a class="next" href="3-3-temperature-sensor.html" lang="id"><small>Pelajaran berikutnya →</small>3.3 Sensor suhu</a>
+</nav>
+<footer lang="en">Arduino · Part 3 · Lesson 3.2</footer>
+<footer lang="ar">Arduino · الجزء 3 · الدرس 3.2</footer>
+<footer lang="id">Arduino · Bagian 3 · Pelajaran 3.2</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -262,7 +472,7 @@ void loop() {
   var LW = [ { from: "3j", to: "B+3", color: "#C62F2F", n: 1, badge: [370, 262] }, { from: "9j", to: "B-9", color: "#1B2A41", n: 2, badge: [468, 262] },
              { from: "A0", to: "5j", color: "#7A4BC2", lane: 0, n: 3 }, { from: "GND2", to: "B-13", color: "#1B2A41", lane: 1, n: 4 }, { from: "5V", to: "B+25", color: "#C62F2F", lane: 2, n: 5 } ];
   Circuit.wiring(document.getElementById("wiring32"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: LDRP, wires: LW });
-  Circuit.pinmap(document.getElementById("pins32"), { y: 40, pins: [ { pin: "5V", text: "+ rail → LDR", color: "#C62F2F" }, { pin: "GND2", text: "− rail → 10 kΩ", color: "#1B2A41" }, { pin: "A0", text: "middle point (column 5)", color: "#7A4BC2" } ] });
+  Circuit.pinmap(document.getElementById("pins32"), { y: 40, pins: [ { pin: "5V", text: I18N.t({"en":"+ rail → LDR","ar":"سكة + ← LDR","id":"rel + → LDR"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rail → 10 kΩ","ar":"سكة − ← 10 kΩ","id":"rel − → 10 kΩ"}), color: "#1B2A41" }, { pin: "A0", text: I18N.t({"en":"middle point (column 5)","ar":"النقطة الوسطى (العمود 5)","id":"titik tengah (kolom 5)"}), color: "#7A4BC2" } ] });
   Circuit.wiring(document.getElementById("wiring32b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 },
     parts: LDRP.concat([ { type: "res", from: "12c", to: "16c", ohm: 220, label: "R2" }, { type: "led", anode: "16e", cathode: "17e", color: "#E2412E", label: "LED1", up: false } ]),
     wires: LW.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }).concat([ { from: "D9", to: "12a", color: "#D9621E", lane: 0 }, { from: "17a", to: "T-17", color: "#1B2A41" }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1 } ]) });
@@ -273,7 +483,7 @@ void loop() {
     var p = +sel.value / 100, R = Math.round(200000 * Math.pow(1000 / 200000, p)), V = 5 * 10000 / (R + 10000), v = Math.round(V / 5 * 1023);
     document.getElementById("ldrSun").setAttribute("opacity", (0.1 + 0.9 * p).toFixed(2));
     document.getElementById("ldrSky").setAttribute("fill", "rgb(" + Math.round(30 + 225 * p) + "," + Math.round(42 + 213 * p) + "," + Math.round(65 + 190 * p) + ")");
-    document.getElementById("lOut").innerHTML = "LDR resistance: <b>" + (R >= 1000 ? (R / 1000).toFixed(R >= 10000 ? 0 : 1) + " kΩ" : R + " Ω") + "</b><br>Voltage on A0: <b>" + V.toFixed(2) + " V</b><br>analogRead(A0) → <b>" + v + "</b>";
+    document.getElementById("lOut").innerHTML = I18N.f({en:"LDR resistance: <b>{R}</b><br>Voltage on A0: <b>{V} V</b><br>analogRead(A0) → <b>{v}</b>",ar:"مقاومة الـ LDR: <b>{R}</b><br>الجهد على A0: <b>{V} V</b><br>analogRead(A0) ← <b>{v}</b>",id:"Hambatan LDR: <b>{R}</b><br>Tegangan di A0: <b>{V} V</b><br>analogRead(A0) → <b>{v}</b>"},{R:(R >= 1000 ? (R / 1000).toFixed(R >= 10000 ? 0 : 1) + " kΩ" : R + " Ω"),V:V.toFixed(2),v:v});
     document.getElementById("lBar").style.width = (v / 10.23).toFixed(1) + "%";
   }
   sel.addEventListener("input", upd); upd();
@@ -286,85 +496,85 @@ void loop() {
   "use strict";
   var h = TaskKit.h;
   var LIGHT = { type: "sensor", pin: 14, kind: "light", label: "light" };
-  var LED9 = { type: "led", pin: 9, color: "#E2412E", label: "night light" };
+  var LED9 = { type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"night light","ar":"ضوء الليل","id":"lampu malam"}) };
   var DAY = [[0, 800], [600, 450], [1200, 200], [1800, 80]];   // evening: it gets darker
 
   TaskKit.mount(document.getElementById("turn-ldr"), {
     id: "arduino-3-2-turn-read", kind: "turn",
-    title: "Measure the light",
-    html: "<p>Print the light reading (A0) every 200 ms, as <code>Light: 800</code>. Press ▶ Run and move the light slider.</p>",
+    title: I18N.t({"en":"Measure the light","ar":"قِس الضوء","id":"Ukur cahayanya"}),
+    html: I18N.t({"en":"<p>Print the light reading (A0) every 200 ms, as <code>Light: 800</code>. Press ▶ Run and move the light slider.</p>","ar":"<p>اطبع قراءة الضوء (A0) كل 200 ms على شكل <code>Light: 800</code>. اضغط ▶ Run وحرّك شريط الضوء.</p>","id":"<p>Cetak bacaan cahaya (A0) setiap 200 ms sebagai <code>Light: 800</code>. Tekan ▶ Run dan geser slider cahaya.</p>"}),
     parts: [LIGHT], plotter: true,
-    example: "Light: 800\nLight: 800\nLight: 800\nLight: 450\n...\nLight: 80", exampleTitle: "Your output should look like this (the checker makes it darker step by step):",
+    example: "Light: 800\nLight: 800\nLight: 800\nLight: 450\n...\nLight: 80", exampleTitle: I18N.t({"en":"Your output should look like this (the checker makes it darker step by step):","ar":"يجب أن يبدو خرجك هكذا (يجعل المدقق المكان أكثر ظلمة خطوة بخطوة):","id":"Keluaranmu harus tampak seperti ini (pemeriksa membuatnya makin gelap selangkah demi selangkah):"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 12, analog: { A0: DAY }, untilMs: 2300 },
     hints: ["int light = analogRead(A0);", "Serial.print(\"Light: \"); Serial.println(light); delay(200);"],
     checks: [
-      { label: "Lines look like <code>Light: 800</code>", test: function (r) { return r.lines.length > 0 && r.lines.every(function (l) { return /^Light: \d+$/.test(l.trim()); }) || "Each line: Light: and the number."; } },
-      { label: "The numbers follow the light (800 → 80)", test: function (r) { var n = r.lines.map(function (l) { return +l.replace(/\D/g, ""); }); return n[0] === 800 && n.indexOf(200) > 0 && n[n.length - 1] === 80 || "Your numbers: " + n.slice(0, 12).join(", "); } },
-      { label: "One reading every 200 ms", test: function (r) { return r.lines.length >= 10 && r.lines.length <= 13 || "There are " + r.lines.length + " readings in 2.3 s."; } }
+      { label: I18N.t({"en":"Lines look like <code>Light: 800</code>","ar":"الأسطر مثل <code>Light: 800</code>","id":"Baris seperti <code>Light: 800</code>"}), test: function (r) { return r.lines.length > 0 && r.lines.every(function (l) { return /^Light: \d+$/.test(l.trim()); }) || I18N.t({"en":"Each line: Light: and the number.","ar":"كل سطر: Light: ثم الرقم.","id":"Tiap baris: Light: lalu angkanya."}); } },
+      { label: I18N.t({"en":"The numbers follow the light (800 → 80)","ar":"الأرقام تتبع الضوء (800 ← 80)","id":"Angka mengikuti cahaya (800 → 80)"}), test: function (r) { var n = r.lines.map(function (l) { return +l.replace(/\D/g, ""); }); return n[0] === 800 && n.indexOf(200) > 0 && n[n.length - 1] === 80 || I18N.f({en:"Your numbers: {l}",ar:"أرقامك: {l}",id:"Angkamu: {l}"},{l:n.slice(0, 12).join(", ")}); } },
+      { label: I18N.t({"en":"One reading every 200 ms","ar":"قراءة واحدة كل 200 ms","id":"Satu bacaan setiap 200 ms"}), test: function (r) { return r.lines.length >= 10 && r.lines.length <= 13 || I18N.f({en:"There are {n} readings in 2.3 s.",ar:"هناك {n} قراءة في 2.3 ث.",id:"Ada {n} bacaan dalam 2,3 d."},{n:r.lines.length}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-dark"), {
     id: "arduino-3-2-turn-dark", kind: "turn",
-    title: "Three kinds of light",
-    html: "<p>Print one word every 500 ms: <code>dark</code> below 300, <code>dim</code> from 300 to 699, and <code>bright</code> from 700. Use <code>if / else if / else</code>.</p>",
+    title: I18N.t({"en":"Three kinds of light","ar":"ثلاثة أنواع من الضوء","id":"Tiga jenis cahaya"}),
+    html: I18N.t({"en":"<p>Print one word every 500 ms: <code>dark</code> below 300, <code>dim</code> from 300 to 699, and <code>bright</code> from 700. Use <code>if / else if / else</code>.</p>","ar":"<p>اطبع كلمة واحدة كل 500 ms: <code>dark</code> إن كانت أقل من 300، و<code>dim</code> من 300 إلى 699، و<code>bright</code> من 700. استخدم <code>if / else if / else</code>.</p>","id":"<p>Cetak satu kata setiap 500 ms: <code>dark</code> di bawah 300, <code>dim</code> dari 300 sampai 699, dan <code>bright</code> dari 700. Pakai <code>if / else if / else</code>.</p>"}),
     parts: [LIGHT],
-    example: "bright\ndim\ndark", exampleTitle: "With readings 800, 450 and 200 the Serial Monitor shows:", exampleNote: "The checker also tries the borders: 299, 300, 699 and 700.",
+    example: "bright\ndim\ndark", exampleTitle: I18N.t({"en":"With readings 800, 450 and 200 the Serial Monitor shows:","ar":"مع القراءات 800 و450 و200 يعرض Serial Monitor:","id":"Dengan bacaan 800, 450, dan 200, Serial Monitor menampilkan:"}), exampleNote: I18N.t({"en":"The checker also tries the borders: 299, 300, 699 and 700.","ar":"يجرّب المدقق الحدود أيضاً: 299 و300 و699 و700.","id":"Pemeriksa juga mencoba batasnya: 299, 300, 699, dan 700."}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int light = analogRead(A0);\n\n  delay(500);\n}\n",
     run: { loops: 6, analog: { A0: [[0, 800], [500, 450], [1000, 200], [1500, 299], [2000, 300], [2500, 699]] } },
-    hints: ["if (light < 300) { dark } else if (light < 700) { dim } else { bright }"],
+    hints: [I18N.t({"en":"if (light < 300) { dark } else if (light < 700) { dim } else { bright }","ar":"if (light < 300) { dark } else if (light < 700) { dim } else { bright }","id":"if (light < 300) { dark } else if (light < 700) { dim } else { bright }"})],
     checks: [
-      { label: "800 → bright, 450 → dim, 200 → dark", test: function (r) { return r.lines.slice(0, 3).map(function (l) { return l.trim(); }).join(",") === "bright,dim,dark" || "Your first words: " + r.lines.slice(0, 3).join(", "); } },
-      { label: "Borders: 299 → dark, 300 → dim, 699 → dim", test: function (r) { return r.lines.slice(3, 6).map(function (l) { return l.trim(); }).join(",") === "dark,dim,dim" || "At 299, 300, 699 you print: " + r.lines.slice(3, 6).join(", "); } },
-      { label: "700 → bright", test: function (r) { var rr = r.rerun(function (c) { return c; }, { analog: { A0: 700 }, loops: 1 }); return rr.lines[0] === "bright" || "At 700 you print: " + (rr.lines[0] || "nothing"); } }
+      { label: I18N.t({"en":"800 → bright, 450 → dim, 200 → dark","ar":"800 ← bright، 450 ← dim، 200 ← dark","id":"800 → bright, 450 → dim, 200 → dark"}), test: function (r) { return r.lines.slice(0, 3).map(function (l) { return l.trim(); }).join(",") === "bright,dim,dark" || I18N.f({en:"Your first words: {l}",ar:"كلماتك الأولى: {l}",id:"Kata pertamamu: {l}"},{l:r.lines.slice(0, 3).join(", ")}); } },
+      { label: I18N.t({"en":"Borders: 299 → dark, 300 → dim, 699 → dim","ar":"الحدود: 299 ← dark، 300 ← dim، 699 ← dim","id":"Batas: 299 → dark, 300 → dim, 699 → dim"}), test: function (r) { return r.lines.slice(3, 6).map(function (l) { return l.trim(); }).join(",") === "dark,dim,dim" || I18N.f({en:"At 299, 300, 699 you print: {l}",ar:"عند 299 و300 و699 تطبع: {l}",id:"Di 299, 300, 699 kamu mencetak: {l}"},{l:r.lines.slice(3, 6).join(", ")}); } },
+      { label: I18N.t({"en":"700 → bright","ar":"700 ← bright","id":"700 → bright"}), test: function (r) { var rr = r.rerun(function (c) { return c; }, { analog: { A0: 700 }, loops: 1 }); return rr.lines[0] === "bright" || I18N.f({en:"At 700 you print: {l}",ar:"عند 700 تطبع: {l}",id:"Di 700 kamu mencetak: {l}"},{l:(rr.lines[0] || "-")}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-night"), {
     id: "arduino-3-2-turn-night", kind: "turn",
-    title: "Night light with messages",
-    html: "<p>Make the night light (LED on pin 9, on below 300) and print <code>Lights ON</code> or <code>Lights OFF</code> <b>only when it changes</b>.</p>",
+    title: I18N.t({"en":"Night light with messages","ar":"ضوء ليل مع رسائل","id":"Lampu malam dengan pesan"}),
+    html: I18N.t({"en":"<p>Make the night light (LED on pin 9, on below 300) and print <code>Lights ON</code> or <code>Lights OFF</code> <b>only when it changes</b>.</p>","ar":"<p>اصنع ضوء الليل (LED على الدبوس 9، يعمل تحت 300) واطبع <code>Lights ON</code> أو <code>Lights OFF</code> <b>فقط عندما يتغير</b>.</p>","id":"<p>Buat lampu malam (LED di pin 9, menyala di bawah 300) dan cetak <code>Lights ON</code> atau <code>Lights OFF</code> <b>hanya saat berubah</b>.</p>"}),
     parts: [LIGHT, LED9],
-    example: "Lights OFF\nLights ON\nLights OFF", exampleTitle: "When the checker makes it dark and then bright again, the Serial Monitor shows exactly this:",
+    example: "Lights OFF\nLights ON\nLights OFF", exampleTitle: I18N.t({"en":"When the checker makes it dark and then bright again, the Serial Monitor shows exactly this:","ar":"عندما يجعل المدقق المكان مظلماً ثم مضيئاً من جديد، يعرض Serial Monitor هذا بالضبط:","id":"Saat pemeriksa membuatnya gelap lalu terang lagi, Serial Monitor menampilkan persis ini:"}),
     starter: "const int ledPin = 9;\nconst int threshold = 300;\nbool isOn = false;\nbool first = true;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(A0);\n  bool dark = light < threshold;\n\n}\n",
     run: { loops: 5, analog: { A0: [[0, 700], [600, 150], [1300, 650]] }, untilMs: 1800 },
-    hints: ["if (dark != isOn || first) { ... } — something changed.", "Inside: isOn = dark; first = false; digitalWrite(ledPin, isOn); then print Lights ON or Lights OFF."],
+    hints: [I18N.t({"en":"if (dark != isOn || first) { ... } — something changed.","ar":"if (dark != isOn || first) { ... } — شيء تغيّر.","id":"if (dark != isOn || first) { ... } — ada yang berubah."}), I18N.t({"en":"Inside: isOn = dark; first = false; digitalWrite(ledPin, isOn); then print Lights ON or Lights OFF.","ar":"في الداخل: isOn = dark; first = false; digitalWrite(ledPin, isOn); ثم اطبع Lights ON أو Lights OFF.","id":"Di dalam: isOn = dark; first = false; digitalWrite(ledPin, isOn); lalu cetak Lights ON atau Lights OFF."})],
     checks: [
-      { label: "Prints Lights OFF, Lights ON, Lights OFF", test: h.outIs("Lights OFF\nLights ON\nLights OFF") },
-      { label: "The LED is on only while it is dark", test: function (r) { return r.levelAt(9, 400) === 0 && r.levelAt(9, 1000) > 0 && r.levelAt(9, 1700) === 0 || "Check the LED: off at 700, on at 150, off at 650."; } }
+      { label: I18N.t({"en":"Prints Lights OFF, Lights ON, Lights OFF","ar":"يطبع Lights OFF و Lights ON و Lights OFF","id":"Mencetak Lights OFF, Lights ON, Lights OFF"}), test: h.outIs("Lights OFF\nLights ON\nLights OFF") },
+      { label: I18N.t({"en":"The LED is on only while it is dark","ar":"الـ LED يعمل فقط أثناء الظلام","id":"LED menyala hanya saat gelap"}), test: function (r) { return r.levelAt(9, 400) === 0 && r.levelAt(9, 1000) > 0 && r.levelAt(9, 1700) === 0 || I18N.t({"en":"Check the LED: off at 700, on at 150, off at 650.","ar":"تحقق من الـ LED: مطفأ عند 700، مضاء عند 150، مطفأ عند 650.","id":"Periksa LED: mati di 700, menyala di 150, mati di 650."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-tinker"), {
     id: "arduino-3-2-turn-percent", kind: "turn",
-    title: "Light in percent",
-    html: "<p>Show the light as a percentage: 0 → <code>Light: 0 %</code>, 1023 → <code>Light: 100 %</code>. Use <code>map()</code>. Print every 500 ms.</p>",
+    title: I18N.t({"en":"Light in percent","ar":"الضوء بالنسبة المئوية","id":"Cahaya dalam persen"}),
+    html: I18N.t({"en":"<p>Show the light as a percentage: 0 → <code>Light: 0 %</code>, 1023 → <code>Light: 100 %</code>. Use <code>map()</code>. Print every 500 ms.</p>","ar":"<p>اعرض الضوء كنسبة مئوية: 0 ← <code>Light: 0 %</code>، و1023 ← <code>Light: 100 %</code>. استخدم <code>map()</code>. اطبع كل 500 ms.</p>","id":"<p>Tampilkan cahaya sebagai persentase: 0 → <code>Light: 0 %</code>, 1023 → <code>Light: 100 %</code>. Pakai <code>map()</code>. Cetak setiap 500 ms.</p>"}),
     parts: [LIGHT],
-    example: "Light: 0 %\nLight: 50 %\nLight: 100 %", exampleTitle: "With readings 0, 512 and 1023 the Serial Monitor shows:",
+    example: "Light: 0 %\nLight: 50 %\nLight: 100 %", exampleTitle: I18N.t({"en":"With readings 0, 512 and 1023 the Serial Monitor shows:","ar":"مع القراءات 0 و512 و1023 يعرض Serial Monitor:","id":"Dengan bacaan 0, 512, dan 1023, Serial Monitor menampilkan:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n  delay(500);\n}\n",
     run: { loops: 3, analog: { A0: [[0, 0], [400, 512], [900, 1023]] } },
     hints: ["int percent = map(analogRead(A0), 0, 1023, 0, 100);", "Serial.print(\"Light: \"); Serial.print(percent); Serial.println(\" %\");"],
     checks: [
-      { label: "Prints 0 %, 50 %, 100 %", test: h.outIs("Light: 0 %\nLight: 50 %\nLight: 100 %") },
-      { label: "Uses <code>map</code>", test: h.uses("map") }
+      { label: I18N.t({"en":"Prints 0 %, 50 %, 100 %","ar":"يطبع 0 % و50 % و100 %","id":"Mencetak 0 %, 50 %, 100 %"}), test: h.outIs("Light: 0 %\nLight: 50 %\nLight: 100 %") },
+      { label: I18N.t({"en":"Uses <code>map</code>","ar":"يستخدم <code>map</code>","id":"Memakai <code>map</code>"}), test: h.uses("map") }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-3-2-test", kind: "project",
-    title: "Smart night light",
-    html: "<p>The darker the room, the brighter the LED on pin 9: use <code>map(light, 0, 1023, 255, 0)</code> (look: 255 and 0 are swapped). But when it is <b>bright (700 or more)</b>, the LED is completely <b>off</b>. Print the light reading and the LED level every 500 ms, like <code>Light 200 LED 206</code>.</p>",
+    title: I18N.t({"en":"Smart night light","ar":"ضوء ليل ذكي","id":"Lampu malam pintar"}),
+    html: I18N.t({"en":"<p>The darker the room, the brighter the LED on pin 9: use <code>map(light, 0, 1023, 255, 0)</code> (look: 255 and 0 are swapped). But when it is <b>bright (700 or more)</b>, the LED is completely <b>off</b>. Print the light reading and the LED level every 500 ms, like <code>Light 200 LED 206</code>.</p>","ar":"<p>كلما أظلمت الغرفة سطع الـ LED على الدبوس 9 أكثر: استخدم <code>map(light, 0, 1023, 255, 0)</code> (انتبه: 255 و0 متبادلان). لكن عندما يكون المكان <b>مضيئاً (700 أو أكثر)</b> يكون الـ LED <b>مطفأً</b> تماماً. اطبع قراءة الضوء ومستوى الـ LED كل 500 ms، مثل <code>Light 200 LED 206</code>.</p>","id":"<p>Makin gelap ruangan, makin terang LED di pin 9: pakai <code>map(light, 0, 1023, 255, 0)</code> (perhatikan: 255 dan 0 tertukar). Tetapi saat <b>terang (700 atau lebih)</b>, LED <b>mati</b> sepenuhnya. Cetak bacaan cahaya dan level LED setiap 500 ms, seperti <code>Light 200 LED 206</code>.</p>"}),
     parts: [LIGHT, LED9], plotter: true,
-    example: "Light 800 LED 0\nLight 400 LED 156\nLight 100 LED 231", exampleTitle: "With readings 800, 400 and 100 the Serial Monitor shows exactly this:",
+    example: "Light 800 LED 0\nLight 400 LED 156\nLight 100 LED 231", exampleTitle: I18N.t({"en":"With readings 800, 400 and 100 the Serial Monitor shows exactly this:","ar":"مع القراءات 800 و400 و100 يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan 800, 400, dan 100, Serial Monitor menampilkan persis ini:"}),
     starter: "// Smart night light\nconst int ledPin = 9;\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 3, analog: { A0: [[0, 800], [400, 400], [900, 100]] } },
-    hints: ["int light = analogRead(A0); int level = map(light, 0, 1023, 255, 0);", "if (light >= 700) { level = 0; }", "analogWrite(ledPin, level); then print and delay(500)."],
+    hints: ["int light = analogRead(A0); int level = map(light, 0, 1023, 255, 0);", "if (light >= 700) { level = 0; }", I18N.t({"en":"analogWrite(ledPin, level); then print and delay(500).","ar":"analogWrite(ledPin, level); ثم اطبع و delay(500).","id":"analogWrite(ledPin, level); lalu cetak dan delay(500)."})],
     checks: [
-      { label: "Prints <code>Light 800 LED 0</code>, <code>Light 400 LED 156</code>, <code>Light 100 LED 231</code>", test: h.outIs("Light 800 LED 0\nLight 400 LED 156\nLight 100 LED 231") },
-      { label: "The LED brightness matches (0, 156, 231)", test: function (r) { return r.levelAt(9, 200) === 0 && r.levelAt(9, 700) === 156 && r.levelAt(9, r.time) === 231 || "Use analogWrite(ledPin, level);"; } },
-      { label: "Very bright (900) → LED off", test: function (r) { var rr = r.rerun(function (c) { return c; }, { analog: { A0: 900 }, loops: 1 }); return rr.levelAt(9, rr.time) === 0 || "At 900 the LED must be off."; } },
-      { label: "Pin 9 is an OUTPUT", test: function (r) { return r.modes[9] === 1 || "Add pinMode(ledPin, OUTPUT);"; } }
+      { label: I18N.t({"en":"Prints <code>Light 800 LED 0</code>, <code>Light 400 LED 156</code>, <code>Light 100 LED 231</code>","ar":"يطبع <code>Light 800 LED 0</code> و<code>Light 400 LED 156</code> و<code>Light 100 LED 231</code>","id":"Mencetak <code>Light 800 LED 0</code>, <code>Light 400 LED 156</code>, <code>Light 100 LED 231</code>"}), test: h.outIs("Light 800 LED 0\nLight 400 LED 156\nLight 100 LED 231") },
+      { label: I18N.t({"en":"The LED brightness matches (0, 156, 231)","ar":"سطوع الـ LED يطابق (0 و156 و231)","id":"Kecerahan LED sesuai (0, 156, 231)"}), test: function (r) { return r.levelAt(9, 200) === 0 && r.levelAt(9, 700) === 156 && r.levelAt(9, r.time) === 231 || "Use analogWrite(ledPin, level);"; } },
+      { label: I18N.t({"en":"Very bright (900) → LED off","ar":"ساطع جداً (900) ← الـ LED مطفأ","id":"Sangat terang (900) → LED mati"}), test: function (r) { var rr = r.rerun(function (c) { return c; }, { analog: { A0: 900 }, loops: 1 }); return rr.levelAt(9, rr.time) === 0 || I18N.t({"en":"At 900 the LED must be off.","ar":"عند 900 يجب أن يكون الـ LED مطفأ.","id":"Pada 900 LED harus mati."}); } },
+      { label: I18N.t({"en":"Pin 9 is an OUTPUT","ar":"الدبوس 9 هو OUTPUT","id":"Pin 9 adalah OUTPUT"}), test: function (r) { return r.modes[9] === 1 || "Add pinMode(ledPin, OUTPUT);"; } }
     ]
   });
 })();
