@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="الخزنة بلوحة المفاتيح" data-title-id="Brankas keypad" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Keypad Safe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .safe-lab .stage { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
   .safe-lab .pad { display: grid; grid-template-columns: repeat(4, 44px); gap: 6px; background: #1B2A41; padding: 10px; border-radius: 12px; flex: none; }
@@ -23,134 +24,245 @@
   .modes span { border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; background: #fff; font-size: 0.92rem; }
   .modes span.on { border-color: var(--amp); background: #FFF4E5; font-weight: 700; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 6</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 6.3</span>
-      <h1>Keypad safe</h1>
-      <p>Your biggest project: a <mark>safe with a secret code</mark>. Stars on the screen while you type, a servo bolt, a buzzer, a lock-out for burglars, and a code you can change.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="300" fill="#fff"/>
-        <rect x="20" y="16" width="80" height="276" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="60" y="186" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D2–D9</text><text x="94" y="214">D10</text><text x="94" y="250">A0</text><text x="94" y="284">GND</text></g>
-        <g stroke-width="2.5" fill="none">
-          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
-          <path d="M100 112 H230 M100 116 H230 M100 120 H230 M100 124 H230" stroke="#7A4BC2"/><path d="M100 128 H230 M100 132 H230 M100 136 H230 M100 140 H230" stroke="#00878F"/>
-          <path d="M100 210 H230" stroke="#E8792B"/>
-          <path d="M100 246 H196" stroke="#D9621E"/><path d="M224 246 H250 V280" stroke="#1B2A41"/>
-          <path d="M100 280 H420 V96" stroke="#1B2A41"/><path d="M290 226 V280" stroke="#1B2A41"/>
-        </g>
-        <text x="165" y="106" font-size="9" fill="#4A5A72" text-anchor="middle">4 rows + 4 columns</text>
-        <rect x="230" y="100" width="70" height="80" rx="6" fill="#1B2A41"/>
-        <g fill="#F4F1EA"><rect x="238" y="108" width="12" height="12" rx="2"/><rect x="254" y="108" width="12" height="12" rx="2"/><rect x="270" y="108" width="12" height="12" rx="2"/><rect x="238" y="124" width="12" height="12" rx="2"/><rect x="254" y="124" width="12" height="12" rx="2"/><rect x="270" y="124" width="12" height="12" rx="2"/><rect x="238" y="140" width="12" height="12" rx="2"/><rect x="254" y="140" width="12" height="12" rx="2"/><rect x="270" y="140" width="12" height="12" rx="2"/><rect x="238" y="156" width="12" height="12" rx="2"/><rect x="254" y="156" width="12" height="12" rx="2"/><rect x="270" y="156" width="12" height="12" rx="2"/></g>
-        <g fill="#FFD27A"><rect x="286" y="108" width="8" height="12" rx="2"/><rect x="286" y="124" width="8" height="12" rx="2"/><rect x="286" y="140" width="8" height="12" rx="2"/><rect x="286" y="156" width="8" height="12" rx="2"/></g>
-        <text x="265" y="194" font-size="10" fill="#1B2A41" text-anchor="middle">keypad</text>
-        <rect x="230" y="198" width="66" height="28" rx="4" fill="#2563C9" stroke="#1B2A41" stroke-width="2"/><text x="263" y="216" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">servo</text>
-        <path d="M296 212 H320" stroke="#C62F2F" stroke-width="2.5"/><text x="324" y="216" font-size="9" fill="#C62F2F">+5V</text>
-        <circle cx="210" cy="246" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="210" y="251" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="210" y="272" font-size="10" fill="#1B2A41" text-anchor="middle">buzzer</text>
-        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
-        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
-        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">Enter code:</text><text x="351" y="62">****</text></g>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: stars on the screen</a></li>
-      <li><a href="#open">2. Open and close</a></li>
-      <li><a href="#lock">3. Three strikes</a></li>
-      <li><a href="#change">4. Change the code</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Parts you know</b><span>4×4 keypad (Lesson 5.4), servo (4.3), buzzer (4.1), LCD with I2C board (5.1).</span></div>
-      <div><b>Libraries</b><span>Keypad, LiquidCrystal I2C and Servo (Servo is already in Arduino IDE 2).</span></div>
-      <div><b>Breadboard + about 20 wires</b><span>A box with a lid makes it a real safe: the servo arm is the bolt.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Mode</strong> – what the project is doing right now: typing the code, open, or typing a new code. One variable <code>mode</code> remembers it</li>
-      <li><strong>Lock-out</strong> – after too many wrong codes the safe stops listening for a while</li>
-      <li><strong>Helper function</strong> – a small function you call from many places, like <code>showStart()</code> (Lesson 1.6)</li>
-      <li><strong>return</strong> – leaves a function at once. In loop(), loop() then simply starts again</li>
-      <li><strong>A0 as a digital pin</strong> – the A pins also work as normal pins, so the buzzer can use A0 when pins 2–10 are full</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: stars on the screen</h2>
-    <p class="lead">Nine wires for keypad and servo, four for the screen, two for the buzzer. Nobody may see the code, so the screen shows a <mark>star for each digit</mark>.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:580px">
-      <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: D2 to D9 to the 4 rows and 4 columns of the keypad; D10 to the servo signal; A0 to the buzzer; SDA, SCL, 5V and GND to the LCD">
-        <rect width="460" height="300" fill="#fff"/>
-        <rect x="20" y="16" width="80" height="276" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="60" y="186" font-size="13" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="11" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D2–D9</text><text x="94" y="214">D10</text><text x="94" y="250">A0</text><text x="94" y="284">GND</text></g>
-        <g stroke-width="2.5" fill="none">
-          <path d="M100 36 H310" stroke="#C62F2F"/><path d="M100 58 H310" stroke="#2563C9"/><path d="M100 80 H310" stroke="#1E8C5A"/>
-          <path d="M100 112 H230 M100 116 H230 M100 120 H230 M100 124 H230" stroke="#7A4BC2"/><path d="M100 128 H230 M100 132 H230 M100 136 H230 M100 140 H230" stroke="#00878F"/>
-          <path d="M100 210 H230" stroke="#E8792B"/>
-          <path d="M100 246 H196" stroke="#D9621E"/><path d="M224 246 H250 V280" stroke="#1B2A41"/>
-          <path d="M100 280 H420 V96" stroke="#1B2A41"/><path d="M290 226 V280" stroke="#1B2A41"/>
-        </g>
-        <text x="165" y="106" font-size="9" fill="#4A5A72" text-anchor="middle">4 rows + 4 columns</text>
-        <rect x="230" y="100" width="70" height="80" rx="6" fill="#1B2A41"/>
-        <g fill="#F4F1EA"><rect x="238" y="108" width="12" height="12" rx="2"/><rect x="254" y="108" width="12" height="12" rx="2"/><rect x="270" y="108" width="12" height="12" rx="2"/><rect x="238" y="124" width="12" height="12" rx="2"/><rect x="254" y="124" width="12" height="12" rx="2"/><rect x="270" y="124" width="12" height="12" rx="2"/><rect x="238" y="140" width="12" height="12" rx="2"/><rect x="254" y="140" width="12" height="12" rx="2"/><rect x="270" y="140" width="12" height="12" rx="2"/><rect x="238" y="156" width="12" height="12" rx="2"/><rect x="254" y="156" width="12" height="12" rx="2"/><rect x="270" y="156" width="12" height="12" rx="2"/></g>
-        <g fill="#FFD27A"><rect x="286" y="108" width="8" height="12" rx="2"/><rect x="286" y="124" width="8" height="12" rx="2"/><rect x="286" y="140" width="8" height="12" rx="2"/><rect x="286" y="156" width="8" height="12" rx="2"/></g>
-        <text x="265" y="194" font-size="10" fill="#1B2A41" text-anchor="middle">keypad</text>
-        <rect x="230" y="198" width="66" height="28" rx="4" fill="#2563C9" stroke="#1B2A41" stroke-width="2"/><text x="263" y="216" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">servo</text>
-        <path d="M296 212 H320" stroke="#C62F2F" stroke-width="2.5"/><text x="324" y="216" font-size="9" fill="#C62F2F">+5V</text>
-        <circle cx="210" cy="246" r="14" fill="#fff" stroke="#1B2A41" stroke-width="2"/><text x="210" y="251" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">+</text><text x="210" y="272" font-size="10" fill="#1B2A41" text-anchor="middle">buzzer</text>
-        <rect x="310" y="20" width="130" height="76" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="9" fill="#1B2A41"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
-        <rect x="346" y="30" width="86" height="40" rx="3" fill="#8ED14F" stroke="#1B2A41" stroke-width="1.5"/>
-        <g font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E2A12"><text x="351" y="46">Enter code:</text><text x="351" y="62">****</text></g>
-      </svg>
-      <figcaption>Schematic. Keypad on D2–D9 (rows 2–5, columns 6–9, as in Lesson 5.4), servo signal on D10, buzzer on A0, LCD on I2C.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring63" viewBox="0 0 980 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: keypad plug in 8h to 15h, D2 to D9 to 8f to 15f; servo plug in 16c to 18c, 16a to minus rail, 17a to plus rail, D10 to 18a; LCD plug in 19c to 22c, 19a to minus rail, 20a to plus rail, SDA to 21a, SCL to 22a; buzzer plus 3h, minus 5h, A0 to 3j, 5j to the bottom minus rail; board GND and 5V to the bottom rails"></svg>
-      <figcaption>Wiring diagram. Keypad and buzzer in the bottom half, servo and LCD plugs side by side in the top half. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins63" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: SCL, SDA, D10 and D2 to D9 on the top header; 5V, GND and A0 on the bottom header"></svg>
-      <figcaption>Pin map: <b>SCL, SDA, 10, 9 … 2</b> on the top row; <b>5V, GND, A0</b> on the bottom row. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Board pin</th><th>To</th><th>Part</th></tr></thead><tbody>
-      <tr><td>2, 3, 4, 5</td><td>8f, 9f, 10f, 11f</td><td>keypad R1–R4</td></tr>
-      <tr><td>6, 7, 8, 9</td><td>12f, 13f, 14f, 15f</td><td>keypad C1–C4</td></tr>
-      <tr><td>10</td><td>18a</td><td>servo signal (16a → − rail, 17a → + rail)</td></tr>
-      <tr><td>SDA, SCL</td><td>21a, 22a</td><td>LCD (19a → − rail, 20a → + rail)</td></tr>
-      <tr><td>A0</td><td>3j</td><td>buzzer + (− leg 5h, 5j → − rail)</td></tr>
-      <tr><td>GND, 5V</td><td>bottom − rail, bottom + rail</td><td>power (the two wires on the left join top and bottom rails)</td></tr>
-    </tbody></table></div>
-    <div class="note"><strong>In Tinkercad</strong><p>Use <b>Keypad 4x4</b>, <b>Micro Servo</b>, <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. The keypad and Servo libraries are built in; for the LCD use the Tinkercad version from Lesson 5.1.</p></div>
-    <p>A helper function puts the start screen up and empties the list. Then every digit adds a star:</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 6</span>
+<span class="crumb" lang="ar">Arduino · الجزء 6</span>
+<span class="crumb" lang="id">Arduino · Bagian 6</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 6.3</span>
+<span class="part-num" lang="ar">الدرس 6.3</span>
+<span class="part-num" lang="id">Pelajaran 6.3</span>
+<h1 lang="en">Keypad safe</h1>
+<h1 lang="ar">الخزنة بلوحة المفاتيح</h1>
+<h1 lang="id">Brankas keypad</h1>
+<p lang="en">Your biggest project: a <mark>safe with a secret code</mark>. Stars on the screen while you type, a servo bolt, a buzzer, a lock-out for burglars, and a code you can change.</p>
+<p lang="ar">أكبر مشاريعك: <mark>خزنة برمز سري</mark>. نجوم على الشاشة أثناء الكتابة، ومزلاج سيرفو، وجرس، وقفل ضد اللصوص، ورمز تستطيع تغييره.</p>
+<p lang="id">Proyek terbesarmu: <mark>brankas dengan kode rahasia</mark>. Bintang di layar saat mengetik, selot servo, buzzer, penguncian untuk pencuri, dan kode yang bisa kamu ganti.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="300" width="460"></rect>
+<rect fill="#E0F3F4" height="276" rx="8" stroke="#00878F" stroke-width="2" width="80" x="20" y="16"></rect>
+<text fill="#00878F" font-size="13" font-weight="700" text-anchor="middle" x="60" y="186">Arduino</text>
+<g fill="#1B2A41" font-size="11" font-weight="700" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D2–D9</text><text x="94" y="214">D10</text><text x="94" y="250">A0</text><text x="94" y="284">GND</text></g>
+<g fill="none" stroke-width="2.5">
+<path d="M100 36 H310" stroke="#C62F2F"></path><path d="M100 58 H310" stroke="#2563C9"></path><path d="M100 80 H310" stroke="#1E8C5A"></path>
+<path d="M100 112 H230 M100 116 H230 M100 120 H230 M100 124 H230" stroke="#7A4BC2"></path><path d="M100 128 H230 M100 132 H230 M100 136 H230 M100 140 H230" stroke="#00878F"></path>
+<path d="M100 210 H230" stroke="#E8792B"></path>
+<path d="M100 246 H196" stroke="#D9621E"></path><path d="M224 246 H250 V280" stroke="#1B2A41"></path>
+<path d="M100 280 H420 V96" stroke="#1B2A41"></path><path d="M290 226 V280" stroke="#1B2A41"></path>
+</g>
+<text fill="#4A5A72" font-size="9" lang="en" text-anchor="middle" x="165" y="106">4 rows + 4 columns</text>
+<text fill="#4A5A72" font-size="9" lang="ar" text-anchor="middle" x="165" y="106">4 صفوف + 4 أعمدة</text>
+<text fill="#4A5A72" font-size="9" lang="id" text-anchor="middle" x="165" y="106">4 baris + 4 kolom</text>
+<rect fill="#1B2A41" height="80" rx="6" width="70" x="230" y="100"></rect>
+<g fill="#F4F1EA"><rect height="12" rx="2" width="12" x="238" y="108"></rect><rect height="12" rx="2" width="12" x="254" y="108"></rect><rect height="12" rx="2" width="12" x="270" y="108"></rect><rect height="12" rx="2" width="12" x="238" y="124"></rect><rect height="12" rx="2" width="12" x="254" y="124"></rect><rect height="12" rx="2" width="12" x="270" y="124"></rect><rect height="12" rx="2" width="12" x="238" y="140"></rect><rect height="12" rx="2" width="12" x="254" y="140"></rect><rect height="12" rx="2" width="12" x="270" y="140"></rect><rect height="12" rx="2" width="12" x="238" y="156"></rect><rect height="12" rx="2" width="12" x="254" y="156"></rect><rect height="12" rx="2" width="12" x="270" y="156"></rect></g>
+<g fill="#FFD27A"><rect height="12" rx="2" width="8" x="286" y="108"></rect><rect height="12" rx="2" width="8" x="286" y="124"></rect><rect height="12" rx="2" width="8" x="286" y="140"></rect><rect height="12" rx="2" width="8" x="286" y="156"></rect></g>
+<text fill="#1B2A41" font-size="10" lang="en" text-anchor="middle" x="265" y="194">keypad</text>
+<text fill="#1B2A41" font-size="10" lang="ar" text-anchor="middle" x="265" y="194">لوحة المفاتيح</text>
+<text fill="#1B2A41" font-size="10" lang="id" text-anchor="middle" x="265" y="194">keypad</text>
+<rect fill="#2563C9" height="28" rx="4" stroke="#1B2A41" stroke-width="2" width="66" x="230" y="198"></rect><text fill="#fff" font-size="10" font-weight="700" lang="en" text-anchor="middle" x="263" y="216">servo</text>
+<text fill="#fff" font-size="10" font-weight="700" lang="ar" text-anchor="middle" x="263" y="216">سيرفو</text>
+<text fill="#fff" font-size="10" font-weight="700" lang="id" text-anchor="middle" x="263" y="216">servo</text>
+<path d="M296 212 H320" stroke="#C62F2F" stroke-width="2.5"></path><text fill="#C62F2F" font-size="9" x="324" y="216">+5V</text>
+<circle cx="210" cy="246" fill="#fff" r="14" stroke="#1B2A41" stroke-width="2"></circle><text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="210" y="251">+</text><text fill="#1B2A41" font-size="10" lang="en" text-anchor="middle" x="210" y="272">buzzer</text>
+<text fill="#1B2A41" font-size="10" lang="ar" text-anchor="middle" x="210" y="272">جرس</text>
+<text fill="#1B2A41" font-size="10" lang="id" text-anchor="middle" x="210" y="272">buzzer</text>
+<rect fill="#fff" height="76" rx="6" stroke="#1B2A41" stroke-width="3" width="130" x="310" y="20"></rect>
+<g fill="#1B2A41" font-size="9"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+<rect fill="#8ED14F" height="40" rx="3" stroke="#1B2A41" stroke-width="1.5" width="86" x="346" y="30"></rect>
+<g fill="#1E2A12" font-family="Consolas, monospace" font-size="10" font-weight="700"><text x="351" y="46">Enter code:</text><text x="351" y="62">****</text></g>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: stars on the screen</a>
+<a href="#build" lang="ar">1. ابنِ: نجوم على الشاشة</a>
+<a href="#build" lang="id">1. Rangkai: bintang di layar</a></li>
+<li><a href="#open" lang="en">2. Open and close</a>
+<a href="#open" lang="ar">2. افتح وأغلق</a>
+<a href="#open" lang="id">2. Buka dan tutup</a></li>
+<li><a href="#lock" lang="en">3. Three strikes</a>
+<a href="#lock" lang="ar">3. ثلاث محاولات</a>
+<a href="#lock" lang="id">3. Tiga kesempatan</a></li>
+<li><a href="#change" lang="en">4. Change the code</a>
+<a href="#change" lang="ar">4. غيّر الرمز</a>
+<a href="#change" lang="id">4. Ganti kodenya</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Parts you know</b>
+<b lang="ar">أجزاء تعرفها</b>
+<b lang="id">Komponen yang sudah kamu kenal</b><span lang="en">4×4 keypad (Lesson 5.4), servo (4.3), buzzer (4.1), LCD with I2C board (5.1).</span>
+<span lang="ar">لوحة مفاتيح 4×4 (الدرس 5.4)، سيرفو (4.3)، جرس (4.1)، LCD مع لوحة I2C (5.1).</span>
+<span lang="id">Keypad 4×4 (Pelajaran 5.4), servo (4.3), buzzer (4.1), LCD dengan papan I2C (5.1).</span></div>
+<div><b lang="en">Libraries</b>
+<b lang="ar">مكتبات</b>
+<b lang="id">Pustaka</b><span lang="en">Keypad, LiquidCrystal I2C and Servo (Servo is already in Arduino IDE 2).</span>
+<span lang="ar">Keypad وLiquidCrystal I2C وServo (Servo موجودة أصلاً في Arduino IDE 2).</span>
+<span lang="id">Keypad, LiquidCrystal I2C, dan Servo (Servo sudah ada di Arduino IDE 2).</span></div>
+<div><b lang="en">Breadboard + about 20 wires</b>
+<b lang="ar">لوحة تجارب + نحو 20 سلكاً</b>
+<b lang="id">Breadboard + sekitar 20 kabel</b><span lang="en">A box with a lid makes it a real safe: the servo arm is the bolt.</span>
+<span lang="ar">صندوق بغطاء يجعلها خزنة حقيقية: ذراع السيرفو هي المزلاج.</span>
+<span lang="id">Kotak dengan tutup menjadikannya brankas sungguhan: lengan servo adalah slotnya.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Mode</strong> – what the project is doing right now: typing the code, open, or typing a new code. One variable <code>mode</code> remembers it</li>
+<li lang="ar"><strong>الوضع (Mode)</strong> – ما يفعله المشروع الآن: كتابة الرمز، أو مفتوح، أو كتابة رمز جديد. متغير واحد <code>mode</code> يتذكره</li>
+<li lang="id"><strong>Mode</strong> – apa yang sedang dilakukan proyek sekarang: mengetik kode, terbuka, atau mengetik kode baru. Satu variabel <code>mode</code> mengingatnya</li>
+<li lang="en"><strong>Lock-out</strong> – after too many wrong codes the safe stops listening for a while</li>
+<li lang="ar"><strong>القفل المؤقت</strong> – بعد رموز خاطئة كثيرة تتوقف الخزنة عن الاستماع لفترة</li>
+<li lang="id"><strong>Penguncian</strong> – setelah terlalu banyak kode salah, brankas berhenti mendengarkan untuk sementara</li>
+<li lang="en"><strong>Helper function</strong> – a small function you call from many places, like <code>showStart()</code> (Lesson 1.6)</li>
+<li lang="ar"><strong>دالة مساعدة</strong> – دالة صغيرة تستدعيها من أماكن كثيرة، مثل <code>showStart()</code> (الدرس 1.6)</li>
+<li lang="id"><strong>Fungsi bantu</strong> – fungsi kecil yang dipanggil dari banyak tempat, seperti <code>showStart()</code> (Pelajaran 1.6)</li>
+<li lang="en"><strong>return</strong> – leaves a function at once. In loop(), loop() then simply starts again</li>
+<li lang="ar"><strong>return</strong> – تخرج من الدالة فوراً. في loop() تبدأ loop() ببساطة من جديد</li>
+<li lang="id"><strong>return</strong> – keluar dari fungsi seketika. Di loop(), loop() lalu mulai lagi</li>
+<li lang="en"><strong>A0 as a digital pin</strong> – the A pins also work as normal pins, so the buzzer can use A0 when pins 2–10 are full</li>
+<li lang="ar"><strong>A0 كدبوس رقمي</strong> – دبابيس A تعمل أيضاً كدبابيس عادية، فيستطيع الجرس استخدام A0 عندما تمتلئ الدبابيس 2–10</li>
+<li lang="id"><strong>A0 sebagai pin digital</strong> – pin A juga bisa dipakai sebagai pin biasa, jadi buzzer bisa memakai A0 saat pin 2–10 penuh</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: stars on the screen</h2>
+<h2 lang="ar">ابنِ: نجوم على الشاشة</h2>
+<h2 lang="id">Rangkai: bintang di layar</h2>
+<p class="lead" lang="en">Nine wires for keypad and servo, four for the screen, two for the buzzer. Nobody may see the code, so the screen shows a <mark>star for each digit</mark>.</p>
+<p class="lead" lang="ar">تسعة أسلاك للوحة المفاتيح والسيرفو، وأربعة للشاشة، واثنان للجرس. لا يجوز لأحد رؤية الرمز، لذا تعرض الشاشة <mark>نجمة لكل رقم</mark>.</p>
+<p class="lead" lang="id">Sembilan kabel untuk keypad dan servo, empat untuk layar, dua untuk buzzer. Tak seorang pun boleh melihat kodenya, jadi layar menampilkan <mark>satu bintang untuk setiap digit</mark>.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:580px">
+<svg aria-label="Schematic: D2 to D9 to the 4 rows and 4 columns of the keypad; D10 to the servo signal; A0 to the buzzer; SDA, SCL, 5V and GND to the LCD" data-label-ar="المخطط: D2 إلى D9 إلى صفوف وأعمدة لوحة المفاتيح الأربعة؛ D10 إلى إشارة السيرفو؛ A0 إلى الجرس؛ SDA وSCL و5V وGND إلى LCD" data-label-id="Skema: D2 sampai D9 ke 4 baris dan 4 kolom keypad; D10 ke sinyal servo; A0 ke buzzer; SDA, SCL, 5V, dan GND ke LCD" role="img" viewbox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="300" width="460"></rect>
+<rect fill="#E0F3F4" height="276" rx="8" stroke="#00878F" stroke-width="2" width="80" x="20" y="16"></rect>
+<text fill="#00878F" font-size="13" font-weight="700" text-anchor="middle" x="60" y="186">Arduino</text>
+<g fill="#1B2A41" font-size="11" font-weight="700" text-anchor="end"><text x="94" y="40">5V</text><text x="94" y="62">SDA</text><text x="94" y="84">SCL</text><text x="94" y="122">D2–D9</text><text x="94" y="214">D10</text><text x="94" y="250">A0</text><text x="94" y="284">GND</text></g>
+<g fill="none" stroke-width="2.5">
+<path d="M100 36 H310" stroke="#C62F2F"></path><path d="M100 58 H310" stroke="#2563C9"></path><path d="M100 80 H310" stroke="#1E8C5A"></path>
+<path d="M100 112 H230 M100 116 H230 M100 120 H230 M100 124 H230" stroke="#7A4BC2"></path><path d="M100 128 H230 M100 132 H230 M100 136 H230 M100 140 H230" stroke="#00878F"></path>
+<path d="M100 210 H230" stroke="#E8792B"></path>
+<path d="M100 246 H196" stroke="#D9621E"></path><path d="M224 246 H250 V280" stroke="#1B2A41"></path>
+<path d="M100 280 H420 V96" stroke="#1B2A41"></path><path d="M290 226 V280" stroke="#1B2A41"></path>
+</g>
+<text fill="#4A5A72" font-size="9" lang="en" text-anchor="middle" x="165" y="106">4 rows + 4 columns</text>
+<text fill="#4A5A72" font-size="9" lang="ar" text-anchor="middle" x="165" y="106">4 صفوف + 4 أعمدة</text>
+<text fill="#4A5A72" font-size="9" lang="id" text-anchor="middle" x="165" y="106">4 baris + 4 kolom</text>
+<rect fill="#1B2A41" height="80" rx="6" width="70" x="230" y="100"></rect>
+<g fill="#F4F1EA"><rect height="12" rx="2" width="12" x="238" y="108"></rect><rect height="12" rx="2" width="12" x="254" y="108"></rect><rect height="12" rx="2" width="12" x="270" y="108"></rect><rect height="12" rx="2" width="12" x="238" y="124"></rect><rect height="12" rx="2" width="12" x="254" y="124"></rect><rect height="12" rx="2" width="12" x="270" y="124"></rect><rect height="12" rx="2" width="12" x="238" y="140"></rect><rect height="12" rx="2" width="12" x="254" y="140"></rect><rect height="12" rx="2" width="12" x="270" y="140"></rect><rect height="12" rx="2" width="12" x="238" y="156"></rect><rect height="12" rx="2" width="12" x="254" y="156"></rect><rect height="12" rx="2" width="12" x="270" y="156"></rect></g>
+<g fill="#FFD27A"><rect height="12" rx="2" width="8" x="286" y="108"></rect><rect height="12" rx="2" width="8" x="286" y="124"></rect><rect height="12" rx="2" width="8" x="286" y="140"></rect><rect height="12" rx="2" width="8" x="286" y="156"></rect></g>
+<text fill="#1B2A41" font-size="10" lang="en" text-anchor="middle" x="265" y="194">keypad</text>
+<text fill="#1B2A41" font-size="10" lang="ar" text-anchor="middle" x="265" y="194">لوحة المفاتيح</text>
+<text fill="#1B2A41" font-size="10" lang="id" text-anchor="middle" x="265" y="194">keypad</text>
+<rect fill="#2563C9" height="28" rx="4" stroke="#1B2A41" stroke-width="2" width="66" x="230" y="198"></rect><text fill="#fff" font-size="10" font-weight="700" lang="en" text-anchor="middle" x="263" y="216">servo</text>
+<text fill="#fff" font-size="10" font-weight="700" lang="ar" text-anchor="middle" x="263" y="216">سيرفو</text>
+<text fill="#fff" font-size="10" font-weight="700" lang="id" text-anchor="middle" x="263" y="216">servo</text>
+<path d="M296 212 H320" stroke="#C62F2F" stroke-width="2.5"></path><text fill="#C62F2F" font-size="9" x="324" y="216">+5V</text>
+<circle cx="210" cy="246" fill="#fff" r="14" stroke="#1B2A41" stroke-width="2"></circle><text fill="#1B2A41" font-size="13" font-weight="700" text-anchor="middle" x="210" y="251">+</text><text fill="#1B2A41" font-size="10" lang="en" text-anchor="middle" x="210" y="272">buzzer</text>
+<text fill="#1B2A41" font-size="10" lang="ar" text-anchor="middle" x="210" y="272">جرس</text>
+<text fill="#1B2A41" font-size="10" lang="id" text-anchor="middle" x="210" y="272">buzzer</text>
+<rect fill="#fff" height="76" rx="6" stroke="#1B2A41" stroke-width="3" width="130" x="310" y="20"></rect>
+<g fill="#1B2A41" font-size="9"><text x="316" y="40">VCC</text><text x="316" y="62">SDA</text><text x="316" y="84">SCL</text><text x="406" y="90">GND</text></g>
+<rect fill="#8ED14F" height="40" rx="3" stroke="#1B2A41" stroke-width="1.5" width="86" x="346" y="30"></rect>
+<g fill="#1E2A12" font-family="Consolas, monospace" font-size="10" font-weight="700"><text x="351" y="46">Enter code:</text><text x="351" y="62">****</text></g>
+</svg>
+<figcaption lang="en">Schematic. Keypad on D2–D9 (rows 2–5, columns 6–9, as in Lesson 5.4), servo signal on D10, buzzer on A0, LCD on I2C.</figcaption>
+<figcaption lang="ar">المخطط. لوحة المفاتيح على D2–D9 (الصفوف 2–5، الأعمدة 6–9، كما في الدرس 5.4)، إشارة السيرفو على D10، الجرس على A0، الـ LCD على I2C.</figcaption>
+<figcaption lang="id">Skema. Keypad di D2–D9 (baris 2–5, kolom 6–9, seperti Pelajaran 5.4), sinyal servo di D10, buzzer di A0, LCD di I2C.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: keypad plug in 8h to 15h, D2 to D9 to 8f to 15f; servo plug in 16c to 18c, 16a to minus rail, 17a to plus rail, D10 to 18a; LCD plug in 19c to 22c, 19a to minus rail, 20a to plus rail, SDA to 21a, SCL to 22a; buzzer plus 3h, minus 5h, A0 to 3j, 5j to the bottom minus rail; board GND and 5V to the bottom rails" data-label-ar="التوصيل: قابس لوحة المفاتيح في 8h إلى 15h، D2 إلى D9 إلى 8f إلى 15f؛ قابس السيرفو في 16c إلى 18c، 16a إلى سكة −، 17a إلى سكة +، D10 إلى 18a؛ قابس LCD في 19c إلى 22c، 19a إلى سكة −، 20a إلى سكة +، SDA إلى 21a، SCL إلى 22a؛ الجرس + في 3h، − في 5h، A0 إلى 3j، 5j إلى سكة − السفلية؛ GND و5V اللوحة إلى السكتين السفليتين" data-label-id="Pengkabelan: colokan keypad di 8h sampai 15h, D2 sampai D9 ke 8f sampai 15f; colokan servo di 16c sampai 18c, 16a ke rel minus, 17a ke rel plus, D10 ke 18a; colokan LCD di 19c sampai 22c, 19a ke rel minus, 20a ke rel plus, SDA ke 21a, SCL ke 22a; buzzer plus 3h, minus 5h, A0 ke 3j, 5j ke rel minus bawah; GND dan 5V papan ke rel bawah" id="wiring63" role="img" viewbox="0 0 980 440" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. Keypad and buzzer in the bottom half, servo and LCD plugs side by side in the top half. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">مخطط التوصيل. لوحة المفاتيح والجرس في النصف السفلي، وقابسا السيرفو والـ LCD جنباً إلى جنب في النصف العلوي. على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Diagram pengkabelan. Keypad dan buzzer di setengah bawah, colokan servo dan LCD berdampingan di setengah atas. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: SCL, SDA, D10 and D2 to D9 on the top header; 5V, GND and A0 on the bottom header" data-label-ar="خريطة الدبابيس: SCL وSDA وD10 وD2 إلى D9 على الصف العلوي؛ 5V وGND وA0 على الصف السفلي" data-label-id="Peta pin: SCL, SDA, D10, dan D2 sampai D9 di header atas; 5V, GND, dan A0 di header bawah" id="pins63" role="img" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: <b>SCL, SDA, 10, 9 … 2</b> on the top row; <b>5V, GND, A0</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: <b>SCL, SDA, 10, 9 … 2</b> في الصف العلوي؛ <b>5V, GND, A0</b> في الصف السفلي. على الهاتف، مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: <b>SCL, SDA, 10, 9 … 2</b> di baris atas; <b>5V, GND, A0</b> di baris bawah. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Board pin</th>
+<th lang="ar">دبوس اللوحة</th>
+<th lang="id">Pin papan</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th><th lang="en">Part</th>
+<th lang="ar">القطعة</th>
+<th lang="id">Komponen</th></tr></thead><tbody>
+<tr><td>2, 3, 4, 5</td><td>8f, 9f, 10f, 11f</td><td lang="en">keypad R1–R4</td>
+<td lang="ar">لوحة المفاتيح R1–R4</td>
+<td lang="id">keypad R1–R4</td></tr>
+<tr><td>6, 7, 8, 9</td><td>12f, 13f, 14f, 15f</td><td lang="en">keypad C1–C4</td>
+<td lang="ar">لوحة المفاتيح C1–C4</td>
+<td lang="id">keypad C1–C4</td></tr>
+<tr><td>10</td><td>18a</td><td lang="en">servo signal (16a → − rail, 17a → + rail)</td>
+<td lang="ar">إشارة السيرفو (16a ← سكة −، 17a ← سكة +)</td>
+<td lang="id">sinyal servo (16a → rel −, 17a → rel +)</td></tr>
+<tr><td>SDA, SCL</td><td>21a, 22a</td><td lang="en">LCD (19a → − rail, 20a → + rail)</td>
+<td lang="ar">LCD (19a ← سكة −، 20a ← سكة +)</td>
+<td lang="id">LCD (19a → rel −, 20a → rel +)</td></tr>
+<tr><td>A0</td><td>3j</td><td lang="en">buzzer + (− leg 5h, 5j → − rail)</td>
+<td lang="ar">الجرس + (الرجل − في 5h، و5j ← سكة −)</td>
+<td lang="id">buzzer + (kaki − di 5h, 5j → rel −)</td></tr>
+<tr><td>GND, 5V</td><td lang="en">bottom − rail, bottom + rail</td>
+<td lang="ar">سكة − السفلية، سكة + السفلية</td>
+<td lang="id">rel − bawah, rel + bawah</td><td lang="en">power (the two wires on the left join top and bottom rails)</td>
+<td lang="ar">الطاقة (السلكان على اليسار يصلان السكتين العليا والسفلى)</td>
+<td lang="id">daya (dua kabel di kiri menghubungkan rel atas dan bawah)</td></tr>
+</tbody></table></div>
+<div class="note"><strong lang="en">In Tinkercad</strong>
+<strong lang="ar">في Tinkercad</strong>
+<strong lang="id">Di Tinkercad</strong><p lang="en">Use <b>Keypad 4x4</b>, <b>Micro Servo</b>, <b>Piezo</b> and the <b>LCD 16 x 2 (I2C)</b>. The keypad and Servo libraries are built in; for the LCD use the Tinkercad version from Lesson 5.1.</p>
+<p lang="ar">استخدم <b>Keypad 4x4</b> و<b>Micro Servo</b> و<b>Piezo</b> و<b>LCD 16 x 2 (I2C)</b>. مكتبتا Keypad وServo مدمجتان؛ وللـ LCD استخدم نسخة Tinkercad من الدرس 5.1.</p>
+<p lang="id">Pakai <b>Keypad 4x4</b>, <b>Micro Servo</b>, <b>Piezo</b>, dan <b>LCD 16 x 2 (I2C)</b>. Pustaka Keypad dan Servo sudah bawaan; untuk LCD pakai versi Tinkercad dari Pelajaran 5.1.</p></div>
+<p lang="en">A helper function puts the start screen up and empties the list. Then every digit adds a star:</p>
+<p lang="ar">دالة مساعدة تعرض شاشة البداية وتفرّغ القائمة. ثم يضيف كل رقم نجمة:</p>
+<p lang="id">Fungsi bantu menampilkan layar awal dan mengosongkan daftar. Lalu setiap digit menambah satu bintang:</p>
+<pre data-hl="">
 // Lesson 6.3 - the top of the safe (same keypad lines as Lesson 5.4)
 #include &lt;Wire.h&gt;
 #include &lt;LiquidCrystal_I2C.h&gt;
@@ -191,26 +303,43 @@ void loop() {
   }
 }
 </pre>
-    <div id="turn-stars"></div>
-  </section>
-
-  <section class="part" id="open">
-    <span class="part-num">Part 2</span>
-    <h2>Open and close</h2>
-    <p class="lead">The same key does different jobs: <b>*</b> clears the code while you type, but closes the door when it is open. A <mark>mode</mark> variable tells the program which job it is.</p>
-    <div class="lab safe-lab">
-      <h3>Try it: the finished safe (code 1234)</h3>
-      <div class="stage">
-        <div class="pad" id="sPad" role="group" aria-label="Keypad"></div>
-        <div class="side">
-          <div class="mini-lcd" id="sLcd" aria-live="polite"></div>
-          <div class="modes" id="sModes"><span data-m="0">mode 0: closed, typing</span><span data-m="1">mode 1: open</span><span data-m="2">mode 2: new code</span></div>
-          <div class="door" id="sDoor">Bolt: 0° (closed)</div>
-          <p>Try: 1234#, then * to close. Or A while it is open to set a new code. Three wrong codes lock it for 5 seconds.</p>
-        </div>
-      </div>
-    </div>
-<pre data-hl>
+<div id="turn-stars"></div>
+</section>
+<section class="part" id="open">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Open and close</h2>
+<h2 lang="ar">افتح وأغلق</h2>
+<h2 lang="id">Buka dan tutup</h2>
+<p class="lead" lang="en">The same key does different jobs: <b>*</b> clears the code while you type, but closes the door when it is open. A <mark>mode</mark> variable tells the program which job it is.</p>
+<p class="lead" lang="ar">المفتاح نفسه له مهام مختلفة: <b>*</b> تمسح الرمز أثناء الكتابة، لكنها تغلق الباب عندما يكون مفتوحاً. متغير <mark>mode</mark> يخبر البرنامج بأي مهمة هي.</p>
+<p class="lead" lang="id">Tombol yang sama punya tugas berbeda: <b>*</b> menghapus kode saat mengetik, tetapi menutup pintu saat terbuka. Variabel <mark>mode</mark> memberi tahu program tugas mana yang berlaku.</p>
+<div class="lab safe-lab">
+<h3 lang="en">Try it: the finished safe (code 1234)</h3>
+<h3 lang="ar">جرّبها: الخزنة الكاملة (الرمز 1234)</h3>
+<h3 lang="id">Coba: brankas lengkap (kode 1234)</h3>
+<div class="stage">
+<div aria-label="Keypad" class="pad" data-label-ar="لوحة المفاتيح" data-label-id="Keypad" id="sPad" role="group"></div>
+<div class="side">
+<div aria-live="polite" class="mini-lcd" id="sLcd"></div>
+<div class="modes" id="sModes"><span data-m="0" lang="en">mode 0: closed, typing</span>
+<span data-m="0" lang="ar">الوضع 0: مغلق، كتابة</span>
+<span data-m="0" lang="id">mode 0: tertutup, mengetik</span><span data-m="1" lang="en">mode 1: open</span>
+<span data-m="1" lang="ar">الوضع 1: مفتوح</span>
+<span data-m="1" lang="id">mode 1: terbuka</span><span data-m="2" lang="en">mode 2: new code</span>
+<span data-m="2" lang="ar">الوضع 2: رمز جديد</span>
+<span data-m="2" lang="id">mode 2: kode baru</span></div>
+<div class="door" id="sDoor" lang="en">Bolt: 0° (closed)</div>
+<div class="door" id="sDoor" lang="ar">المزلاج: 0° (مغلق)</div>
+<div class="door" id="sDoor" lang="id">Selot: 0° (tertutup)</div>
+<p lang="en">Try: 1234#, then * to close. Or A while it is open to set a new code. Three wrong codes lock it for 5 seconds.</p>
+<p lang="ar">جرّب: 1234#، ثم * للإغلاق. أو A وهي مفتوحة لضبط رمز جديد. ثلاثة رموز خاطئة تقفلها 5 ثوانٍ.</p>
+<p lang="id">Coba: 1234#, lalu * untuk menutup. Atau A saat terbuka untuk mengatur kode baru. Tiga kode salah mengunci selama 5 detik.</p>
+</div>
+</div>
+</div>
+<pre data-hl="">
 int mode = 0;                        // 0 = closed (typing), 1 = open
 
 void check() {
@@ -245,14 +374,19 @@ if (mode == 0) {
   }
 }
 </pre>
-    <div id="turn-open"></div>
-  </section>
-
-  <section class="part" id="lock">
-    <span class="part-num">Part 3</span>
-    <h2>Three strikes</h2>
-    <p class="lead">A burglar could try codes all night. Count the <mark>wrong tries</mark>: after the third, lock the safe for 5 seconds and show a countdown. A right code sets the count back to 0.</p>
-<pre data-hl>
+<div id="turn-open"></div>
+</section>
+<section class="part" id="lock">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Three strikes</h2>
+<h2 lang="ar">ثلاث محاولات</h2>
+<h2 lang="id">Tiga kesempatan</h2>
+<p class="lead" lang="en">A burglar could try codes all night. Count the <mark>wrong tries</mark>: after the third, lock the safe for 5 seconds and show a countdown. A right code sets the count back to 0.</p>
+<p class="lead" lang="ar">قد يجرّب لص رموزاً طوال الليل. عُدّ <mark>المحاولات الخاطئة</mark>: بعد الثالثة اقفل الخزنة 5 ثوانٍ واعرض عدّاً تنازلياً. الرمز الصحيح يعيد العدّ إلى 0.</p>
+<p class="lead" lang="id">Seorang pencuri bisa mencoba kode sepanjang malam. Hitung <mark>percobaan yang salah</mark>: setelah yang ketiga, kunci brankas 5 detik dan tampilkan hitung mundur. Kode yang benar mengembalikan hitungan ke 0.</p>
+<pre data-hl="">
 int wrong = 0;
 
 // in check(), when the code is wrong:
@@ -271,14 +405,19 @@ if (wrong &gt;= 3) {
   showStart();
 }
 </pre>
-    <div id="turn-lock"></div>
-  </section>
-
-  <section class="part" id="change">
-    <span class="part-num">Part 4</span>
-    <h2>Change the code</h2>
-    <p class="lead">Only someone who opened the safe may change the code. While it is open, <b>A</b> starts <mark>mode 2</mark>: the next 4 digits go straight into the <code>secret</code> list.</p>
-<pre data-hl>
+<div id="turn-lock"></div>
+</section>
+<section class="part" id="change">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Change the code</h2>
+<h2 lang="ar">غيّر الرمز</h2>
+<h2 lang="id">Ganti kodenya</h2>
+<p class="lead" lang="en">Only someone who opened the safe may change the code. While it is open, <b>A</b> starts <mark>mode 2</mark>: the next 4 digits go straight into the <code>secret</code> list.</p>
+<p class="lead" lang="ar">لا يغيّر الرمز إلا من فتح الخزنة. أثناء الفتح تبدأ <b>A</b> <mark>الوضع 2</mark>: الأرقام الأربعة التالية تذهب مباشرة إلى قائمة <code>secret</code>.</p>
+<p class="lead" lang="id">Hanya orang yang membuka brankas yang boleh mengganti kode. Saat terbuka, <b>A</b> memulai <mark>mode 2</mark>: 4 digit berikutnya langsung masuk ke daftar <code>secret</code>.</p>
+<pre data-hl="">
 // in mode 1 (open):
 } else if (key == 'A') {
   mode = 2;
@@ -302,57 +441,137 @@ if (wrong &gt;= 3) {
   }
 }
 </pre>
-    <div class="note"><strong>Good to know</strong><p>The new code is lost when the power goes off. Real safes keep it in EEPROM, a memory that survives without power. That is a topic for later.</p></div>
-    <div id="turn-change"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: the complete safe</h2>
-    <p class="lead">Put all four parts into one program. Test it like a real user and like a burglar.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-3"></span></p>
-    <ul class="checklist" data-key="arduino-6-3">
-      <li><label><input type="checkbox"><span><span class="q">The stars go on forever (*****…).</span><span class="fix">Only add a digit when <code>count &lt; 4</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The right code says "Wrong code" the second time.</span><span class="fix">Call <code>showStart()</code> (it sets count = 0) after every check and after closing.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">* does not close the door.</span><span class="fix">Check that <code>mode = 1</code> is set when the door opens, and that the mode 1 part looks for '*'.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The servo jitters or the board resets when the servo moves.</span><span class="fix">Check the rail bridges and the 5V and GND wires. Many parts share the 5V rail.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">No click sound.</span><span class="fix">The buzzer is on A0: <code>tone(A0, 1500, 50)</code>. Plus leg to 3h, minus leg to 5h.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">After the lock-out the old keys still count.</span><span class="fix">Keys pressed during <code>delay()</code> are lost on a real keypad, so this should not happen. Check that you call <code>showStart()</code> at the end.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Why do we show stars and not the digits?</summary><div class="answer">So nobody looking over your shoulder can read the code.</div></details>
-    <details><summary>2. What does <code>mode</code> remember?</summary><div class="answer">What the safe is doing: 0 = closed and typing, 1 = open, 2 = typing a new code.</div></details>
-    <details><summary>3. In <code>loop()</code>, what does <code>return;</code> do when no key was pressed?</summary><div class="answer">It ends this round of loop() at once. loop() then starts again from the top.</div></details>
-    <details><summary>4. Why is A only allowed while the safe is open?</summary><div class="answer">Otherwise anyone could set a new code without knowing the old one.</div></details>
-    <details><summary>5. What happens to a new code when you unplug the board?</summary><div class="answer">It is lost: the variables start again with 1234. EEPROM would keep it.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>if (key == NO_KEY) { return; }</code></td><td>Nothing pressed: try again</td></tr>
-        <tr><td><code>int mode = 0;</code></td><td>Which job the program is doing</td></tr>
-        <tr><td><code>if (mode == 0) { … } else if (mode == 1) { … }</code></td><td>Different jobs per mode</td></tr>
-        <tr><td><code>void showStart() { … }</code></td><td>Helper: start screen + count = 0</td></tr>
-        <tr><td><code>secret[count] = key;</code></td><td>Write into a list</td></tr>
-        <tr><td><code>tone(A0, 1500, 50);</code></td><td>A pins work as normal pins too</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="6-2-room-monitor.html"><small>&larr; Previous lesson</small>6.2 Smart room monitor</a>
-    <a class="next" href="index.html"><small>Course complete! &rarr;</small>Back to the Arduino course</a>
-  </nav>
-  <footer>Arduino · Part 6 · Lesson 6.3</footer>
+<div class="note"><strong lang="en">Good to know</strong>
+<strong lang="ar">من المفيد أن تعرف</strong>
+<strong lang="id">Baik diketahui</strong><p lang="en">The new code is lost when the power goes off. Real safes keep it in EEPROM, a memory that survives without power. That is a topic for later.</p>
+<p lang="ar">يضيع الرمز الجديد عند انقطاع الكهرباء. الخزن الحقيقية تحفظه في EEPROM، ذاكرة تبقى دون كهرباء. هذا موضوع لوقت لاحق.</p>
+<p lang="id">Kode baru hilang saat daya mati. Brankas sungguhan menyimpannya di EEPROM, memori yang bertahan tanpa daya. Itu topik untuk nanti.</p></div>
+<div id="turn-change"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: the complete safe</h2>
+<h2 lang="ar">مشروع الاختبار: الخزنة الكاملة</h2>
+<h2 lang="id">Proyek uji: brankas lengkap</h2>
+<p class="lead" lang="en">Put all four parts into one program. Test it like a real user and like a burglar.</p>
+<p class="lead" lang="ar">ضع الأجزاء الأربعة كلها في برنامج واحد. اختبره كمستخدم حقيقي وكلص.</p>
+<p class="lead" lang="id">Gabungkan keempat bagian dalam satu program. Ujilah seperti pengguna sungguhan dan seperti pencuri.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-6-3"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-6-3"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-6-3"></span></p>
+<ul class="checklist" data-key="arduino-6-3">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The stars go on forever (*****…).</span>
+<span class="q" lang="ar">النجوم لا تتوقف (*****…).</span>
+<span class="q" lang="id">Bintangnya tidak berhenti (*****…).</span><span class="fix" lang="en">Only add a digit when <code>count &lt; 4</code>.</span>
+<span class="fix" lang="ar">أضف رقماً فقط عندما <code>count &lt; 4</code>.</span>
+<span class="fix" lang="id">Tambah digit hanya saat <code>count &lt; 4</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The right code says "Wrong code" the second time.</span>
+<span class="q" lang="ar">الرمز الصحيح يقول "Wrong code" في المرة الثانية.</span>
+<span class="q" lang="id">Kode yang benar mengatakan "Wrong code" pada kali kedua.</span><span class="fix" lang="en">Call <code>showStart()</code> (it sets count = 0) after every check and after closing.</span>
+<span class="fix" lang="ar">استدعِ <code>showStart()</code> (تجعل count = 0) بعد كل فحص وبعد الإغلاق.</span>
+<span class="fix" lang="id">Panggil <code>showStart()</code> (membuat count = 0) setelah setiap pemeriksaan dan setelah menutup.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">* does not close the door.</span>
+<span class="q" lang="ar">* لا تغلق الباب.</span>
+<span class="q" lang="id">* tidak menutup pintu.</span><span class="fix" lang="en">Check that <code>mode = 1</code> is set when the door opens, and that the mode 1 part looks for '*'.</span>
+<span class="fix" lang="ar">تأكد من ضبط <code>mode = 1</code> عند فتح الباب، وأن جزء الوضع 1 يبحث عن '*'.</span>
+<span class="fix" lang="id">Pastikan <code>mode = 1</code> diatur saat pintu terbuka, dan bagian mode 1 mencari '*'.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The servo jitters or the board resets when the servo moves.</span>
+<span class="q" lang="ar">السيرفو يرتعش أو اللوحة تُعاد عند تحرك السيرفو.</span>
+<span class="q" lang="id">Servo bergetar atau papan reset saat servo bergerak.</span><span class="fix" lang="en">Check the rail bridges and the 5V and GND wires. Many parts share the 5V rail.</span>
+<span class="fix" lang="ar">افحص جسور السكك وأسلاك 5V وGND. أجزاء كثيرة تتشارك سكة 5V.</span>
+<span class="fix" lang="id">Periksa jembatan rel serta kabel 5V dan GND. Banyak komponen berbagi rel 5V.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">No click sound.</span>
+<span class="q" lang="ar">لا يوجد صوت نقرة.</span>
+<span class="q" lang="id">Tidak ada bunyi klik.</span><span class="fix" lang="en">The buzzer is on A0: <code>tone(A0, 1500, 50)</code>. Plus leg to 3h, minus leg to 5h.</span>
+<span class="fix" lang="ar">الجرس على A0: <code>tone(A0, 1500, 50)</code>. الرجل الموجبة إلى 3h، والسالبة إلى 5h.</span>
+<span class="fix" lang="id">Buzzer ada di A0: <code>tone(A0, 1500, 50)</code>. Kaki plus ke 3h, kaki minus ke 5h.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">After the lock-out the old keys still count.</span>
+<span class="q" lang="ar">بعد القفل ما زالت المفاتيح القديمة تُحتسب.</span>
+<span class="q" lang="id">Setelah penguncian, tombol lama masih dihitung.</span><span class="fix" lang="en">Keys pressed during <code>delay()</code> are lost on a real keypad, so this should not happen. Check that you call <code>showStart()</code> at the end.</span>
+<span class="fix" lang="ar">المفاتيح المضغوطة أثناء <code>delay()</code> تضيع في لوحة مفاتيح حقيقية، فلا يجب أن يحدث هذا. تأكد من استدعاء <code>showStart()</code> في النهاية.</span>
+<span class="fix" lang="id">Tombol yang ditekan saat <code>delay()</code> hilang di keypad sungguhan, jadi ini tidak seharusnya terjadi. Pastikan kamu memanggil <code>showStart()</code> di akhir.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Why do we show stars and not the digits?</summary>
+<summary lang="ar">1. لماذا نعرض نجوماً وليس الأرقام؟</summary>
+<summary lang="id">1. Mengapa kita menampilkan bintang, bukan digitnya?</summary><div class="answer" lang="en">So nobody looking over your shoulder can read the code.</div>
+<div class="answer" lang="ar">حتى لا يستطيع من ينظر من فوق كتفك قراءة الرمز.</div>
+<div class="answer" lang="id">Supaya orang yang mengintip dari belakang bahumu tidak bisa membaca kodenya.</div></details>
+<details><summary lang="en">2. What does <code>mode</code> remember?</summary>
+<summary lang="ar">2. ماذا تتذكر <code>mode</code>؟</summary>
+<summary lang="id">2. Apa yang diingat <code>mode</code>?</summary><div class="answer" lang="en">What the safe is doing: 0 = closed and typing, 1 = open, 2 = typing a new code.</div>
+<div class="answer" lang="ar">ما تفعله الخزنة: 0 = مغلقة وكتابة، 1 = مفتوحة، 2 = كتابة رمز جديد.</div>
+<div class="answer" lang="id">Apa yang sedang dilakukan brankas: 0 = tertutup dan mengetik, 1 = terbuka, 2 = mengetik kode baru.</div></details>
+<details><summary lang="en">3. In <code>loop()</code>, what does <code>return;</code> do when no key was pressed?</summary>
+<summary lang="ar">3. في <code>loop()</code>، ماذا تفعل <code>return;</code> عندما لا يُضغط أي مفتاح؟</summary>
+<summary lang="id">3. Di <code>loop()</code>, apa yang dilakukan <code>return;</code> saat tidak ada tombol ditekan?</summary><div class="answer" lang="en">It ends this round of loop() at once. loop() then starts again from the top.</div>
+<div class="answer" lang="ar">تنهي هذه الدورة من loop() فوراً. ثم تبدأ loop() من الأعلى مجدداً.</div>
+<div class="answer" lang="id">Mengakhiri putaran loop() ini seketika. loop() lalu mulai lagi dari atas.</div></details>
+<details><summary lang="en">4. Why is A only allowed while the safe is open?</summary>
+<summary lang="ar">4. لماذا يُسمح بـ A فقط عندما تكون الخزنة مفتوحة؟</summary>
+<summary lang="id">4. Mengapa A hanya diizinkan saat brankas terbuka?</summary><div class="answer" lang="en">Otherwise anyone could set a new code without knowing the old one.</div>
+<div class="answer" lang="ar">وإلا استطاع أي شخص ضبط رمز جديد دون معرفة القديم.</div>
+<div class="answer" lang="id">Kalau tidak, siapa pun bisa mengatur kode baru tanpa tahu yang lama.</div></details>
+<details><summary lang="en">5. What happens to a new code when you unplug the board?</summary>
+<summary lang="ar">5. ماذا يحدث للرمز الجديد عند فصل اللوحة؟</summary>
+<summary lang="id">5. Apa yang terjadi pada kode baru saat papan dicabut?</summary><div class="answer" lang="en">It is lost: the variables start again with 1234. EEPROM would keep it.</div>
+<div class="answer" lang="ar">يضيع: تبدأ المتغيرات من جديد بالقيمة 1234. أما EEPROM فكانت ستحفظه.</div>
+<div class="answer" lang="id">Hilang: variabel mulai lagi dengan 1234. EEPROM akan menyimpannya.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>if (key == NO_KEY) { return; }</code></td><td lang="en">Nothing pressed: try again</td>
+<td lang="ar">لم يُضغط شيء: حاول مجدداً</td>
+<td lang="id">Tidak ada yang ditekan: coba lagi</td></tr>
+<tr><td><code>int mode = 0;</code></td><td lang="en">Which job the program is doing</td>
+<td lang="ar">أي مهمة يؤديها البرنامج</td>
+<td lang="id">Tugas mana yang sedang dijalankan program</td></tr>
+<tr><td><code>if (mode == 0) { … } else if (mode == 1) { … }</code></td><td lang="en">Different jobs per mode</td>
+<td lang="ar">مهام مختلفة لكل وضع</td>
+<td lang="id">Tugas berbeda untuk setiap mode</td></tr>
+<tr><td><code>void showStart() { … }</code></td><td lang="en">Helper: start screen + count = 0</td>
+<td lang="ar">مساعد: شاشة البداية + count = 0</td>
+<td lang="id">Pembantu: layar awal + count = 0</td></tr>
+<tr><td><code>secret[count] = key;</code></td><td lang="en">Write into a list</td>
+<td lang="ar">الكتابة في قائمة</td>
+<td lang="id">Menulis ke dalam daftar</td></tr>
+<tr><td><code>tone(A0, 1500, 50);</code></td><td lang="en">A pins work as normal pins too</td>
+<td lang="ar">دبابيس A تعمل كدبابيس عادية أيضاً</td>
+<td lang="id">Pin A juga bisa dipakai sebagai pin biasa</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="6-2-room-monitor.html" lang="en"><small>← Previous lesson</small>6.2 Smart room monitor</a>
+<a href="6-2-room-monitor.html" lang="ar"><small>→ الدرس السابق</small>6.2 مراقب الغرفة الذكي</a>
+<a href="6-2-room-monitor.html" lang="id"><small>← Pelajaran sebelumnya</small>6.2 Monitor ruangan pintar</a>
+<a class="next" href="index.html" lang="en"><small>Course complete! →</small>Back to the Arduino course</a>
+<a class="next" href="index.html" lang="ar"><small>اكتملت الدورة! ←</small>العودة إلى دورة Arduino</a>
+<a class="next" href="index.html" lang="id"><small>Kursus selesai! →</small>Kembali ke kursus Arduino</a>
+</nav>
+<footer lang="en">Arduino · Part 6 · Lesson 6.3</footer>
+<footer lang="ar">Arduino · الجزء 6 · الدرس 6.3</footer>
+<footer lang="id">Arduino · Bagian 6 · Pelajaran 6.3</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -374,13 +593,13 @@ if (wrong &gt;= 3) {
   var NM = ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"];
   Circuit.pinmap(document.getElementById("pins63"), { y: 130, pins: [ { pin: "SCL", text: "LCD", color: "#1E8C5A" }, { pin: "SDA", text: "LCD", color: "#2563C9" }, { pin: "D10", text: "servo", color: "#E8792B" }]
     .concat(COL.map(function (c, i) { return { pin: "D" + (i + 2), text: NM[i], color: c }; }))
-    .concat([ { pin: "5V", text: "+ rails", color: "#C62F2F" }, { pin: "GND2", text: "− rails", color: "#1B2A41" }, { pin: "A0", text: "buzzer +", color: "#D9621E" } ]) });
+    .concat([ { pin: "5V", text: I18N.t({"en":"+ rails","ar":"سكك +","id":"rel +"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rails","ar":"سكك −","id":"rel −"}), color: "#1B2A41" }, { pin: "A0", text: I18N.t({"en":"buzzer +","ar":"الجرس +","id":"buzzer +"}), color: "#D9621E" } ]) });
 
   /* safe lab: the same logic as the finished program */
   var lcd = document.getElementById("sLcd"), door = document.getElementById("sDoor"), pad = document.getElementById("sPad");
   var secret = "1234", typed = "", mode = 0, wrong = 0, busy = false, rows = ["", ""];
   function p16(s) { return (s + "                ").slice(0, 16); }
-  function draw() { lcd.textContent = p16(rows[0]) + "\n" + p16(rows[1]); [].forEach.call(document.querySelectorAll("#sModes span"), function (s) { s.classList.toggle("on", +s.getAttribute("data-m") === mode); }); door.textContent = mode === 0 ? "Bolt: 0° (closed)" : "Bolt: 90° (open)"; }
+  function draw() { lcd.textContent = p16(rows[0]) + "\n" + p16(rows[1]); [].forEach.call(document.querySelectorAll("#sModes span"), function (s) { s.classList.toggle("on", +s.getAttribute("data-m") === mode); }); door.textContent = mode === 0 ? I18N.t({"en":"Bolt: 0° (closed)","ar":"المزلاج: 0° (مغلق)","id":"Selot: 0° (tertutup)"}) : I18N.t({"en":"Bolt: 90° (open)","ar":"المزلاج: 90° (مفتوح)","id":"Selot: 90° (terbuka)"}); }
   function showStart() { rows = ["Enter code:", ""]; typed = ""; draw(); }
   function press(k) {
     if (busy) return;                                   // like delay(): keys are lost
@@ -407,7 +626,7 @@ if (wrong &gt;= 3) {
     }
   }
   "123A456B789C*0#D".split("").forEach(function (k) {
-    var b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("aria-label", "Key " + k);
+    var b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("aria-label", I18N.f({en:"Key {k}",ar:"المفتاح {k}",id:"Tombol {k}"},{k:k}));
     if (/[A-D]/.test(k)) b.className = "abc";
     b.addEventListener("click", function () { press(k); });
     pad.appendChild(b);
@@ -420,7 +639,7 @@ if (wrong &gt;= 3) {
 <script>
 (function () {
   "use strict";
-  var PARTS = [{ type: "keypad" }, { type: "lcd" }, { type: "servo", pin: 10, label: "bolt" }, { type: "buzzer", pin: 14, label: "buzzer (A0)" }];
+  var PARTS = [{ type: "keypad" }, { type: "lcd" }, { type: "servo", pin: 10, label: "bolt" }, { type: "buzzer", pin: 14, label: I18N.t({"en":"buzzer (A0)","ar":"الجرس (A0)","id":"buzzer (A0)"}) }];
   var HEAD = "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <Keypad.h>\n#include <Servo.h>\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n" +
     "const byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\n" +
     "byte rowPins[ROWS] = {2, 3, 4, 5};\nbyte colPins[COLS] = {6, 7, 8, 9};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\nServo door;\n" +
@@ -438,77 +657,77 @@ if (wrong &gt;= 3) {
   function scr(r, t) { var l = r.lcdAt(t); return l ? l : ["", ""]; }
   function show(l) { return "\"" + (l[0] || "").replace(/\s+$/, "") + "\" / \"" + (l[1] || "").replace(/\s+$/, "") + "\""; }
   function row(r, t, n, text) { return scr(r, t)[n] === pad(text); }
-  function ang(r, t) { var a = r.servoAt(10, t); return a === null ? "no angle" : a + "°"; }
+  function ang(r, t) { var a = r.servoAt(10, t); return a === null ? I18N.t({"en":"no angle","ar":"بلا زاوية","id":"tanpa sudut"}) : a + "°"; }
   function opened(r, from, to) { return r.servoEvents.some(function (e) { return e.pin === 10 && e.angle === 90 && e.t > 50 && e.t >= from && e.t < to; }); }
 
   TaskKit.mount(document.getElementById("turn-stars"), {
     id: "arduino-6-3-turn-stars", kind: "turn",
-    title: "Stars, clear and a limit",
-    html: "<p>Finish the typing part: each digit adds a <b>*</b> on row 1, but <b>at most 4</b>. The <b>*</b> key clears the stars (call <code>showStart()</code>). Every key clicks (already done).</p>",
+    title: I18N.t({"en":"Stars, clear and a limit","ar":"نجوم ومسح وحد","id":"Bintang, hapus, dan batas"}),
+    html: I18N.t({"en":"<p>Finish the typing part: each digit adds a <b>*</b> on row 1, but <b>at most 4</b>. The <b>*</b> key clears the stars (call <code>showStart()</code>). Every key clicks (already done).</p>","ar":"<p>أكمل جزء الكتابة: كل رقم يضيف <b>*</b> في الصف 1، لكن <b>4 على الأكثر</b>. المفتاح <b>*</b> يمسح النجوم (استدعِ <code>showStart()</code>). كل مفتاح ينقر (تم أصلاً).</p>","id":"<p>Selesaikan bagian mengetik: setiap digit menambah satu <b>*</b> di baris 1, tetapi <b>paling banyak 4</b>. Tombol <b>*</b> menghapus bintang (panggil <code>showStart()</code>). Setiap tombol berbunyi klik (sudah dikerjakan).</p>"}),
     parts: PARTS,
-    example: "Enter code:\n**\n\nEnter code:\n\n\nEnter code:\n****", exampleTitle: "The checker types 1 2, then *, then 3 4 5 6 7. Your screen shows:",
-    exampleNote: "The 5th digit (7) is ignored: still 4 stars.",
+    example: "Enter code:\n**\n\nEnter code:\n\n\nEnter code:\n****", exampleTitle: I18N.t({"en":"The checker types 1 2, then *, then 3 4 5 6 7. Your screen shows:","ar":"يكتب المدقّق 1 2، ثم *، ثم 3 4 5 6 7. شاشتك تعرض:","id":"Pemeriksa mengetik 1 2, lalu *, lalu 3 4 5 6 7. Layarmu menampilkan:"}),
+    exampleNote: I18N.t({"en":"The 5th digit (7) is ignored: still 4 stars.","ar":"الرقم الخامس (7) يُتجاهل: ما زالت 4 نجوم.","id":"Digit kelima (7) diabaikan: tetap 4 bintang."}),
     starter: HEAD + SHOW + SETUP + "\nvoid loop() {\n" + KEY + "  if (key >= '0' && key <= '9') {\n    typed[count] = key;\n    count++;\n    lcd.print(\"*\");\n  }\n\n}\n",
     run: { loops: 1, keys: K("12*34567"), untilMs: 2000 },
-    hints: ["Add && count < 4 to the digit if.", "else if (key == '*') { showStart(); }"],
+    hints: [I18N.t({"en":"Add && count < 4 to the digit if.","ar":"أضف && count < 4 إلى if الخاصة بالرقم.","id":"Tambahkan && count < 4 ke if untuk digit."}), "else if (key == '*') { showStart(); }"],
     checks: [
-      { label: "Two digits: <code>**</code>", test: function (r) { return row(r, 600, 0, "Enter code:") && row(r, 600, 1, "**") || "After 1 2 the screen shows " + show(scr(r, 600)) + "."; } },
-      { label: "* clears the stars", test: function (r) { return row(r, 800, 1, "") || "After * the screen shows " + show(scr(r, 800)) + ". Call showStart();"; } },
-      { label: "At most 4 stars", test: function (r) { return row(r, 1900, 1, "****") || "After 3 4 5 6 7 the screen shows " + show(scr(r, 1900)) + "."; } },
-      { label: "A click for every key", test: function (r) { var n = r.toneEvents.filter(function (e) { return e.pin === 14 && e.f === 1500; }).length; return n === 8 || "Found " + n + " clicks (should be 8, one per key)."; } }
+      { label: I18N.t({"en":"Two digits: <code>**</code>","ar":"رقمان: <code>**</code>","id":"Dua digit: <code>**</code>"}), test: function (r) { return row(r, 600, 0, "Enter code:") && row(r, 600, 1, "**") || I18N.f({en:"After 1 2 the screen shows {s}.",ar:"بعد 1 2 تعرض الشاشة {s}.",id:"Setelah 1 2 layar menampilkan {s}."},{s:show(scr(r, 600))}); } },
+      { label: I18N.t({"en":"* clears the stars","ar":"* تمسح النجوم","id":"* menghapus bintang"}), test: function (r) { return row(r, 800, 1, "") || I18N.f({en:"After * the screen shows {s}. Call showStart();",ar:"بعد * تعرض الشاشة {s}. استدعِ showStart();",id:"Setelah * layar menampilkan {s}. Panggil showStart();"},{s:show(scr(r, 800))}); } },
+      { label: I18N.t({"en":"At most 4 stars","ar":"4 نجوم على الأكثر","id":"Paling banyak 4 bintang"}), test: function (r) { return row(r, 1900, 1, "****") || I18N.f({en:"After 3 4 5 6 7 the screen shows {s}.",ar:"بعد 3 4 5 6 7 تعرض الشاشة {s}.",id:"Setelah 3 4 5 6 7 layar menampilkan {s}."},{s:show(scr(r, 1900))}); } },
+      { label: I18N.t({"en":"A click for every key","ar":"نقرة لكل مفتاح","id":"Satu klik untuk setiap tombol"}), test: function (r) { var n = r.toneEvents.filter(function (e) { return e.pin === 14 && e.f === 1500; }).length; return n === 8 || I18N.f({en:"Found {n} clicks (should be 8, one per key).",ar:"وجدت {n} نقرات (المفروض 8، واحدة لكل مفتاح).",id:"Ditemukan {n} klik (seharusnya 8, satu per tombol)."},{n:n}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-open"), {
     id: "arduino-6-3-turn-open", kind: "turn",
-    title: "Open and close",
-    html: "<p>Write <code>check()</code> and the mode 1 part: the right code opens (servo 90°, <code>Open</code>), a wrong one shows <code>Wrong code</code> with a 200 Hz buzz for 1 s. While open, <b>*</b> closes the door again.</p>",
+    title: I18N.t({"en":"Open and close","ar":"افتح وأغلق","id":"Buka dan tutup"}),
+    html: I18N.t({"en":"<p>Write <code>check()</code> and the mode 1 part: the right code opens (servo 90°, <code>Open</code>), a wrong one shows <code>Wrong code</code> with a 200 Hz buzz for 1 s. While open, <b>*</b> closes the door again.</p>","ar":"<p>اكتب <code>check()</code> وجزء الوضع 1: الرمز الصحيح يفتح (سيرفو 90°، <code>Open</code>)، والخاطئ يعرض <code>Wrong code</code> مع طنين 200 هرتز لمدة ثانية. أثناء الفتح تغلق <b>*</b> الباب من جديد.</p>","id":"<p>Tulis <code>check()</code> dan bagian mode 1: kode yang benar membuka (servo 90°, <code>Open</code>), yang salah menampilkan <code>Wrong code</code> dengan dengung 200 Hz selama 1 detik. Saat terbuka, <b>*</b> menutup pintu lagi.</p>"}),
     parts: PARTS,
-    example: "Wrong code\n\nEnter code:\n\nOpen\n\nEnter code:", exampleTitle: "The checker types 1235#, then 1234#, then *. The top row of your screen shows:",
+    example: "Wrong code\n\nEnter code:\n\nOpen\n\nEnter code:", exampleTitle: I18N.t({"en":"The checker types 1235#, then 1234#, then *. The top row of your screen shows:","ar":"يكتب المدقّق 1235#، ثم 1234#، ثم *. الصف العلوي من شاشتك يعرض:","id":"Pemeriksa mengetik 1235#, lalu 1234#, lalu *. Baris atas layarmu menampilkan:"}),
     starter: HEAD + "int mode = 0;   // 0 = closed (typing), 1 = open\n" + SHOW + "\nvoid check() {\n  // compare typed with secret, then open or say wrong\n\n}\n" + SETUP + "\nvoid loop() {\n" + KEY + "  if (mode == 0) {\n" + DIG + "  } else if (mode == 1) {\n    // * closes the door\n\n  }\n}\n",
     run: { loops: 1, keys: K("1235#").concat(K("1234#", 2300), [[3500, "*"]]), untilMs: 3800 },
-    hints: ["bool same = (count == 4); then the for loop from Lesson 5.4.", "if (same) { mode = 1; door.write(90); lcd.clear(); lcd.print(\"Open\"); } else { tone(A0, 200, 300); lcd.clear(); lcd.print(\"Wrong code\"); delay(1000); showStart(); }", "mode 1: if (key == '*') { door.write(0); mode = 0; showStart(); }"],
+    hints: [I18N.t({"en":"bool same = (count == 4); then the for loop from Lesson 5.4.","ar":"bool same = (count == 4); ثم حلقة for من الدرس 5.4.","id":"bool same = (count == 4); lalu putaran for dari Pelajaran 5.4."}), "if (same) { mode = 1; door.write(90); lcd.clear(); lcd.print(\"Open\"); } else { tone(A0, 200, 300); lcd.clear(); lcd.print(\"Wrong code\"); delay(1000); showStart(); }", I18N.t({"en":"mode 1: if (key == '*') { door.write(0); mode = 0; showStart(); }","ar":"الوضع 1: if (key == '*') { door.write(0); mode = 0; showStart(); }","id":"mode 1: if (key == '*') { door.write(0); mode = 0; showStart(); }"})],
     checks: [
-      { label: "1235# → <code>Wrong code</code> and a 200 Hz buzz", test: function (r) { return row(r, 1500, 0, "Wrong code") && r.toneEvents.some(function (e) { return e.pin === 14 && e.f === 200; }) || "After 1235# the screen shows " + show(scr(r, 1500)) + "."; } },
-      { label: "1 s later: back to <code>Enter code:</code>", test: function (r) { return row(r, 2250, 0, "Enter code:") && row(r, 2250, 1, "") || "At 2.25 s the screen shows " + show(scr(r, 2250)) + "."; } },
-      { label: "1234# → <code>Open</code>, bolt at 90°", test: function (r) { return row(r, 3300, 0, "Open") && r.servoAt(10, 3300) === 90 || "After 1234# the screen shows " + show(scr(r, 3300)) + " and the bolt is at " + ang(r, 3300) + "."; } },
-      { label: "* closes: bolt at 0°, <code>Enter code:</code>", test: function (r) { return row(r, 3700, 0, "Enter code:") && r.servoAt(10, 3700) === 0 || "After * the screen shows " + show(scr(r, 3700)) + " and the bolt is at " + ang(r, 3700) + "."; } }
+      { label: I18N.t({"en":"1235# → <code>Wrong code</code> and a 200 Hz buzz","ar":"1235# ← <code>Wrong code</code> وطنين 200 هرتز","id":"1235# → <code>Wrong code</code> dan dengung 200 Hz"}), test: function (r) { return row(r, 1500, 0, "Wrong code") && r.toneEvents.some(function (e) { return e.pin === 14 && e.f === 200; }) || I18N.f({en:"After 1235# the screen shows {s}.",ar:"بعد 1235# تعرض الشاشة {s}.",id:"Setelah 1235# layar menampilkan {s}."},{s:show(scr(r, 1500))}); } },
+      { label: I18N.t({"en":"1 s later: back to <code>Enter code:</code>","ar":"بعد ثانية: عودة إلى <code>Enter code:</code>","id":"1 d kemudian: kembali ke <code>Enter code:</code>"}), test: function (r) { return row(r, 2250, 0, "Enter code:") && row(r, 2250, 1, "") || I18N.f({en:"At 2.25 s the screen shows {s}.",ar:"عند 2.25 ث تعرض الشاشة {s}.",id:"Pada 2,25 d layar menampilkan {s}."},{s:show(scr(r, 2250))}); } },
+      { label: I18N.t({"en":"1234# → <code>Open</code>, bolt at 90°","ar":"1234# ← <code>Open</code>، المزلاج عند 90°","id":"1234# → <code>Open</code>, selot di 90°"}), test: function (r) { return row(r, 3300, 0, "Open") && r.servoAt(10, 3300) === 90 || I18N.f({en:"After 1234# the screen shows {s} and the bolt is at {a}.",ar:"بعد 1234# تعرض الشاشة {s} والمزلاج عند {a}.",id:"Setelah 1234# layar menampilkan {s} dan selot ada di {a}."},{s:show(scr(r, 3300)),a:ang(r, 3300)}); } },
+      { label: I18N.t({"en":"* closes: bolt at 0°, <code>Enter code:</code>","ar":"* تغلق: المزلاج عند 0°، <code>Enter code:</code>","id":"* menutup: selot di 0°, <code>Enter code:</code>"}), test: function (r) { return row(r, 3700, 0, "Enter code:") && r.servoAt(10, 3700) === 0 || I18N.f({en:"After * the screen shows {s} and the bolt is at {a}.",ar:"بعد * تعرض الشاشة {s} والمزلاج عند {a}.",id:"Setelah * layar menampilkan {s} dan selot ada di {a}."},{s:show(scr(r, 3700)),a:ang(r, 3700)}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-lock"), {
     id: "arduino-6-3-turn-lock", kind: "turn",
-    title: "Lock out the burglar",
-    html: "<p>Add the lock-out to <code>check()</code>: the <b>third</b> wrong code in a row shows <code>Locked</code> and counts down <code>Wait 5 s</code> … <code>Wait 1 s</code> on row 1. Keys pressed during the countdown do nothing. A right code sets the count back to 0.</p>",
+    title: I18N.t({"en":"Lock out the burglar","ar":"اقفل في وجه اللص","id":"Kunci pintu untuk pencuri"}),
+    html: I18N.t({"en":"<p>Add the lock-out to <code>check()</code>: the <b>third</b> wrong code in a row shows <code>Locked</code> and counts down <code>Wait 5 s</code> … <code>Wait 1 s</code> on row 1. Keys pressed during the countdown do nothing. A right code sets the count back to 0.</p>","ar":"<p>أضف القفل المؤقت إلى <code>check()</code>: الرمز الخاطئ <b>الثالث</b> على التوالي يعرض <code>Locked</code> ويعدّ تنازلياً <code>Wait 5 s</code> … <code>Wait 1 s</code> في الصف 1. المفاتيح المضغوطة أثناء العدّ لا تفعل شيئاً. الرمز الصحيح يعيد العدّ إلى 0.</p>","id":"<p>Tambahkan penguncian ke <code>check()</code>: kode salah <b>ketiga</b> berturut-turut menampilkan <code>Locked</code> dan menghitung mundur <code>Wait 5 s</code> … <code>Wait 1 s</code> di baris 1. Tombol yang ditekan saat hitung mundur tidak berpengaruh. Kode yang benar mengembalikan hitungan ke 0.</p>"}),
     parts: PARTS,
-    example: "Wrong code\nWrong code\nLocked / Wait 5 s\nLocked / Wait 4 s\n...\nLocked / Wait 1 s\nEnter code:\nOpen\nEnter code:\nWrong code", exampleTitle: "The checker types 0# three times, tries 1234# during the countdown, then 1234# after it, closes with * and types 0# once more:",
-    exampleNote: "The 1234# during the countdown must not open the safe.",
+    example: "Wrong code\nWrong code\nLocked / Wait 5 s\nLocked / Wait 4 s\n...\nLocked / Wait 1 s\nEnter code:\nOpen\nEnter code:\nWrong code", exampleTitle: I18N.t({"en":"The checker types 0# three times, tries 1234# during the countdown, then 1234# after it, closes with * and types 0# once more:","ar":"يكتب المدقّق 0# ثلاث مرات، ويجرّب 1234# أثناء العدّ التنازلي، ثم 1234# بعده، ويغلق بـ * ويكتب 0# مرة أخرى:","id":"Pemeriksa mengetik 0# tiga kali, mencoba 1234# saat hitung mundur, lalu 1234# sesudahnya, menutup dengan * dan mengetik 0# sekali lagi:"}),
+    exampleNote: I18N.t({"en":"The 1234# during the countdown must not open the safe.","ar":"يجب ألا تفتح 1234# أثناء العدّ التنازلي الخزنة.","id":"1234# saat hitung mundur tidak boleh membuka brankas."}),
     starter: PART2.replace("int mode = 0;\n", "int mode = 0;\nint wrong = 0;\n"),
     run: { loops: 1, keys: K("0#").concat(K("0#", 1700), K("0#", 3100), K("1234#", 4000), K("1234#", 8600), [[9800, "*"]], K("0#", 10200)), untilMs: 11000 },
-    hints: ["In the else part of check(): wrong++; then if (wrong >= 3) { ... } else { the old Wrong code part }", "Countdown: for (int s = 5; s > 0; s--) { lcd.setCursor(0, 1); lcd.print(\"Wait \"); lcd.print(s); lcd.print(\" s\"); delay(1000); }", "After the countdown: wrong = 0; showStart();  And in the if (same) part: wrong = 0;"],
+    hints: [I18N.t({"en":"In the else part of check(): wrong++; then if (wrong >= 3) { ... } else { the old Wrong code part }","ar":"في جزء else من check(): wrong++; ثم if (wrong >= 3) { ... } else { جزء Wrong code القديم }","id":"Di bagian else dari check(): wrong++; lalu if (wrong >= 3) { ... } else { bagian Wrong code yang lama }"}), "Countdown: for (int s = 5; s > 0; s--) { lcd.setCursor(0, 1); lcd.print(\"Wait \"); lcd.print(s); lcd.print(\" s\"); delay(1000); }", I18N.t({"en":"After the countdown: wrong = 0; showStart();  And in the if (same) part: wrong = 0;","ar":"بعد العدّ التنازلي: wrong = 0; showStart();  وفي جزء if (same): wrong = 0;","id":"Setelah hitung mundur: wrong = 0; showStart();  Dan di bagian if (same): wrong = 0;"})],
     checks: [
-      { label: "Third wrong code: <code>Locked</code>", test: function (r) { return row(r, 3600, 0, "Locked") || "After the third wrong code the screen shows " + show(scr(r, 3600)) + "."; } },
-      { label: "Countdown: <code>Wait 4 s</code> … <code>Wait 1 s</code>", test: function (r) { return row(r, 4500, 1, "Wait 4 s") && row(r, 7900, 1, "Wait 1 s") || "At 4.5 s the screen shows " + show(scr(r, 4500)) + ", at 7.9 s " + show(scr(r, 7900)) + "."; } },
-      { label: "Keys during the countdown do nothing", test: function (r) { return !opened(r, 0, 8500) || "The safe opened during the lock-out!"; } },
-      { label: "After the countdown 1234# opens", test: function (r) { return row(r, 9600, 0, "Open") && r.servoAt(10, 9600) === 90 || "At 9.6 s the screen shows " + show(scr(r, 9600)) + " and the bolt is at " + ang(r, 9600) + "."; } },
-      { label: "The count starts again: one wrong code is just <code>Wrong code</code>", test: function (r) { return row(r, 10700, 0, "Wrong code") || "After closing and one wrong code the screen shows " + show(scr(r, 10700)) + ". Set wrong = 0 after the lock-out and after a right code."; } }
+      { label: I18N.t({"en":"Third wrong code: <code>Locked</code>","ar":"الرمز الخاطئ الثالث: <code>Locked</code>","id":"Kode salah ketiga: <code>Locked</code>"}), test: function (r) { return row(r, 3600, 0, "Locked") || I18N.f({en:"After the third wrong code the screen shows {s}.",ar:"بعد الرمز الخاطئ الثالث تعرض الشاشة {s}.",id:"Setelah kode salah ketiga layar menampilkan {s}."},{s:show(scr(r, 3600))}); } },
+      { label: I18N.t({"en":"Countdown: <code>Wait 4 s</code> … <code>Wait 1 s</code>","ar":"العدّ التنازلي: <code>Wait 4 s</code> … <code>Wait 1 s</code>","id":"Hitung mundur: <code>Wait 4 s</code> … <code>Wait 1 s</code>"}), test: function (r) { return row(r, 4500, 1, "Wait 4 s") && row(r, 7900, 1, "Wait 1 s") || I18N.f({en:"At 4.5 s the screen shows {a}, at 7.9 s {b}.",ar:"عند 4.5 ث تعرض الشاشة {a}، وعند 7.9 ث {b}.",id:"Pada 4,5 d layar menampilkan {a}, pada 7,9 d {b}."},{a:show(scr(r, 4500)),b:show(scr(r, 7900))}); } },
+      { label: I18N.t({"en":"Keys during the countdown do nothing","ar":"المفاتيح أثناء العدّ التنازلي لا تفعل شيئاً","id":"Tombol saat hitung mundur tidak berpengaruh"}), test: function (r) { return !opened(r, 0, 8500) || I18N.t({"en":"The safe opened during the lock-out!","ar":"انفتحت الخزنة أثناء القفل!","id":"Brankas terbuka saat penguncian!"}); } },
+      { label: I18N.t({"en":"After the countdown 1234# opens","ar":"بعد العدّ التنازلي 1234# تفتح","id":"Setelah hitung mundur, 1234# membuka"}), test: function (r) { return row(r, 9600, 0, "Open") && r.servoAt(10, 9600) === 90 || I18N.f({en:"At 9.6 s the screen shows {s} and the bolt is at {a}.",ar:"عند 9.6 ث تعرض الشاشة {s} والمزلاج عند {a}.",id:"Pada 9,6 d layar menampilkan {s} dan selot ada di {a}."},{s:show(scr(r, 9600)),a:ang(r, 9600)}); } },
+      { label: I18N.t({"en":"The count starts again: one wrong code is just <code>Wrong code</code>","ar":"يبدأ العدّ من جديد: رمز خاطئ واحد هو فقط <code>Wrong code</code>","id":"Hitungan mulai lagi: satu kode salah hanya <code>Wrong code</code>"}), test: function (r) { return row(r, 10700, 0, "Wrong code") || I18N.f({en:"After closing and one wrong code the screen shows {s}. Set wrong = 0 after the lock-out and after a right code.",ar:"بعد الإغلاق ورمز خاطئ واحد تعرض الشاشة {s}. اجعل wrong = 0 بعد القفل وبعد رمز صحيح.",id:"Setelah menutup dan satu kode salah layar menampilkan {s}. Set wrong = 0 setelah penguncian dan setelah kode benar."},{s:show(scr(r, 10700))}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-change"), {
     id: "arduino-6-3-turn-change", kind: "turn",
-    title: "A new secret",
-    html: "<p>Add mode 2. While open, <b>A</b> shows <code>New code:</code>; the next 4 digits show as stars and become the new secret; then show <code>Saved</code> (the door stays open). After closing, only the new code opens.</p>",
+    title: I18N.t({"en":"A new secret","ar":"سرّ جديد","id":"Rahasia baru"}),
+    html: I18N.t({"en":"<p>Add mode 2. While open, <b>A</b> shows <code>New code:</code>; the next 4 digits show as stars and become the new secret; then show <code>Saved</code> (the door stays open). After closing, only the new code opens.</p>","ar":"<p>أضف الوضع 2. أثناء الفتح تعرض <b>A</b> <code>New code:</code>؛ الأرقام الأربعة التالية تظهر نجوماً وتصبح السر الجديد؛ ثم اعرض <code>Saved</code> (يبقى الباب مفتوحاً). بعد الإغلاق لا يفتح إلا الرمز الجديد.</p>","id":"<p>Tambahkan mode 2. Saat terbuka, <b>A</b> menampilkan <code>New code:</code>; 4 digit berikutnya tampil sebagai bintang dan menjadi rahasia baru; lalu tampilkan <code>Saved</code> (pintu tetap terbuka). Setelah ditutup, hanya kode baru yang membuka."}),
     parts: PARTS,
-    example: "Open\nNew code: / ****\nSaved\nEnter code:\nOpen", exampleTitle: "The checker opens with 1234, sets 4321, closes, and opens with 4321. The screen shows:",
+    example: "Open\nNew code: / ****\nSaved\nEnter code:\nOpen", exampleTitle: I18N.t({"en":"The checker opens with 1234, sets 4321, closes, and opens with 4321. The screen shows:","ar":"يفتح المدقّق بـ 1234، ويضبط 4321، ويغلق، ثم يفتح بـ 4321. الشاشة تعرض:","id":"Pemeriksa membuka dengan 1234, mengatur 4321, menutup, lalu membuka dengan 4321. Layar menampilkan:"}),
     starter: PART2.replace("    if (key == '*') {\n      door.write(0);\n      mode = 0;\n      showStart();\n    }\n  }\n}\n", "    if (key == '*') {\n      door.write(0);\n      mode = 0;\n      showStart();\n    }\n    // A: start a new code (mode 2)\n\n  }\n  // mode 2: the next 4 digits are the new secret\n\n}\n"),
     run: { loops: 1, keys: K("1234#").concat([[1300, "A"]], K("4321", 1500), [[2500, "*"]], K("4321#", 2900)), untilMs: 4000 },
-    hints: ["In mode 1: else if (key == 'A') { mode = 2; count = 0; lcd.clear(); lcd.print(\"New code:\"); lcd.setCursor(0, 1); }", "else if (mode == 2) { if (key >= '0' && key <= '9') { secret[count] = key; count++; lcd.print(\"*\"); ... } }", "if (count == 4) { mode = 1; lcd.clear(); lcd.print(\"Saved\"); }"],
+    hints: [I18N.t({"en":"In mode 1: else if (key == 'A') { mode = 2; count = 0; lcd.clear(); lcd.print(\"New code:\"); lcd.setCursor(0, 1); }","ar":"في الوضع 1: else if (key == 'A') { mode = 2; count = 0; lcd.clear(); lcd.print(\"New code:\"); lcd.setCursor(0, 1); }","id":"Di mode 1: else if (key == 'A') { mode = 2; count = 0; lcd.clear(); lcd.print(\"New code:\"); lcd.setCursor(0, 1); }"}), "else if (mode == 2) { if (key >= '0' && key <= '9') { secret[count] = key; count++; lcd.print(\"*\"); ... } }", "if (count == 4) { mode = 1; lcd.clear(); lcd.print(\"Saved\"); }"],
     checks: [
-      { label: "A → <code>New code:</code>", test: function (r) { return row(r, 1400, 0, "New code:") || "After A the screen shows " + show(scr(r, 1400)) + "."; } },
-      { label: "Stars while typing the new code", test: function (r) { return row(r, 1800, 1, "**") || "After 4 3 the screen shows " + show(scr(r, 1800)) + "."; } },
-      { label: "4 digits → <code>Saved</code>, door still open", test: function (r) { return row(r, 2300, 0, "Saved") && r.servoAt(10, 2300) === 90 || "After the 4th digit the screen shows " + show(scr(r, 2300)) + " and the bolt is at " + ang(r, 2300) + "."; } },
-      { label: "The new code 4321 opens the safe", test: function (r) { return row(r, 3900, 0, "Open") && r.servoAt(10, 3900) === 90 || "After 4321# the screen shows " + show(scr(r, 3900)) + "."; } }
+      { label: I18N.t({"en":"A → <code>New code:</code>","ar":"A ← <code>New code:</code>","id":"A → <code>New code:</code>"}), test: function (r) { return row(r, 1400, 0, "New code:") || I18N.f({en:"After A the screen shows {s}.",ar:"بعد A تعرض الشاشة {s}.",id:"Setelah A layar menampilkan {s}."},{s:show(scr(r, 1400))}); } },
+      { label: I18N.t({"en":"Stars while typing the new code","ar":"نجوم أثناء كتابة الرمز الجديد","id":"Bintang saat mengetik kode baru"}), test: function (r) { return row(r, 1800, 1, "**") || I18N.f({en:"After 4 3 the screen shows {s}.",ar:"بعد 4 3 تعرض الشاشة {s}.",id:"Setelah 4 3 layar menampilkan {s}."},{s:show(scr(r, 1800))}); } },
+      { label: I18N.t({"en":"4 digits → <code>Saved</code>, door still open","ar":"4 أرقام ← <code>Saved</code>، والباب ما زال مفتوحاً","id":"4 digit → <code>Saved</code>, pintu masih terbuka"}), test: function (r) { return row(r, 2300, 0, "Saved") && r.servoAt(10, 2300) === 90 || I18N.f({en:"After the 4th digit the screen shows {s} and the bolt is at {a}.",ar:"بعد الرقم الرابع تعرض الشاشة {s} والمزلاج عند {a}.",id:"Setelah digit keempat layar menampilkan {s} dan selot ada di {a}."},{s:show(scr(r, 2300)),a:ang(r, 2300)}); } },
+      { label: I18N.t({"en":"The new code 4321 opens the safe","ar":"الرمز الجديد 4321 يفتح الخزنة","id":"Kode baru 4321 membuka brankas"}), test: function (r) { return row(r, 3900, 0, "Open") && r.servoAt(10, 3900) === 90 || I18N.f({en:"After 4321# the screen shows {s}.",ar:"بعد 4321# تعرض الشاشة {s}.",id:"Setelah 4321# layar menampilkan {s}."},{s:show(scr(r, 3900))}); } }
     ]
   });
 
@@ -516,23 +735,20 @@ if (wrong &gt;= 3) {
     K("0#", 8600), K("0#", 10000), K("0#", 11400), K("9876#", 12000));
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-6-3-test", kind: "project",
-    title: "Keypad safe",
-    html: "<ul><li>Start: bolt 0°, <code>Enter code:</code>, a click (1500 Hz, 50 ms) for every key.</li>" +
-      "<li>Typing: up to 4 stars on row 1; <b>*</b> clears; <b>#</b> checks.</li>" +
-      "<li>Right code: bolt 90°, <code>Open</code>. While open: <b>*</b> closes, <b>A</b> sets a new 4-digit code (<code>New code:</code>, stars, then <code>Saved</code>).</li>" +
-      "<li>Wrong code: <code>Wrong code</code> + 200 Hz buzz for 1 s. The third wrong code in a row: <code>Locked</code> with <code>Wait 5 s</code> … <code>Wait 1 s</code>.</li></ul>",
+    title: I18N.t({"en":"Keypad safe","ar":"الخزنة بلوحة المفاتيح","id":"Brankas keypad"}),
+    html: I18N.t({"en":"<ul><li>Start: bolt 0°, <code>Enter code:</code>, a click (1500 Hz, 50 ms) for every key.</li><li>Typing: up to 4 stars on row 1; <b>*</b> clears; <b>#</b> checks.</li><li>Right code: bolt 90°, <code>Open</code>. While open: <b>*</b> closes, <b>A</b> sets a new 4-digit code (<code>New code:</code>, stars, then <code>Saved</code>).</li><li>Wrong code: <code>Wrong code</code> + 200 Hz buzz for 1 s. The third wrong code in a row: <code>Locked</code> with <code>Wait 5 s</code> … <code>Wait 1 s</code>.</li></ul>","ar":"<ul><li>البداية: المزلاج 0°، <code>Enter code:</code>، نقرة (1500 هرتز، 50 م ث) لكل مفتاح.</li><li>الكتابة: حتى 4 نجوم في الصف 1؛ <b>*</b> تمسح؛ <b>#</b> تفحص.</li><li>الرمز الصحيح: المزلاج 90°، <code>Open</code>. أثناء الفتح: <b>*</b> تغلق، <b>A</b> تضبط رمزاً جديداً من 4 أرقام (<code>New code:</code>، نجوم، ثم <code>Saved</code>).</li><li>الرمز الخاطئ: <code>Wrong code</code> + طنين 200 هرتز لمدة ثانية. الرمز الخاطئ الثالث على التوالي: <code>Locked</code> مع <code>Wait 5 s</code> … <code>Wait 1 s</code>.</li></ul>","id":"<ul><li>Awal: selot 0°, <code>Enter code:</code>, klik (1500 Hz, 50 md) untuk setiap tombol.</li><li>Mengetik: sampai 4 bintang di baris 1; <b>*</b> menghapus; <b>#</b> memeriksa.</li><li>Kode benar: selot 90°, <code>Open</code>. Saat terbuka: <b>*</b> menutup, <b>A</b> mengatur kode baru 4 digit (<code>New code:</code>, bintang, lalu <code>Saved</code>).</li><li>Kode salah: <code>Wrong code</code> + dengung 200 Hz selama 1 detik. Kode salah ketiga berturut-turut: <code>Locked</code> dengan <code>Wait 5 s</code> … <code>Wait 1 s</code>.</li></ul>"}),
     parts: PARTS,
-    example: "Enter code: / **\nOpen\nNew code: / ****\nSaved\nEnter code:\nWrong code      (the old code no longer works)\nOpen            (the new code works)\nWrong code, Wrong code, Locked / Wait 5 s ...", exampleTitle: "The checker uses the safe like this. Your screen shows:",
+    example: "Enter code: / **\nOpen\nNew code: / ****\nSaved\nEnter code:\nWrong code      (the old code no longer works)\nOpen            (the new code works)\nWrong code, Wrong code, Locked / Wait 5 s ...", exampleTitle: I18N.t({"en":"The checker uses the safe like this. Your screen shows:","ar":"يستخدم المدقّق الخزنة هكذا. شاشتك تعرض:","id":"Pemeriksa memakai brankas seperti ini. Layarmu menampilkan:"}),
     starter: "// Keypad safe\n" + HEAD + "int mode = 0;\nint wrong = 0;\n" + SHOW + SETUP + "\nvoid loop() {\n" + KEY + "\n}\n",
     run: { loops: 1, keys: TK, untilMs: 17300 },
-    hints: ["Start from your Part 2 program, then add Part 3 (wrong, Locked) and Part 4 (mode 2).", "check() resets wrong = 0 when the code is right.", "loop(): if (mode == 0) { ... } else if (mode == 1) { * and A } else if (mode == 2) { new digits }"],
+    hints: [I18N.t({"en":"Start from your Part 2 program, then add Part 3 (wrong, Locked) and Part 4 (mode 2).","ar":"ابدأ من برنامج الجزء 2، ثم أضف الجزء 3 (خاطئ، Locked) والجزء 4 (الوضع 2).","id":"Mulai dari programmu di Bagian 2, lalu tambahkan Bagian 3 (salah, Locked) dan Bagian 4 (mode 2)."}), I18N.t({"en":"check() resets wrong = 0 when the code is right.","ar":"تعيد check() ضبط wrong = 0 عندما يكون الرمز صحيحاً.","id":"check() mengatur wrong = 0 saat kodenya benar."}), "loop(): if (mode == 0) { ... } else if (mode == 1) { * and A } else if (mode == 2) { new digits }"],
     checks: [
-      { label: "Stars and clear", test: function (r) { return row(r, 600, 0, "Enter code:") && row(r, 600, 1, "**") && row(r, 900, 1, "") || "At 0.6 s the screen shows " + show(scr(r, 600)) + ", at 0.9 s " + show(scr(r, 900)) + "."; } },
-      { label: "1234# opens (bolt 90°)", test: function (r) { return row(r, 2200, 0, "Open") && r.servoAt(10, 2200) === 90 || "After 1234# the screen shows " + show(scr(r, 2200)) + ", bolt " + ang(r, 2200) + "."; } },
-      { label: "A + 9876 → <code>Saved</code>, * closes", test: function (r) { return row(r, 2400, 0, "New code:") && row(r, 3300, 0, "Saved") && row(r, 4700, 0, "Enter code:") && r.servoAt(10, 4700) === 0 || "At 2.4 s: " + show(scr(r, 2400)) + ", 3.3 s: " + show(scr(r, 3300)) + ", 4.7 s: " + show(scr(r, 4700)) + " (bolt " + ang(r, 4700) + ")."; } },
-      { label: "Old code is wrong now, new code opens", test: function (r) { return row(r, 6000, 0, "Wrong code") && !opened(r, 4600, 6900) && row(r, 8000, 0, "Open") && r.servoAt(10, 8000) === 90 || "At 6 s (old code): " + show(scr(r, 6000)) + ", at 8 s (new code): " + show(scr(r, 8000)) + "."; } },
-      { label: "Three wrong codes: <code>Locked</code> + countdown, keys ignored", test: function (r) { return row(r, 13100, 0, "Locked") && row(r, 13100, 1, "Wait 4 s") && !opened(r, 8300, 17300) || "At 13.1 s the screen shows " + show(scr(r, 13100)) + (opened(r, 8300, 17300) ? " and the safe opened during the lock-out!" : "."); } },
-      { label: "Back to <code>Enter code:</code> after the lock-out", test: function (r) { return row(r, 17000, 0, "Enter code:") && r.servoAt(10, 17000) === 0 || "At 17 s the screen shows " + show(scr(r, 17000)) + "."; } }
+      { label: I18N.t({"en":"Stars and clear","ar":"نجوم ومسح","id":"Bintang dan hapus"}), test: function (r) { return row(r, 600, 0, "Enter code:") && row(r, 600, 1, "**") && row(r, 900, 1, "") || I18N.f({en:"At 0.6 s the screen shows {a}, at 0.9 s {b}.",ar:"عند 0.6 ث تعرض الشاشة {a}، وعند 0.9 ث {b}.",id:"Pada 0,6 d layar menampilkan {a}, pada 0,9 d {b}."},{a:show(scr(r, 600)),b:show(scr(r, 900))}); } },
+      { label: I18N.t({"en":"1234# opens (bolt 90°)","ar":"1234# تفتح (المزلاج 90°)","id":"1234# membuka (selot 90°)"}), test: function (r) { return row(r, 2200, 0, "Open") && r.servoAt(10, 2200) === 90 || I18N.f({en:"After 1234# the screen shows {s}, bolt {a}.",ar:"بعد 1234# تعرض الشاشة {s}، المزلاج {a}.",id:"Setelah 1234# layar menampilkan {s}, selot {a}."},{s:show(scr(r, 2200)),a:ang(r, 2200)}); } },
+      { label: I18N.t({"en":"A + 9876 → <code>Saved</code>, * closes","ar":"A + 9876 ← <code>Saved</code>، و* تغلق","id":"A + 9876 → <code>Saved</code>, * menutup"}), test: function (r) { return row(r, 2400, 0, "New code:") && row(r, 3300, 0, "Saved") && row(r, 4700, 0, "Enter code:") && r.servoAt(10, 4700) === 0 || I18N.f({en:"At 2.4 s: {a}, 3.3 s: {b}, 4.7 s: {c} (bolt {d}).",ar:"عند 2.4 ث: {a}، 3.3 ث: {b}، 4.7 ث: {c} (المزلاج {d}).",id:"Pada 2,4 d: {a}, 3,3 d: {b}, 4,7 d: {c} (selot {d})."},{a:show(scr(r, 2400)),b:show(scr(r, 3300)),c:show(scr(r, 4700)),d:ang(r, 4700)}); } },
+      { label: I18N.t({"en":"Old code is wrong now, new code opens","ar":"الرمز القديم خاطئ الآن، والجديد يفتح","id":"Kode lama kini salah, kode baru membuka"}), test: function (r) { return row(r, 6000, 0, "Wrong code") && !opened(r, 4600, 6900) && row(r, 8000, 0, "Open") && r.servoAt(10, 8000) === 90 || I18N.f({en:"At 6 s (old code): {a}, at 8 s (new code): {b}.",ar:"عند 6 ث (الرمز القديم): {a}، وعند 8 ث (الرمز الجديد): {b}.",id:"Pada 6 d (kode lama): {a}, pada 8 d (kode baru): {b}."},{a:show(scr(r, 6000)),b:show(scr(r, 8000))}); } },
+      { label: I18N.t({"en":"Three wrong codes: <code>Locked</code> + countdown, keys ignored","ar":"ثلاثة رموز خاطئة: <code>Locked</code> + عدّ تنازلي، المفاتيح تُتجاهل","id":"Tiga kode salah: <code>Locked</code> + hitung mundur, tombol diabaikan"}), test: function (r) { return row(r, 13100, 0, "Locked") && row(r, 13100, 1, "Wait 4 s") && !opened(r, 8300, 17300) || I18N.f({en:"At 13.1 s the screen shows {s}{x}",ar:"عند 13.1 ث تعرض الشاشة {s}{x}",id:"Pada 13,1 d layar menampilkan {s}{x}"},{s:show(scr(r, 13100)),x:(opened(r, 8300, 17300) ? I18N.t({"en":" and the safe opened during the lock-out!","ar":" وانفتحت الخزنة أثناء القفل!","id":" dan brankas terbuka saat penguncian!"}) : ".")}); } },
+      { label: I18N.t({"en":"Back to <code>Enter code:</code> after the lock-out","ar":"العودة إلى <code>Enter code:</code> بعد القفل","id":"Kembali ke <code>Enter code:</code> setelah penguncian"}), test: function (r) { return row(r, 17000, 0, "Enter code:") && r.servoAt(10, 17000) === 0 || I18N.f({en:"At 17 s the screen shows {s}.",ar:"عند 17 ث تعرض الشاشة {s}.",id:"Pada 17 d layar menampilkan {s}."},{s:show(scr(r, 17000))}); } }
     ]
   });
 })();
