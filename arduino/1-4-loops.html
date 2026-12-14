@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="الحلقات" data-title-id="Perulangan" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Loops</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .forparts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
   .forparts div { border: 2px solid; border-radius: 14px; padding: 10px 14px; }
@@ -26,126 +27,226 @@
   .chips span { font-family: Consolas, monospace; font-weight: 700; background: var(--farad-bg); border: 1.5px solid var(--farad); border-radius: 8px; padding: 2px 10px; }
   .b-out { margin-top: 12px; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 1</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 1.4</span>
-      <h1>Loops: do it again</h1>
-      <p>Want to print 10 lines, or blink 5 times? Do not copy the code 10 times. A <mark>loop</mark> repeats code for you, as often as you want.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="120" cy="110" r="70" fill="none" stroke="#1E8C5A" stroke-width="6" stroke-dasharray="330 110"/>
-        <path d="M170 60 l18 -4 l-6 18" fill="none" stroke="#1E8C5A" stroke-width="6" stroke-linejoin="round"/>
-        <text x="120" y="104" font-size="18" font-weight="800" fill="#1B2A41" text-anchor="middle">i = 1, 2, 3</text>
-        <text x="120" y="128" font-size="13" fill="#4A5A72" text-anchor="middle">again and again</text>
-        <rect x="220" y="40" width="100" height="140" rx="8" fill="#17212F"/>
-        <g font-family="Consolas, monospace" font-size="12" fill="#9ECE6A">
-          <text x="230" y="64">7 x 1 = 7</text><text x="230" y="84">7 x 2 = 14</text><text x="230" y="104">7 x 3 = 21</text><text x="230" y="124">7 x 4 = 28</text><text x="230" y="144">...</text>
-        </g>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#for">1. The for loop</a></li>
-      <li><a href="#builder">2. Build a loop</a></li>
-      <li><a href="#table">3. Project: times table</a></li>
-      <li><a href="#rocket">4. Project: rocket countdown</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Tinkercad or Arduino IDE 2</b><span>Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span></div>
-      <div><b>No wiring</b><span>We use the L light on the board.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Loop</strong> – code that repeats</li>
-      <li><strong>for loop</strong> – repeats a set number of times</li>
-      <li><strong>while loop</strong> – repeats as long as a condition is true</li>
-      <li><strong>Counter</strong> – a variable that counts the rounds, often called <code>i</code></li>
-      <li><strong>i++</strong> – short for <code>i = i + 1</code></li>
-      <li><strong>Endless loop</strong> – a loop that never stops (usually a mistake)</li>
-    </ul>
-  </section>
-
-  <section class="part" id="for">
-    <span class="part-num">Part 1</span>
-    <h2>The for loop</h2>
-    <p class="lead">A <code>for</code> loop has <mark>three parts</mark> in its brackets, separated by <code>;</code></p>
-    <div class="bigfor">for (<span class="a">int i = 1</span>; <span class="b">i &lt;= 3</span>; <span class="c">i++</span>) { … }</div>
-    <div class="forparts">
-      <div class="a"><b>1. Start</b><p>Make the counter <code>i</code> and give it its first value. Runs once.</p></div>
-      <div class="b"><b>2. Keep going while</b><p>Checked before every round. When it is false, the loop ends.</p></div>
-      <div class="c"><b>3. Step</b><p>Runs after every round. <code>i++</code> adds 1.</p></div>
-    </div>
-
-    <div class="lab" data-player="for">
-      <h3>Try it: count the rounds</h3>
-      <p>Watch <code>i</code> in the Variables table, and see when the check on line 3 becomes false.</p>
-      <script type="application/json">
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 1</span>
+<span class="crumb" lang="ar">Arduino · الجزء 1</span>
+<span class="crumb" lang="id">Arduino · Bagian 1</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 1.4</span>
+<span class="part-num" lang="ar">الدرس 1.4</span>
+<span class="part-num" lang="id">Pelajaran 1.4</span>
+<h1 lang="en">Loops: do it again</h1>
+<h1 lang="ar">الحلقات: كرّر العمل</h1>
+<h1 lang="id">Perulangan: lakukan lagi</h1>
+<p lang="en">Want to print 10 lines, or blink 5 times? Do not copy the code 10 times. A <mark>loop</mark> repeats code for you, as often as you want.</p>
+<p lang="ar">هل تريد طباعة 10 أسطر، أو وميض 5 مرات؟ لا تنسخ الكود 10 مرات. الـ <mark>loop</mark> (الحلقة) تكرر الكود عنك بقدر ما تريد.</p>
+<p lang="id">Ingin mencetak 10 baris, atau berkedip 5 kali? Jangan menyalin kodenya 10 kali. <mark>Loop</mark> (perulangan) mengulang kode untukmu sebanyak yang kamu mau.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<circle cx="120" cy="110" fill="none" r="70" stroke="#1E8C5A" stroke-dasharray="330 110" stroke-width="6"></circle>
+<path d="M170 60 l18 -4 l-6 18" fill="none" stroke="#1E8C5A" stroke-linejoin="round" stroke-width="6"></path>
+<text fill="#1B2A41" font-size="18" font-weight="800" text-anchor="middle" x="120" y="104">i = 1, 2, 3</text>
+<text fill="#4A5A72" font-size="13" lang="en" text-anchor="middle" x="120" y="128">again and again</text>
+<text fill="#4A5A72" font-size="13" lang="ar" text-anchor="middle" x="120" y="128">مراراً وتكراراً</text>
+<text fill="#4A5A72" font-size="13" lang="id" text-anchor="middle" x="120" y="128">berulang-ulang</text>
+<rect fill="#17212F" height="140" rx="8" width="100" x="220" y="40"></rect>
+<g fill="#9ECE6A" font-family="Consolas, monospace" font-size="12">
+<text x="230" y="64">7 x 1 = 7</text><text x="230" y="84">7 x 2 = 14</text><text x="230" y="104">7 x 3 = 21</text><text x="230" y="124">7 x 4 = 28</text><text x="230" y="144">...</text>
+</g>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#for" lang="en">1. The for loop</a>
+<a href="#for" lang="ar">1. حلقة for</a>
+<a href="#for" lang="id">1. Perulangan for</a></li>
+<li><a href="#builder" lang="en">2. Build a loop</a>
+<a href="#builder" lang="ar">2. ابنِ حلقة</a>
+<a href="#builder" lang="id">2. Bangun sebuah perulangan</a></li>
+<li><a href="#table" lang="en">3. Project: times table</a>
+<a href="#table" lang="ar">3. مشروع: جدول الضرب</a>
+<a href="#table" lang="id">3. Proyek: tabel perkalian</a></li>
+<li><a href="#rocket" lang="en">4. Project: rocket countdown</a>
+<a href="#rocket" lang="ar">4. مشروع: العدّ التنازلي للصاروخ</a>
+<a href="#rocket" lang="id">4. Proyek: hitung mundur roket</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Tinkercad or Arduino IDE 2</b>
+<b lang="ar">Tinkercad أو Arduino IDE 2</b>
+<b lang="id">Tinkercad atau Arduino IDE 2</b><span lang="en">Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span>
+<span lang="ar">مثل <a href="1-1-talk-to-your-computer.html">الدرس 1.1</a>.</span>
+<span lang="id">Sama seperti <a href="1-1-talk-to-your-computer.html">Pelajaran 1.1</a>.</span></div>
+<div><b lang="en">No wiring</b>
+<b lang="ar">بلا توصيل</b>
+<b lang="id">Tanpa rangkaian</b><span lang="en">We use the L light on the board.</span>
+<span lang="ar">نستخدم ضوء L الموجود على اللوحة.</span>
+<span lang="id">Kita memakai lampu L di papan.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Loop</strong> – code that repeats</li>
+<li lang="ar"><strong>Loop</strong> (حلقة) – كود يتكرر</li>
+<li lang="id"><strong>Loop</strong> (perulangan) – kode yang berulang</li>
+<li lang="en"><strong>for loop</strong> – repeats a set number of times</li>
+<li lang="ar"><strong>for loop</strong> – تتكرر عدداً محدداً من المرات</li>
+<li lang="id"><strong>for loop</strong> – berulang sebanyak jumlah yang ditentukan</li>
+<li lang="en"><strong>while loop</strong> – repeats as long as a condition is true</li>
+<li lang="ar"><strong>while loop</strong> – تتكرر ما دام الشرط صحيحاً</li>
+<li lang="id"><strong>while loop</strong> – berulang selama kondisinya benar</li>
+<li lang="en"><strong>Counter</strong> – a variable that counts the rounds, often called <code>i</code></li>
+<li lang="ar"><strong>Counter</strong> (عدّاد) – متغير يعدّ الدورات، وغالباً اسمه <code>i</code></li>
+<li lang="id"><strong>Counter</strong> (penghitung) – variabel yang menghitung putaran, sering bernama <code>i</code></li>
+<li lang="en"><strong>i++</strong> – short for <code>i = i + 1</code></li>
+<li lang="ar"><strong>i++</strong> – اختصار لـ <code>i = i + 1</code></li>
+<li lang="id"><strong>i++</strong> – singkatan dari <code>i = i + 1</code></li>
+<li lang="en"><strong>Endless loop</strong> – a loop that never stops (usually a mistake)</li>
+<li lang="ar"><strong>Endless loop</strong> (حلقة لا تنتهي) – حلقة لا تتوقف أبداً (وغالباً تكون غلطة)</li>
+<li lang="id"><strong>Endless loop</strong> (perulangan tanpa akhir) – perulangan yang tidak pernah berhenti (biasanya sebuah kesalahan)</li>
+</ul>
+</section>
+<section class="part" id="for">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">The for loop</h2>
+<h2 lang="ar">حلقة for</h2>
+<h2 lang="id">Perulangan for</h2>
+<p class="lead" lang="en">A <code>for</code> loop has <mark>three parts</mark> in its brackets, separated by <code>;</code></p>
+<p class="lead" lang="ar">لحلقة <code>for</code> <mark>ثلاثة أجزاء</mark> بين القوسين، يفصل بينها <code>;</code></p>
+<p class="lead" lang="id">Perulangan <code>for</code> punya <mark>tiga bagian</mark> di dalam kurungnya, dipisah dengan <code>;</code></p>
+<div class="bigfor">for (<span class="a">int i = 1</span>; <span class="b">i &lt;= 3</span>; <span class="c">i++</span>) { … }</div>
+<div class="forparts">
+<div class="a"><b lang="en">1. Start</b>
+<b lang="ar">1. البداية</b>
+<b lang="id">1. Awal</b><p lang="en">Make the counter <code>i</code> and give it its first value. Runs once.</p>
+<p lang="ar">اصنع العدّاد <code>i</code> وأعطه قيمته الأولى. يعمل مرة واحدة.</p>
+<p lang="id">Buat penghitung <code>i</code> dan beri nilai pertamanya. Berjalan sekali.</p></div>
+<div class="b"><b lang="en">2. Keep going while</b>
+<b lang="ar">2. استمر ما دام</b>
+<b lang="id">2. Lanjut selama</b><p lang="en">Checked before every round. When it is false, the loop ends.</p>
+<p lang="ar">يُفحص قبل كل دورة. عندما يصبح خاطئاً تنتهي الحلقة.</p>
+<p lang="id">Diperiksa sebelum setiap putaran. Kalau salah, perulangan berakhir.</p></div>
+<div class="c"><b lang="en">3. Step</b>
+<b lang="ar">3. الخطوة</b>
+<b lang="id">3. Langkah</b><p lang="en">Runs after every round. <code>i++</code> adds 1.</p>
+<p lang="ar">تعمل بعد كل دورة. الأمر <code>i++</code> يضيف 1.</p>
+<p lang="id">Berjalan setelah setiap putaran. <code>i++</code> menambah 1.</p></div>
+</div>
+<div class="lab" data-player="for">
+<h3 lang="en">Try it: count the rounds</h3>
+<h3 lang="ar">جرّب: عُدّ الدورات</h3>
+<h3 lang="id">Coba: hitung putarannya</h3>
+<p lang="en">Watch <code>i</code> in the Variables table, and see when the check on line 3 becomes false.</p>
+<p lang="ar">راقب <code>i</code> في جدول Variables، وانظر متى يصبح الفحص في السطر 3 خاطئاً.</p>
+<p lang="id">Perhatikan <code>i</code> di tabel Variables, dan lihat kapan pemeriksaan di baris 3 menjadi salah.</p>
+<script type="application/json">
       {
         "code": ["void setup() {", "  Serial.begin(9600);", "  for (int i = 1; i <= 3; i++) {", "    Serial.print(\"Round \");", "    Serial.println(i);", "  }", "  Serial.println(\"Done!\");", "}"],
         "steps": [
-          {"line": 2, "note": "Start the Serial connection."},
-          {"line": 3, "vars": {"i": 1}, "note": "<b>Start:</b> i = 1. <b>Check:</b> is 1 &lt;= 3? Yes, so go inside."},
-          {"line": 4, "out": "Round ", "note": "Print <b>Round</b> ..."},
-          {"line": 5, "out": "1\n", "note": "... and the value of i: <b>1</b>."},
-          {"line": 3, "vars": {"i": 2}, "note": "<b>Step:</b> i++ makes i = 2. <b>Check:</b> 2 &lt;= 3? Yes."},
+          {"line": 2, "note": {"en":"Start the Serial connection.","ar":"ابدأ اتصال Serial.","id":"Mulai sambungan Serial."}},
+          {"line": 3, "vars": {"i": 1}, "note": {"en":"<b>Start:</b> i = 1. <b>Check:</b> is 1 &lt;= 3? Yes, so go inside.","ar":"<b>البداية:</b> i = 1. <b>الفحص:</b> هل 1 &lt;= 3؟ نعم، فندخل.","id":"<b>Awal:</b> i = 1. <b>Periksa:</b> apakah 1 &lt;= 3? Ya, jadi masuk."}},
+          {"line": 4, "out": "Round ", "note": {"en":"Print <b>Round</b> ...","ar":"اطبع <b>Round</b> ...","id":"Cetak <b>Round</b> ..."}},
+          {"line": 5, "out": "1\n", "note": {"en":"... and the value of i: <b>1</b>.","ar":"... وقيمة i: <b>1</b>.","id":"... dan nilai i: <b>1</b>."}},
+          {"line": 3, "vars": {"i": 2}, "note": {"en":"<b>Step:</b> i++ makes i = 2. <b>Check:</b> 2 &lt;= 3? Yes.","ar":"<b>الخطوة:</b> i++ تجعل i = 2. <b>الفحص:</b> هل 2 &lt;= 3؟ نعم.","id":"<b>Langkah:</b> i++ membuat i = 2. <b>Periksa:</b> 2 &lt;= 3? Ya."}},
           {"line": 4, "out": "Round "},
-          {"line": 5, "out": "2\n", "note": "Round 2."},
-          {"line": 3, "vars": {"i": 3}, "note": "i = 3. Check: 3 &lt;= 3? Yes (equal counts)."},
+          {"line": 5, "out": "2\n", "note": {"en":"Round 2.","ar":"الدورة 2.","id":"Putaran 2."}},
+          {"line": 3, "vars": {"i": 3}, "note": {"en":"i = 3. Check: 3 &lt;= 3? Yes (equal counts).","ar":"i = 3. الفحص: هل 3 &lt;= 3؟ نعم (المساواة تُحسب).","id":"i = 3. Periksa: 3 &lt;= 3? Ya (sama dengan dihitung)."}},
           {"line": 4, "out": "Round "},
-          {"line": 5, "out": "3\n", "note": "Round 3."},
-          {"line": 3, "vars": {"i": 4}, "note": "i = 4. Check: 4 &lt;= 3? <b>No</b>. The loop ends."},
-          {"line": 7, "vars": {}, "out": "Done!\n", "note": "Jump past the <code>}</code> of the loop. <b>Done!</b> The box i is gone: it only lives inside the loop."}
+          {"line": 5, "out": "3\n", "note": {"en":"Round 3.","ar":"الدورة 3.","id":"Putaran 3."}},
+          {"line": 3, "vars": {"i": 4}, "note": {"en":"i = 4. Check: 4 &lt;= 3? <b>No</b>. The loop ends.","ar":"i = 4. الفحص: هل 4 &lt;= 3؟ <b>لا</b>. تنتهي الحلقة.","id":"i = 4. Periksa: 4 &lt;= 3? <b>Tidak</b>. Perulangan berakhir."}},
+          {"line": 7, "vars": {}, "out": "Done!\n", "note": {"en":"Jump past the <code>}</code> of the loop. <b>Done!</b> The box i is gone: it only lives inside the loop.","ar":"نقفز إلى ما بعد <code>}</code> الخاصة بالحلقة. <b>انتهى!</b> الصندوق i اختفى: فهو يعيش داخل الحلقة فقط.","id":"Lompat melewati <code>}</code> milik perulangan. <b>Selesai!</b> Kotak i sudah hilang: ia hanya hidup di dalam perulangan."}}
         ]
       }
       </script>
-    </div>
-    <div id="turn-for"></div>
-  </section>
-
-  <section class="part" id="builder">
-    <span class="part-num">Part 2</span>
-    <h2>Build a loop</h2>
-    <p class="lead">Change the start, the check and the step. See which values <code>i</code> gets, and <mark>how many rounds</mark> the loop runs.</p>
-    <div class="lab">
-      <h3>Try it: the loop builder</h3>
-      <div class="builder">
-        <div><label for="bStart">Start: i =</label><input id="bStart" type="number" value="1"></div>
-        <div><label for="bOp">Keep going while i</label><select id="bOp"><option>&lt;=</option><option>&lt;</option><option>&gt;=</option><option>&gt;</option></select></div>
-        <div><label for="bEnd">this number</label><input id="bEnd" type="number" value="5"></div>
-        <div><label for="bStep">Step</label><select id="bStep"><option value="1">i++ (add 1)</option><option value="2">i = i + 2</option><option value="5">i = i + 5</option><option value="-1">i-- (take 1 away)</option></select></div>
-      </div>
-      <div class="b-out" id="bOut" aria-live="polite"></div>
-    </div>
-    <div class="note warn"><strong>Endless loops</strong>If the check never becomes false, the loop never ends. For example <code>for (int i = 1; i &gt; 0; i++)</code>. The board gets stuck and the rest of the code never runs.</div>
-    <div id="turn-builder"></div>
-  </section>
-
-  <section class="part" id="table">
-    <span class="part-num">Part 3</span>
-    <h2>Project: times table</h2>
-    <p class="lead">Ten lines of maths with only a few lines of code. The board prints the times table for any number.</p>
-    <div class="note"><strong>Wiring: none</strong>Only the board.</div>
-<pre data-hl>
+</div>
+<div id="turn-for"></div>
+</section>
+<section class="part" id="builder">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Build a loop</h2>
+<h2 lang="ar">ابنِ حلقة</h2>
+<h2 lang="id">Bangun sebuah perulangan</h2>
+<p class="lead" lang="en">Change the start, the check and the step. See which values <code>i</code> gets, and <mark>how many rounds</mark> the loop runs.</p>
+<p class="lead" lang="ar">غيّر البداية والفحص والخطوة. شاهد القيم التي يأخذها <code>i</code>، و<mark>كم دورة</mark> تعمل الحلقة.</p>
+<p class="lead" lang="id">Ubah awal, pemeriksaan, dan langkahnya. Lihat nilai apa saja yang diambil <code>i</code>, dan <mark>berapa putaran</mark> yang dijalankan perulangan.</p>
+<div class="lab">
+<h3 lang="en">Try it: the loop builder</h3>
+<h3 lang="ar">جرّب: بنّاء الحلقات</h3>
+<h3 lang="id">Coba: pembuat perulangan</h3>
+<div class="builder">
+<div><label for="bStart" lang="en">Start: i =</label>
+<label for="bStart" lang="ar">البداية: i =</label>
+<label for="bStart" lang="id">Awal: i =</label><input id="bStart" type="number" value="1"/></div>
+<div><label for="bOp" lang="en">Keep going while i</label>
+<label for="bOp" lang="ar">استمر ما دام i</label>
+<label for="bOp" lang="id">Lanjut selama i</label><select id="bOp"><option>&lt;=</option><option>&lt;</option><option>&gt;=</option><option>&gt;</option></select></div>
+<div><label for="bEnd" lang="en">this number</label>
+<label for="bEnd" lang="ar">هذا العدد</label>
+<label for="bEnd" lang="id">angka ini</label><input id="bEnd" type="number" value="5"/></div>
+<div><label for="bStep" lang="en">Step</label>
+<label for="bStep" lang="ar">الخطوة</label>
+<label for="bStep" lang="id">Langkah</label><select id="bStep"><option lang="en" value="1">i++ (add 1)</option>
+<option lang="ar" value="1">i++ (أضف 1)</option>
+<option lang="id" value="1">i++ (tambah 1)</option><option value="2">i = i + 2</option><option value="5">i = i + 5</option><option lang="en" value="-1">i-- (take 1 away)</option>
+<option lang="ar" value="-1">i-- (اطرح 1)</option>
+<option lang="id" value="-1">i-- (kurangi 1)</option></select></div>
+</div>
+<div aria-live="polite" class="b-out" id="bOut"></div>
+</div>
+<div class="note warn" lang="en"><strong>Endless loops</strong>If the check never becomes false, the loop never ends. For example <code>for (int i = 1; i &gt; 0; i++)</code>. The board gets stuck and the rest of the code never runs.</div>
+<div class="note warn" lang="ar"><strong>الحلقات التي لا تنتهي</strong>إذا لم يصبح الفحص خاطئاً أبداً فلن تنتهي الحلقة. مثلاً <code>for (int i = 1; i &gt; 0; i++)</code>. تعلق اللوحة ولا يعمل بقية الكود أبداً.</div>
+<div class="note warn" lang="id"><strong>Perulangan tanpa akhir</strong>Kalau pemeriksaannya tidak pernah menjadi salah, perulangan tidak akan berakhir. Contohnya <code>for (int i = 1; i &gt; 0; i++)</code>. Papan terjebak dan sisa kodenya tidak pernah berjalan.</div>
+<div id="turn-builder"></div>
+</section>
+<section class="part" id="table">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Project: times table</h2>
+<h2 lang="ar">مشروع: جدول الضرب</h2>
+<h2 lang="id">Proyek: tabel perkalian</h2>
+<p class="lead" lang="en">Ten lines of maths with only a few lines of code. The board prints the times table for any number.</p>
+<p class="lead" lang="ar">عشرة أسطر حسابية بعدة أسطر كود فقط. تطبع اللوحة جدول الضرب لأي عدد.</p>
+<p class="lead" lang="id">Sepuluh baris hitungan hanya dengan beberapa baris kode. Papan mencetak tabel perkalian untuk angka apa pun.</p>
+<div class="note" lang="en"><strong>Wiring: none</strong>Only the board.</div>
+<div class="note" lang="ar"><strong>التوصيل: لا يوجد</strong>اللوحة فقط.</div>
+<div class="note" lang="id"><strong>Rangkaian: tidak ada</strong>Hanya papannya.</div>
+<pre data-hl="">
 // Lesson 1.4 - times table
 int number = 7;                // change to any number
 
@@ -154,7 +255,7 @@ void setup() {
   Serial.print("Times table of ");
   Serial.println(number);
 
-  for (int i = 1; i <= 10; i++) {
+  for (int i = 1; i &lt;= 10; i++) {
     Serial.print(number);
     Serial.print(" x ");
     Serial.print(i);
@@ -166,23 +267,46 @@ void setup() {
 void loop() {
 }
 </pre>
-    <div class="pair">
-      <div class="card"><h4>In Tinkercad</h4><ol class="steps"><li>Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li><li><span class="ui">Start Simulation</span> → <span class="ui">Serial Monitor</span>.</li></ol></div>
-      <div class="card"><h4>In Arduino IDE 2</h4><ol class="steps"><li>New sketch, paste, <b>Upload</b>.</li><li><b>Serial Monitor</b> at 9600 baud. Press RESET to print it again.</li></ol></div>
-    </div>
-    <h3>Challenge</h3>
-    <ol class="steps">
-      <li>Print the table up to 12 instead of 10.</li>
-      <li>Put a second loop around it: <code>for (int number = 1; number &lt;= 5; number++)</code> to print the tables of 1 to 5. (Remove the line <code>int number = 7;</code> first.)</li>
-    </ol>
-    <div id="turn-table"></div>
-  </section>
-
-  <section class="part" id="rocket">
-    <span class="part-num">Part 4</span>
-    <h2>Project: rocket countdown</h2>
-    <p class="lead">A <code>while</code> loop repeats <mark>as long as its condition is true</mark>. Here it counts down from 10 and blinks the L light each second.</p>
-<pre data-hl>
+<div class="pair">
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><ol class="steps"><li lang="en">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste.</li>
+<li lang="ar">Arduino Uno R3 ← <span class="ui">Code</span> ← <span class="ui">Text</span>، ثم الصق.</li>
+<li lang="id">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, lalu tempel.</li><li lang="en"><span class="ui">Start Simulation</span> → <span class="ui">Serial Monitor</span>.</li>
+<li lang="ar"><span class="ui">Start Simulation</span> ← <span class="ui">Serial Monitor</span>.</li>
+<li lang="id"><span class="ui">Start Simulation</span> → <span class="ui">Serial Monitor</span>.</li></ol></div>
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><ol class="steps"><li lang="en">New sketch, paste, <b>Upload</b>.</li>
+<li lang="ar">أنشئ sketch جديداً، والصق، ثم <b>Upload</b>.</li>
+<li lang="id">Buat sketch baru, tempel, lalu <b>Upload</b>.</li><li lang="en"><b>Serial Monitor</b> at 9600 baud. Press RESET to print it again.</li>
+<li lang="ar"><b>Serial Monitor</b> على 9600 baud. اضغط RESET لطباعته من جديد.</li>
+<li lang="id"><b>Serial Monitor</b> pada 9600 baud. Tekan RESET untuk mencetaknya lagi.</li></ol></div>
+</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<ol class="steps">
+<li lang="en">Print the table up to 12 instead of 10.</li>
+<li lang="ar">اطبع الجدول حتى 12 بدل 10.</li>
+<li lang="id">Cetak tabelnya sampai 12, bukan 10.</li>
+<li lang="en">Put a second loop around it: <code>for (int number = 1; number &lt;= 5; number++)</code> to print the tables of 1 to 5. (Remove the line <code>int number = 7;</code> first.)</li>
+<li lang="ar">ضع حلقة ثانية حوله: <code>for (int number = 1; number &lt;= 5; number++)</code> لطباعة جداول الضرب من 1 إلى 5. (احذف السطر <code>int number = 7;</code> أولاً.)</li>
+<li lang="id">Taruh perulangan kedua di luarnya: <code>for (int number = 1; number &lt;= 5; number++)</code> untuk mencetak tabel perkalian 1 sampai 5. (Hapus dulu baris <code>int number = 7;</code>.)</li>
+</ol>
+<div id="turn-table"></div>
+</section>
+<section class="part" id="rocket">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Project: rocket countdown</h2>
+<h2 lang="ar">مشروع: العدّ التنازلي للصاروخ</h2>
+<h2 lang="id">Proyek: hitung mundur roket</h2>
+<p class="lead" lang="en">A <code>while</code> loop repeats <mark>as long as its condition is true</mark>. Here it counts down from 10 and blinks the L light each second.</p>
+<p class="lead" lang="ar">حلقة <code>while</code> تتكرر <mark>ما دام شرطها صحيحاً</mark>. هنا نعدّ تنازلياً من 10 ونجعل ضوء L يومض كل ثانية.</p>
+<p class="lead" lang="id">Perulangan <code>while</code> berulang <mark>selama kondisinya benar</mark>. Di sini kita menghitung mundur dari 10 dan membuat lampu L berkedip tiap detik.</p>
+<pre data-hl="">
 // Lesson 1.4 - rocket countdown
 int count = 10;
 
@@ -190,7 +314,7 @@ void setup() {
   Serial.begin(9600);
   pinMode(LED_BUILTIN, OUTPUT);
 
-  while (count > 0) {
+  while (count &gt; 0) {
     Serial.println(count);
     digitalWrite(LED_BUILTIN, HIGH);   // short flash
     delay(200);
@@ -205,62 +329,143 @@ void setup() {
 void loop() {
 }
 </pre>
-    <p>You see 10, 9, 8 … 1 with a flash each second, then <b>Lift off!</b> and the light stays on.</p>
-    <div class="note"><strong>for or while?</strong>Use <code>for</code> when you know how many rounds. Use <code>while</code> when you repeat <b>until something happens</b>, for example until a button is pressed (Part 2 of the course).</div>
-    <h3>Challenge</h3>
-    <p>Make the last 3 seconds blink faster: inside the loop, use <code>if (count &lt;= 3)</code> to choose shorter delays (for example 100 on, 400 off, twice).</p>
-    <div id="turn-rocket"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: Star triangle</h2>
-    <p class="lead">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-4"></span></p>
-    <ul class="checklist" data-key="arduino-1-4">
-      <li><label><input type="checkbox"><span><span class="q">The loop runs only once, or not at all.</span><span class="fix">Is there a <code>;</code> right after <code>for (...)</code> or <code>while (...)</code>? Remove it. Check the condition with the loop builder.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It never stops (endless loop).</span><span class="fix">Does the counter change inside the loop (<code>count = count - 1;</code>)? Does the condition become false at some point?</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">One round too many or too few.</span><span class="fix"><code>&lt;= 10</code> includes 10, <code>&lt; 10</code> stops at 9. Check the start value too.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The parts of for are mixed up.</span><span class="fix">Use semicolons, not commas: <code>for (int i = 1; i &lt;= 10; i++)</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">"'i' was not declared in this scope" after the loop.</span><span class="fix">The box <code>i</code> only exists inside the loop. Make a box outside the loop if you need it later.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. How many times does <code>for (int i = 0; i &lt; 5; i++)</code> run?</summary><div class="answer"><b>5</b> times, with i = 0, 1, 2, 3, 4.</div></details>
-    <details><summary>2. What does <code>i++</code> mean?</summary><div class="answer">Add 1 to i. It is short for <code>i = i + 1</code>.</div></details>
-    <details><summary>3. Write a for loop that prints 2, 4, 6, 8, 10.</summary><div class="answer"><code>for (int i = 2; i &lt;= 10; i = i + 2) { Serial.println(i); }</code></div></details>
-    <details><summary>4. Why does <code>while (count &gt; 0) { Serial.println(count); }</code> never stop?</summary><div class="answer">count never changes inside the loop, so <code>count &gt; 0</code> stays true. Add <code>count = count - 1;</code></div></details>
-    <details><summary>5. When do you choose while instead of for?</summary><div class="answer">When you do not know how many rounds you need, and you repeat until something happens.</div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td><code>for (int i = 1; i &lt;= 10; i++) { … }</code></td><td>Repeat 10 times, i = 1 … 10</td></tr>
-          <tr><td><code>i++</code> / <code>i--</code></td><td>Add 1 / take 1 away</td></tr>
-          <tr><td><code>while (cond) { … }</code></td><td>Repeat while cond is true</td></tr>
-          <tr><td><code>&lt;=</code> vs <code>&lt;</code></td><td>Include the end number / stop before it</td></tr>
-          <tr><td>Endless loop</td><td>The condition never becomes false</td></tr>
-          <tr><td><code>loop()</code></td><td>The big loop that runs forever anyway</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="1-3-making-decisions.html"><small>&larr; Previous lesson</small>1.3 Making decisions</a>
-    <a class="next" href="1-5-type-to-your-board.html"><small>Next lesson &rarr;</small>1.5 Type to your board</a>
-  </nav>
-  <footer>Arduino · Part 1 · Lesson 1.4</footer>
+<p lang="en">You see 10, 9, 8 … 1 with a flash each second, then <b>Lift off!</b> and the light stays on.</p>
+<p lang="ar">ترى 10 و 9 و 8 … 1 مع وميضة كل ثانية، ثم <b>Lift off!</b> ويبقى الضوء مضاءً.</p>
+<p lang="id">Kamu melihat 10, 9, 8 … 1 dengan satu kedipan tiap detik, lalu <b>Lift off!</b> dan lampu tetap menyala.</p>
+<div class="note" lang="en"><strong>for or while?</strong>Use <code>for</code> when you know how many rounds. Use <code>while</code> when you repeat <b>until something happens</b>, for example until a button is pressed (Part 2 of the course).</div>
+<div class="note" lang="ar"><strong>for أم while؟</strong>استخدم <code>for</code> عندما تعرف عدد الدورات. واستخدم <code>while</code> عندما تكرر <b>حتى يحدث شيء</b>، مثلاً حتى يُضغط زر (في الجزء 2 من الدورة).</div>
+<div class="note" lang="id"><strong>for atau while?</strong>Pakai <code>for</code> kalau kamu tahu jumlah putarannya. Pakai <code>while</code> kalau kamu mengulang <b>sampai sesuatu terjadi</b>, misalnya sampai tombol ditekan (Bagian 2 kursus ini).</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<p lang="en">Make the last 3 seconds blink faster: inside the loop, use <code>if (count &lt;= 3)</code> to choose shorter delays (for example 100 on, 400 off, twice).</p>
+<p lang="ar">اجعل آخر 3 ثوانٍ تومض أسرع: داخل الحلقة استخدم <code>if (count &lt;= 3)</code> لاختيار تأخيرات أقصر (مثلاً 100 للتشغيل و 400 للإطفاء، مرتين).</p>
+<p lang="id">Buat 3 detik terakhir berkedip lebih cepat: di dalam perulangan, pakai <code>if (count &lt;= 3)</code> untuk memilih jeda yang lebih pendek (misalnya 100 nyala, 400 mati, dua kali).</p>
+<div id="turn-rocket"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: Star triangle</h2>
+<h2 lang="ar">مشروع الاختبار: مثلث النجوم</h2>
+<h2 lang="id">Proyek uji: segitiga bintang</h2>
+<p class="lead" lang="en">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
+<p class="lead" lang="ar">أظهر ما تعلمته في هذا الدرس. ابنِه أولاً في Tinkercad أو على لوحتك، ثم ضع الكود هنا واضغط <b>Check my code</b>. عندما تظهر ✓ أمام كل سطر يكون الدرس قد اكتمل.</p>
+<p class="lead" lang="id">Tunjukkan yang sudah kamu pelajari di pelajaran ini. Buat dulu di Tinkercad atau di papanmu, lalu taruh kodenya di sini dan klik <b>Cek kode saya</b>. Kalau setiap baris sudah ✓, pelajaran ini selesai.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-4"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-1-4"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-1-4"></span></p>
+<ul class="checklist" data-key="arduino-1-4">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The loop runs only once, or not at all.</span>
+<span class="q" lang="ar">الحلقة تعمل مرة واحدة فقط، أو لا تعمل أبداً.</span>
+<span class="q" lang="id">Perulangan hanya berjalan sekali, atau tidak sama sekali.</span><span class="fix" lang="en">Is there a <code>;</code> right after <code>for (...)</code> or <code>while (...)</code>? Remove it. Check the condition with the loop builder.</span>
+<span class="fix" lang="ar">هل هناك <code>;</code> بعد <code>for (...)</code> أو <code>while (...)</code> مباشرة؟ احذفها. افحص الشرط بواسطة بنّاء الحلقات.</span>
+<span class="fix" lang="id">Apakah ada <code>;</code> tepat setelah <code>for (...)</code> atau <code>while (...)</code>? Hapus. Periksa kondisinya dengan pembuat perulangan.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It never stops (endless loop).</span>
+<span class="q" lang="ar">لا تتوقف أبداً (حلقة لا تنتهي).</span>
+<span class="q" lang="id">Tidak pernah berhenti (perulangan tanpa akhir).</span><span class="fix" lang="en">Does the counter change inside the loop (<code>count = count - 1;</code>)? Does the condition become false at some point?</span>
+<span class="fix" lang="ar">هل يتغير العدّاد داخل الحلقة (<code>count = count - 1;</code>)؟ هل يصبح الشرط خاطئاً في وقت ما؟</span>
+<span class="fix" lang="id">Apakah penghitungnya berubah di dalam perulangan (<code>count = count - 1;</code>)? Apakah kondisinya akan menjadi salah pada suatu saat?</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">One round too many or too few.</span>
+<span class="q" lang="ar">دورة زائدة أو ناقصة.</span>
+<span class="q" lang="id">Kelebihan atau kekurangan satu putaran.</span><span class="fix" lang="en"><code>&lt;= 10</code> includes 10, <code>&lt; 10</code> stops at 9. Check the start value too.</span>
+<span class="fix" lang="ar">العلامة <code>&lt;= 10</code> تشمل 10، و <code>&lt; 10</code> تتوقف عند 9. افحص قيمة البداية أيضاً.</span>
+<span class="fix" lang="id"><code>&lt;= 10</code> menyertakan 10, <code>&lt; 10</code> berhenti di 9. Periksa juga nilai awalnya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The parts of for are mixed up.</span>
+<span class="q" lang="ar">أجزاء for مختلطة.</span>
+<span class="q" lang="id">Bagian-bagian for tertukar.</span><span class="fix" lang="en">Use semicolons, not commas: <code>for (int i = 1; i &lt;= 10; i++)</code>.</span>
+<span class="fix" lang="ar">استخدم الفاصلة المنقوطة لا الفاصلة: <code>for (int i = 1; i &lt;= 10; i++)</code>.</span>
+<span class="fix" lang="id">Pakai titik koma, bukan koma: <code>for (int i = 1; i &lt;= 10; i++)</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"'i' was not declared in this scope" after the loop.</span>
+<span class="q" lang="ar">"'i' was not declared in this scope" بعد الحلقة.</span>
+<span class="q" lang="id">"'i' was not declared in this scope" setelah perulangan.</span><span class="fix" lang="en">The box <code>i</code> only exists inside the loop. Make a box outside the loop if you need it later.</span>
+<span class="fix" lang="ar">الصندوق <code>i</code> موجود داخل الحلقة فقط. اصنع صندوقاً خارج الحلقة إذا احتجته لاحقاً.</span>
+<span class="fix" lang="id">Kotak <code>i</code> hanya ada di dalam perulangan. Buat kotak di luar perulangan kalau kamu membutuhkannya nanti.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. How many times does <code>for (int i = 0; i &lt; 5; i++)</code> run?</summary>
+<summary lang="ar">1. كم مرة تعمل <code>for (int i = 0; i &lt; 5; i++)</code>؟</summary>
+<summary lang="id">1. Berapa kali <code>for (int i = 0; i &lt; 5; i++)</code> berjalan?</summary><div class="answer" lang="en"><b>5</b> times, with i = 0, 1, 2, 3, 4.</div>
+<div class="answer" lang="ar"><b>5</b> مرات، حين i = 0 و 1 و 2 و 3 و 4.</div>
+<div class="answer" lang="id"><b>5</b> kali, dengan i = 0, 1, 2, 3, 4.</div></details>
+<details><summary lang="en">2. What does <code>i++</code> mean?</summary>
+<summary lang="ar">2. ماذا تعني <code>i++</code>؟</summary>
+<summary lang="id">2. Apa arti <code>i++</code>?</summary><div class="answer" lang="en">Add 1 to i. It is short for <code>i = i + 1</code>.</div>
+<div class="answer" lang="ar">أضف 1 إلى i. وهي اختصار لـ <code>i = i + 1</code>.</div>
+<div class="answer" lang="id">Tambah 1 ke i. Itu singkatan dari <code>i = i + 1</code>.</div></details>
+<details><summary lang="en">3. Write a for loop that prints 2, 4, 6, 8, 10.</summary>
+<summary lang="ar">3. اكتب حلقة for تطبع 2 و 4 و 6 و 8 و 10.</summary>
+<summary lang="id">3. Tulis perulangan for yang mencetak 2, 4, 6, 8, 10.</summary><div class="answer"><code>for (int i = 2; i &lt;= 10; i = i + 2) { Serial.println(i); }</code></div></details>
+<details><summary lang="en">4. Why does <code>while (count &gt; 0) { Serial.println(count); }</code> never stop?</summary>
+<summary lang="ar">4. لماذا لا تتوقف <code>while (count &gt; 0) { Serial.println(count); }</code> أبداً؟</summary>
+<summary lang="id">4. Kenapa <code>while (count &gt; 0) { Serial.println(count); }</code> tidak pernah berhenti?</summary><div class="answer" lang="en">count never changes inside the loop, so <code>count &gt; 0</code> stays true. Add <code>count = count - 1;</code></div>
+<div class="answer" lang="ar">لا يتغير count داخل الحلقة، فيبقى <code>count &gt; 0</code> صحيحاً. أضف <code>count = count - 1;</code></div>
+<div class="answer" lang="id">count tidak pernah berubah di dalam perulangan, jadi <code>count &gt; 0</code> tetap benar. Tambahkan <code>count = count - 1;</code></div></details>
+<details><summary lang="en">5. When do you choose while instead of for?</summary>
+<summary lang="ar">5. متى تختار while بدل for؟</summary>
+<summary lang="id">5. Kapan kamu memilih while, bukan for?</summary><div class="answer" lang="en">When you do not know how many rounds you need, and you repeat until something happens.</div>
+<div class="answer" lang="ar">عندما لا تعرف عدد الدورات التي تحتاجها، وتكرر حتى يحدث شيء.</div>
+<div class="answer" lang="id">Kalau kamu tidak tahu berapa putaran yang dibutuhkan, dan mengulang sampai sesuatu terjadi.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td><code>for (int i = 1; i &lt;= 10; i++) { … }</code></td><td lang="en">Repeat 10 times, i = 1 … 10</td>
+<td lang="ar">كرّر 10 مرات، i = 1 … 10</td>
+<td lang="id">Ulangi 10 kali, i = 1 … 10</td></tr>
+<tr><td><code>i++</code> / <code>i--</code></td><td lang="en">Add 1 / take 1 away</td>
+<td lang="ar">أضف 1 / اطرح 1</td>
+<td lang="id">Tambah 1 / kurangi 1</td></tr>
+<tr><td><code>while (cond) { … }</code></td><td lang="en">Repeat while cond is true</td>
+<td lang="ar">كرّر ما دام الشرط صحيحاً</td>
+<td lang="id">Ulangi selama kondisi benar</td></tr>
+<tr><td lang="en"><code>&lt;=</code> vs <code>&lt;</code></td>
+<td lang="ar"><code>&lt;=</code> مقابل <code>&lt;</code></td>
+<td lang="id"><code>&lt;=</code> dibanding <code>&lt;</code></td><td lang="en">Include the end number / stop before it</td>
+<td lang="ar">يشمل العدد الأخير / يتوقف قبله</td>
+<td lang="id">Menyertakan angka akhir / berhenti sebelumnya</td></tr>
+<tr><td lang="en">Endless loop</td>
+<td lang="ar">حلقة لا تنتهي</td>
+<td lang="id">Perulangan tanpa akhir</td><td lang="en">The condition never becomes false</td>
+<td lang="ar">الشرط لا يصبح خاطئاً أبداً</td>
+<td lang="id">Kondisinya tidak pernah menjadi salah</td></tr>
+<tr><td><code>loop()</code></td><td lang="en">The big loop that runs forever anyway</td>
+<td lang="ar">الحلقة الكبيرة التي تعمل إلى الأبد على أي حال</td>
+<td lang="id">Perulangan besar yang tetap berjalan selamanya</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="1-3-making-decisions.html" lang="en"><small>← Previous lesson</small>1.3 Making decisions</a>
+<a href="1-3-making-decisions.html" lang="ar"><small>→ الدرس السابق</small>1.3 اتخاذ القرارات</a>
+<a href="1-3-making-decisions.html" lang="id"><small>← Pelajaran sebelumnya</small>1.3 Membuat keputusan</a>
+<a class="next" href="1-5-type-to-your-board.html" lang="en"><small>Next lesson →</small>1.5 Type to your board</a>
+<a class="next" href="1-5-type-to-your-board.html" lang="ar"><small>الدرس التالي ←</small>1.5 اكتب إلى لوحتك</a>
+<a class="next" href="1-5-type-to-your-board.html" lang="id"><small>Pelajaran berikutnya →</small>1.5 Ketik ke papanmu</a>
+</nav>
+<footer lang="en">Arduino · Part 1 · Lesson 1.4</footer>
+<footer lang="ar">Arduino · الجزء 1 · الدرس 1.4</footer>
+<footer lang="id">Arduino · Bagian 1 · Pelajaran 1.4</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/arduino-sim.js"></script>
@@ -274,79 +479,79 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-for"), {
     id: "arduino-1-4-turn-for", kind: "turn",
-    title: "Count to 5",
-    html: "<p>Use a <code>for</code> loop to print the numbers 1 to 5, each on its own line. Use only <b>one</b> <code>Serial.println</code>.</p>",
-    example: "1\n2\n3\n4\n5", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"Count to 5","ar":"عدّ حتى 5","id":"Hitung sampai 5"}),
+    html: I18N.t({"en":"<p>Use a <code>for</code> loop to print the numbers 1 to 5, each on its own line. Use only <b>one</b> <code>Serial.println</code>.</p>","ar":"<p>استخدم حلقة <code>for</code> لطباعة الأعداد من 1 إلى 5، كل عدد في سطر. استخدم أمر <code>Serial.println</code> <b>واحداً</b> فقط.</p>","id":"<p>Pakai perulangan <code>for</code> untuk mencetak angka 1 sampai 5, masing-masing di barisnya sendiri. Pakai hanya <b>satu</b> <code>Serial.println</code>.</p>"}),
+    example: "1\n2\n3\n4\n5", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  // for loop here\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["for (int i = 1; i <= 5; i++) { ... }", "Inside the loop: Serial.println(i);"],
+    hints: [I18N.t({"en":"for (int i = 1; i <= 5; i++) { ... }","ar":"for (int i = 1; i <= 5; i++) { ... }","id":"for (int i = 1; i <= 5; i++) { ... }"}), I18N.t({"en":"Inside the loop: Serial.println(i);","ar":"داخل الحلقة: Serial.println(i);","id":"Di dalam perulangan: Serial.println(i);"})],
     checks: [
-      { label: "Prints 1 to 5 exactly", test: h.outIs("1\n2\n3\n4\n5") },
-      { label: "Uses a <code>for</code> loop", test: h.codeHas(/\bfor\s*\(/) },
-      { label: "Only one print command", test: fewPrints(1) }
+      { label: I18N.t({"en":"Prints 1 to 5 exactly","ar":"يطبع من 1 إلى 5 بالضبط","id":"Mencetak 1 sampai 5 persis"}), test: h.outIs("1\n2\n3\n4\n5") },
+      { label: I18N.t({"en":"Uses a <code>for</code> loop","ar":"يستخدم حلقة <code>for</code>","id":"Memakai perulangan <code>for</code>"}), test: h.codeHas(/\bfor\s*\(/) },
+      { label: I18N.t({"en":"Only one print command","ar":"أمر طباعة واحد فقط","id":"Hanya satu perintah cetak"}), test: fewPrints(1) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-builder"), {
     id: "arduino-1-4-turn-builder", kind: "turn",
-    title: "Even numbers on one line",
-    html: "<p>Print the even numbers from 2 to 20 on <b>one line</b>, with a space after each number. Change the step of the loop: do not use <code>if</code>.</p>",
-    example: "2 4 6 8 10 12 14 16 18 20", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"Even numbers on one line","ar":"الأعداد الزوجية في سطر واحد","id":"Bilangan genap dalam satu baris"}),
+    html: I18N.t({"en":"<p>Print the even numbers from 2 to 20 on <b>one line</b>, with a space after each number. Change the step of the loop: do not use <code>if</code>.</p>","ar":"<p>اطبع الأعداد الزوجية من 2 إلى 20 في <b>سطر واحد</b>، مع مسافة بعد كل عدد. غيّر خطوة الحلقة: لا تستخدم <code>if</code>.</p>","id":"<p>Cetak bilangan genap dari 2 sampai 20 dalam <b>satu baris</b>, dengan satu spasi setelah tiap angka. Ubah langkah perulangannya: jangan pakai <code>if</code>.</p>"}),
+    example: "2 4 6 8 10 12 14 16 18 20", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Start at 2 and add 2 each round: i = i + 2 (or i += 2).", "Serial.print(i); then Serial.print(\" \"); keeps everything on one line."],
+    hints: [I18N.t({"en":"Start at 2 and add 2 each round: i = i + 2 (or i += 2).","ar":"ابدأ من 2 وأضف 2 في كل دورة: i = i + 2 (أو i += 2).","id":"Mulai dari 2 dan tambah 2 tiap putaran: i = i + 2 (atau i += 2)."}), I18N.t({"en":"Serial.print(i); then Serial.print(\" \"); keeps everything on one line.","ar":"Serial.print(i); ثم Serial.print(\" \"); تُبقي كل شيء في سطر واحد.","id":"Serial.print(i); lalu Serial.print(\" \"); menjaga semuanya tetap di satu baris."})],
     checks: [
-      { label: "Prints 2 to 20 on one line", test: h.outIs("2 4 6 8 10 12 14 16 18 20") },
-      { label: "The loop adds 2 each round", test: h.codeHas(/\+=\s*2|=\s*\w+\s*\+\s*2/) },
-      { label: "No <code>if</code> needed", test: function (r) { return !/\bif\s*\(/.test(r.nostr) || "Try without if: change the step instead."; } }
+      { label: I18N.t({"en":"Prints 2 to 20 on one line","ar":"يطبع من 2 إلى 20 في سطر واحد","id":"Mencetak 2 sampai 20 dalam satu baris"}), test: h.outIs("2 4 6 8 10 12 14 16 18 20") },
+      { label: I18N.t({"en":"The loop adds 2 each round","ar":"الحلقة تضيف 2 في كل دورة","id":"Perulangan menambah 2 tiap putaran"}), test: h.codeHas(/\+=\s*2|=\s*\w+\s*\+\s*2/) },
+      { label: I18N.t({"en":"No <code>if</code> needed","ar":"لا حاجة إلى <code>if</code>","id":"Tidak perlu <code>if</code>"}), test: function (r) { return !/\bif\s*\(/.test(r.nostr) || I18N.t({"en":"Try without if: change the step instead.","ar":"جرّب بدون if: غيّر الخطوة بدلاً منها.","id":"Coba tanpa if: ubah langkahnya saja."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-table"), {
     id: "arduino-1-4-turn-table", kind: "turn",
-    title: "Square numbers",
-    html: "<p>Print the square numbers from 1 to 6. A square number is a number times itself.</p>",
-    example: "1 x 1 = 1\n2 x 2 = 4\n3 x 3 = 9\n4 x 4 = 16\n5 x 5 = 25\n6 x 6 = 36", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"Square numbers","ar":"الأعداد المربعة","id":"Bilangan kuadrat"}),
+    html: I18N.t({"en":"<p>Print the square numbers from 1 to 6. A square number is a number times itself.</p>","ar":"<p>اطبع الأعداد المربعة من 1 إلى 6. العدد المربع هو عدد مضروب في نفسه.</p>","id":"<p>Cetak bilangan kuadrat dari 1 sampai 6. Bilangan kuadrat adalah angka dikali dirinya sendiri.</p>"}),
+    example: "1 x 1 = 1\n2 x 2 = 4\n3 x 3 = 9\n4 x 4 = 16\n5 x 5 = 25\n6 x 6 = 36", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["One loop: for (int i = 1; i <= 6; i++)", "Inside: print i, \" x \", i, \" = \", then println(i * i)."],
+    hints: [I18N.t({"en":"One loop: for (int i = 1; i <= 6; i++)","ar":"حلقة واحدة: for (int i = 1; i <= 6; i++)","id":"Satu perulangan: for (int i = 1; i <= 6; i++)"}), I18N.t({"en":"Inside: print i, \" x \", i, \" = \", then println(i * i).","ar":"في الداخل: اطبع i ثم \" x \" ثم i ثم \" = \" ثم println(i * i).","id":"Di dalam: cetak i, \" x \", i, \" = \", lalu println(i * i)."})],
     checks: [
-      { label: "Prints the 6 lines exactly", test: h.outIs("1 x 1 = 1\n2 x 2 = 4\n3 x 3 = 9\n4 x 4 = 16\n5 x 5 = 25\n6 x 6 = 36") },
-      { label: "Uses a loop and calculates <code>i * i</code>", test: function (r) { return /\b(for|while)\s*\(/.test(r.nostr) && /(\w+)\s*\*\s*\1\b/.test(r.nostr); } },
-      { label: "Not more than 5 print commands", test: fewPrints(5) }
+      { label: I18N.t({"en":"Prints the 6 lines exactly","ar":"يطبع الأسطر الستة بالضبط","id":"Mencetak enam baris persis"}), test: h.outIs("1 x 1 = 1\n2 x 2 = 4\n3 x 3 = 9\n4 x 4 = 16\n5 x 5 = 25\n6 x 6 = 36") },
+      { label: I18N.t({"en":"Uses a loop and calculates <code>i * i</code>","ar":"يستخدم حلقة ويحسب <code>i * i</code>","id":"Memakai perulangan dan menghitung <code>i * i</code>"}), test: function (r) { return /\b(for|while)\s*\(/.test(r.nostr) && /(\w+)\s*\*\s*\1\b/.test(r.nostr); } },
+      { label: I18N.t({"en":"Not more than 5 print commands","ar":"ليس أكثر من 5 أوامر طباعة","id":"Tidak lebih dari 5 perintah cetak"}), test: fewPrints(5) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-rocket"), {
     id: "arduino-1-4-turn-rocket", kind: "turn",
-    title: "Countdown with while",
-    html: "<p>Use a <code>while</code> loop to count down from 5 to 1, one number per second. Then print <code>Go!</code>.</p>",
-    example: "5\n4\n3\n2\n1\nGo!", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: I18N.t({"en":"Countdown with while","ar":"عدّ تنازلي بـ while","id":"Hitung mundur dengan while"}),
+    html: I18N.t({"en":"<p>Use a <code>while</code> loop to count down from 5 to 1, one number per second. Then print <code>Go!</code>.</p>","ar":"<p>استخدم حلقة <code>while</code> للعدّ التنازلي من 5 إلى 1، عدد واحد كل ثانية. ثم اطبع <code>Go!</code>.</p>","id":"<p>Pakai perulangan <code>while</code> untuk menghitung mundur dari 5 sampai 1, satu angka per detik. Lalu cetak <code>Go!</code>.</p>"}),
+    example: "5\n4\n3\n2\n1\nGo!", exampleTitle: I18N.t({"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"}),
     starter: "int count = 5;\n\nvoid setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["while (count > 0) { ... }", "Inside: print count, wait 1 second, then count = count - 1;", "After the loop: Serial.println(\"Go!\");"],
+    hints: [I18N.t({"en":"while (count > 0) { ... }","ar":"while (count > 0) { ... }","id":"while (count > 0) { ... }"}), I18N.t({"en":"Inside: print count, wait 1 second, then count = count - 1;","ar":"في الداخل: اطبع count، وانتظر ثانية، ثم count = count - 1;","id":"Di dalam: cetak count, tunggu 1 detik, lalu count = count - 1;"}), I18N.t({"en":"After the loop: Serial.println(\"Go!\");","ar":"بعد الحلقة: Serial.println(\"Go!\");","id":"Setelah perulangan: Serial.println(\"Go!\");"})],
     checks: [
-      { label: "Prints 5, 4, 3, 2, 1, Go!", test: h.outIs("5\n4\n3\n2\n1\nGo!") },
-      { label: "Uses a <code>while</code> loop", test: h.codeHas(/\bwhile\s*\(/) },
-      { label: "Waits 1 second per number", test: h.codeHas(/delay\s*\(\s*1000\s*\)/) },
-      { label: "Works from 3 too (3, 2, 1, Go!)", test: function (r) { var rr = r.rerun(h.setVar("count", 3)); return !rr.missing && rr.lines.join(",") === "3,2,1,Go!" || "Use the box count in the loop."; } }
+      { label: I18N.t({"en":"Prints 5, 4, 3, 2, 1, Go!","ar":"يطبع 5 و 4 و 3 و 2 و 1 و Go!","id":"Mencetak 5, 4, 3, 2, 1, Go!"}), test: h.outIs("5\n4\n3\n2\n1\nGo!") },
+      { label: I18N.t({"en":"Uses a <code>while</code> loop","ar":"يستخدم حلقة <code>while</code>","id":"Memakai perulangan <code>while</code>"}), test: h.codeHas(/\bwhile\s*\(/) },
+      { label: I18N.t({"en":"Waits 1 second per number","ar":"ينتظر ثانية لكل عدد","id":"Menunggu 1 detik untuk tiap angka"}), test: h.codeHas(/delay\s*\(\s*1000\s*\)/) },
+      { label: I18N.t({"en":"Works from 3 too (3, 2, 1, Go!)","ar":"يعمل أيضاً من 3 (3 و 2 و 1 و Go!)","id":"Berfungsi juga dari 3 (3, 2, 1, Go!)"}), test: function (r) { var rr = r.rerun(h.setVar("count", 3)); return !rr.missing && rr.lines.join(",") === "3,2,1,Go!" || I18N.t({"en":"Use the box count in the loop.","ar":"استخدم الصندوق count في الحلقة.","id":"Pakai kotak count di dalam perulangan."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-4-test", kind: "project",
-    title: "Star triangle",
-    html: "<p>Print a triangle of stars. The box <code>rows</code> says how many rows. Row 1 has 1 star, row 2 has 2 stars, and so on. You need a loop <b>inside</b> another loop.</p>",
-    example: "*\n**\n***\n****\n*****", exampleTitle: "With rows = 5 the Serial Monitor shows exactly this:", exampleNote: "With rows = 3 there are only 3 rows. The checker tries other values.",
+    title: I18N.t({"en":"Star triangle","ar":"مثلث النجوم","id":"Segitiga bintang"}),
+    html: I18N.t({"en":"<p>Print a triangle of stars. The box <code>rows</code> says how many rows. Row 1 has 1 star, row 2 has 2 stars, and so on. You need a loop <b>inside</b> another loop.</p>","ar":"<p>اطبع مثلثاً من النجوم. الصندوق <code>rows</code> يقول كم صفاً. الصف 1 فيه نجمة واحدة، والصف 2 فيه نجمتان، وهكذا. تحتاج إلى حلقة <b>داخل</b> حلقة أخرى.</p>","id":"<p>Cetak segitiga dari bintang. Kotak <code>rows</code> menentukan jumlah barisnya. Baris 1 punya 1 bintang, baris 2 punya 2 bintang, dan seterusnya. Kamu butuh perulangan <b>di dalam</b> perulangan lain.</p>"}),
+    example: "*\n**\n***\n****\n*****", exampleTitle: I18N.t({"en":"With rows = 5 the Serial Monitor shows exactly this:","ar":"عندما rows = 5 يعرض Serial Monitor هذا بالضبط:","id":"Dengan rows = 5, Serial Monitor menampilkan persis ini:"}), exampleNote: I18N.t({"en":"With rows = 3 there are only 3 rows. The checker tries other values.","ar":"عندما rows = 3 توجد 3 صفوف فقط. الفاحص يجرّب قيماً أخرى.","id":"Dengan rows = 3 hanya ada 3 baris. Pemeriksa mencoba nilai lain."}),
     starter: "// Star triangle\nint rows = 5;\n\nvoid setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Outer loop for the rows: for (int r = 1; r <= rows; r++)", "Inner loop prints the stars of one row: for (int s = 1; s <= r; s++) { Serial.print(\"*\"); }", "After the inner loop: Serial.println(); to start a new row."],
+    hints: [I18N.t({"en":"Outer loop for the rows: for (int r = 1; r <= rows; r++)","ar":"الحلقة الخارجية للصفوف: for (int r = 1; r <= rows; r++)","id":"Perulangan luar untuk baris: for (int r = 1; r <= rows; r++)"}), I18N.t({"en":"Inner loop prints the stars of one row: for (int s = 1; s <= r; s++) { Serial.print(\"*\"); }","ar":"الحلقة الداخلية تطبع نجوم صف واحد: for (int s = 1; s <= r; s++) { Serial.print(\"*\"); }","id":"Perulangan dalam mencetak bintang satu baris: for (int s = 1; s <= r; s++) { Serial.print(\"*\"); }"}), I18N.t({"en":"After the inner loop: Serial.println(); to start a new row.","ar":"بعد الحلقة الداخلية: Serial.println(); لبدء صف جديد.","id":"Setelah perulangan dalam: Serial.println(); untuk memulai baris baru."})],
     checks: [
-      { label: "rows = 5 → the triangle above", test: h.outIs("*\n**\n***\n****\n*****") },
-      { label: "rows = 3 → 3 rows", test: function (r) { var rr = r.rerun(h.setVar("rows", 3)); return !rr.missing && rr.lines.join(",") === "*,**,***" || "Use the box rows in the outer loop."; } },
-      { label: "rows = 8 → 8 rows", test: function (r) { var rr = r.rerun(h.setVar("rows", 8)); return !rr.missing && rr.lines.length === 8 && rr.lines[7] === "********"; } },
-      { label: "Uses two loops", test: function (r) { return (r.nostr.match(/\b(for|while)\s*\(/g) || []).length >= 2; } },
-      { label: "Not more than 3 print commands", test: fewPrints(3) }
+      { label: I18N.t({"en":"rows = 5 → the triangle above","ar":"rows = 5 ← المثلث أعلاه","id":"rows = 5 → segitiga di atas"}), test: h.outIs("*\n**\n***\n****\n*****") },
+      { label: I18N.t({"en":"rows = 3 → 3 rows","ar":"rows = 3 ← 3 صفوف","id":"rows = 3 → 3 baris"}), test: function (r) { var rr = r.rerun(h.setVar("rows", 3)); return !rr.missing && rr.lines.join(",") === "*,**,***" || I18N.t({"en":"Use the box rows in the outer loop.","ar":"استخدم الصندوق rows في الحلقة الخارجية.","id":"Pakai kotak rows di perulangan luar."}); } },
+      { label: I18N.t({"en":"rows = 8 → 8 rows","ar":"rows = 8 ← 8 صفوف","id":"rows = 8 → 8 baris"}), test: function (r) { var rr = r.rerun(h.setVar("rows", 8)); return !rr.missing && rr.lines.length === 8 && rr.lines[7] === "********"; } },
+      { label: I18N.t({"en":"Uses two loops","ar":"يستخدم حلقتين","id":"Memakai dua perulangan"}), test: function (r) { return (r.nostr.match(/\b(for|while)\s*\(/g) || []).length >= 2; } },
+      { label: I18N.t({"en":"Not more than 3 print commands","ar":"ليس أكثر من 3 أوامر طباعة","id":"Tidak lebih dari 3 perintah cetak"}), test: fewPrints(3) }
     ]
   });
 })();
@@ -358,18 +563,18 @@ void loop() {
   function check(i, o, n) { return o === "<=" ? i <= n : o === "<" ? i < n : o === ">=" ? i >= n : i > n; }
   function render() {
     var i = parseInt(s.value, 10), n = parseInt(e.value, 10), o = op.value, step = parseInt(st.value, 10);
-    if (isNaN(i) || isNaN(n)) { out.textContent = "Type two whole numbers."; return; }
+    if (isNaN(i) || isNaN(n)) { out.textContent = I18N.t({"en":"Type two whole numbers.","ar":"اكتب عددين صحيحين.","id":"Ketik dua bilangan bulat."}); return; }
     var stepTxt = step === 1 ? "i++" : step === -1 ? "i--" : "i = i + " + step;
     var codeTxt = "for (int i = " + i + "; i " + o + " " + n + "; " + stepTxt + ") { Serial.println(i); }";
     var vals = [], guard = 0;
     while (check(i, o, n) && guard < 60) { vals.push(i); i += step; guard++; }
     var html = '<div class="bigfor" style="font-size:1rem">' + codeTxt.replace(/</g, "&lt;") + "</div>";
     if (guard >= 60) {
-      html += '<p><b style="color:var(--red)">Endless loop!</b> The check never becomes false, so it would run forever. The first values are:</p>';
+      html += '<p><b style="color:var(--red)">' + I18N.t({en:"Endless loop!",ar:"حلقة لا تنتهي!",id:"Perulangan tanpa akhir!"}) + "</b> " + I18N.t({en:"The check never becomes false, so it would run forever. The first values are:",ar:"الفحص لا يصبح خاطئاً أبداً، فستعمل إلى الأبد. أول القيم هي:",id:"Pemeriksaannya tidak pernah menjadi salah, jadi akan berjalan selamanya. Nilai pertamanya:"}) + "</p>";
     } else if (!vals.length) {
-      html += "<p><b>0 rounds.</b> The check is false at the start (" + parseInt(s.value, 10) + " " + o + " " + n + " is false), so the loop never runs.</p>";
+      html += I18N.f({"en": "<p><b>0 rounds.</b> The check is false at the start ({c} is false), so the loop never runs.</p>", "ar": "<p><b>0 دورة.</b> الفحص خاطئ من البداية ({c} خاطئة)، فلا تعمل الحلقة أبداً.</p>", "id": "<p><b>0 putaran.</b> Pemeriksaannya sudah salah sejak awal ({c} salah), jadi perulangan tidak pernah berjalan.</p>"}, { c: parseInt(s.value, 10) + " " + o.replace(/</g, "&lt;") + " " + n });
     } else {
-      html += "<p><b>" + vals.length + " round" + (vals.length > 1 ? "s" : "") + ".</b> The values of i:</p>";
+      html += I18N.f({"en": "<p><b>{n} round(s).</b> The values of i:</p>", "ar": "<p><b>{n} دورة.</b> قيم i:</p>", "id": "<p><b>{n} putaran.</b> Nilai i:</p>"}, { n: vals.length });
     }
     html += '<div class="chips">' + vals.slice(0, 30).map(function (v) { return "<span>" + v + "</span>"; }).join("") + (vals.length > 30 ? "<span>…</span>" : "") + "</div>";
     out.innerHTML = html;

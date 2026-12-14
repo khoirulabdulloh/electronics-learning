@@ -82,7 +82,7 @@ def hotspots(soup):
 
 FRAGS = []
 STR = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
-CODEY = re.compile(r'^\s*(int|void|float|long|byte|if|for|while|else|Serial|delay|digitalWrite|digitalRead|pinMode|analogRead|analogWrite|char|const|#include|lcd|tone|noTone|servo|//|\}|\{)\b|[;{}]\s*$|^[\w.#\[\]\-:>= ]*$')
+CODEY = re.compile(r'^\s*(int|void|float|long|byte|if|for|while|else|Serial|delay|digitalWrite|digitalRead|pinMode|analogRead|analogWrite|char|const|#include|lcd|tone|noTone|servo|//|\}|\{)\b|[;{}]\s*$')
 SKIPKEYS = {"starter", "example", "id", "kind", "run", "out", "type", "code", "inputs", "keys", "parts", "color", "pin", "i2c", "vars", "line"}
 
 
