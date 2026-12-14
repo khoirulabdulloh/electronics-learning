@@ -4,8 +4,8 @@ Static website of hands-on electronics lessons for beginners (about Grade 7). Pu
 https://khoirulabdulloh.github.io/electronics-learning/ (repo `khoirulabdulloh/electronics-learning`, branch `main`, folder `/`).
 
 ## Working with the user
-- The user writes **Indonesian**: reply in Indonesian. All page text, code, comments and docs are in **English**.
-  Exception (user, 2026-12-13): the **Embedded patterns** course (`embedded/`) is in **three languages** (English, Arabic, Indonesian), see "Languages" below. The older courses stay English until the user decides otherwise.
+- The user writes **Indonesian**: reply in Indonesian. Code, comments and docs are in **English**.
+  **Page text is in three languages: English, Arabic, Indonesian** (user, 2026-12-14: every course, the main dashboard and every future menu or course; this replaces the older "Arduino stays English" rule). See "Languages" below. **Every new page, lesson, course, dashboard card and menu must be EN/AR/ID from the start.**
 - Page text: short sentences, simple words, explain every new term once (word bank). Very hands-on; only the theory the project needs.
 - For bigger new features, suggest options first and let the user choose.
 - The site will grow beyond Arduino (basic electronics, Arduino, ARM later). Never name or structure things as Arduino-only.
@@ -33,11 +33,12 @@ Course plan for Circuit design, Assembly and Fault finding (user's curriculum ch
 
 Course plan for Embedded patterns (user, 2026-12-13; competency-based, reusable across WorldSkills years): 1 bits and registers (done 2026-12-13: hex/bin, masks, set/clear/toggle/test, bit-fields, BCD) · 2 I2C without a library (done 2026-12-13: Wire, scanner, register write/read, TCA9535 IO expander, DS3231 RTC with BCD) · 3 state machines (done 2026-12-14: enum + switch, transition table, timed states) · 4 code that never waits (done 2026-12-14: millis, many timers, attachInterrupt, volatile, debounce) · 5 the same patterns on STM32 HAL (done 2026-12-14: HAL GPIO, HAL_GetTick, EXTI callback, HAL I2C; runs in the simulator HAL mode). Every module has 7 steps: why (#why), new words (#words), try first (#try), the pattern (#pattern), your turn (#turn, auto-checked), level up (#levelup, `details.level` basic/mid/adv = SMP/SMK/university+competition), if it does not work (#help). Style: very simple words, one idea per sentence, example first then the term, fixed analogies (register = numbered drawer in the chip; I2C = calling a friend by roll number, then asking for drawer N).
 
-## Languages (Basic electronics, Embedded patterns, Instruments, Circuit design, Assembly, Fault finding)
+## Languages (all courses, the dashboard and all menus)
 - `<html lang="en" data-i18n="en ar id" data-title-ar=… data-title-id=…>` and `../assets/i18n.js` in `<head>` (before common.js). Write every text block three times as siblings with `lang="en"`, `lang="ar"`, `lang="id"`; the others are removed before `common.js` runs. `data-label-ar`/`data-label-id` for aria-label.
 - In page scripts: `I18N.t({en, ar, id})`; task fields (title, html, example notes, hint, check label, check message) may be such objects. UI words of common.js/tasks.js live in the dictionary in `i18n.js` (add new ones there).
 - Language comes from `?lang=`, then the saved choice, then the browser. Arabic is right-to-left; code, drawings, bit rows and registers stay left-to-right (style.css). English words in brackets inside Arabic text are wrapped in `<bdi>` automatically.
-- Code and technical terms stay English. Simulator error messages are English. Arabic and Indonesian are drafts (`DRAFT` in i18n.js shows a note) until a native speaker checks them.
+- Code, program output (strings that tests compare, LCD text) and technical terms stay English. Simulator error messages are English. Inline `<script type="application/json">` data takes plain `{"en","ar","id"}` objects; in normal JS wrap strings in `I18N.t({...})`, and use `I18N.f({...},{name: value})` for text with numbers. A page script that builds the page (labs) must run after `common.js` (which calls `I18N.apply()`); pages without `common.js` (dashboard, 404, capacitor lab) call `I18N.apply()` themselves. The dashboard needs a `.topbar` so the language buttons appear.
+- `tools/tri.py` + `tri_show.py` + `tri-glossary.json` help to make an existing English page three-language (extract the texts, write `ar` and `id`, apply). Test every language with `?lang=ar` and `?lang=id`. Arabic and Indonesian are drafts (`DRAFT` in i18n.js shows a note) until a native speaker checks them.
 
 ## Lesson rules (from the user)
 - **Tasks (user, 2026-11-30):** every part of a lesson ends with a **"Your turn"** task and every lesson has a **Test project** (section `#test` before "If it does not work"), both auto-checked in the page with `assets/tasks.js`. Students also try the code in Tinkercad or on a board; the page is where they check it. Results stay in the student's browser only (no teacher view yet). **Every task shows its expected output** (`example`, `exampleTitle`, `exampleNote` in the task definition), not only the list of requirements (user, 2026-11-30).

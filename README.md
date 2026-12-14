@@ -1,6 +1,6 @@
 # Electronics Learning
 
-Hands-on electronics lessons for beginners (about Grade 7), in simple English.
+Hands-on electronics lessons for beginners (about Grade 7), in simple words, in English, Arabic and Indonesian.
 Pictures, animations you can click, and step-by-step projects. Every project also works in the free Tinkercad simulator.
 
 **Open the site:** https://khoirulabdulloh.github.io/electronics-learning/
@@ -22,16 +22,16 @@ You do not need a GitHub account or any download to use the lessons.
 
 | Folder | Course | Status |
 |---|---|---|
-| `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, op-amps, 555 and PWM, digital logic | Modules 1–6 done; older lessons 1–2 + capacitor lab (English) |
+| `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, op-amps, 555 and PWM, digital logic | Modules 1–6 done; older lessons 1–2 (English only) |
 | `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
 | `design/` | Circuit design (English, العربية, Indonesia): read and draw schematics, LTspice, PCB basics | Modules 1–5 done; 6 symbols/footprints from a datasheet, 7 PCB for production planned |
 | `assembly/` | Assembly (English, العربية, Indonesia): IPC standards, through-hole soldering, cleaning, testing | Modules 1–4 done; 5 SMD, 6 wires and connectors planned |
 | `faults/` | Fault finding and repair (English, العربية, Indonesia): expected values, finding faults, evidence, repair, modification | Modules 1–5 done; 6 digital faults, 7 mock test planned |
-| `arduino/` | Arduino: from installing the IDE to final projects | Parts 0–6 done (complete) |
+| `arduino/` | Arduino (English, العربية, Indonesia): from installing the IDE to final projects | Parts 0–6 done (complete) |
 | `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL | Modules 1–5 done |
 | `arm/` | ARM microcontrollers | Coming soon |
 
-Basic electronics, Instruments, Circuit design, Assembly, Fault finding and Embedded patterns: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
+All courses (Basic electronics, Instruments, Circuit design, Assembly, Fault finding, Arduino, Embedded patterns), the dashboard and the menus: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
 
 Arduino plan: Part 0 getting ready · 1 code basics (Serial Monitor) · 2 light and switches · 3 sensors · 4 sound and motion · 5 displays and inputs · 6 final projects.
 

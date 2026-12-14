@@ -2,6 +2,25 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-14 (Arduino course, dashboard and menus in three languages)
+
+### Changed
+- **Arduino course in English, Arabic and Indonesian**: all 29 lessons (0.1 to 6.3), the course page, the main
+  dashboard (cards, menus, "Coming soon"), the capacitor lab and the 404 page. Same mechanism as the other courses
+  (`assets/i18n.js`, `?lang=en|ar|id`, Arabic right-to-left). Code, program output and technical terms stay English;
+  task messages, hints, labels and checker diagnostics are translated (`I18N.t` / `I18N.f`). Arabic and Indonesian
+  are drafts until a native speaker checks them.
+- `assets/common.js`: code player, hotspot explorer and part badges read the three languages.
+- `assets/i18n.js`: `I18N.f` (text with `{name}` holes), `data-ph-xx` / `data-tt-xx` for placeholders and titles.
+- Rule: every new page, course, menu and dashboard card must be English, Arabic and Indonesian from the start.
+- Still English only: the older lessons `basics/1-basic-electronics.html` and `basics/2-resistors-series-parallel.html`
+  (replaced by the new Basic electronics modules; kept as "Older lessons").
+
+### Tools
+- `tools/tri.py`, `tri_show.py`, `tri_remap.py`, `tri_fix.py`, `tri-glossary.json`: helpers that extract the English
+  texts of a page and write the three-language copy. `tools/overlap-scan.js` also scans the Arabic and Indonesian
+  versions of the Arduino pages, the dashboard and the capacitor lab.
+
 ## 2026-12-14 (Circuit design, Assembly, Fault finding)
 
 ### Added
