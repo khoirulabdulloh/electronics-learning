@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="أول دارة LED لك" data-title-id="Rangkaian LED Pertamamu" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Your First LED Circuit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .rlab { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
   .rlab input[type=range] { width: 100%; accent-color: var(--ohm); }
@@ -19,205 +20,363 @@
   #flowDots circle { fill: var(--amp); }
   @media (max-width: 760px) { .rlab { grid-template-columns: 1fr; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 2</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 2.1</span>
-      <h1>Your first LED circuit</h1>
-      <p>Time to build a real circuit! You connect an <mark>LED and a resistor</mark> to the board on a breadboard, and make the LED blink with code.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
-          <rect width="420" height="230" fill="#fff"/>
-          <rect x="20" y="50" width="90" height="140" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-          <text x="65" y="126" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-          <text x="104" y="84" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end">9</text>
-          <text x="104" y="174" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end">GND</text>
-          <g stroke="#1B2A41" stroke-width="3" fill="none">
-            <path d="M110 80 H170"/><path d="M230 80 H320 V108"/><path d="M320 140 V170 H110"/>
-          </g>
-          <rect x="170" y="70" width="60" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <text x="200" y="62" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">R1</text>
-          <text x="200" y="108" font-size="12" fill="#4A5A72" text-anchor="middle">220 Ω</text>
-          <path d="M304 108 H336 L320 136 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <line x1="302" y1="138" x2="338" y2="138" stroke="#1B2A41" stroke-width="3"/>
-          <g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M340 116 l10 -10" fill="none"/><path d="M354 102 L346 104 L352 110 Z" stroke="none"/><path d="M344 128 l10 -10" fill="none"/><path d="M358 114 L350 116 L356 122 Z" stroke="none"/></g>
-          <text x="366" y="120" font-size="12" font-weight="700" fill="#1B2A41">LED1</text>
-          <text x="366" y="136" font-size="11" fill="#4A5A72">red</text>
-          <g></g>
-          <text x="210" y="214" font-size="12" fill="#4A5A72" text-anchor="middle">Current flows from pin 9 (+) to GND (−)</text>
-        </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#parts">1. LED and resistor</a></li>
-      <li><a href="#build">2. Build the circuit</a></li>
-      <li><a href="#code">3. Make it blink</a></li>
-      <li><a href="#tinkercad">4. In Tinkercad</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 LED</b><span>Any colour. Red is easiest to see.</span></div>
-      <div><b>1 resistor, 220 Ω</b><span>Colour bands: red, red, brown (and gold).</span></div>
-      <div><b>Breadboard + 3 jumper wires</b><span>See <a href="0-3-board-and-breadboard.html">Lesson 0.3</a>.</span></div>
-      <div><b>No kit?</b><span>Everything works in Tinkercad (Part 4).</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>LED</strong> – Light Emitting Diode: a small light. Current can only go through it one way</li>
-      <li><strong>Anode (+)</strong> – the LED's long leg. It goes towards the pin</li>
-      <li><strong>Cathode (−)</strong> – the short leg, next to the flat edge. It goes towards GND</li>
-      <li><strong>Resistor</strong> – a part that limits the current, so the LED does not burn</li>
-      <li><strong>Ω (ohm)</strong> – the unit of resistance</li>
-      <li><strong>Circuit</strong> – a closed loop: from the pin, through the parts, back to GND</li>
-      <li><strong>Schematic</strong> – a drawing of a circuit with symbols</li>
-    </ul>
-  </section>
-
-  <section class="part" id="parts">
-    <span class="part-num">Part 1</span>
-    <h2>Meet the LED and the resistor</h2>
-    <p class="lead">An LED has a <mark>+ leg and a − leg</mark>. If you put it in the wrong way round, it stays dark (nothing breaks). An LED always needs a <mark>resistor</mark>.</p>
-    <figure>
-      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An LED with its long leg marked plus (anode) and short leg marked minus (cathode), and its schematic symbol; a 220 ohm resistor with red red brown bands and its symbol">
-        <rect width="640" height="220" fill="#fff"/>
-        <path d="M70 40 a30 30 0 0 1 60 0 V100 H70 Z" fill="#E2412E" stroke="#1B2A41" stroke-width="2"/>
-        <rect x="64" y="100" width="72" height="10" rx="2" fill="#C62F2F" stroke="#1B2A41" stroke-width="2"/>
-        <line x1="134" y1="44" x2="134" y2="110" stroke="#1B2A41" stroke-width="3"/>
-        <line x1="88" y1="110" x2="88" y2="200" stroke="#8C99AB" stroke-width="4"/>
-        <line x1="112" y1="110" x2="112" y2="175" stroke="#8C99AB" stroke-width="4"/>
-        <text x="80" y="214" font-size="13" font-weight="700" fill="#C62F2F" text-anchor="end">+ long leg</text>
-        <text x="122" y="190" font-size="13" font-weight="700" fill="#2563C9">− short leg</text>
-        <text x="146" y="60" font-size="12" fill="#4A5A72">flat edge</text>
-        <text x="146" y="76" font-size="12" fill="#4A5A72">= − side</text>
-        <g transform="translate(250,40)">
-          <text x="40" y="0" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">LED symbol</text>
-          <line x1="40" y1="14" x2="40" y2="40" stroke="#1B2A41" stroke-width="3"/>
-          <path d="M24 40 H56 L40 68 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <line x1="22" y1="68" x2="58" y2="68" stroke="#1B2A41" stroke-width="3"/>
-          <line x1="40" y1="68" x2="40" y2="96" stroke="#1B2A41" stroke-width="3"/>
-          <path d="M62 46 l14 -10 M70 56 l14 -10" stroke="#D9621E" stroke-width="2.5"/>
-          <path d="M74 33 l3 3 l-6 1 z M82 43 l3 3 l-6 1 z" fill="#D9621E" stroke="#D9621E" stroke-width="2"/>
-          <text x="10" y="34" font-size="13" font-weight="700" fill="#C62F2F">+</text>
-          <text x="12" y="92" font-size="15" font-weight="700" fill="#2563C9">−</text>
-          <text x="40" y="122" font-size="12" fill="#4A5A72" text-anchor="middle">current flows + → −</text>
-        </g>
-        <g transform="translate(420,40)">
-          <text x="90" y="0" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle">Resistor 220 Ω</text>
-          <line x1="0" y1="40" x2="40" y2="40" stroke="#8C99AB" stroke-width="4"/>
-          <rect x="40" y="26" width="100" height="28" rx="12" fill="#E8D3A8" stroke="#8C6D3A" stroke-width="2"/>
-          <rect x="58" y="26" width="9" height="28" fill="#C62F2F"/><rect x="76" y="26" width="9" height="28" fill="#C62F2F"/><rect x="94" y="26" width="9" height="28" fill="#7A4B1C"/><rect x="120" y="26" width="9" height="28" fill="#C9A227"/>
-          <line x1="140" y1="40" x2="180" y2="40" stroke="#8C99AB" stroke-width="4"/>
-          <text x="90" y="76" font-size="12" fill="#4A5A72" text-anchor="middle">red · red · brown = 22 × 10 = 220 Ω</text>
-          <line x1="40" y1="110" x2="70" y2="110" stroke="#1B2A41" stroke-width="3"/>
-          <rect x="70" y="100" width="40" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <line x1="110" y1="110" x2="140" y2="110" stroke="#1B2A41" stroke-width="3"/>
-          <text x="90" y="140" font-size="12" fill="#4A5A72" text-anchor="middle">symbol (a box). Either way round is fine.</text>
-        </g>
-      </svg>
-      <figcaption>The LED (left) has a + side and a − side. The resistor (right) can go in either way.</figcaption>
-    </figure>
-
-    <div class="lab">
-      <h3>Try it: why the LED needs a resistor</h3>
-      <p>Choose a resistor. The board gives 5 V. A bigger resistor lets <b>less</b> current through.</p>
-      <div class="rlab">
-        <div>
-          <label for="rSel"><b>Resistor:</b> <span class="rval" id="rVal">220 Ω</span></label>
-          <input type="range" id="rSel" min="0" max="5" value="2" step="1" aria-label="Resistor value">
-          <p class="rstat" id="rStat" aria-live="polite"></p>
-        </div>
-        <svg class="diagram" id="rSvg" viewBox="0 0 260 150" role="img" aria-label="LED brightness for the chosen resistor">
-          <rect width="260" height="150" fill="#fff"/>
-          <circle id="rGlow" cx="130" cy="62" r="40" fill="#E2412E" opacity="0"/>
-          <path id="rLed" d="M110 60 a20 20 0 0 1 40 0 V92 H110 Z" fill="#7A2A20" stroke="#1B2A41" stroke-width="2"/>
-          <line x1="122" y1="92" x2="122" y2="130" stroke="#8C99AB" stroke-width="3"/><line x1="138" y1="92" x2="138" y2="120" stroke="#8C99AB" stroke-width="3"/>
-          <text id="rSmoke" x="130" y="30" font-size="22" text-anchor="middle" opacity="0">💥</text>
-          <text id="rI" x="130" y="146" font-size="13" font-weight="700" fill="#1B2A41" text-anchor="middle"></text>
-        </svg>
-      </div>
-    </div>
-    <div class="note warn"><strong>Never connect an LED without a resistor</strong>Too much current burns the LED and can damage the pin. In this course we always use <b>220 Ω</b>.</div>
-    <div id="turn-parts"></div>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 2</span>
-    <h2>Build the circuit</h2>
-    <p class="lead">The current goes in a loop: <mark>pin 9 → resistor → LED (+ then −) → GND</mark>. Unplug the USB cable while you build.</p>
-    <div>
-      <h3>1. Schematic</h3>
-      <figure style="max-width:560px">
-        <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 9 to resistor R1 220 ohm, to LED1 anode, LED1 cathode to GND">
-          <rect width="420" height="230" fill="#fff"/>
-          <rect x="20" y="50" width="90" height="140" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-          <text x="65" y="126" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-          <text x="104" y="84" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end">9</text>
-          <text x="104" y="174" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end">GND</text>
-          <g stroke="#1B2A41" stroke-width="3" fill="none">
-            <path d="M110 80 H170"/><path d="M230 80 H320 V108"/><path d="M320 140 V170 H110"/>
-          </g>
-          <rect x="170" y="70" width="60" height="20" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <text x="200" y="62" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">R1</text>
-          <text x="200" y="108" font-size="12" fill="#4A5A72" text-anchor="middle">220 Ω</text>
-          <path d="M304 108 H336 L320 136 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-          <line x1="302" y1="138" x2="338" y2="138" stroke="#1B2A41" stroke-width="3"/>
-          <g class="led-light" stroke="#D9621E" stroke-width="2.5" fill="#D9621E"><path d="M340 116 l10 -10" fill="none"/><path d="M354 102 L346 104 L352 110 Z" stroke="none"/><path d="M344 128 l10 -10" fill="none"/><path d="M358 114 L350 116 L356 122 Z" stroke="none"/></g>
-          <text x="366" y="120" font-size="12" font-weight="700" fill="#1B2A41">LED1</text>
-          <text x="366" y="136" font-size="11" fill="#4A5A72">red</text>
-          <g id="flowDots"></g>
-          <text x="210" y="214" font-size="12" fill="#4A5A72" text-anchor="middle">Current flows from pin 9 (+) to GND (−)</text>
-        </svg>
-        <figcaption>Schematic. <button type="button" class="btn" id="flowBtn" style="padding:2px 10px;font-size:0.9rem">Pin 9: LOW → make HIGH</button></figcaption>
-      </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring21" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring on the breadboard: orange wire from pin 9 to column 3 row a; resistor from 3c to 7c; LED long leg 7e, short leg 8e; black wire 8a to the minus rail; black wire from GND to the minus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The resistor joins column 3 to column 7, so the current reaches the LED's long leg.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins21" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: pin 9 goes to the resistor and LED; GND goes to the minus rail"></svg>
-      <figcaption>Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-      <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-        <tr><td>1</td><td>orange</td><td>board pin 9</td><td>column 3, row a</td></tr>
-        <tr><td>2</td><td>black</td><td>column 8, row a</td><td>− rail</td></tr>
-        <tr><td>3</td><td>black</td><td>board GND</td><td>− rail</td></tr>
-      </tbody></table></div>
-    </div>
-    <ol class="steps">
-      <li>Put the LED in the breadboard: <b>long leg in column 7</b>, short leg in column 8 (row e).</li>
-      <li>Put the resistor from <b>column 3 to column 7</b> (row c).</li>
-      <li>Orange wire: board <b>pin 9</b> → column 3 (row a).</li>
-      <li>Black wire: column 8 (row a) → the <b>−</b> rail. Black wire: board <b>GND</b> → the <b>−</b> rail.</li>
-      <li>Check every wire with the diagram, then plug in the USB cable.</li>
-    </ol>
-    <div id="turn-build"></div>
-  </section>
-
-  <section class="part" id="code">
-    <span class="part-num">Part 3</span>
-    <h2>Make it blink</h2>
-    <p class="lead">This is like the Blink you know, but with <mark>pin 9</mark> instead of LED_BUILTIN. A <code>const int</code> box gives the pin a name.</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 2</span>
+<span class="crumb" lang="ar">Arduino · الجزء 2</span>
+<span class="crumb" lang="id">Arduino · Bagian 2</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 2.1</span>
+<span class="part-num" lang="ar">الدرس 2.1</span>
+<span class="part-num" lang="id">Pelajaran 2.1</span>
+<h1 lang="en">Your first LED circuit</h1>
+<h1 lang="ar">أول دارة LED لك</h1>
+<h1 lang="id">Rangkaian LED pertamamu</h1>
+<p lang="en">Time to build a real circuit! You connect an <mark>LED and a resistor</mark> to the board on a breadboard, and make the LED blink with code.</p>
+<p lang="ar">حان وقت بناء دارة حقيقية! ستوصّل <mark>LED ومقاومة</mark> باللوحة على لوحة التجارب (breadboard)، وتجعل الـ LED يومض بالكود.</p>
+<p lang="id">Saatnya membuat rangkaian sungguhan! Kamu menghubungkan <mark>LED dan resistor</mark> ke papan di atas breadboard, lalu membuat LED berkedip dengan kode.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="420"></rect>
+<rect fill="#E0F3F4" height="140" rx="8" stroke="#00878F" stroke-width="2" width="90" x="20" y="50"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="65" y="126">Arduino</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end" x="104" y="84">9</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end" x="104" y="174">GND</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M110 80 H170"></path><path d="M230 80 H320 V108"></path><path d="M320 140 V170 H110"></path>
+</g>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="60" x="170" y="70"></rect>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle" x="200" y="62">R1</text>
+<text fill="#4A5A72" font-size="12" text-anchor="middle" x="200" y="108">220 Ω</text>
+<path d="M304 108 H336 L320 136 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<line stroke="#1B2A41" stroke-width="3" x1="302" x2="338" y1="138" y2="138"></line>
+<g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M340 116 l10 -10" fill="none"></path><path d="M354 102 L346 104 L352 110 Z" stroke="none"></path><path d="M344 128 l10 -10" fill="none"></path><path d="M358 114 L350 116 L356 122 Z" stroke="none"></path></g>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="366" y="120">LED1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="366" y="136">red</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="366" y="136">أحمر</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="366" y="136">merah</text>
+<g></g>
+<text fill="#4A5A72" font-size="12" lang="en" text-anchor="middle" x="210" y="214">Current flows from pin 9 (+) to GND (−)</text>
+<text fill="#4A5A72" font-size="12" lang="ar" text-anchor="middle" x="210" y="214">يجري التيار من الدبوس 9 (+) إلى GND (−)</text>
+<text fill="#4A5A72" font-size="12" lang="id" text-anchor="middle" x="210" y="214">Arus mengalir dari pin 9 (+) ke GND (−)</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#parts" lang="en">1. LED and resistor</a>
+<a href="#parts" lang="ar">1. الـ LED والمقاومة</a>
+<a href="#parts" lang="id">1. LED dan resistor</a></li>
+<li><a href="#build" lang="en">2. Build the circuit</a>
+<a href="#build" lang="ar">2. ابنِ الدارة</a>
+<a href="#build" lang="id">2. Bangun rangkaiannya</a></li>
+<li><a href="#code" lang="en">3. Make it blink</a>
+<a href="#code" lang="ar">3. اجعله يومض</a>
+<a href="#code" lang="id">3. Buat berkedip</a></li>
+<li><a href="#tinkercad" lang="en">4. In Tinkercad</a>
+<a href="#tinkercad" lang="ar">4. في Tinkercad</a>
+<a href="#tinkercad" lang="id">4. Di Tinkercad</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 LED</b>
+<b lang="ar">LED واحد</b>
+<b lang="id">1 LED</b><span lang="en">Any colour. Red is easiest to see.</span>
+<span lang="ar">أي لون. الأحمر هو الأسهل رؤية.</span>
+<span lang="id">Warna apa saja. Merah paling mudah terlihat.</span></div>
+<div><b lang="en">1 resistor, 220 Ω</b>
+<b lang="ar">مقاومة واحدة، 220 Ω</b>
+<b lang="id">1 resistor, 220 Ω</b><span lang="en">Colour bands: red, red, brown (and gold).</span>
+<span lang="ar">أشرطة الألوان: أحمر، أحمر، بني (وذهبي).</span>
+<span lang="id">Gelang warna: merah, merah, cokelat (dan emas).</span></div>
+<div><b lang="en">Breadboard + 3 jumper wires</b>
+<b lang="ar">لوحة تجارب + 3 أسلاك توصيل</b>
+<b lang="id">Breadboard + 3 kabel jumper</b><span lang="en">See <a href="0-3-board-and-breadboard.html">Lesson 0.3</a>.</span>
+<span lang="ar">انظر <a href="0-3-board-and-breadboard.html">الدرس 0.3</a>.</span>
+<span lang="id">Lihat <a href="0-3-board-and-breadboard.html">Pelajaran 0.3</a>.</span></div>
+<div><b lang="en">No kit?</b>
+<b lang="ar">لا توجد عدة؟</b>
+<b lang="id">Tidak punya kit?</b><span lang="en">Everything works in Tinkercad (Part 4).</span>
+<span lang="ar">كل شيء يعمل في Tinkercad (الجزء 4).</span>
+<span lang="id">Semuanya bisa dilakukan di Tinkercad (Bagian 4).</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>LED</strong> – Light Emitting Diode: a small light. Current can only go through it one way</li>
+<li lang="ar"><strong>LED</strong> – ديود باعث للضوء (Light Emitting Diode): ضوء صغير. يمرّ التيار فيه باتجاه واحد فقط</li>
+<li lang="id"><strong>LED</strong> – Light Emitting Diode: lampu kecil. Arus hanya bisa melewatinya satu arah</li>
+<li lang="en"><strong>Anode (+)</strong> – the LED's long leg. It goes towards the pin</li>
+<li lang="ar"><strong>Anode (+)</strong> (المصعد) – الساق الطويلة للـ LED. تتجه نحو الدبوس</li>
+<li lang="id"><strong>Anode (+)</strong> – kaki panjang LED. Mengarah ke pin</li>
+<li lang="en"><strong>Cathode (−)</strong> – the short leg, next to the flat edge. It goes towards GND</li>
+<li lang="ar"><strong>Cathode (−)</strong> (المهبط) – الساق القصيرة بجانب الحافة المسطحة. تتجه نحو GND</li>
+<li lang="id"><strong>Cathode (−)</strong> – kaki pendek, di samping sisi yang datar. Mengarah ke GND</li>
+<li lang="en"><strong>Resistor</strong> – a part that limits the current, so the LED does not burn</li>
+<li lang="ar"><strong>Resistor</strong> (مقاومة) – قطعة تحدّ من التيار حتى لا يحترق الـ LED</li>
+<li lang="id"><strong>Resistor</strong> – komponen yang membatasi arus supaya LED tidak terbakar</li>
+<li lang="en"><strong>Ω (ohm)</strong> – the unit of resistance</li>
+<li lang="ar"><strong>Ω (أوم)</strong> – وحدة المقاومة</li>
+<li lang="id"><strong>Ω (ohm)</strong> – satuan hambatan</li>
+<li lang="en"><strong>Circuit</strong> – a closed loop: from the pin, through the parts, back to GND</li>
+<li lang="ar"><strong>Circuit</strong> (دارة) – حلقة مغلقة: من الدبوس عبر القطع ثم العودة إلى GND</li>
+<li lang="id"><strong>Circuit</strong> (rangkaian) – lingkaran tertutup: dari pin, lewat komponen, kembali ke GND</li>
+<li lang="en"><strong>Schematic</strong> – a drawing of a circuit with symbols</li>
+<li lang="ar"><strong>Schematic</strong> (مخطط) – رسم لدارة بالرموز</li>
+<li lang="id"><strong>Schematic</strong> (skema) – gambar rangkaian dengan simbol</li>
+</ul>
+</section>
+<section class="part" id="parts">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Meet the LED and the resistor</h2>
+<h2 lang="ar">تعرّف على الـ LED والمقاومة</h2>
+<h2 lang="id">Kenali LED dan resistor</h2>
+<p class="lead" lang="en">An LED has a <mark>+ leg and a − leg</mark>. If you put it in the wrong way round, it stays dark (nothing breaks). An LED always needs a <mark>resistor</mark>.</p>
+<p class="lead" lang="ar">للـ LED <mark>ساق + وساق −</mark>. إذا وضعته بالاتجاه المعاكس يبقى مظلماً (ولا يتلف شيء). ويحتاج الـ LED دائماً إلى <mark>مقاومة</mark>.</p>
+<p class="lead" lang="id">LED punya <mark>kaki + dan kaki −</mark>. Kalau terpasang terbalik, ia tetap gelap (tidak ada yang rusak). LED selalu butuh <mark>resistor</mark>.</p>
+<figure>
+<svg aria-label="An LED with its long leg marked plus (anode) and short leg marked minus (cathode), and its schematic symbol; a 220 ohm resistor with red red brown bands and its symbol" data-label-ar="LED بساقه الطويلة (المصعد +) وساقه القصيرة (المهبط −) ورمزه في المخططات؛ ومقاومة 220 أوم بأشرطة أحمر أحمر بني ورمزها" data-label-id="LED dengan kaki panjang (anode +) dan kaki pendek (katode −) beserta simbol skemanya; resistor 220 ohm dengan gelang merah merah cokelat beserta simbolnya" role="img" viewbox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="220" width="640"></rect>
+<path d="M70 40 a30 30 0 0 1 60 0 V100 H70 Z" fill="#E2412E" stroke="#1B2A41" stroke-width="2"></path>
+<rect fill="#C62F2F" height="10" rx="2" stroke="#1B2A41" stroke-width="2" width="72" x="64" y="100"></rect>
+<line stroke="#1B2A41" stroke-width="3" x1="134" x2="134" y1="44" y2="110"></line>
+<line stroke="#8C99AB" stroke-width="4" x1="88" x2="88" y1="110" y2="200"></line>
+<line stroke="#8C99AB" stroke-width="4" x1="112" x2="112" y1="110" y2="175"></line>
+<text fill="#C62F2F" font-size="13" font-weight="700" lang="en" text-anchor="end" x="80" y="214">+ long leg</text>
+<text fill="#C62F2F" font-size="13" font-weight="700" lang="ar" text-anchor="end" x="80" y="214">الساق الطويلة +</text>
+<text fill="#C62F2F" font-size="13" font-weight="700" lang="id" text-anchor="end" x="80" y="214">kaki panjang +</text>
+<text fill="#2563C9" font-size="13" font-weight="700" lang="en" x="122" y="190">− short leg</text>
+<text fill="#2563C9" font-size="13" font-weight="700" lang="ar" x="122" y="190">الساق القصيرة −</text>
+<text fill="#2563C9" font-size="13" font-weight="700" lang="id" x="122" y="190">kaki pendek −</text>
+<text fill="#4A5A72" font-size="12" lang="en" x="146" y="60">flat edge</text>
+<text fill="#4A5A72" font-size="12" lang="ar" x="146" y="60">الحافة المسطحة</text>
+<text fill="#4A5A72" font-size="12" lang="id" x="146" y="60">sisi datar</text>
+<text fill="#4A5A72" font-size="12" lang="en" x="146" y="76">= − side</text>
+<text fill="#4A5A72" font-size="12" lang="ar" x="146" y="76">= الجانب −</text>
+<text fill="#4A5A72" font-size="12" lang="id" x="146" y="76">= sisi −</text>
+<g transform="translate(250,40)">
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="en" text-anchor="middle" x="40" y="0">LED symbol</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="ar" text-anchor="middle" x="40" y="0">رمز الـ LED</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="id" text-anchor="middle" x="40" y="0">simbol LED</text>
+<line stroke="#1B2A41" stroke-width="3" x1="40" x2="40" y1="14" y2="40"></line>
+<path d="M24 40 H56 L40 68 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<line stroke="#1B2A41" stroke-width="3" x1="22" x2="58" y1="68" y2="68"></line>
+<line stroke="#1B2A41" stroke-width="3" x1="40" x2="40" y1="68" y2="96"></line>
+<path d="M62 46 l14 -10 M70 56 l14 -10" stroke="#D9621E" stroke-width="2.5"></path>
+<path d="M74 33 l3 3 l-6 1 z M82 43 l3 3 l-6 1 z" fill="#D9621E" stroke="#D9621E" stroke-width="2"></path>
+<text fill="#C62F2F" font-size="13" font-weight="700" x="10" y="34">+</text>
+<text fill="#2563C9" font-size="15" font-weight="700" x="12" y="92">−</text>
+<text fill="#4A5A72" font-size="12" lang="en" text-anchor="middle" x="40" y="122">current flows + → −</text>
+<text fill="#4A5A72" font-size="12" lang="ar" text-anchor="middle" x="40" y="122">يجري التيار من + إلى −</text>
+<text fill="#4A5A72" font-size="12" lang="id" text-anchor="middle" x="40" y="122">arus mengalir + → −</text>
+</g>
+<g transform="translate(420,40)">
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="en" text-anchor="middle" x="90" y="0">Resistor 220 Ω</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="ar" text-anchor="middle" x="90" y="0">مقاومة 220 Ω</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" lang="id" text-anchor="middle" x="90" y="0">Resistor 220 Ω</text>
+<line stroke="#8C99AB" stroke-width="4" x1="0" x2="40" y1="40" y2="40"></line>
+<rect fill="#E8D3A8" height="28" rx="12" stroke="#8C6D3A" stroke-width="2" width="100" x="40" y="26"></rect>
+<rect fill="#C62F2F" height="28" width="9" x="58" y="26"></rect><rect fill="#C62F2F" height="28" width="9" x="76" y="26"></rect><rect fill="#7A4B1C" height="28" width="9" x="94" y="26"></rect><rect fill="#C9A227" height="28" width="9" x="120" y="26"></rect>
+<line stroke="#8C99AB" stroke-width="4" x1="140" x2="180" y1="40" y2="40"></line>
+<text fill="#4A5A72" font-size="12" lang="en" text-anchor="middle" x="90" y="76">red · red · brown = 22 × 10 = 220 Ω</text>
+<text fill="#4A5A72" font-size="12" lang="ar" text-anchor="middle" x="90" y="76">أحمر · أحمر · بني = 22 × 10 = 220 Ω</text>
+<text fill="#4A5A72" font-size="12" lang="id" text-anchor="middle" x="90" y="76">merah · merah · cokelat = 22 × 10 = 220 Ω</text>
+<line stroke="#1B2A41" stroke-width="3" x1="40" x2="70" y1="110" y2="110"></line>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="40" x="70" y="100"></rect>
+<line stroke="#1B2A41" stroke-width="3" x1="110" x2="140" y1="110" y2="110"></line>
+<text fill="#4A5A72" font-size="12" lang="en" text-anchor="middle" x="90" y="140">symbol (a box). Either way round is fine.</text>
+<text fill="#4A5A72" font-size="12" lang="ar" text-anchor="middle" x="90" y="140">الرمز (مستطيل). ويمكن توصيلها بأي اتجاه.</text>
+<text fill="#4A5A72" font-size="12" lang="id" text-anchor="middle" x="90" y="140">simbol (sebuah kotak). Dipasang ke arah mana pun boleh.</text>
+</g>
+</svg>
+<figcaption lang="en">The LED (left) has a + side and a − side. The resistor (right) can go in either way.</figcaption>
+<figcaption lang="ar">الـ LED (يساراً) له جانب + وجانب −. أما المقاومة (يميناً) فيمكن وضعها بأي اتجاه.</figcaption>
+<figcaption lang="id">LED (kiri) punya sisi + dan sisi −. Resistor (kanan) boleh dipasang ke arah mana pun.</figcaption>
+</figure>
+<div class="lab">
+<h3 lang="en">Try it: why the LED needs a resistor</h3>
+<h3 lang="ar">جرّب: لماذا يحتاج الـ LED إلى مقاومة</h3>
+<h3 lang="id">Coba: kenapa LED butuh resistor</h3>
+<p lang="en">Choose a resistor. The board gives 5 V. A bigger resistor lets <b>less</b> current through.</p>
+<p lang="ar">اختر مقاومة. تعطي اللوحة 5 V. المقاومة الأكبر تمرّر تياراً <b>أقل</b>.</p>
+<p lang="id">Pilih resistor. Papan memberi 5 V. Resistor yang lebih besar meloloskan arus yang <b>lebih sedikit</b>.</p>
+<div class="rlab">
+<div>
+<label for="rSel"><b lang="en">Resistor:</b>
+<b lang="ar">المقاومة:</b>
+<b lang="id">Resistor:</b> <span class="rval" id="rVal">220 Ω</span></label>
+<input aria-label="Resistor value" data-label-ar="قيمة المقاومة" data-label-id="Nilai resistor" id="rSel" max="5" min="0" step="1" type="range" value="2"/>
+<p aria-live="polite" class="rstat" id="rStat"></p>
+</div>
+<svg aria-label="LED brightness for the chosen resistor" class="diagram" data-label-ar="سطوع الـ LED للمقاومة المختارة" data-label-id="Kecerahan LED untuk resistor yang dipilih" id="rSvg" role="img" viewbox="0 0 260 150">
+<rect fill="#fff" height="150" width="260"></rect>
+<circle cx="130" cy="62" fill="#E2412E" id="rGlow" opacity="0" r="40"></circle>
+<path d="M110 60 a20 20 0 0 1 40 0 V92 H110 Z" fill="#7A2A20" id="rLed" stroke="#1B2A41" stroke-width="2"></path>
+<line stroke="#8C99AB" stroke-width="3" x1="122" x2="122" y1="92" y2="130"></line><line stroke="#8C99AB" stroke-width="3" x1="138" x2="138" y1="92" y2="120"></line>
+<text font-size="22" id="rSmoke" opacity="0" text-anchor="middle" x="130" y="30">💥</text>
+<text fill="#1B2A41" font-size="13" font-weight="700" id="rI" text-anchor="middle" x="130" y="146"></text>
+</svg>
+</div>
+</div>
+<div class="note warn" lang="en"><strong>Never connect an LED without a resistor</strong>Too much current burns the LED and can damage the pin. In this course we always use <b>220 Ω</b>.</div>
+<div class="note warn" lang="ar"><strong>لا توصّل LED بدون مقاومة أبداً</strong>التيار الزائد يحرق الـ LED وقد يتلف الدبوس. في هذه الدورة نستخدم دائماً <b>220 Ω</b>.</div>
+<div class="note warn" lang="id"><strong>Jangan pernah menghubungkan LED tanpa resistor</strong>Arus yang terlalu besar membakar LED dan bisa merusak pin. Di kursus ini kita selalu memakai <b>220 Ω</b>.</div>
+<div id="turn-parts"></div>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Build the circuit</h2>
+<h2 lang="ar">ابنِ الدارة</h2>
+<h2 lang="id">Bangun rangkaiannya</h2>
+<p class="lead" lang="en">The current goes in a loop: <mark>pin 9 → resistor → LED (+ then −) → GND</mark>. Unplug the USB cable while you build.</p>
+<p class="lead" lang="ar">يجري التيار في حلقة: <mark>الدبوس 9 ← المقاومة ← الـ LED (+ ثم −) ← GND</mark>. افصل كابل USB أثناء البناء.</p>
+<p class="lead" lang="id">Arus mengalir dalam satu lingkaran: <mark>pin 9 → resistor → LED (+ lalu −) → GND</mark>. Cabut kabel USB saat membangun.</p>
+<div>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: pin 9 to resistor R1 220 ohm, to LED1 anode, LED1 cathode to GND" data-label-ar="مخطط: الدبوس 9 إلى المقاومة R1 220 أوم، ثم مصعد LED1، ومهبط LED1 إلى GND" data-label-id="Skema: pin 9 ke resistor R1 220 ohm, ke anode LED1, katode LED1 ke GND" role="img" viewbox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="420"></rect>
+<rect fill="#E0F3F4" height="140" rx="8" stroke="#00878F" stroke-width="2" width="90" x="20" y="50"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="65" y="126">Arduino</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end" x="104" y="84">9</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end" x="104" y="174">GND</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3">
+<path d="M110 80 H170"></path><path d="M230 80 H320 V108"></path><path d="M320 140 V170 H110"></path>
+</g>
+<rect fill="#fff" height="20" stroke="#1B2A41" stroke-width="3" width="60" x="170" y="70"></rect>
+<text fill="#1B2A41" font-size="12" font-weight="700" text-anchor="middle" x="200" y="62">R1</text>
+<text fill="#4A5A72" font-size="12" text-anchor="middle" x="200" y="108">220 Ω</text>
+<path d="M304 108 H336 L320 136 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<line stroke="#1B2A41" stroke-width="3" x1="302" x2="338" y1="138" y2="138"></line>
+<g class="led-light" fill="#D9621E" stroke="#D9621E" stroke-width="2.5"><path d="M340 116 l10 -10" fill="none"></path><path d="M354 102 L346 104 L352 110 Z" stroke="none"></path><path d="M344 128 l10 -10" fill="none"></path><path d="M358 114 L350 116 L356 122 Z" stroke="none"></path></g>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="366" y="120">LED1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="366" y="136">red</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="366" y="136">أحمر</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="366" y="136">merah</text>
+<g id="flowDots"></g>
+<text fill="#4A5A72" font-size="12" lang="en" text-anchor="middle" x="210" y="214">Current flows from pin 9 (+) to GND (−)</text>
+<text fill="#4A5A72" font-size="12" lang="ar" text-anchor="middle" x="210" y="214">يجري التيار من الدبوس 9 (+) إلى GND (−)</text>
+<text fill="#4A5A72" font-size="12" lang="id" text-anchor="middle" x="210" y="214">Arus mengalir dari pin 9 (+) ke GND (−)</text>
+</svg>
+<figcaption lang="en">Schematic. <button class="btn" id="flowBtn" style="padding:2px 10px;font-size:0.9rem" type="button">Pin 9: LOW → make HIGH</button></figcaption>
+<figcaption lang="ar">المخطط. <button class="btn" id="flowBtn" style="padding:2px 10px;font-size:0.9rem" type="button">الدبوس 9: LOW ← اجعله HIGH</button></figcaption>
+<figcaption lang="id">Skema. <button class="btn" id="flowBtn" style="padding:2px 10px;font-size:0.9rem" type="button">Pin 9: LOW → jadikan HIGH</button></figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring on the breadboard: orange wire from pin 9 to column 3 row a; resistor from 3c to 7c; LED long leg 7e, short leg 8e; black wire 8a to the minus rail; black wire from GND to the minus rail" data-label-ar="التوصيل على لوحة التجارب: سلك برتقالي من الدبوس 9 إلى العمود 3 الصف a؛ مقاومة من 3c إلى 7c؛ الساق الطويلة للـ LED في 7e والقصيرة في 8e؛ سلك أسود من 8a إلى سكة −؛ سلك أسود من GND إلى سكة −" data-label-id="Pengkabelan di breadboard: kabel oranye dari pin 9 ke kolom 3 baris a; resistor dari 3c ke 7c; kaki panjang LED di 7e, kaki pendek di 8e; kabel hitam 8a ke rel minus; kabel hitam dari GND ke rel minus" id="wiring21" role="img" viewbox="0 0 800 330" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it. The resistor joins column 3 to column 7, so the current reaches the LED's long leg.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم. تصل المقاومة العمود 3 بالعمود 7، فيصل التيار إلى الساق الطويلة للـ LED.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya. Resistor menghubungkan kolom 3 ke kolom 7, sehingga arus sampai ke kaki panjang LED.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: pin 9 goes to the resistor and LED; GND goes to the minus rail" data-label-ar="خريطة الدبابيس: الدبوس 9 يذهب إلى المقاومة والـ LED؛ و GND يذهب إلى سكة −" data-label-id="Peta pin: pin 9 menuju resistor dan LED; GND menuju rel minus" id="pins21" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: which pin of the board is used, and what it connects to. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: أي دبوس في اللوحة نستخدمه وبماذا يتصل. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Peta pin: pin mana di papan yang dipakai dan ke mana ia terhubung. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 9</td>
+<td lang="ar">دبوس اللوحة 9</td>
+<td lang="id">pin papan 9</td><td lang="en">column 3, row a</td>
+<td lang="ar">العمود 3، الصف a</td>
+<td lang="id">kolom 3, baris a</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 8, row a</td>
+<td lang="ar">العمود 8، الصف a</td>
+<td lang="id">kolom 8, baris a</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+<tr><td>3</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">دبوس اللوحة GND</td>
+<td lang="id">pin papan GND</td><td lang="en">− rail</td>
+<td lang="ar">سكة −</td>
+<td lang="id">rel −</td></tr>
+</tbody></table></div>
+</div>
+<ol class="steps">
+<li lang="en">Put the LED in the breadboard: <b>long leg in column 7</b>, short leg in column 8 (row e).</li>
+<li lang="ar">ضع الـ LED في لوحة التجارب: <b>الساق الطويلة في العمود 7</b> والساق القصيرة في العمود 8 (الصف e).</li>
+<li lang="id">Pasang LED di breadboard: <b>kaki panjang di kolom 7</b>, kaki pendek di kolom 8 (baris e).</li>
+<li lang="en">Put the resistor from <b>column 3 to column 7</b> (row c).</li>
+<li lang="ar">ضع المقاومة من <b>العمود 3 إلى العمود 7</b> (الصف c).</li>
+<li lang="id">Pasang resistor dari <b>kolom 3 ke kolom 7</b> (baris c).</li>
+<li lang="en">Orange wire: board <b>pin 9</b> → column 3 (row a).</li>
+<li lang="ar">السلك البرتقالي: <b>الدبوس 9</b> في اللوحة ← العمود 3 (الصف a).</li>
+<li lang="id">Kabel oranye: <b>pin 9</b> papan → kolom 3 (baris a).</li>
+<li lang="en">Black wire: column 8 (row a) → the <b>−</b> rail. Black wire: board <b>GND</b> → the <b>−</b> rail.</li>
+<li lang="ar">سلك أسود: العمود 8 (الصف a) ← سكة <b>−</b>. سلك أسود: <b>GND</b> في اللوحة ← سكة <b>−</b>.</li>
+<li lang="id">Kabel hitam: kolom 8 (baris a) → rel <b>−</b>. Kabel hitam: <b>GND</b> papan → rel <b>−</b>.</li>
+<li lang="en">Check every wire with the diagram, then plug in the USB cable.</li>
+<li lang="ar">افحص كل سلك على الرسم، ثم وصّل كابل USB.</li>
+<li lang="id">Periksa setiap kabel dengan gambar, lalu colokkan kabel USB.</li>
+</ol>
+<div id="turn-build"></div>
+</section>
+<section class="part" id="code">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Make it blink</h2>
+<h2 lang="ar">اجعله يومض</h2>
+<h2 lang="id">Buat berkedip</h2>
+<p class="lead" lang="en">This is like the Blink you know, but with <mark>pin 9</mark> instead of LED_BUILTIN. A <code>const int</code> box gives the pin a name.</p>
+<p class="lead" lang="ar">هذا مثل Blink الذي تعرفه، لكن مع <mark>الدبوس 9</mark> بدل LED_BUILTIN. صندوق <code>const int</code> يعطي الدبوس اسماً.</p>
+<p class="lead" lang="id">Ini seperti Blink yang sudah kamu kenal, tetapi dengan <mark>pin 9</mark> sebagai ganti LED_BUILTIN. Kotak <code>const int</code> memberi nama pada pin.</p>
+<pre data-hl="">
 // Lesson 2.1 - blink an LED on pin 9
 const int ledPin = 9;          // const = this value never changes
 
@@ -232,73 +391,174 @@ void loop() {
   delay(500);
 }
 </pre>
-    <div class="note"><strong>Why a name for the pin?</strong>If you move the LED to another pin, you change only one line: <code>const int ledPin = 9;</code>. The rest of the code stays the same.</div>
-    <div class="pair">
-      <div class="card"><h4>In Arduino IDE 2</h4><ol class="steps"><li>New sketch, paste the code, <b>Upload</b>.</li><li>The LED blinks: half a second on, half a second off.</li></ol></div>
-      <div class="card"><h4>In Tinkercad</h4><p>Build the circuit first (Part 4), then paste the code in <span class="ui">Code</span> → <span class="ui">Text</span> and <span class="ui">Start Simulation</span>.</p></div>
-    </div>
-    <div id="turn-code"></div>
-  </section>
-
-  <section class="part" id="tinkercad">
-    <span class="part-num">Part 4</span>
-    <h2>Build it in Tinkercad</h2>
-    <p class="lead">Tinkercad has the same parts. You set the resistor value yourself.</p>
-    <ol class="steps">
-      <li>Open <a class="ext" href="https://www.tinkercad.com" target="_blank" rel="noopener">tinkercad.com</a> → <span class="ui">+ Create</span> → <span class="ui">Circuit</span>. Add an <b>Arduino Uno R3</b> and a <b>Breadboard Small</b>.</li>
-      <li>Search <b>LED</b> and drop it on the breadboard. Hover over the legs: the bent leg is the <b>Anode (+)</b>.</li>
-      <li>Search <b>Resistor</b> and drop it on the breadboard. Click it and set <b>Resistance</b> to <b>220 Ω</b> in the small window.</li>
-      <li>Draw the wires like the wiring diagram: pin 9 → resistor → LED anode; LED cathode → GND. Make GND wires black.</li>
-      <li>Paste the code, click <span class="ui">Start Simulation</span>. The LED blinks. If you forget the resistor, Tinkercad shows the LED is broken!</li>
-    </ol>
-    <div id="turn-tinker"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: heartbeat light</h2>
-    <p class="lead">Make the LED beat like a heart. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-1"></span></p>
-    <ul class="checklist" data-key="arduino-2-1">
-      <li><label><input type="checkbox"><span><span class="q">The LED stays dark.</span><span class="fix">Turn the LED round: the long leg must be on the resistor side. Check that the orange wire is in pin 9, not 8 or 10.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Still dark after turning it.</span><span class="fix">Count the columns: the resistor and the LED's long leg must share a column. Are both GND wires on the − rail? Is the rail split on your breadboard?</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED is very weak.</span><span class="fix">Did you use 10 kΩ (brown-black-orange) instead of 220 Ω (red-red-brown)? Is <code>pinMode(ledPin, OUTPUT);</code> in setup()?</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED is always on.</span><span class="fix">Is the wire in 5V instead of pin 9? Does your code have both HIGH and LOW with a delay after each?</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The board switches off when I plug in.</span><span class="fix">Short circuit! Unplug at once. A wire goes from 5V or a pin straight to GND without the LED and resistor.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Which leg of the LED goes towards the pin?</summary><div class="answer">The long leg, the anode (+).</div></details>
-    <details><summary>2. Why do we need the resistor?</summary><div class="answer">It limits the current. Without it, the LED burns and the pin can be damaged.</div></details>
-    <details><summary>3. What are the colour bands of 220 Ω?</summary><div class="answer">Red, red, brown (22 × 10).</div></details>
-    <details><summary>4. You move the LED to pin 6. What do you change in the code?</summary><div class="answer">Only <code>const int ledPin = 9;</code> → <code>const int ledPin = 6;</code></div></details>
-    <details><summary>5. What does <code>digitalWrite(ledPin, LOW);</code> do?</summary><div class="answer">It sets the pin to 0 V, so no current flows and the LED is off.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>Circuit</td><td>pin → 220 Ω → LED long leg … short leg → GND</td></tr>
-        <tr><td><code>const int ledPin = 9;</code></td><td>Give the pin a name</td></tr>
-        <tr><td><code>pinMode(ledPin, OUTPUT);</code></td><td>In setup: the pin gives power</td></tr>
-        <tr><td><code>digitalWrite(ledPin, HIGH);</code></td><td>LED on (5 V). <code>LOW</code> = off (0 V)</td></tr>
-        <tr><td>Safety</td><td>Always a resistor. Unplug USB while you build</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="1-6-your-own-functions.html"><small>&larr; Previous lesson</small>1.6 Your own functions</a>
-    <a class="next" href="2-2-traffic-light.html"><small>Next lesson &rarr;</small>2.2 Many LEDs: traffic light</a>
-  </nav>
-  <footer>Arduino · Part 2 · Lesson 2.1</footer>
+<div class="note" lang="en"><strong>Why a name for the pin?</strong>If you move the LED to another pin, you change only one line: <code>const int ledPin = 9;</code>. The rest of the code stays the same.</div>
+<div class="note" lang="ar"><strong>لماذا نعطي الدبوس اسماً؟</strong>إذا نقلت الـ LED إلى دبوس آخر فإنك تغيّر سطراً واحداً فقط: <code>const int ledPin = 9;</code>. ويبقى بقية الكود كما هو.</div>
+<div class="note" lang="id"><strong>Kenapa pin diberi nama?</strong>Kalau LED dipindah ke pin lain, kamu hanya mengubah satu baris: <code>const int ledPin = 9;</code>. Sisa kodenya tetap sama.</div>
+<div class="pair">
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><ol class="steps"><li lang="en">New sketch, paste the code, <b>Upload</b>.</li>
+<li lang="ar">أنشئ sketch جديداً، والصق الكود، ثم <b>Upload</b>.</li>
+<li lang="id">Buat sketch baru, tempel kodenya, lalu <b>Upload</b>.</li><li lang="en">The LED blinks: half a second on, half a second off.</li>
+<li lang="ar">يومض الـ LED: نصف ثانية يعمل، ونصف ثانية ينطفئ.</li>
+<li lang="id">LED berkedip: setengah detik nyala, setengah detik mati.</li></ol></div>
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><p lang="en">Build the circuit first (Part 4), then paste the code in <span class="ui">Code</span> → <span class="ui">Text</span> and <span class="ui">Start Simulation</span>.</p>
+<p lang="ar">ابنِ الدارة أولاً (الجزء 4)، ثم الصق الكود في <span class="ui">Code</span> ← <span class="ui">Text</span> واضغط <span class="ui">Start Simulation</span>.</p>
+<p lang="id">Bangun rangkaiannya dulu (Bagian 4), lalu tempel kode di <span class="ui">Code</span> → <span class="ui">Text</span> dan klik <span class="ui">Start Simulation</span>.</p></div>
+</div>
+<div id="turn-code"></div>
+</section>
+<section class="part" id="tinkercad">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Build it in Tinkercad</h2>
+<h2 lang="ar">ابنِها في Tinkercad</h2>
+<h2 lang="id">Bangun di Tinkercad</h2>
+<p class="lead" lang="en">Tinkercad has the same parts. You set the resistor value yourself.</p>
+<p class="lead" lang="ar">في Tinkercad القطع نفسها. وأنت تضبط قيمة المقاومة بنفسك.</p>
+<p class="lead" lang="id">Tinkercad punya komponen yang sama. Kamu mengatur nilai resistor sendiri.</p>
+<ol class="steps">
+<li lang="en">Open <a class="ext" href="https://www.tinkercad.com" rel="noopener" target="_blank">tinkercad.com</a> → <span class="ui">+ Create</span> → <span class="ui">Circuit</span>. Add an <b>Arduino Uno R3</b> and a <b>Breadboard Small</b>.</li>
+<li lang="ar">افتح <a class="ext" href="https://www.tinkercad.com" rel="noopener" target="_blank">tinkercad.com</a> ← <span class="ui">+ Create</span> ← <span class="ui">Circuit</span>. أضف <b>Arduino Uno R3</b> و <b>Breadboard Small</b>.</li>
+<li lang="id">Buka <a class="ext" href="https://www.tinkercad.com" rel="noopener" target="_blank">tinkercad.com</a> → <span class="ui">+ Create</span> → <span class="ui">Circuit</span>. Tambahkan <b>Arduino Uno R3</b> dan <b>Breadboard Small</b>.</li>
+<li lang="en">Search <b>LED</b> and drop it on the breadboard. Hover over the legs: the bent leg is the <b>Anode (+)</b>.</li>
+<li lang="ar">ابحث عن <b>LED</b> وأسقطه على لوحة التجارب. مرّر المؤشر فوق الساقين: الساق المنحنية هي <b>Anode (+)</b>.</li>
+<li lang="id">Cari <b>LED</b> dan letakkan di breadboard. Arahkan kursor ke kakinya: kaki yang melengkung adalah <b>Anode (+)</b>.</li>
+<li lang="en">Search <b>Resistor</b> and drop it on the breadboard. Click it and set <b>Resistance</b> to <b>220 Ω</b> in the small window.</li>
+<li lang="ar">ابحث عن <b>Resistor</b> وأسقطه على لوحة التجارب. اضغط عليه واضبط <b>Resistance</b> على <b>220 Ω</b> في النافذة الصغيرة.</li>
+<li lang="id">Cari <b>Resistor</b> dan letakkan di breadboard. Klik dan atur <b>Resistance</b> menjadi <b>220 Ω</b> di jendela kecil.</li>
+<li lang="en">Draw the wires like the wiring diagram: pin 9 → resistor → LED anode; LED cathode → GND. Make GND wires black.</li>
+<li lang="ar">ارسم الأسلاك مثل رسم التوصيل: الدبوس 9 ← المقاومة ← مصعد الـ LED؛ ومهبط الـ LED ← GND. اجعل أسلاك GND سوداء.</li>
+<li lang="id">Gambar kabel seperti gambar pengkabelan: pin 9 → resistor → anode LED; katode LED → GND. Buat kabel GND berwarna hitam.</li>
+<li lang="en">Paste the code, click <span class="ui">Start Simulation</span>. The LED blinks. If you forget the resistor, Tinkercad shows the LED is broken!</li>
+<li lang="ar">الصق الكود واضغط <span class="ui">Start Simulation</span>. يومض الـ LED. وإذا نسيت المقاومة فسيُظهر Tinkercad أن الـ LED تعطّل!</li>
+<li lang="id">Tempel kodenya, klik <span class="ui">Start Simulation</span>. LED berkedip. Kalau kamu lupa resistor, Tinkercad menunjukkan LED-nya rusak!</li>
+</ol>
+<div id="turn-tinker"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: heartbeat light</h2>
+<h2 lang="ar">مشروع الاختبار: ضوء نبض القلب</h2>
+<h2 lang="id">Proyek uji: lampu detak jantung</h2>
+<p class="lead" lang="en">Make the LED beat like a heart. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>.</p>
+<p class="lead" lang="ar">اجعل الـ LED ينبض كالقلب. ابنِه أولاً في Tinkercad أو على لوحتك، ثم ضع الكود هنا واضغط <b>Check my code</b>.</p>
+<p class="lead" lang="id">Buat LED berdetak seperti jantung. Buat dulu di Tinkercad atau di papanmu, lalu taruh kodenya di sini dan klik <b>Cek kode saya</b>.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-2-1"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-2-1"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-2-1"></span></p>
+<ul class="checklist" data-key="arduino-2-1">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED stays dark.</span>
+<span class="q" lang="ar">الـ LED يبقى مظلماً.</span>
+<span class="q" lang="id">LED tetap gelap.</span><span class="fix" lang="en">Turn the LED round: the long leg must be on the resistor side. Check that the orange wire is in pin 9, not 8 or 10.</span>
+<span class="fix" lang="ar">اقلب الـ LED: يجب أن تكون الساق الطويلة في جهة المقاومة. تأكد أن السلك البرتقالي في الدبوس 9 وليس 8 أو 10.</span>
+<span class="fix" lang="id">Balik LED-nya: kaki panjang harus di sisi resistor. Pastikan kabel oranye ada di pin 9, bukan 8 atau 10.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Still dark after turning it.</span>
+<span class="q" lang="ar">ما زال مظلماً بعد قلبه.</span>
+<span class="q" lang="id">Masih gelap setelah dibalik.</span><span class="fix" lang="en">Count the columns: the resistor and the LED's long leg must share a column. Are both GND wires on the − rail? Is the rail split on your breadboard?</span>
+<span class="fix" lang="ar">عُدّ الأعمدة: يجب أن تشترك المقاومة والساق الطويلة للـ LED في عمود واحد. هل سلكا GND كلاهما على سكة −؟ هل السكة مقسومة في لوحة التجارب عندك؟</span>
+<span class="fix" lang="id">Hitung kolomnya: resistor dan kaki panjang LED harus berada di kolom yang sama. Apakah kedua kabel GND ada di rel −? Apakah relnya terbagi di breadboard-mu?</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED is very weak.</span>
+<span class="q" lang="ar">الـ LED ضعيف جداً.</span>
+<span class="q" lang="id">LED sangat redup.</span><span class="fix" lang="en">Did you use 10 kΩ (brown-black-orange) instead of 220 Ω (red-red-brown)? Is <code>pinMode(ledPin, OUTPUT);</code> in setup()?</span>
+<span class="fix" lang="ar">هل استخدمت 10 kΩ (بني-أسود-برتقالي) بدل 220 Ω (أحمر-أحمر-بني)؟ هل <code>pinMode(ledPin, OUTPUT);</code> موجودة في setup()؟</span>
+<span class="fix" lang="id">Apakah kamu memakai 10 kΩ (cokelat-hitam-oranye), bukan 220 Ω (merah-merah-cokelat)? Apakah <code>pinMode(ledPin, OUTPUT);</code> ada di setup()?</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED is always on.</span>
+<span class="q" lang="ar">الـ LED يعمل دائماً.</span>
+<span class="q" lang="id">LED selalu menyala.</span><span class="fix" lang="en">Is the wire in 5V instead of pin 9? Does your code have both HIGH and LOW with a delay after each?</span>
+<span class="fix" lang="ar">هل السلك في 5V بدل الدبوس 9؟ هل في الكود HIGH و LOW معاً مع delay بعد كل منهما؟</span>
+<span class="fix" lang="id">Apakah kabelnya ada di 5V, bukan pin 9? Apakah kodemu punya HIGH dan LOW dengan delay setelah masing-masing?</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The board switches off when I plug in.</span>
+<span class="q" lang="ar">اللوحة تنطفئ عندما أوصّلها.</span>
+<span class="q" lang="id">Papan mati saat dicolokkan.</span><span class="fix" lang="en">Short circuit! Unplug at once. A wire goes from 5V or a pin straight to GND without the LED and resistor.</span>
+<span class="fix" lang="ar">قصر كهربائي! افصلها فوراً. هناك سلك يذهب من 5V أو من دبوس مباشرة إلى GND بدون الـ LED والمقاومة.</span>
+<span class="fix" lang="id">Korsleting! Cabut segera. Ada kabel yang menghubungkan 5V atau sebuah pin langsung ke GND tanpa LED dan resistor.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Which leg of the LED goes towards the pin?</summary>
+<summary lang="ar">1. أي ساق في الـ LED تتجه نحو الدبوس؟</summary>
+<summary lang="id">1. Kaki LED yang mana yang menuju pin?</summary><div class="answer" lang="en">The long leg, the anode (+).</div>
+<div class="answer" lang="ar">الساق الطويلة، المصعد (+).</div>
+<div class="answer" lang="id">Kaki panjang, anode (+).</div></details>
+<details><summary lang="en">2. Why do we need the resistor?</summary>
+<summary lang="ar">2. لماذا نحتاج إلى المقاومة؟</summary>
+<summary lang="id">2. Kenapa kita butuh resistor?</summary><div class="answer" lang="en">It limits the current. Without it, the LED burns and the pin can be damaged.</div>
+<div class="answer" lang="ar">تحدّ من التيار. بدونها يحترق الـ LED وقد يتلف الدبوس.</div>
+<div class="answer" lang="id">Ia membatasi arus. Tanpanya LED terbakar dan pin bisa rusak.</div></details>
+<details><summary lang="en">3. What are the colour bands of 220 Ω?</summary>
+<summary lang="ar">3. ما ألوان أشرطة 220 Ω؟</summary>
+<summary lang="id">3. Apa warna gelang resistor 220 Ω?</summary><div class="answer" lang="en">Red, red, brown (22 × 10).</div>
+<div class="answer" lang="ar">أحمر، أحمر، بني (22 × 10).</div>
+<div class="answer" lang="id">Merah, merah, cokelat (22 × 10).</div></details>
+<details><summary lang="en">4. You move the LED to pin 6. What do you change in the code?</summary>
+<summary lang="ar">4. نقلت الـ LED إلى الدبوس 6. ماذا تغيّر في الكود؟</summary>
+<summary lang="id">4. Kamu memindahkan LED ke pin 6. Apa yang diubah di kode?</summary><div class="answer" lang="en">Only <code>const int ledPin = 9;</code> → <code>const int ledPin = 6;</code></div>
+<div class="answer" lang="ar">فقط <code>const int ledPin = 9;</code> ← <code>const int ledPin = 6;</code></div>
+<div class="answer" lang="id">Hanya <code>const int ledPin = 9;</code> → <code>const int ledPin = 6;</code></div></details>
+<details><summary lang="en">5. What does <code>digitalWrite(ledPin, LOW);</code> do?</summary>
+<summary lang="ar">5. ماذا تفعل <code>digitalWrite(ledPin, LOW);</code>؟</summary>
+<summary lang="id">5. Apa yang dilakukan <code>digitalWrite(ledPin, LOW);</code>?</summary><div class="answer" lang="en">It sets the pin to 0 V, so no current flows and the LED is off.</div>
+<div class="answer" lang="ar">تجعل الدبوس 0 V، فلا يجري تيار ويكون الـ LED مطفأ.</div>
+<div class="answer" lang="id">Ia membuat pin menjadi 0 V, sehingga tidak ada arus dan LED mati.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td lang="en">Circuit</td>
+<td lang="ar">الدارة</td>
+<td lang="id">Rangkaian</td><td lang="en">pin → 220 Ω → LED long leg … short leg → GND</td>
+<td lang="ar">دبوس ← 220 Ω ← ساق LED الطويلة … القصيرة ← GND</td>
+<td lang="id">pin → 220 Ω → kaki panjang LED … kaki pendek → GND</td></tr>
+<tr><td><code>const int ledPin = 9;</code></td><td lang="en">Give the pin a name</td>
+<td lang="ar">أعطِ الدبوس اسماً</td>
+<td lang="id">Beri nama pada pin</td></tr>
+<tr><td><code>pinMode(ledPin, OUTPUT);</code></td><td lang="en">In setup: the pin gives power</td>
+<td lang="ar">في setup: الدبوس يعطي الطاقة</td>
+<td lang="id">Di setup: pin memberi daya</td></tr>
+<tr><td><code>digitalWrite(ledPin, HIGH);</code></td><td lang="en">LED on (5 V). <code>LOW</code> = off (0 V)</td>
+<td lang="ar">الـ LED يعمل (5 V). و <code>LOW</code> = مطفأ (0 V)</td>
+<td lang="id">LED nyala (5 V). <code>LOW</code> = mati (0 V)</td></tr>
+<tr><td lang="en">Safety</td>
+<td lang="ar">السلامة</td>
+<td lang="id">Keselamatan</td><td lang="en">Always a resistor. Unplug USB while you build</td>
+<td lang="ar">مقاومة دائماً. افصل USB أثناء البناء</td>
+<td lang="id">Selalu pakai resistor. Cabut USB saat membangun</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="1-6-your-own-functions.html" lang="en"><small>← Previous lesson</small>1.6 Your own functions</a>
+<a href="1-6-your-own-functions.html" lang="ar"><small>→ الدرس السابق</small>1.6 دوالّك الخاصة</a>
+<a href="1-6-your-own-functions.html" lang="id"><small>← Pelajaran sebelumnya</small>1.6 Fungsi buatanmu sendiri</a>
+<a class="next" href="2-2-traffic-light.html" lang="en"><small>Next lesson →</small>2.2 Many LEDs: traffic light</a>
+<a class="next" href="2-2-traffic-light.html" lang="ar"><small>الدرس التالي ←</small>2.2 عدة LED: إشارة مرور</a>
+<a class="next" href="2-2-traffic-light.html" lang="id"><small>Pelajaran berikutnya →</small>2.2 Banyak LED: lampu lalu lintas</a>
+</nav>
+<footer lang="en">Arduino · Part 2 · Lesson 2.1</footer>
+<footer lang="ar">Arduino · الجزء 2 · الدرس 2.1</footer>
+<footer lang="id">Arduino · Bagian 2 · Pelajaran 2.1</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -308,7 +568,7 @@ Circuit.wiring(document.getElementById("wiring21"), {
   parts: [ { type: "res", from: "3c", to: "7c", ohm: 220, label: "R1" }, { type: "led", anode: "7e", cathode: "8e", color: "#E2412E", label: "LED1", up: false } ],
   wires: [ { from: "D9", to: "3a", color: "#D9621E", lane: 0, n: 1 }, { from: "8a", to: "T-8", color: "#1B2A41", n: 2 }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1, n: 3 } ]
 });
-Circuit.pinmap(document.getElementById("pins21"), { y: 96, pins: [ { pin: "GND", text: "− rail (LED short leg)", color: "#1B2A41" }, { pin: "D9", text: "R1 220 Ω → LED long leg", color: "#D9621E" } ] });
+Circuit.pinmap(document.getElementById("pins21"), { y: 96, pins: [ { pin: "GND", text: I18N.t({"en":"− rail (LED short leg)","ar":"سكة − (الساق القصيرة للـ LED)","id":"rel − (kaki pendek LED)"}), color: "#1B2A41" }, { pin: "D9", text: I18N.t({"en":"R1 220 Ω → LED long leg","ar":"R1 220 Ω ← الساق الطويلة للـ LED","id":"R1 220 Ω → kaki panjang LED"}), color: "#D9621E" } ] });
 </script>
 <script>
 (function () {
@@ -316,7 +576,7 @@ Circuit.pinmap(document.getElementById("pins21"), { y: 96, pins: [ { pin: "GND",
   var NS = "http://www.w3.org/2000/svg";
 
   /* resistor lab */
-  var vals = [0, 100, 220, 1000, 10000, 100000], names = ["0 Ω (no resistor)", "100 Ω", "220 Ω", "1 kΩ", "10 kΩ", "100 kΩ"];
+  var vals = [0, 100, 220, 1000, 10000, 100000], names = [I18N.t({"en":"0 Ω (no resistor)","ar":"0 Ω (بلا مقاومة)","id":"0 Ω (tanpa resistor)"}), "100 Ω", "220 Ω", "1 kΩ", "10 kΩ", "100 kΩ"];
   var sel = document.getElementById("rSel");
   function rlab() {
     var R = vals[+sel.value], I = R === 0 ? Infinity : (5 - 2) / R * 1000; // mA, LED drops about 2 V
@@ -326,11 +586,11 @@ Circuit.pinmap(document.getElementById("pins21"), { y: 96, pins: [ { pin: "GND",
     glow.setAttribute("opacity", (b * 0.55).toFixed(2));
     led.setAttribute("fill", R === 0 ? "#3B3B3B" : b > 0.08 ? "#E2412E" : "#7A2A20");
     smoke.setAttribute("opacity", R === 0 ? 1 : 0);
-    document.getElementById("rI").textContent = R === 0 ? "current: far too much!" : "current: about " + (I >= 1 ? I.toFixed(0) : I.toFixed(2)) + " mA";
-    if (R === 0) { st.className = "rstat bad"; st.textContent = "The LED burns out and the pin can be damaged. Never do this!"; }
-    else if (R < 200) { st.className = "rstat bad"; st.textContent = "Too much current: the LED gets very bright and may break soon."; }
-    else if (R <= 1000) { st.className = "rstat ok"; st.textContent = R === 220 ? "Just right: bright and safe. Use 220 Ω." : "Safe, but a bit dim."; }
-    else { st.className = "rstat dim"; st.textContent = R >= 100000 ? "Almost no current: you cannot see the light." : "Safe, but very dim."; }
+    document.getElementById("rI").textContent = R === 0 ? I18N.t({"en":"current: far too much!","ar":"التيار: كبير جداً!","id":"arus: terlalu besar!"}) : I18N.f({"en": "current: about {i} mA", "ar": "التيار: نحو {i} mA", "id": "arus: sekitar {i} mA"}, { i: I >= 1 ? I.toFixed(0) : I.toFixed(2) });
+    if (R === 0) { st.className = "rstat bad"; st.textContent = I18N.t({"en":"The LED burns out and the pin can be damaged. Never do this!","ar":"يحترق الـ LED وقد يتلف الدبوس. لا تفعل هذا أبداً!","id":"LED terbakar dan pin bisa rusak. Jangan pernah melakukan ini!"}); }
+    else if (R < 200) { st.className = "rstat bad"; st.textContent = I18N.t({"en":"Too much current: the LED gets very bright and may break soon.","ar":"تيار زائد: يصبح الـ LED شديد السطوع وقد يتعطل قريباً.","id":"Arus berlebih: LED sangat terang dan mungkin segera rusak."}); }
+    else if (R <= 1000) { st.className = "rstat ok"; st.textContent = R === 220 ? I18N.t({"en":"Just right: bright and safe. Use 220 Ω.","ar":"مناسبة تماماً: ساطع وآمن. استخدم 220 Ω.","id":"Pas: terang dan aman. Pakai 220 Ω."}) : I18N.t({"en":"Safe, but a bit dim.","ar":"آمن، لكنه خافت قليلاً.","id":"Aman, tetapi agak redup."}); }
+    else { st.className = "rstat dim"; st.textContent = R >= 100000 ? I18N.t({"en":"Almost no current: you cannot see the light.","ar":"تيار ضعيف تقريباً: لا تستطيع رؤية الضوء.","id":"Arus hampir tidak ada: cahayanya tidak terlihat."}) : I18N.t({"en":"Safe, but very dim.","ar":"آمن، لكنه خافت جداً.","id":"Aman, tetapi sangat redup."}); }
   }
   sel.addEventListener("input", rlab); rlab();
 
@@ -354,7 +614,7 @@ Circuit.pinmap(document.getElementById("pins21"), { y: 96, pins: [ { pin: "GND",
   function anim() { off += 1.2; draw(); raf = on && !reduce ? requestAnimationFrame(anim) : null; }
   document.getElementById("flowBtn").addEventListener("click", function () {
     on = !on;
-    this.textContent = on ? "Pin 9: HIGH → make LOW" : "Pin 9: LOW → make HIGH";
+    this.textContent = on ? I18N.t({"en":"Pin 9: HIGH → make LOW","ar":"الدبوس 9: HIGH ← اجعله LOW","id":"Pin 9: HIGH → jadikan LOW"}) : I18N.t({"en":"Pin 9: LOW → make HIGH","ar":"الدبوس 9: LOW ← اجعله HIGH","id":"Pin 9: LOW → jadikan HIGH"});
     draw();
     if (on && !reduce && !raf) anim();
   });
@@ -367,91 +627,91 @@ Circuit.pinmap(document.getElementById("pins21"), { y: 96, pins: [ { pin: "GND",
 (function () {
   "use strict";
   var h = TaskKit.h;
-  var LED9 = [{ type: "led", pin: 9, color: "#E2412E", label: "red LED" }];
+  var LED9 = [{ type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"red LED","ar":"LED أحمر","id":"LED merah"}) }];
   function times(r, pin) {   // list of [time, on] changes for a pin
     return r.pinEvents(pin).map(function (e) { return [e.t, e.v]; });
   }
   function near(a, b) { return Math.abs(a - b) <= 2; }   // loop() itself takes about 1 ms
-  function needMode(pin) { return function (r) { return r.modes[pin] === 1 || "Add pinMode(" + pin + ", OUTPUT); in setup()."; }; }
+  function needMode(pin) { return function (r) { return r.modes[pin] === 1 || I18N.f({"en": "Add pinMode({pin}, OUTPUT); in setup().", "ar": "أضف pinMode({pin}, OUTPUT); في setup().", "id": "Tambahkan pinMode({pin}, OUTPUT); di setup()."}, { pin: pin }); }; }
 
   TaskKit.mount(document.getElementById("turn-parts"), {
     id: "arduino-2-1-turn-on", kind: "turn",
-    title: "Light it up",
-    html: "<p>The LED is on <b>pin 9</b>. Switch it on and keep it on. No blinking.</p>",
+    title: I18N.t({"en":"Light it up","ar":"أضئه","id":"Nyalakan"}),
+    html: I18N.t({"en":"<p>The LED is on <b>pin 9</b>. Switch it on and keep it on. No blinking.</p>","ar":"<p>الـ LED على <b>الدبوس 9</b>. شغّله وأبقِه يعمل. بلا وميض.</p>","id":"<p>LED ada di <b>pin 9</b>. Nyalakan dan biarkan menyala. Tanpa berkedip.</p>"}),
     parts: LED9,
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the red LED on pin 9 is on all the time.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the red LED on pin 9 is on all the time.","ar":"النتيجة: الـ LED الأحمر على الدبوس 9 يعمل طوال الوقت.","id":"Hasil: LED merah di pin 9 menyala terus."}),
     starter: "void setup() {\n  // set pin 9 as an output and switch it on\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 3 },
-    hints: ["pinMode(9, OUTPUT);", "digitalWrite(9, HIGH);"],
+    hints: [I18N.t({"en":"pinMode(9, OUTPUT);","ar":"pinMode(9, OUTPUT);","id":"pinMode(9, OUTPUT);"}), I18N.t({"en":"digitalWrite(9, HIGH);","ar":"digitalWrite(9, HIGH);","id":"digitalWrite(9, HIGH);"})],
     checks: [
-      { label: "Pin 9 is an OUTPUT", test: needMode(9) },
-      { label: "The LED on pin 9 is on", test: function (r) { return r.levelAt(9, r.time) === 255 || "The LED is off at the end."; } },
-      { label: "It never switches off", test: function (r) { return r.pinEvents(9).filter(function (e) { return !e.v; }).length === 0 || "Remove the LOW."; } }
+      { label: I18N.t({"en":"Pin 9 is an OUTPUT","ar":"الدبوس 9 هو OUTPUT","id":"Pin 9 adalah OUTPUT"}), test: needMode(9) },
+      { label: I18N.t({"en":"The LED on pin 9 is on","ar":"الـ LED على الدبوس 9 يعمل","id":"LED di pin 9 menyala"}), test: function (r) { return r.levelAt(9, r.time) === 255 || I18N.t({"en":"The LED is off at the end.","ar":"الـ LED مطفأ في النهاية.","id":"LED mati di akhir."}); } },
+      { label: I18N.t({"en":"It never switches off","ar":"لا ينطفئ أبداً","id":"Tidak pernah mati"}), test: function (r) { return r.pinEvents(9).filter(function (e) { return !e.v; }).length === 0 || I18N.t({"en":"Remove the LOW.","ar":"احذف LOW.","id":"Hapus LOW."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-build"), {
     id: "arduino-2-1-turn-once", kind: "turn",
-    title: "On for 3 seconds",
-    html: "<p>When the board starts, the LED on pin 9 is on for <b>3 seconds</b>, then it goes off and stays off. (Like a light in a stairway.) Print <code>Light on</code> and <code>Light off</code> at the right moments.</p>",
+    title: I18N.t({"en":"On for 3 seconds","ar":"يعمل 3 ثوانٍ","id":"Menyala 3 detik"}),
+    html: I18N.t({"en":"<p>When the board starts, the LED on pin 9 is on for <b>3 seconds</b>, then it goes off and stays off. (Like a light in a stairway.) Print <code>Light on</code> and <code>Light off</code> at the right moments.</p>","ar":"<p>عندما تبدأ اللوحة يعمل الـ LED على الدبوس 9 مدة <b>3 ثوانٍ</b> ثم ينطفئ ويبقى مطفأ. (مثل ضوء في درج.) اطبع <code>Light on</code> و <code>Light off</code> في اللحظتين المناسبتين.</p>","id":"<p>Saat papan mulai, LED di pin 9 menyala selama <b>3 detik</b>, lalu mati dan tetap mati. (Seperti lampu di tangga.) Cetak <code>Light on</code> dan <code>Light off</code> pada saat yang tepat.</p>"}),
     parts: LED9,
-    example: "Light on\nLight off", exampleTitle: "The Serial Monitor shows (and the LED is on for 3 seconds):",
+    example: "Light on\nLight off", exampleTitle: I18N.t({"en":"The Serial Monitor shows (and the LED is on for 3 seconds):","ar":"يعرض Serial Monitor (ويعمل الـ LED 3 ثوانٍ):","id":"Serial Monitor menampilkan (dan LED menyala 3 detik):"}),
     starter: "void setup() {\n  Serial.begin(9600);\n  pinMode(9, OUTPUT);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 3 },
-    hints: ["Everything happens once, so it all goes in setup().", "HIGH, print, delay(3000), LOW, print."],
+    hints: [I18N.t({"en":"Everything happens once, so it all goes in setup().","ar":"كل شيء يحدث مرة واحدة، فكله في setup().","id":"Semuanya terjadi sekali, jadi semuanya di setup()."}), I18N.t({"en":"HIGH, print, delay(3000), LOW, print.","ar":"HIGH، ثم اطبع، ثم delay(3000)، ثم LOW، ثم اطبع.","id":"HIGH, cetak, delay(3000), LOW, cetak."})],
     checks: [
-      { label: "Prints <code>Light on</code> then <code>Light off</code>", test: h.outIs("Light on\nLight off") },
-      { label: "The LED is on for 3 seconds", test: function (r) { var t = times(r, 9); return t.length === 2 && t[0][1] === 1 && t[1][1] === 0 && t[1][0] - t[0][0] === 3000 || "The LED must go on once and off 3000 ms later."; } },
-      { label: "Then it stays off", test: function (r) { return r.levelAt(9, r.time) === 0; } }
+      { label: I18N.t({"en":"Prints <code>Light on</code> then <code>Light off</code>","ar":"يطبع <code>Light on</code> ثم <code>Light off</code>","id":"Mencetak <code>Light on</code> lalu <code>Light off</code>"}), test: h.outIs("Light on\nLight off") },
+      { label: I18N.t({"en":"The LED is on for 3 seconds","ar":"الـ LED يعمل 3 ثوانٍ","id":"LED menyala selama 3 detik"}), test: function (r) { var t = times(r, 9); return t.length === 2 && t[0][1] === 1 && t[1][1] === 0 && t[1][0] - t[0][0] === 3000 || I18N.t({"en":"The LED must go on once and off 3000 ms later.","ar":"يجب أن يعمل الـ LED مرة واحدة وينطفئ بعد 3000 ms.","id":"LED harus menyala sekali dan mati 3000 ms kemudian."}); } },
+      { label: I18N.t({"en":"Then it stays off","ar":"ثم يبقى مطفأ","id":"Lalu tetap mati"}), test: function (r) { return r.levelAt(9, r.time) === 0; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-code"), {
     id: "arduino-2-1-turn-fast", kind: "turn",
-    title: "Fast blink",
-    html: "<p>Make the LED on pin 9 blink fast: <b>100 ms on, 100 ms off</b>, forever. Use the name <code>ledPin</code> for the pin.</p>",
+    title: I18N.t({"en":"Fast blink","ar":"وميض سريع","id":"Kedip cepat"}),
+    html: I18N.t({"en":"<p>Make the LED on pin 9 blink fast: <b>100 ms on, 100 ms off</b>, forever. Use the name <code>ledPin</code> for the pin.</p>","ar":"<p>اجعل الـ LED على الدبوس 9 يومض بسرعة: <b>100 ms يعمل، 100 ms ينطفئ</b>، إلى الأبد. استخدم الاسم <code>ledPin</code> للدبوس.</p>","id":"<p>Buat LED di pin 9 berkedip cepat: <b>100 ms nyala, 100 ms mati</b>, selamanya. Pakai nama <code>ledPin</code> untuk pinnya.</p>"}),
     parts: LED9,
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the LED flickers fast, 5 times every second.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the LED flickers fast, 5 times every second.","ar":"النتيجة: يرتجف الـ LED بسرعة، 5 مرات كل ثانية.","id":"Hasil: LED berkedip cepat, 5 kali setiap detik."}),
     starter: "const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(500);\n  digitalWrite(ledPin, LOW);\n  delay(500);\n}\n",
     run: { loops: 5 },
-    hints: ["Change only the two delays."],
+    hints: [I18N.t({"en":"Change only the two delays.","ar":"غيّر التأخيرين فقط.","id":"Ubah dua jeda saja."})],
     checks: [
-      { label: "On for 100 ms, off for 100 ms", test: function (r) { var t = times(r, 9); if (t.length < 6) return "The LED does not blink."; for (var i = 1; i < 6; i++) if (!near(t[i][0] - t[i - 1][0], 100)) return "One step lasts " + (t[i][0] - t[i - 1][0]) + " ms, not 100."; return true; } },
-      { label: "Uses the name <code>ledPin</code>", test: function (r) { return /digitalWrite\s*\(\s*ledPin/.test(r.nostr) || "Write digitalWrite(ledPin, ...)."; } }
+      { label: I18N.t({"en":"On for 100 ms, off for 100 ms","ar":"يعمل 100 ms وينطفئ 100 ms","id":"Nyala 100 ms, mati 100 ms"}), test: function (r) { var t = times(r, 9); if (t.length < 6) return I18N.t({"en":"The LED does not blink.","ar":"الـ LED لا يومض.","id":"LED tidak berkedip."}); for (var i = 1; i < 6; i++) if (!near(t[i][0] - t[i - 1][0], 100)) return I18N.f({"en": "One step lasts {n} ms, not 100.", "ar": "الخطوة الواحدة تستغرق {n} ms وليس 100.", "id": "Satu langkah berlangsung {n} ms, bukan 100."}, { n: t[i][0] - t[i - 1][0] }); return true; } },
+      { label: I18N.t({"en":"Uses the name <code>ledPin</code>","ar":"يستخدم الاسم <code>ledPin</code>","id":"Memakai nama <code>ledPin</code>"}), test: function (r) { return /digitalWrite\s*\(\s*ledPin/.test(r.nostr) || I18N.t({"en":"Write digitalWrite(ledPin, ...).","ar":"اكتب digitalWrite(ledPin, ...).","id":"Tulis digitalWrite(ledPin, ...)."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-tinker"), {
     id: "arduino-2-1-turn-move", kind: "turn",
-    title: "Move the LED to pin 6",
-    html: "<p>You moved the orange wire from pin 9 to <b>pin 6</b>. Change the code so the LED blinks again (500 ms on, 500 ms off). You should only need to change <b>one line</b>.</p>",
-    parts: [{ type: "led", pin: 6, color: "#E2412E", label: "red LED" }],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: the LED on pin 6 blinks every half second.",
+    title: I18N.t({"en":"Move the LED to pin 6","ar":"انقل الـ LED إلى الدبوس 6","id":"Pindahkan LED ke pin 6"}),
+    html: I18N.t({"en":"<p>You moved the orange wire from pin 9 to <b>pin 6</b>. Change the code so the LED blinks again (500 ms on, 500 ms off). You should only need to change <b>one line</b>.</p>","ar":"<p>نقلت السلك البرتقالي من الدبوس 9 إلى <b>الدبوس 6</b>. غيّر الكود ليومض الـ LED من جديد (500 ms يعمل، 500 ms ينطفئ). يجب أن تغيّر <b>سطراً واحداً</b> فقط.</p>","id":"<p>Kamu memindahkan kabel oranye dari pin 9 ke <b>pin 6</b>. Ubah kodenya supaya LED berkedip lagi (500 ms nyala, 500 ms mati). Kamu hanya perlu mengubah <b>satu baris</b>.</p>"}),
+    parts: [{ type: "led", pin: 6, color: "#E2412E", label: I18N.t({"en":"red LED","ar":"LED أحمر","id":"LED merah"}) }],
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: the LED on pin 6 blinks every half second.","ar":"النتيجة: الـ LED على الدبوس 6 يومض كل نصف ثانية.","id":"Hasil: LED di pin 6 berkedip setiap setengah detik."}),
     starter: "const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(ledPin, HIGH);\n  delay(500);\n  digitalWrite(ledPin, LOW);\n  delay(500);\n}\n",
     run: { loops: 3 },
-    hints: ["Change the number in const int ledPin = 9;"],
+    hints: [I18N.t({"en":"Change the number in const int ledPin = 9;","ar":"غيّر الرقم في const int ledPin = 9;","id":"Ubah angka di const int ledPin = 9;"})],
     checks: [
-      { label: "The LED on pin 6 blinks", test: function (r) { return r.onCount(6) >= 3 || "Nothing happens on pin 6."; } },
-      { label: "Nothing happens on pin 9 any more", test: function (r) { return r.onCount(9) === 0; } },
-      { label: "Pin 6 is an OUTPUT", test: needMode(6) }
+      { label: I18N.t({"en":"The LED on pin 6 blinks","ar":"الـ LED على الدبوس 6 يومض","id":"LED di pin 6 berkedip"}), test: function (r) { return r.onCount(6) >= 3 || I18N.t({"en":"Nothing happens on pin 6.","ar":"لا يحدث شيء على الدبوس 6.","id":"Tidak terjadi apa-apa di pin 6."}); } },
+      { label: I18N.t({"en":"Nothing happens on pin 9 any more","ar":"لا يحدث شيء على الدبوس 9 بعد الآن","id":"Tidak ada lagi yang terjadi di pin 9"}), test: function (r) { return r.onCount(9) === 0; } },
+      { label: I18N.t({"en":"Pin 6 is an OUTPUT","ar":"الدبوس 6 هو OUTPUT","id":"Pin 6 adalah OUTPUT"}), test: needMode(6) }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-2-1-test", kind: "project",
-    title: "Heartbeat light",
-    html: "<p>The LED on pin 9 beats like a heart, forever: <b>on 100 ms, off 100 ms, on 100 ms, off 700 ms</b>. Each beat (the two flashes) takes 1 second. Print <code>beat</code> once at the start of every beat. Use a name for the pin.</p>",
+    title: I18N.t({"en":"Heartbeat light","ar":"ضوء نبض القلب","id":"Lampu detak jantung"}),
+    html: I18N.t({"en":"<p>The LED on pin 9 beats like a heart, forever: <b>on 100 ms, off 100 ms, on 100 ms, off 700 ms</b>. Each beat (the two flashes) takes 1 second. Print <code>beat</code> once at the start of every beat. Use a name for the pin.</p>","ar":"<p>الـ LED على الدبوس 9 ينبض كالقلب إلى الأبد: <b>يعمل 100 ms، ينطفئ 100 ms، يعمل 100 ms، ينطفئ 700 ms</b>. كل نبضة (الوميضتان) تستغرق ثانية واحدة. اطبع <code>beat</code> مرة واحدة في بداية كل نبضة. واستخدم اسماً للدبوس.</p>","id":"<p>LED di pin 9 berdetak seperti jantung, selamanya: <b>nyala 100 ms, mati 100 ms, nyala 100 ms, mati 700 ms</b>. Setiap detak (dua kedipan) berlangsung 1 detik. Cetak <code>beat</code> sekali di awal setiap detak. Pakai nama untuk pinnya.</p>"}),
     parts: LED9,
-    example: "beat\nbeat\nbeat\n...", exampleTitle: "The Serial Monitor shows (one beat per second):", exampleNote: "The LED flashes twice quickly, then rests.",
+    example: "beat\nbeat\nbeat\n...", exampleTitle: I18N.t({"en":"The Serial Monitor shows (one beat per second):","ar":"يعرض Serial Monitor (نبضة واحدة كل ثانية):","id":"Serial Monitor menampilkan (satu detak per detik):"}), exampleNote: I18N.t({"en":"The LED flashes twice quickly, then rests.","ar":"يومض الـ LED وميضتين سريعتين ثم يرتاح.","id":"LED berkedip dua kali dengan cepat, lalu istirahat."}),
     starter: "// Heartbeat light\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 4 },
-    hints: ["const int ledPin = 9; at the top, pinMode in setup().", "In loop(): Serial.println(\"beat\"); then HIGH, delay(100), LOW, delay(100), HIGH, delay(100), LOW, delay(700)."],
+    hints: [I18N.t({"en":"const int ledPin = 9; at the top, pinMode in setup().","ar":"const int ledPin = 9; في الأعلى، و pinMode في setup().","id":"const int ledPin = 9; di bagian atas, dan pinMode di setup()."}), I18N.t({"en":"In loop(): Serial.println(\"beat\"); then HIGH, delay(100), LOW, delay(100), HIGH, delay(100), LOW, delay(700).","ar":"في loop(): Serial.println(\"beat\"); ثم HIGH، delay(100)، LOW، delay(100)، HIGH، delay(100)، LOW، delay(700).","id":"Di loop(): Serial.println(\"beat\"); lalu HIGH, delay(100), LOW, delay(100), HIGH, delay(100), LOW, delay(700)."})],
     checks: [
-      { label: "Prints <code>beat</code> once per second", test: function (r) { var n = r.lines.filter(function (l) { return l.trim() === "beat"; }).length; return n >= 3 && n === r.lines.length || "Print only the word beat, once at the start of loop()."; } },
-      { label: "Two short flashes of 100 ms", test: function (r) { var t = times(r, 9); return t.length >= 4 && near(t[1][0] - t[0][0], 100) && near(t[2][0] - t[1][0], 100) && near(t[3][0] - t[2][0], 100) || "Check: on 100, off 100, on 100."; } },
-      { label: "Then a rest of 700 ms (one beat = 1 second)", test: function (r) { var t = times(r, 9); return t.length >= 5 && near(t[4][0] - t[3][0], 700) && near(t[4][0] - t[0][0], 1000) || "After the second flash, the LED is off for 700 ms."; } },
-      { label: "Uses a name for the pin (<code>const int</code>)", test: h.codeHas(/const\s+int\s+\w+\s*=\s*9/) },
-      { label: "Pin 9 is an OUTPUT", test: needMode(9) }
+      { label: I18N.t({"en":"Prints <code>beat</code> once per second","ar":"يطبع <code>beat</code> مرة كل ثانية","id":"Mencetak <code>beat</code> sekali per detik"}), test: function (r) { var n = r.lines.filter(function (l) { return l.trim() === "beat"; }).length; return n >= 3 && n === r.lines.length || I18N.t({"en":"Print only the word beat, once at the start of loop().","ar":"اطبع كلمة beat فقط، مرة واحدة في بداية loop().","id":"Cetak hanya kata beat, sekali di awal loop()."}); } },
+      { label: I18N.t({"en":"Two short flashes of 100 ms","ar":"وميضتان قصيرتان مدة كل منهما 100 ms","id":"Dua kedipan pendek, masing-masing 100 ms"}), test: function (r) { var t = times(r, 9); return t.length >= 4 && near(t[1][0] - t[0][0], 100) && near(t[2][0] - t[1][0], 100) && near(t[3][0] - t[2][0], 100) || I18N.t({"en":"Check: on 100, off 100, on 100.","ar":"افحص: يعمل 100، ينطفئ 100، يعمل 100.","id":"Periksa: nyala 100, mati 100, nyala 100."}); } },
+      { label: I18N.t({"en":"Then a rest of 700 ms (one beat = 1 second)","ar":"ثم راحة 700 ms (النبضة الواحدة = ثانية)","id":"Lalu istirahat 700 ms (satu detak = 1 detik)"}), test: function (r) { var t = times(r, 9); return t.length >= 5 && near(t[4][0] - t[3][0], 700) && near(t[4][0] - t[0][0], 1000) || I18N.t({"en":"After the second flash, the LED is off for 700 ms.","ar":"بعد الوميضة الثانية يبقى الـ LED مطفأً 700 ms.","id":"Setelah kedipan kedua, LED mati selama 700 ms."}); } },
+      { label: I18N.t({"en":"Uses a name for the pin (<code>const int</code>)","ar":"يستخدم اسماً للدبوس (<code>const int</code>)","id":"Memakai nama untuk pin (<code>const int</code>)"}), test: h.codeHas(/const\s+int\s+\w+\s*=\s*9/) },
+      { label: I18N.t({"en":"Pin 9 is an OUTPUT","ar":"الدبوس 9 هو OUTPUT","id":"Pin 9 adalah OUTPUT"}), test: needMode(9) }
     ]
   });
 })();
