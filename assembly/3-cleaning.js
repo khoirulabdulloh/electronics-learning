@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var T = window.I18N ? window.I18N.t : function (o) { return o.en; };
-  var good = (document.getElementById("jt-good") || {}).innerHTML || "";
+  var gt = document.getElementById("jt-good"), good = gt && gt.content.querySelector("svg") ? gt.content.querySelector("svg").innerHTML : "";
 
   /* ---------- try it: cleaning simulator ---------- */
   var FLUX = [["ro", { en: "Rosin (RO)", ar: "راتنج (RO)", id: "Rosin (RO)" }], ["nc", { en: "No-clean", ar: "بدون تنظيف", id: "No-clean" }], ["oa", { en: "Water-soluble (OA)", ar: "قابل للذوبان في الماء (OA)", id: "Larut air (OA)" }]];

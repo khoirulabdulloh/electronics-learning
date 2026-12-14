@@ -24,11 +24,14 @@ You do not need a GitHub account or any download to use the lessons.
 |---|---|---|
 | `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, op-amps, 555 and PWM, digital logic | Modules 1–6 done; older lessons 1–2 + capacitor lab (English) |
 | `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
+| `design/` | Circuit design (English, العربية, Indonesia): read and draw schematics, LTspice, PCB basics | Modules 1–5 done; 6 symbols/footprints from a datasheet, 7 PCB for production planned |
+| `assembly/` | Assembly (English, العربية, Indonesia): IPC standards, through-hole soldering, cleaning, testing | Modules 1–4 done; 5 SMD, 6 wires and connectors planned |
+| `faults/` | Fault finding and repair (English, العربية, Indonesia): expected values, finding faults, evidence, repair, modification | Modules 1–5 done; 6 digital faults, 7 mock test planned |
 | `arduino/` | Arduino: from installing the IDE to final projects | Parts 0–6 done (complete) |
 | `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL | Modules 1–5 done |
 | `arm/` | ARM microcontrollers | Coming soon |
 
-Basic electronics, Instruments and Embedded patterns: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
+Basic electronics, Instruments, Circuit design, Assembly, Fault finding and Embedded patterns: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
 
 Arduino plan: Part 0 getting ready · 1 code basics (Serial Monitor) · 2 light and switches · 3 sensors · 4 sound and motion · 5 displays and inputs · 6 final projects.
 
@@ -45,6 +48,9 @@ index.html        dashboard
 assets/           shared style.css, common.js, icon.svg
 basics/           Basic electronics course
 instruments/      Instruments course (3 languages; instruments on the page: assets/instruments.js)
+design/           Circuit design course (3 languages; small SPICE in assets/practice.js)
+assembly/         Assembly course (3 languages)
+faults/           Fault finding course (3 languages; training board FB-1 in assets/fb1.js)
 arduino/          Arduino course
 embedded/         Embedded patterns course (3 languages, assets/i18n.js)
 templates/        lesson-template.html (start of every new lesson)

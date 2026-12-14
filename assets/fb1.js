@@ -91,9 +91,9 @@
       /* C1 */
       '<g class="pt" data-part="C1"><path d="M390 176 H430 M390 192 H430" stroke="' + ink + '" stroke-width="4"/><text x="380" y="180" font-size="14" font-weight="700" fill="' + ink + '" text-anchor="end">C1</text><text x="380" y="198" font-size="12" fill="#4A5A72" text-anchor="end">100 nF</text></g>' +
       /* R1 R2 (IEC boxes) */
-      '<g class="pt" data-part="R1"><rect x="479" y="108" width="22" height="46" rx="2" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="466" y="126" font-size="14" font-weight="700" fill="' + ink + '" text-anchor="end">R1</text><text x="466" y="142" font-size="12" fill="#4A5A72" text-anchor="end">10 kΩ</text></g>' +
-      '<g class="pt" data-part="R2"><rect x="479" y="208" width="22" height="46" rx="2" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="466" y="226" font-size="14" font-weight="700" fill="' + ink + '" text-anchor="end">R2</text><text x="466" y="242" font-size="12" fill="#4A5A72" text-anchor="end">10 kΩ</text></g>' +
-      '<g class="pt" data-part="R3"><rect x="579" y="108" width="22" height="46" rx="2" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="610" y="126" font-size="14" font-weight="700" fill="' + ink + '">R3</text><text x="610" y="142" font-size="12" fill="#4A5A72">330 Ω</text></g>' +
+      '<g class="pt" data-part="R1"><rect x="479" y="108" width="22" height="46" rx="2" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="466" y="126" font-size="14" font-weight="700" fill="' + ink + '" text-anchor="end">R1</text><text class="fb-v" data-r="R1" x="466" y="142" font-size="12" fill="#4A5A72" text-anchor="end">10 kΩ</text></g>' +
+      '<g class="pt" data-part="R2"><rect x="479" y="208" width="22" height="46" rx="2" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="466" y="226" font-size="14" font-weight="700" fill="' + ink + '" text-anchor="end">R2</text><text class="fb-v" data-r="R2" x="466" y="242" font-size="12" fill="#4A5A72" text-anchor="end">10 kΩ</text></g>' +
+      '<g class="pt" data-part="R3"><rect x="579" y="108" width="22" height="46" rx="2" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text x="610" y="126" font-size="14" font-weight="700" fill="' + ink + '">R3</text><text class="fb-v" data-r="R3" x="610" y="142" font-size="12" fill="#4A5A72">330 Ω</text></g>' +
       /* D2 LED, anode up */
       '<g class="pt" data-part="D2"><circle class="fb-glow" cx="590" cy="218" r="24" fill="#E2412E" opacity="0"/><path class="fb-led" d="M574 202 H606 L590 230 Z" fill="#F2B8B8" stroke="' + ink + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M574 232 H606" stroke="' + ink + '" stroke-width="3.5"/>' +
         '<g stroke="#C62F2F" stroke-width="2" fill="#C62F2F"><path d="M610 208 L626 198"/><path d="M626 198 l-7 1 l4 5 z"/><path d="M612 220 L628 210"/><path d="M628 210 l-7 1 l4 5 z"/></g>' +
@@ -180,6 +180,10 @@
       log = []; seen = {}; lastKey = ""; logEl.textContent = ""; if (lookMsg) lookMsg.textContent = "";
       meter.set({});
     }
+    function labels() {
+      wrap.querySelectorAll("text.fb-v").forEach(function (t) { var r = values[t.getAttribute("data-r")]; t.textContent = r >= 1000 ? (r / 1000) + " kΩ" : r + " Ω"; });
+    }
+    labels();
     function measured(tp, black) { return seen["V:" + tp + "-" + (black || "GND")] !== undefined || (!black && seen["V:GND-" + tp] !== undefined); }
     var api = {
       el: el, dmm: meter,
@@ -187,7 +191,7 @@
       measured: measured,
       setFault: function (id) { fault = id; rebuild(); },
       newFault: function () { fault = pick(fault); rebuild(); },
-      setValues: function (v) { Object.keys(v).forEach(function (k) { values[k] = v[k]; }); rebuild(); },
+      setValues: function (v) { Object.keys(v).forEach(function (k) { values[k] = v[k]; }); labels(); rebuild(); },
       circuit: function () { return C; }
     };
     paintLed();

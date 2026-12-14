@@ -2,6 +2,27 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-14 (Circuit design, Assembly, Fault finding)
+
+### Added
+- **Three new courses** in English, Arabic and Indonesian, with the same 7 steps as Instruments. Every task is checked
+  on the page, every module has a printable job sheet (🖨 button prints only the sheet). Standards (IPC-2221,
+  IPC-A-610, J-STD-001, IPC-7711/7721) are explained in simple words and marked "trainer: check" where limits matter.
+  - **Circuit design** (`design/`): 1 read a schematic (IEC/ANSI symbols, designators, nets, board FB-1), 2 draw a
+    schematic to the standard (find 6 mistakes, CAD order, ERC, revisions), 3 LTspice first simulation (.tran, PULSE,
+    cursor, SPICE units, τ), 4 LTspice competition format (.ac with AC 1, .meas, .step, .four/THD), 5 PCB basics
+    (IPC-2221 track width calculator, find 6 layout errors, footprints, DRC).
+  - **Assembly** (`assembly/`): 1 IPC standards (gallery of 9 joints, rate joints, classes, wetting angle, hole fill),
+    2 through-hole soldering (soldering simulator, 8 steps, polarity on a board), 3 cleaning (flux types, cleaning
+    simulator, find residue), 4 testing after assembly (power-off Ω check, safe power-up with current limit, test
+    points, test record).
+  - **Fault finding** (`faults/`): 1 expected values and bands, 2 find the fault (half-splitting, fault signatures,
+    random faults on FB-1), 3 record evidence (10-field fault record, printable), 4 repair (replace and retest, rework
+    vs repair), 5 modification (E24 values, new R2/R3, change note).
+- Shared tools: `assets/practice.js` (click-to-mark pictures, put-in-order lists, explore pictures, a very small
+  LTspice-style simulator, job sheet printing), `assets/practice.css`, `assets/fb1.js` (training board FB-1 with
+  7 faults, measured with the multimeter from `instruments.js`).
+- Dashboard: cards for the three courses (Courses 3–5); Arduino, Embedded patterns and ARM are now Courses 6–8.
 ## 2026-12-14 (Embedded patterns 3–5, function generator)
 
 ### Added

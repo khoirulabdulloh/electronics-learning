@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var T = window.I18N ? window.I18N.t : function (o) { return o.en; };
-  function tpl(k) { var t = document.getElementById("jt-" + k); return '<svg viewBox="0 0 160 120" aria-hidden="true">' + (t ? t.innerHTML : "") + "</svg>"; }
+  function tpl(k) { var t = document.getElementById("jt-" + k); return t ? t.innerHTML : ""; }
 
   /* ---------- try it: soldering simulator ---------- */
   var MELT = { pb: 183, free: 218 };
