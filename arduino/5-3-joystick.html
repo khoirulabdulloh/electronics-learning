@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="عصا التحكم" data-title-id="Joystick" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Joystick</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .joy-lab { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
   .pad { position: relative; width: 200px; height: 200px; flex: none; border-radius: 16px; background: #1B2A41; touch-action: none; cursor: grab; }
@@ -21,123 +22,256 @@
   .kv { font-family: Consolas, monospace; font-size: 1rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-wrap: anywhere; }
   .kv b { color: var(--amp); }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 5</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 5.3</span>
-      <h1>Joystick</h1>
-      <p>A joystick is <mark>two knobs and a button</mark> in one: left–right, up–down, and a click when you push it down. You read it with what you already know, and steer a servo with it.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
-        <rect width="460" height="240" fill="#fff"/>
-        <rect x="20" y="20" width="100" height="200" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="214" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">5V</text><text x="114" y="84">A0</text><text x="114" y="124">A1</text><text x="114" y="164">D2</text><text x="114" y="194">GND</text></g>
-        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C62F2F"/><path d="M120 80 H270" stroke="#7A4BC2"/><path d="M120 120 H270" stroke="#2563C9"/><path d="M120 160 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
-        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="195" y="72">left – right</text><text x="195" y="112">up – down</text><text x="195" y="152">click</text></g>
-        <rect x="270" y="20" width="170" height="200" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="10" fill="#1B2A41"><text x="278" y="44">+5V</text><text x="278" y="84">VRx</text><text x="278" y="124">VRy</text><text x="278" y="164">SW</text><text x="278" y="194">GND</text></g>
-        <rect x="330" y="60" width="96" height="96" rx="10" fill="#1B2A41"/>
-        <circle cx="378" cy="108" r="30" fill="#0F1726" stroke="#4A5A72" stroke-width="2"/>
-        <circle cx="388" cy="100" r="17" fill="#2B3A52" stroke="#8C99AB" stroke-width="3"/>
-        <text x="378" y="180" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">Joystick</text>
-        <text x="378" y="196" font-size="11" fill="#4A5A72" text-anchor="middle">module</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: read X and Y</a></li>
-      <li><a href="#dirs">2. Which way?</a></li>
-      <li><a href="#click">3. The click button</a></li>
-      <li><a href="#steer">4. Steer a servo</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Joystick module</b><span>5 pins: GND, +5V, VRx, VRy, SW. Tinkercad has no joystick: use <b>two knobs</b> and a <b>push button</b> instead (see Part 1).</span></div>
-      <div><b>Servo + jumper wires</b><span>The servo from Lesson 4.3 for Part 4 and the test project.</span></div>
-      <div><b>No new library</b><span>Only <code>analogRead</code>, <code>digitalRead</code> and <code>Servo</code>.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Axis</strong> – one direction of movement: X is left–right, Y is up–down</li>
-      <li><strong>VRx, VRy</strong> – the two knobs inside the joystick. Each gives 0 … 1023, about 512 in the middle</li>
-      <li><strong>SW</strong> – switch: the button you press by pushing the stick down</li>
-      <li><strong>Dead zone</strong> – a range around the middle that counts as "not moved", because the stick never rests at exactly 512</li>
-      <li><strong>char</strong> – a variable that holds one letter, like <code>'L'</code> (single quotes)</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: read X and Y</h2>
-    <p class="lead">Each axis is a knob, just like in Lesson 3.1. <mark>VRx goes to A0</mark>, <mark>VRy to A1</mark>, SW to pin 2.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:580px">
-      <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to +5V, A0 to VRx, A1 to VRy, D2 to SW, GND to GND of the joystick module">
-        <rect width="460" height="240" fill="#fff"/>
-        <rect x="20" y="20" width="100" height="200" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="214" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="44">5V</text><text x="114" y="84">A0</text><text x="114" y="124">A1</text><text x="114" y="164">D2</text><text x="114" y="194">GND</text></g>
-        <g stroke-width="3" fill="none"><path d="M120 40 H270" stroke="#C62F2F"/><path d="M120 80 H270" stroke="#7A4BC2"/><path d="M120 120 H270" stroke="#2563C9"/><path d="M120 160 H270" stroke="#1E8C5A"/><path d="M120 190 H270" stroke="#1B2A41"/></g>
-        <g font-size="10" fill="#4A5A72" text-anchor="middle"><text x="195" y="72">left – right</text><text x="195" y="112">up – down</text><text x="195" y="152">click</text></g>
-        <rect x="270" y="20" width="170" height="200" rx="6" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g font-size="10" fill="#1B2A41"><text x="278" y="44">+5V</text><text x="278" y="84">VRx</text><text x="278" y="124">VRy</text><text x="278" y="164">SW</text><text x="278" y="194">GND</text></g>
-        <rect x="330" y="60" width="96" height="96" rx="10" fill="#1B2A41"/>
-        <circle cx="378" cy="108" r="30" fill="#0F1726" stroke="#4A5A72" stroke-width="2"/>
-        <circle cx="388" cy="100" r="17" fill="#2B3A52" stroke="#8C99AB" stroke-width="3"/>
-        <text x="378" y="180" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">Joystick</text>
-        <text x="378" y="196" font-size="11" fill="#4A5A72" text-anchor="middle">module</text>
-      </svg>
-      <figcaption>Schematic. Two analog wires (X, Y), one digital wire (click), and power.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring53" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: joystick plug in 6g to 10g (SW, VRy, VRx, +5V, GND); D2 to 6f; A1 to 7j; A0 to 8j; 9j to the bottom plus rail; 10j to the bottom minus rail; board GND and 5V to the bottom rails"></svg>
-      <figcaption>Wiring diagram. The joystick cable plugs into row g. You can also use female–male wires straight to the board. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins53" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: D2 on the top header; 5V, GND, A0 and A1 on the bottom header"></svg>
-      <figcaption>Pin map: <b>D2</b> on the top row; <b>5V, GND, A0, A1</b> on the bottom row. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Joystick pin</th><th>Colour</th><th>Breadboard</th><th>Board</th></tr></thead><tbody>
-      <tr><td>SW</td><td>green</td><td>column 6 (6f)</td><td>D2</td></tr>
-      <tr><td>VRy</td><td>blue</td><td>column 7 (7j)</td><td>A1</td></tr>
-      <tr><td>VRx</td><td>purple</td><td>column 8 (8j)</td><td>A0</td></tr>
-      <tr><td>+5V</td><td>red</td><td>column 9 → bottom + rail</td><td>5V</td></tr>
-      <tr><td>GND</td><td>black</td><td>column 10 → bottom − rail</td><td>GND</td></tr>
-    </tbody></table></div>
-    <div class="note"><strong>In Tinkercad</strong><p>There is no joystick. Use two <b>potentiometers</b>: the middle leg of the first to A0 (X), of the second to A1 (Y), outer legs to 5V and GND. Add a <b>push button</b> from pin 2 to GND for SW. The code is the same.</p></div>
-    <div class="lab joy-lab">
-      <div class="pad" id="pad" tabindex="0" role="slider" aria-label="Joystick: drag, or use the arrow keys" aria-valuetext="X 512, Y 512">
-        <div class="zone"></div><div class="knob" id="knob"></div>
-        <small style="left:6px;top:92px">left</small><small style="right:6px;top:92px">right</small><small style="left:88px;top:4px">up</small><small style="left:80px;bottom:4px">down</small>
-      </div>
-      <div class="side">
-        <h3>Try it: move the stick</h3>
-        <div class="kv" id="joyOut" aria-live="polite"></div>
-        <p>Drag the stick (or click it and use the arrow keys). Let go and it springs back to the middle. The dashed box is the dead zone: 300 to 700.</p>
-      </div>
-    </div>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 5</span>
+<span class="crumb" lang="ar">Arduino · الجزء 5</span>
+<span class="crumb" lang="id">Arduino · Bagian 5</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 5.3</span>
+<span class="part-num" lang="ar">الدرس 5.3</span>
+<span class="part-num" lang="id">Pelajaran 5.3</span>
+<h1 lang="en">Joystick</h1>
+<h1 lang="ar">عصا التحكم</h1>
+<h1 lang="id">Joystick</h1>
+<p lang="en">A joystick is <mark>two knobs and a button</mark> in one: left–right, up–down, and a click when you push it down. You read it with what you already know, and steer a servo with it.</p>
+<p lang="ar">عصا التحكم هي <mark>مقبضان وزر</mark> في واحد: يسار–يمين، وأعلى–أسفل، ونقرة عندما تضغطها للأسفل. تقرؤها بما تعرفه، وتوجّه بها سيرفو.</p>
+<p lang="id">Joystick adalah <mark>dua knop dan satu tombol</mark> dalam satu: kiri–kanan, atas–bawah, dan klik saat ditekan ke bawah. Kamu membacanya dengan yang sudah kamu tahu, dan mengarahkan servo dengannya.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="460"></rect>
+<rect fill="#E0F3F4" height="200" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="20"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="214">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="44">5V</text><text x="114" y="84">A0</text><text x="114" y="124">A1</text><text x="114" y="164">D2</text><text x="114" y="194">GND</text></g>
+<g fill="none" stroke-width="3"><path d="M120 40 H270" stroke="#C62F2F"></path><path d="M120 80 H270" stroke="#7A4BC2"></path><path d="M120 120 H270" stroke="#2563C9"></path><path d="M120 160 H270" stroke="#1E8C5A"></path><path d="M120 190 H270" stroke="#1B2A41"></path></g>
+<g fill="#4A5A72" font-size="10" text-anchor="middle"><text lang="en" x="195" y="72">left – right</text>
+<text lang="ar" x="195" y="72">يسار – يمين</text>
+<text lang="id" x="195" y="72">kiri – kanan</text><text lang="en" x="195" y="112">up – down</text>
+<text lang="ar" x="195" y="112">أعلى – أسفل</text>
+<text lang="id" x="195" y="112">atas – bawah</text><text lang="en" x="195" y="152">click</text>
+<text lang="ar" x="195" y="152">نقرة</text>
+<text lang="id" x="195" y="152">klik</text></g>
+<rect fill="#fff" height="200" rx="6" stroke="#1B2A41" stroke-width="3" width="170" x="270" y="20"></rect>
+<g fill="#1B2A41" font-size="10"><text x="278" y="44">+5V</text><text x="278" y="84">VRx</text><text x="278" y="124">VRy</text><text x="278" y="164">SW</text><text x="278" y="194">GND</text></g>
+<rect fill="#1B2A41" height="96" rx="10" width="96" x="330" y="60"></rect>
+<circle cx="378" cy="108" fill="#0F1726" r="30" stroke="#4A5A72" stroke-width="2"></circle>
+<circle cx="388" cy="100" fill="#2B3A52" r="17" stroke="#8C99AB" stroke-width="3"></circle>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="378" y="180">Joystick</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="378" y="180">عصا تحكم</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="378" y="180">Joystick</text>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="378" y="196">module</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="378" y="196">وحدة</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="378" y="196">modul</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: read X and Y</a>
+<a href="#build" lang="ar">1. ابنِ: اقرأ X و Y</a>
+<a href="#build" lang="id">1. Rangkai: baca X dan Y</a></li>
+<li><a href="#dirs" lang="en">2. Which way?</a>
+<a href="#dirs" lang="ar">2. أي اتجاه؟</a>
+<a href="#dirs" lang="id">2. Ke arah mana?</a></li>
+<li><a href="#click" lang="en">3. The click button</a>
+<a href="#click" lang="ar">3. زر النقر</a>
+<a href="#click" lang="id">3. Tombol klik</a></li>
+<li><a href="#steer" lang="en">4. Steer a servo</a>
+<a href="#steer" lang="ar">4. وجّه سيرفو</a>
+<a href="#steer" lang="id">4. Arahkan servo</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Joystick module</b>
+<b lang="ar">وحدة عصا تحكم</b>
+<b lang="id">Modul joystick</b><span lang="en">5 pins: GND, +5V, VRx, VRy, SW. Tinkercad has no joystick: use <b>two knobs</b> and a <b>push button</b> instead (see Part 1).</span>
+<span lang="ar">5 دبابيس: GND و +5V و VRx و VRy و SW. لا يوجد في Tinkercad عصا تحكم: استخدم <b>مقبضين</b> و<b>زر ضغط</b> بدلاً منها (انظر الجزء 1).</span>
+<span lang="id">5 pin: GND, +5V, VRx, VRy, SW. Tinkercad tidak punya joystick: pakai <b>dua knop</b> dan <b>satu tombol tekan</b> sebagai gantinya (lihat Bagian 1).</span></div>
+<div><b lang="en">Servo + jumper wires</b>
+<b lang="ar">سيرفو + أسلاك توصيل</b>
+<b lang="id">Servo + kabel jumper</b><span lang="en">The servo from Lesson 4.3 for Part 4 and the test project.</span>
+<span lang="ar">السيرفو من الدرس 4.3 للجزء 4 ومشروع الاختبار.</span>
+<span lang="id">Servo dari Pelajaran 4.3 untuk Bagian 4 dan proyek uji.</span></div>
+<div><b lang="en">No new library</b>
+<b lang="ar">لا مكتبة جديدة</b>
+<b lang="id">Tanpa pustaka baru</b><span lang="en">Only <code>analogRead</code>, <code>digitalRead</code> and <code>Servo</code>.</span>
+<span lang="ar">فقط <code>analogRead</code> و<code>digitalRead</code> و<code>Servo</code>.</span>
+<span lang="id">Hanya <code>analogRead</code>, <code>digitalRead</code>, dan <code>Servo</code>.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Axis</strong> – one direction of movement: X is left–right, Y is up–down</li>
+<li lang="ar"><strong>المحور (Axis)</strong> – اتجاه حركة واحد: X يسار–يمين، و Y أعلى–أسفل</li>
+<li lang="id"><strong>Sumbu (Axis)</strong> – satu arah gerak: X kiri–kanan, Y atas–bawah</li>
+<li lang="en"><strong>VRx, VRy</strong> – the two knobs inside the joystick. Each gives 0 … 1023, about 512 in the middle</li>
+<li lang="ar"><strong>VRx و VRy</strong> – المقبضان داخل عصا التحكم. يعطي كل منهما 0 … 1023، ونحو 512 في المنتصف</li>
+<li lang="id"><strong>VRx, VRy</strong> – dua knop di dalam joystick. Masing-masing memberi 0 … 1023, sekitar 512 di tengah</li>
+<li lang="en"><strong>SW</strong> – switch: the button you press by pushing the stick down</li>
+<li lang="ar"><strong>SW</strong> – مفتاح: الزر الذي تضغطه بدفع العصا للأسفل</li>
+<li lang="id"><strong>SW</strong> – saklar: tombol yang kamu tekan dengan mendorong tuas ke bawah</li>
+<li lang="en"><strong>Dead zone</strong> – a range around the middle that counts as "not moved", because the stick never rests at exactly 512</li>
+<li lang="ar"><strong>المنطقة الميتة (Dead zone)</strong> – مدى حول المنتصف يُعدّ "لم يتحرك"، لأن العصا لا تستقر أبداً عند 512 تماماً</li>
+<li lang="id"><strong>Zona mati (Dead zone)</strong> – rentang di sekitar tengah yang dianggap "tidak bergerak", karena tuas tidak pernah diam tepat di 512</li>
+<li lang="en"><strong>char</strong> – a variable that holds one letter, like <code>'L'</code> (single quotes)</li>
+<li lang="ar"><strong>char</strong> – متغيّر يحمل حرفاً واحداً، مثل <code>'L'</code> (علامتا اقتباس مفردتان)</li>
+<li lang="id"><strong>char</strong> – variabel yang menyimpan satu huruf, seperti <code>'L'</code> (tanda kutip tunggal)</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: read X and Y</h2>
+<h2 lang="ar">ابنِ: اقرأ X و Y</h2>
+<h2 lang="id">Rangkai: baca X dan Y</h2>
+<p class="lead" lang="en">Each axis is a knob, just like in Lesson 3.1. <mark>VRx goes to A0</mark>, <mark>VRy to A1</mark>, SW to pin 2.</p>
+<p class="lead" lang="ar">كل محور مقبض، مثل الدرس 3.1. <mark>VRx إلى A0</mark>، و<mark>VRy إلى A1</mark>، و SW إلى الدبوس 2.</p>
+<p class="lead" lang="id">Tiap sumbu adalah sebuah knop, seperti di Pelajaran 3.1. <mark>VRx ke A0</mark>, <mark>VRy ke A1</mark>, SW ke pin 2.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:580px">
+<svg aria-label="Schematic: 5V to +5V, A0 to VRx, A1 to VRy, D2 to SW, GND to GND of the joystick module" data-label-ar="مخطط: 5V إلى +5V، و A0 إلى VRx، و A1 إلى VRy، و D2 إلى SW، و GND إلى GND في وحدة عصا التحكم" data-label-id="Skema: 5V ke +5V, A0 ke VRx, A1 ke VRy, D2 ke SW, GND ke GND pada modul joystick" role="img" viewbox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="460"></rect>
+<rect fill="#E0F3F4" height="200" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="20"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="214">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="44">5V</text><text x="114" y="84">A0</text><text x="114" y="124">A1</text><text x="114" y="164">D2</text><text x="114" y="194">GND</text></g>
+<g fill="none" stroke-width="3"><path d="M120 40 H270" stroke="#C62F2F"></path><path d="M120 80 H270" stroke="#7A4BC2"></path><path d="M120 120 H270" stroke="#2563C9"></path><path d="M120 160 H270" stroke="#1E8C5A"></path><path d="M120 190 H270" stroke="#1B2A41"></path></g>
+<g fill="#4A5A72" font-size="10" text-anchor="middle"><text lang="en" x="195" y="72">left – right</text>
+<text lang="ar" x="195" y="72">يسار – يمين</text>
+<text lang="id" x="195" y="72">kiri – kanan</text><text lang="en" x="195" y="112">up – down</text>
+<text lang="ar" x="195" y="112">أعلى – أسفل</text>
+<text lang="id" x="195" y="112">atas – bawah</text><text lang="en" x="195" y="152">click</text>
+<text lang="ar" x="195" y="152">نقرة</text>
+<text lang="id" x="195" y="152">klik</text></g>
+<rect fill="#fff" height="200" rx="6" stroke="#1B2A41" stroke-width="3" width="170" x="270" y="20"></rect>
+<g fill="#1B2A41" font-size="10"><text x="278" y="44">+5V</text><text x="278" y="84">VRx</text><text x="278" y="124">VRy</text><text x="278" y="164">SW</text><text x="278" y="194">GND</text></g>
+<rect fill="#1B2A41" height="96" rx="10" width="96" x="330" y="60"></rect>
+<circle cx="378" cy="108" fill="#0F1726" r="30" stroke="#4A5A72" stroke-width="2"></circle>
+<circle cx="388" cy="100" fill="#2B3A52" r="17" stroke="#8C99AB" stroke-width="3"></circle>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="378" y="180">Joystick</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="378" y="180">عصا تحكم</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="378" y="180">Joystick</text>
+<text fill="#4A5A72" font-size="11" lang="en" text-anchor="middle" x="378" y="196">module</text>
+<text fill="#4A5A72" font-size="11" lang="ar" text-anchor="middle" x="378" y="196">وحدة</text>
+<text fill="#4A5A72" font-size="11" lang="id" text-anchor="middle" x="378" y="196">modul</text>
+</svg>
+<figcaption lang="en">Schematic. Two analog wires (X, Y), one digital wire (click), and power.</figcaption>
+<figcaption lang="ar">المخطط. سلكان تناظريان (X و Y)، وسلك رقمي (النقرة)، والطاقة.</figcaption>
+<figcaption lang="id">Skema. Dua kabel analog (X, Y), satu kabel digital (klik), dan daya.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: joystick plug in 6g to 10g (SW, VRy, VRx, +5V, GND); D2 to 6f; A1 to 7j; A0 to 8j; 9j to the bottom plus rail; 10j to the bottom minus rail; board GND and 5V to the bottom rails" data-label-ar="التوصيل: قابس عصا التحكم في 6g إلى 10g (SW و VRy و VRx و +5V و GND)؛ D2 إلى 6f؛ A1 إلى 7j؛ A0 إلى 8j؛ 9j إلى سكة + السفلية؛ 10j إلى سكة − السفلية؛ GND و5V اللوحة إلى السكتين السفليتين" data-label-id="Pengkabelan: colokan joystick di 6g sampai 10g (SW, VRy, VRx, +5V, GND); D2 ke 6f; A1 ke 7j; A0 ke 8j; 9j ke rel plus bawah; 10j ke rel minus bawah; GND dan 5V papan ke rel bawah" id="wiring53" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram. The joystick cable plugs into row g. You can also use female–male wires straight to the board. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل. يُوصل كبل عصا التحكم في الصف g. ويمكنك أيضاً استخدام أسلاك أنثى–ذكر مباشرة إلى اللوحة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan. Kabel joystick dicolok di baris g. Kamu juga bisa memakai kabel betina–jantan langsung ke papan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: D2 on the top header; 5V, GND, A0 and A1 on the bottom header" data-label-ar="خريطة الدبابيس: D2 على الصف العلوي؛ 5V و GND و A0 و A1 على الصف السفلي" data-label-id="Peta pin: D2 di header atas; 5V, GND, A0, dan A1 di header bawah" id="pins53" role="img" viewbox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: <b>D2</b> on the top row; <b>5V, GND, A0, A1</b> on the bottom row. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: <b>D2</b> في الصف العلوي؛ و<b>5V و GND و A0 و A1</b> في الصف السفلي. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: <b>D2</b> di baris atas; <b>5V, GND, A0, A1</b> di baris bawah. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Joystick pin</th>
+<th lang="ar">دبوس عصا التحكم</th>
+<th lang="id">Pin joystick</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">Breadboard</th>
+<th lang="ar">لوحة التجارب</th>
+<th lang="id">Breadboard</th><th lang="en">Board</th>
+<th lang="ar">اللوحة</th>
+<th lang="id">Papan</th></tr></thead><tbody>
+<tr><td>SW</td><td lang="en">green</td>
+<td lang="ar">أخضر</td>
+<td lang="id">hijau</td><td lang="en">column 6 (6f)</td>
+<td lang="ar">العمود 6 (6f)</td>
+<td lang="id">kolom 6 (6f)</td><td>D2</td></tr>
+<tr><td>VRy</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">column 7 (7j)</td>
+<td lang="ar">العمود 7 (7j)</td>
+<td lang="id">kolom 7 (7j)</td><td>A1</td></tr>
+<tr><td>VRx</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">column 8 (8j)</td>
+<td lang="ar">العمود 8 (8j)</td>
+<td lang="id">kolom 8 (8j)</td><td>A0</td></tr>
+<tr><td>+5V</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 9 → bottom + rail</td>
+<td lang="ar">العمود 9 ← سكة + السفلية</td>
+<td lang="id">kolom 9 → rel + bawah</td><td>5V</td></tr>
+<tr><td>GND</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 10 → bottom − rail</td>
+<td lang="ar">العمود 10 ← سكة − السفلية</td>
+<td lang="id">kolom 10 → rel − bawah</td><td>GND</td></tr>
+</tbody></table></div>
+<div class="note"><strong lang="en">In Tinkercad</strong>
+<strong lang="ar">في Tinkercad</strong>
+<strong lang="id">Di Tinkercad</strong><p lang="en">There is no joystick. Use two <b>potentiometers</b>: the middle leg of the first to A0 (X), of the second to A1 (Y), outer legs to 5V and GND. Add a <b>push button</b> from pin 2 to GND for SW. The code is the same.</p>
+<p lang="ar">لا توجد عصا تحكم. استخدم <b>مقاومتين متغيرتين</b>: الرجل الوسطى للأولى إلى A0 (X)، وللثانية إلى A1 (Y)، والرجلان الخارجيتان إلى 5V و GND. وأضف <b>زر ضغط</b> من الدبوس 2 إلى GND لـ SW. الكود نفسه.</p>
+<p lang="id">Tidak ada joystick. Pakai <b>dua potensiometer</b>: kaki tengah yang pertama ke A0 (X), yang kedua ke A1 (Y), kaki luar ke 5V dan GND. Tambahkan <b>tombol tekan</b> dari pin 2 ke GND untuk SW. Kodenya sama.</p></div>
+<div class="lab joy-lab">
+<div aria-label="Joystick: drag, or use the arrow keys" aria-valuetext="X 512, Y 512" class="pad" data-label-ar="عصا التحكم: اسحب، أو استخدم مفاتيح الأسهم" data-label-id="Joystick: seret, atau pakai tombol panah" id="pad" role="slider" tabindex="0">
+<div class="zone"></div><div class="knob" id="knob"></div>
+<small lang="en" style="left:6px;top:92px">left</small>
+<small lang="ar" style="left:6px;top:92px">يسار</small>
+<small lang="id" style="left:6px;top:92px">kiri</small><small lang="en" style="right:6px;top:92px">right</small>
+<small lang="ar" style="right:6px;top:92px">يمين</small>
+<small lang="id" style="right:6px;top:92px">kanan</small><small lang="en" style="left:88px;top:4px">up</small>
+<small lang="ar" style="left:88px;top:4px">أعلى</small>
+<small lang="id" style="left:88px;top:4px">atas</small><small lang="en" style="left:80px;bottom:4px">down</small>
+<small lang="ar" style="left:80px;bottom:4px">أسفل</small>
+<small lang="id" style="left:80px;bottom:4px">bawah</small>
+</div>
+<div class="side">
+<h3 lang="en">Try it: move the stick</h3>
+<h3 lang="ar">جرّب: حرّك العصا</h3>
+<h3 lang="id">Coba: gerakkan tuasnya</h3>
+<div aria-live="polite" class="kv" id="joyOut"></div>
+<p lang="en">Drag the stick (or click it and use the arrow keys). Let go and it springs back to the middle. The dashed box is the dead zone: 300 to 700.</p>
+<p lang="ar">اسحب العصا (أو انقرها واستخدم مفاتيح الأسهم). اتركها فترتد إلى المنتصف. الصندوق المتقطع هو المنطقة الميتة: من 300 إلى 700.</p>
+<p lang="id">Seret tuasnya (atau klik lalu pakai tombol panah). Lepaskan dan ia kembali ke tengah. Kotak putus-putus adalah zona mati: 300 sampai 700.</p>
+</div>
+</div>
+<pre data-hl="">
 // Lesson 5.3 - read the joystick
 void setup() {
   Serial.begin(9600);
@@ -153,15 +287,22 @@ void loop() {
   delay(200);
 }
 </pre>
-    <p>On some joysticks up gives 1023 instead of 0. Move yours and look at the numbers: then you know.</p>
-    <div id="turn-read"></div>
-  </section>
-
-  <section class="part" id="dirs">
-    <span class="part-num">Part 2</span>
-    <h2>Which way?</h2>
-    <p class="lead">Turn the numbers into a direction. Below 300 or above 700 counts as moved; in between is the <mark>dead zone</mark>, the middle.</p>
-<pre data-hl>
+<p lang="en">On some joysticks up gives 1023 instead of 0. Move yours and look at the numbers: then you know.</p>
+<p lang="ar">في بعض عصي التحكم يعطي الأعلى 1023 بدل 0. حرّك عصاك وانظر إلى الأرقام: عندها تعرف.</p>
+<p lang="id">Pada beberapa joystick, atas memberi 1023, bukan 0. Gerakkan punyamu dan lihat angkanya: lalu kamu tahu.</p>
+<div id="turn-read"></div>
+</section>
+<section class="part" id="dirs">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Which way?</h2>
+<h2 lang="ar">أي اتجاه؟</h2>
+<h2 lang="id">Ke arah mana?</h2>
+<p class="lead" lang="en">Turn the numbers into a direction. Below 300 or above 700 counts as moved; in between is the <mark>dead zone</mark>, the middle.</p>
+<p class="lead" lang="ar">حوّل الأرقام إلى اتجاه. ما دون 300 أو فوق 700 يُعدّ تحركاً؛ وما بينهما هو <mark>المنطقة الميتة</mark>، المنتصف.</p>
+<p class="lead" lang="id">Ubah angka menjadi arah. Di bawah 300 atau di atas 700 dianggap bergerak; di antaranya adalah <mark>zona mati</mark>, bagian tengah.</p>
+<pre data-hl="">
 char dir = 'C';                 // C = center
 if (x &lt; 300) {
   dir = 'L';                    // left
@@ -173,8 +314,10 @@ if (x &lt; 300) {
   dir = 'D';                    // down
 }
 </pre>
-    <p>Printing the direction 5 times a second fills the screen. Better: keep the last direction in a variable and print only when it <b>changes</b>.</p>
-<pre data-hl>
+<p lang="en">Printing the direction 5 times a second fills the screen. Better: keep the last direction in a variable and print only when it <b>changes</b>.</p>
+<p lang="ar">طباعة الاتجاه 5 مرات في الثانية تملأ الشاشة. الأفضل: احتفظ بآخر اتجاه في متغيّر واطبع فقط عندما <b>يتغير</b>.</p>
+<p lang="id">Mencetak arah 5 kali per detik memenuhi layar. Lebih baik: simpan arah terakhir di variabel dan cetak hanya saat <b>berubah</b>.</p>
+<pre data-hl="">
 char lastDir = ' ';             // nothing yet
 
 // ... in loop(), after you know dir:
@@ -183,14 +326,19 @@ if (dir != lastDir) {
   lastDir = dir;
 }
 </pre>
-    <div id="turn-dirs"></div>
-  </section>
-
-  <section class="part" id="click">
-    <span class="part-num">Part 3</span>
-    <h2>The click button</h2>
-    <p class="lead">Push the stick down and it clicks. SW connects to GND when pressed, so use <code>INPUT_PULLUP</code>: <mark>LOW = pressed</mark>, like the button in Lesson 2.4.</p>
-<pre data-hl>
+<div id="turn-dirs"></div>
+</section>
+<section class="part" id="click">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">The click button</h2>
+<h2 lang="ar">زر النقر</h2>
+<h2 lang="id">Tombol klik</h2>
+<p class="lead" lang="en">Push the stick down and it clicks. SW connects to GND when pressed, so use <code>INPUT_PULLUP</code>: <mark>LOW = pressed</mark>, like the button in Lesson 2.4.</p>
+<p class="lead" lang="ar">ادفع العصا للأسفل فتنقر. يتصل SW بـ GND عند الضغط، فاستخدم <code>INPUT_PULLUP</code>: <mark>LOW = مضغوط</mark>، مثل الزر في الدرس 2.4.</p>
+<p class="lead" lang="id">Dorong tuas ke bawah dan ia berklik. SW tersambung ke GND saat ditekan, jadi pakai <code>INPUT_PULLUP</code>: <mark>LOW = ditekan</mark>, seperti tombol di Pelajaran 2.4.</p>
+<pre data-hl="">
 int last = HIGH;
 
 void setup() {
@@ -207,18 +355,25 @@ void loop() {
   delay(10);
 }
 </pre>
-    <div id="turn-click"></div>
-  </section>
-
-  <section class="part" id="steer">
-    <span class="part-num">Part 4</span>
-    <h2>Steer a servo</h2>
-    <p class="lead">Add the servo from Lesson 4.3 on <mark>pin 9</mark>. <code>map()</code> turns the stick position 0 … 1023 into an angle 0 … 180.</p>
-    <figure class="wide">
-      <svg id="wiring53b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the joystick as in Part 1, plus the servo plug in 14c to 16c of the top half; D9 to 16a; 14a to the top minus rail; 15a to the top plus rail; rails joined at the left"></svg>
-      <figcaption>Wiring with the servo (top half): brown to − rail, red to + rail, orange (signal) to D9. The two short wires on the left join the top and bottom rails. On a phone, swipe sideways.</figcaption>
-    </figure>
-<pre data-hl>
+<div id="turn-click"></div>
+</section>
+<section class="part" id="steer">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Steer a servo</h2>
+<h2 lang="ar">وجّه سيرفو</h2>
+<h2 lang="id">Arahkan servo</h2>
+<p class="lead" lang="en">Add the servo from Lesson 4.3 on <mark>pin 9</mark>. <code>map()</code> turns the stick position 0 … 1023 into an angle 0 … 180.</p>
+<p class="lead" lang="ar">أضف السيرفو من الدرس 4.3 على <mark>الدبوس 9</mark>. تحوّل <code>map()</code> موضع العصا 0 … 1023 إلى زاوية 0 … 180.</p>
+<p class="lead" lang="id">Tambahkan servo dari Pelajaran 4.3 di <mark>pin 9</mark>. <code>map()</code> mengubah posisi tuas 0 … 1023 menjadi sudut 0 … 180.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the joystick as in Part 1, plus the servo plug in 14c to 16c of the top half; D9 to 16a; 14a to the top minus rail; 15a to the top plus rail; rails joined at the left" data-label-ar="التوصيل: عصا التحكم كما في الجزء 1، مع قابس السيرفو في 14c إلى 16c من النصف العلوي؛ D9 إلى 16a؛ 14a إلى سكة − العليا؛ 15a إلى سكة + العليا؛ السكتان موصولتان عند اليسار" data-label-id="Pengkabelan: joystick seperti di Bagian 1, ditambah colokan servo di 14c sampai 16c setengah atas; D9 ke 16a; 14a ke rel minus atas; 15a ke rel plus atas; rel disambung di kiri" id="wiring53b" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring with the servo (top half): brown to − rail, red to + rail, orange (signal) to D9. The two short wires on the left join the top and bottom rails. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">التوصيل مع السيرفو (النصف العلوي): البني إلى سكة −، والأحمر إلى سكة +، والبرتقالي (الإشارة) إلى D9. يصل السلكان القصيران على اليسار السكتين العليا والسفلية. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Pengkabelan dengan servo (setengah atas): cokelat ke rel −, merah ke rel +, oranye (sinyal) ke D9. Dua kabel pendek di kiri menyambung rel atas dan bawah. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<pre data-hl="">
 #include &lt;Servo.h&gt;
 Servo arm;
 
@@ -233,57 +388,133 @@ void loop() {
   delay(20);
 }
 </pre>
-    <p>Here the servo follows the stick: let go and it goes back to 90°. In the test project the stick sets the <b>speed</b> instead, so the arm stays where you leave it.</p>
-    <div id="turn-steer"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: crane arm</h2>
-    <p class="lead">A crane that stays where you leave it: push the stick right and the arm <mark>turns slowly</mark> one way, push it left and it turns back, let go and it stops. Click to send it home to 90°. Same wiring as Part 4.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-3"></span></p>
-    <ul class="checklist" data-key="arduino-5-3">
-      <li><label><input type="checkbox"><span><span class="q">X and Y are always 0 or always 1023.</span><span class="fix">Check +5V and GND of the joystick. Without power the knobs give nothing useful.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Left and right are swapped (or up and down).</span><span class="fix">Your joystick is turned the other way. Swap the directions in the code, or turn the module.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">X changes when I move up and down.</span><span class="fix">VRx and VRy are swapped. VRx goes to A0, VRy to A1.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The click is random or always pressed.</span><span class="fix">Use <code>pinMode(2, INPUT_PULLUP);</code>. Without it the pin floats.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The direction flickers between C and L.</span><span class="fix">The stick is near 300. Make the dead zone a little wider, for example 250 and 750.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The servo shakes or the board resets.</span><span class="fix">Check the rail bridges and GND. A servo needs a good 5V connection.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What does a joystick give when nobody touches it?</summary><div class="answer">About 512 on both X and Y (the middle of 0 … 1023), plus SW = HIGH (not pressed).</div></details>
-    <details><summary>2. Why do we need a dead zone?</summary><div class="answer">The stick never rests at exactly 512. Without a dead zone a tiny wobble would count as a move.</div></details>
-    <details><summary>3. What is the difference between <code>'L'</code> and <code>"L"</code>?</summary><div class="answer"><code>'L'</code> is one letter (a char). <code>"L"</code> is text. A <code>char</code> variable takes single quotes.</div></details>
-    <details><summary>4. What does <code>map(1023, 0, 1023, 0, 180)</code> give?</summary><div class="answer">180.</div></details>
-    <details><summary>5. Why print only when the direction changes?</summary><div class="answer">So the Serial Monitor shows each move once instead of 5 lines every second.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>analogRead(A0)</code> / <code>analogRead(A1)</code></td><td>X / Y: 0 … 1023, middle ≈ 512</td></tr>
-        <tr><td><code>pinMode(2, INPUT_PULLUP);</code></td><td>Click button: LOW = pressed</td></tr>
-        <tr><td><code>char dir = 'C';</code></td><td>A variable for one letter</td></tr>
-        <tr><td><code>if (dir != lastDir)</code></td><td>Only when it changes</td></tr>
-        <tr><td><code>map(x, 0, 1023, 0, 180)</code></td><td>Stick to angle</td></tr>
-        <tr><td><code>constrain(a, 0, 180)</code></td><td>Keep a value between 0 and 180</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="5-2-seven-segment.html"><small>&larr; Previous lesson</small>5.2 7-segment display</a>
-    <a class="next" href="5-4-keypad.html"><small>Next lesson &rarr;</small>5.4 Keypad</a>
-  </nav>
-  <footer>Arduino · Part 5 · Lesson 5.3</footer>
+<p lang="en">Here the servo follows the stick: let go and it goes back to 90°. In the test project the stick sets the <b>speed</b> instead, so the arm stays where you leave it.</p>
+<p lang="ar">هنا يتبع السيرفو العصا: اتركها فيعود إلى 90°. وفي مشروع الاختبار تضبط العصا <b>السرعة</b> بدلاً من ذلك، فتبقى الذراع حيث تتركها.</p>
+<p lang="id">Di sini servo mengikuti tuas: lepaskan dan ia kembali ke 90°. Di proyek uji, tuas mengatur <b>kecepatan</b>, jadi lengan tetap di tempat kamu meninggalkannya.</p>
+<div id="turn-steer"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: crane arm</h2>
+<h2 lang="ar">مشروع الاختبار: ذراع رافعة</h2>
+<h2 lang="id">Proyek uji: lengan derek</h2>
+<p class="lead" lang="en">A crane that stays where you leave it: push the stick right and the arm <mark>turns slowly</mark> one way, push it left and it turns back, let go and it stops. Click to send it home to 90°. Same wiring as Part 4.</p>
+<p class="lead" lang="ar">رافعة تبقى حيث تتركها: ادفع العصا يميناً فتدور الذراع <mark>ببطء</mark> في اتجاه، وادفعها يساراً فتعود، واتركها فتتوقف. انقر لإعادتها إلى 90°. التوصيل نفسه كما في الجزء 4.</p>
+<p class="lead" lang="id">Derek yang tetap di tempat kamu meninggalkannya: dorong tuas ke kanan dan lengan <mark>berputar pelan</mark> ke satu arah, dorong ke kiri dan ia berputar kembali, lepaskan dan ia berhenti. Klik untuk mengirimnya pulang ke 90°. Pengkabelan sama dengan Bagian 4.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-5-3"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-5-3"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-5-3"></span></p>
+<ul class="checklist" data-key="arduino-5-3">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">X and Y are always 0 or always 1023.</span>
+<span class="q" lang="ar">X و Y دائماً 0 أو دائماً 1023.</span>
+<span class="q" lang="id">X dan Y selalu 0 atau selalu 1023.</span><span class="fix" lang="en">Check +5V and GND of the joystick. Without power the knobs give nothing useful.</span>
+<span class="fix" lang="ar">تحقق من +5V و GND لعصا التحكم. بدون طاقة لا تعطي المقابض شيئاً مفيداً.</span>
+<span class="fix" lang="id">Periksa +5V dan GND joystick. Tanpa daya, knop tidak memberi apa pun yang berguna.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Left and right are swapped (or up and down).</span>
+<span class="q" lang="ar">اليسار واليمين متبادلان (أو الأعلى والأسفل).</span>
+<span class="q" lang="id">Kiri dan kanan tertukar (atau atas dan bawah).</span><span class="fix" lang="en">Your joystick is turned the other way. Swap the directions in the code, or turn the module.</span>
+<span class="fix" lang="ar">عصا التحكم مدارة في الاتجاه الآخر. بدّل الاتجاهات في الكود، أو أدِر الوحدة.</span>
+<span class="fix" lang="id">Joystick-mu menghadap arah sebaliknya. Tukar arah di kode, atau putar modulnya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">X changes when I move up and down.</span>
+<span class="q" lang="ar">يتغير X عندما أحرّك لأعلى وأسفل.</span>
+<span class="q" lang="id">X berubah saat aku menggerakkan ke atas dan bawah.</span><span class="fix" lang="en">VRx and VRy are swapped. VRx goes to A0, VRy to A1.</span>
+<span class="fix" lang="ar">VRx و VRy متبادلان. VRx إلى A0 و VRy إلى A1.</span>
+<span class="fix" lang="id">VRx dan VRy tertukar. VRx ke A0, VRy ke A1.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The click is random or always pressed.</span>
+<span class="q" lang="ar">النقرة عشوائية أو مضغوطة دائماً.</span>
+<span class="q" lang="id">Kliknya acak atau selalu tertekan.</span><span class="fix" lang="en">Use <code>pinMode(2, INPUT_PULLUP);</code>. Without it the pin floats.</span>
+<span class="fix" lang="ar">استخدم <code>pinMode(2, INPUT_PULLUP);</code>. بدونها يكون الدبوس عائماً.</span>
+<span class="fix" lang="id">Pakai <code>pinMode(2, INPUT_PULLUP);</code>. Tanpanya pin mengambang.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The direction flickers between C and L.</span>
+<span class="q" lang="ar">يومض الاتجاه بين C و L.</span>
+<span class="q" lang="id">Arahnya berkedip antara C dan L.</span><span class="fix" lang="en">The stick is near 300. Make the dead zone a little wider, for example 250 and 750.</span>
+<span class="fix" lang="ar">العصا قرب 300. وسّع المنطقة الميتة قليلاً، مثلاً 250 و750.</span>
+<span class="fix" lang="id">Tuas dekat 300. Perlebar zona mati sedikit, misalnya 250 dan 750.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The servo shakes or the board resets.</span>
+<span class="q" lang="ar">يهتز السيرفو أو تعيد اللوحة التشغيل.</span>
+<span class="q" lang="id">Servo bergetar atau papan reset.</span><span class="fix" lang="en">Check the rail bridges and GND. A servo needs a good 5V connection.</span>
+<span class="fix" lang="ar">تحقق من جسور السكك ومن GND. يحتاج السيرفو إلى اتصال جيد بـ 5V.</span>
+<span class="fix" lang="id">Periksa jembatan rel dan GND. Servo butuh sambungan 5V yang baik.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What does a joystick give when nobody touches it?</summary>
+<summary lang="ar">1. ماذا تعطي عصا التحكم عندما لا يلمسها أحد؟</summary>
+<summary lang="id">1. Apa yang diberikan joystick saat tidak ada yang menyentuhnya?</summary><div class="answer" lang="en">About 512 on both X and Y (the middle of 0 … 1023), plus SW = HIGH (not pressed).</div>
+<div class="answer" lang="ar">نحو 512 على X و Y (منتصف 0 … 1023)، مع SW = HIGH (غير مضغوط).</div>
+<div class="answer" lang="id">Sekitar 512 pada X dan Y (tengah 0 … 1023), ditambah SW = HIGH (tidak ditekan).</div></details>
+<details><summary lang="en">2. Why do we need a dead zone?</summary>
+<summary lang="ar">2. لماذا نحتاج منطقة ميتة؟</summary>
+<summary lang="id">2. Mengapa kita butuh zona mati?</summary><div class="answer" lang="en">The stick never rests at exactly 512. Without a dead zone a tiny wobble would count as a move.</div>
+<div class="answer" lang="ar">العصا لا تستقر أبداً عند 512 تماماً. بدون منطقة ميتة تُحسب أصغر اهتزازة حركة.</div>
+<div class="answer" lang="id">Tuas tidak pernah diam tepat di 512. Tanpa zona mati, goyangan sekecil apa pun dihitung sebagai gerakan.</div></details>
+<details><summary lang="en">3. What is the difference between <code>'L'</code> and <code>"L"</code>?</summary>
+<summary lang="ar">3. ما الفرق بين <code>'L'</code> و<code>"L"</code>؟</summary>
+<summary lang="id">3. Apa beda <code>'L'</code> dan <code>"L"</code>?</summary><div class="answer" lang="en"><code>'L'</code> is one letter (a char). <code>"L"</code> is text. A <code>char</code> variable takes single quotes.</div>
+<div class="answer" lang="ar"><code>'L'</code> حرف واحد (char). و<code>"L"</code> نص. يأخذ متغيّر <code>char</code> علامتي اقتباس مفردتين.</div>
+<div class="answer" lang="id"><code>'L'</code> adalah satu huruf (char). <code>"L"</code> adalah teks. Variabel <code>char</code> memakai kutip tunggal.</div></details>
+<details><summary lang="en">4. What does <code>map(1023, 0, 1023, 0, 180)</code> give?</summary>
+<summary lang="ar">4. ماذا تعطي <code>map(1023, 0, 1023, 0, 180)</code>؟</summary>
+<summary lang="id">4. Apa hasil <code>map(1023, 0, 1023, 0, 180)</code>?</summary><div class="answer">180.</div></details>
+<details><summary lang="en">5. Why print only when the direction changes?</summary>
+<summary lang="ar">5. لماذا نطبع فقط عندما يتغير الاتجاه؟</summary>
+<summary lang="id">5. Mengapa mencetak hanya saat arah berubah?</summary><div class="answer" lang="en">So the Serial Monitor shows each move once instead of 5 lines every second.</div>
+<div class="answer" lang="ar">ليعرض Serial Monitor كل حركة مرة واحدة بدل 5 أسطر كل ثانية.</div>
+<div class="answer" lang="id">Agar Serial Monitor menampilkan tiap gerakan sekali, bukan 5 baris per detik.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>analogRead(A0)</code> / <code>analogRead(A1)</code></td><td lang="en">X / Y: 0 … 1023, middle ≈ 512</td>
+<td lang="ar">X / Y: من 0 … 1023، والمنتصف ≈ 512</td>
+<td lang="id">X / Y: 0 … 1023, tengah ≈ 512</td></tr>
+<tr><td><code>pinMode(2, INPUT_PULLUP);</code></td><td lang="en">Click button: LOW = pressed</td>
+<td lang="ar">زر النقر: LOW = مضغوط</td>
+<td lang="id">Tombol klik: LOW = ditekan</td></tr>
+<tr><td><code>char dir = 'C';</code></td><td lang="en">A variable for one letter</td>
+<td lang="ar">متغيّر لحرف واحد</td>
+<td lang="id">Variabel untuk satu huruf</td></tr>
+<tr><td><code>if (dir != lastDir)</code></td><td lang="en">Only when it changes</td>
+<td lang="ar">فقط عندما يتغير</td>
+<td lang="id">Hanya saat berubah</td></tr>
+<tr><td><code>map(x, 0, 1023, 0, 180)</code></td><td lang="en">Stick to angle</td>
+<td lang="ar">من العصا إلى زاوية</td>
+<td lang="id">Dari tuas ke sudut</td></tr>
+<tr><td><code>constrain(a, 0, 180)</code></td><td lang="en">Keep a value between 0 and 180</td>
+<td lang="ar">أبقِ القيمة بين 0 و180</td>
+<td lang="id">Jaga nilai antara 0 dan 180</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="5-2-seven-segment.html" lang="en"><small>← Previous lesson</small>5.2 7-segment display</a>
+<a href="5-2-seven-segment.html" lang="ar"><small>→ الدرس السابق</small>5.2 شاشة 7 قطع</a>
+<a href="5-2-seven-segment.html" lang="id"><small>← Pelajaran sebelumnya</small>5.2 Layar 7-segmen</a>
+<a class="next" href="5-4-keypad.html" lang="en"><small>Next lesson →</small>5.4 Keypad</a>
+<a class="next" href="5-4-keypad.html" lang="ar"><small>الدرس التالي ←</small>5.4 لوحة المفاتيح الرقمية</a>
+<a class="next" href="5-4-keypad.html" lang="id"><small>Pelajaran berikutnya →</small>5.4 Keypad</a>
+</nav>
+<footer lang="en">Arduino · Part 5 · Lesson 5.3</footer>
+<footer lang="ar">Arduino · الجزء 5 · الدرس 5.3</footer>
+<footer lang="id">Arduino · Bagian 5 · Pelajaran 5.3</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -300,19 +531,19 @@ void loop() {
     wires: [ { from: "T-1", to: "B-1", color: "#1B2A41" }, { from: "T+2", to: "B+2", color: "#C62F2F" } ].concat(JW, [ { from: "D9", to: "16a", color: "#E8792B", lane: 1 },
       { from: "14a", to: "T-14", color: "#1B2A41" }, { from: "15a", to: "T+15", color: "#C62F2F" },
       { from: "GND2", to: "B-19", color: "#1B2A41", lane: 2 }, { from: "5V", to: "B+20", color: "#C62F2F", lane: 3 } ]) });
-  Circuit.pinmap(document.getElementById("pins53"), { y: 80, pins: [ { pin: "D2", text: "joystick SW (click)", color: "#1E8C5A" },
-    { pin: "5V", text: "+ rail → joystick +5V", color: "#C62F2F" }, { pin: "GND2", text: "− rail → joystick GND", color: "#1B2A41" },
-    { pin: "A0", text: "VRx (left–right)", color: "#7A4BC2" }, { pin: "A1", text: "VRy (up–down)", color: "#2563C9" } ] });
+  Circuit.pinmap(document.getElementById("pins53"), { y: 80, pins: [ { pin: "D2", text: I18N.t({"en":"joystick SW (click)","ar":"SW عصا التحكم (نقرة)","id":"SW joystick (klik)"}), color: "#1E8C5A" },
+    { pin: "5V", text: I18N.t({"en":"+ rail → joystick +5V","ar":"سكة + ← +5V عصا التحكم","id":"rel + → +5V joystick"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rail → joystick GND","ar":"سكة − ← GND عصا التحكم","id":"rel − → GND joystick"}), color: "#1B2A41" },
+    { pin: "A0", text: I18N.t({"en":"VRx (left–right)","ar":"VRx (يسار–يمين)","id":"VRx (kiri–kanan)"}), color: "#7A4BC2" }, { pin: "A1", text: I18N.t({"en":"VRy (up–down)","ar":"VRy (أعلى–أسفل)","id":"VRy (atas–bawah)"}), color: "#2563C9" } ] });
 
   /* joystick pad */
   var pad = document.getElementById("pad"), knob = document.getElementById("knob"), out = document.getElementById("joyOut");
   var jx = 512, jy = 512, drag = false;
   function dir() { return jx < 300 ? "L" : jx > 700 ? "R" : jy < 300 ? "U" : jy > 700 ? "D" : "C"; }
-  var WORD = { L: "left", R: "right", U: "up", D: "down", C: "center (dead zone)" };
+  var WORD = { L: I18N.t({en:"left",ar:"يسار",id:"kiri"}), R: I18N.t({en:"right",ar:"يمين",id:"kanan"}), U: I18N.t({en:"up",ar:"أعلى",id:"atas"}), D: I18N.t({en:"down",ar:"أسفل",id:"bawah"}), C: I18N.t({en:"center (dead zone)",ar:"المنتصف (المنطقة الميتة)",id:"tengah (zona mati)"}) };
   function draw() {
     knob.style.left = (22 + jx / 1023 * 156) + "px"; knob.style.top = (22 + jy / 1023 * 156) + "px";
     var d = dir();
-    out.innerHTML = "analogRead(A0) → x = <b>" + jx + "</b><br>analogRead(A1) → y = <b>" + jy + "</b><br>dir = <b>'" + d + "'</b> – " + WORD[d];
+    out.innerHTML = I18N.f({en:"analogRead(A0) → x = <b>{x}</b><br>analogRead(A1) → y = <b>{y}</b><br>dir = <b>'{d}'</b> – {w}",ar:"analogRead(A0) ← x = <b>{x}</b><br>analogRead(A1) ← y = <b>{y}</b><br>dir = <b>'{d}'</b> – {w}",id:"analogRead(A0) → x = <b>{x}</b><br>analogRead(A1) → y = <b>{y}</b><br>dir = <b>'{d}'</b> – {w}"},{x:jx,y:jy,d:d,w:WORD[d]});
     pad.setAttribute("aria-valuetext", "X " + jx + ", Y " + jy + ", " + WORD[d]);
   }
   function setFrom(e) {
@@ -338,102 +569,99 @@ void loop() {
 <script>
 (function () {
   "use strict";
-  var JX = { type: "sensor", pin: 14, kind: "pot", label: "joystick X (VRx)" };
-  var JY = { type: "sensor", pin: 15, kind: "pot", label: "joystick Y (VRy)" };
-  var SW = { type: "button", pin: 2, label: "joystick click (SW)" };
-  var SV = { type: "servo", pin: 9, label: "crane arm" };
+  var JX = { type: "sensor", pin: 14, kind: "pot", label: I18N.t({"en":"joystick X (VRx)","ar":"عصا التحكم X (VRx)","id":"joystick X (VRx)"}) };
+  var JY = { type: "sensor", pin: 15, kind: "pot", label: I18N.t({"en":"joystick Y (VRy)","ar":"عصا التحكم Y (VRy)","id":"joystick Y (VRy)"}) };
+  var SW = { type: "button", pin: 2, label: I18N.t({"en":"joystick click (SW)","ar":"نقرة عصا التحكم (SW)","id":"klik joystick (SW)"}) };
+  var SV = { type: "servo", pin: 9, label: I18N.t({"en":"crane arm","ar":"ذراع الرافعة","id":"lengan derek"}) };
   function presses(list) { return list.map(function (p) { return { pin: 2, at: p[0], dur: p[1] }; }); }
   function L(r) { return r.lines.map(function (l) { return l.trim(); }).filter(function (l) { return l; }); }
-  function ang(r, t) { var a = r.servoAt(9, t); return a === null ? "not moved" : a + "°"; }
+  function ang(r, t) { var a = r.servoAt(9, t); return a === null ? I18N.t({"en":"not moved","ar":"لم يتحرك","id":"tidak bergerak"}) : a + "°"; }
   var READ = "  int x = analogRead(A0);\n  int y = analogRead(A1);\n";
 
   TaskKit.mount(document.getElementById("turn-read"), {
     id: "arduino-5-3-turn-read", kind: "turn",
-    title: "X and Y on one line",
-    html: "<p>Every 200 ms print X and Y on <b>one line</b>, like <code>X: 512 Y: 498</code>. Press ▶ Run and move the two sliders.</p>",
+    title: I18N.t({"en":"X and Y on one line","ar":"X و Y في سطر واحد","id":"X dan Y dalam satu baris"}),
+    html: I18N.t({"en":"<p>Every 200 ms print X and Y on <b>one line</b>, like <code>X: 512 Y: 498</code>. Press ▶ Run and move the two sliders.</p>","ar":"<p>كل 200 ms اطبع X و Y في <b>سطر واحد</b>، مثل <code>X: 512 Y: 498</code>. اضغط ▶ Run وحرّك الشريطين.</p>","id":"<p>Setiap 200 ms cetak X dan Y dalam <b>satu baris</b>, seperti <code>X: 512 Y: 498</code>. Tekan ▶ Run dan geser kedua slider.</p>"}),
     parts: [JX, JY],
-    example: "X: 512 Y: 512\nX: 512 Y: 512\nX: 0 Y: 1023\nX: 0 Y: 1023\n...\nX: 1023 Y: 200", exampleTitle: "The checker moves the stick. Your output looks like this:",
-    exampleNote: "Middle, then down-left (X 0, Y 1023), then right and a bit up (X 1023, Y 200).",
+    example: "X: 512 Y: 512\nX: 512 Y: 512\nX: 0 Y: 1023\nX: 0 Y: 1023\n...\nX: 1023 Y: 200", exampleTitle: I18N.t({"en":"The checker moves the stick. Your output looks like this:","ar":"يحرّك المدقق العصا. يبدو خرجك هكذا:","id":"Pemeriksa menggerakkan tuas. Keluaranmu tampak seperti ini:"}),
+    exampleNote: I18N.t({"en":"Middle, then down-left (X 0, Y 1023), then right and a bit up (X 1023, Y 200).","ar":"المنتصف، ثم أسفل-يسار (X 0، Y 1023)، ثم يمين وقليلاً للأعلى (X 1023، Y 200).","id":"Tengah, lalu kiri-bawah (X 0, Y 1023), lalu kanan dan sedikit ke atas (X 1023, Y 200)."}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n" + READ + "\n  delay(200);\n}\n",
     run: { loops: 1, analog: { A0: [[0, 512], [500, 0], [1000, 1023]], A1: [[0, 512], [500, 1023], [1000, 200]] }, untilMs: 1300 },
     hints: ["Serial.print(\"X: \"); Serial.print(x);", "Serial.print(\" Y: \"); Serial.println(y);"],
     checks: [
-      { label: "Middle: <code>X: 512 Y: 512</code>", test: function (r) { return L(r).some(function (l) { return /^X:\s*512[\s,]+Y:\s*512$/.test(l); }) || "No line like \"X: 512 Y: 512\". First line: \"" + (L(r)[0] || "") + "\"."; } },
-      { label: "Down-left: <code>X: 0 Y: 1023</code>", test: function (r) { return L(r).some(function (l) { return /^X:\s*0[\s,]+Y:\s*1023$/.test(l); }) || "No line like \"X: 0 Y: 1023\". Is y read from A1?"; } },
-      { label: "Right: <code>X: 1023 Y: 200</code>", test: function (r) { return L(r).some(function (l) { return /^X:\s*1023[\s,]+Y:\s*200$/.test(l); }) || "No line like \"X: 1023 Y: 200\"."; } },
-      { label: "One line every 200 ms", test: function (r) { var n = L(r).length; return n >= 6 && n <= 8 || "Found " + n + " lines in 1.3 s (should be about 7). Use println only once per loop."; } }
+      { label: I18N.t({"en":"Middle: <code>X: 512 Y: 512</code>","ar":"المنتصف: <code>X: 512 Y: 512</code>","id":"Tengah: <code>X: 512 Y: 512</code>"}), test: function (r) { return L(r).some(function (l) { return /^X:\s*512[\s,]+Y:\s*512$/.test(l); }) || I18N.f({en:"No line like \"X: 512 Y: 512\". First line: \"{l}\".",ar:"لا سطر مثل \"X: 512 Y: 512\". السطر الأول: \"{l}\".",id:"Tidak ada baris seperti \"X: 512 Y: 512\". Baris pertama: \"{l}\"."},{l:(L(r)[0] || "")}); } },
+      { label: I18N.t({"en":"Down-left: <code>X: 0 Y: 1023</code>","ar":"أسفل-يسار: <code>X: 0 Y: 1023</code>","id":"Kiri-bawah: <code>X: 0 Y: 1023</code>"}), test: function (r) { return L(r).some(function (l) { return /^X:\s*0[\s,]+Y:\s*1023$/.test(l); }) || I18N.t({"en":"No line like \"X: 0 Y: 1023\". Is y read from A1?","ar":"لا سطر مثل \"X: 0 Y: 1023\". هل تقرأ y من A1؟","id":"Tidak ada baris seperti \"X: 0 Y: 1023\". Apakah y dibaca dari A1?"}); } },
+      { label: I18N.t({"en":"Right: <code>X: 1023 Y: 200</code>","ar":"يمين: <code>X: 1023 Y: 200</code>","id":"Kanan: <code>X: 1023 Y: 200</code>"}), test: function (r) { return L(r).some(function (l) { return /^X:\s*1023[\s,]+Y:\s*200$/.test(l); }) || I18N.t({"en":"No line like \"X: 1023 Y: 200\".","ar":"لا سطر مثل \"X: 1023 Y: 200\".","id":"Tidak ada baris seperti \"X: 1023 Y: 200\"."}); } },
+      { label: I18N.t({"en":"One line every 200 ms","ar":"سطر واحد كل 200 ms","id":"Satu baris setiap 200 ms"}), test: function (r) { var n = L(r).length; return n >= 6 && n <= 8 || I18N.f({en:"Found {n} lines in 1.3 s (should be about 7). Use println only once per loop.",ar:"وجدت {n} سطراً في 1.3 ث (المفروض نحو 7). استخدم println مرة واحدة فقط في كل دورة.",id:"Ditemukan {n} baris dalam 1,3 d (seharusnya sekitar 7). Pakai println hanya sekali per putaran."},{n:n}); } }
     ]
   });
 
   var DX = [[0, 512], [400, 100], [800, 512], [1200, 900], [1600, 512]], DY = [[0, 512], [2000, 100], [2400, 512], [2800, 950], [3200, 512]];
   TaskKit.mount(document.getElementById("turn-dirs"), {
     id: "arduino-5-3-turn-dirs", kind: "turn",
-    title: "Say the direction",
-    html: "<p>Every 50 ms, work out the direction with the dead zone (below 300 / above 700). Print the <b>whole word</b> <code>LEFT</code>, <code>RIGHT</code>, <code>UP</code>, <code>DOWN</code> or <code>CENTER</code>, but <b>only when it changes</b>.</p>",
+    title: I18N.t({"en":"Say the direction","ar":"قل الاتجاه","id":"Ucapkan arahnya"}),
+    html: I18N.t({"en":"<p>Every 50 ms, work out the direction with the dead zone (below 300 / above 700). Print the <b>whole word</b> <code>LEFT</code>, <code>RIGHT</code>, <code>UP</code>, <code>DOWN</code> or <code>CENTER</code>, but <b>only when it changes</b>.</p>","ar":"<p>كل 50 ms احسب الاتجاه مع المنطقة الميتة (تحت 300 / فوق 700). اطبع <b>الكلمة كاملة</b> <code>LEFT</code> أو <code>RIGHT</code> أو <code>UP</code> أو <code>DOWN</code> أو <code>CENTER</code>، لكن <b>فقط عندما يتغير</b>.</p>","id":"<p>Setiap 50 ms hitung arah dengan zona mati (di bawah 300 / di atas 700). Cetak <b>kata lengkapnya</b> <code>LEFT</code>, <code>RIGHT</code>, <code>UP</code>, <code>DOWN</code>, atau <code>CENTER</code>, tetapi <b>hanya saat berubah</b>.</p>"}),
     parts: [JX, JY],
-    example: "CENTER\nLEFT\nCENTER\nRIGHT\nCENTER\nUP\nCENTER\nDOWN\nCENTER", exampleTitle: "The checker moves left, right, up, down. Your output is exactly:",
-    exampleNote: "9 lines, no line twice in a row.",
+    example: "CENTER\nLEFT\nCENTER\nRIGHT\nCENTER\nUP\nCENTER\nDOWN\nCENTER", exampleTitle: I18N.t({"en":"The checker moves left, right, up, down. Your output is exactly:","ar":"يحرّك المدقق يساراً ويميناً وأعلى وأسفل. خرجك بالضبط:","id":"Pemeriksa menggerakkan kiri, kanan, atas, bawah. Keluaranmu persis:"}),
+    exampleNote: I18N.t({"en":"9 lines, no line twice in a row.","ar":"9 أسطر، ولا سطر مكرر مرتين متتاليتين.","id":"9 baris, tidak ada baris yang sama dua kali berturut-turut."}),
     starter: "char lastDir = ' ';\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n" + READ + "  char dir = 'C';\n\n  delay(50);\n}\n",
     run: { loops: 1, analog: { A0: DX, A1: DY }, untilMs: 3600 },
     hints: ["if (x < 300) { dir = 'L'; } else if (x > 700) { dir = 'R'; } else if (y < 300) { dir = 'U'; } else if (y > 700) { dir = 'D'; }", "if (dir != lastDir) { ... lastDir = dir; }", "Inside: if (dir == 'L') { Serial.println(\"LEFT\"); } and so on for each letter."],
     checks: [
-      { label: "Left and right", test: function (r) { var l = L(r); return l.slice(0, 5).join(",") === "CENTER,LEFT,CENTER,RIGHT,CENTER" || "The first lines are: " + (l.slice(0, 5).join(", ") || "nothing") + "."; } },
-      { label: "Up and down", test: function (r) { var l = L(r); return l.slice(5, 9).join(",") === "UP,CENTER,DOWN,CENTER" || "After the first 5 lines: " + (l.slice(5, 9).join(", ") || "nothing") + ". Up is a small Y (below 300)."; } },
-      { label: "Only when it changes (9 lines in total)", test: function (r) { var n = L(r).length; return n === 9 || "Found " + n + " lines. Print only when dir is not the same as lastDir."; } }
+      { label: I18N.t({"en":"Left and right","ar":"اليسار واليمين","id":"Kiri dan kanan"}), test: function (r) { var l = L(r); return l.slice(0, 5).join(",") === "CENTER,LEFT,CENTER,RIGHT,CENTER" || I18N.f({en:"The first lines are: {l}.",ar:"الأسطر الأولى هي: {l}.",id:"Baris pertama adalah: {l}."},{l:(l.slice(0, 5).join(", ") || "-")}); } },
+      { label: I18N.t({"en":"Up and down","ar":"الأعلى والأسفل","id":"Atas dan bawah"}), test: function (r) { var l = L(r); return l.slice(5, 9).join(",") === "UP,CENTER,DOWN,CENTER" || I18N.f({en:"After the first 5 lines: {l}. Up is a small Y (below 300).",ar:"بعد أول 5 أسطر: {l}. الأعلى هو Y صغير (أقل من 300).",id:"Setelah 5 baris pertama: {l}. Atas adalah Y kecil (di bawah 300)."},{l:(l.slice(5, 9).join(", ") || "-")}); } },
+      { label: I18N.t({"en":"Only when it changes (9 lines in total)","ar":"فقط عندما يتغير (9 أسطر في المجموع)","id":"Hanya saat berubah (9 baris seluruhnya)"}), test: function (r) { var n = L(r).length; return n === 9 || I18N.f({en:"Found {n} lines. Print only when dir is not the same as lastDir.",ar:"وجدت {n} سطراً. اطبع فقط عندما يختلف dir عن lastDir.",id:"Ditemukan {n} baris. Cetak hanya saat dir tidak sama dengan lastDir."},{n:n}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-click"), {
     id: "arduino-5-3-turn-click", kind: "turn",
-    title: "Count the clicks",
-    html: "<p>Each click of the stick prints the number of clicks so far: <code>Clicks: 1</code>, <code>Clicks: 2</code> … Once per press, even if the press is long.</p>",
+    title: I18N.t({"en":"Count the clicks","ar":"عدّ النقرات","id":"Hitung klik"}),
+    html: I18N.t({"en":"<p>Each click of the stick prints the number of clicks so far: <code>Clicks: 1</code>, <code>Clicks: 2</code> … Once per press, even if the press is long.</p>","ar":"<p>كل نقرة على العصا تطبع عدد النقرات حتى الآن: <code>Clicks: 1</code> و<code>Clicks: 2</code> … مرة لكل ضغطة، حتى لو طالت.</p>","id":"<p>Setiap klik tuas mencetak jumlah klik sejauh ini: <code>Clicks: 1</code>, <code>Clicks: 2</code> … Sekali per tekanan, meski lama."}),
     parts: [SW],
-    example: "Clicks: 1\nClicks: 2\nClicks: 3", exampleTitle: "The checker clicks 3 times (the second click is long). Your output:",
+    example: "Clicks: 1\nClicks: 2\nClicks: 3", exampleTitle: I18N.t({"en":"The checker clicks 3 times (the second click is long). Your output:","ar":"ينقر المدقق 3 مرات (النقرة الثانية طويلة). خرجك:","id":"Pemeriksa mengklik 3 kali (klik kedua lama). Keluaranmu:"}),
     starter: "int clicks = 0;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int now = digitalRead(2);\n\n  last = now;\n  delay(10);\n}\n",
     run: { loops: 5, presses: presses([[300, 100], [700, 500], [1500, 100]]), untilMs: 1900 },
     hints: ["if (last == HIGH && now == LOW) { ... }", "clicks = clicks + 1; Serial.print(\"Clicks: \"); Serial.println(clicks);"],
     checks: [
-      { label: "First click: <code>Clicks: 1</code>", test: function (r) { return L(r)[0] === "Clicks: 1" || "The first line is \"" + (L(r)[0] || "") + "\"."; } },
-      { label: "Exactly 3 lines, up to <code>Clicks: 3</code>", test: function (r) { var l = L(r); return l.length === 3 && l[2] === "Clicks: 3" || "Found " + l.length + " lines" + (l.length ? ", the last is \"" + l[l.length - 1] + "\"" : "") + ". Count only when now is LOW and last was HIGH."; } }
+      { label: I18N.t({"en":"First click: <code>Clicks: 1</code>","ar":"أول نقرة: <code>Clicks: 1</code>","id":"Klik pertama: <code>Clicks: 1</code>"}), test: function (r) { return L(r)[0] === "Clicks: 1" || "The first line is \"" + (L(r)[0] || "") + "\"."; } },
+      { label: I18N.t({"en":"Exactly 3 lines, up to <code>Clicks: 3</code>","ar":"3 أسطر بالضبط، حتى <code>Clicks: 3</code>","id":"Tepat 3 baris, sampai <code>Clicks: 3</code>"}), test: function (r) { var l = L(r); return l.length === 3 && l[2] === "Clicks: 3" || I18N.f({en:"Found {n} lines{x}. Count only when now is LOW and last was HIGH.",ar:"وجدت {n} سطراً{x}. عُدّ فقط عندما يكون now هو LOW وكان last هو HIGH.",id:"Ditemukan {n} baris{x}. Hitung hanya saat now adalah LOW dan last adalah HIGH."},{n:l.length,x:(l.length ? ", \"" + l[l.length - 1] + "\"" : "")}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-steer"), {
     id: "arduino-5-3-turn-steer", kind: "turn",
-    title: "Up and down steering",
-    html: "<p>Steer the servo with the <b>Y axis</b> (A1) instead of X. Stick up (0) = <b>180°</b>, stick down (1023) = <b>0°</b>. Update every 20 ms.</p>",
+    title: I18N.t({"en":"Up and down steering","ar":"توجيه لأعلى وأسفل","id":"Kemudi atas dan bawah"}),
+    html: I18N.t({"en":"<p>Steer the servo with the <b>Y axis</b> (A1) instead of X. Stick up (0) = <b>180°</b>, stick down (1023) = <b>0°</b>. Update every 20 ms.</p>","ar":"<p>وجّه السيرفو بـ <b>المحور Y</b> (A1) بدل X. العصا لأعلى (0) = <b>180°</b>، والعصا لأسفل (1023) = <b>0°</b>. حدّث كل 20 ms.</p>","id":"<p>Arahkan servo dengan <b>sumbu Y</b> (A1) sebagai ganti X. Tuas atas (0) = <b>180°</b>, tuas bawah (1023) = <b>0°</b>. Perbarui setiap 20 ms.</p>"}),
     parts: [JY, SV],
-    example: "Y = 0    → 180°\nY = 512  → 90°\nY = 1023 → 0°", exampleTitle: "The servo arm should go to:",
-    exampleNote: "map() can count backwards: map(y, 0, 1023, 180, 0).",
+    example: "Y = 0    → 180°\nY = 512  → 90°\nY = 1023 → 0°", exampleTitle: I18N.t({"en":"The servo arm should go to:","ar":"يجب أن تذهب ذراع السيرفو إلى:","id":"Lengan servo harus menuju:"}),
+    exampleNote: I18N.t({"en":"map() can count backwards: map(y, 0, 1023, 180, 0).","ar":"تستطيع map() أن تعدّ عكسياً: map(y, 0, 1023, 180, 0).","id":"map() bisa menghitung terbalik: map(y, 0, 1023, 180, 0)."}),
     starter: "#include <Servo.h>\nServo arm;\n\nvoid setup() {\n  arm.attach(9);\n}\n\nvoid loop() {\n\n  delay(20);\n}\n",
     run: { loops: 1, analog: { A1: [[0, 0], [500, 512], [1000, 1023]] }, untilMs: 1400 },
     hints: ["int y = analogRead(A1);", "int angle = map(y, 0, 1023, 180, 0); arm.write(angle);"],
     checks: [
-      { label: "Stick up: 180°", test: function (r) { return r.servoAt(9, 400) === 180 || "With Y = 0 the arm is at " + ang(r, 400) + "."; } },
-      { label: "Middle: 90°", test: function (r) { var a = r.servoAt(9, 900); return a !== null && Math.abs(a - 90) <= 1 || "With Y = 512 the arm is at " + ang(r, 900) + "."; } },
-      { label: "Stick down: 0°", test: function (r) { return r.servoAt(9, 1350) === 0 || "With Y = 1023 the arm is at " + ang(r, 1350) + "."; } }
+      { label: I18N.t({"en":"Stick up: 180°","ar":"العصا لأعلى: 180°","id":"Tuas atas: 180°"}), test: function (r) { return r.servoAt(9, 400) === 180 || "With Y = 0 the arm is at " + ang(r, 400) + "."; } },
+      { label: I18N.t({"en":"Middle: 90°","ar":"المنتصف: 90°","id":"Tengah: 90°"}), test: function (r) { var a = r.servoAt(9, 900); return a !== null && Math.abs(a - 90) <= 1 || "With Y = 512 the arm is at " + ang(r, 900) + "."; } },
+      { label: I18N.t({"en":"Stick down: 0°","ar":"العصا لأسفل: 0°","id":"Tuas bawah: 0°"}), test: function (r) { return r.servoAt(9, 1350) === 0 || "With Y = 1023 the arm is at " + ang(r, 1350) + "."; } }
     ]
   });
 
   var TX = [[0, 512], [1000, 1023], [2000, 512], [3000, 0], [4500, 512]];
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-5-3-test", kind: "project",
-    title: "Crane arm",
-    html: "<ul><li>The arm starts at <b>90°</b>.</li>" +
-      "<li>Every <b>20 ms</b>: <code>angle = angle + map(x, 0, 1023, -3, 3);</code> so the stick sets the speed (stick in the middle = 0 = stop).</li>" +
-      "<li>Keep the angle from 0 to 180 (<code>constrain</code>).</li>" +
-      "<li>A click (pin 2) sends the arm back to 90° and prints <code>Center</code>.</li></ul>",
+    title: I18N.t({"en":"Crane arm","ar":"ذراع الرافعة","id":"Lengan derek"}),
+    html: I18N.t({"en":"<ul><li>The arm starts at <b>90°</b>.</li><li>Every <b>20 ms</b>: <code>angle = angle + map(x, 0, 1023, -3, 3);</code> so the stick sets the speed (stick in the middle = 0 = stop).</li><li>Keep the angle from 0 to 180 (<code>constrain</code>).</li><li>A click (pin 2) sends the arm back to 90° and prints <code>Center</code>.</li></ul>","ar":"<ul><li>تبدأ الذراع من <b>90°</b>.</li><li>كل <b>20 ms</b>: <code>angle = angle + map(x, 0, 1023, -3, 3);</code> فتضبط العصا السرعة (العصا في المنتصف = 0 = توقف).</li><li>أبقِ الزاوية من 0 إلى 180 (<code>constrain</code>).</li><li>النقرة (الدبوس 2) تعيد الذراع إلى 90° وتطبع <code>Center</code>.</li></ul>","id":"<ul><li>Lengan mulai di <b>90°</b>.</li><li>Setiap <b>20 ms</b>: <code>angle = angle + map(x, 0, 1023, -3, 3);</code> jadi tuas mengatur kecepatan (tuas di tengah = 0 = berhenti).</li><li>Jaga sudut dari 0 sampai 180 (<code>constrain</code>).</li><li>Klik (pin 2) mengirim lengan kembali ke 90° dan mencetak <code>Center</code>.</li></ul>"}),
     parts: [JX, SW, SV],
-    example: "  0.0 s  stick middle  →  90° (stays)\n  1.0 s  stick right   →  turns up, stops at 180°\n  3.0 s  stick left    →  turns down, stops at 0°\n  5.0 s  click         →  90°, prints Center", exampleTitle: "What the checker does and what your arm should do:",
-    exampleNote: "Right at full speed: +3° every 20 ms, so from 90° to 180° takes 0.6 s.",
+    example: "  0.0 s  stick middle  →  90° (stays)\n  1.0 s  stick right   →  turns up, stops at 180°\n  3.0 s  stick left    →  turns down, stops at 0°\n  5.0 s  click         →  90°, prints Center", exampleTitle: I18N.t({"en":"What the checker does and what your arm should do:","ar":"ما يفعله المدقق وما يجب أن تفعله ذراعك:","id":"Apa yang dilakukan pemeriksa dan apa yang harus dilakukan lenganmu:"}),
+    exampleNote: I18N.t({"en":"Right at full speed: +3° every 20 ms, so from 90° to 180° takes 0.6 s.","ar":"يميناً بأقصى سرعة: +3° كل 20 ms، فمن 90° إلى 180° تستغرق 0.6 ث.","id":"Kanan dengan kecepatan penuh: +3° setiap 20 ms, jadi dari 90° ke 180° memakan 0,6 d."}),
     starter: "// Crane arm\n#include <Servo.h>\nServo arm;\nint angle = 90;\nint last = HIGH;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n  arm.attach(9);\n  arm.write(angle);\n}\n\nvoid loop() {\n  int x = analogRead(A0);\n\n  delay(20);\n}\n",
     run: { loops: 1, analog: { A0: TX }, presses: presses([[5000, 100]]), untilMs: 5600 },
-    hints: ["angle = angle + map(x, 0, 1023, -3, 3);", "angle = constrain(angle, 0, 180); arm.write(angle);", "The click: if (last == HIGH && now == LOW) { angle = 90; Serial.println(\"Center\"); }"],
+    hints: ["angle = angle + map(x, 0, 1023, -3, 3);", "angle = constrain(angle, 0, 180); arm.write(angle);", I18N.t({"en":"The click: if (last == HIGH && now == LOW) { angle = 90; Serial.println(\"Center\"); }","ar":"النقرة: if (last == HIGH && now == LOW) { angle = 90; Serial.println(\"Center\"); }","id":"Kliknya: if (last == HIGH && now == LOW) { angle = 90; Serial.println(\"Center\"); }"})],
     checks: [
-      { label: "Starts at 90° and stays when the stick is in the middle", test: function (r) { return r.servoAt(9, 900) === 90 || "At 0.9 s the arm is at " + ang(r, 900) + "."; } },
-      { label: "Stick right: turns slowly up to 180°", test: function (r) { var a = r.servoAt(9, 1300); return a !== null && a >= 120 && a <= 150 && r.servoAt(9, 1950) === 180 || "0.3 s after pushing right the arm is at " + ang(r, 1300) + " (should be about 135°), at 1.95 s at " + ang(r, 1950) + " (should be 180°)."; } },
-      { label: "Stick left: turns down to 0° and stays in range", test: function (r) { var a = r.servoAt(9, 3400); return a !== null && a >= 105 && a <= 135 && r.servoAt(9, 4450) === 0 && r.warnings.indexOf("servoRange") < 0 || "At 3.4 s the arm is at " + ang(r, 3400) + " (about 120°), at 4.45 s at " + ang(r, 4450) + " (0°)." + (r.warnings.indexOf("servoRange") >= 0 ? " The angle went outside 0 … 180: use constrain." : ""); } },
-      { label: "Click: back to 90° and <code>Center</code>", test: function (r) { return r.servoAt(9, 5500) === 90 && L(r).indexOf("Center") >= 0 || "After the click the arm is at " + ang(r, 5500) + (L(r).indexOf("Center") >= 0 ? "." : " and \"Center\" was not printed."); } }
+      { label: I18N.t({"en":"Starts at 90° and stays when the stick is in the middle","ar":"تبدأ عند 90° وتبقى عندما تكون العصا في المنتصف","id":"Mulai di 90° dan tetap saat tuas di tengah"}), test: function (r) { return r.servoAt(9, 900) === 90 || "At 0.9 s the arm is at " + ang(r, 900) + "."; } },
+      { label: I18N.t({"en":"Stick right: turns slowly up to 180°","ar":"العصا يميناً: تدور ببطء حتى 180°","id":"Tuas kanan: berputar pelan sampai 180°"}), test: function (r) { var a = r.servoAt(9, 1300); return a !== null && a >= 120 && a <= 150 && r.servoAt(9, 1950) === 180 || "0.3 s after pushing right the arm is at " + ang(r, 1300) + " (should be about 135°), at 1.95 s at " + ang(r, 1950) + " (should be 180°)."; } },
+      { label: I18N.t({"en":"Stick left: turns down to 0° and stays in range","ar":"العصا يساراً: تدور نزولاً إلى 0° وتبقى ضمن المدى","id":"Tuas kiri: berputar turun ke 0° dan tetap dalam rentang"}), test: function (r) { var a = r.servoAt(9, 3400); return a !== null && a >= 105 && a <= 135 && r.servoAt(9, 4450) === 0 && r.warnings.indexOf("servoRange") < 0 || "At 3.4 s the arm is at " + ang(r, 3400) + " (about 120°), at 4.45 s at " + ang(r, 4450) + " (0°)." + (r.warnings.indexOf("servoRange") >= 0 ? I18N.t({"en":" The angle went outside 0 … 180: use constrain.","ar":" خرجت الزاوية عن 0 … 180: استخدم constrain.","id":" Sudut keluar dari 0 … 180: pakai constrain."}) : ""); } },
+      { label: I18N.t({"en":"Click: back to 90° and <code>Center</code>","ar":"النقرة: العودة إلى 90° و<code>Center</code>","id":"Klik: kembali ke 90° dan <code>Center</code>"}), test: function (r) { return r.servoAt(9, 5500) === 90 && L(r).indexOf("Center") >= 0 || "After the click the arm is at " + ang(r, 5500) + (L(r).indexOf("Center") >= 0 ? "." : I18N.t({"en":" and \"Center\" was not printed.","ar":" ولم تُطبع \"Center\".","id":" dan \"Center\" tidak dicetak."})); } }
     ]
   });
 })();
