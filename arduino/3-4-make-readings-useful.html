@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="اجعل القراءات مفيدة" data-title-id="Buat bacaan berguna" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Make Readings Useful</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .n-lab label { display: block; margin-bottom: 6px; }
   .n-lab input[type=range] { width: 100%; max-width: 420px; accent-color: var(--teal, #00878F); }
@@ -21,110 +22,273 @@
   .h-res { font-family: Consolas, monospace; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; line-height: 1.7; }
   .h-res b { color: var(--red); }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 3</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 3.4</span>
-      <h1>Make readings useful</h1>
-      <p>Real sensor numbers <mark>jump around</mark> a little. You learn three tricks: take the <b>average</b>, <b>smooth</b> the number, and use <b>two thresholds</b> so a light does not flicker. Then you build a mini weather station with a light sensor and a temperature sensor.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" class="ws-sch"></svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build the weather station</a></li>
-      <li><a href="#average">2. Take the average</a></li>
-      <li><a href="#plot">3. See it on the Serial Plotter</a></li>
-      <li><a href="#hyst">4. Two thresholds: no flicker</a></li>
-      <li><a href="#smooth">5. Smooth without waiting</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Light sensor (LDR) + 10 kΩ</b><span>From <a href="3-2-light-sensor.html">Lesson 3.2</a>. It goes to A0.</span></div>
-      <div><b>Temperature sensor TMP36</b><span>From <a href="3-3-temperature-sensor.html">Lesson 3.3</a>. It goes to A1.</span></div>
-      <div><b>1 LED + 220 Ω</b><span>On pin 9, as the night light.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Noise</strong> – small random jumps in a reading, even when nothing changes</li>
-      <li><strong>Average</strong> – add many numbers, then divide by how many there are</li>
-      <li><strong>Smooth</strong> – make a number change slowly and calmly</li>
-      <li><strong>Threshold</strong> – the number where something switches, like "below 300 = dark"</li>
-      <li><strong>Hysteresis</strong> – using two thresholds (one to switch on, one to switch off) so it does not flicker</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build the weather station</h2>
-    <p class="lead">One circuit for the whole lesson: the <mark>light sensor on A0</mark>, the <mark>TMP36 on A1</mark> and an <mark>LED on pin 9</mark>. You already know each piece; now they share the same breadboard.</p>
-
-    <h3>1. Schematic</h3>
-    <figure style="max-width:620px">
-      <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" class="ws-sch" role="img" aria-label="Schematic: LDR from 5V to a middle point, 10 kilo-ohm resistor R1 from the middle point to GND, middle point to A0. TMP36 U1 with +Vs to 5V, GND to GND, Vout to A1. Pin 9 to resistor R2 220 ohm to LED1 to GND."></svg>
-      <figcaption>Schematic. The little <b>5V</b> flags and the <b>GND</b> symbols all connect to the board's 5V and GND (on the breadboard: the + and − rails).</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring34" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: LDR in 3i to 5i, 10 kilo-ohm in 5h to 9h, A0 to 5j. TMP36 in 21h, 22h, 23h with the flat side facing you, A1 to 22j. Rails: 3j and 21j to plus, 9j and 23j to minus. Top half: pin 9 to 12a, 220 ohm 12c to 16c, LED 16e to 17e, 17a to the minus rail."></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. Bottom half: light sensor (columns 3–9) and TMP36 (columns 21–23, flat side facing you). Top half: the night light LED. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins34" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: 5V, two GND pins, A0, A1 and pin 9"></svg>
-      <figcaption>Pin map: the six board pins this circuit uses. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>red</td><td>column 3, row j (LDR)</td><td>bottom + rail</td></tr>
-      <tr><td>2</td><td>black</td><td>column 9, row j (10 kΩ)</td><td>bottom − rail</td></tr>
-      <tr><td>3</td><td>red</td><td>column 21, row j (TMP36 + leg)</td><td>bottom + rail</td></tr>
-      <tr><td>4</td><td>black</td><td>column 23, row j (TMP36 GND leg)</td><td>bottom − rail</td></tr>
-      <tr><td>5</td><td>purple</td><td>board A0</td><td>column 5, row j (light middle point)</td></tr>
-      <tr><td>6</td><td>blue</td><td>board A1</td><td>column 22, row j (TMP36 middle leg)</td></tr>
-      <tr><td>7</td><td>black</td><td>board GND (bottom row)</td><td>bottom − rail</td></tr>
-      <tr><td>8</td><td>red</td><td>board 5V</td><td>bottom + rail</td></tr>
-      <tr><td>9</td><td>orange</td><td>board pin 9</td><td>column 12, row a (220 Ω)</td></tr>
-      <tr><td>10</td><td>black</td><td>column 17, row a (LED short leg)</td><td>top − rail</td></tr>
-      <tr><td>11</td><td>black</td><td>board GND (top row)</td><td>top − rail</td></tr>
-    </tbody></table></div>
-    <div class="note"><strong>In Tinkercad</strong>
-      <p>Use "Photoresistor (LDR)", a 10 kΩ resistor, "Temperature Sensor [TMP36]" and an LED with 220 Ω. Start the simulation and <b>click a sensor</b> to get its slider. Tinkercad sensors give perfectly calm numbers, so you will not see the noise there. On a real board you will!</p>
-    </div>
-    <p>Two sensors, two pins: <code>analogRead(A0)</code> for light and <code>analogRead(A1)</code> for temperature. In the box below, the sensor sliders <b>jump a little</b>, like real sensors.</p>
-    <div id="turn-raw"></div>
-  </section>
-
-  <section class="part" id="average">
-    <span class="part-num">Part 2</span>
-    <h2>Take the average</h2>
-    <p class="lead">Even when the light does not change, the readings jump: 500, 524, 488, 516 ... This is called <mark>noise</mark>. Trick 1: read <b>10 times</b> and take the <mark>average</mark>. The jumps cancel out.</p>
-    <div class="lab n-lab">
-      <h3>Try it: average of how many readings?</h3>
-      <label for="nSel"><b>Average of</b> <span id="nVal"></span></label>
-      <input type="range" id="nSel" min="1" max="20" value="1">
-      <svg id="nGraph" viewBox="0 0 640 220" role="img" aria-label="Graph of noisy readings and their average"></svg>
-      <div class="n-key"><span style="--c:#B9C4D2">every single reading</span><span style="--c:#2563C9">what your program prints</span></div>
-      <p id="nTxt" aria-live="polite"></p>
-    </div>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 3</span>
+<span class="crumb" lang="ar">Arduino · الجزء 3</span>
+<span class="crumb" lang="id">Arduino · Bagian 3</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 3.4</span>
+<span class="part-num" lang="ar">الدرس 3.4</span>
+<span class="part-num" lang="id">Pelajaran 3.4</span>
+<h1 lang="en">Make readings useful</h1>
+<h1 lang="ar">اجعل القراءات مفيدة</h1>
+<h1 lang="id">Buat bacaan berguna</h1>
+<p lang="en">Real sensor numbers <mark>jump around</mark> a little. You learn three tricks: take the <b>average</b>, <b>smooth</b> the number, and use <b>two thresholds</b> so a light does not flicker. Then you build a mini weather station with a light sensor and a temperature sensor.</p>
+<p lang="ar">أرقام الحسّاسات الحقيقية <mark>تقفز</mark> قليلاً. ستتعلم ثلاث حيل: خذ <b>المتوسط</b>، و<b>نعّم</b> الرقم، واستخدم <b>عتبتين</b> حتى لا يومض الضوء. ثم تبني محطة طقس صغيرة بحسّاس ضوء وحسّاس حرارة.</p>
+<p lang="id">Angka sensor asli <mark>melompat</mark> sedikit. Kamu belajar tiga trik: ambil <b>rata-rata</b>, <b>haluskan</b> angkanya, dan pakai <b>dua ambang</b> agar lampu tidak berkedip. Lalu kamu membuat stasiun cuaca mini dengan sensor cahaya dan sensor suhu.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg class="ws-sch" viewbox="0 0 520 320" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build the weather station</a>
+<a href="#build" lang="ar">1. ابنِ محطة الطقس</a>
+<a href="#build" lang="id">1. Rangkai stasiun cuaca</a></li>
+<li><a href="#average" lang="en">2. Take the average</a>
+<a href="#average" lang="ar">2. خذ المتوسط</a>
+<a href="#average" lang="id">2. Ambil rata-rata</a></li>
+<li><a href="#plot" lang="en">3. See it on the Serial Plotter</a>
+<a href="#plot" lang="ar">3. شاهده على Serial Plotter</a>
+<a href="#plot" lang="id">3. Lihat di Serial Plotter</a></li>
+<li><a href="#hyst" lang="en">4. Two thresholds: no flicker</a>
+<a href="#hyst" lang="ar">4. عتبتان: بلا وميض</a>
+<a href="#hyst" lang="id">4. Dua ambang: tanpa kedip</a></li>
+<li><a href="#smooth" lang="en">5. Smooth without waiting</a>
+<a href="#smooth" lang="ar">5. نعّم بدون انتظار</a>
+<a href="#smooth" lang="id">5. Haluskan tanpa menunggu</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Light sensor (LDR) + 10 kΩ</b>
+<b lang="ar">حسّاس ضوء (LDR) + 10 kΩ</b>
+<b lang="id">Sensor cahaya (LDR) + 10 kΩ</b><span lang="en">From <a href="3-2-light-sensor.html">Lesson 3.2</a>. It goes to A0.</span>
+<span lang="ar">من <a href="3-2-light-sensor.html">الدرس 3.2</a>. يذهب إلى A0.</span>
+<span lang="id">Dari <a href="3-2-light-sensor.html">Pelajaran 3.2</a>. Masuk ke A0.</span></div>
+<div><b lang="en">Temperature sensor TMP36</b>
+<b lang="ar">حسّاس حرارة TMP36</b>
+<b lang="id">Sensor suhu TMP36</b><span lang="en">From <a href="3-3-temperature-sensor.html">Lesson 3.3</a>. It goes to A1.</span>
+<span lang="ar">من <a href="3-3-temperature-sensor.html">الدرس 3.3</a>. يذهب إلى A1.</span>
+<span lang="id">Dari <a href="3-3-temperature-sensor.html">Pelajaran 3.3</a>. Masuk ke A1.</span></div>
+<div><b lang="en">1 LED + 220 Ω</b>
+<b lang="ar">LED واحد + 220 Ω</b>
+<b lang="id">1 LED + 220 Ω</b><span lang="en">On pin 9, as the night light.</span>
+<span lang="ar">على الدبوس 9، كضوء ليل.</span>
+<span lang="id">Di pin 9, sebagai lampu malam.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Noise</strong> – small random jumps in a reading, even when nothing changes</li>
+<li lang="ar"><strong>الضوضاء (Noise)</strong> – قفزات عشوائية صغيرة في القراءة حتى عندما لا يتغير شيء</li>
+<li lang="id"><strong>Noise (derau)</strong> – lompatan acak kecil pada bacaan, bahkan saat tidak ada yang berubah</li>
+<li lang="en"><strong>Average</strong> – add many numbers, then divide by how many there are</li>
+<li lang="ar"><strong>المتوسط</strong> – اجمع أرقاماً كثيرة ثم اقسم على عددها</li>
+<li lang="id"><strong>Rata-rata</strong> – jumlahkan banyak angka, lalu bagi dengan banyaknya</li>
+<li lang="en"><strong>Smooth</strong> – make a number change slowly and calmly</li>
+<li lang="ar"><strong>التنعيم (Smooth)</strong> – اجعل الرقم يتغير ببطء وهدوء</li>
+<li lang="id"><strong>Menghaluskan (Smooth)</strong> – membuat angka berubah pelan dan tenang</li>
+<li lang="en"><strong>Threshold</strong> – the number where something switches, like "below 300 = dark"</li>
+<li lang="ar"><strong>العتبة</strong> – الرقم الذي يتبدّل عنده شيء، مثل "أقل من 300 = مظلم"</li>
+<li lang="id"><strong>Ambang</strong> – angka tempat sesuatu berganti, seperti "di bawah 300 = gelap"</li>
+<li lang="en"><strong>Hysteresis</strong> – using two thresholds (one to switch on, one to switch off) so it does not flicker</li>
+<li lang="ar"><strong>التخلّف (Hysteresis)</strong> – استخدام عتبتين (واحدة للتشغيل وأخرى للإيقاف) حتى لا يومض</li>
+<li lang="id"><strong>Histeresis</strong> – memakai dua ambang (satu untuk menyalakan, satu untuk mematikan) agar tidak berkedip</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build the weather station</h2>
+<h2 lang="ar">ابنِ محطة الطقس</h2>
+<h2 lang="id">Rangkai stasiun cuaca</h2>
+<p class="lead" lang="en">One circuit for the whole lesson: the <mark>light sensor on A0</mark>, the <mark>TMP36 on A1</mark> and an <mark>LED on pin 9</mark>. You already know each piece; now they share the same breadboard.</p>
+<p class="lead" lang="ar">دارة واحدة للدرس كله: <mark>حسّاس الضوء على A0</mark> و<mark>TMP36 على A1</mark> و<mark>LED على الدبوس 9</mark>. تعرف كل قطعة؛ الآن تتشارك لوحة التجارب نفسها.</p>
+<p class="lead" lang="id">Satu rangkaian untuk seluruh pelajaran: <mark>sensor cahaya di A0</mark>, <mark>TMP36 di A1</mark>, dan <mark>LED di pin 9</mark>. Kamu sudah kenal tiap bagian; sekarang semuanya berbagi satu breadboard.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:620px">
+<svg aria-label="Schematic: LDR from 5V to a middle point, 10 kilo-ohm resistor R1 from the middle point to GND, middle point to A0. TMP36 U1 with +Vs to 5V, GND to GND, Vout to A1. Pin 9 to resistor R2 220 ohm to LED1 to GND." class="ws-sch" data-label-ar="مخطط: LDR من 5V إلى نقطة وسطى، مقاومة 10 كيلو أوم R1 من النقطة الوسطى إلى GND، والنقطة الوسطى إلى A0. و TMP36 U1 مع +Vs إلى 5V و GND إلى GND و Vout إلى A1. الدبوس 9 إلى مقاومة R2 220 أوم إلى LED1 إلى GND." data-label-id="Skema: LDR dari 5V ke titik tengah, resistor 10 kilo-ohm R1 dari titik tengah ke GND, titik tengah ke A0. TMP36 U1 dengan +Vs ke 5V, GND ke GND, Vout ke A1. Pin 9 ke resistor R2 220 ohm ke LED1 ke GND." role="img" viewbox="0 0 520 320" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Schematic. The little <b>5V</b> flags and the <b>GND</b> symbols all connect to the board's 5V and GND (on the breadboard: the + and − rails).</figcaption>
+<figcaption lang="ar">المخطط. الأعلام الصغيرة <b>5V</b> ورموز <b>GND</b> كلها تتصل بـ 5V و GND في اللوحة (على لوحة التجارب: السكتان + و −).</figcaption>
+<figcaption lang="id">Skema. Bendera kecil <b>5V</b> dan simbol <b>GND</b> semuanya tersambung ke 5V dan GND papan (di breadboard: rel + dan −).</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: LDR in 3i to 5i, 10 kilo-ohm in 5h to 9h, A0 to 5j. TMP36 in 21h, 22h, 23h with the flat side facing you, A1 to 22j. Rails: 3j and 21j to plus, 9j and 23j to minus. Top half: pin 9 to 12a, 220 ohm 12c to 16c, LED 16e to 17e, 17a to the minus rail." data-label-ar="التوصيل: LDR من 3i إلى 5i، 10 كيلو أوم من 5h إلى 9h، A0 إلى 5j. TMP36 في 21h و22h و23h والجانب المسطح نحوك، A1 إلى 22j. السكتان: 3j و21j إلى +، 9j و23j إلى −. النصف العلوي: الدبوس 9 إلى 12a، 220 أوم من 12c إلى 16c، LED من 16e إلى 17e، 17a إلى سكة −." data-label-id="Pengkabelan: LDR di 3i ke 5i, 10 kilo-ohm di 5h ke 9h, A0 ke 5j. TMP36 di 21h, 22h, 23h dengan sisi datar menghadapmu, A1 ke 22j. Rel: 3j dan 21j ke plus, 9j dan 23j ke minus. Setengah atas: pin 9 ke 12a, 220 ohm 12c ke 16c, LED 16e ke 17e, 17a ke rel minus." id="wiring34" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. Bottom half: light sensor (columns 3–9) and TMP36 (columns 21–23, flat side facing you). Top half: the night light LED. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. النصف السفلي: حسّاس الضوء (الأعمدة 3–9) و TMP36 (الأعمدة 21–23، الجانب المسطح نحوك). النصف العلوي: LED ضوء الليل. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Setengah bawah: sensor cahaya (kolom 3–9) dan TMP36 (kolom 21–23, sisi datar menghadapmu). Setengah atas: LED lampu malam. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: 5V, two GND pins, A0, A1 and pin 9" data-label-ar="خريطة الدبابيس: 5V ودبوسا GND و A0 و A1 والدبوس 9" data-label-id="Peta pin: 5V, dua pin GND, A0, A1, dan pin 9" id="pins34" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: the six board pins this circuit uses. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: دبابيس اللوحة الستة التي تستخدمها هذه الدارة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: enam pin papan yang dipakai rangkaian ini. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 3, row j (LDR)</td>
+<td lang="ar">العمود 3، الصف j (LDR)</td>
+<td lang="id">kolom 3, baris j (LDR)</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 9, row j (10 kΩ)</td>
+<td lang="ar">العمود 9، الصف j (10 kΩ)</td>
+<td lang="id">kolom 9, baris j (10 kΩ)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>3</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 21, row j (TMP36 + leg)</td>
+<td lang="ar">العمود 21، الصف j (رجل + في TMP36)</td>
+<td lang="id">kolom 21, baris j (kaki + TMP36)</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 23, row j (TMP36 GND leg)</td>
+<td lang="ar">العمود 23، الصف j (رجل GND في TMP36)</td>
+<td lang="id">kolom 23, baris j (kaki GND TMP36)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>5</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">board A0</td>
+<td lang="ar">A0 اللوحة</td>
+<td lang="id">A0 papan</td><td lang="en">column 5, row j (light middle point)</td>
+<td lang="ar">العمود 5، الصف j (النقطة الوسطى للضوء)</td>
+<td lang="id">kolom 5, baris j (titik tengah cahaya)</td></tr>
+<tr><td>6</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board A1</td>
+<td lang="ar">A1 اللوحة</td>
+<td lang="id">A1 papan</td><td lang="en">column 22, row j (TMP36 middle leg)</td>
+<td lang="ar">العمود 22، الصف j (الرجل الوسطى في TMP36)</td>
+<td lang="id">kolom 22, baris j (kaki tengah TMP36)</td></tr>
+<tr><td>7</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND (bottom row)</td>
+<td lang="ar">GND اللوحة (الصف السفلي)</td>
+<td lang="id">GND papan (baris bawah)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>8</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">board 5V</td>
+<td lang="ar">5V اللوحة</td>
+<td lang="id">5V papan</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>9</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 9</td>
+<td lang="ar">دبوس اللوحة 9</td>
+<td lang="id">pin papan 9</td><td lang="en">column 12, row a (220 Ω)</td>
+<td lang="ar">العمود 12، الصف a (220 Ω)</td>
+<td lang="id">kolom 12, baris a (220 Ω)</td></tr>
+<tr><td>10</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 17, row a (LED short leg)</td>
+<td lang="ar">العمود 17، الصف a (الساق القصيرة للـ LED)</td>
+<td lang="id">kolom 17, baris a (kaki pendek LED)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+<tr><td>11</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND (top row)</td>
+<td lang="ar">GND اللوحة (الصف العلوي)</td>
+<td lang="id">GND papan (baris atas)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+</tbody></table></div>
+<div class="note"><strong lang="en">In Tinkercad</strong>
+<strong lang="ar">في Tinkercad</strong>
+<strong lang="id">Di Tinkercad</strong>
+<p lang="en">Use "Photoresistor (LDR)", a 10 kΩ resistor, "Temperature Sensor [TMP36]" and an LED with 220 Ω. Start the simulation and <b>click a sensor</b> to get its slider. Tinkercad sensors give perfectly calm numbers, so you will not see the noise there. On a real board you will!</p>
+<p lang="ar">استخدم "Photoresistor (LDR)" ومقاومة 10 kΩ و"Temperature Sensor [TMP36]" و LED مع 220 Ω. ابدأ المحاكاة و<b>انقر حسّاساً</b> لتحصل على شريط التمرير. تعطي حسّاسات Tinkercad أرقاماً هادئة تماماً، فلن ترى الضوضاء هناك. أما على لوحة حقيقية فسترى!</p>
+<p lang="id">Pakai "Photoresistor (LDR)", resistor 10 kΩ, "Temperature Sensor [TMP36]", dan LED dengan 220 Ω. Mulai simulasi dan <b>klik sebuah sensor</b> untuk mendapat slider-nya. Sensor Tinkercad memberi angka yang sangat tenang, jadi kamu tidak akan melihat derau di sana. Di papan asli kamu akan melihatnya!</p>
+</div>
+<p lang="en">Two sensors, two pins: <code>analogRead(A0)</code> for light and <code>analogRead(A1)</code> for temperature. In the box below, the sensor sliders <b>jump a little</b>, like real sensors.</p>
+<p lang="ar">حسّاسان، دبوسان: <code>analogRead(A0)</code> للضوء و<code>analogRead(A1)</code> للحرارة. في الصندوق أدناه تقفز أشرطة الحسّاسات <b>قليلاً</b> مثل الحسّاسات الحقيقية.</p>
+<p lang="id">Dua sensor, dua pin: <code>analogRead(A0)</code> untuk cahaya dan <code>analogRead(A1)</code> untuk suhu. Di kotak di bawah, slider sensor <b>melompat sedikit</b>, seperti sensor asli.</p>
+<div id="turn-raw"></div>
+</section>
+<section class="part" id="average">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Take the average</h2>
+<h2 lang="ar">خذ المتوسط</h2>
+<h2 lang="id">Ambil rata-rata</h2>
+<p class="lead" lang="en">Even when the light does not change, the readings jump: 500, 524, 488, 516 ... This is called <mark>noise</mark>. Trick 1: read <b>10 times</b> and take the <mark>average</mark>. The jumps cancel out.</p>
+<p class="lead" lang="ar">حتى عندما لا يتغير الضوء تقفز القراءات: 500، 524، 488، 516 ... يسمى هذا <mark>ضوضاء</mark>. الحيلة 1: اقرأ <b>10 مرات</b> وخذ <mark>المتوسط</mark>. فتلغي القفزات بعضها.</p>
+<p class="lead" lang="id">Bahkan saat cahaya tidak berubah, bacaannya melompat: 500, 524, 488, 516 ... Ini disebut <mark>derau</mark>. Trik 1: baca <b>10 kali</b> dan ambil <mark>rata-ratanya</mark>. Lompatannya saling menghilangkan.</p>
+<div class="lab n-lab">
+<h3 lang="en">Try it: average of how many readings?</h3>
+<h3 lang="ar">جرّب: متوسط كم قراءة؟</h3>
+<h3 lang="id">Coba: rata-rata dari berapa bacaan?</h3>
+<label for="nSel"><b lang="en">Average of</b>
+<b lang="ar">متوسط</b>
+<b lang="id">Rata-rata dari</b> <span id="nVal"></span></label>
+<input id="nSel" max="20" min="1" type="range" value="1"/>
+<svg aria-label="Graph of noisy readings and their average" data-label-ar="منحنى قراءات مشوّشة ومتوسطها" data-label-id="Grafik bacaan berderau dan rata-ratanya" id="nGraph" role="img" viewbox="0 0 640 220"></svg>
+<div class="n-key"><span lang="en" style="--c:#B9C4D2">every single reading</span>
+<span lang="ar" style="--c:#B9C4D2">كل قراءة منفردة</span>
+<span lang="id" style="--c:#B9C4D2">setiap bacaan tunggal</span><span lang="en" style="--c:#2563C9">what your program prints</span>
+<span lang="ar" style="--c:#2563C9">ما يطبعه برنامجك</span>
+<span lang="id" style="--c:#2563C9">yang dicetak programmu</span></div>
+<p aria-live="polite" id="nTxt"></p>
+</div>
+<pre data-hl="">
 // Average of 10 readings
 int sum = 0;
 for (int i = 0; i &lt; 10; i++) {   // do this 10 times
@@ -132,38 +296,62 @@ for (int i = 0; i &lt; 10; i++) {   // do this 10 times
 }
 int average = sum / 10;            // divide by how many
 </pre>
-    <p>A <code>for</code> loop repeats the code inside it. Here it runs <b>10 times</b>: <code>i</code> counts 0, 1, 2 ... 9. Ten readings of at most 1023 add up to at most 10230, which fits in an <code>int</code>.</p>
-    <div id="turn-average"></div>
-  </section>
-
-  <section class="part" id="plot">
-    <span class="part-num">Part 3</span>
-    <h2>See it on the Serial Plotter</h2>
-    <p class="lead">The <mark>Serial Plotter</mark> draws a graph of the numbers you print. Print <b>two numbers on one line</b> (with a space between them) and you get <b>two lines</b> in the graph.</p>
-    <ol class="steps">
-      <li>In Arduino IDE 2: <b>Tools → Serial Plotter</b> (close the Serial Monitor first, only one can be open).</li>
-      <li>Set the speed to <b>9600 baud</b>, the same as <code>Serial.begin(9600)</code>.</li>
-      <li>Each line you print = one new point for every number on it.</li>
-    </ol>
-<pre data-hl>
+<p lang="en">A <code>for</code> loop repeats the code inside it. Here it runs <b>10 times</b>: <code>i</code> counts 0, 1, 2 ... 9. Ten readings of at most 1023 add up to at most 10230, which fits in an <code>int</code>.</p>
+<p lang="ar">تكرّر حلقة <code>for</code> الكود الذي بداخلها. هنا تعمل <b>10 مرات</b>: يعدّ <code>i</code> من 0 و1 و2 ... إلى 9. عشر قراءات بحد أقصى 1023 يبلغ مجموعها 10230 على الأكثر، وهذا يتسع في <code>int</code>.</p>
+<p lang="id">Perulangan <code>for</code> mengulang kode di dalamnya. Di sini ia berjalan <b>10 kali</b>: <code>i</code> menghitung 0, 1, 2 ... 9. Sepuluh bacaan maksimal 1023 berjumlah paling banyak 10230, yang muat di <code>int</code>.</p>
+<div id="turn-average"></div>
+</section>
+<section class="part" id="plot">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">See it on the Serial Plotter</h2>
+<h2 lang="ar">شاهده على Serial Plotter</h2>
+<h2 lang="id">Lihat di Serial Plotter</h2>
+<p class="lead" lang="en">The <mark>Serial Plotter</mark> draws a graph of the numbers you print. Print <b>two numbers on one line</b> (with a space between them) and you get <b>two lines</b> in the graph.</p>
+<p class="lead" lang="ar">يرسم <mark>Serial Plotter</mark> منحنى للأرقام التي تطبعها. اطبع <b>رقمين في سطر واحد</b> (بينهما مسافة) فتحصل على <b>خطين</b> في المنحنى.</p>
+<p class="lead" lang="id"><mark>Serial Plotter</mark> menggambar grafik dari angka yang kamu cetak. Cetak <b>dua angka dalam satu baris</b> (dengan spasi di antaranya) dan kamu mendapat <b>dua garis</b> di grafik.</p>
+<ol class="steps">
+<li lang="en">In Arduino IDE 2: <b>Tools → Serial Plotter</b> (close the Serial Monitor first, only one can be open).</li>
+<li lang="ar">في Arduino IDE 2: <b>Tools ← Serial Plotter</b> (أغلق Serial Monitor أولاً، فلا يُفتح إلا واحد).</li>
+<li lang="id">Di Arduino IDE 2: <b>Tools → Serial Plotter</b> (tutup Serial Monitor dulu, hanya satu yang bisa terbuka).</li>
+<li lang="en">Set the speed to <b>9600 baud</b>, the same as <code>Serial.begin(9600)</code>.</li>
+<li lang="ar">اضبط السرعة على <b>9600 baud</b>، مثل <code>Serial.begin(9600)</code>.</li>
+<li lang="id">Atur kecepatan ke <b>9600 baud</b>, sama dengan <code>Serial.begin(9600)</code>.</li>
+<li lang="en">Each line you print = one new point for every number on it.</li>
+<li lang="ar">كل سطر تطبعه = نقطة جديدة لكل رقم فيه.</li>
+<li lang="id">Setiap baris yang kamu cetak = satu titik baru untuk tiap angka di dalamnya.</li>
+</ol>
+<pre data-hl="">
 Serial.print(raw);       // first number  = line 1
 Serial.print(" ");       // a space between them
 Serial.println(average); // second number = line 2
 </pre>
-    <div id="turn-plot"></div>
-  </section>
-
-  <section class="part" id="hyst">
-    <span class="part-num">Part 4</span>
-    <h2>Two thresholds: no flicker</h2>
-    <p class="lead">The night light from Lesson 3.2 switches at <b>300</b>. At dusk the reading wobbles around 300: 310, 290, 320, 295 ... and the light <mark>flickers</mark> on and off. Trick 2: switch <b>on below 300</b>, but switch <b>off only above 400</b>. Between 300 and 400 nothing changes. This is called <mark>hysteresis</mark>.</p>
-    <div class="lab h-lab">
-      <h3>Try it: one threshold or two?</h3>
-      <div class="h-row"><span class="seg" role="group" aria-label="Rule"><button type="button" id="hOne" aria-pressed="true">One threshold (300)</button><button type="button" id="hTwo" aria-pressed="false">Two thresholds (300 / 400)</button></span></div>
-      <svg id="hGraph" viewBox="0 0 640 230" role="img" aria-label="Graph of the light reading at dusk with the LED state below it" style="display:block;width:100%;max-width:640px;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:10px"></svg>
-      <div class="h-res" id="hRes" aria-live="polite"></div>
-    </div>
-<pre data-hl>
+<div id="turn-plot"></div>
+</section>
+<section class="part" id="hyst">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Two thresholds: no flicker</h2>
+<h2 lang="ar">عتبتان: بلا وميض</h2>
+<h2 lang="id">Dua ambang: tanpa kedip</h2>
+<p class="lead" lang="en">The night light from Lesson 3.2 switches at <b>300</b>. At dusk the reading wobbles around 300: 310, 290, 320, 295 ... and the light <mark>flickers</mark> on and off. Trick 2: switch <b>on below 300</b>, but switch <b>off only above 400</b>. Between 300 and 400 nothing changes. This is called <mark>hysteresis</mark>.</p>
+<p class="lead" lang="ar">يتبدّل ضوء الليل في الدرس 3.2 عند <b>300</b>. عند الغسق تتذبذب القراءة حول 300: 310، 290، 320، 295 ... فيُ<mark>ومض</mark> الضوء تشغيلاً وإطفاءً. الحيلة 2: شغّل <b>تحت 300</b>، لكن أطفئ <b>فقط فوق 400</b>. بين 300 و400 لا يتغير شيء. يسمى هذا <mark>التخلّف (hysteresis)</mark>.</p>
+<p class="lead" lang="id">Lampu malam di Pelajaran 3.2 berganti di <b>300</b>. Saat senja, bacaan bergoyang di sekitar 300: 310, 290, 320, 295 ... dan lampu <mark>berkedip</mark> nyala-mati. Trik 2: nyalakan <b>di bawah 300</b>, tetapi matikan <b>hanya di atas 400</b>. Di antara 300 dan 400 tidak ada yang berubah. Ini disebut <mark>histeresis</mark>.</p>
+<div class="lab h-lab">
+<h3 lang="en">Try it: one threshold or two?</h3>
+<h3 lang="ar">جرّب: عتبة واحدة أم عتبتان؟</h3>
+<h3 lang="id">Coba: satu ambang atau dua?</h3>
+<div class="h-row"><span aria-label="Rule" class="seg" data-label-ar="القاعدة" data-label-id="Aturan" role="group"><button aria-pressed="true" id="hOne" lang="en" type="button">One threshold (300)</button>
+<button aria-pressed="true" id="hOne" lang="ar" type="button">عتبة واحدة (300)</button>
+<button aria-pressed="true" id="hOne" lang="id" type="button">Satu ambang (300)</button><button aria-pressed="false" id="hTwo" lang="en" type="button">Two thresholds (300 / 400)</button>
+<button aria-pressed="false" id="hTwo" lang="ar" type="button">عتبتان (300 / 400)</button>
+<button aria-pressed="false" id="hTwo" lang="id" type="button">Dua ambang (300 / 400)</button></span></div>
+<svg aria-label="Graph of the light reading at dusk with the LED state below it" data-label-ar="منحنى قراءة الضوء عند الغسق مع حالة الـ LED تحته" data-label-id="Grafik bacaan cahaya saat senja dengan keadaan LED di bawahnya" id="hGraph" role="img" style="display:block;width:100%;max-width:640px;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:10px" viewbox="0 0 640 230"></svg>
+<div aria-live="polite" class="h-res" id="hRes"></div>
+</div>
+<pre data-hl="">
 bool lightsOn = false;           // remember: is the light on?
 
 void loop() {
@@ -176,15 +364,22 @@ void loop() {
   }
 }
 </pre>
-    <p><code>!lightsOn</code> means "lights are <b>not</b> on". <code>&amp;&amp;</code> means "and": both must be true.</p>
-    <div id="turn-hyst"></div>
-  </section>
-
-  <section class="part" id="smooth">
-    <span class="part-num">Part 5</span>
-    <h2>Smooth without waiting</h2>
-    <p class="lead">Trick 3: keep a <mark>smooth</mark> number and move it only a <b>little bit</b> towards each new reading: keep 90 % of the old number, add 10 % of the new reading. It needs just one reading per loop.</p>
-<pre data-hl>
+<p lang="en"><code>!lightsOn</code> means "lights are <b>not</b> on". <code>&amp;&amp;</code> means "and": both must be true.</p>
+<p lang="ar"><code>!lightsOn</code> تعني "الأضواء <b>غير</b> مضاءة". و<code>&amp;&amp;</code> تعني "و": يجب تحقق الشرطين.</p>
+<p lang="id"><code>!lightsOn</code> berarti "lampu <b>tidak</b> menyala". <code>&amp;&amp;</code> berarti "dan": keduanya harus benar.</p>
+<div id="turn-hyst"></div>
+</section>
+<section class="part" id="smooth">
+<span class="part-num" lang="en">Part 5</span>
+<span class="part-num" lang="ar">الجزء 5</span>
+<span class="part-num" lang="id">Bagian 5</span>
+<h2 lang="en">Smooth without waiting</h2>
+<h2 lang="ar">نعّم بدون انتظار</h2>
+<h2 lang="id">Haluskan tanpa menunggu</h2>
+<p class="lead" lang="en">Trick 3: keep a <mark>smooth</mark> number and move it only a <b>little bit</b> towards each new reading: keep 90 % of the old number, add 10 % of the new reading. It needs just one reading per loop.</p>
+<p class="lead" lang="ar">الحيلة 3: احتفظ برقم <mark>ناعم</mark> وحرّكه <b>قليلاً</b> فقط نحو كل قراءة جديدة: احتفظ بـ 90 % من الرقم القديم وأضف 10 % من القراءة الجديدة. تحتاج قراءة واحدة فقط في كل دورة.</p>
+<p class="lead" lang="id">Trik 3: simpan angka yang <mark>halus</mark> dan geser hanya <b>sedikit</b> ke arah tiap bacaan baru: pertahankan 90 % angka lama, tambah 10 % bacaan baru. Hanya butuh satu bacaan per putaran.</p>
+<pre data-hl="">
 float smooth = 0;                     // outside loop(): it is remembered
 
 void loop() {
@@ -194,55 +389,125 @@ void loop() {
   delay(500);
 }
 </pre>
-    <p>A sudden jump to 1000 does not show at once: 100, 190, 271, 344 ... the smooth number climbs calmly. Use <b>0.8 and 0.2</b> to follow faster, <b>0.95 and 0.05</b> to be even calmer. The two numbers must always add up to 1.</p>
-    <div id="turn-smooth"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: mini weather station</h2>
-    <p class="lead">Use everything from this lesson: the <b>average</b> for the temperature, <b>two thresholds</b> for day and night, and the night light LED. Use the circuit from Part 1.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-4"></span></p>
-    <ul class="checklist" data-key="arduino-3-4">
-      <li><label><input type="checkbox"><span><span class="q">The average is 10 times too big.</span><span class="fix">You forgot to divide: <code>sum / 10</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The average keeps growing every loop.</span><span class="fix">Put <code>int sum = 0;</code> inside <code>loop()</code>, just before the <code>for</code> loop, so it starts at 0 each time.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The Serial Plotter shows nothing.</span><span class="fix">Close the Serial Monitor first. Check 9600 baud. Print only numbers and spaces on a line, and end it with <code>println</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The light still flickers.</span><span class="fix">The two thresholds must be different (300 and 400). Check <code>!lightsOn &amp;&amp;</code> and <code>lightsOn &amp;&amp;</code> in the two <code>if</code>s.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The smooth number stays at 0.</span><span class="fix">Declare <code>float smooth = 0;</code> above <code>setup()</code>, not inside <code>loop()</code>. Use 0.9 and 0.1 with a point.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Light and temperature are swapped.</span><span class="fix">Light sensor middle point → A0, TMP36 middle leg → A1. Check the code uses the same pins.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. Readings are 500, 510, 490, 500. What is the average?</summary><div class="answer">(500 + 510 + 490 + 500) / 4 = 2000 / 4 = 500.</div></details>
-    <details><summary>2. Why does <code>int sum = 0;</code> go inside <code>loop()</code>?</summary><div class="answer">So the sum starts at 0 for every new average. Outside, it would keep growing.</div></details>
-    <details><summary>3. A light switches on below 300 and off above 400. The reading is 350 and the light is on. What happens?</summary><div class="answer">Nothing: 350 is between the thresholds, so the light stays on.</div></details>
-    <details><summary>4. <code>smooth = smooth * 0.9 + reading * 0.1;</code> smooth is 100, the reading is 200. What is the new smooth?</summary><div class="answer">100 × 0.9 + 200 × 0.1 = 90 + 20 = 110.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>Average</td><td><code>int sum = 0; for (int i = 0; i &lt; 10; i++) { sum = sum + analogRead(A0); } int average = sum / 10;</code></td></tr>
-        <tr><td>Two lines in the Plotter</td><td><code>Serial.print(a); Serial.print(" "); Serial.println(b);</code></td></tr>
-        <tr><td>Two thresholds</td><td><code>if (!on &amp;&amp; x &lt; 300) on = true;</code> · <code>if (on &amp;&amp; x &gt; 400) on = false;</code></td></tr>
-        <tr><td>Smooth</td><td><code>smooth = smooth * 0.9 + reading * 0.1;</code></td></tr>
-        <tr><td>Pins</td><td>light → A0 · TMP36 → A1 · LED → 9</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="3-3-temperature-sensor.html"><small>&larr; Previous lesson</small>3.3 Temperature sensor</a>
-    <a class="next" href="4-1-buzzer-beeps.html"><small>Next lesson &rarr;</small>4.1 Buzzer: beeps and alarms</a>
-  </nav>
-  <footer>Arduino · Part 3 · Lesson 3.4</footer>
+<p lang="en">A sudden jump to 1000 does not show at once: 100, 190, 271, 344 ... the smooth number climbs calmly. Use <b>0.8 and 0.2</b> to follow faster, <b>0.95 and 0.05</b> to be even calmer. The two numbers must always add up to 1.</p>
+<p lang="ar">القفزة المفاجئة إلى 1000 لا تظهر فوراً: 100، 190، 271، 344 ... يصعد الرقم الناعم بهدوء. استخدم <b>0.8 و0.2</b> ليتبع أسرع، و<b>0.95 و0.05</b> ليكون أهدأ. يجب أن يكون مجموع الرقمين 1 دائماً.</p>
+<p lang="id">Lompatan mendadak ke 1000 tidak langsung terlihat: 100, 190, 271, 344 ... angka halus naik dengan tenang. Pakai <b>0,8 dan 0,2</b> agar mengikuti lebih cepat, <b>0,95 dan 0,05</b> agar lebih tenang. Kedua angka harus selalu berjumlah 1.</p>
+<div id="turn-smooth"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: mini weather station</h2>
+<h2 lang="ar">مشروع الاختبار: محطة طقس صغيرة</h2>
+<h2 lang="id">Proyek uji: stasiun cuaca mini</h2>
+<p class="lead" lang="en">Use everything from this lesson: the <b>average</b> for the temperature, <b>two thresholds</b> for day and night, and the night light LED. Use the circuit from Part 1.</p>
+<p class="lead" lang="ar">استخدم كل ما في هذا الدرس: <b>المتوسط</b> للحرارة، و<b>عتبتين</b> للنهار والليل، و LED ضوء الليل. استخدم دارة الجزء 1.</p>
+<p class="lead" lang="id">Pakai semua yang ada di pelajaran ini: <b>rata-rata</b> untuk suhu, <b>dua ambang</b> untuk siang dan malam, dan LED lampu malam. Pakai rangkaian dari Bagian 1.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-4"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-3-4"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-3-4"></span></p>
+<ul class="checklist" data-key="arduino-3-4">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The average is 10 times too big.</span>
+<span class="q" lang="ar">المتوسط أكبر بـ 10 مرات.</span>
+<span class="q" lang="id">Rata-ratanya 10 kali terlalu besar.</span><span class="fix" lang="en">You forgot to divide: <code>sum / 10</code>.</span>
+<span class="fix" lang="ar">نسيت القسمة: <code>sum / 10</code>.</span>
+<span class="fix" lang="id">Kamu lupa membagi: <code>sum / 10</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The average keeps growing every loop.</span>
+<span class="q" lang="ar">يستمر المتوسط في الكبر في كل دورة.</span>
+<span class="q" lang="id">Rata-rata terus membesar di setiap putaran.</span><span class="fix" lang="en">Put <code>int sum = 0;</code> inside <code>loop()</code>, just before the <code>for</code> loop, so it starts at 0 each time.</span>
+<span class="fix" lang="ar">ضع <code>int sum = 0;</code> داخل <code>loop()</code> قبل حلقة <code>for</code> مباشرة ليبدأ من 0 في كل مرة.</span>
+<span class="fix" lang="id">Taruh <code>int sum = 0;</code> di dalam <code>loop()</code>, tepat sebelum perulangan <code>for</code>, agar mulai dari 0 setiap kali.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The Serial Plotter shows nothing.</span>
+<span class="q" lang="ar">Serial Plotter لا يعرض شيئاً.</span>
+<span class="q" lang="id">Serial Plotter tidak menampilkan apa pun.</span><span class="fix" lang="en">Close the Serial Monitor first. Check 9600 baud. Print only numbers and spaces on a line, and end it with <code>println</code>.</span>
+<span class="fix" lang="ar">أغلق Serial Monitor أولاً. تحقق من 9600 baud. اطبع أرقاماً ومسافات فقط في السطر، وأنهِه بـ <code>println</code>.</span>
+<span class="fix" lang="id">Tutup Serial Monitor dulu. Periksa 9600 baud. Cetak hanya angka dan spasi dalam satu baris, dan akhiri dengan <code>println</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The light still flickers.</span>
+<span class="q" lang="ar">ما زال الضوء يومض.</span>
+<span class="q" lang="id">Lampu masih berkedip.</span><span class="fix" lang="en">The two thresholds must be different (300 and 400). Check <code>!lightsOn &amp;&amp;</code> and <code>lightsOn &amp;&amp;</code> in the two <code>if</code>s.</span>
+<span class="fix" lang="ar">يجب أن تكون العتبتان مختلفتين (300 و400). تحقق من <code>!lightsOn &amp;&amp;</code> و<code>lightsOn &amp;&amp;</code> في الـ <code>if</code> الاثنين.</span>
+<span class="fix" lang="id">Kedua ambang harus berbeda (300 dan 400). Periksa <code>!lightsOn &amp;&amp;</code> dan <code>lightsOn &amp;&amp;</code> di kedua <code>if</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The smooth number stays at 0.</span>
+<span class="q" lang="ar">يبقى الرقم الناعم عند 0.</span>
+<span class="q" lang="id">Angka halus tetap di 0.</span><span class="fix" lang="en">Declare <code>float smooth = 0;</code> above <code>setup()</code>, not inside <code>loop()</code>. Use 0.9 and 0.1 with a point.</span>
+<span class="fix" lang="ar">عرّف <code>float smooth = 0;</code> فوق <code>setup()</code> لا داخل <code>loop()</code>. واستخدم 0.9 و0.1 بنقطة.</span>
+<span class="fix" lang="id">Deklarasikan <code>float smooth = 0;</code> di atas <code>setup()</code>, bukan di dalam <code>loop()</code>. Pakai 0.9 dan 0.1 dengan titik.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Light and temperature are swapped.</span>
+<span class="q" lang="ar">الضوء والحرارة متبادلان.</span>
+<span class="q" lang="id">Cahaya dan suhu tertukar.</span><span class="fix" lang="en">Light sensor middle point → A0, TMP36 middle leg → A1. Check the code uses the same pins.</span>
+<span class="fix" lang="ar">النقطة الوسطى لحسّاس الضوء ← A0، والرجل الوسطى لـ TMP36 ← A1. تحقق أن الكود يستخدم الدبابيس نفسها.</span>
+<span class="fix" lang="id">Titik tengah sensor cahaya → A0, kaki tengah TMP36 → A1. Periksa bahwa kode memakai pin yang sama.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. Readings are 500, 510, 490, 500. What is the average?</summary>
+<summary lang="ar">1. القراءات 500 و510 و490 و500. كم المتوسط؟</summary>
+<summary lang="id">1. Bacaannya 500, 510, 490, 500. Berapa rata-ratanya?</summary><div class="answer">(500 + 510 + 490 + 500) / 4 = 2000 / 4 = 500.</div></details>
+<details><summary lang="en">2. Why does <code>int sum = 0;</code> go inside <code>loop()</code>?</summary>
+<summary lang="ar">2. لماذا تُوضع <code>int sum = 0;</code> داخل <code>loop()</code>؟</summary>
+<summary lang="id">2. Mengapa <code>int sum = 0;</code> ditaruh di dalam <code>loop()</code>?</summary><div class="answer" lang="en">So the sum starts at 0 for every new average. Outside, it would keep growing.</div>
+<div class="answer" lang="ar">ليبدأ المجموع من 0 لكل متوسط جديد. أما خارجها فسيستمر في الكبر.</div>
+<div class="answer" lang="id">Agar jumlah mulai dari 0 untuk setiap rata-rata baru. Di luar, ia akan terus membesar.</div></details>
+<details><summary lang="en">3. A light switches on below 300 and off above 400. The reading is 350 and the light is on. What happens?</summary>
+<summary lang="ar">3. ضوء يعمل تحت 300 ويُطفأ فوق 400. القراءة 350 والضوء يعمل. ماذا يحدث؟</summary>
+<summary lang="id">3. Lampu menyala di bawah 300 dan mati di atas 400. Bacaannya 350 dan lampu menyala. Apa yang terjadi?</summary><div class="answer" lang="en">Nothing: 350 is between the thresholds, so the light stays on.</div>
+<div class="answer" lang="ar">لا شيء: 350 بين العتبتين، فيبقى الضوء يعمل.</div>
+<div class="answer" lang="id">Tidak ada: 350 berada di antara kedua ambang, jadi lampu tetap menyala.</div></details>
+<details><summary lang="en">4. <code>smooth = smooth * 0.9 + reading * 0.1;</code> smooth is 100, the reading is 200. What is the new smooth?</summary>
+<summary lang="ar">4. <code>smooth = smooth * 0.9 + reading * 0.1;</code> قيمة smooth هي 100 والقراءة 200. كم smooth الجديدة؟</summary>
+<summary lang="id">4. <code>smooth = smooth * 0.9 + reading * 0.1;</code> smooth adalah 100, bacaannya 200. Berapa smooth yang baru?</summary><div class="answer">100 × 0.9 + 200 × 0.1 = 90 + 20 = 110.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td lang="en">Average</td>
+<td lang="ar">المتوسط</td>
+<td lang="id">Rata-rata</td><td><code>int sum = 0; for (int i = 0; i &lt; 10; i++) { sum = sum + analogRead(A0); } int average = sum / 10;</code></td></tr>
+<tr><td lang="en">Two lines in the Plotter</td>
+<td lang="ar">خطان في Plotter</td>
+<td lang="id">Dua garis di Plotter</td><td><code>Serial.print(a); Serial.print(" "); Serial.println(b);</code></td></tr>
+<tr><td lang="en">Two thresholds</td>
+<td lang="ar">عتبتان</td>
+<td lang="id">Dua ambang</td><td><code>if (!on &amp;&amp; x &lt; 300) on = true;</code> · <code>if (on &amp;&amp; x &gt; 400) on = false;</code></td></tr>
+<tr><td lang="en">Smooth</td>
+<td lang="ar">تنعيم</td>
+<td lang="id">Menghaluskan</td><td><code>smooth = smooth * 0.9 + reading * 0.1;</code></td></tr>
+<tr><td lang="en">Pins</td>
+<td lang="ar">الدبابيس</td>
+<td lang="id">Pin</td><td lang="en">light → A0 · TMP36 → A1 · LED → 9</td>
+<td lang="ar">الضوء ← A0 · TMP36 ← A1 · LED ← 9</td>
+<td lang="id">cahaya → A0 · TMP36 → A1 · LED → 9</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="3-3-temperature-sensor.html" lang="en"><small>← Previous lesson</small>3.3 Temperature sensor</a>
+<a href="3-3-temperature-sensor.html" lang="ar"><small>→ الدرس السابق</small>3.3 حسّاس الحرارة</a>
+<a href="3-3-temperature-sensor.html" lang="id"><small>← Pelajaran sebelumnya</small>3.3 Sensor suhu</a>
+<a class="next" href="4-1-buzzer-beeps.html" lang="en"><small>Next lesson →</small>4.1 Buzzer: beeps and alarms</a>
+<a class="next" href="4-1-buzzer-beeps.html" lang="ar"><small>الدرس التالي ←</small>4.1 الجرس: صفير وإنذارات</a>
+<a class="next" href="4-1-buzzer-beeps.html" lang="id"><small>Pelajaran berikutnya →</small>4.1 Buzzer: bunyi bip dan alarm</a>
+</nav>
+<footer lang="en">Arduino · Part 3 · Lesson 3.4</footer>
+<footer lang="ar">Arduino · الجزء 3 · الدرس 3.4</footer>
+<footer lang="id">Arduino · Bagian 3 · Pelajaran 3.4</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -297,9 +562,9 @@ void loop() {
   };
   Circuit.wiring(document.getElementById("wiring34"), WS);
   Circuit.pinmap(document.getElementById("pins34"), { y: 40, pins: [
-    { pin: "5V", text: "+ rail → LDR and TMP36", color: "#C62F2F" }, { pin: "GND2", text: "− rail (bottom)", color: "#1B2A41" },
-    { pin: "A0", text: "light (column 5)", color: "#7A4BC2" }, { pin: "A1", text: "temperature (column 22)", color: "#2563C9" },
-    { pin: "D9", text: "night light LED", color: "#D9621E" }, { pin: "GND", text: "− rail (top)", color: "#1B2A41" } ] });
+    { pin: "5V", text: I18N.t({"en":"+ rail → LDR and TMP36","ar":"سكة + ← LDR و TMP36","id":"rel + → LDR dan TMP36"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rail (bottom)","ar":"سكة − (السفلية)","id":"rel − (bawah)"}), color: "#1B2A41" },
+    { pin: "A0", text: I18N.t({"en":"light (column 5)","ar":"الضوء (العمود 5)","id":"cahaya (kolom 5)"}), color: "#7A4BC2" }, { pin: "A1", text: I18N.t({"en":"temperature (column 22)","ar":"الحرارة (العمود 22)","id":"suhu (kolom 22)"}), color: "#2563C9" },
+    { pin: "D9", text: I18N.t({"en":"night light LED","ar":"LED ضوء الليل","id":"LED lampu malam"}), color: "#D9621E" }, { pin: "GND", text: I18N.t({"en":"− rail (top)","ar":"سكة − (العليا)","id":"rel − (atas)"}), color: "#1B2A41" } ] });
 
   /* noise lab: the same 60 noisy readings, printed as the average of N */
   var NOISE = [], seed = 7;
@@ -321,8 +586,8 @@ void loop() {
       '<g font-size="11" fill="#4A5A72"><text x="4" y="' + (yOf(580) + 4) + '">580</text><text x="4" y="' + (yOf(500) + 4) + '">500</text><text x="4" y="' + (yOf(420) + 4) + '">420</text></g>' +
       '<path d="' + raw + '" fill="none" stroke="#B9C4D2" stroke-width="1.5"/>' +
       '<path d="' + avg + '" fill="none" stroke="#2563C9" stroke-width="3"/>';
-    document.getElementById("nVal").textContent = n === 1 ? "1 reading (no average)" : n + " readings";
-    document.getElementById("nTxt").innerHTML = "The light does not change, but the printed number goes from <b>" + lo + "</b> to <b>" + hi + "</b> (a jump of " + (hi - lo) + ")." + (n === 1 ? " Move the slider." : n >= 10 ? " Much calmer!" : "");
+    document.getElementById("nVal").textContent = n === 1 ? I18N.t({en:"1 reading (no average)",ar:"قراءة واحدة (بلا متوسط)",id:"1 bacaan (tanpa rata-rata)"}) : I18N.f({en:"{n} readings",ar:"{n} قراءات",id:"{n} bacaan"},{n:n});
+    document.getElementById("nTxt").innerHTML = I18N.f({en:"The light does not change, but the printed number goes from <b>{lo}</b> to <b>{hi}</b> (a jump of {d}).{x}",ar:"الضوء لا يتغير، لكن الرقم المطبوع ينتقل من <b>{lo}</b> إلى <b>{hi}</b> (قفزة {d}).{x}",id:"Cahaya tidak berubah, tetapi angka yang dicetak bergerak dari <b>{lo}</b> ke <b>{hi}</b> (lompatan {d}).{x}"},{lo:lo,hi:hi,d:(hi - lo),x:(n === 1 ? I18N.t({en:" Move the slider.",ar:" حرّك الشريط.",id:" Geser slidernya."}) : n >= 10 ? I18N.t({en:" Much calmer!",ar:" أهدأ بكثير!",id:" Jauh lebih tenang!"}) : "")});
   }
   nSel.addEventListener("input", nUpd); nUpd();
 
@@ -346,7 +611,7 @@ void loop() {
     if (two) th += '<path d="M30 ' + hY(400) + ' H550" stroke="#1E8C5A" stroke-width="1.5" stroke-dasharray="6 4"/><text x="556" y="' + (hY(400) + 4) + '" font-size="11" fill="#1E8C5A">off above 400</text>';
     hG.innerHTML = th + '<path d="' + path + '" fill="none" stroke="#7A4BC2" stroke-width="3"/>' + bars +
       '<text x="40" y="222" font-size="11" fill="#4A5A72">LED (yellow = on) while it gets darker →</text>';
-    document.getElementById("hRes").innerHTML = "The LED switched <b>" + sw + " time" + (sw === 1 ? "" : "s") + "</b>." + (two ? " Calm: it switches on once and stays on." : " It flickers at dusk!");
+    document.getElementById("hRes").innerHTML = I18N.f({en:"The LED switched <b>{sw}</b> time(s).{x}",ar:"تبدّل الـ LED <b>{sw}</b> مرة.{x}",id:"LED berganti <b>{sw}</b> kali.{x}"},{sw:sw,x:(two ? I18N.t({en:" Calm: it switches on once and stays on.",ar:" هادئ: يعمل مرة واحدة ويبقى.",id:" Tenang: menyala sekali dan tetap menyala."}) : I18N.t({en:" It flickers at dusk!",ar:" يومض عند الغسق!",id:" Berkedip saat senja!"}))});
   }
   document.getElementById("hOne").addEventListener("click", function () { two = false; hUpd(); });
   document.getElementById("hTwo").addEventListener("click", function () { two = true; hUpd(); });
@@ -361,7 +626,7 @@ void loop() {
   var h = TaskKit.h;
   var LIGHT = { type: "sensor", pin: 14, kind: "light", label: "light", noise: 12 };
   var TEMP = { type: "sensor", pin: 15, kind: "temp", label: "temperature", noise: 4 };
-  var LED9 = { type: "led", pin: 9, color: "#E2412E", label: "night light" };
+  var LED9 = { type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"night light","ar":"ضوء الليل","id":"lampu malam"}) };
   /* noisy test data: each analogRead takes 0.1 ms, so 10 readings in a row get all 10 offsets once */
   var OFF = [0, 24, -12, 16, -8, 8, -4, 20, -16, 12];
   function noisy(t) { return (t < 500 ? 500 : 600) + OFF[Math.round(t * 10) % 10]; }
@@ -370,102 +635,98 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-raw"), {
     id: "arduino-3-4-turn-raw", kind: "turn",
-    title: "Two sensors",
-    html: "<p>Every second, read the light (A0) and the temperature (A1) and print both raw readings on one line, like <code>Light 800 Temp 153</code>.</p>",
+    title: I18N.t({"en":"Two sensors","ar":"حسّاسان","id":"Dua sensor"}),
+    html: I18N.t({"en":"<p>Every second, read the light (A0) and the temperature (A1) and print both raw readings on one line, like <code>Light 800 Temp 153</code>.</p>","ar":"<p>اقرأ كل ثانية الضوء (A0) والحرارة (A1) واطبع القراءتين الخامتين في سطر واحد، مثل <code>Light 800 Temp 153</code>.</p>","id":"<p>Setiap detik, baca cahaya (A0) dan suhu (A1) lalu cetak kedua bacaan mentah dalam satu baris, seperti <code>Light 800 Temp 153</code>.</p>"}),
     parts: [LIGHT, TEMP],
-    example: "Light 800 Temp 153\nLight 350 Temp 163", exampleTitle: "With these readings the Serial Monitor shows exactly this:",
+    example: "Light 800 Temp 153\nLight 350 Temp 163", exampleTitle: I18N.t({"en":"With these readings the Serial Monitor shows exactly this:","ar":"مع هذه القراءات يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan ini, Serial Monitor menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int light = analogRead(A0);\n\n  delay(1000);\n}\n",
     run: { loops: 2, analog: { A0: [[0, 800], [800, 350]], A1: [[0, 153], [800, 163]] } },
     hints: ["int temp = analogRead(A1);", "Serial.print(\"Light \"); Serial.print(light); Serial.print(\" Temp \"); Serial.println(temp);"],
     checks: [
-      { label: "Prints <code>Light 800 Temp 153</code> and <code>Light 350 Temp 163</code>", test: function (r) { return h.outIs("Light 800 Temp 153\nLight 350 Temp 163")(r) || "Got: " + r.lines.slice(0, 2).join(" / "); } },
-      { label: "Reads A0 and A1", test: function (r) { return /analogRead\s*\(\s*A0\s*\)/.test(r.nostr) && /analogRead\s*\(\s*A1\s*\)/.test(r.nostr) || "Use analogRead(A0) and analogRead(A1)."; } }
+      { label: I18N.t({"en":"Prints <code>Light 800 Temp 153</code> and <code>Light 350 Temp 163</code>","ar":"يطبع <code>Light 800 Temp 153</code> و<code>Light 350 Temp 163</code>","id":"Mencetak <code>Light 800 Temp 153</code> dan <code>Light 350 Temp 163</code>"}), test: function (r) { return h.outIs("Light 800 Temp 153\nLight 350 Temp 163")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 2).join(" / "); } },
+      { label: I18N.t({"en":"Reads A0 and A1","ar":"يقرأ A0 و A1","id":"Membaca A0 dan A1"}), test: function (r) { return /analogRead\s*\(\s*A0\s*\)/.test(r.nostr) && /analogRead\s*\(\s*A1\s*\)/.test(r.nostr) || I18N.t({"en":"Use analogRead(A0) and analogRead(A1).","ar":"استخدم analogRead(A0) و analogRead(A1).","id":"Pakai analogRead(A0) dan analogRead(A1)."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-average"), {
     id: "arduino-3-4-turn-average", kind: "turn",
-    title: "Average of 10",
-    html: "<p>Every second, print the <b>average of 10 light readings</b>. Run it and look: the number is much calmer than one reading.</p>",
+    title: I18N.t({"en":"Average of 10","ar":"متوسط 10","id":"Rata-rata dari 10"}),
+    html: I18N.t({"en":"<p>Every second, print the <b>average of 10 light readings</b>. Run it and look: the number is much calmer than one reading.</p>","ar":"<p>اطبع كل ثانية <b>متوسط 10 قراءات للضوء</b>. شغّله وانظر: الرقم أهدأ بكثير من قراءة واحدة.</p>","id":"<p>Setiap detik, cetak <b>rata-rata 10 bacaan cahaya</b>. Jalankan dan lihat: angkanya jauh lebih tenang daripada satu bacaan."}),
     parts: [LIGHT], plotter: true,
-    example: "504\n604", exampleTitle: "With noisy readings (around 504, then around 604) the Serial Monitor shows exactly this:",
-    exampleNote: "One single reading would print 524 and 588: wrong by the noise.",
+    example: "504\n604", exampleTitle: I18N.t({"en":"With noisy readings (around 504, then around 604) the Serial Monitor shows exactly this:","ar":"مع قراءات مشوّشة (نحو 504 ثم نحو 604) يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan berderau (sekitar 504, lalu sekitar 604), Serial Monitor menampilkan persis ini:"}),
+    exampleNote: I18N.t({"en":"One single reading would print 524 and 588: wrong by the noise.","ar":"قراءة واحدة منفردة كانت ستطبع 524 و588: خطأ بسبب الضوضاء.","id":"Satu bacaan tunggal akan mencetak 524 dan 588: salah karena derau."}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int sum = 0;\n\n  delay(1000);\n}\n",
     run: { loops: 2, analog: { A0: noisy } },
     hints: ["for (int i = 0; i < 10; i++) { sum = sum + analogRead(A0); }", "int average = sum / 10; Serial.println(average);"],
     checks: [
-      { label: "Prints 504 and 604", test: function (r) { return h.outIs("504\n604")(r) || "Got: " + r.lines.slice(0, 2).join(", ") + (r.lines[0] === "524" ? " (that is one single reading)" : ""); } },
-      { label: "Uses a <code>for</code> loop", test: h.codeHas(/\bfor\s*\(/) }
+      { label: I18N.t({"en":"Prints 504 and 604","ar":"يطبع 504 و604","id":"Mencetak 504 dan 604"}), test: function (r) { return h.outIs("504\n604")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 2).join(", ") + (r.lines[0] === "524" ? " (that is one single reading)" : ""); } },
+      { label: I18N.t({"en":"Uses a <code>for</code> loop","ar":"يستخدم حلقة <code>for</code>","id":"Memakai perulangan <code>for</code>"}), test: h.codeHas(/\bfor\s*\(/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-plot"), {
     id: "arduino-3-4-turn-plot", kind: "turn",
-    title: "Raw and average in the Plotter",
-    html: "<p>Every second, first take <b>one raw reading</b>, then the <b>average of 10</b>. Print both on one line with a space between them. Then press <b>Serial Plotter</b> and move the light slider: the blue line jumps, the orange line is calm.</p>",
+    title: I18N.t({"en":"Raw and average in the Plotter","ar":"الخام والمتوسط في Plotter","id":"Mentah dan rata-rata di Plotter"}),
+    html: I18N.t({"en":"<p>Every second, first take <b>one raw reading</b>, then the <b>average of 10</b>. Print both on one line with a space between them. Then press <b>Serial Plotter</b> and move the light slider: the blue line jumps, the orange line is calm.</p>","ar":"<p>كل ثانية خذ أولاً <b>قراءة خام واحدة</b>، ثم <b>متوسط 10</b>. اطبعهما في سطر واحد بينهما مسافة. ثم اضغط <b>Serial Plotter</b> وحرّك شريط الضوء: الخط الأزرق يقفز والبرتقالي هادئ.</p>","id":"<p>Setiap detik, ambil dulu <b>satu bacaan mentah</b>, lalu <b>rata-rata 10</b>. Cetak keduanya dalam satu baris dengan spasi di antaranya. Lalu tekan <b>Serial Plotter</b> dan geser slider cahaya: garis biru melompat, garis oranye tenang.</p>"}),
     parts: [LIGHT], plotter: true,
-    example: "524 504\n588 604", exampleTitle: "With the noisy test readings the Serial Monitor shows exactly this:",
+    example: "524 504\n588 604", exampleTitle: I18N.t({"en":"With the noisy test readings the Serial Monitor shows exactly this:","ar":"مع قراءات الاختبار المشوّشة يعرض Serial Monitor هذا بالضبط:","id":"Dengan bacaan uji yang berderau, Serial Monitor menampilkan persis ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int raw = analogRead(A0);\n\n  delay(1000);\n}\n",
     run: { loops: 2, analog: { A0: noisy } },
-    hints: ["Copy the average code from Part 2 below the raw reading.", "Serial.print(raw); Serial.print(\" \"); Serial.println(average);"],
+    hints: [I18N.t({"en":"Copy the average code from Part 2 below the raw reading.","ar":"انسخ كود المتوسط من الجزء 2 تحت القراءة الخام.","id":"Salin kode rata-rata dari Bagian 2 di bawah bacaan mentah."}), "Serial.print(raw); Serial.print(\" \"); Serial.println(average);"],
     checks: [
-      { label: "Two numbers on each line: raw, then the average (504, then 604)", test: function (r) {
+      { label: I18N.t({"en":"Two numbers on each line: raw, then the average (504, then 604)","ar":"رقمان في كل سطر: الخام ثم المتوسط (504 ثم 604)","id":"Dua angka di tiap baris: mentah, lalu rata-rata (504, lalu 604)"}), test: function (r) {
           var a = /^(\d+) (\d+)$/.exec(r.lines[0] || ""), b = /^(\d+) (\d+)$/.exec(r.lines[1] || "");
-          if (!a || !b) return "Each line needs two numbers with one space, like 524 504. Got: " + r.lines.slice(0, 2).join(" / ");
-          return a[2] === "504" && b[2] === "604" || "The second number must be the average (504, then 604). Got: " + r.lines.slice(0, 2).join(" / ");
+          if (!a || !b) return I18N.f({en:"Each line needs two numbers with one space, like 524 504. Got: {l}",ar:"يحتاج كل سطر إلى رقمين بينهما مسافة، مثل 524 504. حصلت على: {l}",id:"Tiap baris butuh dua angka dengan satu spasi, seperti 524 504. Dapat: {l}"},{l:r.lines.slice(0, 2).join(" / ")});
+          return a[2] === "504" && b[2] === "604" || I18N.f({en:"The second number must be the average (504, then 604). Got: {l}",ar:"يجب أن يكون الرقم الثاني المتوسط (504 ثم 604). حصلت على: {l}",id:"Angka kedua harus rata-rata (504, lalu 604). Dapat: {l}"},{l:r.lines.slice(0, 2).join(" / ")});
         } },
-      { label: "The first number is one raw reading", test: function (r) { var a = (r.lines[0] || "").split(" "); return a.length === 2 && a[0] !== a[1] || "The first number must be a single reading, not the average."; } }
+      { label: I18N.t({"en":"The first number is one raw reading","ar":"الرقم الأول قراءة خام واحدة","id":"Angka pertama adalah satu bacaan mentah"}), test: function (r) { var a = (r.lines[0] || "").split(" "); return a.length === 2 && a[0] !== a[1] || I18N.t({"en":"The first number must be a single reading, not the average.","ar":"يجب أن يكون الرقم الأول قراءة واحدة لا المتوسط.","id":"Angka pertama harus satu bacaan, bukan rata-rata."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-hyst"), {
     id: "arduino-3-4-turn-hyst", kind: "turn",
-    title: "Night light without flicker",
-    html: "<p>Switch the LED on pin 9 <b>on below 300</b> and <b>off above 400</b>. Print <code>Lights ON</code> or <code>Lights OFF</code> only at the moment it switches. Check every second.</p>",
+    title: I18N.t({"en":"Night light without flicker","ar":"ضوء ليل بلا وميض","id":"Lampu malam tanpa kedip"}),
+    html: I18N.t({"en":"<p>Switch the LED on pin 9 <b>on below 300</b> and <b>off above 400</b>. Print <code>Lights ON</code> or <code>Lights OFF</code> only at the moment it switches. Check every second.</p>","ar":"<p>شغّل الـ LED على الدبوس 9 <b>تحت 300</b> وأطفئه <b>فوق 400</b>. اطبع <code>Lights ON</code> أو <code>Lights OFF</code> فقط لحظة التبدّل. افحص كل ثانية.</p>","id":"<p>Nyalakan LED di pin 9 <b>di bawah 300</b> dan matikan <b>di atas 400</b>. Cetak <code>Lights ON</code> atau <code>Lights OFF</code> hanya saat berganti. Periksa setiap detik.</p>"}),
     parts: [LIGHT, LED9],
-    example: "Lights ON\nLights OFF", exampleTitle: "At dusk (500, 310, 290, 320, 295, 350, then 420, 380) the Serial Monitor shows exactly this:",
-    exampleNote: "With only one threshold at 300 it would print ON, OFF, ON, OFF: flicker!",
+    example: "Lights ON\nLights OFF", exampleTitle: I18N.t({"en":"At dusk (500, 310, 290, 320, 295, 350, then 420, 380) the Serial Monitor shows exactly this:","ar":"عند الغسق (500، 310، 290، 320، 295، 350، ثم 420، 380) يعرض Serial Monitor هذا بالضبط:","id":"Saat senja (500, 310, 290, 320, 295, 350, lalu 420, 380), Serial Monitor menampilkan persis ini:"}),
+    exampleNote: I18N.t({"en":"With only one threshold at 300 it would print ON, OFF, ON, OFF: flicker!","ar":"بعتبة واحدة عند 300 فقط كان سيطبع ON و OFF و ON و OFF: وميض!","id":"Dengan hanya satu ambang di 300, ia akan mencetak ON, OFF, ON, OFF: berkedip!"}),
     starter: "const int ledPin = 9;\nbool lightsOn = false;\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(A0);\n\n  delay(1000);\n}\n",
     run: { loops: 8, analog: { A0: [[0, 500], [1000, 310], [2000, 290], [3000, 320], [4000, 295], [5000, 350], [6000, 420], [7000, 380]] } },
-    hints: ["if (!lightsOn && light < 300) { lightsOn = true; LED on; print Lights ON }", "if (lightsOn && light > 400) { lightsOn = false; LED off; print Lights OFF }"],
+    hints: [I18N.t({"en":"if (!lightsOn && light < 300) { lightsOn = true; LED on; print Lights ON }","ar":"if (!lightsOn && light < 300) { lightsOn = true; LED يعمل؛ اطبع Lights ON }","id":"if (!lightsOn && light < 300) { lightsOn = true; LED nyala; cetak Lights ON }"}), I18N.t({"en":"if (lightsOn && light > 400) { lightsOn = false; LED off; print Lights OFF }","ar":"if (lightsOn && light > 400) { lightsOn = false; LED مطفأ؛ اطبع Lights OFF }","id":"if (lightsOn && light > 400) { lightsOn = false; LED mati; cetak Lights OFF }"})],
     checks: [
-      { label: "Prints <code>Lights ON</code> once and <code>Lights OFF</code> once", test: function (r) { return h.outIs("Lights ON\nLights OFF")(r) || "Got: " + r.lines.slice(0, 6).join(", "); } },
-      { label: "LED stays on from 290 until the reading goes above 400", test: function (r) { return r.levelAt(9, 1500) === 0 && [2500, 3500, 4500, 5500].every(function (t) { return r.levelAt(9, t) > 0; }) && r.levelAt(9, r.time) === 0 || "The LED must switch on at 290, stay on at 320, 295 and 350, and go off at 420."; } }
+      { label: I18N.t({"en":"Prints <code>Lights ON</code> once and <code>Lights OFF</code> once","ar":"يطبع <code>Lights ON</code> مرة واحدة و<code>Lights OFF</code> مرة واحدة","id":"Mencetak <code>Lights ON</code> sekali dan <code>Lights OFF</code> sekali"}), test: function (r) { return h.outIs("Lights ON\nLights OFF")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 6).join(", "); } },
+      { label: I18N.t({"en":"LED stays on from 290 until the reading goes above 400","ar":"يبقى الـ LED مضاءً من 290 حتى تتجاوز القراءة 400","id":"LED tetap menyala dari 290 sampai bacaan melewati 400"}), test: function (r) { return r.levelAt(9, 1500) === 0 && [2500, 3500, 4500, 5500].every(function (t) { return r.levelAt(9, t) > 0; }) && r.levelAt(9, r.time) === 0 || I18N.t({"en":"The LED must switch on at 290, stay on at 320, 295 and 350, and go off at 420.","ar":"يجب أن يعمل الـ LED عند 290 ويبقى عند 320 و295 و350 ويُطفأ عند 420.","id":"LED harus menyala di 290, tetap menyala di 320, 295, dan 350, dan mati di 420."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-smooth"), {
     id: "arduino-3-4-turn-smooth", kind: "turn",
-    title: "Smooth number",
-    html: "<p>Print a smooth light number with 1 decimal every half second, using <code>smooth = smooth * 0.9 + reading * 0.1;</code>. Then open the <b>Serial Plotter</b> and move the light slider quickly: the line follows slowly.</p>",
+    title: I18N.t({"en":"Smooth number","ar":"رقم ناعم","id":"Angka halus"}),
+    html: I18N.t({"en":"<p>Print a smooth light number with 1 decimal every half second, using <code>smooth = smooth * 0.9 + reading * 0.1;</code>. Then open the <b>Serial Plotter</b> and move the light slider quickly: the line follows slowly.</p>","ar":"<p>اطبع رقم ضوء ناعماً بخانة عشرية واحدة كل نصف ثانية بـ <code>smooth = smooth * 0.9 + reading * 0.1;</code>. ثم افتح <b>Serial Plotter</b> وحرّك شريط الضوء بسرعة: يتبع الخط ببطء.</p>","id":"<p>Cetak angka cahaya yang halus dengan 1 desimal setiap setengah detik, memakai <code>smooth = smooth * 0.9 + reading * 0.1;</code>. Lalu buka <b>Serial Plotter</b> dan geser slider cahaya dengan cepat: garisnya mengikuti pelan.</p>"}),
     parts: [LIGHT], plotter: true,
-    example: "100.0\n190.0\n271.0\n343.9", exampleTitle: "When the reading jumps from 0 to 1000 the Serial Monitor shows exactly this:",
+    example: "100.0\n190.0\n271.0\n343.9", exampleTitle: I18N.t({"en":"When the reading jumps from 0 to 1000 the Serial Monitor shows exactly this:","ar":"عندما تقفز القراءة من 0 إلى 1000 يعرض Serial Monitor هذا بالضبط:","id":"Saat bacaan melompat dari 0 ke 1000, Serial Monitor menampilkan persis ini:"}),
     starter: "float smooth = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int reading = analogRead(A0);\n\n  delay(500);\n}\n",
     run: { loops: 4, analog: { A0: 1000 } },
     hints: ["smooth = smooth * 0.9 + reading * 0.1;", "Serial.println(smooth, 1);"],
     checks: [
-      { label: "Prints 100.0, 190.0, 271.0, 343.9", test: function (r) { return h.outIs("100.0\n190.0\n271.0\n343.9")(r) || "Got: " + r.lines.slice(0, 4).join(", ") + (r.lines[0] === "100.0" && r.lines[1] === "100.0" ? " (is float smooth declared inside loop()?)" : ""); } }
+      { label: I18N.t({"en":"Prints 100.0, 190.0, 271.0, 343.9","ar":"يطبع 100.0 و190.0 و271.0 و343.9","id":"Mencetak 100.0, 190.0, 271.0, 343.9"}), test: function (r) { return h.outIs("100.0\n190.0\n271.0\n343.9")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 4).join(", ") + (r.lines[0] === "100.0" && r.lines[1] === "100.0" ? " (is float smooth declared inside loop()?)" : ""); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-3-4-test", kind: "project",
-    title: "Mini weather station",
-    html: "<p>Every second:</p><ul>" +
-      "<li>Read the temperature (A1) <b>10 times</b>, take the <b>average</b> and turn it into °C (formula from Lesson 3.3).</li>" +
-      "<li>Read the light (A0). It becomes <b>night below 300</b> and <b>day again above 400</b> (two thresholds).</li>" +
-      "<li>At night the LED on pin 9 is on, in the day it is off.</li>" +
-      "<li>Print the temperature with 1 decimal, then <code> C day</code> or <code> C night</code>.</li></ul>",
+    title: I18N.t({"en":"Mini weather station","ar":"محطة طقس صغيرة","id":"Stasiun cuaca mini"}),
+    html: I18N.t({"en":"<p>Every second:</p><ul><li>Read the temperature (A1) <b>10 times</b>, take the <b>average</b> and turn it into °C (formula from Lesson 3.3).</li><li>Read the light (A0). It becomes <b>night below 300</b> and <b>day again above 400</b> (two thresholds).</li><li>At night the LED on pin 9 is on, in the day it is off.</li><li>Print the temperature with 1 decimal, then <code> C day</code> or <code> C night</code>.</li></ul>","ar":"<p>كل ثانية:</p><ul><li>اقرأ الحرارة (A1) <b>10 مرات</b>، وخذ <b>المتوسط</b> وحوّله إلى °C (معادلة الدرس 3.3).</li><li>اقرأ الضوء (A0). يصبح <b>ليلاً تحت 300</b> و<b>نهاراً من جديد فوق 400</b> (عتبتان).</li><li>في الليل يعمل الـ LED على الدبوس 9، وفي النهار يُطفأ.</li><li>اطبع الحرارة بخانة عشرية واحدة، ثم <code> C day</code> أو <code> C night</code>.</li></ul>","id":"<p>Setiap detik:</p><ul><li>Baca suhu (A1) <b>10 kali</b>, ambil <b>rata-ratanya</b> dan ubah ke °C (rumus dari Pelajaran 3.3).</li><li>Baca cahaya (A0). Menjadi <b>malam di bawah 300</b> dan <b>siang lagi di atas 400</b> (dua ambang).</li><li>Di malam hari LED di pin 9 menyala, di siang hari mati.</li><li>Cetak suhu dengan 1 desimal, lalu <code> C day</code> atau <code> C night</code>.</li></ul>"}),
     parts: [LIGHT, TEMP, LED9], plotter: false,
-    example: "24.8 C day\n29.7 C day\n15.0 C night\n21.8 C night", exampleTitle: "With noisy temperatures and light 800, 350, 250, 380 the Serial Monitor shows exactly this:",
+    example: "24.8 C day\n29.7 C day\n15.0 C night\n21.8 C night", exampleTitle: I18N.t({"en":"With noisy temperatures and light 800, 350, 250, 380 the Serial Monitor shows exactly this:","ar":"مع حرارات مشوّشة وضوء 800 و350 و250 و380 يعرض Serial Monitor هذا بالضبط:","id":"Dengan suhu berderau dan cahaya 800, 350, 250, 380, Serial Monitor menampilkan persis ini:"}),
     starter: "// Mini weather station\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 4, analog: { A0: [[0, 800], [1000, 350], [2000, 250], [3000, 380]], A1: tempOf([153, 163, 133, 147]) } },
-    hints: ["Average: int sum = 0; for (...) { sum = sum + analogRead(A1); } then float volts = (sum / 10) * 5.0 / 1023;", "float celsius = (volts - 0.5) * 100;", "Day / night: bool night = false; then the two ifs from Part 4 with 300 and 400.", "Serial.print(celsius, 1); then Serial.println(\" C night\") or Serial.println(\" C day\")."],
+    hints: [I18N.t({"en":"Average: int sum = 0; for (...) { sum = sum + analogRead(A1); } then float volts = (sum / 10) * 5.0 / 1023;","ar":"المتوسط: int sum = 0; for (...) { sum = sum + analogRead(A1); } ثم float volts = (sum / 10) * 5.0 / 1023;","id":"Rata-rata: int sum = 0; for (...) { sum = sum + analogRead(A1); } lalu float volts = (sum / 10) * 5.0 / 1023;"}), "float celsius = (volts - 0.5) * 100;", I18N.t({"en":"Day / night: bool night = false; then the two ifs from Part 4 with 300 and 400.","ar":"نهار / ليل: bool night = false; ثم الـ if الاثنان من الجزء 4 مع 300 و400.","id":"Siang / malam: bool night = false; lalu dua if dari Bagian 4 dengan 300 dan 400."}), I18N.t({"en":"Serial.print(celsius, 1); then Serial.println(\" C night\") or Serial.println(\" C day\").","ar":"Serial.print(celsius, 1); ثم Serial.println(\" C night\") أو Serial.println(\" C day\").","id":"Serial.print(celsius, 1); lalu Serial.println(\" C night\") atau Serial.println(\" C day\")."})],
     checks: [
-      { label: "Prints the four lines exactly", test: function (r) { return h.outIs("24.8 C day\n29.7 C day\n15.0 C night\n21.8 C night")(r) || "Got: " + r.lines.slice(0, 4).join(" / "); } },
-      { label: "Temperature is the average of 10 readings", test: function (r) { return /\bfor\s*\(/.test(r.nostr) && /analogRead\s*\(\s*A1\s*\)/.test(r.nostr) || "Read A1 in a for loop and take the average."; } },
-      { label: "350 stays day, 380 stays night (two thresholds)", test: function (r) { return (r.lines[1] || "").indexOf("day") > 0 && (r.lines[3] || "").indexOf("night") > 0 || "With two thresholds, 350 keeps day and 380 keeps night."; } },
-      { label: "LED on pin 9 is on only at night", test: function (r) { return r.levelAt(9, 500) === 0 && r.levelAt(9, 1500) === 0 && r.levelAt(9, 2500) > 0 && r.levelAt(9, r.time) > 0 || "The LED must be off for the first two seconds and on for the last two."; } }
+      { label: I18N.t({"en":"Prints the four lines exactly","ar":"يطبع الأسطر الأربعة بالضبط","id":"Mencetak keempat baris persis"}), test: function (r) { return h.outIs("24.8 C day\n29.7 C day\n15.0 C night\n21.8 C night")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 4).join(" / "); } },
+      { label: I18N.t({"en":"Temperature is the average of 10 readings","ar":"الحرارة هي متوسط 10 قراءات","id":"Suhu adalah rata-rata dari 10 bacaan"}), test: function (r) { return /\bfor\s*\(/.test(r.nostr) && /analogRead\s*\(\s*A1\s*\)/.test(r.nostr) || I18N.t({"en":"Read A1 in a for loop and take the average.","ar":"اقرأ A1 في حلقة for وخذ المتوسط.","id":"Baca A1 dalam perulangan for dan ambil rata-ratanya."}); } },
+      { label: I18N.t({"en":"350 stays day, 380 stays night (two thresholds)","ar":"350 يبقى نهاراً، و380 يبقى ليلاً (عتبتان)","id":"350 tetap siang, 380 tetap malam (dua ambang)"}), test: function (r) { return (r.lines[1] || "").indexOf("day") > 0 && (r.lines[3] || "").indexOf("night") > 0 || I18N.t({"en":"With two thresholds, 350 keeps day and 380 keeps night.","ar":"مع عتبتين يبقى 350 نهاراً ويبقى 380 ليلاً.","id":"Dengan dua ambang, 350 tetap siang dan 380 tetap malam."}); } },
+      { label: I18N.t({"en":"LED on pin 9 is on only at night","ar":"الـ LED على الدبوس 9 يعمل في الليل فقط","id":"LED di pin 9 menyala hanya di malam hari"}), test: function (r) { return r.levelAt(9, 500) === 0 && r.levelAt(9, 1500) === 0 && r.levelAt(9, 2500) > 0 && r.levelAt(9, r.time) > 0 || I18N.t({"en":"The LED must be off for the first two seconds and on for the last two.","ar":"يجب أن يكون الـ LED مطفأً في أول ثانيتين ومضاءً في آخر ثانيتين.","id":"LED harus mati selama dua detik pertama dan menyala selama dua detik terakhir."}); } }
     ]
   });
 })();
