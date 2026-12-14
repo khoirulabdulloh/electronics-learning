@@ -100,7 +100,15 @@
       "✓ Check my answer": "✓ افحص إجابتي", "– choose –": "– اختر –",
       "Everything is correct. Now try it with a real instrument.": "كل شيء صحيح. جرّب الآن مع جهاز حقيقي.",
       "Look at the ✗ marks above.": "انظر إلى علامات ✗ في الأعلى.",
-      "Errors from the code checker are in simple English.": "رسائل الخطأ من فاحص الكود مكتوبة بالإنجليزية البسيطة."
+      "Errors from the code checker are in simple English.": "رسائل الخطأ من فاحص الكود مكتوبة بالإنجليزية البسيطة.",
+      "Variables": "المتغيرات",
+      "L light": "ضوء L",
+      "Run next line →": "نفّذ السطر التالي ←",
+      "▶ Play": "▶ تشغيل تلقائي",
+      "❚❚ Pause": "❚❚ إيقاف مؤقت",
+      "none yet": "لا شيء بعد",
+      "Press <b>Run next line</b> to run the code one line at a time.": "اضغط <b>نفّذ السطر التالي</b> لتشغيل الكود سطراً بسطر.",
+      "Part {k}": "الجزء {k}"
     },
     id: {
       "Step {i} of {n}": "Langkah {i} dari {n}",
@@ -159,7 +167,15 @@
       "✓ Check my answer": "✓ Cek jawaban saya", "– choose –": "– pilih –",
       "Everything is correct. Now try it with a real instrument.": "Semua benar. Sekarang coba dengan alat ukur sungguhan.",
       "Look at the ✗ marks above.": "Lihat tanda ✗ di atas.",
-      "Errors from the code checker are in simple English.": "Pesan error dari pemeriksa kode memakai bahasa Inggris sederhana."
+      "Errors from the code checker are in simple English.": "Pesan error dari pemeriksa kode memakai bahasa Inggris sederhana.",
+      "Variables": "Variabel",
+      "L light": "Lampu L",
+      "Run next line →": "Jalankan baris berikutnya →",
+      "▶ Play": "▶ Putar",
+      "❚❚ Pause": "❚❚ Jeda",
+      "none yet": "belum ada",
+      "Press <b>Run next line</b> to run the code one line at a time.": "Tekan <b>Jalankan baris berikutnya</b> untuk menjalankan kode satu baris demi satu baris.",
+      "Part {k}": "Bagian {k}"
     }
   };
   function fill(s, vars) {

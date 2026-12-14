@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="المتغيرات والحساب" data-title-id="Variabel dan Matematika" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Variables and Maths</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
   .calc label { display: block; font-weight: 600; font-size: 0.95rem; }
@@ -22,159 +23,290 @@
   .types code { font-size: 1.05rem; }
   .types p { margin: 4px 0 0; font-size: 0.97rem; }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 1</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 1.2</span>
-      <h1>Variables and maths</h1>
-      <p>A <mark>variable</mark> is a box with a name that holds a value. The value can change while the program runs. You use variables to count, to remember and to calculate.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <g>
-          <path d="M40 90 l30 -16 h70 l-30 16 z" fill="#D9C2F0"/>
-          <rect x="40" y="90" width="70" height="70" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/>
-          <path d="M110 90 l30 -16 v70 l-30 16 z" fill="#C9AEEA" stroke="#7A4BC2" stroke-width="3"/>
-          <text x="75" y="135" font-size="28" font-weight="800" fill="#1B2A41" text-anchor="middle">5</text>
-          <rect x="40" y="166" width="100" height="22" rx="6" fill="#7A4BC2"/>
-          <text x="90" y="182" font-size="13" fill="#fff" text-anchor="middle" font-family="Consolas, monospace">score</text>
-        </g>
-        <g>
-          <path d="M190 90 l30 -16 h70 l-30 16 z" fill="#D9C2F0"/>
-          <rect x="190" y="90" width="70" height="70" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/>
-          <path d="M260 90 l30 -16 v70 l-30 16 z" fill="#C9AEEA" stroke="#7A4BC2" stroke-width="3"/>
-          <text x="225" y="135" font-size="24" font-weight="800" fill="#1B2A41" text-anchor="middle">3.5</text>
-          <rect x="190" y="166" width="100" height="22" rx="6" fill="#7A4BC2"/>
-          <text x="240" y="182" font-size="13" fill="#fff" text-anchor="middle" font-family="Consolas, monospace">price</text>
-        </g>
-        <text x="170" y="44" font-size="15" font-weight="700" fill="#1B2A41" text-anchor="middle">A name + a value</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#boxes">1. Variables are boxes</a></li>
-      <li><a href="#maths">2. Maths and a surprise</a></li>
-      <li><a href="#project">3. Project: seconds counter</a></li>
-      <li><a href="#days">4. Project: age in days</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Tinkercad or Arduino IDE 2</b><span>Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span></div>
-      <div><b>No wiring</b><span>Only the board.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Variable</strong> – a named box that holds a value</li>
-      <li><strong>Value</strong> – what is inside the box, for example 5</li>
-      <li><strong>Type</strong> – what kind of value fits in the box: <code>int</code>, <code>float</code>, <code>long</code></li>
-      <li><strong>int</strong> – a whole number (no decimal point)</li>
-      <li><strong>float</strong> – a number with a decimal point, like 3.5</li>
-      <li><strong>Assign</strong> – put a value into a box with <code>=</code></li>
-      <li><strong>Remainder</strong> – what is left over after dividing</li>
-    </ul>
-  </section>
-
-  <section class="part" id="boxes">
-    <span class="part-num">Part 1</span>
-    <h2>Variables are boxes</h2>
-    <p class="lead">To make a box, write its <b>type</b>, its <b>name</b> and a starting <b>value</b>. The <code>=</code> sign means <mark>"put into the box"</mark>, not "is equal to".</p>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 1</span>
+<span class="crumb" lang="ar">Arduino · الجزء 1</span>
+<span class="crumb" lang="id">Arduino · Bagian 1</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 1.2</span>
+<span class="part-num" lang="ar">الدرس 1.2</span>
+<span class="part-num" lang="id">Pelajaran 1.2</span>
+<h1 lang="en">Variables and maths</h1>
+<h1 lang="ar">المتغيرات والحساب</h1>
+<h1 lang="id">Variabel dan matematika</h1>
+<p lang="en">A <mark>variable</mark> is a box with a name that holds a value. The value can change while the program runs. You use variables to count, to remember and to calculate.</p>
+<p lang="ar">الـ <mark>متغير</mark> (variable) صندوق له اسم ويحمل قيمة. يمكن أن تتغير القيمة أثناء عمل البرنامج. نستخدم المتغيرات للعدّ وللتذكّر وللحساب.</p>
+<p lang="id"><mark>Variabel</mark> adalah kotak yang punya nama dan menyimpan sebuah nilai. Nilainya bisa berubah saat program berjalan. Kita memakai variabel untuk menghitung, mengingat, dan berhitung.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M40 90 l30 -16 h70 l-30 16 z" fill="#D9C2F0"></path>
+<rect fill="#F0EAFA" height="70" stroke="#7A4BC2" stroke-width="3" width="70" x="40" y="90"></rect>
+<path d="M110 90 l30 -16 v70 l-30 16 z" fill="#C9AEEA" stroke="#7A4BC2" stroke-width="3"></path>
+<text fill="#1B2A41" font-size="28" font-weight="800" text-anchor="middle" x="75" y="135">5</text>
+<rect fill="#7A4BC2" height="22" rx="6" width="100" x="40" y="166"></rect>
+<text fill="#fff" font-family="Consolas, monospace" font-size="13" text-anchor="middle" x="90" y="182">score</text>
+</g>
+<g>
+<path d="M190 90 l30 -16 h70 l-30 16 z" fill="#D9C2F0"></path>
+<rect fill="#F0EAFA" height="70" stroke="#7A4BC2" stroke-width="3" width="70" x="190" y="90"></rect>
+<path d="M260 90 l30 -16 v70 l-30 16 z" fill="#C9AEEA" stroke="#7A4BC2" stroke-width="3"></path>
+<text fill="#1B2A41" font-size="24" font-weight="800" text-anchor="middle" x="225" y="135">3.5</text>
+<rect fill="#7A4BC2" height="22" rx="6" width="100" x="190" y="166"></rect>
+<text fill="#fff" font-family="Consolas, monospace" font-size="13" text-anchor="middle" x="240" y="182">price</text>
+</g>
+<text fill="#1B2A41" font-size="15" font-weight="700" lang="en" text-anchor="middle" x="170" y="44">A name + a value</text>
+<text fill="#1B2A41" font-size="15" font-weight="700" lang="ar" text-anchor="middle" x="170" y="44">اسم + قيمة</text>
+<text fill="#1B2A41" font-size="15" font-weight="700" lang="id" text-anchor="middle" x="170" y="44">Sebuah nama + sebuah nilai</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#boxes" lang="en">1. Variables are boxes</a>
+<a href="#boxes" lang="ar">1. المتغيرات صناديق</a>
+<a href="#boxes" lang="id">1. Variabel adalah kotak</a></li>
+<li><a href="#maths" lang="en">2. Maths and a surprise</a>
+<a href="#maths" lang="ar">2. الحساب ومفاجأة</a>
+<a href="#maths" lang="id">2. Matematika dan sebuah kejutan</a></li>
+<li><a href="#project" lang="en">3. Project: seconds counter</a>
+<a href="#project" lang="ar">3. مشروع: عدّاد الثواني</a>
+<a href="#project" lang="id">3. Proyek: penghitung detik</a></li>
+<li><a href="#days" lang="en">4. Project: age in days</a>
+<a href="#days" lang="ar">4. مشروع: عمرك بالأيام</a>
+<a href="#days" lang="id">4. Proyek: umurmu dalam hari</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Tinkercad or Arduino IDE 2</b>
+<b lang="ar">Tinkercad أو Arduino IDE 2</b>
+<b lang="id">Tinkercad atau Arduino IDE 2</b><span lang="en">Same as <a href="1-1-talk-to-your-computer.html">Lesson 1.1</a>.</span>
+<span lang="ar">مثل <a href="1-1-talk-to-your-computer.html">الدرس 1.1</a>.</span>
+<span lang="id">Sama seperti <a href="1-1-talk-to-your-computer.html">Pelajaran 1.1</a>.</span></div>
+<div><b lang="en">No wiring</b>
+<b lang="ar">بلا توصيل</b>
+<b lang="id">Tanpa rangkaian</b><span lang="en">Only the board.</span>
+<span lang="ar">اللوحة فقط.</span>
+<span lang="id">Hanya papannya.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Variable</strong> – a named box that holds a value</li>
+<li lang="ar"><strong>Variable</strong> (متغير) – صندوق باسم يحمل قيمة</li>
+<li lang="id"><strong>Variable</strong> (variabel) – kotak bernama yang menyimpan nilai</li>
+<li lang="en"><strong>Value</strong> – what is inside the box, for example 5</li>
+<li lang="ar"><strong>Value</strong> (قيمة) – ما بداخل الصندوق، مثلاً 5</li>
+<li lang="id"><strong>Value</strong> (nilai) – isi kotak, misalnya 5</li>
+<li lang="en"><strong>Type</strong> – what kind of value fits in the box: <code>int</code>, <code>float</code>, <code>long</code></li>
+<li lang="ar"><strong>Type</strong> (نوع) – نوع القيمة التي تناسب الصندوق: <code>int</code> و <code>float</code> و <code>long</code></li>
+<li lang="id"><strong>Type</strong> (tipe) – jenis nilai yang cocok untuk kotak itu: <code>int</code>, <code>float</code>, <code>long</code></li>
+<li lang="en"><strong>int</strong> – a whole number (no decimal point)</li>
+<li lang="ar"><strong>int</strong> – عدد صحيح (بلا فاصلة عشرية)</li>
+<li lang="id"><strong>int</strong> – bilangan bulat (tanpa koma desimal)</li>
+<li lang="en"><strong>float</strong> – a number with a decimal point, like 3.5</li>
+<li lang="ar"><strong>float</strong> – عدد بفاصلة عشرية، مثل 3.5</li>
+<li lang="id"><strong>float</strong> – bilangan dengan koma desimal, seperti 3.5</li>
+<li lang="en"><strong>Assign</strong> – put a value into a box with <code>=</code></li>
+<li lang="ar"><strong>Assign</strong> (إسناد) – وضع قيمة في صندوق باستخدام <code>=</code></li>
+<li lang="id"><strong>Assign</strong> (mengisi) – memasukkan nilai ke dalam kotak dengan <code>=</code></li>
+<li lang="en"><strong>Remainder</strong> – what is left over after dividing</li>
+<li lang="ar"><strong>Remainder</strong> (الباقي) – ما يتبقى بعد القسمة</li>
+<li lang="id"><strong>Remainder</strong> (sisa) – yang tersisa setelah pembagian</li>
+</ul>
+</section>
+<section class="part" id="boxes">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Variables are boxes</h2>
+<h2 lang="ar">المتغيرات صناديق</h2>
+<h2 lang="id">Variabel adalah kotak</h2>
+<p class="lead" lang="en">To make a box, write its <b>type</b>, its <b>name</b> and a starting <b>value</b>. The <code>=</code> sign means <mark>"put into the box"</mark>, not "is equal to".</p>
+<p class="lead" lang="ar">لصنع صندوق اكتب <b>نوعه</b> و<b>اسمه</b> و<b>قيمة</b> البداية. علامة <code>=</code> تعني <mark>«ضع في الصندوق»</mark> وليس «يساوي».</p>
+<p class="lead" lang="id">Untuk membuat kotak, tulis <b>tipe</b>, <b>nama</b>, dan <b>nilai</b> awalnya. Tanda <code>=</code> berarti <mark>“masukkan ke dalam kotak”</mark>, bukan “sama dengan”.</p>
+<pre data-hl="">
 int score = 0;   // make a box called score, put 0 in it
 score = 5;       // throw away the old value, put 5 in
 score = score + 3;  // take what is in the box, add 3, put it back
 </pre>
-
-    <div class="lab" data-player="boxes">
-      <h3>Try it: watch the box change</h3>
-      <p>Look at the <b>Variables</b> table. A yellow row means the value just changed.</p>
-      <script type="application/json">
+<div class="lab" data-player="boxes">
+<h3 lang="en">Try it: watch the box change</h3>
+<h3 lang="ar">جرّب: شاهد الصندوق يتغيّر</h3>
+<h3 lang="id">Coba: lihat kotaknya berubah</h3>
+<p lang="en">Look at the <b>Variables</b> table. A yellow row means the value just changed.</p>
+<p lang="ar">انظر إلى جدول <b>Variables</b>. الصف الأصفر يعني أن القيمة تغيّرت للتو.</p>
+<p lang="id">Lihat tabel <b>Variables</b>. Baris kuning berarti nilainya baru saja berubah.</p>
+<script type="application/json">
       {
         "code": ["int score = 0;", "", "void setup() {", "  Serial.begin(9600);", "  Serial.println(score);", "  score = score + 5;", "  Serial.println(score);", "  score = score * 2;", "  Serial.println(score);", "  score = score - 1;", "  Serial.print(\"Final score: \");", "  Serial.println(score);", "}", "", "void loop() {", "}"],
         "steps": [
-          {"line": 1, "vars": {"score": 0}, "note": "A box called <b>score</b> is made. It holds <b>0</b>. It is outside setup(), so the whole sketch can use it."},
-          {"line": 4, "vars": {"score": 0}, "note": "Start the Serial connection."},
-          {"line": 5, "out": "0\n", "note": "Print what is in the box: <b>0</b>. No quotes, so it prints the <b>value</b>, not the word score."},
-          {"line": 6, "vars": {"score": 5}, "note": "Take the value (0), add 5, put the answer (<b>5</b>) back in the box."},
-          {"line": 7, "out": "5\n", "note": "Prints <b>5</b>."},
-          {"line": 8, "vars": {"score": 10}, "note": "5 × 2 = <b>10</b>. In code, multiply is <code>*</code>."},
-          {"line": 9, "out": "10\n", "note": "Prints <b>10</b>."},
+          {"line": 1, "vars": {"score": 0}, "note": {"en":"A box called <b>score</b> is made. It holds <b>0</b>. It is outside setup(), so the whole sketch can use it.","ar":"أُنشئ صندوق اسمه <b>score</b>. وهو يحمل <b>0</b>. وهو خارج setup()، فيستطيع الـ sketch كله استخدامه.","id":"Sebuah kotak bernama <b>score</b> dibuat. Isinya <b>0</b>. Kotak ini di luar setup(), jadi seluruh sketch bisa memakainya."}},
+          {"line": 4, "vars": {"score": 0}, "note": {"en":"Start the Serial connection.","ar":"ابدأ اتصال Serial.","id":"Mulai sambungan Serial."}},
+          {"line": 5, "out": "0\n", "note": {"en":"Print what is in the box: <b>0</b>. No quotes, so it prints the <b>value</b>, not the word score.","ar":"اطبع ما في الصندوق: <b>0</b>. لا توجد علامات اقتباس، فتطبع <b>القيمة</b> وليس كلمة score.","id":"Cetak isi kotak: <b>0</b>. Tanpa tanda kutip, jadi yang tercetak <b>nilainya</b>, bukan kata score."}},
+          {"line": 6, "vars": {"score": 5}, "note": {"en":"Take the value (0), add 5, put the answer (<b>5</b>) back in the box.","ar":"خذ القيمة (0) وأضف 5 وضع الناتج (<b>5</b>) في الصندوق من جديد.","id":"Ambil nilainya (0), tambah 5, lalu masukkan hasilnya (<b>5</b>) kembali ke kotak."}},
+          {"line": 7, "out": "5\n", "note": {"en":"Prints <b>5</b>.","ar":"تطبع <b>5</b>.","id":"Mencetak <b>5</b>."}},
+          {"line": 8, "vars": {"score": 10}, "note": {"en":"5 × 2 = <b>10</b>. In code, multiply is <code>*</code>.","ar":"5 × 2 = <b>10</b>. في الكود، الضرب هو <code>*</code>.","id":"5 × 2 = <b>10</b>. Di dalam kode, kali ditulis <code>*</code>."}},
+          {"line": 9, "out": "10\n", "note": {"en":"Prints <b>10</b>.","ar":"تطبع <b>10</b>.","id":"Mencetak <b>10</b>."}},
           {"line": 10, "vars": {"score": 9}, "note": "10 − 1 = <b>9</b>."},
-          {"line": 11, "out": "Final score: ", "note": "Text in quotes, and <code>print</code> stays on the same line ..."},
-          {"line": 12, "out": "9\n", "note": "... so the value 9 appears right after it: <b>Final score: 9</b>."}
+          {"line": 11, "out": "Final score: ", "note": {"en":"Text in quotes, and <code>print</code> stays on the same line ...","ar":"نص بين علامتي اقتباس، و <code>print</code> تبقى في السطر نفسه ...","id":"Teks di dalam tanda kutip, dan <code>print</code> tetap di baris yang sama ..."}},
+          {"line": 12, "out": "9\n", "note": {"en":"... so the value 9 appears right after it: <b>Final score: 9</b>.","ar":"... فتظهر القيمة 9 بعده مباشرة: <b>Final score: 9</b>.","id":"... jadi nilai 9 muncul tepat setelahnya: <b>Final score: 9</b>."}}
         ]
       }
       </script>
-    </div>
-
-    <h3>Three kinds of boxes</h3>
-    <div class="types">
-      <div><code>int</code><p>Whole numbers from −32768 to 32767. Use it for counting.</p></div>
-      <div><code>long</code><p>Whole numbers up to about 2 billion. Use it for big numbers and time.</p></div>
-      <div><code>float</code><p>Numbers with a decimal point, like 3.5 or 21.7. Use it for measurements.</p></div>
-    </div>
-    <div class="note"><strong>Good names</strong>Use names that say what is inside: <code>score</code>, <code>seconds</code>, <code>temperature</code>. No spaces, and do not start with a number. Capital letters matter: <code>Score</code> and <code>score</code> are two different boxes.</div>
-    <div id="turn-boxes"></div>
-  </section>
-
-  <section class="part" id="maths">
-    <span class="part-num">Part 2</span>
-    <h2>Maths, and one big surprise</h2>
-    <p class="lead">The board can do maths with <code>+</code> <code>-</code> <code>*</code> <code>/</code> and <code>%</code>. But <mark>whole numbers divide without decimals</mark>: 7 / 2 gives 3, not 3.5.</p>
-
-    <div class="lab">
-      <h3>Try it: the code calculator</h3>
-      <p>Pick two numbers and a sign. See what the board would print, and why.</p>
-      <div class="calc">
-        <div><label for="cA">First number</label><input id="cA" type="number" value="7" step="any"></div>
-        <div><label for="cOp">Sign</label>
-          <select id="cOp"><option value="+">+ add</option><option value="-">- subtract</option><option value="*">* multiply</option><option value="/" selected>/ divide</option><option value="%">% remainder</option></select></div>
-        <div><label for="cB">Second number</label><input id="cB" type="number" value="2" step="any"></div>
-        <div><label for="cT">Box type</label>
-          <select id="cT"><option value="int" selected>int (whole numbers)</option><option value="float">float (decimals)</option></select></div>
-      </div>
-      <div class="calc-out" id="cOut" aria-live="polite"></div>
-      <div class="calc-why" id="cWhy"></div>
-    </div>
-
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Sign</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td><code>+</code></td><td>add</td><td><code>7 + 2</code></td><td>9</td></tr>
-          <tr><td><code>-</code></td><td>subtract</td><td><code>7 - 2</code></td><td>5</td></tr>
-          <tr><td><code>*</code></td><td>multiply</td><td><code>7 * 2</code></td><td>14</td></tr>
-          <tr><td><code>/</code></td><td>divide</td><td><code>7 / 2</code> and <code>7.0 / 2</code></td><td>3 and 3.50</td></tr>
-          <tr><td><code>%</code></td><td>remainder (what is left over)</td><td><code>7 % 2</code></td><td>1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note warn"><strong>Want decimals?</strong>Use a <code>float</code> box and write at least one number with a decimal point: <code>float half = 7.0 / 2;</code> → 3.50. <code>Serial.println</code> shows 2 decimals for a float.</div>
-    <div id="turn-maths"></div>
-  </section>
-
-  <section class="part" id="project">
-    <span class="part-num">Part 3</span>
-    <h2>Project: a seconds counter</h2>
-    <p class="lead">The board counts the seconds since it started, and prints a new line every second. This uses a variable that <mark>grows by 1 each time loop() runs</mark>.</p>
-    <div class="note"><strong>Wiring: none</strong>Only the board.</div>
-<pre data-hl>
+</div>
+<h3 lang="en">Three kinds of boxes</h3>
+<h3 lang="ar">ثلاثة أنواع من الصناديق</h3>
+<h3 lang="id">Tiga jenis kotak</h3>
+<div class="types">
+<div><code>int</code><p lang="en">Whole numbers from −32768 to 32767. Use it for counting.</p>
+<p lang="ar">أعداد صحيحة من −32768 إلى 32767. نستخدمه للعدّ.</p>
+<p lang="id">Bilangan bulat dari −32768 sampai 32767. Dipakai untuk menghitung.</p></div>
+<div><code>long</code><p lang="en">Whole numbers up to about 2 billion. Use it for big numbers and time.</p>
+<p lang="ar">أعداد صحيحة حتى نحو ملياري. نستخدمه للأعداد الكبيرة وللزمن.</p>
+<p lang="id">Bilangan bulat sampai sekitar 2 miliar. Dipakai untuk angka besar dan waktu.</p></div>
+<div><code>float</code><p lang="en">Numbers with a decimal point, like 3.5 or 21.7. Use it for measurements.</p>
+<p lang="ar">أعداد بفاصلة عشرية مثل 3.5 أو 21.7. نستخدمه للقياسات.</p>
+<p lang="id">Bilangan dengan koma desimal, seperti 3.5 atau 21.7. Dipakai untuk hasil pengukuran.</p></div>
+</div>
+<div class="note" lang="en"><strong>Good names</strong>Use names that say what is inside: <code>score</code>, <code>seconds</code>, <code>temperature</code>. No spaces, and do not start with a number. Capital letters matter: <code>Score</code> and <code>score</code> are two different boxes.</div>
+<div class="note" lang="ar"><strong>أسماء جيدة</strong>اختر أسماء تقول ما بداخل الصندوق: <code>score</code> و <code>seconds</code> و <code>temperature</code>. بلا مسافات، ولا تبدأ برقم. حالة الأحرف مهمة: <code>Score</code> و <code>score</code> صندوقان مختلفان.</div>
+<div class="note" lang="id"><strong>Nama yang baik</strong>Pakai nama yang menjelaskan isinya: <code>score</code>, <code>seconds</code>, <code>temperature</code>. Tanpa spasi, dan jangan diawali angka. Huruf besar dan kecil dibedakan: <code>Score</code> dan <code>score</code> adalah dua kotak berbeda.</div>
+<div id="turn-boxes"></div>
+</section>
+<section class="part" id="maths">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Maths, and one big surprise</h2>
+<h2 lang="ar">الحساب، ومفاجأة كبيرة</h2>
+<h2 lang="id">Matematika, dan satu kejutan besar</h2>
+<p class="lead" lang="en">The board can do maths with <code>+</code> <code>-</code> <code>*</code> <code>/</code> and <code>%</code>. But <mark>whole numbers divide without decimals</mark>: 7 / 2 gives 3, not 3.5.</p>
+<p class="lead" lang="ar">تستطيع اللوحة الحساب بـ <code>+</code> <code>-</code> <code>*</code> <code>/</code> و <code>%</code>. لكن <mark>الأعداد الصحيحة تُقسَم بلا فاصلة عشرية</mark>: 7 / 2 تعطي 3 وليس 3.5.</p>
+<p class="lead" lang="id">Papan bisa berhitung dengan <code>+</code> <code>-</code> <code>*</code> <code>/</code> dan <code>%</code>. Tetapi <mark>bilangan bulat dibagi tanpa desimal</mark>: 7 / 2 hasilnya 3, bukan 3.5.</p>
+<div class="lab">
+<h3 lang="en">Try it: the code calculator</h3>
+<h3 lang="ar">جرّب: حاسبة الكود</h3>
+<h3 lang="id">Coba: kalkulator kode</h3>
+<p lang="en">Pick two numbers and a sign. See what the board would print, and why.</p>
+<p lang="ar">اختر عددين ورمزاً. شاهد ما ستطبعه اللوحة، ولماذا.</p>
+<p lang="id">Pilih dua angka dan satu tanda. Lihat apa yang akan dicetak papan, dan kenapa.</p>
+<div class="calc">
+<div><label for="cA" lang="en">First number</label>
+<label for="cA" lang="ar">العدد الأول</label>
+<label for="cA" lang="id">Angka pertama</label><input id="cA" step="any" type="number" value="7"/></div>
+<div><label for="cOp" lang="en">Sign</label>
+<label for="cOp" lang="ar">الرمز</label>
+<label for="cOp" lang="id">Tanda</label>
+<select id="cOp"><option lang="en" value="+">+ add</option>
+<option lang="ar" value="+">+ جمع</option>
+<option lang="id" value="+">+ tambah</option><option lang="en" value="-">- subtract</option>
+<option lang="ar" value="-">- طرح</option>
+<option lang="id" value="-">- kurang</option><option lang="en" value="*">* multiply</option>
+<option lang="ar" value="*">* ضرب</option>
+<option lang="id" value="*">* kali</option><option lang="en" selected="" value="/">/ divide</option>
+<option lang="ar" selected="" value="/">/ قسمة</option>
+<option lang="id" selected="" value="/">/ bagi</option><option lang="en" value="%">% remainder</option>
+<option lang="ar" value="%">% الباقي</option>
+<option lang="id" value="%">% sisa bagi</option></select></div>
+<div><label for="cB" lang="en">Second number</label>
+<label for="cB" lang="ar">العدد الثاني</label>
+<label for="cB" lang="id">Angka kedua</label><input id="cB" step="any" type="number" value="2"/></div>
+<div><label for="cT" lang="en">Box type</label>
+<label for="cT" lang="ar">نوع الصندوق</label>
+<label for="cT" lang="id">Tipe kotak</label>
+<select id="cT"><option lang="en" selected="" value="int">int (whole numbers)</option>
+<option lang="ar" selected="" value="int">int (أعداد صحيحة)</option>
+<option lang="id" selected="" value="int">int (bilangan bulat)</option><option lang="en" value="float">float (decimals)</option>
+<option lang="ar" value="float">float (أعداد عشرية)</option>
+<option lang="id" value="float">float (bilangan desimal)</option></select></div>
+</div>
+<div aria-live="polite" class="calc-out" id="cOut"></div>
+<div class="calc-why" id="cWhy"></div>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th lang="en">Sign</th>
+<th lang="ar">الرمز</th>
+<th lang="id">Tanda</th><th lang="en">Meaning</th>
+<th lang="ar">المعنى</th>
+<th lang="id">Arti</th><th lang="en">Example</th>
+<th lang="ar">مثال</th>
+<th lang="id">Contoh</th><th lang="en">Result</th>
+<th lang="ar">النتيجة</th>
+<th lang="id">Hasil</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td lang="en">add</td>
+<td lang="ar">جمع</td>
+<td lang="id">tambah</td><td><code>7 + 2</code></td><td>9</td></tr>
+<tr><td><code>-</code></td><td lang="en">subtract</td>
+<td lang="ar">طرح</td>
+<td lang="id">kurang</td><td><code>7 - 2</code></td><td>5</td></tr>
+<tr><td><code>*</code></td><td lang="en">multiply</td>
+<td lang="ar">ضرب</td>
+<td lang="id">kali</td><td><code>7 * 2</code></td><td>14</td></tr>
+<tr><td><code>/</code></td><td lang="en">divide</td>
+<td lang="ar">قسمة</td>
+<td lang="id">bagi</td><td lang="en"><code>7 / 2</code> and <code>7.0 / 2</code></td>
+<td lang="ar"><code>7 / 2</code> و <code>7.0 / 2</code></td>
+<td lang="id"><code>7 / 2</code> dan <code>7.0 / 2</code></td><td lang="en">3 and 3.50</td>
+<td lang="ar">3 و 3.50</td>
+<td lang="id">3 dan 3.50</td></tr>
+<tr><td><code>%</code></td><td lang="en">remainder (what is left over)</td>
+<td lang="ar">الباقي (ما يتبقى)</td>
+<td lang="id">sisa bagi (yang tersisa)</td><td><code>7 % 2</code></td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note warn" lang="en"><strong>Want decimals?</strong>Use a <code>float</code> box and write at least one number with a decimal point: <code>float half = 7.0 / 2;</code> → 3.50. <code>Serial.println</code> shows 2 decimals for a float.</div>
+<div class="note warn" lang="ar"><strong>تريد أعداداً عشرية؟</strong>استخدم صندوق <code>float</code> واكتب عدداً واحداً على الأقل بفاصلة عشرية: <code>float half = 7.0 / 2;</code> ← 3.50. الأمر <code>Serial.println</code> يعرض خانتين عشريتين للـ float.</div>
+<div class="note warn" lang="id"><strong>Mau desimal?</strong>Pakai kotak <code>float</code> dan tulis paling sedikit satu angka dengan koma desimal: <code>float half = 7.0 / 2;</code> → 3.50. <code>Serial.println</code> menampilkan 2 angka desimal untuk float.</div>
+<div id="turn-maths"></div>
+</section>
+<section class="part" id="project">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Project: a seconds counter</h2>
+<h2 lang="ar">مشروع: عدّاد الثواني</h2>
+<h2 lang="id">Proyek: penghitung detik</h2>
+<p class="lead" lang="en">The board counts the seconds since it started, and prints a new line every second. This uses a variable that <mark>grows by 1 each time loop() runs</mark>.</p>
+<p class="lead" lang="ar">تعدّ اللوحة الثواني منذ بدء التشغيل، وتطبع سطراً جديداً كل ثانية. نستخدم متغيراً <mark>يزيد بمقدار 1 كلما عمل loop()</mark>.</p>
+<p class="lead" lang="id">Papan menghitung detik sejak mulai menyala, dan mencetak satu baris baru setiap detik. Ini memakai variabel yang <mark>bertambah 1 setiap kali loop() berjalan</mark>.</p>
+<div class="note" lang="en"><strong>Wiring: none</strong>Only the board.</div>
+<div class="note" lang="ar"><strong>التوصيل: لا يوجد</strong>اللوحة فقط.</div>
+<div class="note" lang="id"><strong>Rangkaian: tidak ada</strong>Hanya papannya.</div>
+<pre data-hl="">
 // Lesson 1.2 - seconds counter
 int seconds = 0;              // the box starts at 0
 
@@ -191,24 +323,49 @@ void loop() {
   delay(1000);                // wait 1 second
 }
 </pre>
-    <div class="pair">
-      <div class="card"><h4>In Tinkercad</h4><ol class="steps"><li>Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste the code.</li><li><span class="ui">Start Simulation</span>, then open the <span class="ui">Serial Monitor</span>.</li></ol></div>
-      <div class="card"><h4>In Arduino IDE 2</h4><ol class="steps"><li>New sketch, paste, <b>Upload</b>.</li><li>Open the <b>Serial Monitor</b> at <b>9600 baud</b>.</li></ol></div>
-    </div>
-    <p>You should see <code>Time: 0 s</code>, <code>Time: 1 s</code>, <code>Time: 2 s</code> … one line per second.</p>
-    <h3>Challenge</h3>
-    <ol class="steps">
-      <li>Show minutes too: <code>Serial.print(seconds / 60);</code> gives whole minutes, and <code>seconds % 60</code> gives the seconds left over. Print them as <b>1 min 5 s</b>.</li>
-      <li>Count in twos: change <code>seconds + 1</code> to <code>seconds + 2</code> and <code>delay(1000)</code> to <code>delay(2000)</code>.</li>
-    </ol>
-    <div id="turn-counter"></div>
-  </section>
-
-  <section class="part" id="days">
-    <span class="part-num">Part 4</span>
-    <h2>Project: your age in days and hours</h2>
-    <p class="lead">Let the board do the maths. Put your age in a box, and the board works out days and hours. You will meet <mark>the size limit of int</mark>.</p>
-<pre data-hl>
+<div class="pair">
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><ol class="steps"><li lang="en">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, paste the code.</li>
+<li lang="ar">Arduino Uno R3 ← <span class="ui">Code</span> ← <span class="ui">Text</span>، ثم الصق الكود.</li>
+<li lang="id">Arduino Uno R3 → <span class="ui">Code</span> → <span class="ui">Text</span>, lalu tempel kodenya.</li><li lang="en"><span class="ui">Start Simulation</span>, then open the <span class="ui">Serial Monitor</span>.</li>
+<li lang="ar"><span class="ui">Start Simulation</span>، ثم افتح <span class="ui">Serial Monitor</span>.</li>
+<li lang="id"><span class="ui">Start Simulation</span>, lalu buka <span class="ui">Serial Monitor</span>.</li></ol></div>
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><ol class="steps"><li lang="en">New sketch, paste, <b>Upload</b>.</li>
+<li lang="ar">أنشئ sketch جديداً، والصق الكود، ثم اضغط <b>Upload</b>.</li>
+<li lang="id">Buat sketch baru, tempel kodenya, lalu klik <b>Upload</b>.</li><li lang="en">Open the <b>Serial Monitor</b> at <b>9600 baud</b>.</li>
+<li lang="ar">افتح <b>Serial Monitor</b> على سرعة <b>9600 baud</b>.</li>
+<li lang="id">Buka <b>Serial Monitor</b> dengan kecepatan <b>9600 baud</b>.</li></ol></div>
+</div>
+<p lang="en">You should see <code>Time: 0 s</code>, <code>Time: 1 s</code>, <code>Time: 2 s</code> … one line per second.</p>
+<p lang="ar">ستشاهد <code>Time: 0 s</code> ثم <code>Time: 1 s</code> ثم <code>Time: 2 s</code> … سطراً كل ثانية.</p>
+<p lang="id">Kamu akan melihat <code>Time: 0 s</code>, <code>Time: 1 s</code>, <code>Time: 2 s</code> … satu baris setiap detik.</p>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<ol class="steps">
+<li lang="en">Show minutes too: <code>Serial.print(seconds / 60);</code> gives whole minutes, and <code>seconds % 60</code> gives the seconds left over. Print them as <b>1 min 5 s</b>.</li>
+<li lang="ar">اعرض الدقائق أيضاً: <code>Serial.print(seconds / 60);</code> تعطي الدقائق الكاملة، و <code>seconds % 60</code> تعطي الثواني المتبقية. اطبعها هكذا: <b>1 min 5 s</b>.</li>
+<li lang="id">Tampilkan menit juga: <code>Serial.print(seconds / 60);</code> menghasilkan menit penuh, dan <code>seconds % 60</code> menghasilkan sisa detiknya. Cetak sebagai <b>1 min 5 s</b>.</li>
+<li lang="en">Count in twos: change <code>seconds + 1</code> to <code>seconds + 2</code> and <code>delay(1000)</code> to <code>delay(2000)</code>.</li>
+<li lang="ar">عُدّ بالاثنين: غيّر <code>seconds + 1</code> إلى <code>seconds + 2</code> وغيّر <code>delay(1000)</code> إلى <code>delay(2000)</code>.</li>
+<li lang="id">Hitung per dua: ubah <code>seconds + 1</code> menjadi <code>seconds + 2</code> dan <code>delay(1000)</code> menjadi <code>delay(2000)</code>.</li>
+</ol>
+<div id="turn-counter"></div>
+</section>
+<section class="part" id="days">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Project: your age in days and hours</h2>
+<h2 lang="ar">مشروع: عمرك بالأيام والساعات</h2>
+<h2 lang="id">Proyek: umurmu dalam hari dan jam</h2>
+<p class="lead" lang="en">Let the board do the maths. Put your age in a box, and the board works out days and hours. You will meet <mark>the size limit of int</mark>.</p>
+<p class="lead" lang="ar">دع اللوحة تقوم بالحساب. ضع عمرك في صندوق، وستحسب اللوحة الأيام والساعات. وستلتقي بـ <mark>الحد الأقصى لحجم int</mark>.</p>
+<p class="lead" lang="id">Biarkan papan yang berhitung. Simpan umurmu di sebuah kotak, lalu papan menghitung hari dan jamnya. Kamu akan bertemu <mark>batas ukuran int</mark>.</p>
+<pre data-hl="">
 // Lesson 1.2 - age in days and hours
 int age = 13;                 // change to your age
 int days = age * 365;
@@ -227,66 +384,153 @@ void setup() {
 void loop() {
 }
 </pre>
-    <p>For age 13 it prints about <b>4745</b> days and <b>113880</b> hours.</p>
-    <div class="note warn"><strong>Why long and 24L?</strong>An <code>int</code> box only goes up to <b>32767</b>. 113880 is too big. Try it: change <code>long hours = days * 24L;</code> to <code>int hours = days * 24;</code> and run again. You get a wrong, strange number. The <code>long</code> box and the <code>L</code> after 24 make room for big numbers.</div>
-    <h3>Challenge</h3>
-    <p>Add <b>minutes</b>: <code>long minutes = hours * 60;</code> and print it.</p>
-    <div id="turn-days"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: Pocket money calculator</h2>
-    <p class="lead">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-2"></span></p>
-    <ul class="checklist" data-key="arduino-1-2">
-      <li><label><input type="checkbox"><span><span class="q">"'seconds' was not declared in this scope".</span><span class="fix">Make the box before you use it: <code>int seconds = 0;</code> at the top. Check the spelling and capital letters are the same everywhere.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It prints the word instead of the number.</span><span class="fix">Remove the quotes: <code>Serial.println(seconds);</code> prints the value, <code>Serial.println("seconds");</code> prints the word.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The counter always shows 0.</span><span class="fix">Did you write <code>seconds = seconds + 1;</code>? Is the box made <b>outside</b> loop()? A box made inside loop() starts again at 0 every time.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">7 / 2 gives 3.</span><span class="fix">That is normal for whole numbers. Use <code>float</code> and <code>7.0 / 2</code> for 3.50.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">A big result is negative or strange.</span><span class="fix">The number is bigger than 32767. Use a <code>long</code> box and add <code>L</code> to a number in the maths (<code>24L</code>).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Still stuck?</span><span class="fix">Check the checklist in <a href="1-1-talk-to-your-computer.html#help">Lesson 1.1</a> for Serial problems.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. <code>int x = 4; x = x + 6;</code> What is in <code>x</code> now?</summary><div class="answer"><b>10</b>.</div></details>
-    <details><summary>2. What does <code>Serial.println(9 / 4);</code> print?</summary><div class="answer"><b>2</b>. Whole numbers divide without decimals.</div></details>
-    <details><summary>3. What does <code>Serial.println(9 % 4);</code> print?</summary><div class="answer"><b>1</b>. 9 = 2 × 4 + 1, so 1 is left over.</div></details>
-    <details><summary>4. Which type for a temperature like 21.5 degrees?</summary><div class="answer"><code>float</code>, because it has a decimal point.</div></details>
-    <details><summary>5. Why is <code>int big = 40000;</code> a problem?</summary><div class="answer">An <code>int</code> only goes up to 32767. Use <code>long big = 40000;</code></div></details>
-    <details><summary>6. In code, what does <code>=</code> mean?</summary><div class="answer">"Put this value into the box." It is not a question about equality.</div></details>
-
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat">
-        <tbody>
-          <tr><td><code>int n = 0;</code></td><td>Make a whole-number box called n, start at 0</td></tr>
-          <tr><td><code>float t = 21.5;</code></td><td>Box for decimals</td></tr>
-          <tr><td><code>long big = 100000;</code></td><td>Box for big whole numbers</td></tr>
-          <tr><td><code>n = n + 1;</code></td><td>Add 1 to what is in the box</td></tr>
-          <tr><td><code>+ - * /</code></td><td>Add, subtract, multiply, divide</td></tr>
-          <tr><td><code>%</code></td><td>Remainder</td></tr>
-          <tr><td><code>7 / 2</code> → 3</td><td>Whole numbers: no decimals. Use <code>7.0 / 2</code> → 3.50</td></tr>
-          <tr><td><code>Serial.println(n);</code></td><td>Print the value in the box (no quotes)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="1-1-talk-to-your-computer.html"><small>&larr; Previous lesson</small>1.1 Talk to your computer</a>
-    <a class="next" href="1-3-making-decisions.html"><small>Next lesson &rarr;</small>1.3 Making decisions</a>
-  </nav>
-  <footer>Arduino · Part 1 · Lesson 1.2</footer>
+<p lang="en">For age 13 it prints about <b>4745</b> days and <b>113880</b> hours.</p>
+<p lang="ar">لعمر 13 تطبع نحو <b>4745</b> يوماً و <b>113880</b> ساعة.</p>
+<p lang="id">Untuk umur 13 tahun, hasilnya sekitar <b>4745</b> hari dan <b>113880</b> jam.</p>
+<div class="note warn" lang="en"><strong>Why long and 24L?</strong>An <code>int</code> box only goes up to <b>32767</b>. 113880 is too big. Try it: change <code>long hours = days * 24L;</code> to <code>int hours = days * 24;</code> and run again. You get a wrong, strange number. The <code>long</code> box and the <code>L</code> after 24 make room for big numbers.</div>
+<div class="note warn" lang="ar"><strong>لماذا long و 24L؟</strong>صندوق <code>int</code> يصل فقط إلى <b>32767</b>. والعدد 113880 أكبر من ذلك. جرّب: غيّر <code>long hours = days * 24L;</code> إلى <code>int hours = days * 24;</code> وشغّل من جديد. ستحصل على عدد خاطئ وغريب. صندوق <code>long</code> وحرف <code>L</code> بعد 24 يوفّران مكاناً للأعداد الكبيرة.</div>
+<div class="note warn" lang="id"><strong>Kenapa long dan 24L?</strong>Kotak <code>int</code> hanya sampai <b>32767</b>. 113880 terlalu besar. Coba: ubah <code>long hours = days * 24L;</code> menjadi <code>int hours = days * 24;</code> lalu jalankan lagi. Hasilnya salah dan aneh. Kotak <code>long</code> dan huruf <code>L</code> setelah 24 memberi ruang untuk angka besar.</div>
+<h3 lang="en">Challenge</h3>
+<h3 lang="ar">تحدٍّ</h3>
+<h3 lang="id">Tantangan</h3>
+<p lang="en">Add <b>minutes</b>: <code>long minutes = hours * 60;</code> and print it.</p>
+<p lang="ar">أضف <b>الدقائق</b>: <code>long minutes = hours * 60;</code> واطبعها.</p>
+<p lang="id">Tambahkan <b>menit</b>: <code>long minutes = hours * 60;</code> lalu cetak.</p>
+<div id="turn-days"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: Pocket money calculator</h2>
+<h2 lang="ar">مشروع الاختبار: حاسبة مصروف الجيب</h2>
+<h2 lang="id">Proyek uji: kalkulator uang saku</h2>
+<p class="lead" lang="en">Show what you learned in this lesson. Build it in Tinkercad or on your board first, then put your code here and click <b>Check my code</b>. When every line has a ✓, the lesson is done.</p>
+<p class="lead" lang="ar">أظهر ما تعلمته في هذا الدرس. ابنِه أولاً في Tinkercad أو على لوحتك، ثم ضع الكود هنا واضغط <b>Check my code</b>. عندما تظهر علامة ✓ أمام كل سطر يكون الدرس قد اكتمل.</p>
+<p class="lead" lang="id">Tunjukkan yang sudah kamu pelajari di pelajaran ini. Buat dulu di Tinkercad atau di papanmu, lalu taruh kodenya di sini dan klik <b>Cek kode saya</b>. Kalau setiap baris sudah ✓, pelajaran ini selesai.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-1-2"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-1-2"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-1-2"></span></p>
+<ul class="checklist" data-key="arduino-1-2">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">"'seconds' was not declared in this scope".</span>
+<span class="q" lang="ar">"'seconds' was not declared in this scope".</span>
+<span class="q" lang="id">"'seconds' was not declared in this scope".</span><span class="fix" lang="en">Make the box before you use it: <code>int seconds = 0;</code> at the top. Check the spelling and capital letters are the same everywhere.</span>
+<span class="fix" lang="ar">اصنع الصندوق قبل أن تستخدمه: <code>int seconds = 0;</code> في الأعلى. تأكد أن الإملاء وحالة الأحرف واحدة في كل مكان.</span>
+<span class="fix" lang="id">Buat kotaknya sebelum dipakai: <code>int seconds = 0;</code> di bagian atas. Pastikan ejaan dan huruf besar-kecilnya sama di mana-mana.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It prints the word instead of the number.</span>
+<span class="q" lang="ar">تطبع الكلمة بدل العدد.</span>
+<span class="q" lang="id">Yang tercetak katanya, bukan angkanya.</span><span class="fix" lang="en">Remove the quotes: <code>Serial.println(seconds);</code> prints the value, <code>Serial.println("seconds");</code> prints the word.</span>
+<span class="fix" lang="ar">احذف علامتي الاقتباس: <code>Serial.println(seconds);</code> تطبع القيمة، أما <code>Serial.println("seconds");</code> فتطبع الكلمة.</span>
+<span class="fix" lang="id">Hapus tanda kutipnya: <code>Serial.println(seconds);</code> mencetak nilainya, sedangkan <code>Serial.println("seconds");</code> mencetak katanya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The counter always shows 0.</span>
+<span class="q" lang="ar">العدّاد يعرض 0 دائماً.</span>
+<span class="q" lang="id">Penghitungnya selalu menunjukkan 0.</span><span class="fix" lang="en">Did you write <code>seconds = seconds + 1;</code>? Is the box made <b>outside</b> loop()? A box made inside loop() starts again at 0 every time.</span>
+<span class="fix" lang="ar">هل كتبت <code>seconds = seconds + 1;</code>؟ هل الصندوق مصنوع <b>خارج</b> loop()؟ الصندوق المصنوع داخل loop() يبدأ من 0 في كل مرة.</span>
+<span class="fix" lang="id">Apakah kamu menulis <code>seconds = seconds + 1;</code>? Apakah kotaknya dibuat <b>di luar</b> loop()? Kotak yang dibuat di dalam loop() mulai lagi dari 0 setiap kali.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">7 / 2 gives 3.</span>
+<span class="q" lang="ar">7 / 2 تعطي 3.</span>
+<span class="q" lang="id">7 / 2 hasilnya 3.</span><span class="fix" lang="en">That is normal for whole numbers. Use <code>float</code> and <code>7.0 / 2</code> for 3.50.</span>
+<span class="fix" lang="ar">هذا طبيعي مع الأعداد الصحيحة. استخدم <code>float</code> و <code>7.0 / 2</code> لتحصل على 3.50.</span>
+<span class="fix" lang="id">Itu normal untuk bilangan bulat. Pakai <code>float</code> dan <code>7.0 / 2</code> untuk mendapat 3.50.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">A big result is negative or strange.</span>
+<span class="q" lang="ar">نتيجة كبيرة تظهر سالبة أو غريبة.</span>
+<span class="q" lang="id">Hasil yang besar tampil negatif atau aneh.</span><span class="fix" lang="en">The number is bigger than 32767. Use a <code>long</code> box and add <code>L</code> to a number in the maths (<code>24L</code>).</span>
+<span class="fix" lang="ar">العدد أكبر من 32767. استخدم صندوق <code>long</code> وأضف <code>L</code> إلى عدد في العملية الحسابية (<code>24L</code>).</span>
+<span class="fix" lang="id">Angkanya lebih besar dari 32767. Pakai kotak <code>long</code> dan tambahkan <code>L</code> pada satu angka di hitungan (<code>24L</code>).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Still stuck?</span>
+<span class="q" lang="ar">ما زالت المشكلة قائمة؟</span>
+<span class="q" lang="id">Masih macet?</span><span class="fix" lang="en">Check the checklist in <a href="1-1-talk-to-your-computer.html#help">Lesson 1.1</a> for Serial problems.</span>
+<span class="fix" lang="ar">راجع قائمة الفحص في <a href="1-1-talk-to-your-computer.html#help">الدرس 1.1</a> لمشاكل Serial.</span>
+<span class="fix" lang="id">Lihat daftar periksa di <a href="1-1-talk-to-your-computer.html#help">Pelajaran 1.1</a> untuk masalah Serial.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. <code>int x = 4; x = x + 6;</code> What is in <code>x</code> now?</summary>
+<summary lang="ar">1. <code>int x = 4; x = x + 6;</code> ما الموجود في <code>x</code> الآن؟</summary>
+<summary lang="id">1. <code>int x = 4; x = x + 6;</code> Apa isi <code>x</code> sekarang?</summary><div class="answer"><b>10</b>.</div></details>
+<details><summary lang="en">2. What does <code>Serial.println(9 / 4);</code> print?</summary>
+<summary lang="ar">2. ماذا تطبع <code>Serial.println(9 / 4);</code>؟</summary>
+<summary lang="id">2. Apa yang dicetak <code>Serial.println(9 / 4);</code>?</summary><div class="answer" lang="en"><b>2</b>. Whole numbers divide without decimals.</div>
+<div class="answer" lang="ar"><b>2</b>. الأعداد الصحيحة تُقسَم بلا فاصلة عشرية.</div>
+<div class="answer" lang="id"><b>2</b>. Bilangan bulat dibagi tanpa desimal.</div></details>
+<details><summary lang="en">3. What does <code>Serial.println(9 % 4);</code> print?</summary>
+<summary lang="ar">3. ماذا تطبع <code>Serial.println(9 % 4);</code>؟</summary>
+<summary lang="id">3. Apa yang dicetak <code>Serial.println(9 % 4);</code>?</summary><div class="answer" lang="en"><b>1</b>. 9 = 2 × 4 + 1, so 1 is left over.</div>
+<div class="answer" lang="ar"><b>1</b>. 9 = 2 × 4 + 1، فيتبقى 1.</div>
+<div class="answer" lang="id"><b>1</b>. 9 = 2 × 4 + 1, jadi sisanya 1.</div></details>
+<details><summary lang="en">4. Which type for a temperature like 21.5 degrees?</summary>
+<summary lang="ar">4. أي نوع نستخدم لدرجة حرارة مثل 21.5؟</summary>
+<summary lang="id">4. Tipe apa untuk suhu seperti 21.5 derajat?</summary><div class="answer" lang="en"><code>float</code>, because it has a decimal point.</div>
+<div class="answer" lang="ar"><code>float</code>، لأن فيه فاصلة عشرية.</div>
+<div class="answer" lang="id"><code>float</code>, karena ada koma desimalnya.</div></details>
+<details><summary lang="en">5. Why is <code>int big = 40000;</code> a problem?</summary>
+<summary lang="ar">5. لماذا تسبب <code>int big = 40000;</code> مشكلة؟</summary>
+<summary lang="id">5. Kenapa <code>int big = 40000;</code> jadi masalah?</summary><div class="answer" lang="en">An <code>int</code> only goes up to 32767. Use <code>long big = 40000;</code></div>
+<div class="answer" lang="ar">صندوق <code>int</code> يصل فقط إلى 32767. استخدم <code>long big = 40000;</code></div>
+<div class="answer" lang="id">Kotak <code>int</code> hanya sampai 32767. Pakai <code>long big = 40000;</code></div></details>
+<details><summary lang="en">6. In code, what does <code>=</code> mean?</summary>
+<summary lang="ar">6. في الكود، ماذا تعني <code>=</code>؟</summary>
+<summary lang="id">6. Di dalam kode, apa arti <code>=</code>?</summary><div class="answer" lang="en">"Put this value into the box." It is not a question about equality.</div>
+<div class="answer" lang="ar">"ضع هذه القيمة في الصندوق." وليست سؤالاً عن التساوي.</div>
+<div class="answer" lang="id">"Masukkan nilai ini ke dalam kotak." Itu bukan pertanyaan tentang kesamaan.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat">
+<tbody>
+<tr><td><code>int n = 0;</code></td><td lang="en">Make a whole-number box called n, start at 0</td>
+<td lang="ar">اصنع صندوق أعداد صحيحة اسمه n ويبدأ من 0</td>
+<td lang="id">Buat kotak bilangan bulat bernama n, mulai dari 0</td></tr>
+<tr><td><code>float t = 21.5;</code></td><td lang="en">Box for decimals</td>
+<td lang="ar">صندوق للأعداد العشرية</td>
+<td lang="id">Kotak untuk bilangan desimal</td></tr>
+<tr><td><code>long big = 100000;</code></td><td lang="en">Box for big whole numbers</td>
+<td lang="ar">صندوق للأعداد الصحيحة الكبيرة</td>
+<td lang="id">Kotak untuk bilangan bulat besar</td></tr>
+<tr><td><code>n = n + 1;</code></td><td lang="en">Add 1 to what is in the box</td>
+<td lang="ar">أضف 1 إلى ما في الصندوق</td>
+<td lang="id">Tambahkan 1 ke isi kotak</td></tr>
+<tr><td><code>+ - * /</code></td><td lang="en">Add, subtract, multiply, divide</td>
+<td lang="ar">جمع، طرح، ضرب، قسمة</td>
+<td lang="id">Tambah, kurang, kali, bagi</td></tr>
+<tr><td><code>%</code></td><td lang="en">Remainder</td>
+<td lang="ar">الباقي</td>
+<td lang="id">Sisa bagi</td></tr>
+<tr><td><code>7 / 2</code> → 3</td><td lang="en">Whole numbers: no decimals. Use <code>7.0 / 2</code> → 3.50</td>
+<td lang="ar">أعداد صحيحة: بلا فاصلة عشرية. استخدم <code>7.0 / 2</code> ← 3.50</td>
+<td lang="id">Bilangan bulat: tanpa desimal. Pakai <code>7.0 / 2</code> → 3.50</td></tr>
+<tr><td><code>Serial.println(n);</code></td><td>Print the value in the box (no quotes)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="1-1-talk-to-your-computer.html" lang="en"><small>← Previous lesson</small>1.1 Talk to your computer</a>
+<a href="1-1-talk-to-your-computer.html" lang="ar"><small>→ الدرس السابق</small>1.1 تحدّث مع حاسوبك</a>
+<a href="1-1-talk-to-your-computer.html" lang="id"><small>← Pelajaran sebelumnya</small>1.1 Bicara dengan komputermu</a>
+<a class="next" href="1-3-making-decisions.html" lang="en"><small>Next lesson →</small>1.3 Making decisions</a>
+<a class="next" href="1-3-making-decisions.html" lang="ar"><small>الدرس التالي ←</small>1.3 اتخاذ القرارات</a>
+<a class="next" href="1-3-making-decisions.html" lang="id"><small>Pelajaran berikutnya →</small>1.3 Membuat keputusan</a>
+</nav>
+<footer lang="en">Arduino · Part 1 · Lesson 1.2</footer>
+<footer lang="ar">Arduino · الجزء 1 · الدرس 1.2</footer>
+<footer lang="id">Arduino · Bagian 1 · Pelajaran 1.2</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/arduino-sim.js"></script>
@@ -300,78 +544,78 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-boxes"), {
     id: "arduino-1-2-turn-boxes", kind: "turn",
-    title: "The coin box",
-    html: "<p>Make a box <code>coins</code> that starts at <b>10</b>. Add 5 coins and print the box. Then make the coins 3 times more and print the box again.</p>",
-    example: "15\n45", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: {"en":"The coin box","ar":"صندوق العملات","id":"Kotak koin"},
+    html: {"en":"<p>Make a box <code>coins</code> that starts at <b>10</b>. Add 5 coins and print the box. Then make the coins 3 times more and print the box again.</p>","ar":"<p>اصنع صندوقاً اسمه <code>coins</code> يبدأ من <b>10</b>. أضف 5 عملات واطبع الصندوق. ثم اجعل العملات 3 أضعاف واطبع الصندوق من جديد.</p>","id":"<p>Buat kotak <code>coins</code> yang mulai dari <b>10</b>. Tambah 5 koin lalu cetak kotaknya. Kemudian jadikan koinnya 3 kali lipat dan cetak kotaknya lagi.</p>"},
+    example: "15\n45", exampleTitle: {"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"},
     starter: "int coins = 10;\n\nvoid setup() {\n  Serial.begin(9600);\n  // add 5, print, multiply by 3, print\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["coins = coins + 5; takes what is in the box, adds 5 and puts it back.", "Multiply with *: coins = coins * 3;", "Print the box with Serial.println(coins); (no quotes)."],
+    hints: [{"en":"coins = coins + 5; takes what is in the box, adds 5 and puts it back.","ar":"coins = coins + 5; تأخذ ما في الصندوق وتضيف 5 وتعيده إلى الصندوق.","id":"coins = coins + 5; mengambil isi kotak, menambah 5, lalu memasukkannya kembali."}, {"en":"Multiply with *: coins = coins * 3;","ar":"اضرب بالعلامة *: coins = coins * 3;","id":"Kalikan dengan *: coins = coins * 3;"}, {"en":"Print the box with Serial.println(coins); (no quotes).","ar":"اطبع الصندوق بالأمر Serial.println(coins); (بلا علامات اقتباس).","id":"Cetak kotaknya dengan Serial.println(coins); (tanpa tanda kutip)."}],
     checks: [
-      { label: "Prints exactly <code>15</code> and then <code>45</code>", test: h.outIs("15\n45") },
-      { label: "Uses the box <code>coins</code> (does not type 15 or 45)", test: function (r) { return /coins\s*(\+=|=\s*coins\s*\+)/.test(r.nostr) && noLiteral([15, 45])(r) === true || "Change the box with coins = coins + 5; and print coins."; } }
+      { label: {"en":"Prints exactly <code>15</code> and then <code>45</code>","ar":"تطبع بالضبط <code>15</code> ثم <code>45</code>","id":"Mencetak persis <code>15</code> lalu <code>45</code>"}, test: h.outIs("15\n45") },
+      { label: {"en":"Uses the box <code>coins</code> (does not type 15 or 45)","ar":"تستخدم الصندوق <code>coins</code> (ولا تكتب 15 أو 45 بيدك)","id":"Memakai kotak <code>coins</code> (tidak mengetik 15 atau 45 sendiri)"}, test: function (r) { return /coins\s*(\+=|=\s*coins\s*\+)/.test(r.nostr) && noLiteral([15, 45])(r) === true || {"en":"Change the box with coins = coins + 5; and print coins.","ar":"غيّر الصندوق بـ coins = coins + 5; ثم اطبع coins.","id":"Ubah kotaknya dengan coins = coins + 5; lalu cetak coins."}; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-maths"), {
     id: "arduino-1-2-turn-maths", kind: "turn",
-    title: "Share the sweets",
-    html: "<p>17 sweets are shared by 5 kids. Use <code>/</code> to find how many sweets each kid gets, and <code>%</code> to find how many are left over.</p>",
-    example: "Each kid gets 3\nLeft over: 2", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: {"en":"Share the sweets","ar":"توزيع الحلوى","id":"Membagi permen"},
+    html: {"en":"<p>17 sweets are shared by 5 kids. Use <code>/</code> to find how many sweets each kid gets, and <code>%</code> to find how many are left over.</p>","ar":"<p>17 قطعة حلوى توزَّع على 5 أطفال. استخدم <code>/</code> لمعرفة نصيب كل طفل، واستخدم <code>%</code> لمعرفة عدد القطع المتبقية.</p>","id":"<p>17 permen dibagi untuk 5 anak. Pakai <code>/</code> untuk mencari jumlah permen tiap anak, dan <code>%</code> untuk mencari jumlah sisa permen.</p>"},
+    example: "Each kid gets 3\nLeft over: 2", exampleTitle: {"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"},
     starter: "int sweets = 17;\nint kids = 5;\n\nvoid setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Serial.print(\"Each kid gets \"); then Serial.println(sweets / kids);", "The remainder: sweets % kids"],
+    hints: [{"en":"Serial.print(\"Each kid gets \"); then Serial.println(sweets / kids);","ar":"Serial.print(\"Each kid gets \"); ثم Serial.println(sweets / kids);","id":"Serial.print(\"Each kid gets \"); lalu Serial.println(sweets / kids);"}, {"en":"The remainder: sweets % kids","ar":"الباقي: sweets % kids","id":"Sisanya: sweets % kids"}],
     checks: [
-      { label: "Prints the two lines exactly", test: h.outIs("Each kid gets 3\nLeft over: 2") },
-      { label: "Calculates with <code>sweets / kids</code> and <code>sweets % kids</code>", test: h.codeHas(/sweets\s*\/\s*kids[\s\S]*sweets\s*%\s*kids|sweets\s*%\s*kids[\s\S]*sweets\s*\/\s*kids/) },
-      { label: "Works for other numbers too (20 sweets → 4 each, 0 left)", test: function (r) { var rr = r.rerun(h.setVar("sweets", 20)); return !rr.missing && rr.out.indexOf("gets 4") >= 0 && rr.out.indexOf("over: 0") >= 0 || "Use the boxes in the maths, do not type the answers."; } }
+      { label: {"en":"Prints the two lines exactly","ar":"يطبع السطرين بالضبط","id":"Mencetak dua baris persis seperti contoh"}, test: h.outIs("Each kid gets 3\nLeft over: 2") },
+      { label: {"en":"Calculates with <code>sweets / kids</code> and <code>sweets % kids</code>","ar":"يحسب بـ <code>sweets / kids</code> و <code>sweets % kids</code>","id":"Menghitung dengan <code>sweets / kids</code> dan <code>sweets % kids</code>"}, test: h.codeHas(/sweets\s*\/\s*kids[\s\S]*sweets\s*%\s*kids|sweets\s*%\s*kids[\s\S]*sweets\s*\/\s*kids/) },
+      { label: {"en":"Works for other numbers too (20 sweets → 4 each, 0 left)","ar":"يعمل مع أعداد أخرى أيضاً (20 حلوى ← 4 لكل طفل، والباقي 0)","id":"Berfungsi juga untuk angka lain (20 permen → 4 tiap anak, sisa 0)"}, test: function (r) { var rr = r.rerun(h.setVar("sweets", 20)); return !rr.missing && rr.out.indexOf("gets 4") >= 0 && rr.out.indexOf("over: 0") >= 0 || {"en":"Use the boxes in the maths, do not type the answers.","ar":"استخدم الصناديق في الحساب ولا تكتب الإجابات بيدك.","id":"Pakai kotak-kotaknya dalam hitungan, jangan mengetik jawabannya sendiri."}; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-counter"), {
     id: "arduino-1-2-turn-counter", kind: "turn",
-    title: "Count in fives",
-    html: "<p>Change the seconds counter so it prints <b>0, 5, 10, 15 …</b>, one number every second.</p>",
-    example: "0\n5\n10\n15\n...", exampleTitle: "Your output should look like this:", exampleNote: "A new number every second, forever.",
+    title: {"en":"Count in fives","ar":"العدّ بالخمسات","id":"Menghitung per lima"},
+    html: {"en":"<p>Change the seconds counter so it prints <b>0, 5, 10, 15 …</b>, one number every second.</p>","ar":"<p>غيّر عدّاد الثواني ليطبع <b>0, 5, 10, 15 …</b> عدداً واحداً كل ثانية.</p>","id":"<p>Ubah penghitung detik supaya mencetak <b>0, 5, 10, 15 …</b>, satu angka setiap detik.</p>"},
+    example: "0\n5\n10\n15\n...", exampleTitle: {"en":"Your output should look like this:","ar":"يجب أن تبدو نتيجتك هكذا:","id":"Hasilmu harus seperti ini:"}, exampleNote: {"en":"A new number every second, forever.","ar":"عدد جديد كل ثانية، إلى الأبد.","id":"Satu angka baru setiap detik, terus-menerus."},
     starter: "int count = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(count);\n  count = count + 1;\n  delay(1000);\n}\n",
     run: { loops: 4 },
-    hints: ["Only one number in the code needs to change."],
+    hints: [{"en":"Only one number in the code needs to change.","ar":"عدد واحد فقط في الكود يحتاج إلى تغيير.","id":"Hanya satu angka di dalam kode yang perlu diubah."}],
     checks: [
-      { label: "The first four lines are 0, 5, 10, 15", test: function (r) { return lines(r).slice(0, 4).join(",") === "0,5,10,15" || "Your first lines: " + lines(r).slice(0, 4).join(", "); } },
-      { label: "Waits 1 second each time", test: h.codeHas(/delay\s*\(\s*1000\s*\)/) }
+      { label: {"en":"The first four lines are 0, 5, 10, 15","ar":"أول أربعة أسطر هي 0 و 5 و 10 و 15","id":"Empat baris pertama adalah 0, 5, 10, 15"}, test: function (r) { return lines(r).slice(0, 4).join(",") === "0,5,10,15" || "Your first lines: " + lines(r).slice(0, 4).join(", "); } },
+      { label: {"en":"Waits 1 second each time","ar":"ينتظر ثانية واحدة في كل مرة","id":"Menunggu 1 detik setiap kali"}, test: h.codeHas(/delay\s*\(\s*1000\s*\)/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-days"), {
     id: "arduino-1-2-turn-days", kind: "turn",
-    title: "Seconds in a day",
-    html: "<p>Let the board calculate how many seconds are in one day: 24 hours × 60 minutes × 60 seconds. Careful: the answer is bigger than 32767!</p>",
-    example: "Seconds in a day: 86400", exampleTitle: "The Serial Monitor must show exactly this:",
+    title: {"en":"Seconds in a day","ar":"الثواني في اليوم","id":"Detik dalam satu hari"},
+    html: {"en":"<p>Let the board calculate how many seconds are in one day: 24 hours × 60 minutes × 60 seconds. Careful: the answer is bigger than 32767!</p>","ar":"<p>دع اللوحة تحسب عدد الثواني في يوم واحد: 24 ساعة × 60 دقيقة × 60 ثانية. انتبه: الناتج أكبر من 32767!</p>","id":"<p>Biarkan papan menghitung berapa detik dalam satu hari: 24 jam × 60 menit × 60 detik. Hati-hati: hasilnya lebih besar dari 32767!</p>"},
+    example: "Seconds in a day: 86400", exampleTitle: {"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"},
     starter: "void setup() {\n  Serial.begin(9600);\n  int seconds = 24 * 60 * 60;\n  Serial.print(\"Seconds in a day: \");\n  Serial.println(seconds);\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Run it first: the answer is wrong, because an int box only goes up to 32767.", "Use a long box: long seconds = ...", "Also add L to one number, so the maths is done with long numbers: 24L * 60 * 60"],
+    hints: [{"en":"Run it first: the answer is wrong, because an int box only goes up to 32767.","ar":"شغّله أولاً: الناتج خاطئ لأن صندوق int يصل فقط إلى 32767.","id":"Jalankan dulu: hasilnya salah, karena kotak int hanya sampai 32767."}, {"en":"Use a long box: long seconds = ...","ar":"استخدم صندوق long: long seconds = ...","id":"Pakai kotak long: long seconds = ..."}, {"en":"Also add L to one number, so the maths is done with long numbers: 24L * 60 * 60","ar":"أضف أيضاً L إلى أحد الأعداد لتتم العملية بأعداد long: 24L * 60 * 60","id":"Tambahkan juga L pada salah satu angka, supaya hitungannya memakai bilangan long: 24L * 60 * 60"}],
     checks: [
-      { label: "Prints <code>Seconds in a day: 86400</code>", test: function (r) { return h.outIs("Seconds in a day: 86400")(r) || (r.out.indexOf("20864") >= 0 ? "20864 is wrong: the number was too big for int. Use long and 24L." : false); } },
-      { label: "The board calculates it (does not type 86400)", test: noLiteral([86400]) },
-      { label: "Uses a <code>long</code> box", test: h.codeHas(/\blong\s+\w+/) }
+      { label: {"en":"Prints <code>Seconds in a day: 86400</code>","ar":"تطبع <code>Seconds in a day: 86400</code>","id":"Mencetak <code>Seconds in a day: 86400</code>"}, test: function (r) { return h.outIs("Seconds in a day: 86400")(r) || (r.out.indexOf("20864") >= 0 ? "20864 is wrong: the number was too big for int. Use long and 24L." : false); } },
+      { label: {"en":"The board calculates it (does not type 86400)","ar":"اللوحة هي التي تحسبه (ولا تكتب 86400 بيدك)","id":"Papan yang menghitungnya (kamu tidak mengetik 86400)"}, test: noLiteral([86400]) },
+      { label: {"en":"Uses a <code>long</code> box","ar":"يستخدم صندوق <code>long</code>","id":"Memakai kotak <code>long</code>"}, test: h.codeHas(/\blong\s+\w+/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-1-2-test", kind: "project",
-    title: "Pocket money calculator",
-    html: "<p>You get <b>15</b> dirhams pocket money per week. There are <b>52</b> weeks in a year. You want to buy a game for <b>100</b> dirhams. Make three boxes for these numbers, and let the board calculate the rest.</p>",
+    title: {"en":"Pocket money calculator","ar":"حاسبة مصروف الجيب","id":"Kalkulator uang saku"},
+    html: {"en":"<p>You get <b>15</b> dirhams pocket money per week. There are <b>52</b> weeks in a year. You want to buy a game for <b>100</b> dirhams. Make three boxes for these numbers, and let the board calculate the rest.</p>","ar":"<p>تحصل على <b>15</b> درهماً مصروف جيب كل أسبوع. وفي السنة <b>52</b> أسبوعاً. تريد شراء لعبة بـ <b>100</b> درهم. اصنع ثلاثة صناديق لهذه الأعداد، ودع اللوحة تحسب الباقي.</p>","id":"<p>Kamu mendapat uang saku <b>15</b> dirham per minggu. Dalam setahun ada <b>52</b> minggu. Kamu ingin membeli sebuah game seharga <b>100</b> dirham. Buat tiga kotak untuk angka-angka ini, dan biarkan papan menghitung sisanya.</p>"},
     example: "Pocket money per week: 15\nWeeks in a year: 52\nTotal per year: 780\nPer month (about): 65\nLeft after the game: 680",
-    exampleTitle: "The Serial Monitor must show exactly this:",
-    exampleNote: "Per month = total per year / 12. Left after the game = total per year − 100.",
+    exampleTitle: {"en":"The Serial Monitor must show exactly this:","ar":"يجب أن يعرض Serial Monitor هذا بالضبط:","id":"Serial Monitor harus menampilkan persis ini:"},
+    exampleNote: {"en":"Per month = total per year / 12. Left after the game = total per year − 100.","ar":"الشهر = الإجمالي في السنة / 12. المتبقي بعد اللعبة = الإجمالي في السنة − 100.","id":"Per bulan = total per tahun / 12. Sisa setelah membeli game = total per tahun − 100."},
     starter: "// Pocket money calculator\nint perWeek = 15;\n\nvoid setup() {\n  Serial.begin(9600);\n\n}\n\nvoid loop() {\n}\n",
     run: { loops: 2 },
-    hints: ["Make the boxes: int perWeek = 15; int weeks = 52; int game = 100;", "Make one more box for the total: int total = perWeek * weeks;", "Per month: total / 12. Left: total - game.", "Each line: Serial.print(\"text: \"); then Serial.println(value);"],
+    hints: [{"en":"Make the boxes: int perWeek = 15; int weeks = 52; int game = 100;","ar":"اصنع الصناديق: int perWeek = 15; int weeks = 52; int game = 100;","id":"Buat kotak-kotaknya: int perWeek = 15; int weeks = 52; int game = 100;"}, {"en":"Make one more box for the total: int total = perWeek * weeks;","ar":"اصنع صندوقاً آخر للإجمالي: int total = perWeek * weeks;","id":"Buat satu kotak lagi untuk total: int total = perWeek * weeks;"}, {"en":"Per month: total / 12. Left: total - game.","ar":"في الشهر: total / 12. المتبقي: total - game.","id":"Per bulan: total / 12. Sisa: total - game."}, {"en":"Each line: Serial.print(\"text: \"); then Serial.println(value);","ar":"كل سطر: Serial.print(\"text: \"); ثم Serial.println(value);","id":"Setiap baris: Serial.print(\"text: \"); lalu Serial.println(value);"}],
     checks: [
-      { label: "The output is exactly the 5 lines above", test: function (r) { return h.outIs("Pocket money per week: 15\nWeeks in a year: 52\nTotal per year: 780\nPer month (about): 65\nLeft after the game: 680")(r) || "Compare each line with the example: words, colons and spaces."; } },
-      { label: "Uses boxes for 15, 52 and 100", test: function (r) { return ["15", "52", "100"].every(function (n) { return new RegExp("\\b(int|long)\\s+\\w+\\s*=\\s*" + n + "\\s*;").test(r.nostr); }) || "Make a box for each number, like int weeks = 52;"; } },
-      { label: "The board calculates 780, 65 and 680 (you do not type them)", test: noLiteral([780, 65, 680]) },
-      { label: "Uses <code>*</code>, <code>/</code> and <code>-</code>", test: function (r) { var c = r.nostr.replace(/\/\/.*$/gm, ""); return /\w\s*\*\s*\w/.test(c) && /\w\s*\/\s*12/.test(c) && /\w\s*-\s*\w/.test(c); } },
-      { label: "Still right with 20 per week (total 1040)", test: function (r) { var rr = r.rerun(h.setVar("perWeek", 20)); return !rr.missing && rr.out.indexOf("1040") >= 0 && rr.out.indexOf("940") >= 0 || "Keep the box int perWeek = 15; and use it in the maths."; } }
+      { label: {"en":"The output is exactly the 5 lines above","ar":"النتيجة هي الأسطر الخمسة أعلاه بالضبط","id":"Hasilnya persis lima baris di atas"}, test: function (r) { return h.outIs("Pocket money per week: 15\nWeeks in a year: 52\nTotal per year: 780\nPer month (about): 65\nLeft after the game: 680")(r) || {"en":"Compare each line with the example: words, colons and spaces.","ar":"قارن كل سطر بالمثال: الكلمات والنقطتان الرأسيتان والمسافات.","id":"Bandingkan setiap baris dengan contoh: kata, titik dua, dan spasi."}; } },
+      { label: {"en":"Uses boxes for 15, 52 and 100","ar":"يستخدم صناديق للأعداد 15 و 52 و 100","id":"Memakai kotak untuk angka 15, 52, dan 100"}, test: function (r) { return ["15", "52", "100"].every(function (n) { return new RegExp("\\b(int|long)\\s+\\w+\\s*=\\s*" + n + "\\s*;").test(r.nostr); }) || "Make a box for each number, like int weeks = 52;"; } },
+      { label: {"en":"The board calculates 780, 65 and 680 (you do not type them)","ar":"اللوحة تحسب 780 و 65 و 680 (ولا تكتبها بيدك)","id":"Papan menghitung 780, 65, dan 680 (kamu tidak mengetiknya)"}, test: noLiteral([780, 65, 680]) },
+      { label: {"en":"Uses <code>*</code>, <code>/</code> and <code>-</code>","ar":"يستخدم <code>*</code> و <code>/</code> و <code>-</code>","id":"Memakai <code>*</code>, <code>/</code>, dan <code>-</code>"}, test: function (r) { var c = r.nostr.replace(/\/\/.*$/gm, ""); return /\w\s*\*\s*\w/.test(c) && /\w\s*\/\s*12/.test(c) && /\w\s*-\s*\w/.test(c); } },
+      { label: {"en":"Still right with 20 per week (total 1040)","ar":"ما زال صحيحاً مع 20 في الأسبوع (الإجمالي 1040)","id":"Tetap benar dengan 20 per minggu (total 1040)"}, test: function (r) { var rr = r.rerun(h.setVar("perWeek", 20)); return !rr.missing && rr.out.indexOf("1040") >= 0 && rr.out.indexOf("940") >= 0 || {"en":"Keep the box int perWeek = 15; and use it in the maths.","ar":"أبقِ الصندوق int perWeek = 15; واستخدمه في الحساب.","id":"Pertahankan kotak int perWeek = 15; dan pakai di dalam hitungan."}; } }
     ]
   });
 })();
@@ -383,22 +627,22 @@ void loop() {
   var out = document.getElementById("cOut"), why = document.getElementById("cWhy");
   function calc() {
     var t = ty.value, x = parseFloat(a.value), y = parseFloat(b.value), o = op.value, r, note = "";
-    if (isNaN(x) || isNaN(y)) { out.textContent = "Type two numbers."; why.textContent = ""; return; }
+    if (isNaN(x) || isNaN(y)) { out.textContent = I18N.t({en:"Type two numbers.",ar:"اكتب عددين.",id:"Ketik dua angka."}); why.textContent = ""; return; }
     if (t === "int") {
       var xi = Math.trunc(x), yi = Math.trunc(y);
-      if (xi !== x || yi !== y) note = "An <code>int</code> box cannot hold decimals, so the numbers become " + xi + " and " + yi + ". ";
+      if (xi !== x || yi !== y) note = I18N.t({en:"An <code>int</code> box cannot hold decimals, so the numbers become {a} and {b}. ",ar:"صندوق <code>int</code> لا يحمل أعداداً عشرية، فيصبح العددان {a} و {b}. ",id:"Kotak <code>int</code> tidak bisa menyimpan desimal, jadi angkanya menjadi {a} dan {b}. "}).replace("{a}", xi).replace("{b}", yi);
       x = xi; y = yi;
     }
     var lit = function (v) { return t === "float" && Number.isInteger(v) ? v + ".0" : String(v); };
     var code = t + " answer = " + lit(x) + " " + o + " " + lit(y) + ";";
     if ((o === "/" || o === "%") && y === 0) {
       out.innerHTML = code + "<br>Serial.println(answer); → <b>?</b>";
-      why.innerHTML = "Dividing by 0 has no answer. Never divide by 0 in your code.";
+      why.innerHTML = I18N.t({en:"Dividing by 0 has no answer. Never divide by 0 in your code.",ar:"القسمة على 0 ليس لها ناتج. لا تقسم على 0 أبداً في الكود.",id:"Pembagian dengan 0 tidak punya hasil. Jangan pernah membagi dengan 0 di kodemu."});
       return;
     }
     if (o === "%" && t === "float") {
       out.innerHTML = code + "<br>→ <b>error</b>";
-      why.innerHTML = "<code>%</code> only works with whole numbers (<code>int</code>).";
+      why.innerHTML = I18N.t({en:"<code>%</code> only works with whole numbers (<code>int</code>).",ar:"العلامة <code>%</code> تعمل مع الأعداد الصحيحة فقط (<code>int</code>).",id:"<code>%</code> hanya bekerja dengan bilangan bulat (<code>int</code>)."});
       return;
     }
     if (o === "+") r = x + y; else if (o === "-") r = x - y; else if (o === "*") r = x * y;
@@ -406,14 +650,14 @@ void loop() {
     else r = x % y;
     var shown = t === "float" ? r.toFixed(2) : String(r);
     if (t === "int" && (r > 32767 || r < -32768)) {
-      note += "The answer " + r + " does not fit in an <code>int</code> (−32768 to 32767). The board would print a wrong number. Use <code>long</code>.";
-      shown = String(((r + 32768) % 65536 + 65536) % 65536 - 32768) + " (wrong!)";
+      note += I18N.t({en:"The answer {r} does not fit in an <code>int</code> (−32768 to 32767). The board would print a wrong number. Use <code>long</code>.",ar:"الناتج {r} لا يتسع في <code>int</code> (من −32768 إلى 32767). ستطبع اللوحة عدداً خاطئاً. استخدم <code>long</code>.",id:"Hasil {r} tidak muat di <code>int</code> (−32768 sampai 32767). Papan akan mencetak angka yang salah. Pakai <code>long</code>."}).replace("{r}", r);
+      shown = String(((r + 32768) % 65536 + 65536) % 65536 - 32768) + " " + I18N.t({en:"(wrong!)",ar:"(خطأ!)",id:"(salah!)"});
     } else if (o === "/" && t === "int" && x % y !== 0) {
-      note += "Surprise! " + x + " / " + y + " is really " + (x / y) + ", but whole numbers drop the decimals.";
+      note += I18N.t({en:"Surprise! {x} / {y} is really {q}, but whole numbers drop the decimals.",ar:"مفاجأة! {x} / {y} تساوي فعلاً {q}، لكن الأعداد الصحيحة تُسقط الأرقام العشرية.",id:"Kejutan! {x} / {y} sebenarnya {q}, tetapi bilangan bulat membuang desimalnya."}).replace("{x}", x).replace("{y}", y).replace("{q}", x / y);
     } else if (o === "%") {
-      note += x + " = " + Math.trunc(x / y) + " × " + y + " + <b>" + r + "</b>. The remainder is what is left over.";
+      note += x + " = " + Math.trunc(x / y) + " × " + y + " + <b>" + r + "</b>. " + I18N.t({en:"The remainder is what is left over.",ar:"الباقي هو ما يتبقى.",id:"Sisa bagi adalah yang tersisa."});
     } else if (t === "float") {
-      note += "<code>Serial.println</code> shows a float with 2 decimals.";
+      note += I18N.t({en:"<code>Serial.println</code> shows a float with 2 decimals.",ar:"الأمر <code>Serial.println</code> يعرض الـ float بخانتين عشريتين.",id:"<code>Serial.println</code> menampilkan float dengan 2 angka desimal."});
     }
     out.innerHTML = code + "<br>Serial.println(answer); → <b>" + shown + "</b>";
     why.innerHTML = note;

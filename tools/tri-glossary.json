@@ -1,0 +1,223 @@
+{
+ "exact": {
+  "← All courses": [
+   "→ كل الدورات",
+   "← Semua kursus"
+  ],
+  "Arduino": "=",
+  "Start here": [
+   "ابدأ من هنا",
+   "Mulai di sini"
+  ],
+  "What you need": [
+   "ما الذي تحتاجه",
+   "Yang kamu butuhkan"
+  ],
+  "Word bank": [
+   "قائمة الكلمات",
+   "Daftar kata"
+  ],
+  "Test project": [
+   "مشروع الاختبار",
+   "Proyek uji"
+  ],
+  "If it does not work": [
+   "إذا لم يعمل",
+   "Kalau tidak berhasil"
+  ],
+  "Practice": [
+   "تدرّب",
+   "Latihan"
+  ],
+  "Checklist": [
+   "قائمة الفحص",
+   "Daftar periksa"
+  ],
+  "Check yourself": [
+   "اختبر نفسك",
+   "Uji dirimu"
+  ],
+  "Cheat sheet": [
+   "ورقة الملخص",
+   "Contekan"
+  ],
+  "Challenge": [
+   "تحدٍّ",
+   "Tantangan"
+  ],
+  "In Tinkercad": [
+   "في Tinkercad",
+   "Di Tinkercad"
+  ],
+  "In Arduino IDE 2": [
+   "في Arduino IDE 2",
+   "Di Arduino IDE 2"
+  ],
+  "Sign": [
+   "الرمز",
+   "Tanda"
+  ],
+  "Still stuck?": [
+   "ما زالت المشكلة قائمة؟",
+   "Masih macet?"
+  ],
+  "Wiring: none": [
+   "التوصيل: لا يوجد",
+   "Rangkaian: tidak ada"
+  ],
+  "No wiring": [
+   "بلا توصيل",
+   "Tanpa rangkaian"
+  ]
+ },
+ "patterns": [
+  [
+   "Arduino · Part (\\d)",
+   "Arduino · الجزء \\1",
+   "Arduino · Bagian \\1"
+  ],
+  [
+   "Part (\\d)",
+   "الجزء \\1",
+   "Bagian \\1"
+  ],
+  [
+   "Lesson (\\d\\.\\d)",
+   "الدرس \\1",
+   "Pelajaran \\1"
+  ],
+  [
+   "Arduino · Part (\\d) · Lesson (\\d\\.\\d)",
+   "Arduino · الجزء \\1 · الدرس \\2",
+   "Arduino · Bagian \\1 · Pelajaran \\2"
+  ],
+  [
+   "Go down the list\\. Tick each thing you checked\\. (<span class=\"check-progress\"[^>]*></span>)",
+   "اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. \\1",
+   "Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. \\1"
+  ],
+  [
+   "Same as <a href=\"([^\"]+)\">Lesson (\\d\\.\\d)</a>\\.",
+   "مثل <a href=\"\\1\">الدرس \\2</a>.",
+   "Sama seperti <a href=\"\\1\">Pelajaran \\2</a>."
+  ]
+ ],
+ "titles": {
+  "Install Arduino IDE 2": [
+   "تثبيت Arduino IDE 2",
+   "Pasang Arduino IDE 2"
+  ],
+  "Tinkercad: your first simulation": [
+   "Tinkercad: أول محاكاة لك",
+   "Tinkercad: simulasi pertamamu"
+  ],
+  "Meet your board and breadboard": [
+   "تعرّف على لوحتك ولوحة التجارب",
+   "Kenali papan dan breadboard-mu"
+  ],
+  "Talk to your computer": [
+   "تحدّث مع حاسوبك",
+   "Bicara dengan komputermu"
+  ],
+  "Variables and maths": [
+   "المتغيرات والحساب",
+   "Variabel dan matematika"
+  ],
+  "Making decisions": [
+   "اتخاذ القرارات",
+   "Membuat keputusan"
+  ],
+  "Loops: do it again": [
+   "الحلقات: كرّر العمل",
+   "Perulangan: lakukan lagi"
+  ],
+  "Type to your board": [
+   "اكتب إلى لوحتك",
+   "Ketik ke papanmu"
+  ],
+  "Your own functions": [
+   "دوالّك الخاصة",
+   "Fungsi buatanmu sendiri"
+  ],
+  "Your first LED circuit": [
+   "أول دارة LED لك",
+   "Rangkaian LED pertamamu"
+  ],
+  "Many LEDs: a traffic light": [
+   "عدة LED: إشارة مرور",
+   "Banyak LED: lampu lalu lintas"
+  ],
+  "Dimming with PWM": [
+   "التعتيم بواسطة PWM",
+   "Meredupkan dengan PWM"
+  ],
+  "Push button": [
+   "زر الضغط",
+   "Tombol tekan"
+  ],
+  "Switch bouncing": [
+   "ارتداد المفتاح",
+   "Pantulan saklar"
+  ],
+  "Turn a knob": [
+   "أدِر المقبض",
+   "Putar knob"
+  ],
+  "Light sensor": [
+   "حساس الضوء",
+   "Sensor cahaya"
+  ],
+  "Temperature sensor": [
+   "حساس الحرارة",
+   "Sensor suhu"
+  ],
+  "Make readings useful": [
+   "اجعل القراءات مفيدة",
+   "Membuat pembacaan jadi berguna"
+  ],
+  "Buzzer: beeps and alarms": [
+   "الجرس: صفير وإنذارات",
+   "Buzzer: bunyi bip dan alarm"
+  ],
+  "Play a tune": [
+   "اعزف لحناً",
+   "Mainkan sebuah lagu"
+  ],
+  "Servo motor": [
+   "محرك سيرفو",
+   "Motor servo"
+  ],
+  "DC motor": [
+   "محرك تيار مستمر",
+   "Motor DC"
+  ],
+  "LCD screen": [
+   "شاشة LCD",
+   "Layar LCD"
+  ],
+  "7-segment display": [
+   "شاشة 7 قطع",
+   "Tampilan 7-segmen"
+  ],
+  "Joystick": [
+   "عصا التحكم",
+   "Joystick"
+  ],
+  "Keypad": [
+   "لوحة المفاتيح الرقمية",
+   "Keypad"
+  ],
+  "Reaction game": [
+   "لعبة ردّ الفعل",
+   "Game refleks"
+  ],
+  "Smart room monitor": [
+   "مراقب الغرفة الذكي",
+   "Pemantau ruangan pintar"
+  ],
+  "Keypad safe": [
+   "خزنة بلوحة مفاتيح",
+   "Brankas keypad"
+  ]
+ }
+}

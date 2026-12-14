@@ -11,6 +11,8 @@ var EL_TR = window.I18N ? window.I18N.ui : function (s, v) { return v ? s.replac
 (function () {
   "use strict";
   var tr = EL_TR;
+  /* a text may be plain or { en, ar, id } (translated pages) */
+  function L(x) { return window.I18N ? window.I18N.t(x) : (x && typeof x === "object" && x.en !== undefined ? x.en : x); }
 
   /* ---------- step-through ---------- */
   document.querySelectorAll(".stepper").forEach(function (st) {
@@ -48,15 +50,17 @@ var EL_TR = window.I18N ? window.I18N.ui : function (s, v) { return v ? s.replac
     spots.forEach(function (h) {
       h.setAttribute("tabindex", "0");
       h.setAttribute("role", "button");
-      h.setAttribute("aria-label", h.getAttribute("data-title"));
+      var lg = window.I18N ? window.I18N.lang : "en";
+      function at(n) { return h.getAttribute(n + "-" + lg) || h.getAttribute(n); }
+      h.setAttribute("aria-label", at("data-title"));
       function pick() {
         spots.forEach(function (o) { o.classList.remove("on"); });
         h.classList.add("on");
         info.innerHTML = "";
         var t = document.createElement("h4");
-        t.textContent = h.getAttribute("data-title");
+        t.textContent = at("data-title");
         info.appendChild(t);
-        h.getAttribute("data-text").split("|").forEach(function (line) {
+        at("data-text").split("|").forEach(function (line) {
           var p = document.createElement("p");
           p.innerHTML = line;
           info.appendChild(p);
@@ -126,13 +130,13 @@ var EL_TR = window.I18N ? window.I18N.ui : function (s, v) { return v ? s.replac
     box.classList.add("player");
     box.insertAdjacentHTML("beforeend",
       '<div class="player-grid"><pre class="player-code"></pre><div class="player-side">' +
-      '<div class="player-vars"><b>Variables</b><table><tbody></tbody></table></div>' +
-      '<div class="player-mon"><div class="bar"><span>Serial Monitor</span><span class="player-led" title="L light">L</span></div><pre aria-live="polite"></pre></div>' +
+      '<div class="player-vars"><b>' + tr("Variables") + '</b><table><tbody></tbody></table></div>' +
+      '<div class="player-mon"><div class="bar"><span>' + tr("Serial Monitor") + '</span><span class="player-led" title="' + tr("L light") + '">L</span></div><pre aria-live="polite"></pre></div>' +
       '</div></div><p class="player-note" aria-live="polite"></p>' +
-      '<div class="lab-row"><button type="button" class="btn p-reset">⟲ Start again</button>' +
-      '<button type="button" class="btn p-back">&larr; Back</button>' +
-      '<button type="button" class="btn primary p-next">Run next line &rarr;</button>' +
-      '<button type="button" class="btn p-auto">▶ Play</button><span class="p-count"></span></div>');
+      '<div class="lab-row"><button type="button" class="btn p-reset">' + tr("⟲ Start again") + '</button>' +
+      '<button type="button" class="btn p-back">' + tr("← Back") + '</button>' +
+      '<button type="button" class="btn primary p-next">' + tr("Run next line →") + '</button>' +
+      '<button type="button" class="btn p-auto">' + tr("▶ Play") + '</button><span class="p-count"></span></div>');
     var codeEl = box.querySelector(".player-code"), mon = box.querySelector(".player-mon pre");
     var varsBox = box.querySelector(".player-vars"), tbody = varsBox.querySelector("tbody");
     var note = box.querySelector(".player-note"), led = box.querySelector(".player-led");
@@ -160,21 +164,21 @@ var EL_TR = window.I18N ? window.I18N.ui : function (s, v) { return v ? s.replac
       tbody.innerHTML = Object.keys(vars).map(function (n) {
         var changed = prev[n] !== vars[n] ? ' class="chg"' : "";
         return "<tr" + changed + "><td>" + esc(n) + "</td><td>" + esc(String(vars[n])) + "</td></tr>";
-      }).join("") || '<tr><td colspan="2" class="none">none yet</td></tr>';
+      }).join("") || '<tr><td colspan="2" class="none">' + tr("none yet") + '</td></tr>';
       led.classList.toggle("on", on);
-      note.innerHTML = i < 0 ? (data.intro || "Press <b>Run next line</b> to run the code one line at a time.") : (st.note || "");
+      note.innerHTML = i < 0 ? (L(data.intro) || tr("Press <b>Run next line</b> to run the code one line at a time.")) : (L(st.note) || "");
       box.querySelector(".p-count").textContent = (i + 1) + " / " + data.steps.length;
       box.querySelector(".p-back").disabled = i < 0;
       box.querySelector(".p-next").disabled = i >= data.steps.length - 1;
     }
-    function stop() { clearInterval(timer); timer = null; box.querySelector(".p-auto").textContent = "▶ Play"; }
+    function stop() { clearInterval(timer); timer = null; box.querySelector(".p-auto").textContent = tr("▶ Play"); }
     box.querySelector(".p-next").addEventListener("click", function () { stop(); if (i < data.steps.length - 1) { i++; render(); } });
     box.querySelector(".p-back").addEventListener("click", function () { stop(); if (i >= 0) { i--; render(); } });
     box.querySelector(".p-reset").addEventListener("click", function () { stop(); i = -1; render(); });
     box.querySelector(".p-auto").addEventListener("click", function () {
       if (timer) { stop(); return; }
       if (i >= data.steps.length - 1) i = -1;
-      this.textContent = "❚❚ Pause";
+      this.textContent = tr("❚❚ Pause");
       timer = setInterval(function () {
         if (i >= data.steps.length - 1) { stop(); return; }
         i++; render();
@@ -303,10 +307,10 @@ var EL_TR = window.I18N ? window.I18N.ui : function (s, v) { return v ? s.replac
     var k = 0;
     l.forEach(function (s) {
       var badge = s.querySelector(".part-num"), a = toc.querySelector('a[href="#' + s.id + '"]');
-      if (!badge || !/^Part \d+$/.test(badge.getAttribute("data-orig") || badge.textContent)) return;
+      if (!badge || !/^(Part|الجزء|Bagian) \d+$/.test(badge.getAttribute("data-orig") || badge.textContent)) return;
       if (!badge.getAttribute("data-orig")) badge.setAttribute("data-orig", badge.textContent);
       k++;
-      badge.textContent = "Part " + k;
+      badge.textContent = tr("Part {k}", { k: k });
       if (a) a.textContent = k + ". " + title(s);
     });
     prog.querySelector(".t").textContent = title(sec);
