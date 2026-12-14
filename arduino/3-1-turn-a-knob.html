@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="أدِر المقبض" data-title-id="Putar knop" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Turn a Knob</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .knob-lab { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: center; }
   .knob-lab input[type=range] { width: 100%; accent-color: var(--volt); }
@@ -17,126 +18,248 @@
   .kv b { color: var(--volt); }
   @media (max-width: 760px) { .knob-lab { grid-template-columns: 1fr; } }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 3</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 3.1</span>
-      <h1>Turn a knob</h1>
-      <p>A <mark>potentiometer</mark> is a knob. The board measures how far you turn it with <code>analogRead</code>, and gets a number from 0 to 1023. Then you use that number to control an LED.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="104" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H300 V80"/><path d="M300 160 V195 H120"/><path d="M120 120 H270"/></g>
-        <rect x="288" y="80" width="24" height="80" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <path d="M270 120 H284" stroke="#1B2A41" stroke-width="3"/><path d="M286 120 l-10 -6 v12 z" fill="#1B2A41"/>
-        <text x="324" y="112" font-size="12" font-weight="700" fill="#1B2A41">R1</text>
-        <text x="324" y="128" font-size="11" fill="#4A5A72">10 kΩ knob</text>
-        <text x="324" y="144" font-size="11" fill="#4A5A72">(potentiometer)</text>
-        <text x="200" y="112" font-size="10" fill="#7A4BC2" text-anchor="middle">wiper → A0</text>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#knob">1. The knob circuit</a></li>
-      <li><a href="#volts">2. From number to volts</a></li>
-      <li><a href="#plot">3. Serial Plotter</a></li>
-      <li><a href="#map">4. The knob dims the LED</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>1 potentiometer, 10 kΩ</b><span>A knob with 3 legs. In Tinkercad: "Potentiometer".</span></div>
-      <div><b>LED + 220 Ω</b><span>On pin 9, from <a href="2-1-first-led-circuit.html">Lesson 2.1</a> (for Part 4).</span></div>
-      <div><b>Breadboard + jumper wires</b><span>About 6 wires.</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Sensor</strong> – a part that measures something and turns it into a voltage</li>
-      <li><strong>Potentiometer</strong> – a knob: a resistor with a middle leg (the wiper) that moves when you turn it</li>
-      <li><strong>Analog input</strong> – pins A0–A5. They measure a voltage, not just ON/OFF</li>
-      <li><strong>analogRead</strong> – reads a voltage from 0 V to 5 V as a number from 0 to 1023</li>
-      <li><strong>Serial Plotter</strong> – draws the numbers you print as a moving graph</li>
-      <li><strong>map()</strong> – changes a number from one range to another, for example 0–1023 to 0–255</li>
-    </ul>
-  </section>
-
-  <section class="part" id="knob">
-    <span class="part-num">Part 1</span>
-    <h2>The knob circuit</h2>
-    <p class="lead">The two outer legs go to <mark>5V and GND</mark>. The middle leg (the wiper) goes to <mark>A0</mark>. Turning the knob moves the voltage on A0 between 0 V and 5 V.</p>
-    <div class="lab">
-      <h3>Try it: turn the knob</h3>
-      <div class="knob-lab">
-        <svg class="diagram" viewBox="0 0 220 200" role="img" aria-label="A knob with a pointer">
-          <rect width="220" height="200" fill="#fff"/>
-          <rect x="60" y="40" width="100" height="100" rx="12" fill="#2563C9" stroke="#1B2A41" stroke-width="3"/>
-          <circle cx="110" cy="90" r="36" fill="#E9EDF2" stroke="#1B2A41" stroke-width="3"/>
-          <line id="kPtr" x1="110" y1="90" x2="110" y2="58" stroke="#1B2A41" stroke-width="6" stroke-linecap="round"/>
-          <g stroke="#8C99AB" stroke-width="5"><line x1="80" y1="140" x2="80" y2="180"/><line x1="110" y1="140" x2="110" y2="180"/><line x1="140" y1="140" x2="140" y2="180"/></g>
-          <g font-size="11" font-weight="700" text-anchor="middle"><text x="80" y="196" fill="#2563C9">GND</text><text x="110" y="196" fill="#7A4BC2">A0</text><text x="140" y="196" fill="#C62F2F">5V</text></g>
-        </svg>
-        <div>
-          <label for="kSel"><b>Turn the knob:</b></label>
-          <input type="range" id="kSel" min="0" max="100" value="50">
-          <div class="kv" id="kOut" aria-live="polite"></div>
-        </div>
-      </div>
-    </div>
-
-    <h3>1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: 5V to one end of the 10 kilo-ohm potentiometer, GND to the other end, the wiper to A0">
-        <rect width="440" height="230" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="180" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="104" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 50 H300 V80"/><path d="M300 160 V195 H120"/><path d="M120 120 H270"/></g>
-        <rect x="288" y="80" width="24" height="80" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <path d="M270 120 H284" stroke="#1B2A41" stroke-width="3"/><path d="M286 120 l-10 -6 v12 z" fill="#1B2A41"/>
-        <text x="324" y="112" font-size="12" font-weight="700" fill="#1B2A41">R1</text>
-        <text x="324" y="128" font-size="11" fill="#4A5A72">10 kΩ knob</text>
-        <text x="200" y="112" font-size="10" fill="#7A4BC2" text-anchor="middle">wiper → A0</text>
-      </svg>
-      <figcaption>Schematic. The arrow is the wiper: it slides along the resistor when you turn the knob.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring31" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: potentiometer legs in 3h, 4h and 5h; 3j to the plus rail, 5j to the minus rail; A0 to 4j; board GND to the minus rail; board 5V to the plus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins31" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: 5V, GND and A0 on the bottom header"></svg>
-      <figcaption>Pin map: 5V, GND and A0 are on the <b>bottom</b> row of the board. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>red</td><td>column 3, row j (knob left leg)</td><td>bottom + rail</td></tr>
-      <tr><td>2</td><td>black</td><td>column 5, row j (knob right leg)</td><td>bottom − rail</td></tr>
-      <tr><td>3</td><td>purple</td><td>board A0</td><td>column 4, row j (knob middle leg)</td></tr>
-      <tr><td>4</td><td>black</td><td>board GND</td><td>bottom − rail</td></tr>
-      <tr><td>5</td><td>red</td><td>board 5V</td><td>bottom + rail</td></tr>
-    </tbody></table></div>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 3</span>
+<span class="crumb" lang="ar">Arduino · الجزء 3</span>
+<span class="crumb" lang="id">Arduino · Bagian 3</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 3.1</span>
+<span class="part-num" lang="ar">الدرس 3.1</span>
+<span class="part-num" lang="id">Pelajaran 3.1</span>
+<h1 lang="en">Turn a knob</h1>
+<h1 lang="ar">أدِر المقبض</h1>
+<h1 lang="id">Putar knop</h1>
+<p lang="en">A <mark>potentiometer</mark> is a knob. The board measures how far you turn it with <code>analogRead</code>, and gets a number from 0 to 1023. Then you use that number to control an LED.</p>
+<p lang="ar"><mark>المقاومة المتغيرة (potentiometer)</mark> هي مقبض. تقيس اللوحة مقدار إدارتك له بـ <code>analogRead</code>، وتحصل على رقم من 0 إلى 1023. ثم تستخدم هذا الرقم للتحكم في LED.</p>
+<p lang="id"><mark>Potensiometer</mark> adalah knop. Papan mengukur seberapa jauh kamu memutarnya dengan <code>analogRead</code>, dan mendapat angka dari 0 sampai 1023. Lalu angka itu dipakai untuk mengontrol LED.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="104">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H300 V80"></path><path d="M300 160 V195 H120"></path><path d="M120 120 H270"></path></g>
+<rect fill="#fff" height="80" stroke="#1B2A41" stroke-width="3" width="24" x="288" y="80"></rect>
+<path d="M270 120 H284" stroke="#1B2A41" stroke-width="3"></path><path d="M286 120 l-10 -6 v12 z" fill="#1B2A41"></path>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="324" y="112">R1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="324" y="128">10 kΩ knob</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="324" y="128">مقبض 10 kΩ</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="324" y="128">knop 10 kΩ</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="324" y="144">(potentiometer)</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="324" y="144">(مقاومة متغيرة)</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="324" y="144">(potensiometer)</text>
+<text fill="#7A4BC2" font-size="10" lang="en" text-anchor="middle" x="200" y="112">wiper → A0</text>
+<text fill="#7A4BC2" font-size="10" lang="ar" text-anchor="middle" x="200" y="112">الممسح ← A0</text>
+<text fill="#7A4BC2" font-size="10" lang="id" text-anchor="middle" x="200" y="112">wiper → A0</text>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#knob" lang="en">1. The knob circuit</a>
+<a href="#knob" lang="ar">1. دارة المقبض</a>
+<a href="#knob" lang="id">1. Rangkaian knop</a></li>
+<li><a href="#volts" lang="en">2. From number to volts</a>
+<a href="#volts" lang="ar">2. من الرقم إلى الفولت</a>
+<a href="#volts" lang="id">2. Dari angka ke volt</a></li>
+<li><a href="#plot" lang="en">3. Serial Plotter</a>
+<a href="#plot" lang="ar">3. راسم المنحنيات Serial Plotter</a>
+<a href="#plot" lang="id">3. Serial Plotter</a></li>
+<li><a href="#map" lang="en">4. The knob dims the LED</a>
+<a href="#map" lang="ar">4. المقبض يعتّم الـ LED</a>
+<a href="#map" lang="id">4. Knop meredupkan LED</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">1 potentiometer, 10 kΩ</b>
+<b lang="ar">مقاومة متغيرة واحدة، 10 kΩ</b>
+<b lang="id">1 potensiometer, 10 kΩ</b><span lang="en">A knob with 3 legs. In Tinkercad: "Potentiometer".</span>
+<span lang="ar">مقبض بثلاث أرجل. في Tinkercad: "Potentiometer".</span>
+<span lang="id">Knop dengan 3 kaki. Di Tinkercad: "Potentiometer".</span></div>
+<div><b lang="en">LED + 220 Ω</b>
+<b lang="ar">LED + 220 Ω</b>
+<b lang="id">LED + 220 Ω</b><span lang="en">On pin 9, from <a href="2-1-first-led-circuit.html">Lesson 2.1</a> (for Part 4).</span>
+<span lang="ar">على الدبوس 9، من <a href="2-1-first-led-circuit.html">الدرس 2.1</a> (للجزء 4).</span>
+<span lang="id">Di pin 9, dari <a href="2-1-first-led-circuit.html">Pelajaran 2.1</a> (untuk Bagian 4).</span></div>
+<div><b lang="en">Breadboard + jumper wires</b>
+<b lang="ar">لوحة تجارب + أسلاك توصيل</b>
+<b lang="id">Breadboard + kabel jumper</b><span lang="en">About 6 wires.</span>
+<span lang="ar">نحو 6 أسلاك.</span>
+<span lang="id">Sekitar 6 kabel.</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Sensor</strong> – a part that measures something and turns it into a voltage</li>
+<li lang="ar"><strong>الحسّاس (Sensor)</strong> – جزء يقيس شيئاً ويحوّله إلى جهد</li>
+<li lang="id"><strong>Sensor</strong> – bagian yang mengukur sesuatu dan mengubahnya menjadi tegangan</li>
+<li lang="en"><strong>Potentiometer</strong> – a knob: a resistor with a middle leg (the wiper) that moves when you turn it</li>
+<li lang="ar"><strong>المقاومة المتغيرة (Potentiometer)</strong> – مقبض: مقاومة بساق وسطى (الممسح) تتحرك عندما تديره</li>
+<li lang="id"><strong>Potensiometer</strong> – knop: resistor dengan kaki tengah (wiper) yang bergerak saat diputar</li>
+<li lang="en"><strong>Analog input</strong> – pins A0–A5. They measure a voltage, not just ON/OFF</li>
+<li lang="ar"><strong>دخل تناظري</strong> – الدبابيس A0–A5. تقيس جهداً، لا مجرد تشغيل/إيقاف</li>
+<li lang="id"><strong>Input analog</strong> – pin A0–A5. Mengukur tegangan, bukan sekadar HIGH/LOW</li>
+<li lang="en"><strong>analogRead</strong> – reads a voltage from 0 V to 5 V as a number from 0 to 1023</li>
+<li lang="ar"><strong>analogRead</strong> – تقرأ جهداً من 0 V إلى 5 V كرقم من 0 إلى 1023</li>
+<li lang="id"><strong>analogRead</strong> – membaca tegangan 0 V sampai 5 V sebagai angka 0 sampai 1023</li>
+<li lang="en"><strong>Serial Plotter</strong> – draws the numbers you print as a moving graph</li>
+<li lang="ar"><strong>Serial Plotter</strong> – يرسم الأرقام التي تطبعها كمنحنى متحرك</li>
+<li lang="id"><strong>Serial Plotter</strong> – menggambar angka yang kamu cetak sebagai grafik bergerak</li>
+<li lang="en"><strong>map()</strong> – changes a number from one range to another, for example 0–1023 to 0–255</li>
+<li lang="ar"><strong>map()</strong> – تحوّل رقماً من مدى إلى آخر، مثلاً 0–1023 إلى 0–255</li>
+<li lang="id"><strong>map()</strong> – mengubah angka dari satu rentang ke rentang lain, misalnya 0–1023 ke 0–255</li>
+</ul>
+</section>
+<section class="part" id="knob">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">The knob circuit</h2>
+<h2 lang="ar">دارة المقبض</h2>
+<h2 lang="id">Rangkaian knop</h2>
+<p class="lead" lang="en">The two outer legs go to <mark>5V and GND</mark>. The middle leg (the wiper) goes to <mark>A0</mark>. Turning the knob moves the voltage on A0 between 0 V and 5 V.</p>
+<p class="lead" lang="ar">الرجلان الخارجيتان إلى <mark>5V و GND</mark>. والرجل الوسطى (الممسح) إلى <mark>A0</mark>. إدارة المقبض تحرّك الجهد على A0 بين 0 V و5 V.</p>
+<p class="lead" lang="id">Dua kaki luar ke <mark>5V dan GND</mark>. Kaki tengah (wiper) ke <mark>A0</mark>. Memutar knop menggeser tegangan di A0 antara 0 V dan 5 V.</p>
+<div class="lab">
+<h3 lang="en">Try it: turn the knob</h3>
+<h3 lang="ar">جرّب: أدِر المقبض</h3>
+<h3 lang="id">Coba: putar knopnya</h3>
+<div class="knob-lab">
+<svg aria-label="A knob with a pointer" class="diagram" data-label-ar="مقبض بمؤشر" data-label-id="Knop dengan penunjuk" role="img" viewbox="0 0 220 200">
+<rect fill="#fff" height="200" width="220"></rect>
+<rect fill="#2563C9" height="100" rx="12" stroke="#1B2A41" stroke-width="3" width="100" x="60" y="40"></rect>
+<circle cx="110" cy="90" fill="#E9EDF2" r="36" stroke="#1B2A41" stroke-width="3"></circle>
+<line id="kPtr" stroke="#1B2A41" stroke-linecap="round" stroke-width="6" x1="110" x2="110" y1="90" y2="58"></line>
+<g stroke="#8C99AB" stroke-width="5"><line x1="80" x2="80" y1="140" y2="180"></line><line x1="110" x2="110" y1="140" y2="180"></line><line x1="140" x2="140" y1="140" y2="180"></line></g>
+<g font-size="11" font-weight="700" text-anchor="middle"><text fill="#2563C9" x="80" y="196">GND</text><text fill="#7A4BC2" x="110" y="196">A0</text><text fill="#C62F2F" x="140" y="196">5V</text></g>
+</svg>
+<div>
+<label for="kSel"><b lang="en">Turn the knob:</b>
+<b lang="ar">أدِر المقبض:</b>
+<b lang="id">Putar knopnya:</b></label>
+<input id="kSel" max="100" min="0" type="range" value="50"/>
+<div aria-live="polite" class="kv" id="kOut"></div>
+</div>
+</div>
+</div>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: 5V to one end of the 10 kilo-ohm potentiometer, GND to the other end, the wiper to A0" data-label-ar="مخطط: 5V إلى طرف مقاومة متغيرة 10 كيلو أوم، و GND إلى الطرف الآخر، والممسح إلى A0" data-label-id="Skema: 5V ke satu ujung potensiometer 10 kilo-ohm, GND ke ujung lainnya, wiper ke A0" role="img" viewbox="0 0 440 230" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="230" width="440"></rect>
+<rect fill="#E0F3F4" height="180" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="104">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="54">5V</text><text x="114" y="124">A0</text><text x="114" y="199">GND</text></g>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 50 H300 V80"></path><path d="M300 160 V195 H120"></path><path d="M120 120 H270"></path></g>
+<rect fill="#fff" height="80" stroke="#1B2A41" stroke-width="3" width="24" x="288" y="80"></rect>
+<path d="M270 120 H284" stroke="#1B2A41" stroke-width="3"></path><path d="M286 120 l-10 -6 v12 z" fill="#1B2A41"></path>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="324" y="112">R1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="324" y="128">10 kΩ knob</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="324" y="128">مقبض 10 kΩ</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="324" y="128">knop 10 kΩ</text>
+<text fill="#7A4BC2" font-size="10" lang="en" text-anchor="middle" x="200" y="112">wiper → A0</text>
+<text fill="#7A4BC2" font-size="10" lang="ar" text-anchor="middle" x="200" y="112">الممسح ← A0</text>
+<text fill="#7A4BC2" font-size="10" lang="id" text-anchor="middle" x="200" y="112">wiper → A0</text>
+</svg>
+<figcaption lang="en">Schematic. The arrow is the wiper: it slides along the resistor when you turn the knob.</figcaption>
+<figcaption lang="ar">المخطط. السهم هو الممسح: ينزلق على المقاومة عندما تدير المقبض.</figcaption>
+<figcaption lang="id">Skema. Panah adalah wiper: ia bergeser sepanjang resistor saat knop diputar.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: potentiometer legs in 3h, 4h and 5h; 3j to the plus rail, 5j to the minus rail; A0 to 4j; board GND to the minus rail; board 5V to the plus rail" data-label-ar="التوصيل: أرجل المقبض في 3h و4h و5h؛ 3j إلى سكة +، 5j إلى سكة −؛ A0 إلى 4j؛ GND اللوحة إلى سكة −؛ 5V اللوحة إلى سكة +" data-label-id="Pengkabelan: kaki potensiometer di 3h, 4h, 5h; 3j ke rel plus, 5j ke rel minus; A0 ke 4j; GND papan ke rel minus; 5V papan ke rel plus" id="wiring31" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: 5V, GND and A0 on the bottom header" data-label-ar="خريطة الدبابيس: 5V و GND و A0 على الصف السفلي" data-label-id="Peta pin: 5V, GND, dan A0 di header bawah" id="pins31" role="img" viewbox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: 5V, GND and A0 are on the <b>bottom</b> row of the board. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: 5V و GND و A0 في الصف <b>السفلي</b> من اللوحة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: 5V, GND, dan A0 ada di baris <b>bawah</b> papan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">column 3, row j (knob left leg)</td>
+<td lang="ar">العمود 3، الصف j (الرجل اليسرى للمقبض)</td>
+<td lang="id">kolom 3, baris j (kaki kiri knop)</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 5, row j (knob right leg)</td>
+<td lang="ar">العمود 5، الصف j (الرجل اليمنى للمقبض)</td>
+<td lang="id">kolom 5, baris j (kaki kanan knop)</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>3</td><td lang="en">purple</td>
+<td lang="ar">بنفسجي</td>
+<td lang="id">ungu</td><td lang="en">board A0</td>
+<td lang="ar">A0 اللوحة</td>
+<td lang="id">A0 papan</td><td lang="en">column 4, row j (knob middle leg)</td>
+<td lang="ar">العمود 4، الصف j (الرجل الوسطى للمقبض)</td>
+<td lang="id">kolom 4, baris j (kaki tengah knop)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">bottom − rail</td>
+<td lang="ar">سكة − السفلية</td>
+<td lang="id">rel − bawah</td></tr>
+<tr><td>5</td><td lang="en">red</td>
+<td lang="ar">أحمر</td>
+<td lang="id">merah</td><td lang="en">board 5V</td>
+<td lang="ar">5V اللوحة</td>
+<td lang="id">5V papan</td><td lang="en">bottom + rail</td>
+<td lang="ar">سكة + السفلية</td>
+<td lang="id">rel + bawah</td></tr>
+</tbody></table></div>
+<pre data-hl="">
 // Lesson 3.1 - read the knob
 void setup() {
   Serial.begin(9600);
@@ -148,14 +271,19 @@ void loop() {
   delay(100);
 }
 </pre>
-    <div id="turn-knob"></div>
-  </section>
-
-  <section class="part" id="volts">
-    <span class="part-num">Part 2</span>
-    <h2>From number to volts</h2>
-    <p class="lead">0 means 0 V and 1023 means 5 V. To get the voltage, <mark>multiply by 5.0 and divide by 1023</mark>. Use a <code>float</code> box for the decimals.</p>
-<pre data-hl>
+<div id="turn-knob"></div>
+</section>
+<section class="part" id="volts">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">From number to volts</h2>
+<h2 lang="ar">من الرقم إلى الفولت</h2>
+<h2 lang="id">Dari angka ke volt</h2>
+<p class="lead" lang="en">0 means 0 V and 1023 means 5 V. To get the voltage, <mark>multiply by 5.0 and divide by 1023</mark>. Use a <code>float</code> box for the decimals.</p>
+<p class="lead" lang="ar">0 يعني 0 V و1023 يعني 5 V. لتحصل على الجهد <mark>اضرب في 5.0 واقسم على 1023</mark>. استخدم صندوق <code>float</code> للكسور العشرية.</p>
+<p class="lead" lang="id">0 berarti 0 V dan 1023 berarti 5 V. Untuk mendapat tegangan, <mark>kalikan dengan 5.0 dan bagi dengan 1023</mark>. Pakai kotak <code>float</code> untuk desimalnya.</p>
+<pre data-hl="">
 int value = analogRead(A0);
 float volts = value * 5.0 / 1023;   // 5.0 with a point: decimal maths
 Serial.print(value);
@@ -163,32 +291,58 @@ Serial.print(" = ");
 Serial.print(volts);
 Serial.println(" V");
 </pre>
-    <p>For example, a reading of <b>512</b> prints <code>512 = 2.50 V</code>: the knob is in the middle.</p>
-    <div id="turn-volts"></div>
-  </section>
-
-  <section class="part" id="plot">
-    <span class="part-num">Part 3</span>
-    <h2>See it as a graph: the Serial Plotter</h2>
-    <p class="lead">When you print only numbers, one per line, the <mark>Serial Plotter</mark> draws them as a moving line. Turn the knob and watch the line go up and down.</p>
-    <div class="pair">
-      <div class="card"><h4>In Arduino IDE 2</h4><p>Click the <b>Serial Plotter</b> icon (top right, next to the Serial Monitor). Set the speed to 9600 baud.</p></div>
-      <div class="card"><h4>In Tinkercad</h4><p>Open the <span class="ui">Serial Monitor</span> and click the small <b>graph</b> button at its bottom right.</p></div>
-    </div>
-    <div class="note"><strong>Two lines at once</strong>Print two numbers on one line with a space between them: <code>Serial.print(a); Serial.print(" "); Serial.println(b);</code>. The plotter draws two lines.</div>
-    <div id="turn-plot"></div>
-  </section>
-
-  <section class="part" id="map">
-    <span class="part-num">Part 4</span>
-    <h2>The knob dims the LED</h2>
-    <p class="lead">analogRead gives 0–1023, but analogWrite needs 0–255. <code>map()</code> <mark>changes the range</mark>: <code>map(value, 0, 1023, 0, 255)</code>.</p>
-    <p>Keep the knob, and add the LED from Lesson 2.1 on pin 9 (top half of the breadboard).</p>
-    <figure class="wide">
-      <svg id="wiring31b" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the knob circuit in the bottom half, plus pin 9 to 12a, resistor 12c to 16c, LED long leg 16e, short leg 17e, black wire 17a to the top minus rail, and a GND wire to the top minus rail"></svg>
-      <figcaption>Wiring: knob (bottom half) + LED on pin 9 (top half). Both rails need GND: the top rail gets its own black wire from the top GND pin.</figcaption>
-    </figure>
-<pre data-hl>
+<p lang="en">For example, a reading of <b>512</b> prints <code>512 = 2.50 V</code>: the knob is in the middle.</p>
+<p lang="ar">مثلاً قراءة <b>512</b> تطبع <code>512 = 2.50 V</code>: المقبض في المنتصف.</p>
+<p lang="id">Misalnya bacaan <b>512</b> mencetak <code>512 = 2.50 V</code>: knop ada di tengah.</p>
+<div id="turn-volts"></div>
+</section>
+<section class="part" id="plot">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">See it as a graph: the Serial Plotter</h2>
+<h2 lang="ar">شاهده كمنحنى: Serial Plotter</h2>
+<h2 lang="id">Lihat sebagai grafik: Serial Plotter</h2>
+<p class="lead" lang="en">When you print only numbers, one per line, the <mark>Serial Plotter</mark> draws them as a moving line. Turn the knob and watch the line go up and down.</p>
+<p class="lead" lang="ar">عندما تطبع أرقاماً فقط، رقماً في كل سطر، يرسمها <mark>Serial Plotter</mark> كخط متحرك. أدِر المقبض وراقب الخط يصعد وينزل.</p>
+<p class="lead" lang="id">Saat kamu hanya mencetak angka, satu per baris, <mark>Serial Plotter</mark> menggambarnya sebagai garis bergerak. Putar knop dan lihat garisnya naik turun.</p>
+<div class="pair">
+<div class="card"><h4 lang="en">In Arduino IDE 2</h4>
+<h4 lang="ar">في Arduino IDE 2</h4>
+<h4 lang="id">Di Arduino IDE 2</h4><p lang="en">Click the <b>Serial Plotter</b> icon (top right, next to the Serial Monitor). Set the speed to 9600 baud.</p>
+<p lang="ar">انقر أيقونة <b>Serial Plotter</b> (أعلى اليمين، بجانب Serial Monitor). اضبط السرعة على 9600 baud.</p>
+<p lang="id">Klik ikon <b>Serial Plotter</b> (kanan atas, di samping Serial Monitor). Atur kecepatan ke 9600 baud.</p></div>
+<div class="card"><h4 lang="en">In Tinkercad</h4>
+<h4 lang="ar">في Tinkercad</h4>
+<h4 lang="id">Di Tinkercad</h4><p lang="en">Open the <span class="ui">Serial Monitor</span> and click the small <b>graph</b> button at its bottom right.</p>
+<p lang="ar">افتح <span class="ui">Serial Monitor</span> وانقر زر <b>الرسم البياني</b> الصغير في أسفله الأيمن.</p>
+<p lang="id">Buka <span class="ui">Serial Monitor</span> dan klik tombol kecil <b>grafik</b> di kanan bawahnya.</p></div>
+</div>
+<div class="note" lang="en"><strong>Two lines at once</strong>Print two numbers on one line with a space between them: <code>Serial.print(a); Serial.print(" "); Serial.println(b);</code>. The plotter draws two lines.</div>
+<div class="note" lang="ar"><strong>خطان معاً</strong>اطبع رقمين في سطر واحد بينهما مسافة: <code>Serial.print(a); Serial.print(" "); Serial.println(b);</code>. سيرسم المنحني خطين.</div>
+<div class="note" lang="id"><strong>Dua garis sekaligus</strong>Cetak dua angka dalam satu baris dengan spasi di antaranya: <code>Serial.print(a); Serial.print(" "); Serial.println(b);</code>. Plotter menggambar dua garis.</div>
+<div id="turn-plot"></div>
+</section>
+<section class="part" id="map">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">The knob dims the LED</h2>
+<h2 lang="ar">المقبض يعتّم الـ LED</h2>
+<h2 lang="id">Knop meredupkan LED</h2>
+<p class="lead" lang="en">analogRead gives 0–1023, but analogWrite needs 0–255. <code>map()</code> <mark>changes the range</mark>: <code>map(value, 0, 1023, 0, 255)</code>.</p>
+<p class="lead" lang="ar">تعطي analogRead 0–1023، لكن analogWrite تحتاج 0–255. <code>map()</code> <mark>تغيّر المدى</mark>: <code>map(value, 0, 1023, 0, 255)</code>.</p>
+<p class="lead" lang="id">analogRead memberi 0–1023, tetapi analogWrite butuh 0–255. <code>map()</code> <mark>mengubah rentangnya</mark>: <code>map(value, 0, 1023, 0, 255)</code>.</p>
+<p lang="en">Keep the knob, and add the LED from Lesson 2.1 on pin 9 (top half of the breadboard).</p>
+<p lang="ar">أبقِ المقبض، وأضف الـ LED من الدرس 2.1 على الدبوس 9 (النصف العلوي من لوحة التجارب).</p>
+<p lang="id">Pertahankan knop, dan tambahkan LED dari Pelajaran 2.1 di pin 9 (setengah atas breadboard).</p>
+<figure class="wide">
+<svg aria-label="Wiring: the knob circuit in the bottom half, plus pin 9 to 12a, resistor 12c to 16c, LED long leg 16e, short leg 17e, black wire 17a to the top minus rail, and a GND wire to the top minus rail" data-label-ar="التوصيل: دارة المقبض في النصف السفلي، مع الدبوس 9 إلى 12a، مقاومة 12c إلى 16c، الساق الطويلة للـ LED 16e والقصيرة 17e، سلك أسود 17a إلى سكة − العليا، وسلك GND إلى سكة − العليا" data-label-id="Pengkabelan: rangkaian knop di setengah bawah, ditambah pin 9 ke 12a, resistor 12c ke 16c, kaki panjang LED 16e, kaki pendek 17e, kabel hitam 17a ke rel minus atas, dan kabel GND ke rel minus atas" id="wiring31b" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring: knob (bottom half) + LED on pin 9 (top half). Both rails need GND: the top rail gets its own black wire from the top GND pin.</figcaption>
+<figcaption lang="ar">التوصيل: المقبض (النصف السفلي) + LED على الدبوس 9 (النصف العلوي). تحتاج كلتا السكتين إلى GND: تأخذ السكة العليا سلكاً أسود خاصاً بها من دبوس GND العلوي.</figcaption>
+<figcaption lang="id">Pengkabelan: knop (setengah bawah) + LED di pin 9 (setengah atas). Kedua rel butuh GND: rel atas mendapat kabel hitam sendiri dari pin GND atas.</figcaption>
+</figure>
+<pre data-hl="">
 // Lesson 3.1 - the knob dims the LED
 const int ledPin = 9;            // a ~ pin
 
@@ -202,69 +356,141 @@ void loop() {
   analogWrite(ledPin, level);
 }
 </pre>
-    <div id="turn-map"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: knob level meter</h2>
-    <p class="lead">Three LEDs show how far the knob is turned, like a volume bar. Use the three LEDs from Lesson 2.2 (pins 8, 9, 10) and the knob on A0.</p>
-    <figure class="wide">
-      <svg id="wiring31c" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: the three LED groups from Lesson 2.2 in the top half (pin 8, 9 and 10) and the knob in the bottom half on A0"></svg>
-      <figcaption>Wiring for the test project: the three LEDs from Lesson 2.2 (top half) and the knob (bottom half). Pin map: pins 8, 9, 10 → LEDs; A0 → knob; 5V and GND → rails.</figcaption>
-    </figure>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-1"></span></p>
-    <ul class="checklist" data-key="arduino-3-1">
-      <li><label><input type="checkbox"><span><span class="q">The number jumps around randomly.</span><span class="fix">A0 is not connected to the middle leg. Check the purple wire goes to the knob's middle column.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">It always shows 0 or always 1023.</span><span class="fix">5V or GND is missing on one of the outer legs, or the bottom rails are not connected to the board.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Turning right makes the number smaller.</span><span class="fix">That is fine: swap the 5V and GND legs if you want it the other way.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The LED does not dim smoothly.</span><span class="fix">Use a ~ pin (9) and <code>map(value, 0, 1023, 0, 255)</code>. analogWrite needs 0–255.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The volts are always 0.00 or a whole number.</span><span class="fix">Write <code>5.0</code> with a point, and use a <code>float</code> box.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. What numbers can <code>analogRead</code> give?</summary><div class="answer">0 to 1023 (0 V to 5 V).</div></details>
-    <details><summary>2. A reading is 1023. What is the voltage?</summary><div class="answer">5 V.</div></details>
-    <details><summary>3. What does <code>map(512, 0, 1023, 0, 255)</code> give?</summary><div class="answer">About 127.</div></details>
-    <details><summary>4. Which leg of the knob goes to A0?</summary><div class="answer">The middle leg (the wiper).</div></details>
-    <details><summary>5. How do you show two lines in the Serial Plotter?</summary><div class="answer">Print two numbers on one line with a space between, then a new line.</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td><code>analogRead(A0)</code></td><td>0 … 1023 for 0 V … 5 V</td></tr>
-        <tr><td><code>value * 5.0 / 1023</code></td><td>Number → volts (use float)</td></tr>
-        <tr><td><code>map(v, 0, 1023, 0, 255)</code></td><td>Change the range</td></tr>
-        <tr><td>Knob wiring</td><td>outer legs 5V and GND, middle leg → A0</td></tr>
-        <tr><td>Serial Plotter</td><td>Print numbers only, one line per reading</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="2-5-switch-bouncing.html"><small>&larr; Previous lesson</small>2.5 Switch bouncing</a>
-    <a class="next" href="3-2-light-sensor.html"><small>Next lesson &rarr;</small>3.2 Light sensor</a>
-  </nav>
-  <footer>Arduino · Part 3 · Lesson 3.1</footer>
+<div id="turn-map"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: knob level meter</h2>
+<h2 lang="ar">مشروع الاختبار: مقياس مستوى بالمقبض</h2>
+<h2 lang="id">Proyek uji: pengukur level dengan knop</h2>
+<p class="lead" lang="en">Three LEDs show how far the knob is turned, like a volume bar. Use the three LEDs from Lesson 2.2 (pins 8, 9, 10) and the knob on A0.</p>
+<p class="lead" lang="ar">ثلاثة LED تُظهر مقدار إدارة المقبض، مثل شريط الصوت. استخدم الـ LED الثلاثة من الدرس 2.2 (الدبابيس 8 و9 و10) والمقبض على A0.</p>
+<p class="lead" lang="id">Tiga LED menunjukkan seberapa jauh knop diputar, seperti bar volume. Pakai tiga LED dari Pelajaran 2.2 (pin 8, 9, 10) dan knop di A0.</p>
+<figure class="wide">
+<svg aria-label="Wiring: the three LED groups from Lesson 2.2 in the top half (pin 8, 9 and 10) and the knob in the bottom half on A0" data-label-ar="التوصيل: مجموعات الـ LED الثلاث من الدرس 2.2 في النصف العلوي (الدبابيس 8 و9 و10) والمقبض في النصف السفلي على A0" data-label-id="Pengkabelan: tiga kelompok LED dari Pelajaran 2.2 di setengah atas (pin 8, 9, 10) dan knop di setengah bawah di A0" id="wiring31c" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring for the test project: the three LEDs from Lesson 2.2 (top half) and the knob (bottom half). Pin map: pins 8, 9, 10 → LEDs; A0 → knob; 5V and GND → rails.</figcaption>
+<figcaption lang="ar">التوصيل لمشروع الاختبار: الـ LED الثلاثة من الدرس 2.2 (النصف العلوي) والمقبض (النصف السفلي). خريطة الدبابيس: الدبابيس 8 و9 و10 ← LED؛ A0 ← المقبض؛ 5V و GND ← السكتان.</figcaption>
+<figcaption lang="id">Pengkabelan untuk proyek uji: tiga LED dari Pelajaran 2.2 (setengah atas) dan knop (setengah bawah). Peta pin: pin 8, 9, 10 → LED; A0 → knop; 5V dan GND → rel.</figcaption>
+</figure>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-3-1"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-3-1"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-3-1"></span></p>
+<ul class="checklist" data-key="arduino-3-1">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The number jumps around randomly.</span>
+<span class="q" lang="ar">يقفز الرقم عشوائياً.</span>
+<span class="q" lang="id">Angkanya melompat acak.</span><span class="fix" lang="en">A0 is not connected to the middle leg. Check the purple wire goes to the knob's middle column.</span>
+<span class="fix" lang="ar">A0 غير موصول بالرجل الوسطى. تحقق أن السلك البنفسجي يذهب إلى عمود المقبض الأوسط.</span>
+<span class="fix" lang="id">A0 tidak terhubung ke kaki tengah. Periksa kabel ungu menuju kolom tengah knop.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">It always shows 0 or always 1023.</span>
+<span class="q" lang="ar">يظهر دائماً 0 أو دائماً 1023.</span>
+<span class="q" lang="id">Selalu menunjukkan 0 atau selalu 1023.</span><span class="fix" lang="en">5V or GND is missing on one of the outer legs, or the bottom rails are not connected to the board.</span>
+<span class="fix" lang="ar">5V أو GND مفقود على إحدى الرجلين الخارجيتين، أو السكتان السفليتان غير موصولتين باللوحة.</span>
+<span class="fix" lang="id">5V atau GND hilang di salah satu kaki luar, atau rel bawah tidak terhubung ke papan.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Turning right makes the number smaller.</span>
+<span class="q" lang="ar">الإدارة لليمين تصغّر الرقم.</span>
+<span class="q" lang="id">Memutar ke kanan membuat angka lebih kecil.</span><span class="fix" lang="en">That is fine: swap the 5V and GND legs if you want it the other way.</span>
+<span class="fix" lang="ar">لا بأس: بدّل رجلي 5V و GND إن أردته بالعكس.</span>
+<span class="fix" lang="id">Tidak apa-apa: tukar kaki 5V dan GND kalau kamu mau sebaliknya.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The LED does not dim smoothly.</span>
+<span class="q" lang="ar">لا يعتّم الـ LED بسلاسة.</span>
+<span class="q" lang="id">LED tidak meredup dengan mulus.</span><span class="fix" lang="en">Use a ~ pin (9) and <code>map(value, 0, 1023, 0, 255)</code>. analogWrite needs 0–255.</span>
+<span class="fix" lang="ar">استخدم دبوس ~ (9) و<code>map(value, 0, 1023, 0, 255)</code>. تحتاج analogWrite 0–255.</span>
+<span class="fix" lang="id">Pakai pin ~ (9) dan <code>map(value, 0, 1023, 0, 255)</code>. analogWrite butuh 0–255.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The volts are always 0.00 or a whole number.</span>
+<span class="q" lang="ar">الفولت دائماً 0.00 أو عدد صحيح.</span>
+<span class="q" lang="id">Voltnya selalu 0.00 atau bilangan bulat.</span><span class="fix" lang="en">Write <code>5.0</code> with a point, and use a <code>float</code> box.</span>
+<span class="fix" lang="ar">اكتب <code>5.0</code> بنقطة، واستخدم صندوق <code>float</code>.</span>
+<span class="fix" lang="id">Tulis <code>5.0</code> dengan titik, dan pakai kotak <code>float</code>.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. What numbers can <code>analogRead</code> give?</summary>
+<summary lang="ar">1. ما الأرقام التي تعطيها <code>analogRead</code>؟</summary>
+<summary lang="id">1. Angka apa yang diberikan <code>analogRead</code>?</summary><div class="answer" lang="en">0 to 1023 (0 V to 5 V).</div>
+<div class="answer" lang="ar">0 إلى 1023 (0 V إلى 5 V).</div>
+<div class="answer" lang="id">0 sampai 1023 (0 V sampai 5 V).</div></details>
+<details><summary lang="en">2. A reading is 1023. What is the voltage?</summary>
+<summary lang="ar">2. القراءة 1023. كم الجهد؟</summary>
+<summary lang="id">2. Bacaannya 1023. Berapa tegangannya?</summary><div class="answer">5 V.</div></details>
+<details><summary lang="en">3. What does <code>map(512, 0, 1023, 0, 255)</code> give?</summary>
+<summary lang="ar">3. ماذا تعطي <code>map(512, 0, 1023, 0, 255)</code>؟</summary>
+<summary lang="id">3. Apa hasil <code>map(512, 0, 1023, 0, 255)</code>?</summary><div class="answer" lang="en">About 127.</div>
+<div class="answer" lang="ar">نحو 127.</div>
+<div class="answer" lang="id">Sekitar 127.</div></details>
+<details><summary lang="en">4. Which leg of the knob goes to A0?</summary>
+<summary lang="ar">4. أي رجل من المقبض تذهب إلى A0؟</summary>
+<summary lang="id">4. Kaki knop yang mana menuju A0?</summary><div class="answer" lang="en">The middle leg (the wiper).</div>
+<div class="answer" lang="ar">الرجل الوسطى (الممسح).</div>
+<div class="answer" lang="id">Kaki tengah (wiper).</div></details>
+<details><summary lang="en">5. How do you show two lines in the Serial Plotter?</summary>
+<summary lang="ar">5. كيف تعرض خطين في Serial Plotter؟</summary>
+<summary lang="id">5. Bagaimana menampilkan dua garis di Serial Plotter?</summary><div class="answer" lang="en">Print two numbers on one line with a space between, then a new line.</div>
+<div class="answer" lang="ar">اطبع رقمين في سطر واحد بينهما مسافة، ثم سطر جديد.</div>
+<div class="answer" lang="id">Cetak dua angka dalam satu baris dengan spasi di antaranya, lalu baris baru.</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td><code>analogRead(A0)</code></td><td lang="en">0 … 1023 for 0 V … 5 V</td>
+<td lang="ar">0 … 1023 لـ 0 V … 5 V</td>
+<td lang="id">0 … 1023 untuk 0 V … 5 V</td></tr>
+<tr><td><code>value * 5.0 / 1023</code></td><td lang="en">Number → volts (use float)</td>
+<td lang="ar">رقم ← فولت (استخدم float)</td>
+<td lang="id">Angka → volt (pakai float)</td></tr>
+<tr><td><code>map(v, 0, 1023, 0, 255)</code></td><td lang="en">Change the range</td>
+<td lang="ar">غيّر المدى</td>
+<td lang="id">Ubah rentang</td></tr>
+<tr><td lang="en">Knob wiring</td>
+<td lang="ar">توصيل المقبض</td>
+<td lang="id">Pengkabelan knop</td><td lang="en">outer legs 5V and GND, middle leg → A0</td>
+<td lang="ar">الرجلان الخارجيتان 5V و GND، والوسطى ← A0</td>
+<td lang="id">kaki luar 5V dan GND, kaki tengah → A0</td></tr>
+<tr><td>Serial Plotter</td><td lang="en">Print numbers only, one line per reading</td>
+<td lang="ar">اطبع أرقاماً فقط، سطراً لكل قراءة</td>
+<td lang="id">Cetak angka saja, satu baris per bacaan</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="2-5-switch-bouncing.html" lang="en"><small>← Previous lesson</small>2.5 Switch bouncing</a>
+<a href="2-5-switch-bouncing.html" lang="ar"><small>→ الدرس السابق</small>2.5 ارتداد المفتاح</a>
+<a href="2-5-switch-bouncing.html" lang="id"><small>← Pelajaran sebelumnya</small>2.5 Bouncing saklar</a>
+<a class="next" href="3-2-light-sensor.html" lang="en"><small>Next lesson →</small>3.2 Light sensor</a>
+<a class="next" href="3-2-light-sensor.html" lang="ar"><small>الدرس التالي ←</small>3.2 حساس الضوء</a>
+<a class="next" href="3-2-light-sensor.html" lang="id"><small>Pelajaran berikutnya →</small>3.2 Sensor cahaya</a>
+</nav>
+<footer lang="en">Arduino · Part 3 · Lesson 3.1</footer>
+<footer lang="ar">Arduino · الجزء 3 · الدرس 3.1</footer>
+<footer lang="id">Arduino · Bagian 3 · Pelajaran 3.1</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
 <script>
 (function () {
   "use strict";
-  var KNOB = [ { type: "pot", legs: ["3h", "4h", "5h"], label: "R1 10k knob", pins: ["5V", "A0", "GND"] } ];
+  var KNOB = [ { type: "pot", legs: ["3h", "4h", "5h"], label: I18N.t({"en":"R1 10k knob","ar":"R1 مقبض 10k","id":"R1 knop 10k"}), pins: ["5V", "A0", "GND"] } ];
   var KWIRES = [ { from: "3j", to: "B+3", color: "#C62F2F", n: 1, badge: [370, 262] }, { from: "5j", to: "B-5", color: "#1B2A41", n: 2, badge: [428, 262] },
                  { from: "A0", to: "4j", color: "#7A4BC2", lane: 0, n: 3 }, { from: "GND2", to: "B-11", color: "#1B2A41", lane: 1, n: 4 }, { from: "5V", to: "B+25", color: "#C62F2F", lane: 2, n: 5 } ];
   Circuit.wiring(document.getElementById("wiring31"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 }, parts: KNOB, wires: KWIRES });
-  Circuit.pinmap(document.getElementById("pins31"), { y: 40, pins: [ { pin: "5V", text: "+ rail → knob left leg", color: "#C62F2F" }, { pin: "GND2", text: "− rail → knob right leg", color: "#1B2A41" }, { pin: "A0", text: "knob middle leg (wiper)", color: "#7A4BC2" } ] });
+  Circuit.pinmap(document.getElementById("pins31"), { y: 40, pins: [ { pin: "5V", text: I18N.t({"en":"+ rail → knob left leg","ar":"سكة + ← الرجل اليسرى للمقبض","id":"rel + → kaki kiri knop"}), color: "#C62F2F" }, { pin: "GND2", text: I18N.t({"en":"− rail → knob right leg","ar":"سكة − ← الرجل اليمنى للمقبض","id":"rel − → kaki kanan knop"}), color: "#1B2A41" }, { pin: "A0", text: I18N.t({"en":"knob middle leg (wiper)","ar":"الرجل الوسطى للمقبض (الممسح)","id":"kaki tengah knop (wiper)"}), color: "#7A4BC2" } ] });
   Circuit.wiring(document.getElementById("wiring31b"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 },
     parts: KNOB.concat([ { type: "res", from: "12c", to: "16c", ohm: 220, label: "R2" }, { type: "led", anode: "16e", cathode: "17e", color: "#E2412E", label: "LED1", up: false } ]),
     wires: KWIRES.map(function (w) { return { from: w.from, to: w.to, color: w.color, lane: w.lane }; }).concat([ { from: "D9", to: "12a", color: "#D9621E", lane: 0 }, { from: "17a", to: "T-17", color: "#1B2A41" }, { from: "GND", to: "T-28", color: "#1B2A41", lane: 1 } ]) });
@@ -282,7 +508,7 @@ void loop() {
   function upd() {
     var f = +sel.value / 100, v = Math.round(f * 1023), volts = f * 5;
     document.getElementById("kPtr").setAttribute("transform", "rotate(" + (-135 + f * 270) + " 110 90)");
-    document.getElementById("kOut").innerHTML = "Voltage on A0: <b>" + volts.toFixed(2) + " V</b><br>analogRead(A0) → <b>" + v + "</b><br>" + (f < 0.05 ? "Turned fully to GND." : f > 0.95 ? "Turned fully to 5V." : "Somewhere in between.");
+    document.getElementById("kOut").innerHTML = I18N.f({en:"Voltage on A0: <b>{v} V</b><br>analogRead(A0) → <b>{r}</b><br>",ar:"الجهد على A0: <b>{v} V</b><br>analogRead(A0) ← <b>{r}</b><br>",id:"Tegangan di A0: <b>{v} V</b><br>analogRead(A0) → <b>{r}</b><br>"},{v:volts.toFixed(2),r:v}) + (f < 0.05 ? I18N.t({"en":"Turned fully to GND.","ar":"مُدار بالكامل نحو GND.","id":"Diputar penuh ke GND."}) : f > 0.95 ? I18N.t({"en":"Turned fully to 5V.","ar":"مُدار بالكامل نحو 5V.","id":"Diputar penuh ke 5V."}) : I18N.t({"en":"Somewhere in between.","ar":"في مكان ما بينهما.","id":"Di antara keduanya."}));
   }
   sel.addEventListener("input", upd); upd();
 })();
@@ -299,89 +525,85 @@ void loop() {
 
   TaskKit.mount(document.getElementById("turn-knob"), {
     id: "arduino-3-1-turn-read", kind: "turn",
-    title: "Read the knob",
-    html: "<p>Print the knob reading (A0) every 100 ms, one number per line. Press ▶ Run and move the knob slider.</p>",
+    title: I18N.t({"en":"Read the knob","ar":"اقرأ المقبض","id":"Baca knopnya"}),
+    html: I18N.t({"en":"<p>Print the knob reading (A0) every 100 ms, one number per line. Press ▶ Run and move the knob slider.</p>","ar":"<p>اطبع قراءة المقبض (A0) كل 100 ms، رقماً في كل سطر. اضغط ▶ Run وحرّك شريط المقبض.</p>","id":"<p>Cetak bacaan knop (A0) setiap 100 ms, satu angka per baris. Tekan ▶ Run dan geser slider knop.</p>"}),
     parts: [POT], plotter: true,
-    example: "0\n0\n0\n256\n256\n512\n...\n1023", exampleTitle: "Your output should look like this (the checker turns the knob from 0 to 1023):",
+    example: "0\n0\n0\n256\n256\n512\n...\n1023", exampleTitle: I18N.t({"en":"Your output should look like this (the checker turns the knob from 0 to 1023):","ar":"يجب أن يبدو خرجك هكذا (يدير المدقق المقبض من 0 إلى 1023):","id":"Keluaranmu harus tampak seperti ini (pemeriksa memutar knop dari 0 ke 1023):"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 12, analog: { A0: TURN }, untilMs: 1150 },
     hints: ["int value = analogRead(A0);", "Serial.println(value); delay(100);"],
     checks: [
-      { label: "Prints only numbers, one per line", test: function (r) { return r.lines.length > 0 && r.lines.every(function (l) { return /^\s*\d+\s*$/.test(l); }) || "Print only the number: Serial.println(value);"; } },
-      { label: "The numbers follow the knob (0 … 1023)", test: function (r) { var n = nums(r); return n[0] === 0 && n.indexOf(512) > 0 && n[n.length - 1] === 1023 || "Your numbers: " + n.slice(0, 12).join(", "); } },
-      { label: "One reading every 100 ms", test: function (r) { return r.lines.length >= 10 && r.lines.length <= 13 || "There are " + r.lines.length + " readings in 1.15 s."; } }
+      { label: I18N.t({"en":"Prints only numbers, one per line","ar":"يطبع أرقاماً فقط، رقماً في كل سطر","id":"Mencetak angka saja, satu per baris"}), test: function (r) { return r.lines.length > 0 && r.lines.every(function (l) { return /^\s*\d+\s*$/.test(l); }) || "Print only the number: Serial.println(value);"; } },
+      { label: I18N.t({"en":"The numbers follow the knob (0 … 1023)","ar":"الأرقام تتبع المقبض (0 … 1023)","id":"Angka mengikuti knop (0 … 1023)"}), test: function (r) { var n = nums(r); return n[0] === 0 && n.indexOf(512) > 0 && n[n.length - 1] === 1023 || I18N.f({en:"Your numbers: {l}",ar:"أرقامك: {l}",id:"Angkamu: {l}"},{l:n.slice(0, 12).join(", ")}); } },
+      { label: I18N.t({"en":"One reading every 100 ms","ar":"قراءة واحدة كل 100 ms","id":"Satu bacaan setiap 100 ms"}), test: function (r) { return r.lines.length >= 10 && r.lines.length <= 13 || I18N.f({en:"There are {n} readings in 1.15 s.",ar:"هناك {n} قراءة في 1.15 ث.",id:"Ada {n} bacaan dalam 1,15 d."},{n:r.lines.length}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-volts"), {
     id: "arduino-3-1-turn-volts", kind: "turn",
-    title: "Show the volts",
-    html: "<p>Print the reading and the voltage like <code>512 = 2.50 V</code>, every 500 ms.</p>",
+    title: I18N.t({"en":"Show the volts","ar":"اعرض الفولت","id":"Tampilkan voltnya"}),
+    html: I18N.t({"en":"<p>Print the reading and the voltage like <code>512 = 2.50 V</code>, every 500 ms.</p>","ar":"<p>اطبع القراءة والجهد مثل <code>512 = 2.50 V</code>، كل 500 ms.</p>","id":"<p>Cetak bacaan dan tegangan seperti <code>512 = 2.50 V</code>, setiap 500 ms.</p>"}),
     parts: [POT],
-    example: "0 = 0.00 V\n512 = 2.50 V\n1023 = 5.00 V", exampleTitle: "When the knob is at 0, the middle and the end, the Serial Monitor shows:",
+    example: "0 = 0.00 V\n512 = 2.50 V\n1023 = 5.00 V", exampleTitle: I18N.t({"en":"When the knob is at 0, the middle and the end, the Serial Monitor shows:","ar":"عندما يكون المقبض عند 0 وفي المنتصف وفي النهاية، يعرض Serial Monitor:","id":"Saat knop di 0, di tengah, dan di ujung, Serial Monitor menampilkan:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n\n  delay(500);\n}\n",
     run: { loops: 3, analog: { A0: [[0, 0], [400, 512], [900, 1023]] } },
-    hints: ["float volts = value * 5.0 / 1023;", "print value, \" = \", volts, then println(\" V\")."],
+    hints: ["float volts = value * 5.0 / 1023;", I18N.t({"en":"print value, \" = \", volts, then println(\" V\").","ar":"اطبع value، ثم \" = \"، ثم volts، ثم println(\" V\").","id":"Cetak value, lalu \" = \", lalu volts, lalu println(\" V\")."})],
     checks: [
-      { label: "Prints <code>0 = 0.00 V</code>, <code>512 = 2.50 V</code>, <code>1023 = 5.00 V</code>", test: h.outIs("0 = 0.00 V\n512 = 2.50 V\n1023 = 5.00 V") },
-      { label: "Uses a <code>float</code> and <code>5.0</code>", test: h.codeHas(/float\s+\w+[\s\S]*5\.0/) }
+      { label: I18N.t({"en":"Prints <code>0 = 0.00 V</code>, <code>512 = 2.50 V</code>, <code>1023 = 5.00 V</code>","ar":"يطبع <code>0 = 0.00 V</code> و<code>512 = 2.50 V</code> و<code>1023 = 5.00 V</code>","id":"Mencetak <code>0 = 0.00 V</code>, <code>512 = 2.50 V</code>, <code>1023 = 5.00 V</code>"}), test: h.outIs("0 = 0.00 V\n512 = 2.50 V\n1023 = 5.00 V") },
+      { label: I18N.t({"en":"Uses a <code>float</code> and <code>5.0</code>","ar":"يستخدم <code>float</code> و<code>5.0</code>","id":"Memakai <code>float</code> dan <code>5.0</code>"}), test: h.codeHas(/float\s+\w+[\s\S]*5\.0/) }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-plot"), {
     id: "arduino-3-1-turn-plot", kind: "turn",
-    title: "Two lines in the plotter",
-    html: "<p>Print two numbers on each line: the knob reading, and the reading of the <b>opposite</b> direction (<code>1023 - value</code>). Open the <b>Serial Plotter</b> view: one line goes up while the other goes down.</p>",
+    title: I18N.t({"en":"Two lines in the plotter","ar":"خطان في المنحني","id":"Dua garis di plotter"}),
+    html: I18N.t({"en":"<p>Print two numbers on each line: the knob reading, and the reading of the <b>opposite</b> direction (<code>1023 - value</code>). Open the <b>Serial Plotter</b> view: one line goes up while the other goes down.</p>","ar":"<p>اطبع رقمين في كل سطر: قراءة المقبض، وقراءة الاتجاه <b>المعاكس</b> (<code>1023 - value</code>). افتح عرض <b>Serial Plotter</b>: يصعد خط بينما ينزل الآخر.</p>","id":"<p>Cetak dua angka di tiap baris: bacaan knop, dan bacaan arah <b>sebaliknya</b> (<code>1023 - value</code>). Buka tampilan <b>Serial Plotter</b>: satu garis naik saat yang lain turun.</p>"}),
     parts: [POT], plotter: true,
-    example: "0 1023\n256 767\n512 511\n1023 0", exampleTitle: "Your output should look like this:",
+    example: "0 1023\n256 767\n512 511\n1023 0", exampleTitle: I18N.t({"en":"Your output should look like this:","ar":"يجب أن يبدو خرجك هكذا:","id":"Keluaranmu harus tampak seperti ini:"}),
     starter: "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int value = analogRead(A0);\n\n  delay(100);\n}\n",
     run: { loops: 12, analog: { A0: TURN }, untilMs: 1150 },
     hints: ["Serial.print(value); Serial.print(\" \"); Serial.println(1023 - value);"],
     checks: [
-      { label: "Each line has two numbers: value and 1023 − value", test: function (r) { var ok = r.lines.length > 5 && r.lines.every(function (l) { var p = l.trim().split(/\s+/).map(Number); return p.length === 2 && p[0] + p[1] === 1023; }); return ok || "Each line: value, a space, 1023 - value."; } },
-      { label: "The numbers follow the knob", test: function (r) { return r.lines.some(function (l) { return l.trim() === "512 511"; }) || "Turn A0 to 512 should give 512 511."; } }
+      { label: I18N.t({"en":"Each line has two numbers: value and 1023 − value","ar":"كل سطر فيه رقمان: value و 1023 − value","id":"Tiap baris punya dua angka: value dan 1023 − value"}), test: function (r) { var ok = r.lines.length > 5 && r.lines.every(function (l) { var p = l.trim().split(/\s+/).map(Number); return p.length === 2 && p[0] + p[1] === 1023; }); return ok || I18N.t({"en":"Each line: value, a space, 1023 - value.","ar":"كل سطر: value، مسافة، 1023 - value.","id":"Tiap baris: value, spasi, 1023 - value."}); } },
+      { label: I18N.t({"en":"The numbers follow the knob","ar":"الأرقام تتبع المقبض","id":"Angka mengikuti knop"}), test: function (r) { return r.lines.some(function (l) { return l.trim() === "512 511"; }) || I18N.t({"en":"Turn A0 to 512 should give 512 511.","ar":"عند A0 = 512 يجب أن تحصل على 512 511.","id":"Saat A0 = 512 harus menghasilkan 512 511."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-map"), {
     id: "arduino-3-1-turn-map", kind: "turn",
-    title: "Dimmer knob",
-    html: "<p>The knob controls the brightness of the LED on pin 9 with <code>map()</code>. Knob at 0 = LED off, knob at 1023 = LED fully on.</p>",
-    parts: [POT, { type: "led", pin: 9, color: "#E2412E", label: "red LED" }],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: turn the knob, and the LED gets brighter or darker.",
+    title: I18N.t({"en":"Dimmer knob","ar":"مقبض التعتيم","id":"Knop peredup"}),
+    html: I18N.t({"en":"<p>The knob controls the brightness of the LED on pin 9 with <code>map()</code>. Knob at 0 = LED off, knob at 1023 = LED fully on.</p>","ar":"<p>يتحكم المقبض في سطوع الـ LED على الدبوس 9 بـ <code>map()</code>. المقبض عند 0 = LED مطفأ، وعند 1023 = LED مضاء بالكامل.</p>","id":"<p>Knop mengontrol kecerahan LED di pin 9 dengan <code>map()</code>. Knop di 0 = LED mati, knop di 1023 = LED menyala penuh.</p>"}),
+    parts: [POT, { type: "led", pin: 9, color: "#E2412E", label: I18N.t({"en":"red LED","ar":"LED أحمر","id":"LED merah"}) }],
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: turn the knob, and the LED gets brighter or darker.","ar":"النتيجة: أدِر المقبض فيزداد الـ LED سطوعاً أو يعتم.","id":"Hasil: putar knop, dan LED menjadi lebih terang atau lebih redup."}),
     starter: "const int ledPin = 9;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 5, analog: { A0: TURN }, untilMs: 1100 },
     hints: ["int level = map(analogRead(A0), 0, 1023, 0, 255);", "analogWrite(ledPin, level);"],
     checks: [
-      { label: "Knob 0 → LED off (0)", test: function (r) { return r.levelAt(9, 250) === 0 || "At knob 0 the LED level is " + r.levelAt(9, 250) + "."; } },
-      { label: "Knob 512 → LED about half (127)", test: function (r) { var l = r.levelAt(9, 850); return l >= 125 && l <= 129 || "At knob 512 the LED level is " + l + "."; } },
-      { label: "Knob 1023 → LED full (255)", test: function (r) { return r.levelAt(9, r.time) === 255 || "At knob 1023 the LED level is " + r.levelAt(9, r.time) + "."; } },
-      { label: "Uses <code>map</code> and <code>analogWrite</code>", test: function (r) { return (r.calls.map || 0) >= 1 && (r.calls.analogWrite || 0) >= 1; } }
+      { label: I18N.t({"en":"Knob 0 → LED off (0)","ar":"المقبض 0 ← الـ LED مطفأ (0)","id":"Knop 0 → LED mati (0)"}), test: function (r) { return r.levelAt(9, 250) === 0 || I18N.f({en:"At knob 0 the LED level is {n}.",ar:"عند المقبض 0 يكون مستوى الـ LED {n}.",id:"Saat knop 0, level LED adalah {n}."},{n:r.levelAt(9, 250)}); } },
+      { label: I18N.t({"en":"Knob 512 → LED about half (127)","ar":"المقبض 512 ← الـ LED نحو النصف (127)","id":"Knop 512 → LED sekitar setengah (127)"}), test: function (r) { var l = r.levelAt(9, 850); return l >= 125 && l <= 129 || I18N.f({en:"At knob 512 the LED level is {n}.",ar:"عند المقبض 512 يكون مستوى الـ LED {n}.",id:"Saat knop 512, level LED adalah {n}."},{n:l}); } },
+      { label: I18N.t({"en":"Knob 1023 → LED full (255)","ar":"المقبض 1023 ← الـ LED كامل (255)","id":"Knop 1023 → LED penuh (255)"}), test: function (r) { return r.levelAt(9, r.time) === 255 || I18N.f({en:"At knob 1023 the LED level is {n}.",ar:"عند المقبض 1023 يكون مستوى الـ LED {n}.",id:"Saat knop 1023, level LED adalah {n}."},{n:r.levelAt(9, r.time)}); } },
+      { label: I18N.t({"en":"Uses <code>map</code> and <code>analogWrite</code>","ar":"يستخدم <code>map</code> و<code>analogWrite</code>","id":"Memakai <code>map</code> dan <code>analogWrite</code>"}), test: function (r) { return (r.calls.map || 0) >= 1 && (r.calls.analogWrite || 0) >= 1; } }
     ]
   });
 
   var LEDS = [{ type: "led", pin: 8, color: "#2EB872", label: "LED 1" }, { type: "led", pin: 9, color: "#F2C230", label: "LED 2" }, { type: "led", pin: 10, color: "#E2412E", label: "LED 3" }];
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-3-1-test", kind: "project",
-    title: "Knob level meter",
-    html: "<p>Read the knob on A0. Switch on <b>0, 1, 2 or 3 LEDs</b> (pins 8, 9, 10) depending on how far it is turned:</p>" +
-      "<div class=\"scroll\"><table><thead><tr><th>Reading</th><th>LEDs on</th><th>Print</th></tr></thead><tbody>" +
-      "<tr><td>0 – 255</td><td>none</td><td><code>Level 0</code></td></tr><tr><td>256 – 511</td><td>pin 8</td><td><code>Level 1</code></td></tr>" +
-      "<tr><td>512 – 767</td><td>pins 8, 9</td><td><code>Level 2</code></td></tr><tr><td>768 – 1023</td><td>pins 8, 9, 10</td><td><code>Level 3</code></td></tr></tbody></table></div>" +
-      "<p>Print the level <b>only when it changes</b>.</p>",
+    title: I18N.t({"en":"Knob level meter","ar":"مقياس مستوى بالمقبض","id":"Pengukur level dengan knop"}),
+    html: I18N.t({"en":"<p>Read the knob on A0. Switch on <b>0, 1, 2 or 3 LEDs</b> (pins 8, 9, 10) depending on how far it is turned:</p><div class=\"scroll\"><table><thead><tr><th>Reading</th><th>LEDs on</th><th>Print</th></tr></thead><tbody><tr><td>0 – 255</td><td>none</td><td><code>Level 0</code></td></tr><tr><td>256 – 511</td><td>pin 8</td><td><code>Level 1</code></td></tr><tr><td>512 – 767</td><td>pins 8, 9</td><td><code>Level 2</code></td></tr><tr><td>768 – 1023</td><td>pins 8, 9, 10</td><td><code>Level 3</code></td></tr></tbody></table></div><p>Print the level <b>only when it changes</b>.</p>","ar":"<p>اقرأ المقبض على A0. شغّل <b>0 أو 1 أو 2 أو 3 LED</b> (الدبابيس 8 و9 و10) بحسب مقدار إدارته:</p><div class=\"scroll\"><table><thead><tr><th>القراءة</th><th>LED المضاءة</th><th>اطبع</th></tr></thead><tbody><tr><td>0 – 255</td><td>لا شيء</td><td><code>Level 0</code></td></tr><tr><td>256 – 511</td><td>الدبوس 8</td><td><code>Level 1</code></td></tr><tr><td>512 – 767</td><td>الدبوسان 8، 9</td><td><code>Level 2</code></td></tr><tr><td>768 – 1023</td><td>الدبابيس 8، 9، 10</td><td><code>Level 3</code></td></tr></tbody></table></div><p>اطبع المستوى <b>فقط عندما يتغير</b>.</p>","id":"<p>Baca knop di A0. Nyalakan <b>0, 1, 2, atau 3 LED</b> (pin 8, 9, 10) sesuai seberapa jauh knop diputar:</p><div class=\"scroll\"><table><thead><tr><th>Bacaan</th><th>LED menyala</th><th>Cetak</th></tr></thead><tbody><tr><td>0 – 255</td><td>tidak ada</td><td><code>Level 0</code></td></tr><tr><td>256 – 511</td><td>pin 8</td><td><code>Level 1</code></td></tr><tr><td>512 – 767</td><td>pin 8, 9</td><td><code>Level 2</code></td></tr><tr><td>768 – 1023</td><td>pin 8, 9, 10</td><td><code>Level 3</code></td></tr></tbody></table></div><p>Cetak level <b>hanya saat berubah</b>.</p>"}),
     parts: [POT].concat(LEDS),
-    example: "Level 0\nLevel 1\nLevel 2\nLevel 3\nLevel 1", exampleTitle: "When the checker turns the knob up, then back down, the Serial Monitor shows exactly this:",
-    exampleNote: "Tip: level = value / 256 gives 0, 1, 2 or 3. Remember the last level in a box to print only changes.",
+    example: "Level 0\nLevel 1\nLevel 2\nLevel 3\nLevel 1", exampleTitle: I18N.t({"en":"When the checker turns the knob up, then back down, the Serial Monitor shows exactly this:","ar":"عندما يرفع المدقق المقبض ثم يعيده، يعرض Serial Monitor هذا بالضبط:","id":"Saat pemeriksa memutar knop naik lalu turun lagi, Serial Monitor menampilkan persis ini:"}),
+    exampleNote: I18N.t({"en":"Tip: level = value / 256 gives 0, 1, 2 or 3. Remember the last level in a box to print only changes.","ar":"تلميح: level = value / 256 يعطي 0 أو 1 أو 2 أو 3. تذكّر المستوى الأخير في صندوق لتطبع التغييرات فقط.","id":"Tip: level = value / 256 menghasilkan 0, 1, 2, atau 3. Ingat level terakhir di sebuah kotak agar hanya mencetak perubahan."}),
     starter: "// Knob level meter\n\nvoid setup() {\n\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 5, analog: { A0: [[0, 100], [400, 300], [800, 600], [1200, 900], [1600, 400]] }, untilMs: 2000 },
     hints: ["int level = analogRead(A0) / 256;  // 0, 1, 2 or 3", "Switch each LED: digitalWrite(8, level >= 1); digitalWrite(9, level >= 2); digitalWrite(10, level >= 3);", "int lastLevel = -1; at the top. if (level != lastLevel) { print; lastLevel = level; }"],
     checks: [
-      { label: "Prints Level 0, 1, 2, 3, 1 (only when it changes)", test: function (r) { return h.outIs("Level 0\nLevel 1\nLevel 2\nLevel 3\nLevel 1")(r) || "Got: " + r.lines.slice(0, 8).join(", ") + (r.lines.length > 8 ? " …" : ""); } },
-      { label: "With the knob still, it prints only once", test: function (r) { var rr = r.rerun(function (c) { return c; }, { analog: { A0: 600 }, untilMs: 2000 }); return rr.lines.length === 1 || "With the knob not moving, you printed " + rr.lines.length + " lines. Print only when the level changes."; } },
-      { label: "Level 1: only the LED on pin 8 is on", test: function (r) { return r.levelAt(8, 700) > 0 && r.levelAt(9, 700) === 0 && r.levelAt(10, 700) === 0 || "At reading 300, only pin 8 should be on."; } },
-      { label: "Level 3: all three LEDs are on", test: function (r) { return r.levelAt(8, 1500) > 0 && r.levelAt(9, 1500) > 0 && r.levelAt(10, 1500) > 0; } },
-      { label: "Back to level 1: pins 9 and 10 go off again", test: function (r) { return r.levelAt(9, 1900) === 0 && r.levelAt(10, 1900) === 0 && r.levelAt(8, 1900) > 0; } },
-      { label: "Pins 8, 9, 10 are outputs", test: function (r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || "Add pinMode(…, OUTPUT) for pins 8, 9 and 10."; } }
+      { label: I18N.t({"en":"Prints Level 0, 1, 2, 3, 1 (only when it changes)","ar":"يطبع Level 0 و1 و2 و3 و1 (فقط عند التغيّر)","id":"Mencetak Level 0, 1, 2, 3, 1 (hanya saat berubah)"}), test: function (r) { return h.outIs("Level 0\nLevel 1\nLevel 2\nLevel 3\nLevel 1")(r) || I18N.t({"en": "Got: ", "ar": "الناتج: ", "id": "Hasil: "}) + r.lines.slice(0, 8).join(", ") + (r.lines.length > 8 ? " …" : ""); } },
+      { label: I18N.t({"en":"With the knob still, it prints only once","ar":"مع ثبات المقبض يطبع مرة واحدة فقط","id":"Saat knop diam, ia mencetak hanya sekali"}), test: function (r) { var rr = r.rerun(function (c) { return c; }, { analog: { A0: 600 }, untilMs: 2000 }); return rr.lines.length === 1 || I18N.f({en:"With the knob not moving, you printed {n} lines. Print only when the level changes.",ar:"مع ثبات المقبض طبعت {n} أسطر. اطبع فقط عندما يتغير المستوى.",id:"Saat knop diam, kamu mencetak {n} baris. Cetak hanya saat level berubah."},{n:rr.lines.length}); } },
+      { label: I18N.t({"en":"Level 1: only the LED on pin 8 is on","ar":"المستوى 1: يعمل فقط الـ LED على الدبوس 8","id":"Level 1: hanya LED di pin 8 yang menyala"}), test: function (r) { return r.levelAt(8, 700) > 0 && r.levelAt(9, 700) === 0 && r.levelAt(10, 700) === 0 || I18N.t({"en":"At reading 300, only pin 8 should be on.","ar":"عند القراءة 300 يجب أن يعمل الدبوس 8 فقط.","id":"Pada bacaan 300, hanya pin 8 yang harus menyala."}); } },
+      { label: I18N.t({"en":"Level 3: all three LEDs are on","ar":"المستوى 3: الـ LED الثلاثة مضاءة","id":"Level 3: ketiga LED menyala"}), test: function (r) { return r.levelAt(8, 1500) > 0 && r.levelAt(9, 1500) > 0 && r.levelAt(10, 1500) > 0; } },
+      { label: I18N.t({"en":"Back to level 1: pins 9 and 10 go off again","ar":"العودة إلى المستوى 1: ينطفئ الدبوسان 9 و10 من جديد","id":"Kembali ke level 1: pin 9 dan 10 mati lagi"}), test: function (r) { return r.levelAt(9, 1900) === 0 && r.levelAt(10, 1900) === 0 && r.levelAt(8, 1900) > 0; } },
+      { label: I18N.t({"en":"Pins 8, 9, 10 are outputs","ar":"الدبابيس 8 و9 و10 مخارج","id":"Pin 8, 9, 10 adalah output"}), test: function (r) { return [8, 9, 10].every(function (p) { return r.modes[p] === 1; }) || I18N.t({"en":"Add pinMode(…, OUTPUT) for pins 8, 9 and 10.","ar":"أضف pinMode(…, OUTPUT) للدبابيس 8 و9 و10.","id":"Tambahkan pinMode(…, OUTPUT) untuk pin 8, 9, dan 10."}); } }
     ]
   });
 })();
