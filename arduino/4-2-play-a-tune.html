@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="اعزف لحناً" data-title-id="Mainkan lagu" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Play a Tune</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
 <style>
   .piano { display: flex; gap: 6px; flex-wrap: wrap; }
   .piano button { flex: 1 1 60px; min-width: 60px; height: 110px; border: 2px solid #1B2A41; border-radius: 0 0 10px 10px; background: #fff; font: inherit; font-weight: 700;
@@ -19,124 +20,249 @@
   .kv { font-family: Consolas, monospace; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
   .kv b { color: var(--amp); }
 </style>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <span><a href="../index.html">&larr; All courses</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
-    <span class="crumb">Arduino · Part 4</span>
-  </div>
-
-  <header class="hero">
-    <div>
-      <span class="part-num">Lesson 4.2</span>
-      <h1>Play a tune</h1>
-      <p>Music is just <mark>notes</mark>, and every note is a frequency. With a small function you play melodies, and with a push button you build a doorbell.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
-        <rect width="440" height="240" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="104" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="128">8</text><text x="114" y="209">GND</text></g>
-        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H200"/><path d="M256 60 H390 V205 H120"/><path d="M120 124 H280 V140"/><path d="M280 180 V205"/></g>
-        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
-        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
-        <text x="228" y="82" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
-        <path d="M280 140 V180" stroke="#1B2A41" stroke-width="3"/>
-        <path d="M280 140 A20 20 0 0 1 280 180 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M310 150 q6 10 0 20"/><path d="M319 144 q10 16 0 32"/></g>
-        <text x="270" y="138" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
-        <text x="330" y="158" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
-        <text x="330" y="174" font-size="11" fill="#4A5A72">buzzer</text>
-        <circle cx="280" cy="205" r="4" fill="#1B2A41"/>
-      </svg>
-    </div>
-  </header>
-
-  <nav aria-label="Lesson parts">
-    <ul class="toc">
-      <li><a href="#start">Start here</a></li>
-      <li><a href="#build">1. Build: buzzer + button</a></li>
-      <li><a href="#notes">2. Notes are numbers</a></li>
-      <li><a href="#function">3. A note() function</a></li>
-      <li><a href="#tempo">4. Tempo: one number for the speed</a></li>
-      <li><a href="#test">Test project</a></li>
-      <li><a href="#help">If it does not work</a></li>
-      <li><a href="#practice">Practice</a></li>
-    </ul>
-  </nav>
-
-  <section class="part" id="start">
-    <span class="part-num">Start here</span>
-    <h2>What you need</h2>
-    <div class="need">
-      <div><b>Buzzer circuit</b><span>From <a href="4-1-buzzer-beeps.html">Lesson 4.1</a> (passive buzzer on pin 8).</span></div>
-      <div><b>1 push button</b><span>Like in <a href="2-4-push-button.html">Lesson 2.4</a>, on pin 2.</span></div>
-      <div><b>Breadboard + 5 jumper wires</b><span>In Tinkercad: "Piezo" and "Pushbutton".</span></div>
-    </div>
-    <h3>Word bank</h3>
-    <ul class="words">
-      <li><strong>Note</strong> – one musical sound, like C, D or E. Each note has its own frequency</li>
-      <li><strong>Octave</strong> – the same note, higher. One octave up = double the frequency</li>
-      <li><strong>Melody</strong> – notes played one after another: a tune</li>
-      <li><strong>Beat</strong> – the basic time step of music, like the tick of a clock</li>
-      <li><strong>Tempo</strong> – how fast the beats come. Short beat = fast music</li>
-      <li><strong>Rest</strong> – a silence in music, also counted in beats</li>
-    </ul>
-  </section>
-
-  <section class="part" id="build">
-    <span class="part-num">Part 1</span>
-    <h2>Build: buzzer + button</h2>
-    <p class="lead">Keep the buzzer from Lesson 4.1 on <mark>pin 8</mark>. Add a push button across the middle gap: one side to <mark>pin 2</mark>, the other side to GND. The button uses <code>INPUT_PULLUP</code>, so pressed = LOW.</p>
-    <h3>1. Schematic</h3>
-    <figure style="max-width:560px">
-      <svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic: pin 2 through push button S1 to GND; pin 8 to the plus leg of buzzer BZ1, the other leg to GND">
-        <rect width="440" height="240" fill="#fff"/>
-        <rect x="20" y="30" width="100" height="190" rx="8" fill="#E0F3F4" stroke="#00878F" stroke-width="2"/>
-        <text x="70" y="104" font-size="14" font-weight="700" fill="#00878F" text-anchor="middle">Arduino</text>
-        <g font-size="12" font-weight="700" fill="#1B2A41" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="128">8</text><text x="114" y="209">GND</text></g>
-        <text x="70" y="78" font-size="10" fill="#4A5A72" text-anchor="middle">(INPUT_PULLUP)</text>
-        <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M120 60 H200"/><path d="M256 60 H390 V205 H120"/><path d="M120 124 H280 V140"/><path d="M280 180 V205"/></g>
-        <circle cx="200" cy="60" r="4" fill="#1B2A41"/><circle cx="256" cy="60" r="4" fill="#1B2A41"/>
-        <line x1="196" y1="44" x2="260" y2="44" stroke="#1B2A41" stroke-width="3"/><line x1="228" y1="44" x2="228" y2="32" stroke="#1B2A41" stroke-width="3"/>
-        <text x="228" y="82" font-size="12" font-weight="700" fill="#1B2A41" text-anchor="middle">S1 button</text>
-        <path d="M280 140 V180" stroke="#1B2A41" stroke-width="3"/>
-        <path d="M280 140 A20 20 0 0 1 280 180 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
-        <g stroke="#D9621E" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M310 150 q6 10 0 20"/><path d="M319 144 q10 16 0 32"/></g>
-        <text x="270" y="138" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="end">+</text>
-        <text x="330" y="158" font-size="12" font-weight="700" fill="#1B2A41">BZ1</text>
-        <text x="330" y="174" font-size="11" fill="#4A5A72">buzzer</text>
-        <circle cx="280" cy="205" r="4" fill="#1B2A41"/>
-      </svg>
-      <figcaption>Schematic. The button and the buzzer both end at GND. The dot shows where the wires join.</figcaption>
-    </figure>
-    <h3>2. Wiring on the breadboard</h3>
-    <figure class="wide">
-      <svg id="wiring42" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wiring: button across the gap in columns 3 and 5; pin 2 to 3a; 5a to the top minus rail; buzzer plus leg in 16e, other leg in 19e; pin 8 to 16a; 19a to the minus rail; board GND to the minus rail"></svg>
-      <figcaption>Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
-    </figure>
-    <h3>3. Pin map</h3>
-    <figure class="wide">
-      <svg id="pins42" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pin map: GND, pin 8 and pin 2 on the top header"></svg>
-      <figcaption>Pin map: GND, pin 8 and pin 2 are all on the <b>top</b> row of the board. On a phone, swipe sideways.</figcaption>
-    </figure>
-    <div class="scroll"><table><thead><tr><th>Wire</th><th>Colour</th><th>From</th><th>To</th></tr></thead><tbody>
-      <tr><td>1</td><td>blue</td><td>board pin 2</td><td>column 3, row a (button)</td></tr>
-      <tr><td>2</td><td>black</td><td>column 5, row a (button)</td><td>top − rail</td></tr>
-      <tr><td>3</td><td>orange</td><td>board pin 8</td><td>column 16, row a (buzzer + leg)</td></tr>
-      <tr><td>4</td><td>black</td><td>column 19, row a (buzzer short leg)</td><td>top − rail</td></tr>
-      <tr><td>5</td><td>black</td><td>board GND</td><td>top − rail</td></tr>
-    </tbody></table></div>
-    <h3>In Tinkercad</h3>
-    <ol class="steps">
-      <li>Start from your Lesson 4.1 circuit (Piezo on pin 8), or build it again.</li>
-      <li>Add a <b>Pushbutton</b> across the middle gap. Wire one leg to pin 2 and the leg on the same side, other column, to the − rail.</li>
-      <li>Paste the code, <span class="ui">Start Simulation</span>, and <b>click the button</b> to press it.</li>
-    </ol>
-<pre data-hl>
+<div class="topbar">
+<span><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a> <span class="crumb">/</span> <a href="index.html">Arduino</a></span>
+<span class="crumb" lang="en">Arduino · Part 4</span>
+<span class="crumb" lang="ar">Arduino · الجزء 4</span>
+<span class="crumb" lang="id">Arduino · Bagian 4</span>
+</div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Lesson 4.2</span>
+<span class="part-num" lang="ar">الدرس 4.2</span>
+<span class="part-num" lang="id">Pelajaran 4.2</span>
+<h1 lang="en">Play a tune</h1>
+<h1 lang="ar">اعزف لحناً</h1>
+<h1 lang="id">Mainkan lagu</h1>
+<p lang="en">Music is just <mark>notes</mark>, and every note is a frequency. With a small function you play melodies, and with a push button you build a doorbell.</p>
+<p lang="ar">الموسيقى مجرد <mark>نغمات</mark>، وكل نغمة لها تردد. بدالة صغيرة تعزف ألحاناً، وبزر ضغط تبني جرس باب.</p>
+<p lang="id">Musik hanyalah <mark>nada</mark>, dan setiap nada adalah sebuah frekuensi. Dengan fungsi kecil kamu memainkan melodi, dan dengan tombol tekan kamu membuat bel pintu.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="440"></rect>
+<rect fill="#E0F3F4" height="190" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="104">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="128">8</text><text x="114" y="209">GND</text></g>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="70" y="78">(INPUT_PULLUP)</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 60 H200"></path><path d="M256 60 H390 V205 H120"></path><path d="M120 124 H280 V140"></path><path d="M280 180 V205"></path></g>
+<circle cx="200" cy="60" fill="#1B2A41" r="4"></circle><circle cx="256" cy="60" fill="#1B2A41" r="4"></circle>
+<line stroke="#1B2A41" stroke-width="3" x1="196" x2="260" y1="44" y2="44"></line><line stroke="#1B2A41" stroke-width="3" x1="228" x2="228" y1="44" y2="32"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="228" y="82">S1 button</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="228" y="82">الزر S1</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="228" y="82">tombol S1</text>
+<path d="M280 140 V180" stroke="#1B2A41" stroke-width="3"></path>
+<path d="M280 140 A20 20 0 0 1 280 180 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<g fill="none" stroke="#D9621E" stroke-linecap="round" stroke-width="2.5"><path d="M310 150 q6 10 0 20"></path><path d="M319 144 q10 16 0 32"></path></g>
+<text fill="#C62F2F" font-size="13" font-weight="800" text-anchor="end" x="270" y="138">+</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="330" y="158">BZ1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="330" y="174">buzzer</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="330" y="174">جرس</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="330" y="174">buzzer</text>
+<circle cx="280" cy="205" fill="#1B2A41" r="4"></circle>
+</svg>
+</div>
+</header>
+<nav aria-label="Lesson parts" data-label-ar="أجزاء الدرس" data-label-id="Bagian pelajaran">
+<ul class="toc">
+<li><a href="#start" lang="en">Start here</a>
+<a href="#start" lang="ar">ابدأ من هنا</a>
+<a href="#start" lang="id">Mulai di sini</a></li>
+<li><a href="#build" lang="en">1. Build: buzzer + button</a>
+<a href="#build" lang="ar">1. ابنِ: جرس + زر</a>
+<a href="#build" lang="id">1. Rangkai: buzzer + tombol</a></li>
+<li><a href="#notes" lang="en">2. Notes are numbers</a>
+<a href="#notes" lang="ar">2. النغمات أرقام</a>
+<a href="#notes" lang="id">2. Nada adalah angka</a></li>
+<li><a href="#function" lang="en">3. A note() function</a>
+<a href="#function" lang="ar">3. دالة note()</a>
+<a href="#function" lang="id">3. Fungsi note()</a></li>
+<li><a href="#tempo" lang="en">4. Tempo: one number for the speed</a>
+<a href="#tempo" lang="ar">4. الإيقاع: رقم واحد للسرعة</a>
+<a href="#tempo" lang="id">4. Tempo: satu angka untuk kecepatan</a></li>
+<li><a href="#test" lang="en">Test project</a>
+<a href="#test" lang="ar">مشروع الاختبار</a>
+<a href="#test" lang="id">Proyek uji</a></li>
+<li><a href="#help" lang="en">If it does not work</a>
+<a href="#help" lang="ar">إذا لم يعمل</a>
+<a href="#help" lang="id">Kalau tidak berhasil</a></li>
+<li><a href="#practice" lang="en">Practice</a>
+<a href="#practice" lang="ar">تدرّب</a>
+<a href="#practice" lang="id">Latihan</a></li>
+</ul>
+</nav>
+<section class="part" id="start">
+<span class="part-num" lang="en">Start here</span>
+<span class="part-num" lang="ar">ابدأ من هنا</span>
+<span class="part-num" lang="id">Mulai di sini</span>
+<h2 lang="en">What you need</h2>
+<h2 lang="ar">ما الذي تحتاجه</h2>
+<h2 lang="id">Yang kamu butuhkan</h2>
+<div class="need">
+<div><b lang="en">Buzzer circuit</b>
+<b lang="ar">دارة الجرس</b>
+<b lang="id">Rangkaian buzzer</b><span lang="en">From <a href="4-1-buzzer-beeps.html">Lesson 4.1</a> (passive buzzer on pin 8).</span>
+<span lang="ar">من <a href="4-1-buzzer-beeps.html">الدرس 4.1</a> (جرس سلبي على الدبوس 8).</span>
+<span lang="id">Dari <a href="4-1-buzzer-beeps.html">Pelajaran 4.1</a> (buzzer pasif di pin 8).</span></div>
+<div><b lang="en">1 push button</b>
+<b lang="ar">زر ضغط واحد</b>
+<b lang="id">1 tombol tekan</b><span lang="en">Like in <a href="2-4-push-button.html">Lesson 2.4</a>, on pin 2.</span>
+<span lang="ar">مثل <a href="2-4-push-button.html">الدرس 2.4</a>، على الدبوس 2.</span>
+<span lang="id">Seperti di <a href="2-4-push-button.html">Pelajaran 2.4</a>, di pin 2.</span></div>
+<div><b lang="en">Breadboard + 5 jumper wires</b>
+<b lang="ar">لوحة تجارب + 5 أسلاك توصيل</b>
+<b lang="id">Breadboard + 5 kabel jumper</b><span lang="en">In Tinkercad: "Piezo" and "Pushbutton".</span>
+<span lang="ar">في Tinkercad: "Piezo" و"Pushbutton".</span>
+<span lang="id">Di Tinkercad: "Piezo" dan "Pushbutton".</span></div>
+</div>
+<h3 lang="en">Word bank</h3>
+<h3 lang="ar">قائمة الكلمات</h3>
+<h3 lang="id">Daftar kata</h3>
+<ul class="words">
+<li lang="en"><strong>Note</strong> – one musical sound, like C, D or E. Each note has its own frequency</li>
+<li lang="ar"><strong>النغمة (Note)</strong> – صوت موسيقي واحد، مثل Do أو Re أو Mi. لكل نغمة ترددها</li>
+<li lang="id"><strong>Nada (Note)</strong> – satu bunyi musik, seperti C, D, atau E. Tiap nada punya frekuensinya sendiri</li>
+<li lang="en"><strong>Octave</strong> – the same note, higher. One octave up = double the frequency</li>
+<li lang="ar"><strong>الأوكتاف (Octave)</strong> – النغمة نفسها أحدّ. أوكتاف أعلى = ضعف التردد</li>
+<li lang="id"><strong>Oktaf (Octave)</strong> – nada yang sama, lebih tinggi. Satu oktaf naik = frekuensi dua kali lipat</li>
+<li lang="en"><strong>Melody</strong> – notes played one after another: a tune</li>
+<li lang="ar"><strong>اللحن (Melody)</strong> – نغمات تُعزف واحدة بعد الأخرى: أغنية</li>
+<li lang="id"><strong>Melodi</strong> – nada yang dimainkan satu demi satu: sebuah lagu</li>
+<li lang="en"><strong>Beat</strong> – the basic time step of music, like the tick of a clock</li>
+<li lang="ar"><strong>النبضة (Beat)</strong> – وحدة الزمن الأساسية في الموسيقى، مثل دقّة الساعة</li>
+<li lang="id"><strong>Ketukan (Beat)</strong> – satuan waktu dasar musik, seperti detak jam</li>
+<li lang="en"><strong>Tempo</strong> – how fast the beats come. Short beat = fast music</li>
+<li lang="ar"><strong>الإيقاع (Tempo)</strong> – سرعة النبضات. نبضة قصيرة = موسيقى سريعة</li>
+<li lang="id"><strong>Tempo</strong> – seberapa cepat ketukan datang. Ketukan pendek = musik cepat</li>
+<li lang="en"><strong>Rest</strong> – a silence in music, also counted in beats</li>
+<li lang="ar"><strong>الاستراحة (Rest)</strong> – صمت في الموسيقى، يُحسب بالنبضات أيضاً</li>
+<li lang="id"><strong>Jeda (Rest)</strong> – hening dalam musik, juga dihitung dalam ketukan</li>
+</ul>
+</section>
+<section class="part" id="build">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Build: buzzer + button</h2>
+<h2 lang="ar">ابنِ: جرس + زر</h2>
+<h2 lang="id">Rangkai: buzzer + tombol</h2>
+<p class="lead" lang="en">Keep the buzzer from Lesson 4.1 on <mark>pin 8</mark>. Add a push button across the middle gap: one side to <mark>pin 2</mark>, the other side to GND. The button uses <code>INPUT_PULLUP</code>, so pressed = LOW.</p>
+<p class="lead" lang="ar">أبقِ الجرس من الدرس 4.1 على <mark>الدبوس 8</mark>. أضف زر ضغط عبر الفجوة الوسطى: جانب إلى <mark>الدبوس 2</mark> والجانب الآخر إلى GND. يستخدم الزر <code>INPUT_PULLUP</code>، فالمضغوط = LOW.</p>
+<p class="lead" lang="id">Biarkan buzzer dari Pelajaran 4.1 di <mark>pin 8</mark>. Tambahkan tombol tekan melintasi celah tengah: satu sisi ke <mark>pin 2</mark>, sisi lain ke GND. Tombol memakai <code>INPUT_PULLUP</code>, jadi ditekan = LOW.</p>
+<h3 lang="en">1. Schematic</h3>
+<h3 lang="ar">1. المخطط</h3>
+<h3 lang="id">1. Skema</h3>
+<figure style="max-width:560px">
+<svg aria-label="Schematic: pin 2 through push button S1 to GND; pin 8 to the plus leg of buzzer BZ1, the other leg to GND" data-label-ar="مخطط: الدبوس 2 عبر زر الضغط S1 إلى GND؛ الدبوس 8 إلى رجل + للجرس BZ1، والرجل الأخرى إلى GND" data-label-id="Skema: pin 2 lewat tombol tekan S1 ke GND; pin 8 ke kaki plus buzzer BZ1, kaki lain ke GND" role="img" viewbox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fff" height="240" width="440"></rect>
+<rect fill="#E0F3F4" height="190" rx="8" stroke="#00878F" stroke-width="2" width="100" x="20" y="30"></rect>
+<text fill="#00878F" font-size="14" font-weight="700" text-anchor="middle" x="70" y="104">Arduino</text>
+<g fill="#1B2A41" font-size="12" font-weight="700" text-anchor="end"><text x="114" y="64">2</text><text x="114" y="128">8</text><text x="114" y="209">GND</text></g>
+<text fill="#4A5A72" font-size="10" text-anchor="middle" x="70" y="78">(INPUT_PULLUP)</text>
+<g fill="none" stroke="#1B2A41" stroke-width="3"><path d="M120 60 H200"></path><path d="M256 60 H390 V205 H120"></path><path d="M120 124 H280 V140"></path><path d="M280 180 V205"></path></g>
+<circle cx="200" cy="60" fill="#1B2A41" r="4"></circle><circle cx="256" cy="60" fill="#1B2A41" r="4"></circle>
+<line stroke="#1B2A41" stroke-width="3" x1="196" x2="260" y1="44" y2="44"></line><line stroke="#1B2A41" stroke-width="3" x1="228" x2="228" y1="44" y2="32"></line>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="en" text-anchor="middle" x="228" y="82">S1 button</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="ar" text-anchor="middle" x="228" y="82">الزر S1</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" lang="id" text-anchor="middle" x="228" y="82">tombol S1</text>
+<path d="M280 140 V180" stroke="#1B2A41" stroke-width="3"></path>
+<path d="M280 140 A20 20 0 0 1 280 180 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"></path>
+<g fill="none" stroke="#D9621E" stroke-linecap="round" stroke-width="2.5"><path d="M310 150 q6 10 0 20"></path><path d="M319 144 q10 16 0 32"></path></g>
+<text fill="#C62F2F" font-size="13" font-weight="800" text-anchor="end" x="270" y="138">+</text>
+<text fill="#1B2A41" font-size="12" font-weight="700" x="330" y="158">BZ1</text>
+<text fill="#4A5A72" font-size="11" lang="en" x="330" y="174">buzzer</text>
+<text fill="#4A5A72" font-size="11" lang="ar" x="330" y="174">جرس</text>
+<text fill="#4A5A72" font-size="11" lang="id" x="330" y="174">buzzer</text>
+<circle cx="280" cy="205" fill="#1B2A41" r="4"></circle>
+</svg>
+<figcaption lang="en">Schematic. The button and the buzzer both end at GND. The dot shows where the wires join.</figcaption>
+<figcaption lang="ar">المخطط. ينتهي الزر والجرس كلاهما عند GND. تُظهر النقطة موضع التقاء الأسلاك.</figcaption>
+<figcaption lang="id">Skema. Tombol dan buzzer sama-sama berakhir di GND. Titik menunjukkan tempat kabel bertemu.</figcaption>
+</figure>
+<h3 lang="en">2. Wiring on the breadboard</h3>
+<h3 lang="ar">2. التوصيل على لوحة التجارب</h3>
+<h3 lang="id">2. Pengkabelan di breadboard</h3>
+<figure class="wide">
+<svg aria-label="Wiring: button across the gap in columns 3 and 5; pin 2 to 3a; 5a to the top minus rail; buzzer plus leg in 16e, other leg in 19e; pin 8 to 16a; 19a to the minus rail; board GND to the minus rail" data-label-ar="التوصيل: الزر عبر الفجوة في العمودين 3 و5؛ الدبوس 2 إلى 3a؛ 5a إلى سكة − العليا؛ رجل + للجرس في 16e والأخرى في 19e؛ الدبوس 8 إلى 16a؛ 19a إلى سكة −؛ GND اللوحة إلى سكة −" data-label-id="Pengkabelan: tombol melintasi celah di kolom 3 dan 5; pin 2 ke 3a; 5a ke rel minus atas; kaki plus buzzer di 16e, kaki lain di 19e; pin 8 ke 16a; 19a ke rel minus; GND papan ke rel minus" id="wiring42" role="img" viewbox="0 0 800 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Wiring diagram, like in Tinkercad. On a phone, swipe sideways to see all of it.</figcaption>
+<figcaption lang="ar">رسم التوصيل، مثل Tinkercad. على الهاتف مرّر جانبياً لترى كل الرسم.</figcaption>
+<figcaption lang="id">Gambar pengkabelan, seperti di Tinkercad. Di ponsel, geser ke samping untuk melihat semuanya.</figcaption>
+</figure>
+<h3 lang="en">3. Pin map</h3>
+<h3 lang="ar">3. خريطة الدبابيس</h3>
+<h3 lang="id">3. Peta pin</h3>
+<figure class="wide">
+<svg aria-label="Pin map: GND, pin 8 and pin 2 on the top header" data-label-ar="خريطة الدبابيس: GND والدبوس 8 والدبوس 2 على الصف العلوي" data-label-id="Peta pin: GND, pin 8, dan pin 2 di header atas" id="pins42" role="img" viewbox="0 0 800 420" xmlns="http://www.w3.org/2000/svg"></svg>
+<figcaption lang="en">Pin map: GND, pin 8 and pin 2 are all on the <b>top</b> row of the board. On a phone, swipe sideways.</figcaption>
+<figcaption lang="ar">خريطة الدبابيس: GND والدبوس 8 والدبوس 2 كلها في الصف <b>العلوي</b> من اللوحة. على الهاتف مرّر جانبياً.</figcaption>
+<figcaption lang="id">Peta pin: GND, pin 8, dan pin 2 semuanya ada di baris <b>atas</b> papan. Di ponsel, geser ke samping.</figcaption>
+</figure>
+<div class="scroll"><table><thead><tr><th lang="en">Wire</th>
+<th lang="ar">السلك</th>
+<th lang="id">Kabel</th><th lang="en">Colour</th>
+<th lang="ar">اللون</th>
+<th lang="id">Warna</th><th lang="en">From</th>
+<th lang="ar">من</th>
+<th lang="id">Dari</th><th lang="en">To</th>
+<th lang="ar">إلى</th>
+<th lang="id">Ke</th></tr></thead><tbody>
+<tr><td>1</td><td lang="en">blue</td>
+<td lang="ar">أزرق</td>
+<td lang="id">biru</td><td lang="en">board pin 2</td>
+<td lang="ar">دبوس اللوحة 2</td>
+<td lang="id">pin papan 2</td><td lang="en">column 3, row a (button)</td>
+<td lang="ar">العمود 3، الصف a (الزر)</td>
+<td lang="id">kolom 3, baris a (tombol)</td></tr>
+<tr><td>2</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 5, row a (button)</td>
+<td lang="ar">العمود 5، الصف a (الزر)</td>
+<td lang="id">kolom 5, baris a (tombol)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+<tr><td>3</td><td lang="en">orange</td>
+<td lang="ar">برتقالي</td>
+<td lang="id">oranye</td><td lang="en">board pin 8</td>
+<td lang="ar">دبوس اللوحة 8</td>
+<td lang="id">pin papan 8</td><td lang="en">column 16, row a (buzzer + leg)</td>
+<td lang="ar">العمود 16، الصف a (رجل + للجرس)</td>
+<td lang="id">kolom 16, baris a (kaki + buzzer)</td></tr>
+<tr><td>4</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">column 19, row a (buzzer short leg)</td>
+<td lang="ar">العمود 19، الصف a (الرجل القصيرة للجرس)</td>
+<td lang="id">kolom 19, baris a (kaki pendek buzzer)</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+<tr><td>5</td><td lang="en">black</td>
+<td lang="ar">أسود</td>
+<td lang="id">hitam</td><td lang="en">board GND</td>
+<td lang="ar">GND اللوحة</td>
+<td lang="id">GND papan</td><td lang="en">top − rail</td>
+<td lang="ar">سكة − العليا</td>
+<td lang="id">rel − atas</td></tr>
+</tbody></table></div>
+<h3 lang="en">In Tinkercad</h3>
+<h3 lang="ar">في Tinkercad</h3>
+<h3 lang="id">Di Tinkercad</h3>
+<ol class="steps">
+<li lang="en">Start from your Lesson 4.1 circuit (Piezo on pin 8), or build it again.</li>
+<li lang="ar">ابدأ من دارة الدرس 4.1 (Piezo على الدبوس 8)، أو ابنها من جديد.</li>
+<li lang="id">Mulai dari rangkaian Pelajaran 4.1 (Piezo di pin 8), atau buat lagi.</li>
+<li lang="en">Add a <b>Pushbutton</b> across the middle gap. Wire one leg to pin 2 and the leg on the same side, other column, to the − rail.</li>
+<li lang="ar">أضف <b>Pushbutton</b> عبر الفجوة الوسطى. صِل رجلاً بالدبوس 2 والرجل على الجانب نفسه، في العمود الآخر، بسكة −.</li>
+<li lang="id">Tambahkan <b>Pushbutton</b> melintasi celah tengah. Sambungkan satu kaki ke pin 2 dan kaki di sisi yang sama, kolom lain, ke rel −.</li>
+<li lang="en">Paste the code, <span class="ui">Start Simulation</span>, and <b>click the button</b> to press it.</li>
+<li lang="ar">الصق الكود، <span class="ui">Start Simulation</span>، و<b>انقر الزر</b> لضغطه.</li>
+<li lang="id">Tempel kodenya, <span class="ui">Start Simulation</span>, dan <b>klik tombol</b> untuk menekannya.</li>
+</ol>
+<pre data-hl="">
 // Lesson 4.2 - beep while the button is pressed
 const int buzzer = 8;
 const int button = 2;
@@ -153,30 +279,52 @@ void loop() {
   }
 }
 </pre>
-    <div id="turn-button"></div>
-  </section>
-
-  <section class="part" id="notes">
-    <span class="part-num">Part 2</span>
-    <h2>Notes are numbers</h2>
-    <p class="lead">Each musical note is a <mark>frequency</mark>. Here are the white piano keys from middle C. The last C is one octave up: <b>double</b> the first one.</p>
-    <div class="lab">
-      <h3>Try it: play the keys</h3>
-      <div class="piano" id="piano"></div>
-      <div class="kv" id="pianoOut" aria-live="polite">Click a key.</div>
-    </div>
-    <div class="scroll"><table><thead><tr><th>Note</th><th>C4</th><th>D4</th><th>E4</th><th>F4</th><th>G4</th><th>A4</th><th>B4</th><th>C5</th></tr></thead><tbody>
-      <tr><td>Frequency (Hz)</td><td>262</td><td>294</td><td>330</td><td>349</td><td>392</td><td>440</td><td>494</td><td>523</td></tr>
-    </tbody></table></div>
-    <div class="note"><strong>Why the 4 and 5?</strong><p>The number is the octave. C4 is "middle C" on a piano. C5 is the next C up, and it has double the frequency (262 × 2 ≈ 523).</p></div>
-    <div id="turn-scale"></div>
-  </section>
-
-  <section class="part" id="function">
-    <span class="part-num">Part 3</span>
-    <h2>A note() function</h2>
-    <p class="lead">A melody has many notes. Instead of writing four lines for each note, make your own <mark>function</mark> (like in <a href="1-6-your-own-functions.html">Lesson 1.6</a>) that plays one note.</p>
-<pre data-hl>
+<div id="turn-button"></div>
+</section>
+<section class="part" id="notes">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Notes are numbers</h2>
+<h2 lang="ar">النغمات أرقام</h2>
+<h2 lang="id">Nada adalah angka</h2>
+<p class="lead" lang="en">Each musical note is a <mark>frequency</mark>. Here are the white piano keys from middle C. The last C is one octave up: <b>double</b> the first one.</p>
+<p class="lead" lang="ar">كل نغمة موسيقية <mark>تردد</mark>. هذه مفاتيح البيانو البيضاء من Do الوسطى. آخر Do أعلى بأوكتاف: <b>ضعف</b> الأول.</p>
+<p class="lead" lang="id">Setiap nada musik adalah sebuah <mark>frekuensi</mark>. Ini tuts putih piano dari C tengah. C terakhir satu oktaf lebih tinggi: <b>dua kali</b> yang pertama.</p>
+<div class="lab">
+<h3 lang="en">Try it: play the keys</h3>
+<h3 lang="ar">جرّب: اعزف المفاتيح</h3>
+<h3 lang="id">Coba: mainkan tutsnya</h3>
+<div class="piano" id="piano"></div>
+<div aria-live="polite" class="kv" id="pianoOut" lang="en">Click a key.</div>
+<div aria-live="polite" class="kv" id="pianoOut" lang="ar">انقر مفتاحاً.</div>
+<div aria-live="polite" class="kv" id="pianoOut" lang="id">Klik sebuah tuts.</div>
+</div>
+<div class="scroll"><table><thead><tr><th lang="en">Note</th>
+<th lang="ar">النغمة</th>
+<th lang="id">Nada</th><th>C4</th><th>D4</th><th>E4</th><th>F4</th><th>G4</th><th>A4</th><th>B4</th><th>C5</th></tr></thead><tbody>
+<tr><td lang="en">Frequency (Hz)</td>
+<td lang="ar">التردد (Hz)</td>
+<td lang="id">Frekuensi (Hz)</td><td>262</td><td>294</td><td>330</td><td>349</td><td>392</td><td>440</td><td>494</td><td>523</td></tr>
+</tbody></table></div>
+<div class="note"><strong lang="en">Why the 4 and 5?</strong>
+<strong lang="ar">لماذا الرقمان 4 و5؟</strong>
+<strong lang="id">Mengapa angka 4 dan 5?</strong><p lang="en">The number is the octave. C4 is "middle C" on a piano. C5 is the next C up, and it has double the frequency (262 × 2 ≈ 523).</p>
+<p lang="ar">الرقم هو الأوكتاف. C4 هي "Do الوسطى" في البيانو. و C5 هي Do التالية الأعلى، وترددها ضعف الأولى (262 × 2 ≈ 523).</p>
+<p lang="id">Angka itu adalah oktaf. C4 adalah "C tengah" di piano. C5 adalah C berikutnya yang lebih tinggi, dengan frekuensi dua kali lipat (262 × 2 ≈ 523).</p></div>
+<div id="turn-scale"></div>
+</section>
+<section class="part" id="function">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">A note() function</h2>
+<h2 lang="ar">دالة note()</h2>
+<h2 lang="id">Fungsi note()</h2>
+<p class="lead" lang="en">A melody has many notes. Instead of writing four lines for each note, make your own <mark>function</mark> (like in <a href="1-6-your-own-functions.html">Lesson 1.6</a>) that plays one note.</p>
+<p class="lead" lang="ar">في اللحن نغمات كثيرة. بدل كتابة أربعة أسطر لكل نغمة اصنع <mark>دالة</mark> خاصة بك (مثل <a href="1-6-your-own-functions.html">الدرس 1.6</a>) تعزف نغمة واحدة.</p>
+<p class="lead" lang="id">Sebuah melodi punya banyak nada. Daripada menulis empat baris untuk tiap nada, buat <mark>fungsi</mark> sendiri (seperti di <a href="1-6-your-own-functions.html">Pelajaran 1.6</a>) yang memainkan satu nada.</p>
+<pre data-hl="">
 // play one note: f = frequency, ms = how long
 void note(int f, int ms) {
   tone(buzzer, f);
@@ -192,15 +340,24 @@ void loop() {
   delay(1000);
 }
 </pre>
-    <div class="note"><strong>Why the short silence?</strong><p>Without it, two equal notes in a row melt into one long note. The small gap at the end (10% of the time) makes each note sound on its own.</p></div>
-    <div id="turn-twinkle"></div>
-  </section>
-
-  <section class="part" id="tempo">
-    <span class="part-num">Part 4</span>
-    <h2>Tempo: one number for the speed</h2>
-    <p class="lead">Write every length as a number of beats: <code>beat</code>, <code>beat * 2</code>. Then <mark>one number changes the speed</mark> of the whole song.</p>
-<pre data-hl>
+<div class="note"><strong lang="en">Why the short silence?</strong>
+<strong lang="ar">لماذا الصمت القصير؟</strong>
+<strong lang="id">Mengapa ada hening singkat?</strong><p lang="en">Without it, two equal notes in a row melt into one long note. The small gap at the end (10% of the time) makes each note sound on its own.</p>
+<p lang="ar">بدونه تذوب نغمتان متساويتان متتاليتان في نغمة طويلة واحدة. الفاصل الصغير في النهاية (10 % من الزمن) يجعل كل نغمة تُسمع وحدها.</p>
+<p lang="id">Tanpanya, dua nada yang sama berturut-turut melebur menjadi satu nada panjang. Jeda kecil di akhir (10 % dari waktu) membuat tiap nada terdengar sendiri.</p></div>
+<div id="turn-twinkle"></div>
+</section>
+<section class="part" id="tempo">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Tempo: one number for the speed</h2>
+<h2 lang="ar">الإيقاع: رقم واحد للسرعة</h2>
+<h2 lang="id">Tempo: satu angka untuk kecepatan</h2>
+<p class="lead" lang="en">Write every length as a number of beats: <code>beat</code>, <code>beat * 2</code>. Then <mark>one number changes the speed</mark> of the whole song.</p>
+<p class="lead" lang="ar">اكتب كل طول كعدد من النبضات: <code>beat</code> و<code>beat * 2</code>. فيصبح <mark>رقم واحد هو الذي يغيّر سرعة</mark> الأغنية كلها.</p>
+<p class="lead" lang="id">Tulis setiap panjang sebagai sejumlah ketukan: <code>beat</code>, <code>beat * 2</code>. Maka <mark>satu angka mengubah kecepatan</mark> seluruh lagu.</p>
+<pre data-hl="">
 int beat = 300;   // milliseconds per beat. Smaller = faster
 
 void loop() {
@@ -210,54 +367,126 @@ void loop() {
   delay(beat * 4);       // a rest of 4 beats
 }
 </pre>
-    <div id="turn-tempo"></div>
-  </section>
-
-  <section class="part" id="test">
-    <span class="part-num">Test project</span>
-    <h2>Test project: doorbell</h2>
-    <p class="lead">When someone presses the button, the doorbell plays <mark>ding-dong</mark>, once. Use the circuit from Part 1.</p>
-    <div id="test-project"></div>
-  </section>
-
-  <section class="part" id="help">
-    <span class="part-num">If it does not work</span>
-    <h2>Checklist</h2>
-    <p class="lead">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-2"></span></p>
-    <ul class="checklist" data-key="arduino-4-2">
-      <li><label><input type="checkbox"><span><span class="q">The tune sounds wrong or flat.</span><span class="fix">Check every frequency in the table. One wrong digit makes a wrong note.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">Two equal notes sound like one long note.</span><span class="fix">Add the short silence at the end of <code>note()</code>: <code>noTone(buzzer); delay(ms / 10);</code></span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The song is too fast or too slow.</span><span class="fix">Change only <code>beat</code>. If it does not change everything, some notes still use a fixed number instead of <code>beat</code>.</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The doorbell plays again and again while I hold the button.</span><span class="fix">Play only when the button <b>changes</b> from not pressed to pressed (remember the last state, like in Lesson 2.4).</span></span></label></li>
-      <li><label><input type="checkbox"><span><span class="q">The doorbell plays by itself.</span><span class="fix">Use <code>pinMode(button, INPUT_PULLUP)</code>, and check that pressed means <code>LOW</code>.</span></span></label></li>
-    </ul>
-  </section>
-
-  <section class="part" id="practice">
-    <span class="part-num">Practice</span>
-    <h2>Check yourself</h2>
-    <details><summary>1. A4 is 440 Hz. What is A5, one octave higher?</summary><div class="answer">880 Hz (double).</div></details>
-    <details><summary>2. Why does <code>note()</code> end with a short silence?</summary><div class="answer">So two equal notes in a row sound like two notes, not one long note.</div></details>
-    <details><summary>3. <code>beat</code> is 300. How long is <code>note(392, beat * 2)</code>?</summary><div class="answer">600 ms.</div></details>
-    <details><summary>4. You want the song twice as fast. What do you change?</summary><div class="answer">Make <code>beat</code> half as big, for example 300 → 150.</div></details>
-    <details><summary>5. With INPUT_PULLUP, what does <code>digitalRead</code> give when the button is pressed?</summary><div class="answer">LOW (0).</div></details>
-    <h3>Cheat sheet</h3>
-    <div class="scroll">
-      <table class="cheat"><tbody>
-        <tr><td>C4 D4 E4 F4 G4 A4 B4 C5</td><td>262 294 330 349 392 440 494 523 Hz</td></tr>
-        <tr><td><code>void note(int f, int ms)</code></td><td>Your function: tone, delay, noTone, short delay</td></tr>
-        <tr><td><code>int beat = 300;</code></td><td>One number for the speed of the song</td></tr>
-        <tr><td><code>delay(beat * 2)</code></td><td>A rest of two beats</td></tr>
-        <tr><td>Button pressed?</td><td><code>digitalRead(button) == LOW</code> (with INPUT_PULLUP)</td></tr>
-      </tbody></table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="Next and previous lessons">
-    <a href="4-1-buzzer-beeps.html"><small>&larr; Previous lesson</small>4.1 Buzzer: beeps and alarms</a>
-    <a class="next" href="4-3-servo-motor.html"><small>Next lesson &rarr;</small>4.3 Servo motor</a>
-  </nav>
-  <footer>Arduino · Part 4 · Lesson 4.2</footer>
+<div id="turn-tempo"></div>
+</section>
+<section class="part" id="test">
+<span class="part-num" lang="en">Test project</span>
+<span class="part-num" lang="ar">مشروع الاختبار</span>
+<span class="part-num" lang="id">Proyek uji</span>
+<h2 lang="en">Test project: doorbell</h2>
+<h2 lang="ar">مشروع الاختبار: جرس الباب</h2>
+<h2 lang="id">Proyek uji: bel pintu</h2>
+<p class="lead" lang="en">When someone presses the button, the doorbell plays <mark>ding-dong</mark>, once. Use the circuit from Part 1.</p>
+<p class="lead" lang="ar">عندما يضغط أحد الزر يعزف جرس الباب <mark>دينغ-دونغ</mark> مرة واحدة. استخدم دارة الجزء 1.</p>
+<p class="lead" lang="id">Saat seseorang menekan tombol, bel pintu memainkan <mark>ding-dong</mark> sekali. Pakai rangkaian dari Bagian 1.</p>
+<div id="test-project"></div>
+</section>
+<section class="part" id="help">
+<span class="part-num" lang="en">If it does not work</span>
+<span class="part-num" lang="ar">إذا لم يعمل</span>
+<span class="part-num" lang="id">Kalau tidak berhasil</span>
+<h2 lang="en">Checklist</h2>
+<h2 lang="ar">قائمة الفحص</h2>
+<h2 lang="id">Daftar periksa</h2>
+<p class="lead" lang="en">Go down the list. Tick each thing you checked. <span class="check-progress" data-for="arduino-4-2"></span></p>
+<p class="lead" lang="ar">اقرأ القائمة من الأعلى إلى الأسفل. ضع علامة على كل شيء فحصته. <span class="check-progress" data-for="arduino-4-2"></span></p>
+<p class="lead" lang="id">Ikuti daftar dari atas. Centang setiap hal yang sudah kamu periksa. <span class="check-progress" data-for="arduino-4-2"></span></p>
+<ul class="checklist" data-key="arduino-4-2">
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The tune sounds wrong or flat.</span>
+<span class="q" lang="ar">اللحن يبدو خاطئاً أو مسطّحاً.</span>
+<span class="q" lang="id">Lagunya terdengar salah atau datar.</span><span class="fix" lang="en">Check every frequency in the table. One wrong digit makes a wrong note.</span>
+<span class="fix" lang="ar">تحقق من كل تردد في الجدول. رقم واحد خاطئ يعطي نغمة خاطئة.</span>
+<span class="fix" lang="id">Periksa setiap frekuensi di tabel. Satu digit salah menghasilkan nada salah.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">Two equal notes sound like one long note.</span>
+<span class="q" lang="ar">نغمتان متساويتان تبدوان كنغمة طويلة واحدة.</span>
+<span class="q" lang="id">Dua nada yang sama terdengar seperti satu nada panjang.</span><span class="fix" lang="en">Add the short silence at the end of <code>note()</code>: <code>noTone(buzzer); delay(ms / 10);</code></span>
+<span class="fix" lang="ar">أضف الصمت القصير في نهاية <code>note()</code>: <code>noTone(buzzer); delay(ms / 10);</code></span>
+<span class="fix" lang="id">Tambahkan hening singkat di akhir <code>note()</code>: <code>noTone(buzzer); delay(ms / 10);</code></span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The song is too fast or too slow.</span>
+<span class="q" lang="ar">الأغنية سريعة جداً أو بطيئة جداً.</span>
+<span class="q" lang="id">Lagunya terlalu cepat atau terlalu lambat.</span><span class="fix" lang="en">Change only <code>beat</code>. If it does not change everything, some notes still use a fixed number instead of <code>beat</code>.</span>
+<span class="fix" lang="ar">غيّر <code>beat</code> فقط. إن لم يتغير كل شيء فبعض النغمات ما زالت تستخدم رقماً ثابتاً بدل <code>beat</code>.</span>
+<span class="fix" lang="id">Ubah hanya <code>beat</code>. Kalau tidak semuanya berubah, ada nada yang masih memakai angka tetap, bukan <code>beat</code>.</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The doorbell plays again and again while I hold the button.</span>
+<span class="q" lang="ar">يعزف جرس الباب مراراً وأنا أُبقي الزر مضغوطاً.</span>
+<span class="q" lang="id">Bel pintu berbunyi berulang-ulang saat aku menahan tombol.</span><span class="fix" lang="en">Play only when the button <b>changes</b> from not pressed to pressed (remember the last state, like in Lesson 2.4).</span>
+<span class="fix" lang="ar">اعزف فقط عندما <b>يتغير</b> الزر من غير مضغوط إلى مضغوط (تذكّر الحالة الأخيرة، مثل الدرس 2.4).</span>
+<span class="fix" lang="id">Mainkan hanya saat tombol <b>berubah</b> dari tidak ditekan ke ditekan (ingat keadaan terakhir, seperti di Pelajaran 2.4).</span></span></label></li>
+<li><label><input type="checkbox"/><span><span class="q" lang="en">The doorbell plays by itself.</span>
+<span class="q" lang="ar">يعزف جرس الباب من تلقاء نفسه.</span>
+<span class="q" lang="id">Bel pintu berbunyi sendiri.</span><span class="fix" lang="en">Use <code>pinMode(button, INPUT_PULLUP)</code>, and check that pressed means <code>LOW</code>.</span>
+<span class="fix" lang="ar">استخدم <code>pinMode(button, INPUT_PULLUP)</code>، وتأكد أن المضغوط يعني <code>LOW</code>.</span>
+<span class="fix" lang="id">Pakai <code>pinMode(button, INPUT_PULLUP)</code>, dan pastikan ditekan berarti <code>LOW</code>.</span></span></label></li>
+</ul>
+</section>
+<section class="part" id="practice">
+<span class="part-num" lang="en">Practice</span>
+<span class="part-num" lang="ar">تدرّب</span>
+<span class="part-num" lang="id">Latihan</span>
+<h2 lang="en">Check yourself</h2>
+<h2 lang="ar">اختبر نفسك</h2>
+<h2 lang="id">Uji dirimu</h2>
+<details><summary lang="en">1. A4 is 440 Hz. What is A5, one octave higher?</summary>
+<summary lang="ar">1. النغمة A4 هي 440 Hz. كم A5، أعلى بأوكتاف؟</summary>
+<summary lang="id">1. A4 adalah 440 Hz. Berapa A5, satu oktaf lebih tinggi?</summary><div class="answer" lang="en">880 Hz (double).</div>
+<div class="answer" lang="ar">880 Hz (الضعف).</div>
+<div class="answer" lang="id">880 Hz (dua kali).</div></details>
+<details><summary lang="en">2. Why does <code>note()</code> end with a short silence?</summary>
+<summary lang="ar">2. لماذا تنتهي <code>note()</code> بصمت قصير؟</summary>
+<summary lang="id">2. Mengapa <code>note()</code> berakhir dengan hening singkat?</summary><div class="answer" lang="en">So two equal notes in a row sound like two notes, not one long note.</div>
+<div class="answer" lang="ar">لتُسمع نغمتان متساويتان متتاليتان كنغمتين لا كنغمة طويلة واحدة.</div>
+<div class="answer" lang="id">Agar dua nada yang sama berturut-turut terdengar sebagai dua nada, bukan satu nada panjang.</div></details>
+<details><summary lang="en">3. <code>beat</code> is 300. How long is <code>note(392, beat * 2)</code>?</summary>
+<summary lang="ar">3. قيمة <code>beat</code> هي 300. كم تدوم <code>note(392, beat * 2)</code>؟</summary>
+<summary lang="id">3. <code>beat</code> bernilai 300. Berapa lama <code>note(392, beat * 2)</code>?</summary><div class="answer" lang="en">600 ms.</div>
+<div class="answer" lang="ar">600 ms.</div>
+<div class="answer" lang="id">600 ms.</div></details>
+<details><summary lang="en">4. You want the song twice as fast. What do you change?</summary>
+<summary lang="ar">4. تريد الأغنية أسرع بمرتين. ماذا تغيّر؟</summary>
+<summary lang="id">4. Kamu ingin lagunya dua kali lebih cepat. Apa yang diubah?</summary><div class="answer" lang="en">Make <code>beat</code> half as big, for example 300 → 150.</div>
+<div class="answer" lang="ar">اجعل <code>beat</code> نصف قيمته، مثلاً 300 ← 150.</div>
+<div class="answer" lang="id">Buat <code>beat</code> separuhnya, misalnya 300 → 150.</div></details>
+<details><summary lang="en">5. With INPUT_PULLUP, what does <code>digitalRead</code> give when the button is pressed?</summary>
+<summary lang="ar">5. مع INPUT_PULLUP، ماذا تعطي <code>digitalRead</code> عندما يُضغط الزر؟</summary>
+<summary lang="id">5. Dengan INPUT_PULLUP, apa yang diberikan <code>digitalRead</code> saat tombol ditekan?</summary><div class="answer" lang="en">LOW (0).</div>
+<div class="answer" lang="ar">LOW (0).</div>
+<div class="answer" lang="id">LOW (0).</div></details>
+<h3 lang="en">Cheat sheet</h3>
+<h3 lang="ar">ورقة الملخص</h3>
+<h3 lang="id">Contekan</h3>
+<div class="scroll">
+<table class="cheat"><tbody>
+<tr><td>C4 D4 E4 F4 G4 A4 B4 C5</td><td lang="en">262 294 330 349 392 440 494 523 Hz</td>
+<td lang="ar">262 294 330 349 392 440 494 523 Hz</td>
+<td lang="id">262 294 330 349 392 440 494 523 Hz</td></tr>
+<tr><td><code>void note(int f, int ms)</code></td><td lang="en">Your function: tone, delay, noTone, short delay</td>
+<td lang="ar">دالتك: tone، delay، noTone، delay قصير</td>
+<td lang="id">Fungsimu: tone, delay, noTone, delay singkat</td></tr>
+<tr><td><code>int beat = 300;</code></td><td lang="en">One number for the speed of the song</td>
+<td lang="ar">رقم واحد لسرعة الأغنية</td>
+<td lang="id">Satu angka untuk kecepatan lagu</td></tr>
+<tr><td><code>delay(beat * 2)</code></td><td lang="en">A rest of two beats</td>
+<td lang="ar">استراحة بطول نبضتين</td>
+<td lang="id">Jeda dua ketukan</td></tr>
+<tr><td lang="en">Button pressed?</td>
+<td lang="ar">هل الزر مضغوط؟</td>
+<td lang="id">Tombol ditekan?</td><td lang="en"><code>digitalRead(button) == LOW</code> (with INPUT_PULLUP)</td>
+<td lang="ar"><code>digitalRead(button) == LOW</code> (مع INPUT_PULLUP)</td>
+<td lang="id"><code>digitalRead(button) == LOW</code> (dengan INPUT_PULLUP)</td></tr>
+</tbody></table>
+</div>
+</section>
+<nav aria-label="Next and previous lessons" class="pager" data-label-ar="الدرس السابق والتالي" data-label-id="Pelajaran sebelumnya dan berikutnya">
+<a href="4-1-buzzer-beeps.html" lang="en"><small>← Previous lesson</small>4.1 Buzzer: beeps and alarms</a>
+<a href="4-1-buzzer-beeps.html" lang="ar"><small>→ الدرس السابق</small>4.1 الجرس: صفّارات وإنذارات</a>
+<a href="4-1-buzzer-beeps.html" lang="id"><small>← Pelajaran sebelumnya</small>4.1 Buzzer: bip dan alarm</a>
+<a class="next" href="4-3-servo-motor.html" lang="en"><small>Next lesson →</small>4.3 Servo motor</a>
+<a class="next" href="4-3-servo-motor.html" lang="ar"><small>الدرس التالي ←</small>4.3 محرك سيرفو</a>
+<a class="next" href="4-3-servo-motor.html" lang="id"><small>Pelajaran berikutnya →</small>4.3 Motor servo</a>
+</nav>
+<footer lang="en">Arduino · Part 4 · Lesson 4.2</footer>
+<footer lang="ar">Arduino · الجزء 4 · الدرس 4.2</footer>
+<footer lang="id">Arduino · Bagian 4 · Pelajaran 4.2</footer>
 </div>
 <script src="../assets/common.js"></script>
 <script src="../assets/circuit.js"></script>
@@ -265,11 +494,11 @@ void loop() {
 (function () {
   "use strict";
   Circuit.wiring(document.getElementById("wiring42"), { uno: { x: 20, y: 60 }, bb: { x: 330, y: 50 },
-    parts: [ { type: "button", a: "3e", b: "5e", label: "S1" }, { type: "buzzer", plus: "16e", minus: "19e", label: "BZ1 buzzer" } ],
+    parts: [ { type: "button", a: "3e", b: "5e", label: "S1" }, { type: "buzzer", plus: "16e", minus: "19e", label: I18N.t({"en":"BZ1 buzzer","ar":"جرس BZ1","id":"buzzer BZ1"}) } ],
     wires: [ { from: "D2", to: "3a", color: "#2563C9", lane: 0, n: 1 }, { from: "5a", to: "T-5", color: "#1B2A41", n: 2 },
              { from: "D8", to: "16a", color: "#D9621E", lane: 1, n: 3 }, { from: "19a", to: "T-19", color: "#1B2A41", n: 4 },
              { from: "GND", to: "T-28", color: "#1B2A41", lane: 2, n: 5 } ] });
-  Circuit.pinmap(document.getElementById("pins42"), { y: 120, pins: [ { pin: "GND", text: "− rail (button + buzzer)", color: "#1B2A41" }, { pin: "D8", text: "buzzer + leg", color: "#D9621E" }, { pin: "D2", text: "button S1 (INPUT_PULLUP)", color: "#2563C9" } ] });
+  Circuit.pinmap(document.getElementById("pins42"), { y: 120, pins: [ { pin: "GND", text: I18N.t({"en":"− rail (button + buzzer)","ar":"سكة − (الزر + الجرس)","id":"rel − (tombol + buzzer)"}), color: "#1B2A41" }, { pin: "D8", text: I18N.t({"en":"buzzer + leg","ar":"رجل + للجرس","id":"kaki + buzzer"}), color: "#D9621E" }, { pin: "D2", text: I18N.t({"en":"button S1 (INPUT_PULLUP)","ar":"الزر S1 (INPUT_PULLUP)","id":"tombol S1 (INPUT_PULLUP)"}), color: "#2563C9" } ] });
 
   var actx = null;
   function play(f, ms) {
@@ -286,8 +515,8 @@ void loop() {
   KEYS.forEach(function (k) {
     var b = document.createElement("button");
     b.type = "button";
-    b.innerHTML = k[0] + "<small>" + k[1] + " Hz</small>";
-    b.setAttribute("aria-label", "Play " + k[0] + ", " + k[1] + " hertz");
+    I18N.f({en:"{n}<small>{f} Hz</small>",ar:"{n}<small>{f} Hz</small>",id:"{n}<small>{f} Hz</small>"},{n:k[0],f:k[1]});
+    b.setAttribute("aria-label", I18N.f({en:"Play {n}, {f} hertz",ar:"اعزف {n}، {f} هرتز",id:"Mainkan {n}, {f} hertz"},{n:k[0],f:k[1]}));
     b.addEventListener("click", function () {
       play(k[1], 400);
       b.classList.add("down"); setTimeout(function () { b.classList.remove("down"); }, 200);
@@ -306,95 +535,92 @@ void loop() {
   var BUZ = { type: "buzzer", pin: 8, label: "buzzer" }, BTN = { type: "button", pin: 2, label: "button" };
   function near(a, b, tol) { return Math.abs(a - b) <= (tol || 2); }
   function freqs(n) { return n.map(function (x) { return x.f; }); }
-  function list(n) { return n.slice(0, 8).map(function (x) { return x.f + " Hz (" + Math.round(x.len) + " ms)"; }).join(", ") || "no sound"; }
+  function list(n) { return n.slice(0, 8).map(function (x) { return x.f + " Hz (" + Math.round(x.len) + " ms)"; }).join(", ") || I18N.t({"en":"no sound","ar":"لا صوت","id":"tanpa suara"}); }
   var NOTE_FN = "const int buzzer = 8;\n\nvoid note(int f, int ms) {\n  tone(buzzer, f);\n  delay(ms * 9 / 10);\n  noTone(buzzer);\n  delay(ms / 10);\n}\n\n";
 
   TaskKit.mount(document.getElementById("turn-button"), {
     id: "arduino-4-2-turn-button", kind: "turn",
-    title: "Two-sound button",
-    html: "<p>When the button is <b>pressed</b>, play <b>880 Hz</b>. When it is <b>not pressed</b>, play a quiet low hum of <b>220 Hz</b>. Hold the button while it runs to try it.</p>",
+    title: I18N.t({"en":"Two-sound button","ar":"زر بصوتين","id":"Tombol dua suara"}),
+    html: I18N.t({"en":"<p>When the button is <b>pressed</b>, play <b>880 Hz</b>. When it is <b>not pressed</b>, play a quiet low hum of <b>220 Hz</b>. Hold the button while it runs to try it.</p>","ar":"<p>عندما <b>يُضغط</b> الزر اعزف <b>880 Hz</b>. وعندما <b>لا يُضغط</b> اعزف همهمة منخفضة هادئة <b>220 Hz</b>. أبقِ الزر مضغوطاً أثناء التشغيل لتجرّب.</p>","id":"<p>Saat tombol <b>ditekan</b>, mainkan <b>880 Hz</b>. Saat <b>tidak ditekan</b>, mainkan dengung rendah pelan <b>220 Hz</b>. Tahan tombol saat berjalan untuk mencobanya.</p>"}),
     parts: [BTN, BUZ],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: a low hum, and a high sound while you hold the button.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: a low hum, and a high sound while you hold the button.","ar":"النتيجة: همهمة منخفضة، وصوت حاد أثناء إبقاء الزر مضغوطاً.","id":"Hasil: dengung rendah, dan suara tinggi saat kamu menahan tombol."}),
     starter: "const int buzzer = 8;\nconst int button = 2;\n\nvoid setup() {\n  pinMode(button, INPUT_PULLUP);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 5, presses: [{ pin: 2, at: 300, dur: 400 }], untilMs: 1000 },
     hints: ["if (digitalRead(button) == LOW) { ... } else { ... }", "Pressed: tone(buzzer, 880); not pressed: tone(buzzer, 220);"],
     checks: [
-      { label: "Not pressed: 220 Hz", test: function (r) { return r.toneAt(8, 150) === 220 && r.toneAt(8, 900) === 220 || "Not pressed, the buzzer plays " + (r.toneAt(8, 150) || "nothing") + "."; } },
-      { label: "Pressed: 880 Hz", test: function (r) { return r.toneAt(8, 500) === 880 || "While pressed, the buzzer plays " + (r.toneAt(8, 500) || "nothing") + ". Pressed = LOW."; } },
-      { label: "Button is <code>INPUT_PULLUP</code>", test: function (r) { return r.modes[2] === 2 || "pinMode(button, INPUT_PULLUP);"; } }
+      { label: I18N.t({"en":"Not pressed: 220 Hz","ar":"غير مضغوط: 220 Hz","id":"Tidak ditekan: 220 Hz"}), test: function (r) { return r.toneAt(8, 150) === 220 && r.toneAt(8, 900) === 220 || I18N.f({en:"Not pressed, the buzzer plays {x}.",ar:"عند عدم الضغط يعزف الجرس {x}.",id:"Saat tidak ditekan, buzzer memainkan {x}."},{x:(r.toneAt(8, 150) || "-")}); } },
+      { label: I18N.t({"en":"Pressed: 880 Hz","ar":"مضغوط: 880 Hz","id":"Ditekan: 880 Hz"}), test: function (r) { return r.toneAt(8, 500) === 880 || I18N.f({en:"While pressed, the buzzer plays {x}. Pressed = LOW.",ar:"أثناء الضغط يعزف الجرس {x}. المضغوط = LOW.",id:"Saat ditekan, buzzer memainkan {x}. Ditekan = LOW."},{x:(r.toneAt(8, 500) || "-")}); } },
+      { label: I18N.t({"en":"Button is <code>INPUT_PULLUP</code>","ar":"الزر <code>INPUT_PULLUP</code>","id":"Tombol memakai <code>INPUT_PULLUP</code>"}), test: function (r) { return r.modes[2] === 2 || "pinMode(button, INPUT_PULLUP);"; } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-scale"), {
     id: "arduino-4-2-turn-scale", kind: "turn",
-    title: "Play the scale",
-    html: "<p>Play all 8 notes from C4 up to C5 (see the table). Each note: <code>tone(buzzer, f, 200);</code> then <code>delay(250);</code>. Print the note name when it starts. After C5, wait 1 second.</p>",
+    title: I18N.t({"en":"Play the scale","ar":"اعزف السلّم","id":"Mainkan tangga nada"}),
+    html: I18N.t({"en":"<p>Play all 8 notes from C4 up to C5 (see the table). Each note: <code>tone(buzzer, f, 200);</code> then <code>delay(250);</code>. Print the note name when it starts. After C5, wait 1 second.</p>","ar":"<p>اعزف النغمات الثماني من C4 إلى C5 (انظر الجدول). كل نغمة: <code>tone(buzzer, f, 200);</code> ثم <code>delay(250);</code>. اطبع اسم النغمة عند بدايتها. بعد C5 انتظر ثانية واحدة.</p>","id":"<p>Mainkan 8 nada dari C4 sampai C5 (lihat tabel). Tiap nada: <code>tone(buzzer, f, 200);</code> lalu <code>delay(250);</code>. Cetak nama nada saat dimulai. Setelah C5, tunggu 1 detik.</p>"}),
     parts: [BUZ],
-    example: "C4\nD4\nE4\nF4\nG4\nA4\nB4\nC5", exampleTitle: "Your Serial Monitor should show (then it repeats):",
+    example: "C4\nD4\nE4\nF4\nG4\nA4\nB4\nC5", exampleTitle: I18N.t({"en":"Your Serial Monitor should show (then it repeats):","ar":"يجب أن يعرض Serial Monitor (ثم يتكرر):","id":"Serial Monitor harus menampilkan (lalu berulang):"}),
     starter: "const int buzzer = 8;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(\"C4\");\n  tone(buzzer, 262, 200);\n  delay(250);\n\n}\n",
     run: { loops: 1 },
-    hints: ["Copy the three lines 7 times and change the name and the number.", "D4 294, E4 330, F4 349, G4 392, A4 440, B4 494, C5 523. At the end: delay(1000);"],
+    hints: [I18N.t({"en":"Copy the three lines 7 times and change the name and the number.","ar":"انسخ الأسطر الثلاثة 7 مرات وغيّر الاسم والرقم.","id":"Salin tiga baris itu 7 kali dan ubah nama dan angkanya."}), "D4 294, E4 330, F4 349, G4 392, A4 440, B4 494, C5 523. At the end: delay(1000);"],
     checks: [
-      { label: "Prints C4 … C5, one per line", test: h.outIs("C4\nD4\nE4\nF4\nG4\nA4\nB4\nC5") },
-      { label: "Plays 262, 294, 330, 349, 392, 440, 494, 523 Hz", test: function (r) { var f = freqs(r.notes(8)), W = [262, 294, 330, 349, 392, 440, 494, 523]; return f.join() === W.join() || "Your notes: " + f.join(", "); } },
-      { label: "Each note 200 ms, one every 250 ms", test: function (r) { var n = r.notes(8); return n.length === 8 && n.every(function (x, i) { return near(x.len, 200) && near(x.t, i * 250); }) || "Your sounds: " + list(n); } },
-      { label: "1 second of silence at the end", test: function (r) { return r.time >= 2990 && r.toneAt(8, 2900) === 0 || "Add delay(1000); after the last note."; } }
+      { label: I18N.t({"en":"Prints C4 … C5, one per line","ar":"يطبع C4 … C5، واحدة في كل سطر","id":"Mencetak C4 … C5, satu per baris"}), test: h.outIs("C4\nD4\nE4\nF4\nG4\nA4\nB4\nC5") },
+      { label: I18N.t({"en":"Plays 262, 294, 330, 349, 392, 440, 494, 523 Hz","ar":"يعزف 262 و294 و330 و349 و392 و440 و494 و523 Hz","id":"Memainkan 262, 294, 330, 349, 392, 440, 494, 523 Hz"}), test: function (r) { var f = freqs(r.notes(8)), W = [262, 294, 330, 349, 392, 440, 494, 523]; return f.join() === W.join() || I18N.f({en:"Your notes: {l}",ar:"نغماتك: {l}",id:"Nadamu: {l}"},{l:f.join(", ")}); } },
+      { label: I18N.t({"en":"Each note 200 ms, one every 250 ms","ar":"كل نغمة 200 ms، ونغمة كل 250 ms","id":"Tiap nada 200 ms, satu setiap 250 ms"}), test: function (r) { var n = r.notes(8); return n.length === 8 && n.every(function (x, i) { return near(x.len, 200) && near(x.t, i * 250); }) || I18N.f({en:"Your sounds: {l}",ar:"أصواتك: {l}",id:"Suaramu: {l}"},{l:list(n)}); } },
+      { label: I18N.t({"en":"1 second of silence at the end","ar":"ثانية واحدة من الصمت في النهاية","id":"1 detik hening di akhir"}), test: function (r) { return r.time >= 2990 && r.toneAt(8, 2900) === 0 || I18N.t({"en":"Add delay(1000); after the last note.","ar":"أضف delay(1000); بعد آخر نغمة.","id":"Tambahkan delay(1000); setelah nada terakhir."}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("turn-twinkle"), {
     id: "arduino-4-2-turn-twinkle", kind: "turn",
-    title: "Twinkle, twinkle",
-    html: "<p>Use <code>note()</code> to play the start of <i>Twinkle, Twinkle, Little Star</i>: <b>C C G G A A G</b>. Every note is 400 ms, but the last G is <b>800 ms</b>. Then wait 1 second.</p>",
+    title: I18N.t({"en":"Twinkle, twinkle","ar":"لمعي لمعي يا نجمة","id":"Twinkle, twinkle"}),
+    html: I18N.t({"en":"<p>Use <code>note()</code> to play the start of <i>Twinkle, Twinkle, Little Star</i>: <b>C C G G A A G</b>. Every note is 400 ms, but the last G is <b>800 ms</b>. Then wait 1 second.</p>","ar":"<p>استخدم <code>note()</code> لتعزف بداية <i>Twinkle, Twinkle, Little Star</i>: <b>C C G G A A G</b>. كل نغمة 400 ms، لكن آخر G مدتها <b>800 ms</b>. ثم انتظر ثانية واحدة.</p>","id":"<p>Pakai <code>note()</code> untuk memainkan awal <i>Twinkle, Twinkle, Little Star</i>: <b>C C G G A A G</b>. Tiap nada 400 ms, tetapi G terakhir <b>800 ms</b>. Lalu tunggu 1 detik.</p>"}),
     parts: [BUZ],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: you hear the tune, and every note sounds on its own.",
-    exampleNote: "C = 262, G = 392, A = 440. Seven notes: 262, 262, 392, 392, 440, 440, 392.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: you hear the tune, and every note sounds on its own.","ar":"النتيجة: تسمع اللحن، وكل نغمة تُسمع وحدها.","id":"Hasil: kamu mendengar lagunya, dan tiap nada terdengar sendiri."}),
+    exampleNote: I18N.t({"en":"C = 262, G = 392, A = 440. Seven notes: 262, 262, 392, 392, 440, 440, 392.","ar":"C = 262، G = 392، A = 440. سبع نغمات: 262، 262، 392، 392، 440، 440، 392.","id":"C = 262, G = 392, A = 440. Tujuh nada: 262, 262, 392, 392, 440, 440, 392."}),
     starter: NOTE_FN + "void setup() {\n}\n\nvoid loop() {\n  note(262, 400);\n\n}\n",
     run: { loops: 1 },
-    hints: ["note(262, 400); note(262, 400); note(392, 400); …", "The last one is note(392, 800); then delay(1000);"],
+    hints: ["note(262, 400); note(262, 400); note(392, 400); …", I18N.t({"en":"The last one is note(392, 800); then delay(1000);","ar":"الأخيرة هي note(392, 800); ثم delay(1000);","id":"Yang terakhir adalah note(392, 800); lalu delay(1000);"})],
     checks: [
-      { label: "Plays C C G G A A G (262 262 392 392 440 440 392)", test: function (r) { var f = freqs(r.notes(8)); return f.join() === "262,262,392,392,440,440,392" || "Your notes: " + f.join(", ") + (f.length < 7 ? ". Two equal notes need a silence between them: keep noTone in note()." : ""); } },
-      { label: "The last G is twice as long", test: function (r) { var n = r.notes(8); return n.length === 7 && near(n[6].len, 720, 3) && near(n[0].len, 360, 3) || "Your sounds: " + list(n); } },
-      { label: "Uses your <code>note()</code> function", test: function (r) { return (r.calls.note || 0) >= 7 || "Call note(...) once for each of the 7 notes."; } }
+      { label: I18N.t({"en":"Plays C C G G A A G (262 262 392 392 440 440 392)","ar":"يعزف C C G G A A G (262 262 392 392 440 440 392)","id":"Memainkan C C G G A A G (262 262 392 392 440 440 392)"}), test: function (r) { var f = freqs(r.notes(8)); return f.join() === "262,262,392,392,440,440,392" || I18N.f({en:"Your notes: {l}",ar:"نغماتك: {l}",id:"Nadamu: {l}"},{l:f.join(", ")}) + (f.length < 7 ? I18N.t({"en":". Two equal notes need a silence between them: keep noTone in note().","ar":". تحتاج نغمتان متساويتان إلى صمت بينهما: أبقِ noTone في note().","id":". Dua nada yang sama butuh hening di antaranya: pertahankan noTone di note()."}) : ""); } },
+      { label: I18N.t({"en":"The last G is twice as long","ar":"آخر G أطول بمرتين","id":"G terakhir dua kali lebih panjang"}), test: function (r) { var n = r.notes(8); return n.length === 7 && near(n[6].len, 720, 3) && near(n[0].len, 360, 3) || I18N.f({en:"Your sounds: {l}",ar:"أصواتك: {l}",id:"Suaramu: {l}"},{l:list(n)}); } },
+      { label: I18N.t({"en":"Uses your <code>note()</code> function","ar":"يستخدم دالتك <code>note()</code>","id":"Memakai fungsi <code>note()</code>-mu"}), test: function (r) { return (r.calls.note || 0) >= 7 || I18N.t({"en":"Call note(...) once for each of the 7 notes.","ar":"استدعِ note(...) مرة لكل نغمة من النغمات السبع.","id":"Panggil note(...) sekali untuk tiap dari 7 nada."}); } }
     ]
   });
 
   var ODE = [330, 330, 349, 392, 392, 349, 330, 294, 262, 262, 294, 330, 330, 294, 294];
   TaskKit.mount(document.getElementById("turn-tempo"), {
     id: "arduino-4-2-turn-tempo", kind: "turn",
-    title: "Ode to Joy, any speed",
-    html: "<p>Play this tune by Beethoven with <code>int beat = 300;</code>. All notes are <b>1 beat</b>, the last D is <b>2 beats</b>. Then a rest of 4 beats. Use only <code>beat</code> for the lengths: the checker changes it to 150 and the song must get twice as fast.</p>" +
-      "<p><b>E E F G &nbsp; G F E D &nbsp; C C D E &nbsp; E D D</b> (C 262, D 294, E 330, F 349, G 392)</p>",
+    title: I18N.t({"en":"Ode to Joy, any speed","ar":"نشيد الفرح، بأي سرعة","id":"Ode to Joy, kecepatan apa pun"}),
+    html: I18N.t({"en":"<p>Play this tune by Beethoven with <code>int beat = 300;</code>. All notes are <b>1 beat</b>, the last D is <b>2 beats</b>. Then a rest of 4 beats. Use only <code>beat</code> for the lengths: the checker changes it to 150 and the song must get twice as fast.</p><p><b>E E F G &nbsp; G F E D &nbsp; C C D E &nbsp; E D D</b> (C 262, D 294, E 330, F 349, G 392)</p>","ar":"<p>اعزف هذا اللحن لبيتهوفن بـ <code>int beat = 300;</code>. كل النغمات <b>نبضة واحدة</b>، وآخر D هي <b>نبضتان</b>. ثم استراحة 4 نبضات. استخدم <code>beat</code> فقط للأطوال: يغيّره المدقق إلى 150 ويجب أن تصبح الأغنية أسرع بمرتين.</p><p><b>E E F G &nbsp; G F E D &nbsp; C C D E &nbsp; E D D</b> (C 262، D 294، E 330، F 349، G 392)</p>","id":"<p>Mainkan lagu Beethoven ini dengan <code>int beat = 300;</code>. Semua nada <b>1 ketukan</b>, D terakhir <b>2 ketukan</b>. Lalu jeda 4 ketukan. Pakai hanya <code>beat</code> untuk panjangnya: pemeriksa mengubahnya ke 150 dan lagunya harus dua kali lebih cepat.</p><p><b>E E F G &nbsp; G F E D &nbsp; C C D E &nbsp; E D D</b> (C 262, D 294, E 330, F 349, G 392)</p>"}),
     parts: [BUZ],
-    example: "(nothing in the Serial Monitor)", exampleTitle: "Result: you hear the tune. With beat = 150 it is twice as fast.",
+    example: "(nothing in the Serial Monitor)", exampleTitle: I18N.t({"en":"Result: you hear the tune. With beat = 150 it is twice as fast.","ar":"النتيجة: تسمع اللحن. مع beat = 150 يصبح أسرع بمرتين.","id":"Hasil: kamu mendengar lagunya. Dengan beat = 150 ia dua kali lebih cepat."}),
     starter: NOTE_FN + "int beat = 300;\n\nvoid setup() {\n}\n\nvoid loop() {\n  note(330, beat);\n  note(330, beat);\n\n}\n",
     run: { loops: 1 },
-    hints: ["The 15 notes: 330 330 349 392 392 349 330 294 262 262 294 330 330 294 294.", "The last one: note(294, beat * 2); then delay(beat * 4);", "Never write 300 inside loop(): always beat."],
+    hints: [I18N.t({"en":"The 15 notes: 330 330 349 392 392 349 330 294 262 262 294 330 330 294 294.","ar":"النغمات الـ 15: 330 330 349 392 392 349 330 294 262 262 294 330 330 294 294.","id":"15 nada: 330 330 349 392 392 349 330 294 262 262 294 330 330 294 294."}), I18N.t({"en":"The last one: note(294, beat * 2); then delay(beat * 4);","ar":"الأخيرة: note(294, beat * 2); ثم delay(beat * 4);","id":"Yang terakhir: note(294, beat * 2); lalu delay(beat * 4);"}), I18N.t({"en":"Never write 300 inside loop(): always beat.","ar":"لا تكتب 300 داخل loop() أبداً: اكتب beat دائماً.","id":"Jangan pernah menulis 300 di dalam loop(): selalu beat."})],
     checks: [
-      { label: "Plays the 15 notes in the right order", test: function (r) { var f = freqs(r.notes(8)); return f.join() === ODE.join() || "Your notes: " + f.join(", "); } },
-      { label: "Each note 1 beat, the last D 2 beats", test: function (r) { var n = r.notes(8); return n.length === 15 && n.slice(0, 14).every(function (x) { return near(x.len, 270, 3); }) && near(n[14].len, 540, 3) || "Your sounds: " + list(n) + " …"; } },
-      { label: "With <code>beat = 150</code> the whole song is twice as fast", test: function (r) { var rr = r.rerun(h.setVar("beat", 150)); if (rr.missing) return "Keep the line int beat = 300;"; if (rr.error) return rr.error.msg; return near(rr.time * 2, r.time, 12) && r.time > 5900 || "With beat = 150 the song takes " + Math.round(rr.time) + " ms instead of about " + Math.round(r.time / 2) + " ms. Use beat for every length and the rest."; } }
+      { label: I18N.t({"en":"Plays the 15 notes in the right order","ar":"يعزف النغمات الـ 15 بالترتيب الصحيح","id":"Memainkan 15 nada dalam urutan yang benar"}), test: function (r) { var f = freqs(r.notes(8)); return f.join() === ODE.join() || I18N.f({en:"Your notes: {l}",ar:"نغماتك: {l}",id:"Nadamu: {l}"},{l:f.join(", ")}); } },
+      { label: I18N.t({"en":"Each note 1 beat, the last D 2 beats","ar":"كل نغمة نبضة واحدة، وآخر D نبضتان","id":"Tiap nada 1 ketukan, D terakhir 2 ketukan"}), test: function (r) { var n = r.notes(8); return n.length === 15 && n.slice(0, 14).every(function (x) { return near(x.len, 270, 3); }) && near(n[14].len, 540, 3) || I18N.f({en:"Your sounds: {l} …",ar:"أصواتك: {l} …",id:"Suaramu: {l} …"},{l:list(n)}); } },
+      { label: I18N.t({"en":"With <code>beat = 150</code> the whole song is twice as fast","ar":"مع <code>beat = 150</code> تصبح الأغنية كلها أسرع بمرتين","id":"Dengan <code>beat = 150</code> seluruh lagu dua kali lebih cepat"}), test: function (r) { var rr = r.rerun(h.setVar("beat", 150)); if (rr.missing) return "Keep the line int beat = 300;"; if (rr.error) return rr.error.msg; return near(rr.time * 2, r.time, 12) && r.time > 5900 || I18N.f({en:"With beat = 150 the song takes {a} ms instead of about {b} ms. Use beat for every length and the rest.",ar:"مع beat = 150 تستغرق الأغنية {a} ms بدل نحو {b} ms. استخدم beat لكل طول وللاستراحة.",id:"Dengan beat = 150 lagu memakan {a} ms, bukan sekitar {b} ms. Pakai beat untuk setiap panjang dan jeda."},{a:Math.round(rr.time),b:Math.round(r.time / 2)}); } }
     ]
   });
 
   TaskKit.mount(document.getElementById("test-project"), {
     id: "arduino-4-2-test", kind: "project",
-    title: "Doorbell",
-    html: "<p>When the button on pin 2 is <b>pressed</b> (the moment it changes from not pressed to pressed):</p>" +
-      "<ol><li>Print <code>Ding dong!</code></li><li>Play <b>659 Hz for 400 ms</b> (ding), then <b>523 Hz for 600 ms</b> (dong). Use <code>note()</code>.</li></ol>" +
-      "<p>Holding the button down must play it <b>only once</b>. No sound when nobody presses.</p>",
+    title: I18N.t({"en":"Doorbell","ar":"جرس الباب","id":"Bel pintu"}),
+    html: I18N.t({"en":"<p>When the button on pin 2 is <b>pressed</b> (the moment it changes from not pressed to pressed):</p><ol><li>Print <code>Ding dong!</code></li><li>Play <b>659 Hz for 400 ms</b> (ding), then <b>523 Hz for 600 ms</b> (dong). Use <code>note()</code>.</li></ol><p>Holding the button down must play it <b>only once</b>. No sound when nobody presses.</p>","ar":"<p>عندما <b>يُضغط</b> الزر على الدبوس 2 (لحظة تحوّله من غير مضغوط إلى مضغوط):</p><ol><li>اطبع <code>Ding dong!</code></li><li>اعزف <b>659 Hz لمدة 400 ms</b> (دينغ)، ثم <b>523 Hz لمدة 600 ms</b> (دونغ). استخدم <code>note()</code>.</li></ol><p>إبقاء الزر مضغوطاً يجب أن يعزف <b>مرة واحدة فقط</b>. ولا صوت عندما لا يضغط أحد.</p>","id":"<p>Saat tombol di pin 2 <b>ditekan</b> (saat berubah dari tidak ditekan ke ditekan):</p><ol><li>Cetak <code>Ding dong!</code></li><li>Mainkan <b>659 Hz selama 400 ms</b> (ding), lalu <b>523 Hz selama 600 ms</b> (dong). Pakai <code>note()</code>.</li></ol><p>Menahan tombol harus memainkannya <b>hanya sekali</b>. Tidak ada suara saat tidak ada yang menekan.</p>"}),
     parts: [BTN, BUZ],
-    example: "Ding dong!\nDing dong!", exampleTitle: "When the checker presses the button twice (once long, once short), the Serial Monitor shows exactly:",
-    exampleNote: "Remember the last state of the button: int last = HIGH; Play when now == LOW and last == HIGH.",
+    example: "Ding dong!\nDing dong!", exampleTitle: I18N.t({"en":"When the checker presses the button twice (once long, once short), the Serial Monitor shows exactly:","ar":"عندما يضغط المدقق الزر مرتين (مرة طويلة ومرة قصيرة) يعرض Serial Monitor بالضبط:","id":"Saat pemeriksa menekan tombol dua kali (sekali lama, sekali singkat), Serial Monitor menampilkan persis:"}),
+    exampleNote: I18N.t({"en":"Remember the last state of the button: int last = HIGH; Play when now == LOW and last == HIGH.","ar":"تذكّر الحالة الأخيرة للزر: int last = HIGH; اعزف عندما now == LOW و last == HIGH.","id":"Ingat keadaan terakhir tombol: int last = HIGH; Mainkan saat now == LOW dan last == HIGH."}),
     starter: "// Doorbell\n" + NOTE_FN.replace("const int buzzer = 8;\n", "const int buzzer = 8;\nconst int button = 2;\n") + "void setup() {\n  Serial.begin(9600);\n  pinMode(button, INPUT_PULLUP);\n}\n\nvoid loop() {\n\n}\n",
     run: { loops: 5, presses: [{ pin: 2, at: 500, dur: 1600 }, { pin: 2, at: 3000, dur: 150 }], untilMs: 5000 },
-    hints: ["int last = HIGH; (at the top). In loop: int now = digitalRead(button);", "if (now == LOW && last == HIGH) { Serial.println(\"Ding dong!\"); note(659, 400); note(523, 600); }", "At the end of loop: last = now; delay(10);"],
+    hints: [I18N.t({"en":"int last = HIGH; (at the top). In loop: int now = digitalRead(button);","ar":"int last = HIGH; (في الأعلى). وفي loop: int now = digitalRead(button);","id":"int last = HIGH; (di atas). Di loop: int now = digitalRead(button);"}), "if (now == LOW && last == HIGH) { Serial.println(\"Ding dong!\"); note(659, 400); note(523, 600); }", I18N.t({"en":"At the end of loop: last = now; delay(10);","ar":"في نهاية loop: last = now; delay(10);","id":"Di akhir loop: last = now; delay(10);"})],
     checks: [
-      { label: "Prints <code>Ding dong!</code> exactly twice", test: function (r) { return h.outIs("Ding dong!\nDing dong!")(r) || "Got " + r.lines.length + " line(s): " + r.lines.slice(0, 4).join(" / "); } },
-      { label: "Silent before the first press", test: function (r) { return r.notes(8).every(function (x) { return x.t >= 500; }) || "The buzzer plays before anyone presses. Pressed = LOW."; } },
-      { label: "Ding (659 Hz) then dong (523 Hz), right after the press", test: function (r) { var n = r.notes(8); return n.length >= 2 && n[0].f === 659 && n[1].f === 523 && n[0].t < 560 && near(n[0].len, 360, 3) && near(n[1].len, 540, 3) || "Your first sounds: " + list(n); } },
-      { label: "Holding the button plays it only once", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t < 2900; }); return n.length === 2 || "While the button was held for 1.6 s you played " + n.length + " sounds. Play only when it changes to pressed."; } },
-      { label: "A second press plays it again", test: function (r) { var n = r.notes(8).filter(function (x) { return x.t >= 2900; }); return n.length === 2 && n[0].f === 659 || "After the second press: " + list(n); } }
+      { label: I18N.t({"en":"Prints <code>Ding dong!</code> exactly twice","ar":"يطبع <code>Ding dong!</code> مرتين بالضبط","id":"Mencetak <code>Ding dong!</code> tepat dua kali"}), test: function (r) { return h.outIs("Ding dong!\nDing dong!")(r) || I18N.f({en:"Got {n} line(s): {l}",ar:"حصلت على {n} سطر: {l}",id:"Dapat {n} baris: {l}"},{n:r.lines.length,l:r.lines.slice(0, 4).join(" / ")}); } },
+      { label: I18N.t({"en":"Silent before the first press","ar":"صامت قبل أول ضغطة","id":"Hening sebelum tekanan pertama"}), test: function (r) { return r.notes(8).every(function (x) { return x.t >= 500; }) || I18N.t({"en":"The buzzer plays before anyone presses. Pressed = LOW.","ar":"يعزف الجرس قبل أن يضغط أحد. المضغوط = LOW.","id":"Buzzer berbunyi sebelum ada yang menekan. Ditekan = LOW."}); } },
+      { label: I18N.t({"en":"Ding (659 Hz) then dong (523 Hz), right after the press","ar":"دينغ (659 Hz) ثم دونغ (523 Hz)، مباشرة بعد الضغطة","id":"Ding (659 Hz) lalu dong (523 Hz), tepat setelah tekanan"}), test: function (r) { var n = r.notes(8); return n.length >= 2 && n[0].f === 659 && n[1].f === 523 && n[0].t < 560 && near(n[0].len, 360, 3) && near(n[1].len, 540, 3) || "Your first sounds: " + list(n); } },
+      { label: I18N.t({"en":"Holding the button plays it only once","ar":"إبقاء الزر مضغوطاً يعزفها مرة واحدة فقط","id":"Menahan tombol memainkannya hanya sekali"}), test: function (r) { var n = r.notes(8).filter(function (x) { return x.t < 2900; }); return n.length === 2 || "While the button was held for 1.6 s you played " + n.length + " sounds. Play only when it changes to pressed."; } },
+      { label: I18N.t({"en":"A second press plays it again","ar":"الضغطة الثانية تعزفها من جديد","id":"Tekanan kedua memainkannya lagi"}), test: function (r) { var n = r.notes(8).filter(function (x) { return x.t >= 2900; }); return n.length === 2 && n[0].f === 659 || "After the second press: " + list(n); } }
     ]
   });
 })();
