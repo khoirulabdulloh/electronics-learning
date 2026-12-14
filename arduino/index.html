@@ -1,144 +1,384 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<html data-i18n="en ar id" data-title-ar="Arduino للمبتدئين" data-title-id="Arduino untuk pemula" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<link href="../assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <title>Arduino for Beginners</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="../assets/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><a href="../index.html">&larr; All courses</a><span class="crumb">Arduino</span></div>
-  <header class="hero">
-    <div>
-      <span class="part-num">Arduino module</span>
-      <h1>Arduino for beginners</h1>
-      <p>Learn to build and program small electronic projects, step by step. Every lesson works with a <mark>real Arduino kit</mark> or in <mark>Tinkercad</mark> on any computer.</p>
-      <p>Start with Part 0. Do the lessons in order.</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-        <rect x="20" y="30" width="150" height="110" rx="10" fill="#00878F"/>
-        <rect x="10" y="50" width="28" height="26" fill="#B8C2CF"/>
-        <rect x="70" y="36" width="90" height="10" fill="#1B2A41"/>
-        <rect x="80" y="126" width="80" height="10" fill="#1B2A41"/>
-        <rect x="76" y="92" width="70" height="18" fill="#1B2A41"/>
-        <text x="95" y="80" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">UNO</text>
-        <rect x="190" y="30" width="134" height="110" rx="8" fill="#17212F"/>
-        <text x="200" y="50" font-size="10" fill="#8B98A9">Serial Monitor</text>
-        <g font-family="Consolas, monospace" font-size="11" fill="#9ECE6A"><text x="200" y="72">Hello!</text><text x="200" y="90">Button: pressed</text><text x="200" y="108">Light: 512</text><text x="200" y="126">Temp: 24 C</text></g>
-        <circle cx="60" cy="182" r="14" fill="#E2412E"/><rect x="56" y="196" width="3" height="16" fill="#8C99AB"/><rect x="62" y="196" width="3" height="16" fill="#8C99AB"/>
-        <rect x="110" y="172" width="36" height="16" rx="3" fill="#C79A5A"/>
-        <rect x="180" y="168" width="30" height="30" rx="4" fill="#B8C2CF"/><circle cx="195" cy="183" r="8" fill="#1B2A41"/>
-        <circle cx="260" cy="183" r="15" fill="#1B2A41"/><rect x="258" y="164" width="4" height="12" fill="#FFE45C"/>
-      </svg>
-    </div>
-  </header>
-
-  <section class="part" id="part0">
-    <span class="part-num">Part 0</span>
-    <h2>Getting ready</h2>
-    <p class="lead">Install the tools, try your first simulation, and meet the board.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="0-1-install-arduino-ide.html"><b>Lesson 0.1</b><h4>Install Arduino IDE 2</h4><p>Download and install on Windows or Mac. Tour of the program. First upload.</p></a>
-      <a class="lesson-card" href="0-2-tinkercad-first-simulation.html"><b>Lesson 0.2</b><h4>Tinkercad: your first simulation</h4><p>Join your class, make a circuit, write code and see it in the Serial Monitor.</p></a>
-      <a class="lesson-card" href="0-3-board-and-breadboard.html"><b>Lesson 0.3</b><h4>Meet your board and breadboard</h4><p>Pins, power and the hidden strips inside a breadboard.</p></a>
-    </div>
-  </section>
-
-  <section class="part" id="part1">
-    <span class="part-num">Part 1</span>
-    <h2>Code basics</h2>
-    <p class="lead">Learn to program with small projects. Everything shows up in the Serial Monitor. No wiring needed.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="1-1-talk-to-your-computer.html"><b>Lesson 1.1</b><h4>Talk to your computer</h4><p>setup() and loop(), print and println, your name card, and a bug hunt.</p></a>
-      <a class="lesson-card" href="1-2-variables-and-maths.html"><b>Lesson 1.2</b><h4>Variables and maths</h4><p>Boxes with names, maths and its surprises, a seconds counter, your age in days.</p></a>
-      <a class="lesson-card" href="1-3-making-decisions.html"><b>Lesson 1.3</b><h4>Making decisions</h4><p>if and else, comparing values, weather advice, an even/odd blinker.</p></a>
-      <a class="lesson-card" href="1-4-loops.html"><b>Lesson 1.4</b><h4>Loops</h4><p>for and while, a times table and a rocket countdown.</p></a>
-      <a class="lesson-card" href="1-5-type-to-your-board.html"><b>Lesson 1.5</b><h4>Type to your board</h4><p>Read numbers you type, random numbers, a guessing game.</p></a>
-      <a class="lesson-card" href="1-6-your-own-functions.html"><b>Lesson 1.6</b><h4>Your own functions</h4><p>Make and call functions, an SOS light, functions that answer.</p></a>
-    </div>
-  </section>
-
-  <section class="part" id="part2">
-    <span class="part-num">Part 2</span>
-    <h2>Light and switches</h2>
-    <p class="lead">Build real circuits on the breadboard: LEDs, dimming and push buttons.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="2-1-first-led-circuit.html"><b>Lesson 2.1</b><h4>Your first LED circuit</h4><p>LED and resistor, schematic and wiring, blink an LED on pin 9.</p></a>
-      <a class="lesson-card" href="2-2-traffic-light.html"><b>Lesson 2.2</b><h4>Many LEDs: traffic light</h4><p>Three LEDs, a traffic light sequence and a running light with a for loop.</p></a>
-      <a class="lesson-card" href="2-3-dimming-with-pwm.html"><b>Lesson 2.3</b><h4>Dimming with PWM</h4><p>analogWrite, ~ pins, fading and a sunrise lamp.</p></a>
-      <a class="lesson-card" href="2-4-push-button.html"><b>Lesson 2.4</b><h4>Push button</h4><p>digitalRead, INPUT_PULLUP, counting presses and an on/off switch.</p></a>
-      <a class="lesson-card" href="2-5-switch-bouncing.html"><b>Lesson 2.5</b><h4>Switch bouncing</h4><p>See the bounce on an oscilloscope and fix it with debouncing.</p></a>
-    </div>
-  </section>
-
-  <section class="part" id="part3">
-    <span class="part-num">Part 3</span>
-    <h2>Sensors</h2>
-    <p class="lead">Measure the world: a knob, light and temperature, with analogRead and the Serial Plotter.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="3-1-turn-a-knob.html"><b>Lesson 3.1</b><h4>Turn a knob</h4><p>Potentiometer, analogRead, volts, Serial Plotter and map().</p></a>
-      <a class="lesson-card" href="3-2-light-sensor.html"><b>Lesson 3.2</b><h4>Light sensor</h4><p>LDR, voltage divider, dark or bright, automatic night light.</p></a>
-      <a class="lesson-card" href="3-3-temperature-sensor.html"><b>Lesson 3.3</b><h4>Temperature sensor</h4><p>TMP36, reading to °C, heat warning, comfort thermometer.</p></a>
-      <a class="lesson-card" href="3-4-make-readings-useful.html"><b>Lesson 3.4</b><h4>Make readings useful</h4><p>Average, Serial Plotter, two thresholds, smoothing, mini weather station.</p></a>
-    </div>
-  </section>
-
-  <section class="part" id="part4">
-    <span class="part-num">Part 4</span>
-    <h2>Sound and motion</h2>
-    <p class="lead">Make your projects beep, play music and move: a buzzer, a servo and a DC motor with a motor driver.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="4-1-buzzer-beeps.html"><b>Lesson 4.1</b><h4>Buzzer: beeps and alarms</h4><p>tone(), frequency, beeps with a length, a siren, parking sensor.</p></a>
-      <a class="lesson-card" href="4-2-play-a-tune.html"><b>Lesson 4.2</b><h4>Play a tune</h4><p>Notes as numbers, a note() function, tempo, doorbell.</p></a>
-      <a class="lesson-card" href="4-3-servo-motor.html"><b>Lesson 4.3</b><h4>Servo motor</h4><p>Servo library, angles, slow sweeps, knob control, automatic gate.</p></a>
-      <a class="lesson-card" href="4-4-dc-motor.html"><b>Lesson 4.4</b><h4>DC motor</h4><p>L293D motor driver, direction, speed with PWM, smart fan.</p></a>
-    </div>
-  </section>
-
-  <section class="part" id="part5">
-    <span class="part-num">Part 5</span>
-    <h2>Displays and inputs</h2>
-    <p class="lead">Show numbers and words without a computer, and let people steer and type: an LCD screen, a 7-segment display, a joystick and a keypad.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="5-1-lcd-screen.html"><b>Lesson 5.1</b><h4>LCD screen</h4><p>I2C screen with 4 wires, setCursor, changing numbers, a knob meter, LCD thermometer.</p></a>
-      <a class="lesson-card" href="5-2-seven-segment.html"><b>Lesson 5.2</b><h4>7-segment display</h4><p>Seven LEDs in one, lists (arrays), every digit, press counter, electronic dice.</p></a>
-      <a class="lesson-card" href="5-3-joystick.html"><b>Lesson 5.3</b><h4>Joystick</h4><p>X and Y, directions with a dead zone, the click button, crane arm with a servo.</p></a>
-      <a class="lesson-card" href="5-4-keypad.html"><b>Lesson 5.4</b><h4>Keypad</h4><p>16 keys on 8 wires, char keys, typing numbers, lists of keys, code lock.</p></a>
-    </div>
-  </section>
-
-  <section class="part" id="part6">
-    <span class="part-num">Part 6</span>
-    <h2>Final projects</h2>
-    <p class="lead">Put it all together: three bigger projects that combine lights, buttons, sensors, sound, motion and displays.</p>
-    <div class="lessons">
-      <a class="lesson-card" href="6-1-reaction-game.html"><b>Lesson 6.1</b><h4>Reaction game</h4><p>Random wait, millis() stopwatch, catch the cheater, best time, game on the LCD.</p></a>
-      <a class="lesson-card" href="6-2-room-monitor.html"><b>Lesson 6.2</b><h4>Smart room monitor</h4><p>Temperature and light on the LCD, night light, heat alarm with two thresholds, records.</p></a>
-      <a class="lesson-card" href="6-3-keypad-safe.html"><b>Lesson 6.3</b><h4>Keypad safe</h4><p>Stars on the screen, modes, servo bolt, lock-out after 3 wrong codes, change the code.</p></a>
-    </div>
-  </section>
-
-  <section class="part">
-    <span class="part-num">How each lesson works</span>
-    <h2>What you find in every lesson</h2>
-    <ul class="words">
-      <li><strong>Word bank</strong> – new words, explained once</li>
-      <li><strong>Step by step</strong> – short numbered steps</li>
-      <li><strong>Try it</strong> – animations you can click on the page</li>
-      <li><strong>Wiring and schematic</strong> – for every project</li>
-      <li><strong>Tinkercad steps</strong> – if you have no kit</li>
-      <li><strong>If it does not work</strong> – a checklist to find the problem</li>
-      <li><strong>Practice</strong> – questions with hidden answers</li>
-    </ul>
-  </section>
-  <footer>Arduino track · <a href="../index.html">All courses</a></footer>
+<div class="topbar"><a href="../index.html" lang="en">← All courses</a>
+<a href="../index.html" lang="ar">→ كل الدورات</a>
+<a href="../index.html" lang="id">← Semua kursus</a><span class="crumb">Arduino</span></div>
+<header class="hero">
+<div>
+<span class="part-num" lang="en">Arduino module</span>
+<span class="part-num" lang="ar">وحدة Arduino</span>
+<span class="part-num" lang="id">Modul Arduino</span>
+<h1 lang="en">Arduino for beginners</h1>
+<h1 lang="ar">Arduino للمبتدئين</h1>
+<h1 lang="id">Arduino untuk pemula</h1>
+<p lang="en">Learn to build and program small electronic projects, step by step. Every lesson works with a <mark>real Arduino kit</mark> or in <mark>Tinkercad</mark> on any computer.</p>
+<p lang="ar">تعلّم بناء مشاريع إلكترونية صغيرة وبرمجتها خطوة بخطوة. كل درس يعمل مع <mark>طقم Arduino حقيقي</mark> أو في <mark>Tinkercad</mark> على أي حاسوب.</p>
+<p lang="id">Belajar membangun dan memprogram proyek elektronik kecil, selangkah demi selangkah. Setiap pelajaran bisa dikerjakan dengan <mark>kit Arduino sungguhan</mark> atau di <mark>Tinkercad</mark> pada komputer apa pun.</p>
+<p lang="en">Start with Part 0. Do the lessons in order.</p>
+<p lang="ar">ابدأ بالجزء 0. أنجز الدروس بالترتيب.</p>
+<p lang="id">Mulai dari Bagian 0. Kerjakan pelajaran secara berurutan.</p>
+</div>
+<div aria-hidden="true" class="hero-art">
+<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#00878F" height="110" rx="10" width="150" x="20" y="30"></rect>
+<rect fill="#B8C2CF" height="26" width="28" x="10" y="50"></rect>
+<rect fill="#1B2A41" height="10" width="90" x="70" y="36"></rect>
+<rect fill="#1B2A41" height="10" width="80" x="80" y="126"></rect>
+<rect fill="#1B2A41" height="18" width="70" x="76" y="92"></rect>
+<text fill="#fff" font-size="16" font-weight="800" text-anchor="middle" x="95" y="80">UNO</text>
+<rect fill="#17212F" height="110" rx="8" width="134" x="190" y="30"></rect>
+<text fill="#8B98A9" font-size="10" x="200" y="50">Serial Monitor</text>
+<g fill="#9ECE6A" font-family="Consolas, monospace" font-size="11"><text x="200" y="72">Hello!</text><text x="200" y="90">Button: pressed</text><text x="200" y="108">Light: 512</text><text x="200" y="126">Temp: 24 C</text></g>
+<circle cx="60" cy="182" fill="#E2412E" r="14"></circle><rect fill="#8C99AB" height="16" width="3" x="56" y="196"></rect><rect fill="#8C99AB" height="16" width="3" x="62" y="196"></rect>
+<rect fill="#C79A5A" height="16" rx="3" width="36" x="110" y="172"></rect>
+<rect fill="#B8C2CF" height="30" rx="4" width="30" x="180" y="168"></rect><circle cx="195" cy="183" fill="#1B2A41" r="8"></circle>
+<circle cx="260" cy="183" fill="#1B2A41" r="15"></circle><rect fill="#FFE45C" height="12" width="4" x="258" y="164"></rect>
+</svg>
+</div>
+</header>
+<section class="part" id="part0">
+<span class="part-num" lang="en">Part 0</span>
+<span class="part-num" lang="ar">الجزء 0</span>
+<span class="part-num" lang="id">Bagian 0</span>
+<h2 lang="en">Getting ready</h2>
+<h2 lang="ar">التجهيز</h2>
+<h2 lang="id">Persiapan</h2>
+<p class="lead" lang="en">Install the tools, try your first simulation, and meet the board.</p>
+<p class="lead" lang="ar">ثبّت الأدوات، وجرّب أول محاكاة، وتعرّف على اللوحة.</p>
+<p class="lead" lang="id">Pasang alat-alatnya, coba simulasi pertama, dan kenali papannya.</p>
+<div class="lessons">
+<a class="lesson-card" href="0-1-install-arduino-ide.html"><b lang="en">Lesson 0.1</b>
+<b lang="ar">الدرس 0.1</b>
+<b lang="id">Pelajaran 0.1</b><h4 lang="en">Install Arduino IDE 2</h4>
+<h4 lang="ar">تثبيت Arduino IDE 2</h4>
+<h4 lang="id">Memasang Arduino IDE 2</h4><p lang="en">Download and install on Windows or Mac. Tour of the program. First upload.</p>
+<p lang="ar">التنزيل والتثبيت على ويندوز أو ماك. جولة في البرنامج. أول رفع.</p>
+<p lang="id">Unduh dan pasang di Windows atau Mac. Tur program. Unggahan pertama.</p></a>
+<a class="lesson-card" href="0-2-tinkercad-first-simulation.html"><b lang="en">Lesson 0.2</b>
+<b lang="ar">الدرس 0.2</b>
+<b lang="id">Pelajaran 0.2</b><h4 lang="en">Tinkercad: your first simulation</h4>
+<h4 lang="ar">Tinkercad: أول محاكاة</h4>
+<h4 lang="id">Tinkercad: simulasi pertama</h4><p lang="en">Join your class, make a circuit, write code and see it in the Serial Monitor.</p>
+<p lang="ar">انضم إلى صفك، واصنع دارة، واكتب شيفرة وشاهدها في Serial Monitor.</p>
+<p lang="id">Gabung ke kelasmu, buat rangkaian, tulis kode, dan lihat hasilnya di Serial Monitor.</p></a>
+<a class="lesson-card" href="0-3-board-and-breadboard.html"><b lang="en">Lesson 0.3</b>
+<b lang="ar">الدرس 0.3</b>
+<b lang="id">Pelajaran 0.3</b><h4 lang="en">Meet your board and breadboard</h4>
+<h4 lang="ar">اللوحة ولوحة التجارب</h4>
+<h4 lang="id">Papan dan breadboard</h4><p lang="en">Pins, power and the hidden strips inside a breadboard.</p>
+<p lang="ar">الدبابيس والطاقة والشرائح المخفية داخل لوحة التجارب.</p>
+<p lang="id">Pin, daya, dan strip tersembunyi di dalam breadboard.</p></a>
+</div>
+</section>
+<section class="part" id="part1">
+<span class="part-num" lang="en">Part 1</span>
+<span class="part-num" lang="ar">الجزء 1</span>
+<span class="part-num" lang="id">Bagian 1</span>
+<h2 lang="en">Code basics</h2>
+<h2 lang="ar">أساسيات الشيفرة</h2>
+<h2 lang="id">Dasar-dasar kode</h2>
+<p class="lead" lang="en">Learn to program with small projects. Everything shows up in the Serial Monitor. No wiring needed.</p>
+<p class="lead" lang="ar">تعلّم البرمجة بمشاريع صغيرة. كل شيء يظهر في Serial Monitor. لا حاجة إلى توصيلات.</p>
+<p class="lead" lang="id">Belajar memprogram dengan proyek kecil. Semuanya tampil di Serial Monitor. Tanpa pengkabelan.</p>
+<div class="lessons">
+<a class="lesson-card" href="1-1-talk-to-your-computer.html"><b lang="en">Lesson 1.1</b>
+<b lang="ar">الدرس 1.1</b>
+<b lang="id">Pelajaran 1.1</b><h4 lang="en">Talk to your computer</h4>
+<h4 lang="ar">تحدّث مع حاسوبك</h4>
+<h4 lang="id">Bicara dengan komputermu</h4><p lang="en">setup() and loop(), print and println, your name card, and a bug hunt.</p>
+<p lang="ar">setup() وloop()، وprint وprintln، وبطاقة اسمك، وصيد الأخطاء.</p>
+<p lang="id">setup() dan loop(), print dan println, kartu namamu, dan berburu bug.</p></a>
+<a class="lesson-card" href="1-2-variables-and-maths.html"><b lang="en">Lesson 1.2</b>
+<b lang="ar">الدرس 1.2</b>
+<b lang="id">Pelajaran 1.2</b><h4 lang="en">Variables and maths</h4>
+<h4 lang="ar">المتغيرات والحساب</h4>
+<h4 lang="id">Variabel dan matematika</h4><p lang="en">Boxes with names, maths and its surprises, a seconds counter, your age in days.</p>
+<p lang="ar">صناديق لها أسماء، والحساب ومفاجآته، وعدّاد ثوانٍ، وعمرك بالأيام.</p>
+<p lang="id">Kotak bernama, matematika dan kejutannya, penghitung detik, usiamu dalam hari.</p></a>
+<a class="lesson-card" href="1-3-making-decisions.html"><b lang="en">Lesson 1.3</b>
+<b lang="ar">الدرس 1.3</b>
+<b lang="id">Pelajaran 1.3</b><h4 lang="en">Making decisions</h4>
+<h4 lang="ar">اتخاذ القرارات</h4>
+<h4 lang="id">Membuat keputusan</h4><p lang="en">if and else, comparing values, weather advice, an even/odd blinker.</p>
+<p lang="ar">if وelse، ومقارنة القيم، ونصائح الطقس، ولمبة وامضة زوجي/فردي.</p>
+<p lang="id">if dan else, membandingkan nilai, saran cuaca, lampu kedip genap/ganjil.</p></a>
+<a class="lesson-card" href="1-4-loops.html"><b lang="en">Lesson 1.4</b>
+<b lang="ar">الدرس 1.4</b>
+<b lang="id">Pelajaran 1.4</b><h4 lang="en">Loops</h4>
+<h4 lang="ar">الحلقات</h4>
+<h4 lang="id">Perulangan</h4><p lang="en">for and while, a times table and a rocket countdown.</p>
+<p lang="ar">for وwhile، وجدول الضرب، وعدّ تنازلي لصاروخ.</p>
+<p lang="id">for dan while, tabel perkalian, dan hitung mundur roket.</p></a>
+<a class="lesson-card" href="1-5-type-to-your-board.html"><b lang="en">Lesson 1.5</b>
+<b lang="ar">الدرس 1.5</b>
+<b lang="id">Pelajaran 1.5</b><h4 lang="en">Type to your board</h4>
+<h4 lang="ar">اكتب إلى لوحتك</h4>
+<h4 lang="id">Ketik ke papanmu</h4><p lang="en">Read numbers you type, random numbers, a guessing game.</p>
+<p lang="ar">اقرأ أرقاماً تكتبها، وأرقاماً عشوائية، ولعبة تخمين.</p>
+<p lang="id">Baca angka yang kamu ketik, angka acak, dan permainan tebak angka.</p></a>
+<a class="lesson-card" href="1-6-your-own-functions.html"><b lang="en">Lesson 1.6</b>
+<b lang="ar">الدرس 1.6</b>
+<b lang="id">Pelajaran 1.6</b><h4 lang="en">Your own functions</h4>
+<h4 lang="ar">دوالّك الخاصة</h4>
+<h4 lang="id">Fungsi buatanmu sendiri</h4><p lang="en">Make and call functions, an SOS light, functions that answer.</p>
+<p lang="ar">اصنع الدوال واستدعها، وضوء SOS، ودوال تعطي إجابة.</p>
+<p lang="id">Buat dan panggil fungsi, lampu SOS, fungsi yang memberi jawaban.</p></a>
+</div>
+</section>
+<section class="part" id="part2">
+<span class="part-num" lang="en">Part 2</span>
+<span class="part-num" lang="ar">الجزء 2</span>
+<span class="part-num" lang="id">Bagian 2</span>
+<h2 lang="en">Light and switches</h2>
+<h2 lang="ar">الأضواء والمفاتيح</h2>
+<h2 lang="id">Lampu dan saklar</h2>
+<p class="lead" lang="en">Build real circuits on the breadboard: LEDs, dimming and push buttons.</p>
+<p class="lead" lang="ar">ابنِ دارات حقيقية على لوحة التجارب: أضواء LED وتعتيم وأزرار ضغط.</p>
+<p class="lead" lang="id">Rangkai rangkaian sungguhan di breadboard: LED, peredupan, dan tombol tekan.</p>
+<div class="lessons">
+<a class="lesson-card" href="2-1-first-led-circuit.html"><b lang="en">Lesson 2.1</b>
+<b lang="ar">الدرس 2.1</b>
+<b lang="id">Pelajaran 2.1</b><h4 lang="en">Your first LED circuit</h4>
+<h4 lang="ar">أول دارة LED لك</h4>
+<h4 lang="id">Rangkaian LED pertamamu</h4><p lang="en">LED and resistor, schematic and wiring, blink an LED on pin 9.</p>
+<p lang="ar">LED ومقاومة، والمخطط والتوصيل، وإيماض LED على الدبوس 9.</p>
+<p lang="id">LED dan resistor, skema dan pengkabelan, mengedipkan LED di pin 9.</p></a>
+<a class="lesson-card" href="2-2-traffic-light.html"><b lang="en">Lesson 2.2</b>
+<b lang="ar">الدرس 2.2</b>
+<b lang="id">Pelajaran 2.2</b><h4 lang="en">Many LEDs: traffic light</h4>
+<h4 lang="ar">عدة LED: إشارة مرور</h4>
+<h4 lang="id">Banyak LED: lampu lalu lintas</h4><p lang="en">Three LEDs, a traffic light sequence and a running light with a for loop.</p>
+<p lang="ar">ثلاثة LED، وتسلسل إشارة مرور، وضوء متحرك بحلقة for.</p>
+<p lang="id">Tiga LED, urutan lampu lalu lintas, dan lampu berjalan dengan perulangan for.</p></a>
+<a class="lesson-card" href="2-3-dimming-with-pwm.html"><b lang="en">Lesson 2.3</b>
+<b lang="ar">الدرس 2.3</b>
+<b lang="id">Pelajaran 2.3</b><h4 lang="en">Dimming with PWM</h4>
+<h4 lang="ar">التعتيم بواسطة PWM</h4>
+<h4 lang="id">Meredupkan dengan PWM</h4><p lang="en">analogWrite, ~ pins, fading and a sunrise lamp.</p>
+<p lang="ar">analogWrite، ودبابيس ~، والتلاشي، ومصباح الشروق.</p>
+<p lang="id">analogWrite, pin ~, memudar, dan lampu matahari terbit.</p></a>
+<a class="lesson-card" href="2-4-push-button.html"><b lang="en">Lesson 2.4</b>
+<b lang="ar">الدرس 2.4</b>
+<b lang="id">Pelajaran 2.4</b><h4 lang="en">Push button</h4>
+<h4 lang="ar">زر الضغط</h4>
+<h4 lang="id">Tombol tekan</h4><p lang="en">digitalRead, INPUT_PULLUP, counting presses and an on/off switch.</p>
+<p lang="ar">digitalRead وINPUT_PULLUP وعدّ الضغطات ومفتاح تشغيل/إيقاف.</p>
+<p lang="id">digitalRead, INPUT_PULLUP, menghitung tekanan, dan saklar hidup/mati.</p></a>
+<a class="lesson-card" href="2-5-switch-bouncing.html"><b lang="en">Lesson 2.5</b>
+<b lang="ar">الدرس 2.5</b>
+<b lang="id">Pelajaran 2.5</b><h4 lang="en">Switch bouncing</h4>
+<h4 lang="ar">ارتداد المفتاح</h4>
+<h4 lang="id">Bouncing saklar</h4><p lang="en">See the bounce on an oscilloscope and fix it with debouncing.</p>
+<p lang="ar">شاهد الارتداد على راسم الذبذبات وأصلحه بإزالة الارتداد.</p>
+<p lang="id">Lihat bounce di osiloskop dan perbaiki dengan debouncing.</p></a>
+</div>
+</section>
+<section class="part" id="part3">
+<span class="part-num" lang="en">Part 3</span>
+<span class="part-num" lang="ar">الجزء 3</span>
+<span class="part-num" lang="id">Bagian 3</span>
+<h2 lang="en">Sensors</h2>
+<h2 lang="ar">الحسّاسات</h2>
+<h2 lang="id">Sensor</h2>
+<p class="lead" lang="en">Measure the world: a knob, light and temperature, with analogRead and the Serial Plotter.</p>
+<p class="lead" lang="ar">قِس العالم: مقبض وضوء وحرارة، بـ analogRead وSerial Plotter.</p>
+<p class="lead" lang="id">Ukur dunia: knop, cahaya, dan suhu, dengan analogRead dan Serial Plotter.</p>
+<div class="lessons">
+<a class="lesson-card" href="3-1-turn-a-knob.html"><b lang="en">Lesson 3.1</b>
+<b lang="ar">الدرس 3.1</b>
+<b lang="id">Pelajaran 3.1</b><h4 lang="en">Turn a knob</h4>
+<h4 lang="ar">أدِر المقبض</h4>
+<h4 lang="id">Putar knop</h4><p lang="en">Potentiometer, analogRead, volts, Serial Plotter and map().</p>
+<p lang="ar">مقاومة متغيرة، وanalogRead، والفولت، وSerial Plotter، وmap().</p>
+<p lang="id">Potensiometer, analogRead, volt, Serial Plotter, dan map().</p></a>
+<a class="lesson-card" href="3-2-light-sensor.html"><b lang="en">Lesson 3.2</b>
+<b lang="ar">الدرس 3.2</b>
+<b lang="id">Pelajaran 3.2</b><h4 lang="en">Light sensor</h4>
+<h4 lang="ar">حسّاس الضوء</h4>
+<h4 lang="id">Sensor cahaya</h4><p lang="en">LDR, voltage divider, dark or bright, automatic night light.</p>
+<p lang="ar">LDR ومقسّم الجهد، مظلم أم مضيء، وضوء ليلي تلقائي.</p>
+<p lang="id">LDR, pembagi tegangan, gelap atau terang, lampu malam otomatis.</p></a>
+<a class="lesson-card" href="3-3-temperature-sensor.html"><b lang="en">Lesson 3.3</b>
+<b lang="ar">الدرس 3.3</b>
+<b lang="id">Pelajaran 3.3</b><h4 lang="en">Temperature sensor</h4>
+<h4 lang="ar">حسّاس الحرارة</h4>
+<h4 lang="id">Sensor suhu</h4><p lang="en">TMP36, reading to °C, heat warning, comfort thermometer.</p>
+<p lang="ar">TMP36، وتحويل القراءة إلى °م، وتحذير الحرارة، وميزان حرارة مريح.</p>
+<p lang="id">TMP36, mengubah bacaan ke °C, peringatan panas, termometer kenyamanan.</p></a>
+<a class="lesson-card" href="3-4-make-readings-useful.html"><b lang="en">Lesson 3.4</b>
+<b lang="ar">الدرس 3.4</b>
+<b lang="id">Pelajaran 3.4</b><h4 lang="en">Make readings useful</h4>
+<h4 lang="ar">اجعل القراءات مفيدة</h4>
+<h4 lang="id">Buat bacaan berguna</h4><p lang="en">Average, Serial Plotter, two thresholds, smoothing, mini weather station.</p>
+<p lang="ar">المتوسط، وSerial Plotter، وعتبتان، والتنعيم، ومحطة طقس صغيرة.</p>
+<p lang="id">Rata-rata, Serial Plotter, dua ambang, penghalusan, stasiun cuaca mini.</p></a>
+</div>
+</section>
+<section class="part" id="part4">
+<span class="part-num" lang="en">Part 4</span>
+<span class="part-num" lang="ar">الجزء 4</span>
+<span class="part-num" lang="id">Bagian 4</span>
+<h2 lang="en">Sound and motion</h2>
+<h2 lang="ar">الصوت والحركة</h2>
+<h2 lang="id">Suara dan gerak</h2>
+<p class="lead" lang="en">Make your projects beep, play music and move: a buzzer, a servo and a DC motor with a motor driver.</p>
+<p class="lead" lang="ar">اجعل مشاريعك تصفّر وتعزف الموسيقى وتتحرك: جرس وسيرفو ومحرك تيار مستمر مع قائد محرك.</p>
+<p class="lead" lang="id">Buat proyekmu berbunyi bip, memainkan musik, dan bergerak: buzzer, servo, dan motor DC dengan driver motor.</p>
+<div class="lessons">
+<a class="lesson-card" href="4-1-buzzer-beeps.html"><b lang="en">Lesson 4.1</b>
+<b lang="ar">الدرس 4.1</b>
+<b lang="id">Pelajaran 4.1</b><h4 lang="en">Buzzer: beeps and alarms</h4>
+<h4 lang="ar">الجرس: صفّارات وإنذارات</h4>
+<h4 lang="id">Buzzer: bip dan alarm</h4><p lang="en">tone(), frequency, beeps with a length, a siren, parking sensor.</p>
+<p lang="ar">tone() والتردد، وصفّارات بطول محدد، وصفارة إنذار، وحسّاس ركن.</p>
+<p lang="id">tone(), frekuensi, bip dengan panjang tertentu, sirene, sensor parkir.</p></a>
+<a class="lesson-card" href="4-2-play-a-tune.html"><b lang="en">Lesson 4.2</b>
+<b lang="ar">الدرس 4.2</b>
+<b lang="id">Pelajaran 4.2</b><h4 lang="en">Play a tune</h4>
+<h4 lang="ar">اعزف لحناً</h4>
+<h4 lang="id">Mainkan lagu</h4><p lang="en">Notes as numbers, a note() function, tempo, doorbell.</p>
+<p lang="ar">النوتات كأرقام، ودالة note()، والإيقاع، وجرس الباب.</p>
+<p lang="id">Nada sebagai angka, fungsi note(), tempo, bel pintu.</p></a>
+<a class="lesson-card" href="4-3-servo-motor.html"><b lang="en">Lesson 4.3</b>
+<b lang="ar">الدرس 4.3</b>
+<b lang="id">Pelajaran 4.3</b><h4 lang="en">Servo motor</h4>
+<h4 lang="ar">محرك السيرفو</h4>
+<h4 lang="id">Motor servo</h4><p lang="en">Servo library, angles, slow sweeps, knob control, automatic gate.</p>
+<p lang="ar">مكتبة Servo، والزوايا، وحركة بطيئة، والتحكم بمقبض، وبوابة تلقائية.</p>
+<p lang="id">Pustaka Servo, sudut, sapuan lambat, kendali dengan knop, gerbang otomatis.</p></a>
+<a class="lesson-card" href="4-4-dc-motor.html"><b lang="en">Lesson 4.4</b>
+<b lang="ar">الدرس 4.4</b>
+<b lang="id">Pelajaran 4.4</b><h4 lang="en">DC motor</h4>
+<h4 lang="ar">محرك التيار المستمر</h4>
+<h4 lang="id">Motor DC</h4><p lang="en">L293D motor driver, direction, speed with PWM, smart fan.</p>
+<p lang="ar">قائد المحرك L293D، والاتجاه، والسرعة بـ PWM، ومروحة ذكية.</p>
+<p lang="id">Driver motor L293D, arah, kecepatan dengan PWM, kipas pintar.</p></a>
+</div>
+</section>
+<section class="part" id="part5">
+<span class="part-num" lang="en">Part 5</span>
+<span class="part-num" lang="ar">الجزء 5</span>
+<span class="part-num" lang="id">Bagian 5</span>
+<h2 lang="en">Displays and inputs</h2>
+<h2 lang="ar">الشاشات والمدخلات</h2>
+<h2 lang="id">Layar dan masukan</h2>
+<p class="lead" lang="en">Show numbers and words without a computer, and let people steer and type: an LCD screen, a 7-segment display, a joystick and a keypad.</p>
+<p class="lead" lang="ar">اعرض الأرقام والكلمات دون حاسوب، ودع الناس يوجّهون ويكتبون: شاشة LCD وشاشة 7 قطع وعصا تحكم ولوحة مفاتيح.</p>
+<p class="lead" lang="id">Tampilkan angka dan kata tanpa komputer, dan biarkan orang mengarahkan dan mengetik: layar LCD, layar 7-segmen, joystick, dan keypad.</p>
+<div class="lessons">
+<a class="lesson-card" href="5-1-lcd-screen.html"><b lang="en">Lesson 5.1</b>
+<b lang="ar">الدرس 5.1</b>
+<b lang="id">Pelajaran 5.1</b><h4 lang="en">LCD screen</h4>
+<h4 lang="ar">شاشة LCD</h4>
+<h4 lang="id">Layar LCD</h4><p lang="en">I2C screen with 4 wires, setCursor, changing numbers, a knob meter, LCD thermometer.</p>
+<p lang="ar">شاشة I2C بـ 4 أسلاك، وsetCursor، وأرقام متغيرة، ومقياس بمقبض، وميزان حرارة LCD.</p>
+<p lang="id">Layar I2C dengan 4 kabel, setCursor, angka yang berubah, pengukur dengan knop, termometer LCD.</p></a>
+<a class="lesson-card" href="5-2-seven-segment.html"><b lang="en">Lesson 5.2</b>
+<b lang="ar">الدرس 5.2</b>
+<b lang="id">Pelajaran 5.2</b><h4 lang="en">7-segment display</h4>
+<h4 lang="ar">شاشة 7 قطع</h4>
+<h4 lang="id">Layar 7-segmen</h4><p lang="en">Seven LEDs in one, lists (arrays), every digit, press counter, electronic dice.</p>
+<p lang="ar">سبعة LED في واحدة، والقوائم (المصفوفات)، وكل رقم، وعدّاد ضغطات، ونرد إلكتروني.</p>
+<p lang="id">Tujuh LED dalam satu, daftar (array), setiap digit, penghitung tekanan, dadu elektronik.</p></a>
+<a class="lesson-card" href="5-3-joystick.html"><b lang="en">Lesson 5.3</b>
+<b lang="ar">الدرس 5.3</b>
+<b lang="id">Pelajaran 5.3</b><h4 lang="en">Joystick</h4>
+<h4 lang="ar">عصا التحكم</h4>
+<h4 lang="id">Joystick</h4><p lang="en">X and Y, directions with a dead zone, the click button, crane arm with a servo.</p>
+<p lang="ar">X وY، والاتجاهات مع منطقة ميتة، وزر النقر، وذراع رافعة بسيرفو.</p>
+<p lang="id">X dan Y, arah dengan zona mati, tombol klik, lengan derek dengan servo.</p></a>
+<a class="lesson-card" href="5-4-keypad.html"><b lang="en">Lesson 5.4</b>
+<b lang="ar">الدرس 5.4</b>
+<b lang="id">Pelajaran 5.4</b><h4 lang="en">Keypad</h4>
+<h4 lang="ar">لوحة المفاتيح</h4>
+<h4 lang="id">Keypad</h4><p lang="en">16 keys on 8 wires, char keys, typing numbers, lists of keys, code lock.</p>
+<p lang="ar">16 مفتاحاً على 8 أسلاك، ومفاتيح char، وكتابة الأرقام، وقوائم المفاتيح، وقفل رمز.</p>
+<p lang="id">16 tombol dengan 8 kabel, tombol char, mengetik angka, daftar tombol, kunci kode.</p></a>
+</div>
+</section>
+<section class="part" id="part6">
+<span class="part-num" lang="en">Part 6</span>
+<span class="part-num" lang="ar">الجزء 6</span>
+<span class="part-num" lang="id">Bagian 6</span>
+<h2 lang="en">Final projects</h2>
+<h2 lang="ar">المشاريع النهائية</h2>
+<h2 lang="id">Proyek akhir</h2>
+<p class="lead" lang="en">Put it all together: three bigger projects that combine lights, buttons, sensors, sound, motion and displays.</p>
+<p class="lead" lang="ar">اجمع كل شيء: ثلاثة مشاريع أكبر تجمع الأضواء والأزرار والحسّاسات والصوت والحركة والشاشات.</p>
+<p class="lead" lang="id">Gabungkan semuanya: tiga proyek yang lebih besar yang memadukan lampu, tombol, sensor, suara, gerak, dan layar.</p>
+<div class="lessons">
+<a class="lesson-card" href="6-1-reaction-game.html"><b lang="en">Lesson 6.1</b>
+<b lang="ar">الدرس 6.1</b>
+<b lang="id">Pelajaran 6.1</b><h4 lang="en">Reaction game</h4>
+<h4 lang="ar">لعبة رد الفعل</h4>
+<h4 lang="id">Permainan refleks</h4><p lang="en">Random wait, millis() stopwatch, catch the cheater, best time, game on the LCD.</p>
+<p lang="ar">انتظار عشوائي، وساعة إيقاف millis()، وامسك الغشّاش، وأفضل زمن، ولعبة على الـ LCD.</p>
+<p lang="id">Penantian acak, stopwatch millis(), tangkap si curang, waktu terbaik, permainan di LCD.</p></a>
+<a class="lesson-card" href="6-2-room-monitor.html"><b lang="en">Lesson 6.2</b>
+<b lang="ar">الدرس 6.2</b>
+<b lang="id">Pelajaran 6.2</b><h4 lang="en">Smart room monitor</h4>
+<h4 lang="ar">مراقب الغرفة الذكي</h4>
+<h4 lang="id">Monitor ruangan pintar</h4><p lang="en">Temperature and light on the LCD, night light, heat alarm with two thresholds, records.</p>
+<p lang="ar">الحرارة والضوء على الـ LCD، وضوء ليلي، وإنذار حرارة بعتبتين، وأرقام قياسية.</p>
+<p lang="id">Suhu dan cahaya di LCD, lampu malam, alarm panas dengan dua ambang, rekor.</p></a>
+<a class="lesson-card" href="6-3-keypad-safe.html"><b lang="en">Lesson 6.3</b>
+<b lang="ar">الدرس 6.3</b>
+<b lang="id">Pelajaran 6.3</b><h4 lang="en">Keypad safe</h4>
+<h4 lang="ar">الخزنة بلوحة المفاتيح</h4>
+<h4 lang="id">Brankas keypad</h4><p lang="en">Stars on the screen, modes, servo bolt, lock-out after 3 wrong codes, change the code.</p>
+<p lang="ar">نجوم على الشاشة، وأوضاع، ومزلاج سيرفو، وقفل بعد 3 رموز خاطئة، وتغيير الرمز.</p>
+<p lang="id">Bintang di layar, mode, selot servo, penguncian setelah 3 kode salah, mengganti kode.</p></a>
+</div>
+</section>
+<section class="part">
+<span class="part-num" lang="en">How each lesson works</span>
+<span class="part-num" lang="ar">كيف يعمل كل درس</span>
+<span class="part-num" lang="id">Cara kerja setiap pelajaran</span>
+<h2 lang="en">What you find in every lesson</h2>
+<h2 lang="ar">ما تجده في كل درس</h2>
+<h2 lang="id">Yang kamu temukan di setiap pelajaran</h2>
+<ul class="words">
+<li lang="en"><strong>Word bank</strong> – new words, explained once</li>
+<li lang="ar"><strong>بنك الكلمات</strong> – كلمات جديدة تُشرح مرة واحدة</li>
+<li lang="id"><strong>Bank kata</strong> – kata baru yang dijelaskan sekali</li>
+<li lang="en"><strong>Step by step</strong> – short numbered steps</li>
+<li lang="ar"><strong>خطوة بخطوة</strong> – خطوات قصيرة مرقّمة</li>
+<li lang="id"><strong>Langkah demi langkah</strong> – langkah pendek bernomor</li>
+<li lang="en"><strong>Try it</strong> – animations you can click on the page</li>
+<li lang="ar"><strong>جرّبها</strong> – رسوم متحركة تنقر عليها في الصفحة</li>
+<li lang="id"><strong>Coba</strong> – animasi yang bisa kamu klik di halaman</li>
+<li lang="en"><strong>Wiring and schematic</strong> – for every project</li>
+<li lang="ar"><strong>التوصيل والمخطط</strong> – لكل مشروع</li>
+<li lang="id"><strong>Pengkabelan dan skema</strong> – untuk setiap proyek</li>
+<li lang="en"><strong>Tinkercad steps</strong> – if you have no kit</li>
+<li lang="ar"><strong>خطوات Tinkercad</strong> – إن لم يكن لديك طقم</li>
+<li lang="id"><strong>Langkah Tinkercad</strong> – jika kamu tidak punya kit</li>
+<li lang="en"><strong>If it does not work</strong> – a checklist to find the problem</li>
+<li lang="ar"><strong>إذا لم يعمل</strong> – قائمة فحص لإيجاد المشكلة</li>
+<li lang="id"><strong>Jika tidak berhasil</strong> – daftar periksa untuk menemukan masalahnya</li>
+<li lang="en"><strong>Practice</strong> – questions with hidden answers</li>
+<li lang="ar"><strong>تدريب</strong> – أسئلة بإجابات مخفية</li>
+<li lang="id"><strong>Latihan</strong> – pertanyaan dengan jawaban tersembunyi</li>
+</ul>
+</section>
+<footer lang="en">Arduino track · <a href="../index.html">All courses</a></footer>
+<footer lang="ar">مسار Arduino · <a href="../index.html">كل الدورات</a></footer>
+<footer lang="id">Jalur Arduino · <a href="../index.html">Semua kursus</a></footer>
 </div>
 <script src="../assets/common.js"></script>
 </body>
