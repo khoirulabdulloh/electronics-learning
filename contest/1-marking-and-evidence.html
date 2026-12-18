@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="التقييم والدليل" data-title-id="Penilaian dan bukti">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Marking and evidence</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<style>
+  .cbar { display: flex; height: 44px; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; margin: 10px 0 6px; direction: ltr; }
+  .cbar span { display: grid; place-items: center; color: #fff; font-weight: 800; min-width: 0; }
+  .cbar .m, .cleg .m { background: var(--volt); } .cbar .j, .cleg .j { background: var(--amp, #D9621E); }
+  .cleg { font-size: 0.95rem; color: var(--ink-soft); }
+  .cleg span { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; }
+  .ctimer { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 14px; margin: 12px 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .ctimer .big { font-family: Consolas, "Courier New", monospace; font-size: 3rem; font-weight: 800; direction: ltr; line-height: 1; }
+  .ctimer .big.warn { color: var(--amp, #D9621E); } .ctimer .big.end { color: var(--red); }
+  .ctimer { max-width: 100%; box-sizing: border-box; }
+  .ctimer .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+  .ctimer .row label { display: flex; flex-direction: column; gap: 4px; max-width: 100%; min-width: 0; font-weight: 600; }
+  .ctimer select { max-width: 100%; width: 100%; }
+  .ctimer .row label { width: 100%; }
+  .ccalc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+  .ccalc label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 0.92rem; }
+  .ccalc input, .cb-row input, .cb-row select, .ctimer select { font: inherit; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; min-width: 0; }
+  .cres { background: #FFFBE0; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; margin: 8px 0; font-weight: 600; }
+  .cb-row { display: grid; grid-template-columns: 1.6fr 0.7fr 1.3fr auto; gap: 6px; margin: 6px 0; align-items: center; }
+  .cb-row label.gap { display: flex; gap: 4px; align-items: center; font-size: 0.9rem; }
+  .cb-row .del { font: inherit; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; width: 34px; height: 34px; cursor: pointer; }
+  @media (max-width: 640px) { .cb-row { grid-template-columns: 1fr; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; } }
+  @media print { .cb-row .del, .no-print { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span></a></span>
+    <span class="crumb"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Marking and evidence</span><span lang="ar">التقييم والدليل</span><span lang="id">Penilaian dan bukti</span></h1>
+<p lang="en">How a contest gives points, and how to show your work so that the judge can give them. <mark>The points come from the real WSC2024 marking scheme.</mark></p>
+<p lang="ar">كيف تعطي المسابقة النقاط، وكيف تُظهر عملك ليتمكن الحَكَم من منحها. <mark>النقاط من جدول تقييم WSC2024 الحقيقي.</mark></p>
+<p lang="id">Bagaimana lomba memberi poin, dan cara menunjukkan hasilmu agar juri bisa memberikannya. <mark>Poinnya dari marking scheme WSC2024 yang asli.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="60" y="14" width="220" height="196" rx="10" fill="#fff" stroke="#1B2A41" stroke-width="3"/><rect x="130" y="6" width="80" height="20" rx="6" fill="#1B2A41"/><g font-size="14" font-weight="700" fill="#1B2A41"><text x="86" y="52">A1  15</text><text x="86" y="78">A2  15</text><text x="86" y="104">A3  12</text><text x="86" y="130">B2  19</text><text x="86" y="156">C1  10</text></g><rect x="76" y="176" width="188" height="20" rx="6" fill="#2563C9"/><text x="170" y="191" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">100 = 73.4 + 26.6</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">In a contest, every point has a rule. <b>About three of every four points are Measurement points:</b> a judge checks a number or a yes/no, with no opinion. You win them by showing the number the way the rules ask.</p>
+<p class="lead" lang="ar">في المسابقة لكل نقطة قاعدة. <b>نحو ثلاث من كل أربع نقاط هي نقاط قياس:</b> يفحص الحَكَم رقماً أو نعم/لا، دون رأي. تكسبها بإظهار الرقم بالطريقة التي تطلبها القواعد.</p>
+<p class="lead" lang="id">Di lomba, setiap poin punya aturan. <b>Sekitar tiga dari empat poin adalah poin Measurement:</b> juri mengecek angka atau ya/tidak, tanpa pendapat. Kamu memenangkannya dengan menunjukkan angka sesuai aturan.</p>
+<div class="why-grid" lang="en"><div><b>Know where points are</b><span>Eight modules, 100 points. Some are 100 % Measurement, one is 100 % Judgement.</span></div><div><b>Evidence is the product</b><span>A correct answer that the judge cannot see is worth 0.</span></div><div><b>Free points</b><span>File names, units and cursors cost no skill. They cost only habit.</span></div><div><b>Numbers from 2024</b><span>The points on this page come from the official WSC2024 marking scheme.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>اعرف أين النقاط</b><span>ثماني وحدات، 100 نقطة. بعضها قياس 100 %، وواحدة تقدير 100 %.</span></div><div><b>الدليل هو المنتج</b><span>إجابة صحيحة لا يراها الحَكَم تساوي 0.</span></div><div><b>نقاط مجانية</b><span>أسماء الملفات والوحدات والمؤشرات لا تحتاج مهارة، فقط عادة.</span></div><div><b>أرقام 2024</b><span>نقاط هذه الصفحة من جدول تقييم WSC2024 الرسمي.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Tahu di mana poinnya</b><span>Delapan modul, 100 poin. Ada yang 100 % Measurement, satu 100 % Judgement.</span></div><div><b>Bukti adalah hasilnya</b><span>Jawaban benar yang tidak terlihat juri bernilai 0.</span></div><div><b>Poin gratis</b><span>Nama file, satuan dan cursor tidak butuh keahlian. Hanya kebiasaan.</span></div><div><b>Angka 2024</b><span>Poin di halaman ini dari skema penilaian resmi WSC2024.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Marking scheme</strong> – the list that says how many points each thing is worth.</li><li><strong>Measurement</strong> – a point a judge can check as yes/no or by a number. No opinion.</li><li><strong>Judgement</strong> – a point where judges give a score from 0 to 3 for quality, like a solder joint.</li><li><strong>Evidence</strong> – what you hand in to prove the result: file, screenshot, photo, answer sheet.</li><li><strong>Cursor</strong> – the marker on a graph (LTspice or scope) that shows a value. It is not the mouse pointer.</li><li><strong>Answer sheet</strong> – a separate paper or file with boxes to fill in while you work.</li></ul>
+<ul class="words" lang="ar"><li><strong>جدول التقييم</strong> – القائمة التي تحدد نقاط كل شيء.</li><li><strong>القياس (Measurement)</strong> – نقطة يتحقق منها الحَكَم بنعم/لا أو برقم. بلا رأي.</li><li><strong>التقدير (Judgement)</strong> – نقطة يعطي فيها الحكام درجة من 0 إلى 3 للجودة، مثل وصلة لحام.</li><li><strong>الدليل</strong> – ما تسلّمه لإثبات النتيجة: ملف، لقطة، صورة، ورقة إجابة.</li><li><strong>المؤشر (Cursor)</strong> – العلامة على الرسم (LTspice أو الأوسيلوسكوب) التي تُظهر قيمة. ليس مؤشر الفأرة.</li><li><strong>ورقة الإجابة</strong> – ورقة أو ملف منفصل فيه خانات تملؤها أثناء العمل.</li></ul>
+<ul class="words" lang="id"><li><strong>Marking scheme</strong> – daftar yang menyebut nilai tiap hal.</li><li><strong>Measurement</strong> – poin yang dicek juri sebagai ya/tidak atau angka. Tanpa pendapat.</li><li><strong>Judgement</strong> – poin yang dinilai juri 0 sampai 3 untuk kualitas, seperti sambungan solder.</li><li><strong>Bukti</strong> – yang kamu serahkan untuk membuktikan hasil: file, screenshot, foto, answer sheet.</li><li><strong>Cursor</strong> – penanda di grafik (LTspice atau osiloskop) yang menunjukkan nilai. Bukan pointer mouse.</li><li><strong>Answer sheet</strong> – kertas atau file terpisah dengan kotak yang diisi saat bekerja.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Look at the whole marking scheme of one contest. Which module is worth the most? Which one has no Measurement points at all?</p>
+<p class="lead" lang="ar">انظر إلى جدول تقييم مسابقة كاملة. أي وحدة لها أعلى نقاط؟ أي وحدة بلا نقاط قياس إطلاقاً؟</p>
+<p class="lead" lang="id">Lihat seluruh marking scheme satu lomba. Modul mana yang nilainya paling besar? Mana yang tidak punya poin Measurement sama sekali?</p>
+<p class="no-print" id="yearbox"></p>
+<div id="bars"></div>
+<div id="scheme"></div>
+<p class="note" lang="en"><strong>Source</strong>WSC2024 Lyon, Skill 16 Electronics. Next year the table changes, the method stays the same.</p>
+<p class="note" lang="ar"><strong>المصدر</strong>WSC2024 ليون، المهارة 16 الإلكترونيات. في العام القادم يتغير الجدول وتبقى الطريقة.</p>
+<p class="note" lang="id"><strong>Sumber</strong>WSC2024 Lyon, Skill 16 Electronics. Tahun depan tabelnya berubah, caranya tetap.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">One rule for all evidence: <b>a judge who was not there must see the value, the unit and how you got it.</b></p>
+<p class="lead" lang="ar">قاعدة واحدة لكل الأدلة: <b>الحَكَم الذي لم يكن حاضراً يجب أن يرى القيمة والوحدة وكيف حصلت عليها.</b></p>
+<p class="lead" lang="id">Satu aturan untuk semua bukti: <b>juri yang tidak hadir harus bisa melihat nilai, satuan dan cara mendapatkannya.</b></p>
+<div class="scroll"><table style="min-width:460px"><thead><tr><th><span lang="en">Evidence</span><span lang="ar">الدليل</span><span lang="id">Bukti</span></th><th><span lang="en">What the judge must see</span><span lang="ar">ما يجب أن يراه الحَكَم</span><span lang="id">Yang harus terlihat juri</span></th></tr></thead><tbody><tr><td><span lang="en">LTspice</span><span lang="ar">LTspice</span><span lang="id">LTspice</span></td><td><span lang="en">Circuit and graph in one screenshot, cursor on the value, settings (.tran, .ac) saved in the .asc file.</span><span lang="ar">الدائرة والرسم في لقطة واحدة، المؤشر على القيمة، والإعدادات (.tran، .ac) محفوظة في ملف .asc.</span><span lang="id">Rangkaian dan grafik dalam satu screenshot, cursor di nilai, setting (.tran, .ac) tersimpan di file .asc.</span></td></tr><tr><td><span lang="en">Scope capture</span><span lang="ar">لقطة الأوسيلوسكوب</span><span lang="id">Capture osiloskop</span></td><td><span lang="en">Measurement function on (frequency, Vpp), channel names clear, file name as asked.</span><span lang="ar">دالة القياس مفعّلة (التردد، Vpp)، أسماء القنوات واضحة، اسم الملف كما طُلب.</span><span lang="id">Fungsi measurement aktif (frekuensi, Vpp), nama channel jelas, nama file sesuai petunjuk.</span></td></tr><tr><td><span lang="en">Multimeter</span><span lang="ar">المقياس المتعدد</span><span lang="id">Multimeter</span></td><td><span lang="en">Mode (V DC, Ω), probe points marked on the schematic, value with unit, power on or off.</span><span lang="ar">الوضع (V DC، Ω)، نقاط المجسات معلّمة على المخطط، القيمة بالوحدة، التغذية تعمل أو مفصولة.</span><span lang="id">Mode (V DC, Ω), titik probe ditandai di skema, nilai dengan satuan, daya nyala atau mati.</span></td></tr><tr><td><span lang="en">Calculation</span><span lang="ar">الحساب</span><span lang="id">Perhitungan</span></td><td><span lang="en">Formula, numbers put in, unit, prefix (k, M, µ, n, p).</span><span lang="ar">المعادلة، الأرقام المعوّضة، الوحدة، البادئة (k، M، µ، n، p).</span><span lang="id">Rumus, angka yang dimasukkan, satuan, awalan (k, M, µ, n, p).</span></td></tr><tr><td><span lang="en">PCB files</span><span lang="ar">ملفات PCB</span><span lang="id">File PCB</span></td><td><span lang="en">Gerber (top, bottom, outline, milling) and NC drill in the format asked, named as asked.</span><span lang="ar">ملفات Gerber (علوي، سفلي، الحدود، الطحن) وNC drill بالصيغة المطلوبة وبالاسم المطلوب.</span><span lang="id">Gerber (top, bottom, outline, milling) dan NC drill sesuai format, bernama sesuai petunjuk.</span></td></tr><tr><td><span lang="en">Program</span><span lang="ar">البرنامج</span><span lang="id">Program</span></td><td><span lang="en">The right project folder, builds without errors, behaviour as in the task text. Judge tests it on the board.</span><span lang="ar">مجلد المشروع الصحيح، يُبنى بلا أخطاء، السلوك كما في نص المهمة. يختبره الحَكَم على اللوحة.</span><span lang="id">Folder proyek yang benar, build tanpa error, perilaku sesuai teks soal. Juri mengujinya di papan.</span></td></tr><tr><td><span lang="en">Fault record</span><span lang="ar">سجل العطل</span><span lang="id">Catatan kerusakan</span></td><td><span lang="en">Place, fault symbol, reading with unit, set-up, retest after repair.</span><span lang="ar">المكان، رمز العطل، القراءة بالوحدة، الإعداد، إعادة الاختبار بعد الإصلاح.</span><span lang="id">Lokasi, simbol kerusakan, bacaan dengan satuan, setup, uji ulang setelah perbaikan.</span></td></tr><tr><td><span lang="en">File names</span><span lang="ar">أسماء الملفات</span><span lang="id">Nama file</span></td><td><span lang="en">Always the pattern asked, for example A1_T2_astable.asc. A wrong name can mean not marked.</span><span lang="ar">دائماً النمط المطلوب، مثل A1_T2_astable.asc. الاسم الخاطئ قد يعني عدم التصحيح.</span><span lang="id">Selalu pola yang diminta, misalnya A1_T2_astable.asc. Nama salah bisa berarti tidak dinilai.</span></td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>Trainer</strong>The exact file names, formats and set-up come from the task text of each year. Use the real text, not this table, in the contest.</p>
+<p class="note" lang="ar"><strong>المدرب</strong>أسماء الملفات والصيغ والإعداد الدقيقة تأتي من نص مهمة كل عام. استخدم النص الحقيقي لا هذا الجدول في المسابقة.</p>
+<p class="note" lang="id"><strong>Pelatih</strong>Nama file, format dan setup yang tepat ada di teks soal tiap tahun. Di lomba pakai teks asli, bukan tabel ini.</p>
+<h3><span lang="en">Write while you work</span><span lang="ar">اكتب أثناء العمل</span><span lang="id">Tulis sambil bekerja</span></h3>
+<ol class="steps" lang="en"><li>Fill the answer sheet at each step, not at the end.</li><li>Save the file with the right name straight away.</li><li>Last 10 minutes: check names, units, cursors.</li></ol>
+<ol class="steps" lang="ar"><li>املأ ورقة الإجابة عند كل خطوة، لا في النهاية.</li><li>احفظ الملف بالاسم الصحيح فوراً.</li><li>آخر 10 دقائق: افحص الأسماء والوحدات والمؤشرات.</li></ol>
+<ol class="steps" lang="id"><li>Isi answer sheet di tiap langkah, bukan di akhir.</li><li>Simpan file dengan nama yang benar langsung.</li><li>10 menit terakhir: cek nama, satuan, cursor.</li></ol>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Name the file (middle school)</span><span lang="ar">سمِّ الملف (المرحلة المتوسطة)</span><span lang="id">Beri nama file (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Is this evidence good? (vocational school)</span><span lang="ar">هل هذا الدليل جيد؟ (المدرسة المهنية)</span><span lang="id">Apakah bukti ini baik? (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Count the points (university and competitions)</span><span lang="ar">احسب النقاط (الجامعة والمسابقات)</span><span lang="id">Hitung poinnya (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Printable sheet</span><span lang="ar">ورقة للطباعة</span><span lang="id">Lembar untuk dicetak</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> P1 – <span lang="en">Evidence pack check (print one per module)</span><span lang="ar">فحص حزمة الدليل (اطبع واحدة لكل وحدة)</span><span lang="id">Cek paket bukti (cetak satu per modul)</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> hand in evidence that a judge can mark without asking you.</p>
+<p lang="ar"><b>الهدف:</b> سلّم دليلاً يستطيع الحَكَم تقييمه دون أن يسألك.</p>
+<p lang="id"><b>Tujuan:</b> serahkan bukti yang bisa dinilai juri tanpa bertanya padamu.</p>
+<p lang="en"><b>Time:</b> the last 10 minutes of every session.</p>
+<p lang="ar"><b>الوقت:</b> آخر 10 دقائق من كل جلسة.</p>
+<p lang="id"><b>Waktu:</b> 10 menit terakhir setiap sesi.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>your files and the answer sheet</li><li>the task text (file names and formats)</li></ul>
+<ul class="plain" lang="ar"><li>ملفاتك وورقة الإجابة</li><li>نص المهمة (أسماء الملفات والصيغ)</li></ul>
+<ul class="plain" lang="id"><li>file kamu dan answer sheet</li><li>teks soal (nama file dan format)</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Open the task text. Find the file name rule.</li><li>Open every file you hand in and look at it as a stranger.</li><li>Tick the boxes below.</li></ol>
+<ol class="plain" lang="ar"><li>افتح نص المهمة. ابحث عن قاعدة اسم الملف.</li><li>افتح كل ملف تسلّمه وانظر إليه كغريب.</li><li>ضع علامة في الخانات أدناه.</li></ol>
+<ol class="plain" lang="id"><li>Buka teks soal. Cari aturan nama file.</li><li>Buka setiap file yang diserahkan dan lihat seperti orang asing.</li><li>Centang kotak di bawah.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>File names match the rule</li><li>Every value has a unit</li><li>Cursors or measurements are visible</li><li>Answer sheet filled, name on it</li><li>Settings saved (.asc, project)</li></ul>
+<ul class="box" lang="ar"><li>أسماء الملفات تطابق القاعدة</li><li>لكل قيمة وحدة</li><li>المؤشرات أو القياسات ظاهرة</li><li>ورقة الإجابة مملوءة وعليها الاسم</li><li>الإعدادات محفوظة (.asc، المشروع)</li></ul>
+<ul class="box" lang="id"><li>Nama file sesuai aturan</li><li>Setiap nilai punya satuan</li><li>Cursor atau measurement terlihat</li><li>Answer sheet terisi, ada nama</li><li>Setting tersimpan (.asc, proyek)</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Names</span><span lang="ar">الأسماء</span><span lang="id">Nama</span></td><td><span lang="en">all as the task asks</span><span lang="ar">كلها كما تطلب المهمة</span><span lang="id">semua sesuai soal</span></td><td class="sc"></td></tr><tr><td><span lang="en">Visible</span><span lang="ar">ظاهر</span><span lang="id">Terlihat</span></td><td><span lang="en">value, unit, cursor in the picture</span><span lang="ar">القيمة والوحدة والمؤشر في الصورة</span><span lang="id">nilai, satuan, cursor di gambar</span></td><td class="sc"></td></tr><tr><td><span lang="en">Complete</span><span lang="ar">كامل</span><span lang="id">Lengkap</span></td><td><span lang="en">nothing missing, answer sheet filled</span><span lang="ar">لا شيء ناقص، ورقة الإجابة مملوءة</span><span lang="id">tidak ada yang kurang, answer sheet terisi</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="contest-1"></span></p>
+<ul class="checklist" data-key="contest-1">
+<li><label><input type="checkbox"><span lang="en"><span class="q">Not sure what the judge will see?</span><span class="fix">Open your own file on another computer. If you need to explain it, add it to the file.</span></span><span lang="ar"><span class="q">لست متأكداً مما سيراه الحَكَم؟</span><span class="fix">افتح ملفك على حاسوب آخر. إذا احتجت لشرحه فأضفه إلى الملف.</span></span><span lang="id"><span class="q">Tidak yakin apa yang dilihat juri?</span><span class="fix">Buka filemu di komputer lain. Kalau perlu dijelaskan, tambahkan ke file.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Forgot a unit?</span><span class="fix">Check every number on the answer sheet before you hand it in. A number alone is not an answer.</span></span><span lang="ar"><span class="q">نسيت وحدة؟</span><span class="fix">افحص كل رقم في ورقة الإجابة قبل التسليم. الرقم وحده ليس إجابة.</span></span><span lang="id"><span class="q">Lupa satuan?</span><span class="fix">Cek setiap angka di answer sheet sebelum diserahkan. Angka saja bukan jawaban.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Graph without cursor?</span><span class="fix">Place the cursor on the value the task asks for, then take the screenshot again.</span></span><span lang="ar"><span class="q">رسم بلا مؤشر؟</span><span class="fix">ضع المؤشر على القيمة التي تطلبها المهمة ثم أعد اللقطة.</span></span><span lang="id"><span class="q">Grafik tanpa cursor?</span><span class="fix">Taruh cursor di nilai yang diminta soal, lalu ambil screenshot lagi.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Time is almost over?</span><span class="fix">Save, name and check the files you have. A half result with good evidence beats a full result nobody can see.</span></span><span lang="ar"><span class="q">الوقت يوشك على الانتهاء؟</span><span class="fix">احفظ وسمِّ وافحص ما لديك. نتيجة نصفية بدليل جيد أفضل من نتيجة كاملة لا يراها أحد.</span></span><span lang="id"><span class="q">Waktu hampir habis?</span><span class="fix">Simpan, beri nama dan cek file yang ada. Hasil setengah dengan bukti baik lebih baik daripada hasil penuh yang tidak terlihat.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Back to</span><span lang="ar">&rarr; عودة إلى</span><span lang="id">&larr; Kembali ke</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+    <a class="next" href="2-task-map.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. Map a task to your training</span><span lang="ar">2. اربط المهمة بتدريبك</span><span lang="id">2. Petakan task ke latihanmu</span></a>
+  </nav>
+  <footer><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="maps/2024.js"></script>
+<script src="contest.js"></script>
+<script src="1-marking-and-evidence.js"></script>
+</body>
+</html>

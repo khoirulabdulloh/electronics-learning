@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الاستعداد للمسابقة" data-title-id="Persiapan lomba">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Contest prep</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<style>
+  .seven { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .seven li { counter-increment: s; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; gap: 10px; align-items: flex-start; }
+  .seven li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .levels div { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; background: #fff; }
+  .levels div.basic { border-color: var(--farad); } .levels div.mid { border-color: var(--volt); } .levels div.adv { border-color: var(--ohm); }
+  .levels p { margin: 4px 0 0; font-size: 0.97rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a>
+    <span class="crumb"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Course · marking, task map, mock test</span><span lang="ar">دورة · التقييم، خريطة المهام، اختبار تجريبي</span><span lang="id">Kursus · penilaian, peta task, mock test</span></span>
+      <h1><span lang="en">Contest preparation</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span></h1>
+<p lang="en">Get ready for a skills contest: see how points are given, map a task to the lessons that train it, and practise with a timed mock test. <mark>Built from the real WSC2024 marking scheme and made to be reused every year.</mark></p>
+<p lang="ar">استعد لمسابقة مهارات: انظر كيف تُمنح النقاط، واربط المهمة بالدروس التي تدرّبها، وتدرّب باختبار تجريبي مؤقّت. <mark>مبني على جدول تقييم WSC2024 الحقيقي وصُمم ليُعاد استخدامه كل عام.</mark></p>
+<p lang="id">Bersiap untuk lomba keterampilan: lihat cara poin diberikan, petakan task ke pelajaran yang melatihnya, dan berlatih dengan mock test berwaktu. <mark>Dibuat dari marking scheme WSC2024 yang asli dan dirancang untuk dipakai ulang tiap tahun.</mark></p>
+<p lang="en">Start after <a href="../instruments/index.html">Instruments</a>, <a href="../faults/index.html">Fault finding</a> and <a href="../embedded/index.html">Embedded patterns</a>.</p>
+<p lang="ar">ابدأ بعد <a href="../instruments/index.html">أجهزة القياس</a> و<a href="../faults/index.html">إيجاد الأعطال</a> و<a href="../embedded/index.html">أنماط التضمين</a>.</p>
+<p lang="id">Mulai setelah <a href="../instruments/index.html">Instrumen</a>, <a href="../faults/index.html">Fault finding</a> dan <a href="../embedded/index.html">Pola embedded</a>.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="60" y="14" width="220" height="196" rx="10" fill="#fff" stroke="#1B2A41" stroke-width="3"/><rect x="130" y="6" width="80" height="20" rx="6" fill="#1B2A41"/><g font-size="14" font-weight="700" fill="#1B2A41"><text x="86" y="52">A1  15</text><text x="86" y="78">B2  19</text><text x="86" y="104">C1  10</text><text x="86" y="130">C2  10</text></g><rect x="76" y="176" width="188" height="20" rx="6" fill="#2563C9"/><text x="170" y="191" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">100 = 73.4 + 26.6</text></svg>
+    </div>
+  </header>
+
+  <section class="part" id="modules">
+    <span class="part-num"><span lang="en">Modules</span><span lang="ar">الوحدات</span><span lang="id">Modul</span></span>
+    <h2><span lang="en">Do the modules in order</span><span lang="ar">ادرس الوحدات بالترتيب</span><span lang="id">Kerjakan modul secara berurutan</span></h2>
+    <div class="lessons">
+      <a class="lesson-card" href="1-marking-and-evidence.html"><b><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></b><h4><span lang="en">Marking and evidence</span><span lang="ar">التقييم والدليل</span><span lang="id">Penilaian dan bukti</span></h4><p lang="en">Where the points are, Measurement vs Judgement, and the evidence format of every kind of task.</p><p lang="ar">أين النقاط، القياس مقابل التقدير، وصيغة الدليل لكل نوع من المهام.</p><p lang="id">Di mana poinnya, Measurement vs Judgement, dan format bukti tiap jenis task.</p></a>
+      <a class="lesson-card" href="2-task-map.html"><b><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></b><h4><span lang="en">Map a task to your training</span><span lang="ar">اربط المهمة بتدريبك</span><span lang="id">Petakan task ke latihanmu</span></h4><p lang="en">The WSC2024 task map to the lessons, the gaps, and a blank template for new tasks.</p><p lang="ar">خريطة مهام WSC2024 إلى الدروس والفجوات وقالب فارغ للمهام الجديدة.</p><p lang="id">Peta task WSC2024 ke pelajaran, celahnya, dan templat kosong untuk task baru.</p></a>
+      <a class="lesson-card" href="3-mock-test.html"><b><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></b><h4><span lang="en">Mock test</span><span lang="ar">اختبار تجريبي</span><span lang="id">Mock test</span></h4><p lang="en">Timer, printable 100-point sheet, rubric, evidence checklist, error log, score calculator.</p><p lang="ar">مؤقت، ورقة 100 نقطة للطباعة، معيار تقييم، قائمة دليل، سجل أخطاء، حاسبة درجات.</p><p lang="id">Timer, lembar 100 poin untuk dicetak, rubrik, checklist bukti, log kesalahan, kalkulator skor.</p></a>
+    </div>
+  </section>
+
+  <section class="part" id="how">
+    <span class="part-num"><span lang="en">How it works</span><span lang="ar">كيف تعمل</span><span lang="id">Cara kerjanya</span></span>
+    <h2><span lang="en">Every module has the same 7 steps</span><span lang="ar">كل وحدة فيها نفس الخطوات السبع</span><span lang="id">Setiap modul punya 7 langkah yang sama</span></h2>
+    <ol class="seven" lang="en"><li>Why it matters</li><li>New words</li><li>Try it first</li><li>Understand the pattern</li><li>Your turn (checked on the page)</li><li>Level up + job sheet</li><li>If it does not work</li></ol>
+    <ol class="seven" lang="ar"><li>لماذا هذا مهم</li><li>كلمات جديدة</li><li>جرّب أولاً</li><li>افهم النمط</li><li>دورك (يُفحص في الصفحة)</li><li>ارتقِ مستوى + ورقة عمل</li><li>إذا لم يعمل</li></ol>
+    <ol class="seven" lang="id"><li>Kenapa penting</li><li>Kata baru</li><li>Coba dulu</li><li>Pahami polanya</li><li>Giliran kamu (dicek di halaman)</li><li>Naik level + job sheet</li><li>Kalau tidak jalan</li></ol>
+    <h3><span lang="en">Three levels in "Level up"</span><span lang="ar">ثلاثة مستويات في "ارتقِ مستوى"</span><span lang="id">Tiga level di "Naik level"</span></h3>
+    <div class="levels" lang="en">
+      <div class="basic"><span class="tag basic">Basic</span><p>Middle school. Small steps, lots of help.</p></div>
+      <div class="mid"><span class="tag mid">Intermediate</span><p>Vocational school. Do it yourself, then check.</p></div>
+      <div class="adv"><span class="tag adv">Advanced</span><p>University and competitions. Tricky cases, like in a real task.</p></div>
+    </div>
+    <div class="levels" lang="ar">
+      <div class="basic"><span class="tag basic">أساسي</span><p>المرحلة المتوسطة. خطوات صغيرة ومساعدة كثيرة.</p></div>
+      <div class="mid"><span class="tag mid">متوسط</span><p>المدرسة المهنية. نفّذ بنفسك ثم افحص.</p></div>
+      <div class="adv"><span class="tag adv">متقدم</span><p>الجامعة والمسابقات. حالات صعبة، مثل مهمة حقيقية.</p></div>
+    </div>
+    <div class="levels" lang="id">
+      <div class="basic"><span class="tag basic">Dasar</span><p>SMP. Langkah kecil, banyak bantuan.</p></div>
+      <div class="mid"><span class="tag mid">Menengah</span><p>SMK. Kerjakan sendiri, lalu cek.</p></div>
+      <div class="adv"><span class="tag adv">Lanjut</span><p>Kuliah dan lomba. Kasus sulit, seperti soal sungguhan.</p></div>
+    </div>
+<p class="note" lang="en"><strong>Next year's task</strong>The task will change. Add one data file for the new year (contest/maps) and the tables, the sheet and the calculator follow.</p>
+<p class="note" lang="ar"><strong>مهمة العام القادم</strong>ستتغير المهمة. أضف ملف بيانات واحداً للعام الجديد (contest/maps) فتتبعه الجداول والورقة والحاسبة.</p>
+<p class="note" lang="id"><strong>Soal tahun depan</strong>Soal akan berubah. Tambahkan satu file data untuk tahun baru (contest/maps) dan tabel, lembar dan kalkulator ikut berubah.</p>
+<p class="note" lang="en"><strong>Files we do not have</strong>The 2024 BOM, the answer sheet in .docx, the TCA9535 datasheet, the slot machine schematic and the demo .hex are not in the project. They are listed in module 2 and never invented.</p>
+<p class="note" lang="ar"><strong>ملفات لا نملكها</strong>قائمة مواد 2024 وورقة الإجابة .docx وdatasheet لـ TCA9535 ومخطط ماكينة القمار وملف .hex التجريبي غير موجودة في المشروع. مذكورة في الوحدة 2 ولا تُختلق.</p>
+<p class="note" lang="id"><strong>File yang belum ada</strong>BOM 2024, answer sheet .docx, datasheet TCA9535, skema slot machine dan demo .hex tidak ada di proyek. Semuanya dicatat di modul 2 dan tidak dikarang.</p>
+<p class="note" lang="en"><strong>Languages</strong>Choose English, العربية or Indonesia at the top. Technical words stay in English, like in datasheets and standards.</p>
+<p class="note" lang="ar"><strong>اللغات</strong>اختر English أو العربية أو Indonesia في الأعلى. المصطلحات التقنية تبقى بالإنجليزية، كما في الـ datasheet والمعايير.</p>
+<p class="note" lang="id"><strong>Bahasa</strong>Pilih English, العربية atau Indonesia di atas. Istilah teknis tetap bahasa Inggris, seperti di datasheet dan standar.</p>
+  </section>
+  <footer><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/practice.js"></script>
+</body>
+</html>

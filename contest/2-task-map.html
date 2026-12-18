@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="اربط المهمة بتدريبك" data-title-id="Petakan task ke latihanmu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Map a task to your training</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<style>
+  .cbar { display: flex; height: 44px; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; margin: 10px 0 6px; direction: ltr; }
+  .cbar span { display: grid; place-items: center; color: #fff; font-weight: 800; min-width: 0; }
+  .cbar .m, .cleg .m { background: var(--volt); } .cbar .j, .cleg .j { background: var(--amp, #D9621E); }
+  .cleg { font-size: 0.95rem; color: var(--ink-soft); }
+  .cleg span { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; }
+  .ctimer { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 14px; margin: 12px 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .ctimer .big { font-family: Consolas, "Courier New", monospace; font-size: 3rem; font-weight: 800; direction: ltr; line-height: 1; }
+  .ctimer .big.warn { color: var(--amp, #D9621E); } .ctimer .big.end { color: var(--red); }
+  .ctimer { max-width: 100%; box-sizing: border-box; }
+  .ctimer .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+  .ctimer .row label { display: flex; flex-direction: column; gap: 4px; max-width: 100%; min-width: 0; font-weight: 600; }
+  .ctimer select { max-width: 100%; width: 100%; }
+  .ctimer .row label { width: 100%; }
+  .ccalc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+  .ccalc label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 0.92rem; }
+  .ccalc input, .cb-row input, .cb-row select, .ctimer select { font: inherit; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; min-width: 0; }
+  .cres { background: #FFFBE0; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; margin: 8px 0; font-weight: 600; }
+  .cb-row { display: grid; grid-template-columns: 1.6fr 0.7fr 1.3fr auto; gap: 6px; margin: 6px 0; align-items: center; }
+  .cb-row label.gap { display: flex; gap: 4px; align-items: center; font-size: 0.9rem; }
+  .cb-row .del { font: inherit; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; width: 34px; height: 34px; cursor: pointer; }
+  @media (max-width: 640px) { .cb-row { grid-template-columns: 1fr; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; } }
+  @media print { .cb-row .del, .no-print { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span></a></span>
+    <span class="crumb"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Map a task to your training</span><span lang="ar">اربط المهمة بتدريبك</span><span lang="id">Petakan task ke latihanmu</span></h1>
+<p lang="en">Turn the items of a task into skills and lessons, find the gaps, and reuse the same method for next year's task. <mark>Includes the real WSC2024 map and a blank template.</mark></p>
+<p lang="ar">حوّل بنود المهمة إلى مهارات ودروس، واعثر على الفجوات، وأعد استخدام الطريقة نفسها لمهمة العام القادم. <mark>تتضمن خريطة WSC2024 الحقيقية وقالباً فارغاً.</mark></p>
+<p lang="id">Ubah butir soal menjadi keterampilan dan pelajaran, temukan celahnya, dan pakai metode yang sama untuk soal tahun depan. <mark>Berisi peta WSC2024 yang nyata dan templat kosong.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><g font-size="13" font-weight="800" fill="#fff" text-anchor="middle"><rect x="20" y="30" width="90" height="34" rx="8" fill="#2563C9"/><text x="65" y="52">A1-T2</text><rect x="20" y="90" width="90" height="34" rx="8" fill="#2563C9"/><text x="65" y="112">B1-T5</text><rect x="20" y="150" width="90" height="34" rx="8" fill="#2563C9"/><text x="65" y="172">C1-F4</text><rect x="125" y="30" width="60" height="34" rx="8" fill="#5B3A8C"/><text x="155" y="52">K4</text><rect x="125" y="90" width="60" height="34" rx="8" fill="#5B3A8C"/><text x="155" y="112">K11</text><rect x="125" y="150" width="60" height="34" rx="8" fill="#5B3A8C"/><text x="155" y="172">K12</text><rect x="200" y="30" width="120" height="34" rx="8" fill="#1E8C5A"/><text x="260" y="52">Basics 4</text><rect x="200" y="90" width="120" height="34" rx="8" fill="#1E8C5A"/><text x="260" y="112">Embedded 2</text><rect x="200" y="150" width="120" height="34" rx="8" fill="#D9621E"/><text x="260" y="172">Gap?</text></g><path d="M110 47 H125 M185 47 H200 M110 107 H125 M185 107 H200 M110 167 H125 M185 167 H200" stroke="#1B2A41" stroke-width="3"/></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">The task changes every year. <b>The skills under it do not.</b> A task map shows, for every item of a task, which skill it needs and which lesson trains it.</p>
+<p class="lead" lang="ar">المهمة تتغير كل عام. <b>أما المهارات التي تحتها فلا.</b> خريطة المهام تُظهر لكل بند في المهمة المهارة التي يحتاجها والدرس الذي يدرّبها.</p>
+<p class="lead" lang="id">Soal berubah tiap tahun. <b>Keterampilan di bawahnya tidak.</b> Peta task menunjukkan, untuk setiap butir soal, keterampilan yang dibutuhkan dan pelajaran yang melatihnya.</p>
+<div class="why-grid" lang="en"><div><b>Train the skill, not the task</b><span>A new task is mostly old skills in a new order.</span></div><div><b>See the gaps</b><span>An item with no lesson is a gap. Now you know what to build or learn.</span></div><div><b>A template for next year</b><span>One data file per year. The pages do not change.</span></div><div><b>Honest about what is missing</b><span>Files we do not have are listed, never invented.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>درّب المهارة لا المهمة</b><span>المهمة الجديدة غالباً مهارات قديمة بترتيب جديد.</span></div><div><b>شاهد الفجوات</b><span>بند بلا درس هو فجوة. الآن تعرف ما يجب بناؤه أو تعلمه.</span></div><div><b>قالب للعام القادم</b><span>ملف بيانات لكل عام. الصفحات لا تتغير.</span></div><div><b>صريح بشأن الناقص</b><span>الملفات التي لا نملكها مذكورة، ولا تُختلق.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Latih keterampilan, bukan soal</b><span>Soal baru kebanyakan keterampilan lama dengan urutan baru.</span></div><div><b>Lihat celahnya</b><span>Butir tanpa pelajaran adalah celah. Sekarang tahu apa yang perlu dibuat atau dipelajari.</span></div><div><b>Templat tahun depan</b><span>Satu file data per tahun. Halamannya tidak berubah.</span></div><div><b>Jujur soal yang belum ada</b><span>File yang tidak kita punya dicatat, tidak dikarang.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Item</strong> – one thing the task asks you to do, with its own points.</li><li><strong>Competency group</strong> – a family of skills, coded K1 to K12 (for example K11 = Embedded C).</li><li><strong>Task map</strong> – a table: item → competency → lesson on this site.</li><li><strong>Gap</strong> – an item that no lesson on this site trains yet.</li><li><strong>Coverage</strong> – how many items have a lesson, out of all items.</li></ul>
+<ul class="words" lang="ar"><li><strong>البند</strong> – شيء واحد تطلب المهمة تنفيذه، وله نقاطه.</li><li><strong>مجموعة الكفاءة</strong> – عائلة مهارات بالرمز K1 إلى K12 (مثلاً K11 = Embedded C).</li><li><strong>خريطة المهام</strong> – جدول: بند ← كفاءة ← درس في هذا الموقع.</li><li><strong>فجوة</strong> – بند لا يدرّبه أي درس في هذا الموقع بعد.</li><li><strong>التغطية</strong> – كم بنداً له درس من مجموع البنود.</li></ul>
+<ul class="words" lang="id"><li><strong>Butir (item)</strong> – satu hal yang diminta soal, dengan poinnya sendiri.</li><li><strong>Kelompok kompetensi</strong> – keluarga keterampilan berkode K1 sampai K12 (misalnya K11 = Embedded C).</li><li><strong>Peta task</strong> – tabel: butir → kompetensi → pelajaran di situs ini.</li><li><strong>Celah (gap)</strong> – butir yang belum dilatih pelajaran mana pun di situs ini.</li><li><strong>Cakupan</strong> – berapa butir yang punya pelajaran dari seluruh butir.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Here is the real map of one contest. Pick a competency group to see only its items. Click a lesson link to open the lesson.</p>
+<p class="lead" lang="ar">هذه الخريطة الحقيقية لمسابقة واحدة. اختر مجموعة كفاءة لترى بنودها فقط. انقر رابط درس لفتحه.</p>
+<p class="lead" lang="id">Ini peta nyata satu lomba. Pilih kelompok kompetensi untuk melihat butirnya saja. Klik tautan pelajaran untuk membukanya.</p>
+<p class="no-print" id="yearbox"></p>
+<p class="no-print"><label><span lang="en">Show:</span><span lang="ar">اعرض:</span><span lang="id">Tampilkan:</span> <select id="filter" aria-label="filter"></select></label></p>
+<div id="map"></div>
+<div id="cover" class="cres"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Six steps turn any new task into a map. Do them on the day the task is published.</p>
+<p class="lead" lang="ar">ست خطوات تحوّل أي مهمة جديدة إلى خريطة. نفّذها يوم نشر المهمة.</p>
+<p class="lead" lang="id">Enam langkah mengubah soal baru menjadi peta. Lakukan di hari soal dirilis.</p>
+<ol class="steps" lang="en"><li><b>Read</b> the task text and the marking scheme. List every item and its points.</li><li><b>Split</b> big items into small ones that have one skill each.</li><li><b>Tag</b> each item with a competency group K1 to K12.</li><li><b>Link</b> each item to the lessons that train it.</li><li><b>Mark gaps</b>: items with no lesson. Plan a new lesson or a trainer session.</li><li><b>Keep the old task</b> as a mock test and save the new one for the next mock.</li></ol>
+<ol class="steps" lang="ar"><li><b>اقرأ</b> نص المهمة وجدول التقييم. اكتب كل بند ونقاطه.</li><li><b>قسّم</b> البنود الكبيرة إلى صغيرة لكل منها مهارة واحدة.</li><li><b>ضع وسماً</b> لكل بند بمجموعة كفاءة K1 إلى K12.</li><li><b>اربط</b> كل بند بالدروس التي تدرّبه.</li><li><b>علّم الفجوات</b>: بنود بلا درس. خطط لدرس جديد أو جلسة مدرب.</li><li><b>احتفظ بالمهمة القديمة</b> كاختبار تجريبي واحفظ الجديدة للاختبار التالي.</li></ol>
+<ol class="steps" lang="id"><li><b>Baca</b> teks soal dan marking scheme. Tulis tiap butir dan poinnya.</li><li><b>Pecah</b> butir besar menjadi kecil dengan satu keterampilan masing-masing.</li><li><b>Beri tag</b> tiap butir dengan kelompok kompetensi K1 sampai K12.</li><li><b>Tautkan</b> tiap butir ke pelajaran yang melatihnya.</li><li><b>Tandai celah</b>: butir tanpa pelajaran. Rencanakan pelajaran baru atau sesi pelatih.</li><li><b>Simpan soal lama</b> sebagai mock test dan simpan yang baru untuk mock berikutnya.</li></ol>
+<p class="note" lang="en"><strong>Add a year to the site</strong>Copy contest/maps/2024.js to maps/YYYY.js, change the points and the items, and add one script line to pages 2 and 3. The tables and the mock sheet update by themselves.</p>
+<p class="note" lang="ar"><strong>أضف عاماً إلى الموقع</strong>انسخ contest/maps/2024.js إلى maps/YYYY.js، وغيّر النقاط والبنود، وأضف سطر script واحداً إلى الصفحتين 2 و3. تتحدث الجداول وورقة الاختبار تلقائياً.</p>
+<p class="note" lang="id"><strong>Menambah tahun di situs</strong>Salin contest/maps/2024.js ke maps/YYYY.js, ubah poin dan butir, lalu tambah satu baris script di halaman 2 dan 3. Tabel dan lembar mock terbarui sendiri.</p>
+<h3><span lang="en">Not available (we do not invent them)</span><span lang="ar">غير متوفر (لا نختلقه)</span><span lang="id">Belum tersedia (tidak dikarang)</span></h3>
+<p lang="en">The 2024 task text names these files, but they were not in the folder we studied:</p>
+<p lang="ar">تذكر مهمة 2024 هذه الملفات لكنها لم تكن في المجلد الذي درسناه:</p>
+<p lang="id">Soal 2024 menyebut file ini, tetapi tidak ada di folder yang kami pelajari:</p>
+<ul class="plain" id="missing"></ul>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Read the map (middle school)</span><span lang="ar">اقرأ الخريطة (المرحلة المتوسطة)</span><span lang="id">Baca peta (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Count the gaps (vocational school)</span><span lang="ar">عُدّ الفجوات (المدرسة المهنية)</span><span lang="id">Hitung celah (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Which skill is used most? (university and competitions)</span><span lang="ar">أي مهارة تُستخدم أكثر؟ (الجامعة والمسابقات)</span><span lang="id">Keterampilan mana paling sering? (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Printable sheet</span><span lang="ar">ورقة للطباعة</span><span lang="id">Lembar untuk dicetak</span></h3>
+<div class="jobsheet" id="builder-sheet">
+<div class="print-row no-print"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this map</span><span lang="ar">🖨 اطبع هذه الخريطة</span><span lang="id">🖨 Cetak peta ini</span></button> <button type="button" class="btn" id="cb-add"><span lang="en">+ Add item</span><span lang="ar">+ أضف بنداً</span><span lang="id">+ Tambah butir</span></button></div>
+<h3><span lang="en">Task map template</span><span lang="ar">قالب خريطة المهام</span><span lang="id">Templat peta task</span></h3>
+<div class="js-meta"><span><span lang="en">Competition and year:</span><span lang="ar">المسابقة والعام:</span><span lang="id">Lomba dan tahun:</span></span><span><span lang="en">Trainer:</span><span lang="ar">المدرب:</span><span lang="id">Pelatih:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span></div>
+<p lang="en">Write one row per item. Pick the competency and the lesson, and tick Gap when no lesson trains it. Your rows are saved in this browser.</p>
+<p lang="ar">اكتب صفاً لكل بند. اختر الكفاءة والدرس، وضع علامة على فجوة عندما لا يدرّبه أي درس. تُحفظ صفوفك في هذا المتصفح.</p>
+<p lang="id">Tulis satu baris per butir. Pilih kompetensi dan pelajaran, centang Celah bila tidak ada pelajaran yang melatihnya. Barismu tersimpan di browser ini.</p>
+<div id="builder"></div>
+<div class="js-sign"><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span><span><span lang="en">Date</span><span lang="ar">التاريخ</span><span lang="id">Tanggal</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="contest-2"></span></p>
+<ul class="checklist" data-key="contest-2">
+<li><label><input type="checkbox"><span lang="en"><span class="q">An item needs two skills?</span><span class="fix">Tag it with both groups and link both lessons. The first one is the main skill.</span></span><span lang="ar"><span class="q">بند يحتاج مهارتين؟</span><span class="fix">ضع له المجموعتين واربط الدرسين. الأولى هي المهارة الرئيسية.</span></span><span lang="id"><span class="q">Butir butuh dua keterampilan?</span><span class="fix">Beri dua kelompok dan tautkan kedua pelajaran. Yang pertama adalah keterampilan utama.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">No lesson fits?</span><span class="fix">Mark it as a gap. Do not force a lesson that does not really train it.</span></span><span lang="ar"><span class="q">لا يوجد درس مناسب؟</span><span class="fix">علّمه كفجوة. لا تفرض درساً لا يدرّبه فعلاً.</span></span><span lang="id"><span class="q">Tidak ada pelajaran yang cocok?</span><span class="fix">Tandai sebagai celah. Jangan memaksakan pelajaran yang sebenarnya tidak melatihnya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Task text is missing a file?</span><span class="fix">Write it in the "not available" list and ask the organiser. Never guess its content.</span></span><span lang="ar"><span class="q">نص المهمة ينقصه ملف؟</span><span class="fix">اكتبه في قائمة "غير متوفر" واسأل المنظّم. لا تخمّن محتواه.</span></span><span lang="id"><span class="q">Teks soal kurang file?</span><span class="fix">Catat di daftar "belum tersedia" dan tanya panitia. Jangan menebak isinya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The table looks old?</span><span class="fix">Reload the page. Pick the year at the top of step 3.</span></span><span lang="ar"><span class="q">الجدول يبدو قديماً؟</span><span class="fix">أعد تحميل الصفحة. اختر العام أعلى الخطوة 3.</span></span><span lang="id"><span class="q">Tabel tampak lama?</span><span class="fix">Muat ulang halaman. Pilih tahun di atas langkah 3.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-marking-and-evidence.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Marking and evidence</span><span lang="ar">1. التقييم والدليل</span><span lang="id">1. Penilaian dan bukti</span></a>
+    <a class="next" href="3-mock-test.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. Mock test</span><span lang="ar">3. اختبار تجريبي</span><span lang="id">3. Mock test</span></a>
+  </nav>
+  <footer><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="maps/2024.js"></script>
+<script src="contest.js"></script>
+<script src="2-task-map.js"></script>
+</body>
+</html>

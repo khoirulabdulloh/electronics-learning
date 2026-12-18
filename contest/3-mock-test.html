@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="اختبار تجريبي" data-title-id="Mock test">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Mock test</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<style>
+  .cbar { display: flex; height: 44px; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; margin: 10px 0 6px; direction: ltr; }
+  .cbar span { display: grid; place-items: center; color: #fff; font-weight: 800; min-width: 0; }
+  .cbar .m, .cleg .m { background: var(--volt); } .cbar .j, .cleg .j { background: var(--amp, #D9621E); }
+  .cleg { font-size: 0.95rem; color: var(--ink-soft); }
+  .cleg span { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; }
+  .ctimer { background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 14px; margin: 12px 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .ctimer .big { font-family: Consolas, "Courier New", monospace; font-size: 3rem; font-weight: 800; direction: ltr; line-height: 1; }
+  .ctimer .big.warn { color: var(--amp, #D9621E); } .ctimer .big.end { color: var(--red); }
+  .ctimer { max-width: 100%; box-sizing: border-box; }
+  .ctimer .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+  .ctimer .row label { display: flex; flex-direction: column; gap: 4px; max-width: 100%; min-width: 0; font-weight: 600; }
+  .ctimer select { max-width: 100%; width: 100%; }
+  .ctimer .row label { width: 100%; }
+  .ccalc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+  .ccalc label { display: flex; flex-direction: column; gap: 3px; font-weight: 600; font-size: 0.92rem; }
+  .ccalc input, .cb-row input, .cb-row select, .ctimer select { font: inherit; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; min-width: 0; }
+  .cres { background: #FFFBE0; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; margin: 8px 0; font-weight: 600; }
+  .cb-row { display: grid; grid-template-columns: 1.6fr 0.7fr 1.3fr auto; gap: 6px; margin: 6px 0; align-items: center; }
+  .cb-row label.gap { display: flex; gap: 4px; align-items: center; font-size: 0.9rem; }
+  .cb-row .del { font: inherit; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; width: 34px; height: 34px; cursor: pointer; }
+  @media (max-width: 640px) { .cb-row { grid-template-columns: 1fr; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px; } }
+  @media print { .cb-row .del, .no-print { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span></a></span>
+    <span class="crumb"><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">Mock test</span><span lang="ar">اختبار تجريبي</span><span lang="id">Mock test</span></h1>
+<p lang="en">A timed, printable mock test that follows the real point split of WSC2024: timer, score calculator, evidence checklist and error log. <mark>The same sheet works for next year when you add the year file.</mark></p>
+<p lang="ar">اختبار تجريبي مؤقّت وقابل للطباعة يتبع توزيع نقاط WSC2024 الحقيقي: مؤقت، حاسبة درجات، قائمة دليل وسجل أخطاء. <mark>تعمل الورقة نفسها للعام القادم عند إضافة ملف العام.</mark></p>
+<p lang="id">Mock test berwaktu dan bisa dicetak yang mengikuti pembagian poin WSC2024 asli: timer, kalkulator skor, checklist bukti dan log kesalahan. <mark>Lembar yang sama dipakai tahun depan setelah file tahun ditambahkan.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><circle cx="170" cy="118" r="78" fill="#fff" stroke="#1B2A41" stroke-width="6"/><rect x="150" y="20" width="40" height="16" rx="5" fill="#1B2A41"/><rect x="164" y="34" width="12" height="14" fill="#1B2A41"/><path d="M170 118 V68 M170 118 L206 138" stroke="#C62F2F" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="118" r="7" fill="#1B2A41"/><path d="M170 118 L170 118 A78 78 0 0 1 238 157" fill="#2563C9" opacity="0.18"/><text x="170" y="208" font-size="14" font-weight="800" fill="#2563C9" text-anchor="middle">B2 · 03:00:00</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A mock test is the contest with the lights on. <b>Same time limit, same evidence rules, same marking.</b> Then you see your score, your slow places and your repeated mistakes.</p>
+<p class="lead" lang="ar">الاختبار التجريبي هو المسابقة مع الإضاءة مفتوحة. <b>نفس حد الوقت، نفس قواعد الدليل، نفس التقييم.</b> بعدها ترى درجتك ومواضع البطء وأخطاءك المتكررة.</p>
+<p class="lead" lang="id">Mock test adalah lomba dengan lampu menyala. <b>Batas waktu sama, aturan bukti sama, penilaian sama.</b> Lalu kamu lihat skor, bagian yang lambat, dan kesalahan yang berulang.</p>
+<div class="why-grid" lang="en"><div><b>Time pressure</b><span>Many students know the skill but run out of time.</span></div><div><b>A score you can trust</b><span>The sheet uses the real point split of the contest.</span></div><div><b>Error log</b><span>Every mistake gets a category. Repeated mistakes get special practice.</span></div><div><b>The 2024 task as mock</b><span>Last year's task is the first mock. A new task becomes the second.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>ضغط الوقت</b><span>كثير من الطلاب يعرفون المهارة لكن ينفد وقتهم.</span></div><div><b>درجة يمكن الوثوق بها</b><span>الورقة تستخدم توزيع النقاط الحقيقي للمسابقة.</span></div><div><b>سجل الأخطاء</b><span>كل خطأ له فئة. الأخطاء المتكررة تحصل على تدريب خاص.</span></div><div><b>مهمة 2024 كاختبار</b><span>مهمة العام الماضي هي الاختبار الأول. والمهمة الجديدة تصبح الثاني.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Tekanan waktu</b><span>Banyak siswa menguasai keterampilan tapi kehabisan waktu.</span></div><div><b>Skor yang bisa dipercaya</b><span>Lembar memakai pembagian poin lomba yang asli.</span></div><div><b>Log kesalahan</b><span>Setiap kesalahan diberi kategori. Kesalahan berulang dilatih khusus.</span></div><div><b>Soal 2024 sebagai mock</b><span>Soal tahun lalu jadi mock pertama. Soal baru jadi mock kedua.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Session</strong> – one block of the contest with its own time and points, like B2.</li><li><strong>Checkpoint</strong> – a small mock at the end of a stage. You must pass it to go on.</li><li><strong>Time to complete (TTC)</strong> – how long you needed. Compare it with the target time.</li><li><strong>Ratio</strong> – latest time ÷ target time. At 1.0 or less you are on target.</li><li><strong>Error log</strong> – a table of your mistakes with a category and a fix.</li></ul>
+<ul class="words" lang="ar"><li><strong>الجلسة</strong> – جزء من المسابقة له وقته ونقاطه، مثل B2.</li><li><strong>نقطة تحقق</strong> – اختبار تجريبي صغير في نهاية مرحلة. يجب اجتيازه للمتابعة.</li><li><strong>زمن الإنجاز (TTC)</strong> – كم احتجت من الوقت. قارنه بالزمن المستهدف.</li><li><strong>النسبة</strong> – الزمن الأخير ÷ الزمن المستهدف. عند 1.0 أو أقل أنت على الهدف.</li><li><strong>سجل الأخطاء</strong> – جدول بأخطائك مع فئة وإصلاح.</li></ul>
+<ul class="words" lang="id"><li><strong>Sesi</strong> – satu blok lomba dengan waktu dan poin sendiri, seperti B2.</li><li><strong>Checkpoint</strong> – mock kecil di akhir tahap. Harus lulus untuk lanjut.</li><li><strong>Time to complete (TTC)</strong> – berapa lama kamu butuh. Bandingkan dengan waktu target.</li><li><strong>Rasio</strong> – waktu terbaru ÷ waktu target. 1,0 atau kurang berarti sesuai target.</li><li><strong>Log kesalahan</strong> – tabel kesalahanmu dengan kategori dan perbaikan.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Pick a session and start the timer. Work on a task of that kind and stop when it reaches zero. The time of B1 and B2 comes from the real task; the other times are suggestions.</p>
+<p class="lead" lang="ar">اختر جلسة وابدأ المؤقت. اعمل على مهمة من هذا النوع وتوقف عند الصفر. زمن B1 وB2 من المهمة الحقيقية؛ أما الأزمنة الأخرى فهي مقترحات.</p>
+<p class="lead" lang="id">Pilih sesi dan mulai timer. Kerjakan soal sejenis dan berhenti saat nol. Waktu B1 dan B2 dari soal asli; waktu lainnya hanya usulan.</p>
+<p class="no-print" id="yearbox"></p>
+<div class="ctimer"><div class="row"><label><span lang="en">Session</span><span lang="ar">الجلسة</span><span lang="id">Sesi</span> <select id="tsel"></select></label></div><div class="big" id="tdisp" aria-live="off">00:00</div><p id="tinfo"></p><div class="row"><button type="button" class="btn primary" id="tgo"><span lang="en">Start</span><span lang="ar">ابدأ</span><span lang="id">Mulai</span></button><button type="button" class="btn" id="tpause"><span lang="en">Pause</span><span lang="ar">إيقاف مؤقت</span><span lang="id">Jeda</span></button><button type="button" class="btn" id="treset"><span lang="en">Reset</span><span lang="ar">إعادة</span><span lang="id">Atur ulang</span></button></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Run the mock like the contest. The trainer is the judge: no help, only questions about what the task text means.</p>
+<p class="lead" lang="ar">نفّذ الاختبار كالمسابقة. المدرب هو الحَكَم: لا مساعدة، فقط أسئلة عن معنى نص المهمة.</p>
+<p class="lead" lang="id">Jalankan mock seperti lomba. Pelatih adalah juri: tidak membantu, hanya menjawab pertanyaan tentang arti teks soal.</p>
+<ol class="steps" lang="en"><li>All files go in one folder. When time ends, the folder is copied and locked.</li><li>Two markers for Judgement, one marker with the answer key for Measurement.</li><li>Results and the error log come back within 2 days.</li><li>Use a new task for the second mock. The 2024 task can be the first.</li></ol>
+<ol class="steps" lang="ar"><li>كل الملفات في مجلد واحد. عند انتهاء الوقت يُنسخ المجلد ويُقفل.</li><li>مقيّمان للتقدير، ومقيّم واحد بمفتاح الإجابات للقياس.</li><li>تعود النتائج وسجل الأخطاء خلال يومين.</li><li>استخدم مهمة جديدة للاختبار الثاني. مهمة 2024 يمكن أن تكون الأول.</li></ol>
+<ol class="steps" lang="id"><li>Semua file di satu folder. Saat waktu habis, folder disalin dan dikunci.</li><li>Dua penilai untuk Judgement, satu penilai dengan kunci jawaban untuk Measurement.</li><li>Hasil dan log kesalahan kembali dalam 2 hari.</li><li>Pakai soal baru untuk mock kedua. Soal 2024 boleh jadi yang pertama.</li></ol>
+<h3><span lang="en">Contest days (WSC2024 order)</span><span lang="ar">أيام المسابقة (ترتيب WSC2024)</span><span lang="id">Hari lomba (urutan WSC2024)</span></h3>
+<div id="days"></div>
+<h3><span lang="en">Score calculator</span><span lang="ar">حاسبة الدرجات</span><span lang="id">Kalkulator skor</span></h3>
+<p lang="en">Type the points of your mock. The calculator shows the total, the level and your weakest module.</p>
+<p lang="ar">اكتب نقاط اختبارك. تُظهر الحاسبة المجموع والمستوى وأضعف وحدة.</p>
+<p lang="id">Ketik poin mock-mu. Kalkulator menampilkan total, level dan modul terlemah.</p>
+<div class="ccalc" id="calc"></div><div class="cres" id="calcres" aria-live="polite"></div>
+<h3><span lang="en">Checkpoints at the end of each stage</span><span lang="ar">نقاط التحقق في نهاية كل مرحلة</span><span lang="id">Checkpoint di akhir setiap tahap</span></h3>
+<div class="scroll"><table style="min-width:480px"><thead><tr><th><span lang="en">Stage</span><span lang="ar">المرحلة</span><span lang="id">Tahap</span></th><th><span lang="en">Mini mock</span><span lang="ar">اختبار مصغر</span><span lang="id">Mock mini</span></th><th><span lang="en">To go on</span><span lang="ar">للمتابعة</span><span lang="id">Untuk lanjut</span></th></tr></thead><tbody><tr><td><span lang="en">1 Basics</span><span lang="ar">1 الأساسيات</span><span lang="id">1 Dasar</span></td><td><span lang="en">Safety test, 9 simple captures, THT solder</span><span lang="ar">اختبار السلامة، 9 لقطات بسيطة، لحام THT</span><span lang="id">Tes keselamatan, 9 capture sederhana, solder THT</span></td><td><span lang="en">100 % safety, solder 2.0 or more</span><span lang="ar">100 % سلامة، لحام 2.0 أو أكثر</span><span lang="id">100 % keselamatan, solder 2,0 atau lebih</span></td></tr><tr><td><span lang="en">2 Analog and digital</span><span lang="ar">2 تماثلي ورقمي</span><span lang="id">2 Analog dan digital</span></td><td><span lang="en">5 simulated tasks + 1 built circuit</span><span lang="ar">5 مهام محاكاة + دائرة مبنية</span><span lang="id">5 task simulasi + 1 rangkaian dirakit</span></td><td><span lang="en">70 % or more</span><span lang="ar">70 % أو أكثر</span><span lang="id">70 % atau lebih</span></td></tr><tr><td><span lang="en">3 Design</span><span lang="ar">3 التصميم</span><span lang="id">3 Desain</span></td><td><span lang="en">A1 + part of A2 + SMD solder</span><span lang="ar">A1 + جزء من A2 + لحام SMD</span><span lang="id">A1 + sebagian A2 + solder SMD</span></td><td><span lang="en">70 % per module</span><span lang="ar">70 % لكل وحدة</span><span lang="id">70 % per modul</span></td></tr><tr><td><span lang="en">4 Embedded</span><span lang="ar">4 المضمّنة</span><span lang="id">4 Embedded</span></td><td><span lang="en">B1 (2 h) + part of B2</span><span lang="ar">B1 (ساعتان) + جزء من B2</span><span lang="id">B1 (2 jam) + sebagian B2</span></td><td><span lang="en">B1 70 %, B2 60 %</span><span lang="ar">B1 70 %، B2 60 %</span><span lang="id">B1 70 %, B2 60 %</span></td></tr><tr><td><span lang="en">5 Fault finding</span><span lang="ar">5 إيجاد الأعطال</span><span lang="id">5 Fault finding</span></td><td><span lang="en">Board with 5 faults, 90 min</span><span lang="ar">لوحة بـ 5 أعطال، 90 د</span><span lang="id">Papan 5 kerusakan, 90 menit</span></td><td><span lang="en">4 of 5 with a full record</span><span lang="ar">4 من 5 بسجل كامل</span><span lang="id">4 dari 5 dengan catatan lengkap</span></td></tr><tr><td><span lang="en">6 Full mock</span><span lang="ar">6 اختبار كامل</span><span lang="id">6 Mock penuh</span></td><td><span lang="en">The whole contest</span><span lang="ar">المسابقة كاملة</span><span lang="id">Seluruh lomba</span></td><td><span lang="en">Target 85 of 100</span><span lang="ar">الهدف 85 من 100</span><span lang="id">Target 85 dari 100</span></td></tr></tbody></table></div>
+<p class="note warn" lang="en"><strong>To check</strong>Times other than B1 and B2, and the pass marks of the checkpoints, are suggestions. The trainer checks them against the Competition Information of the year.</p>
+<p class="note warn" lang="ar"><strong>للتحقق</strong>الأزمنة غير B1 وB2 وعلامات النجاح في نقاط التحقق مقترحات. يتحقق المدرب منها مقابل معلومات المسابقة للعام.</p>
+<p class="note warn" lang="id"><strong>Perlu dicek</strong>Waktu selain B1 dan B2, dan nilai lulus checkpoint, adalah usulan. Pelatih mengeceknya dengan Competition Information tahun itu.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Checkpoint 1 (middle school)</span><span lang="ar">نقطة التحقق 1 (المرحلة المتوسطة)</span><span lang="id">Checkpoint 1 (SMP)</span></summary>
+<div class="lvl-body"><p lang="en">Do a small mock of 30 minutes: a safety test, then one scope capture with a cursor, with a file name from the rule. Use the timer above and the evidence sheet from module 1.</p>
+<p lang="ar">نفّذ اختباراً مصغراً من 30 دقيقة: اختبار سلامة ثم لقطة أوسيلوسكوب واحدة بمؤشر واسم ملف حسب القاعدة. استخدم المؤقت أعلاه وورقة الدليل من الوحدة 1.</p>
+<p lang="id">Kerjakan mock kecil 30 menit: tes keselamatan, lalu satu capture osiloskop dengan cursor dan nama file sesuai aturan. Pakai timer di atas dan lembar bukti dari modul 1.</p></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">One full session (vocational school)</span><span lang="ar">جلسة كاملة (المدرسة المهنية)</span><span lang="id">Satu sesi penuh (SMK)</span></summary>
+<div class="lvl-body"><p lang="en">Pick one session (for example C1 or B1). Work under the timer, hand in the folder, and let the trainer mark it with the sheet below. Fill in the error log.</p>
+<p lang="ar">اختر جلسة واحدة (مثلاً C1 أو B1). اعمل تحت المؤقت وسلّم المجلد ودع المدرب يقيّمه بالورقة أدناه. املأ سجل الأخطاء.</p>
+<p lang="id">Pilih satu sesi (misalnya C1 atau B1). Kerjakan dengan timer, serahkan folder, dan biarkan pelatih menilai dengan lembar di bawah. Isi log kesalahan.</p></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">The whole contest (university and competitions)</span><span lang="ar">المسابقة كاملة (الجامعة والمسابقات)</span><span lang="id">Seluruh lomba (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><p lang="en">Run all eight sessions over four days in the order above. Use the 2024 task first, a new task next. Compare both scores with the calculator and write the report: score per module, time ratio and top three mistakes.</p>
+<p lang="ar">نفّذ الجلسات الثماني على أربعة أيام بالترتيب أعلاه. استخدم مهمة 2024 أولاً ثم مهمة جديدة. قارن الدرجتين بالحاسبة واكتب التقرير: الدرجة لكل وحدة ونسبة الزمن وأهم ثلاثة أخطاء.</p>
+<p lang="id">Jalankan kedelapan sesi selama empat hari sesuai urutan di atas. Pakai soal 2024 dulu, lalu soal baru. Bandingkan kedua skor dengan kalkulator dan tulis laporan: skor per modul, rasio waktu dan tiga kesalahan teratas.</p></div>
+</details>
+<h3><span lang="en">Printable sheet</span><span lang="ar">ورقة للطباعة</span><span lang="id">Lembar untuk dicetak</span></h3>
+<div class="jobsheet" id="mock-sheet">
+<div class="print-row no-print"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print the mock sheet</span><span lang="ar">🖨 اطبع ورقة الاختبار</span><span lang="id">🖨 Cetak lembar mock</span></button></div>
+<h3><span lang="en">Mock test sheet (100 points)</span><span lang="ar">ورقة الاختبار التجريبي (100 نقطة)</span><span lang="id">Lembar mock test (100 poin)</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Marker 1:</span><span lang="ar">المقيّم 1:</span><span lang="id">Penilai 1:</span></span><span><span lang="en">Marker 2:</span><span lang="ar">المقيّم 2:</span><span lang="id">Penilai 2:</span></span></div>
+<div id="sheet"></div>
+<h4><span lang="en">Evidence checklist (tick at the end of every session)</span><span lang="ar">قائمة الدليل (ضع علامة في نهاية كل جلسة)</span><span lang="id">Checklist bukti (centang di akhir tiap sesi)</span></h4>
+<ul class="box" lang="en"><li>Files are in the one folder, named by the rule</li><li>Every value has a unit</li><li>Cursors and measurements are visible</li><li>Settings saved (.asc, project, Gerber set)</li><li>Answer sheet filled, name written</li></ul>
+<ul class="box" lang="ar"><li>الملفات في مجلد واحد وبأسماء حسب القاعدة</li><li>لكل قيمة وحدة</li><li>المؤشرات والقياسات ظاهرة</li><li>الإعدادات محفوظة (.asc، المشروع، مجموعة Gerber)</li><li>ورقة الإجابة مملوءة والاسم مكتوب</li></ul>
+<ul class="box" lang="id"><li>File di satu folder, bernama sesuai aturan</li><li>Setiap nilai punya satuan</li><li>Cursor dan measurement terlihat</li><li>Setting tersimpan (.asc, proyek, set Gerber)</li><li>Answer sheet terisi, nama tertulis</li></ul>
+<h4><span lang="en">Error log</span><span lang="ar">سجل الأخطاء</span><span lang="id">Log kesalahan</span></h4>
+<p lang="en">Categories: P = procedure or evidence, T = technical, K = care (misread value, polarity), W = time, A = instrument.</p>
+<p lang="ar">الفئات: P = إجراء أو دليل، T = تقني، K = دقة (قراءة خاطئة، قطبية)، W = وقت، A = جهاز.</p>
+<p lang="id">Kategori: P = prosedur atau bukti, T = teknis, K = ketelitian (salah baca nilai, polaritas), W = waktu, A = alat.</p>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th><span lang="en">Module</span><span lang="ar">الوحدة</span><span lang="id">Modul</span></th><th><span lang="en">Mistake</span><span lang="ar">الخطأ</span><span lang="id">Kesalahan</span></th><th><span lang="en">Category</span><span lang="ar">الفئة</span><span lang="id">Kategori</span></th><th><span lang="en">Cause</span><span lang="ar">السبب</span><span lang="id">Penyebab</span></th><th><span lang="en">Fix</span><span lang="ar">الإصلاح</span><span lang="id">Perbaikan</span></th></tr></thead><tbody><tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr><tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr><tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr><tr><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="contest-3"></span></p>
+<ul class="checklist" data-key="contest-3">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The timer is not enough pressure?</span><span class="fix">Hide the clock on your desk and use only this timer. Do not pause it.</span></span><span lang="ar"><span class="q">المؤقت لا يكفي كضغط؟</span><span class="fix">أخفِ الساعة عن مكتبك واستخدم هذا المؤقت فقط. لا توقفه.</span></span><span lang="id"><span class="q">Timer kurang menekan?</span><span class="fix">Sembunyikan jam di mejamu dan pakai timer ini saja. Jangan dijeda.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Always out of time?</span><span class="fix">Look at the error log. If most mistakes are W, practise the slow task alone for 15 minutes before the next session.</span></span><span lang="ar"><span class="q">ينفد الوقت دائماً؟</span><span class="fix">انظر إلى سجل الأخطاء. إن كانت معظمها W فتدرّب على المهمة البطيئة وحدها 15 دقيقة قبل الجلسة التالية.</span></span><span lang="id"><span class="q">Selalu kehabisan waktu?</span><span class="fix">Lihat log kesalahan. Kalau kebanyakan W, latih task yang lambat sendirian 15 menit sebelum sesi berikutnya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The sheet does not match your contest?</span><span class="fix">Add the new year file in maps/ and the sheet follows. Ask the trainer.</span></span><span lang="ar"><span class="q">الورقة لا تطابق مسابقتك؟</span><span class="fix">أضف ملف العام الجديد في maps/ فتتبعه الورقة. اسأل المدرب.</span></span><span lang="id"><span class="q">Lembar tidak cocok dengan lombamu?</span><span class="fix">Tambahkan file tahun baru di maps/ dan lembar mengikuti. Tanya pelatih.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">No task files for the mock?</span><span class="fix">The BOM, the answer sheet in .docx, the TCA9535 datasheet and the demo .hex of 2024 are not in the project. Ask the organiser or use the trainer's own files.</span></span><span lang="ar"><span class="q">لا توجد ملفات مهمة للاختبار؟</span><span class="fix">قائمة المواد وورقة الإجابة بصيغة .docx وdatasheet الخاص بـ TCA9535 وملف .hex التجريبي لعام 2024 غير موجودة في المشروع. اسأل المنظّم أو استخدم ملفات المدرب.</span></span><span lang="id"><span class="q">Tidak ada file soal untuk mock?</span><span class="fix">BOM, answer sheet .docx, datasheet TCA9535 dan demo .hex 2024 tidak ada di proyek. Tanya panitia atau pakai file milik pelatih.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-task-map.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Map a task to your training</span><span lang="ar">2. اربط المهمة بتدريبك</span><span lang="id">2. Petakan task ke latihanmu</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to &rarr;</span><span lang="ar">عودة إلى &larr;</span><span lang="id">Kembali ke &rarr;</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+  </nav>
+  <footer><span lang="en">Contest prep</span><span lang="ar">الاستعداد للمسابقة</span><span lang="id">Persiapan lomba</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="maps/2024.js"></script>
+<script src="contest.js"></script>
+<script src="3-mock-test.js"></script>
+</body>
+</html>

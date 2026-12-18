@@ -29,9 +29,10 @@ You do not need a GitHub account or any download to use the lessons.
 | `faults/` | Fault finding and repair (English, العربية, Indonesia): expected values, finding faults, evidence, repair, modification | Modules 1–5 done; 6 digital faults, 7 mock test planned |
 | `arduino/` | Arduino (English, العربية, Indonesia): from installing the IDE to final projects | Parts 0–6 done (complete) |
 | `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL | Modules 1–5 done |
+| `contest/` | Contest prep (English, العربية, Indonesia): marking scheme and evidence format, task map to the lessons, timed mock test with printable sheet; one data file per year in `contest/maps/` | Modules 1–3 done (WSC2024 data) |
 | `arm/` | ARM microcontrollers | Coming soon |
 
-All courses (Basic electronics, Instruments, Circuit design, Assembly, Fault finding, Arduino, Embedded patterns), the dashboard and the menus: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
+All courses (Basic electronics, Instruments, Circuit design, Assembly, Fault finding, Arduino, Embedded patterns, Contest prep), the dashboard and the menus: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
 
 Arduino plan: Part 0 getting ready · 1 code basics (Serial Monitor) · 2 light and switches · 3 sensors · 4 sound and motion · 5 displays and inputs · 6 final projects.
 
@@ -53,6 +54,7 @@ assembly/         Assembly course (3 languages)
 faults/           Fault finding course (3 languages; training board FB-1 in assets/fb1.js)
 arduino/          Arduino course
 embedded/         Embedded patterns course (3 languages, assets/i18n.js)
+contest/          Contest prep course (3 languages; yearly data in contest/maps/YYYY.js)
 templates/        lesson-template.html (start of every new lesson)
 tools/            check_site.py (link/text checks), overlap-scan.js (layout checks in the browser)
 .claude/skills/   Claude Code skills: new-lesson, check-site, publish-site

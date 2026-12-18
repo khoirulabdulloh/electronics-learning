@@ -2,6 +2,19 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-18 (Contest prep course)
+
+### Added
+- **Contest prep** (`contest/`, English, Arabic, Indonesian, same 7 steps): 1 marking and evidence (Measurement vs
+  Judgement, 73.4 of 100 points are Measurement, evidence format per kind of task), 2 task map (WSC2024 items to
+  competency groups K1-K12 and to lessons on this site, gaps marked, blank template with print), 3 mock test (timer,
+  contest days, score calculator, printable 100-point sheet with rubric, evidence checklist and error log).
+- Reuse for a new year: copy `contest/maps/2024.js` to `maps/YYYY.js` (marking scheme, times, items, missing files) and
+  add one `<script>` line in modules 1-3. The tables, sheet, calculator and task answers follow the data.
+- Files named in the 2024 task but not in the project (BOM, answer sheet .docx, TCA9535 datasheet, slot machine
+  schematic, demo .hex) are listed as "not available", never invented. Times other than B1/B2 are marked as suggestions.
+- Dashboard: new card "Contest prep" (Course 8); ARM is now Course 9.
+
 ## 2026-12-14 (Arduino course, dashboard and menus in three languages)
 
 ### Changed
