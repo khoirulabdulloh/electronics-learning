@@ -71,7 +71,7 @@
       '<h3></h3><span class="task-state" aria-live="polite"></span></div>' +
       '<div class="task-text"></div>' +
       (def.example ? '<div class="task-example"><b>' + (L(def.exampleTitle) || tr("Your output should look like this (example):")) + '</b><pre class="want"></pre>' + (def.exampleNote ? '<p class="note-small"></p>' : "") + "</div>" : "") +
-      '<div class="task-req"><b>' + tr("Your code must:") + '</b><ul></ul></div>' + (def.i2c ? '<div class="i2c-panel" aria-label="I2C"></div>' : "") +
+      '<div class="task-req"><b>' + tr("Your code must:") + '</b><ul></ul></div>' + (def.i2c ? '<div class="i2c-panel" aria-label="I2C"></div>' : "") + (def.spi || def.uart ? '<div class="bus-panel" aria-label="' + (def.spi ? "SPI" : "UART") + '"><b class="bus-title"></b><div class="bus-extra"></div><pre class="bus-log" aria-live="off"></pre></div>' : "") +
       '<div class="editor"><pre class="gutter" aria-hidden="true"></pre><div class="code-wrap"><pre class="hl" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your code"></textarea></div></div>' +
       '<div class="lab-row">' +
       '<button type="button" class="btn go t-run">' + tr("▶ Run") + '</button>' +
@@ -102,7 +102,7 @@
         runBtn = el.querySelector(".t-run"), live = null, hintN = 0, hl = el.querySelector(".hl");
     ta.value = store(codeKey) || def.starter || "";
     /* parts on the board: LEDs show their brightness, buttons can be held down while the code runs */
-    var partsBox = el.querySelector(".board-parts"), ledEls = {}, btnPins = [], sensorVals = {}, buzzEls = {}, servoEls = {}, motors = [], pinLv = {}, lcdEl = null, segs = [];
+    var partsBox = el.querySelector(".board-parts"), ledEls = {}, btnPins = [], sensorVals = {}, sensorVolts = {}, sensorNoise = {}, buzzEls = {}, servoEls = {}, motors = [], pinLv = {}, lcdEl = null, segs = [];
     (def.parts || []).forEach(function (p) {
       if (p.type === "led") {
         var s = document.createElement("span");
@@ -130,11 +130,12 @@
         var w = document.createElement("label");
         w.className = "vsensor";
         var kind = p.kind || "pot";
-        var rng = kind === "temp" ? [-10, 50, p.start != null ? p.start : 22] : kind === "light" ? [0, 100, p.start != null ? p.start : 50] : [0, 1023, p.start != null ? p.start : 512];
+        var rng = kind === "volts" ? [0, p.max || 5, p.start != null ? p.start : 2.5] : kind === "temp" ? [-10, 50, p.start != null ? p.start : 22] : kind === "light" ? [0, 100, p.start != null ? p.start : 50] : [0, 1023, p.start != null ? p.start : 512];
         w.innerHTML = '<small></small><input type="range"><span class="sv"></span>';
         w.querySelector("small").textContent = (p.label || (kind === "temp" ? "temperature" : kind === "light" ? "light" : "knob")) + " · pin A" + (p.pin - 14);
         var inp = w.querySelector("input");
         inp.min = rng[0]; inp.max = rng[1]; inp.value = rng[2];
+        if (kind === "volts") inp.step = "0.01";
         inp.setAttribute("aria-label", w.querySelector("small").textContent);
         var sv = w.querySelector(".sv");
         var toAnalog = function (x) {
@@ -143,7 +144,14 @@
           return +x;
         };
         var show = function () {
-          var x = +inp.value, a = toAnalog(x);
+          var x = +inp.value, a;
+          if (kind === "volts") {
+            sv.textContent = x.toFixed(2) + " V";
+            sensorVolts[p.pin] = x;
+            if (live) live.setVolts(p.pin, x);
+            return;
+          }
+          a = toAnalog(x);
           sv.textContent = (kind === "temp" ? x + " °C" : kind === "light" ? x + " % light" : "") + " → analogRead = " + a;
           sensorVals[p.pin] = a;
           if (live) live.setAnalog(p.pin, a);
@@ -151,6 +159,7 @@
         inp.addEventListener("input", show);
         partsBox.appendChild(w);
         show();
+        if (kind === "volts" && p.noise) sensorNoise[p.pin] = p.noise;
       } else if (p.type === "buzzer") {
         var bz = document.createElement("span");
         bz.className = "vbuzz";
@@ -367,7 +376,7 @@
         box = document.createElement("div");
         box.className = "i2c-dev";
         box.setAttribute("data-addr", dev.addr);
-        var name = dev.type === "tca9535" ? "TCA9535 IO expander" : dev.type === "ds3231" ? "DS3231 RTC" : "I2C device";
+        var name = dev.type === "tca9535" ? "TCA9535 IO expander" : dev.type === "ds3231" ? "DS3231 RTC" : dev.type === "mcp4725" ? "MCP4725 DAC" : dev.type === "ads1115" ? "ADS1115 ADC" : "I2C device";
         box.innerHTML = '<b></b><div class="i2c-extra"></div><table class="i2c-regs"><thead><tr><th>' + tr("Drawer") + '</th><th>hex</th><th>bin</th></tr></thead><tbody></tbody></table>';
         box.querySelector("b").textContent = name + " · 0x" + hex2(dev.addr);
         i2cBox.querySelector(".i2c-devs").appendChild(box);
@@ -394,9 +403,14 @@
           }
         } else if (dev.type === "ds3231") {
           ex.innerHTML = '<small>' + tr("Clock") + '</small><span class="i2c-clock"></span>';
+        } else if (dev.type === "mcp4725") {
+          ex.innerHTML = '<small>' + tr("Output voltage") + '</small><span class="i2c-clock"></span>';
         }
       }
+      if (dev.type === "mcp4725") i2cBox.querySelector('.i2c-dev[data-addr="' + dev.addr + '"] .i2c-clock').textContent = dev.vout.toFixed(3) + " V  (" + dev.value + " / 4096)";
       var NAMES = dev.type === "tca9535" ? ["Input 0", "Input 1", "Output 0", "Output 1", "Polarity 0", "Polarity 1", "Config 0", "Config 1"]
+        : dev.type === "ads1115" ? ["Conversion MSB", "Conversion LSB", "Config MSB", "Config LSB", "Lo thresh MSB", "Lo thresh LSB", "Hi thresh MSB", "Hi thresh LSB"]
+        : dev.type === "mcp4725" ? ["Data D11-D4", "Data D3-D0"]
         : dev.type === "ds3231" ? { 0: "Seconds", 1: "Minutes", 2: "Hours", 3: "Day", 4: "Date", 5: "Month", 6: "Year", 14: "Control", 15: "Status", 17: "Temp MSB", 18: "Temp LSB" } : null;
       var rows = "";
       dev.regs.forEach(function (v, r) {
@@ -421,6 +435,46 @@
     /* the clock keeps running while the code runs */
     if (def.i2c) setInterval(function () { if (live && el.isConnected) { var m = live.machine; Object.keys(m.i2cDevs).forEach(function (a) { var d = m.i2cDevs[a]; if (d.type === "ds3231") { d.sync(m.time); i2cDraw(d); } }); } }, 500);
     i2cReset();
+    /* SPI / UART panel: a log of what goes over the wires, and the LEDs of a shift register */
+    var busBox = el.querySelector(".bus-panel"), busTimer = null;
+    function hexs(a) { return a.map(hex2).join(" "); }
+    function busReset() {
+      if (!busBox) return;
+      busBox.querySelector(".bus-title").textContent = def.spi ? tr("SPI bus") + " · SCK 13 · MOSI 11 · MISO 12" : tr("UART") + " · TX / RX";
+      busBox.querySelector(".bus-log").textContent = tr("nothing on the wires yet");
+      busBox.querySelector(".bus-extra").innerHTML = "";
+      busBox.setAttribute("data-empty", "1");
+    }
+    function busSpi(frames, devs) {
+      if (!busBox || !def.spi) return;
+      var rows = frames.slice(-7).map(function (f) { return "CS " + (f.cs > 99 ? "P" + String.fromCharCode(65 + Math.floor((f.cs - 100) / 16)) + (f.cs - 100) % 16 : f.cs) + "  ▸ " + tr("sent") + ": " + (hexs(f.mosi) || "—") + "   ◂ " + tr("got") + ": " + (hexs(f.miso) || "—"); });
+      var pre = busBox.querySelector(".bus-log");
+      pre.textContent = rows.length ? rows.join("\n") : tr("nothing on the wires yet");
+      var ex = busBox.querySelector(".bus-extra"), html = "";
+      (devs || []).forEach(function (d) {
+        if (d.type === "sr595") {
+          html += '<small>74HC595 · ' + tr("outputs (latched when CS goes HIGH)") + '</small><span class="i2c-leds">';
+          for (var k = 7; k >= 0; k--) html += '<i class="' + ((d.out[d.out.length - 1] >> k) & 1 ? "on" : "") + '"><em>' + k + "</em></i>";
+          html += "</span>";
+        }
+      });
+      ex.innerHTML = html;
+    }
+    function busUart(log) {
+      if (!busBox || !def.uart) return;
+      var groups = [];
+      log.slice(-120).forEach(function (e) {
+        var g = groups[groups.length - 1];
+        if (!g || g.dir !== e.dir) { g = { dir: e.dir, s: "" }; groups.push(g); }
+        g.s += e.b === 13 ? "\\r" : e.b === 10 ? "\\n" : e.b >= 32 && e.b < 127 ? String.fromCharCode(e.b) : "<" + hex2(e.b) + ">";
+      });
+      busBox.querySelector(".bus-log").textContent = groups.length ? groups.slice(-8).map(function (g) { return (g.dir === "tx" ? "▸ " + tr("sent") + ":  " : "◂ " + tr("got") + ":   ") + g.s; }).join("\n") : tr("nothing on the wires yet");
+    }
+    function busShow(kind, a, b) {
+      if (busTimer) return;
+      busTimer = setTimeout(function () { busTimer = null; if (kind === "spi") busSpi(a, b); else busUart(a); }, 60);
+    }
+    busReset();
     resetParts();
     function gutter(errLine) {
       var n = ta.value.split("\n").length, s = "";
@@ -474,14 +528,17 @@
     runBtn.addEventListener("click", function () {
       if (live) { stopLive(); msg.className = "task-msg"; msg.textContent = tr("Stopped."); return; }
       var c = S.compile(ta.value);
-      out.textContent = ""; led.classList.remove("on"); marks(null); resetParts(); plotReset(); i2cReset();
+      out.textContent = ""; led.classList.remove("on"); marks(null); resetParts(); plotReset(); i2cReset(); busReset();
       if (!c.ok) { showError(c.error); return; }
       gutter();
       msg.className = "task-msg"; msg.textContent = tr("Running… press Stop to end.") + (def.input ? tr(" Type in the box below the Serial Monitor.") : "") + (btnPins.length ? tr(" Hold a button down to press it.") : "");
       runBtn.textContent = tr("■ Stop"); runBtn.className = "btn stop t-run";
       live = S.runLive(c.prog, {
         buttons: btnPins,
-        sensors: Object.keys(sensorVals).map(function (k) { return { pin: +k, value: sensorVals[k] }; }),
+        sensors: Object.keys(sensorVals).map(function (k) { return { pin: +k, value: sensorVals[k] }; }).concat(Object.keys(sensorVolts).map(function (k) { return { pin: +k, volts: sensorVolts[k] }; })),
+        volts: def.volts, vnoise: Object.assign({}, def.vnoise || {}, sensorNoise), spi: def.spi, uart: def.uart,
+        onSpi: function (f, d) { busShow("spi", f, d); }, onUart: function (l) { busShow("uart", l); },
+        onI2cChange: function (d) { if (d.type === "mcp4725") i2cDraw(d); },
         noise: (def.parts || []).reduce(function (o, p) { if (p.type === "sensor" && p.noise) o[p.pin] = p.noise; return o; }, {}),
         onPin: setLed, onTone: onTone, onServo: setServo, onLcd: setLcd,
         i2c: i2cSpec(), onI2c: i2cShow,
@@ -513,8 +570,10 @@
       function fastOpts(o) {
         o = o || {};
         return { loops: o.loops || run.loops || 3, inputs: o.inputs || run.inputs, inputAtStart: run.inputAtStart, maxMs: run.maxMs,
-          buttons: btnPins, presses: o.presses || run.presses, untilMs: o.untilMs || run.untilMs, analog: o.analog || run.analog, keys: o.keys || run.keys,
-          i2c: o.i2c || run.i2c || def.i2c };
+          buttons: btnPins, presses: o.presses || run.presses, untilMs: o.untilMs || run.untilMs, endAtMs: o.endAtMs || run.endAtMs, analog: o.analog || run.analog, keys: o.keys || run.keys,
+          i2c: o.i2c || run.i2c || def.i2c, spi: o.spi || run.spi || def.spi, uart: o.uart || run.uart || def.uart,
+          volts: Object.assign({}, sensorVolts, def.volts || {}, run.volts || {}, o.volts || {}),
+          vnoise: o.vnoise || run.vnoise || def.vnoise, aref: o.aref || run.aref };
       }
       var res = S.runFast(c.prog, fastOpts());
       out.textContent = res.out;
@@ -527,6 +586,8 @@
       segs.forEach(function (sg) { Object.keys(sg.p.pins).forEach(function (k) { setLed(sg.p.pins[k], res.levelAt(sg.p.pins[k], res.time)); }); });
       if (lcdEl) { var le = res.lcdEvents[res.lcdEvents.length - 1]; setLcd(le ? le.lines : null, le ? le.light : false); }
       if (res.warnings.indexOf("serial") >= 0) out.textContent += tr("[Nothing is shown: Serial.begin(9600); is missing in setup().]") + "\n";
+      if (def.spi) busSpi(res.spiFrames, [0, 1, 2, 3].map(function (i) { return res.spiDev(i); }).filter(Boolean));
+      if (def.uart) busUart(res.uartLog);
       if (def.i2c) { i2cReset(); res.i2cLog.slice(-8).forEach(function (e) { i2cLogLine(e); }); (run.i2c || def.i2c).forEach(function (d) { i2cDraw(res.i2cDev(d.addr !== undefined ? d.addr : (d.type === "ds3231" ? 0x68 : 0x20))); }); }
       var last = res.ledEvents.filter(function (e) { return e.pin === 13; }).pop();
       led.classList.toggle("on", !!(last && last.v));
@@ -539,7 +600,8 @@
         warnings: res.warnings, loops: res.loops, stuck: res.stuck, time: res.time, modes: res.modes,
         levelAt: res.levelAt, onCount: res.onCount, pinEvents: res.pinEvents,
         toneAt: res.toneAt, notes: res.notes, servoAt: res.servoAt, servoEvents: res.servoEvents, toneEvents: res.toneEvents,
-        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents, i2cLog: res.i2cLog, i2cDev: res.i2cDev, isrCount: res.isrCount
+        lcdAt: res.lcdAt, lcdEvents: res.lcdEvents, i2cLog: res.i2cLog, i2cDev: res.i2cDev, isrCount: res.isrCount,
+        spiFrames: res.spiFrames, spiLost: res.spiLost, spiDev: res.spiDev, uartLog: res.uartLog, uartDev: res.uartDev, vref: res.vref, adcReads: res.adcReads
       };
       /* run the student's code again with a change (e.g. another value), to test other cases */
       r.rerun = function (change, opts) {

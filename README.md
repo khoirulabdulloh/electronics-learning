@@ -28,7 +28,7 @@ You do not need a GitHub account or any download to use the lessons.
 | `assembly/` | Assembly (English, العربية, Indonesia): IPC standards, through-hole soldering, cleaning, testing | Modules 1–4 done; 5 SMD, 6 wires and connectors planned |
 | `faults/` | Fault finding and repair (English, العربية, Indonesia): expected values, finding faults, evidence, repair, modification | Modules 1–5 done; 6 digital faults, 7 mock test planned |
 | `arduino/` | Arduino (English, العربية, Indonesia): from installing the IDE to final projects | Parts 0–6 done (complete) |
-| `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL | Modules 1–5 done |
+| `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL, SPI, UART, ADC and DAC | Modules 1–8 done |
 | `arm/` | ARM microcontrollers | Coming soon |
 
 All courses (Basic electronics, Instruments, Circuit design, Assembly, Fault finding, Arduino, Embedded patterns), the dashboard and the menus: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.

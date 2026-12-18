@@ -2,6 +2,17 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-18 (Embedded patterns modules 6-8: SPI, UART, ADC and DAC)
+
+### Added
+- **Embedded module 6, Fast chips with SPI**: four wires, chip select, modes 0-3, a register sensor (SENS-1), the 74HC595, burst reads, HAL SPI.
+- **Embedded module 7, Talking with text: UART**: baud rate, `available`/`read`, building a line, timeouts, packets with an XOR checksum, HAL UART.
+- **Embedded module 8, Measure and make voltages: ADC and DAC**: counts to volts, sensor scaling, averaging noise, MCP3008 (SPI), ADS1115 (I2C), MCP4725 DAC, HAL ADC.
+- All three in English, Arabic and Indonesian (AR/ID are drafts), 7 steps each, with auto-checked tasks and three levels.
+- `assets/arduino-sim.js`: `SPI` library (modes, bit order, transactions), virtual SPI chips (`spisensor`, `sr595`, `mcp3008`), `SoftwareSerial` with virtual UART devices (baud mismatch garbles bytes), analog voltages (`volts`, `vnoise`, `analogReference`), I2C chips `mcp4725` and `ads1115`, HAL SPI/UART/ADC calls, run option `endAtMs`.
+- `assets/tasks.js`: SPI/UART bus panel, sensor kind `volts` (slider in volts with optional noise), task options `spi`, `uart`, `volts`, `vnoise`.
+- Module 5 and the course page link on to modules 6-8.
+
 ## 2026-12-14 (Arduino course, dashboard and menus in three languages)
 
 ### Changed
