@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="لحام القطع السطحية SMD" data-title-id="Menyolder SMD">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>SMD soldering</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span></a></span>
+    <span class="crumb"><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+      <h1><span lang="en">SMD soldering</span><span lang="ar">لحام القطع السطحية SMD</span><span lang="id">Menyolder SMD</span></h1>
+<p lang="en">Solder 0805 parts and a SOIC chip by hand: flux, tack, drag, wick. <mark>Put the steps in order, find the defects in a picture and judge joints against a task.</mark></p>
+<p lang="ar">الحم قطع 0805 وشريحة SOIC باليد: فلكس، تثبيت، سحب، ضفيرة. <mark>رتّب الخطوات، واعثر على العيوب في صورة، واحكم على اللحامات وفق مهمة.</mark></p>
+<p lang="id">Solder komponen 0805 dan chip SOIC dengan tangan: flux, tack, drag, wick. <mark>Urutkan langkah, temukan cacat di gambar dan nilai sambungan menurut soal.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="14" y="14" width="312" height="192" rx="12" fill="#1F6E43"/><g fill="#D9B54A"><rect x="40" y="40" width="26" height="22"/><rect x="82" y="40" width="26" height="22"/><rect x="40" y="90" width="26" height="22"/><rect x="82" y="90" width="26" height="22"/><rect x="150" y="120" width="22" height="8"/><rect x="250" y="120" width="22" height="8"/><rect x="150" y="140" width="22" height="8"/><rect x="250" y="140" width="22" height="8"/><rect x="150" y="160" width="22" height="8"/><rect x="250" y="160" width="22" height="8"/><rect x="150" y="180" width="22" height="8"/><rect x="250" y="180" width="22" height="8"/></g><rect x="50" y="46" width="48" height="10" fill="#D8C39A" rx="2"/><rect x="50" y="96" width="48" height="10" fill="#D8C39A" rx="2"/><rect x="170" y="112" width="80" height="80" rx="4" fill="#1B2A41"/><circle cx="182" cy="124" r="4" fill="#fff"/><g fill="#C8CDD3"><rect x="44" y="44" width="6" height="14"/><rect x="98" y="44" width="6" height="14"/><rect x="44" y="94" width="6" height="14"/><rect x="98" y="94" width="6" height="14"/></g><path d="M290 40 L240 100" stroke="#C8CDD3" stroke-width="7" stroke-linecap="round"/><path d="M240 100 L230 112" stroke="#F5D90A" stroke-width="3"/><text x="170" y="40" font-size="14" font-weight="800" fill="#fff">0805</text><text x="170" y="100" font-size="12" font-weight="700" fill="#fff" opacity="0.0">x</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Almost every real board uses surface-mount parts (SMD). They are small, but the idea is the same: <b>heat the pad and the part together, add a little solder, and let it wet</b>. Less is more.</p>
+<p class="lead" lang="ar">تقريباً كل لوحة حقيقية تستخدم قطعاً سطحية (SMD). هي صغيرة، لكن الفكرة نفسها: <b>سخّن الوسادة والقطعة معاً، أضف قليلاً من اللحام، واتركه يبلّل</b>. الأقل أفضل.</p>
+<p class="lead" lang="id">Hampir semua papan sungguhan memakai komponen surface-mount (SMD). Kecil, tapi idenya sama: <b>panaskan pad dan komponen bersama, beri sedikit solder, biarkan membasahi</b>. Lebih sedikit lebih baik.</p>
+<div class="why-grid" lang="en"><div><b>Small = no room for mistakes</b><span>An 0805 resistor is 2 × 1.25 mm. Too much solder makes a bridge at once.</span></div><div><b>Competitions use SMD</b><span>Tasks often mix through-hole and SMD parts. Judges look at fillets under a magnifier.</span></div><div><b>Heat kills small parts</b><span>Ceramic capacitors crack and LEDs melt. Keep the contact short.</span></div><div><b>Repair needs it too</b><span>To change a part you must also remove it without lifting the pad.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>صغير = لا مجال للخطأ</b><span>مقاومة 0805 حجمها 2 × 1.25 mm. اللحام الزائد يصنع جسراً فوراً.</span></div><div><b>المسابقات تستخدم SMD</b><span>المهام تخلط غالباً بين القطع العابرة و SMD. الحكّام ينظرون إلى الـ fillet بمكبّر.</span></div><div><b>الحرارة تقتل القطع الصغيرة</b><span>المكثفات الخزفية تتشقق والـ LED تذوب. اجعل التلامس قصيراً.</span></div><div><b>الإصلاح يحتاجها أيضاً</b><span>لتغيير قطعة يجب أيضاً إزالتها دون رفع الوسادة.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Kecil = tidak ada ruang salah</b><span>Resistor 0805 hanya 2 × 1,25 mm. Solder berlebih langsung membuat jembatan.</span></div><div><b>Lomba memakai SMD</b><span>Soal sering mencampur komponen through-hole dan SMD. Juri melihat fillet dengan kaca pembesar.</span></div><div><b>Panas merusak komponen kecil</b><span>Kapasitor keramik retak dan LED meleleh. Singkat saja kontaknya.</span></div><div><b>Perbaikan juga butuh</b><span>Untuk mengganti komponen kamu juga harus melepasnya tanpa mengangkat pad.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>SMD</strong> – surface-mount device: a part soldered on top of the board, with no hole.</li><li><strong>0805, 0603, 1206</strong> – size codes in hundredths of an inch. 0805 = 0.08 × 0.05 inch = 2.0 × 1.25 mm.</li><li><strong>Flux</strong> – a paste or liquid that cleans the metal so solder can wet. Most important for SMD.</li><li><strong>Solder paste</strong> – tiny solder balls mixed with flux, used with a stencil or a syringe.</li><li><strong>Drag soldering</strong> – dragging a loaded tip along the pins of a chip. Flux makes the solder stay on the pins.</li><li><strong>Solder wick</strong> – a copper braid that sucks extra solder away. Use it with flux.</li><li><strong>Fillet</strong> – the small curved wedge of solder between the part end and the pad.</li><li><strong>Tombstone</strong> – a chip part that stands up on one end, because one side melted first.</li><li><strong>Reflow</strong> – heating the whole board so the paste melts. The profile has four phases.</li></ul>
+<ul class="words" lang="ar"><li><strong>SMD</strong> – قطعة تركيب سطحي: تُلحم فوق اللوحة بلا ثقب.</li><li><strong>‏0805 و 0603 و 1206</strong> – رموز المقاس بأجزاء من مئة من البوصة. ‏0805 = 0.08 × 0.05 inch = 2.0 × 1.25 mm.</li><li><strong>الفلكس (flux)</strong> – معجون أو سائل ينظف المعدن ليبلّله اللحام. الأهم في SMD.</li><li><strong>معجون اللحام</strong> – كرات لحام صغيرة ممزوجة بالفلكس، تُستخدم مع استنسل أو محقنة.</li><li><strong>اللحام بالسحب</strong> – سحب رأس محمّل باللحام على أطراف الشريحة. الفلكس يبقي اللحام على الأطراف.</li><li><strong>ضفيرة السحب (wick)</strong> – ضفيرة نحاسية تمتص اللحام الزائد. استخدمها مع الفلكس.</li><li><strong>الـ fillet</strong> – الوتد الصغير المنحني من اللحام بين طرف القطعة والوسادة.</li><li><strong>شاهدة القبر (tombstone)</strong> – قطعة صغيرة تقف على طرف واحد لأن أحد الجانبين انصهر أولاً.</li><li><strong>إعادة الصهر (reflow)</strong> – تسخين اللوحة كلها ليذوب المعجون. للمنحنى أربع مراحل.</li></ul>
+<ul class="words" lang="id"><li><strong>SMD</strong> – surface-mount device: komponen yang disolder di permukaan papan, tanpa lubang.</li><li><strong>0805, 0603, 1206</strong> – kode ukuran dalam per seratus inci. 0805 = 0,08 × 0,05 inci = 2,0 × 1,25 mm.</li><li><strong>Flux</strong> – pasta atau cairan yang membersihkan logam supaya solder bisa membasahi. Paling penting untuk SMD.</li><li><strong>Solder paste</strong> – bola solder kecil bercampur flux, dipakai dengan stensil atau syringe.</li><li><strong>Drag soldering</strong> – menyeret ujung solder yang berisi solder sepanjang kaki chip. Flux membuat solder tetap di kaki.</li><li><strong>Solder wick</strong> – kepang tembaga yang menyerap solder berlebih. Pakai bersama flux.</li><li><strong>Fillet</strong> – baji kecil melengkung dari solder antara ujung komponen dan pad.</li><li><strong>Tombstone</strong> – komponen chip yang berdiri di satu ujung karena satu sisi meleleh duluan.</li><li><strong>Reflow</strong> – memanaskan seluruh papan agar paste meleleh. Profilnya punya empat fase.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">How small is small? Choose a size code. The picture shows the part on the same scale, next to a pad for a 1 mm tip.</p>
+<p class="lead" lang="ar">ما مدى الصغر؟ اختر رمز مقاس. تُظهر الصورة القطعة بنفس المقياس بجانب وسادة لرأس 1 mm.</p>
+<p class="lead" lang="id">Sekecil apa itu kecil? Pilih kode ukuran. Gambar menunjukkan komponen dengan skala yang sama, di samping pad untuk ujung solder 1 mm.</p>
+<div class="lab"><div id="smdTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Two simple methods. For a two-pad part: <b>flux, tin one pad, place, tack, solder the other side</b>. For a chip: <b>flux, tack two corners, drag, remove bridges</b>.</p>
+<p class="lead" lang="ar">طريقتان بسيطتان. للقطعة ذات الوسادتين: <b>فلكس، تقصدير وسادة، وضع، تثبيت، لحام الجانب الآخر</b>. للشريحة: <b>فلكس، تثبيت زاويتين، سحب، إزالة الجسور</b>.</p>
+<p class="lead" lang="id">Dua cara sederhana. Untuk komponen dua pad: <b>flux, tinning satu pad, taruh, tack, solder sisi lain</b>. Untuk chip: <b>flux, tack dua sudut, drag, hilangkan jembatan</b>.</p>
+<h3><span lang="en">A chip with 8 pins (SOIC)</span><span lang="ar">شريحة بـ 8 أطراف (SOIC)</span><span lang="id">Chip 8 pin (SOIC)</span></h3>
+<ol class="steps" lang="en"><li>Put flux on the pads. Place the chip with pin 1 right. Look from the top: the pins must sit in the middle of the pads.</li><li>Solder one corner pin. Check the position again. Move it now, while the other pins are free.</li><li>Solder the opposite corner pin. Now the chip is fixed.</li><li>Add more flux. Load the tip with a little solder and drag it slowly along the pins.</li><li>A bridge? Add flux, press the wick on it with the iron, and pull away.</li><li>Clean the flux with IPA. Inspect every pin under a magnifier.</li></ol>
+<ol class="steps" lang="ar"><li>ضع فلكساً على الوسادات. ضع الشريحة والطرف 1 في مكانه. انظر من الأعلى: يجب أن تقع الأطراف في وسط الوسادات.</li><li>الحم طرفاً في زاوية. افحص الموضع مرة أخرى. حرّكها الآن والأطراف الأخرى حرة.</li><li>الحم طرف الزاوية المقابلة. الآن الشريحة ثابتة.</li><li>أضف فلكساً. حمّل الرأس بقليل من اللحام واسحبه ببطء على الأطراف.</li><li>جسر؟ أضف فلكساً، اضغط الضفيرة عليه بالكاوية، واسحب.</li><li>نظّف الفلكس بـ IPA. افحص كل طرف بمكبّر.</li></ol>
+<ol class="steps" lang="id"><li>Beri flux di pad. Taruh chip dengan pin 1 benar. Lihat dari atas: kaki harus di tengah pad.</li><li>Solder satu pin sudut. Cek posisi lagi. Geser sekarang, selagi pin lain bebas.</li><li>Solder pin sudut seberangnya. Sekarang chip terkunci.</li><li>Tambah flux. Isi ujung solder dengan sedikit solder dan seret pelan di sepanjang kaki.</li><li>Ada jembatan? Tambah flux, tekan wick di atasnya dengan solder, lalu tarik.</li><li>Bersihkan flux dengan IPA. Periksa setiap pin dengan kaca pembesar.</li></ol>
+<div class="scroll"><table style="min-width:380px"><thead><tr><th><span lang="en">Setting</span><span lang="ar">الإعداد</span><span lang="id">Pengaturan</span></th><th><span lang="en">Starting value</span><span lang="ar">قيمة البداية</span><span lang="id">Nilai awal</span></th></tr></thead><tbody><tr><td><span lang="en">Iron tip</span><span lang="ar">رأس الكاوية</span><span lang="id">Ujung solder</span></td><td><span lang="en">fine chisel 1–2 mm</span><span lang="ar">إزميل دقيق 1–2 mm</span><span lang="id">chisel halus 1–2 mm</span></td></tr><tr><td><span lang="en">Iron temperature, leaded solder</span><span lang="ar">حرارة الكاوية، لحام برصاص</span><span lang="id">Suhu solder, timah bertimbal</span></td><td>300–330 °C</td></tr><tr><td><span lang="en">Iron temperature, lead-free</span><span lang="ar">حرارة الكاوية، بلا رصاص</span><span lang="id">Suhu solder, bebas timbal</span></td><td>330–360 °C</td></tr><tr><td><span lang="en">Solder wire</span><span lang="ar">سلك اللحام</span><span lang="id">Kawat solder</span></td><td>0.3–0.5 mm</td></tr><tr><td><span lang="en">Hot air, small parts</span><span lang="ar">الهواء الساخن للقطع الصغيرة</span><span lang="id">Hot air, komponen kecil</span></td><td><span lang="en">300–350 °C, low air</span><span lang="ar">300–350 °C، هواء خفيف</span><span lang="id">300–350 °C, angin kecil</span></td></tr></tbody></table></div>
+<div class="scroll"><table style="min-width:520px"><thead><tr><th><span lang="en">Defect</span><span lang="ar">العيب</span><span lang="id">Cacat</span></th><th><span lang="en">Often caused by</span><span lang="ar">غالباً بسبب</span><span lang="id">Sering karena</span></th><th><span lang="en">Fix</span><span lang="ar">الإصلاح</span><span lang="id">Perbaikan</span></th></tr></thead><tbody><tr><td>Tombstone</td><td><span lang="en">one pad heats first or has more solder</span><span lang="ar">وسادة تسخن أولاً أو عليها لحام أكثر</span><span lang="id">satu pad panas duluan atau soldernya lebih banyak</span></td><td><span lang="en">heat both ends, same solder on both pads</span><span lang="ar">سخّن الطرفين، نفس اللحام على الوسادتين</span><span lang="id">panaskan kedua ujung, solder sama di kedua pad</span></td></tr><tr><td><span lang="en">Bridge</span><span lang="ar">جسر</span><span lang="id">Jembatan</span></td><td><span lang="en">too much solder, no flux</span><span lang="ar">لحام زائد، بلا فلكس</span><span lang="id">solder terlalu banyak, tanpa flux</span></td><td><span lang="en">flux + wick</span><span lang="ar">فلكس + ضفيرة</span><span lang="id">flux + wick</span></td></tr><tr><td><span lang="en">Dry joint</span><span lang="ar">لحام جاف</span><span lang="id">Sambungan kering</span></td><td><span lang="en">too little heat or solder</span><span lang="ar">حرارة أو لحام قليل</span><span lang="id">panas atau solder kurang</span></td><td><span lang="en">flux, re-heat, add a little solder</span><span lang="ar">فلكس، أعد التسخين، أضف قليلاً</span><span lang="id">flux, panaskan ulang, tambah sedikit solder</span></td></tr><tr><td><span lang="en">Solder ball</span><span lang="ar">كرة لحام</span><span lang="id">Bola solder</span></td><td><span lang="en">old paste, wet board, too fast heating</span><span lang="ar">معجون قديم، لوحة رطبة، تسخين سريع</span><span lang="id">paste lama, papan lembap, pemanasan terlalu cepat</span></td><td><span lang="en">remove, clean, check</span><span lang="ar">أزلها، نظّف، افحص</span><span lang="id">angkat, bersihkan, cek</span></td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>The class limits</strong>How much a part may be shifted, and how big the fillet must be, depends on the class in IPC-A-610. The task tells you the class. <span class="std">trainer: check against the current IPC edition</span></p>
+<p class="note" lang="ar"><strong>حدود الفئات</strong>مقدار الإزاحة المسموح للقطعة وحجم الـ fillet يعتمدان على الفئة في IPC-A-610. المهمة تخبرك بالفئة. <span class="std">المدرب: تحقّق من إصدار IPC الحالي</span></p>
+<p class="note" lang="id"><strong>Batas kelas</strong>Seberapa boleh komponen bergeser dan sebesar apa fillet tergantung kelas di IPC-A-610. Soal memberi tahu kelasnya. <span class="std">pelatih: cek dengan edisi IPC terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which is smaller? (middle school)</span><span lang="ar">أيهما أصغر؟ (المرحلة المتوسطة)</span><span lang="id">Mana yang lebih kecil? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">The reflow profile (vocational school)</span><span lang="ar">منحنى reflow (المدرسة المهنية)</span><span lang="id">Profil reflow (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Judge the joints against the task (university and competitions)</span><span lang="ar">احكم على اللحامات وفق المهمة (الجامعة والمسابقات)</span><span lang="id">Nilai sambungan menurut soal (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> A5 – <span lang="en">Six 0805 parts and one SOIC-8</span><span lang="ar">ست قطع 0805 وشريحة SOIC-8</span><span lang="id">Enam komponen 0805 dan satu SOIC-8</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> solder six 0805 resistors and one SOIC-8 chip on a practice board, with good fillets and no bridges.</p>
+<p lang="ar"><b>الهدف:</b> الحم ست مقاومات 0805 وشريحة SOIC-8 على لوحة تدريب، بـ fillet جيدة وبلا جسور.</p>
+<p lang="id"><b>Tujuan:</b> solder enam resistor 0805 dan satu chip SOIC-8 di papan latihan, dengan fillet bagus dan tanpa jembatan.</p>
+<p lang="en"><b>Time:</b> 45 minutes. Class 2 rules unless the trainer says another class.</p>
+<p lang="ar"><b>الوقت:</b> 45 دقيقة. قواعد الفئة 2 ما لم يحدد المدرب فئة أخرى.</p>
+<p lang="id"><b>Waktu:</b> 45 menit. Aturan kelas 2 kecuali pelatih menyebut kelas lain.</p>
+<p class="note warn" lang="en"><strong>Safety</strong>The iron and hot air are hot (300 °C and more). Work with good light and ventilation or a fume extractor. Wear safety glasses: solder and flux can splash. Never hold a small part with your fingers while you heat it.</p>
+<p class="note warn" lang="ar"><strong>السلامة</strong>الكاوية والهواء الساخن ساخنان (300 °C وأكثر). اعمل بإضاءة جيدة وتهوية أو شافط أبخرة. ارتدِ نظارات الأمان: اللحام والفلكس قد يتناثران. لا تمسك قطعة صغيرة بأصابعك أثناء تسخينها.</p>
+<p class="note warn" lang="id"><strong>Keselamatan</strong>Solder dan hot air itu panas (300 °C atau lebih). Bekerja dengan cahaya cukup dan ventilasi atau penyedot asap. Pakai kacamata pelindung: solder dan flux bisa memercik. Jangan memegang komponen kecil dengan jari saat dipanaskan.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>practice board with SMD pads (six 0805 + one SOIC-8)</li><li>iron with a fine tip, solder 0.5 mm, flux pen, wick</li><li>tweezers, magnifier, IPA and brush</li></ul>
+<ul class="plain" lang="ar"><li>لوحة تدريب بوسادات SMD (ست 0805 + SOIC-8)</li><li>كاوية برأس دقيق، لحام 0.5 mm، قلم فلكس، ضفيرة</li><li>ملقط، مكبّر، IPA وفرشاة</li></ul>
+<ul class="plain" lang="id"><li>papan latihan dengan pad SMD (enam 0805 + SOIC-8)</li><li>solder dengan ujung halus, solder 0,5 mm, flux pen, wick</li><li>pinset, kaca pembesar, IPA dan kuas</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Set the iron temperature. Write it down.</li><li>Solder the six 0805 parts with the two-pad method.</li><li>Solder the SOIC-8: two corners, then drag.</li><li>Remove bridges with wick. Clean with IPA.</li><li>Inspect under the magnifier. Take a photo of each part group.</li><li>Check with the meter: no short between neighbouring SOIC pins (Ω, power off).</li></ol>
+<ol class="plain" lang="ar"><li>اضبط حرارة الكاوية. دوّنها.</li><li>الحم قطع 0805 الست بطريقة الوسادتين.</li><li>الحم SOIC-8: زاويتان ثم سحب.</li><li>أزل الجسور بالضفيرة. نظّف بـ IPA.</li><li>افحص بالمكبّر. التقط صورة لكل مجموعة.</li><li>افحص بالمقياس: لا قصر بين أطراف SOIC المتجاورة (Ω، بدون تغذية).</li></ol>
+<ol class="plain" lang="id"><li>Atur suhu solder. Tulis.</li><li>Solder enam komponen 0805 dengan cara dua pad.</li><li>Solder SOIC-8: dua sudut, lalu drag.</li><li>Hilangkan jembatan dengan wick. Bersihkan dengan IPA.</li><li>Periksa dengan kaca pembesar. Foto tiap kelompok komponen.</li><li>Cek dengan meter: tidak ada hubung singkat antar pin SOIC bersebelahan (Ω, tanpa daya).</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Photo of the six 0805 parts</li><li>Photo of the SOIC-8, close up</li><li>Meter readings for the pin pairs</li><li>Iron temperature written down</li></ul>
+<ul class="box" lang="ar"><li>صورة لقطع 0805 الست</li><li>صورة قريبة لـ SOIC-8</li><li>قراءات المقياس لأزواج الأطراف</li><li>حرارة الكاوية مدوّنة</li></ul>
+<ul class="box" lang="id"><li>Foto enam komponen 0805</li><li>Foto SOIC-8, jarak dekat</li><li>Hasil ukur pasangan pin</li><li>Suhu solder tertulis</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">0805 parts</span><span lang="ar">قطع 0805</span><span lang="id">Komponen 0805</span></td><td><span lang="en">centred, fillet on both ends, none standing up</span><span lang="ar">في المنتصف، fillet على الطرفين، لا واحدة واقفة</span><span lang="id">di tengah, fillet di kedua ujung, tidak ada yang berdiri</span></td><td class="sc"></td></tr><tr><td><span lang="en">SOIC-8</span><span lang="ar">SOIC-8</span><span lang="id">SOIC-8</span></td><td><span lang="en">pin 1 right, no bridge, all 8 pins wetted</span><span lang="ar">الطرف 1 صحيح، بلا جسر، الأطراف الثمانية مبللة</span><span lang="id">pin 1 benar, tanpa jembatan, 8 pin terbasahi</span></td><td class="sc"></td></tr><tr><td><span lang="en">Cleanliness</span><span lang="ar">النظافة</span><span lang="id">Kebersihan</span></td><td><span lang="en">no flux residue, no solder balls</span><span lang="ar">بلا بقايا فلكس، بلا كرات لحام</span><span lang="id">tanpa sisa flux, tanpa bola solder</span></td><td class="sc"></td></tr><tr><td><span lang="en">Safety and records</span><span lang="ar">السلامة والسجلات</span><span lang="id">Keselamatan dan catatan</span></td><td><span lang="en">glasses on, temperature recorded, readings complete</span><span lang="ar">نظارات مرتدية، الحرارة مسجلة، القراءات كاملة</span><span lang="id">kacamata dipakai, suhu dicatat, hasil ukur lengkap</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en"><span class="std">trainer: check against the current IPC edition</span></p>
+<p class="js-std" lang="ar"><span class="std">المدرب: تحقّق من إصدار IPC الحالي</span></p>
+<p class="js-std" lang="id"><span class="std">pelatih: cek dengan edisi IPC terbaru</span></p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="assembly-5"></span></p>
+<ul class="checklist" data-key="assembly-5">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The part jumps away when you touch it?</span><span class="fix">Hold it with tweezers on the first side. Do not use a lot of solder: a small ball is enough to tack it.</span></span><span lang="ar"><span class="q">القطعة تقفز عند لمسها؟</span><span class="fix">أمسكها بالملقط عند الجانب الأول. لا تستخدم لحاماً كثيراً: كرة صغيرة تكفي للتثبيت.</span></span><span lang="id"><span class="q">Komponen melompat saat disentuh?</span><span class="fix">Tahan dengan pinset di sisi pertama. Jangan banyak solder: satu bola kecil cukup untuk tack.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The solder does not flow onto the pad?</span><span class="fix">Add flux and clean the pad. Old or oxidised pads need flux and a little more heat.</span></span><span lang="ar"><span class="q">اللحام لا يسيل على الوسادة؟</span><span class="fix">أضف فلكساً ونظّف الوسادة. الوسادات القديمة أو المؤكسدة تحتاج فلكساً وحرارة أكثر قليلاً.</span></span><span lang="id"><span class="q">Solder tidak mengalir ke pad?</span><span class="fix">Tambah flux dan bersihkan pad. Pad lama atau teroksidasi butuh flux dan sedikit lebih panas.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Bridges again and again?</span><span class="fix">Less solder on the tip, more flux, and drag faster. Use wick with flux for the rest.</span></span><span lang="ar"><span class="q">جسور مرة بعد مرة؟</span><span class="fix">لحام أقل على الرأس، فلكس أكثر، واسحب أسرع. استخدم الضفيرة مع الفلكس للباقي.</span></span><span lang="id"><span class="q">Jembatan terus muncul?</span><span class="fix">Solder di ujung lebih sedikit, flux lebih banyak, drag lebih cepat. Sisanya pakai wick dengan flux.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">A part is dark brown or cracked?</span><span class="fix">It got too hot. Replace it. Next time heat for less than 3 seconds on a side.</span></span><span lang="ar"><span class="q">القطعة بنية داكنة أو متشققة؟</span><span class="fix">سخنت كثيراً. استبدلها. في المرة القادمة سخّن أقل من 3 ثوانٍ لكل جانب.</span></span><span lang="id"><span class="q">Komponen cokelat gelap atau retak?</span><span class="fix">Terlalu panas. Ganti. Lain kali panaskan kurang dari 3 detik per sisi.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">A pad lifted off the board?</span><span class="fix">Stop. Do not push on it. Tell the trainer: a lifted pad needs a repair (Fault finding, module 4).</span></span><span lang="ar"><span class="q">وسادة ارتفعت عن اللوحة؟</span><span class="fix">توقف. لا تضغط عليها. أخبر المدرب: الوسادة المرفوعة تحتاج إصلاحاً (إيجاد الأعطال، الوحدة 4).</span></span><span lang="id"><span class="q">Pad terangkat dari papan?</span><span class="fix">Berhenti. Jangan ditekan. Beri tahu pelatih: pad terangkat perlu perbaikan (Fault finding, modul 4).</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-testing-after-assembly.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. Testing after assembly</span><span lang="ar">4. الاختبار بعد التجميع</span><span lang="id">4. Pengujian setelah perakitan</span></a>
+    <a class="next" href="6-wires-cables-connectors.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">6. Wires, cables and connectors</span><span lang="ar">6. الأسلاك والكابلات والموصلات</span><span lang="id">6. Kabel dan konektor</span></a>
+  </nav>
+  <footer><span lang="en">Assembly</span><span lang="ar">التجميع</span><span lang="id">Perakitan</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="5-smd-soldering.js"></script>
+</body>
+</html>

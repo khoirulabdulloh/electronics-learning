@@ -2,6 +2,15 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-18 (Circuit design, Assembly and Fault finding completed)
+
+### Added
+- **Circuit design 6** "Footprints from a datasheet" (pad coordinates builder, five footprint errors, hole and pad size) and **7** "PCB 2: ready for production" (two origins, thermal relief and pour mistakes, Gerber package check, job sheets D6/D7).
+- **Assembly 5** "SMD soldering" (size explorer, 0805 order, five defects on a picture, cause and cure, reflow phases) and **6** "Wires, cables and connectors" (wire size and voltage drop, crimped cable order, crimp defects, job sheets A5/A6).
+- **Fault finding 6** "Digital and microcontroller faults" (logic levels, six symptoms, I2C waveform, level compatibility, I2C pull-up) and **7** "Mock test: competition format" (60-minute timer, three random FB-1 faults and one modification, job sheet F7).
+- All six modules: EN/AR/ID, same 7 steps, three levels, auto-checked tasks, printable job sheets; standards paraphrased and marked `trainer: check`. Arabic and Indonesian are drafts.
+- `tools/overlap-scan.js` covers the six new pages in three languages. Module pagers of design 5, assembly 4 and faults 5 now link to the next module; the three course pages show the new modules as links.
+
 ## 2026-12-14 (Arduino course, dashboard and menus in three languages)
 
 ### Changed
