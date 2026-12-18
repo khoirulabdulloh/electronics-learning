@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="قياس الجهد وتوليده: ADC و DAC" data-title-id="Mengukur dan membuat tegangan: ADC dan DAC">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Measure and make voltages: ADC and DAC</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .adclab .readout span { white-space: nowrap; }
+  .adclab label { font-weight: 600; }
+  .adclab select { font: inherit; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
+  .adclab input[type=range] { width: min(100%, 360px); }
+  .adclab .bad { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 8</span><span lang="ar">الوحدة 8</span><span lang="id">Modul 8</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 8</span><span lang="ar">الوحدة 8</span><span lang="id">Modul 8</span></span>
+      <h1><span lang="en">Measure and make voltages: ADC and DAC</span><span lang="ar">قياس الجهد وتوليده: ADC و DAC</span><span lang="id">Mengukur dan membuat tegangan: ADC dan DAC</span></h1>
+      <p lang="en">The real world is smooth: voltages, temperatures, light. A chip only knows numbers. An ADC turns a voltage into a number and a DAC turns a number into a voltage. Learn to convert, to calm the noise and to use external converters over SPI and I2C.</p>
+      <p lang="ar">العالم الحقيقي ناعم: جهود ودرجات حرارة وضوء. والشريحة لا تعرف إلا الأرقام. الـ ADC يحوّل الجهد إلى رقم والـ DAC يحوّل الرقم إلى جهد. تعلّم التحويل وتهدئة الضجيج واستخدام المحوّلات الخارجية عبر SPI و I2C.</p>
+      <p lang="id">Dunia nyata itu mulus: tegangan, suhu, cahaya. Chip hanya mengenal angka. ADC mengubah tegangan menjadi angka dan DAC mengubah angka menjadi tegangan. Belajar mengubah, menenangkan noise, dan memakai konverter eksternal lewat SPI dan I2C.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="20" width="312" height="180" rx="12" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+        <path d="M30 170 C70 170 80 50 120 50 S170 150 210 130 S270 40 312 60" fill="none" stroke="#2563C9" stroke-width="4"/>
+        <path d="M30 170 H60 V150 H90 V70 H120 V50 H150 V90 H180 V140 H210 V130 H240 V80 H270 V50 H312" fill="none" stroke="#D9621E" stroke-width="3.5"/>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="14"><text x="30" y="40" fill="#2563C9">volts</text><text x="110" y="40" fill="#D9621E">numbers</text><text x="226" y="40" fill="#1B2A41">ADC ⇄ DAC</text></g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">The real world is smooth. A chip only knows numbers. The ADC and the DAC are the doors between the two.</p>
+    <p class="lead" lang="ar">العالم الحقيقي ناعم. والشريحة لا تعرف إلا الأرقام. الـ ADC والـ DAC هما البابان بين العالمين.</p>
+    <p class="lead" lang="id">Dunia nyata itu mulus. Chip hanya mengenal angka. ADC dan DAC adalah pintu antara keduanya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Every sensor ends as a voltage</b><span>Temperature, light, a knob, a battery: the board only sees a number. You must turn it back into units.</span></div>
+      <div><b>Numbers are not volts</b><span>The same 512 means 2.5 V with a 5 V reference and 1.65 V with a 3.3 V reference.</span></div>
+      <div><b>Noise is real</b><span>A reading jumps by a few steps. Averaging many readings makes it calm.</span></div>
+      <div><b>Competition tasks</b><span>“Measure with an accuracy of …”, “make a test voltage”, “use the external ADC”. Resolution and error are part of the answer.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>كل حسّاس ينتهي بجهد</b><span>درجة الحرارة والضوء ومقبض التحكم والبطارية: اللوحة ترى رقماً فقط. عليك إعادته إلى وحدات.</span></div>
+      <div><b>الأرقام ليست فولتات</b><span>نفس الرقم 512 يعني 2.5 V مع مرجع 5 V و 1.65 V مع مرجع 3.3 V.</span></div>
+      <div><b>الضجيج حقيقي</b><span>القراءة تقفز بضع خطوات. وأخذ متوسط قراءات كثيرة يهدّئها.</span></div>
+      <div><b>مهام المسابقات</b><span>«قِس بدقة …» و«ولّد جهد اختبار» و«استخدم الـ ADC الخارجي». الدقة والخطأ جزء من الجواب.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Setiap sensor berakhir sebagai tegangan</b><span>Suhu, cahaya, knob, baterai: papan hanya melihat angka. Kamu harus mengubahnya kembali menjadi satuan.</span></div>
+      <div><b>Angka bukan volt</b><span>Angka 512 yang sama berarti 2,5 V dengan referensi 5 V dan 1,65 V dengan referensi 3,3 V.</span></div>
+      <div><b>Noise itu nyata</b><span>Pembacaan melompat beberapa langkah. Merata-rata banyak pembacaan membuatnya tenang.</span></div>
+      <div><b>Tugas lomba</b><span>“Ukur dengan ketelitian …”, “buat tegangan uji”, “pakai ADC eksternal”. Resolusi dan error adalah bagian dari jawaban.</span></div>
+    </div>
+<h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>All tasks run and are checked here. A knob, a TMP36, an MCP3008 and an MCP4725 are virtual.</span></div>
+      <div><b>Arduino board (optional)</b><span>Uno or Nano, a 10 kΩ potentiometer and a TMP36 on A0. For the external chips: MCP3008 (SPI), ADS1115 and MCP4725 (I2C).</span></div>
+      <div><b>Modules 2 and 6</b><span>I2C drawers and the SPI three-step talk. External converters use both.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>كل المهام تعمل وتُفحص هنا. مقبض و TMP36 و MCP3008 و MCP4725 كلها افتراضية.</span></div>
+      <div><b>لوحة Arduino (اختياري)</b><span>Uno أو Nano ومقاومة متغيرة 10 kΩ و TMP36 على A0. للشرائح الخارجية: MCP3008 (SPI) و ADS1115 و MCP4725 (I2C).</span></div>
+      <div><b>الوحدتان 2 و 6</b><span>أدراج I2C وحديث SPI بثلاث خطوات. المحوّلات الخارجية تستخدم الاثنين.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Semua tugas jalan dan dicek di sini. Knob, TMP36, MCP3008 dan MCP4725 bersifat virtual.</span></div>
+      <div><b>Papan Arduino (boleh tidak ada)</b><span>Uno atau Nano, potensiometer 10 kΩ dan TMP36 di A0. Untuk chip eksternal: MCP3008 (SPI), ADS1115 dan MCP4725 (I2C).</span></div>
+      <div><b>Modul 2 dan 6</b><span>Laci I2C dan percakapan tiga langkah SPI. Konverter eksternal memakai keduanya.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 700 250" role="img" aria-label="A smooth blue voltage line and the orange staircase that a 3-bit ADC makes from it: 8 steps from 0 to the reference voltage." data-label-ar="خط جهد أزرق ناعم والدرج البرتقالي الذي يصنعه منه ADC بـ 3 بتات: 8 خطوات من 0 إلى جهد المرجع." data-label-id="Garis tegangan biru yang mulus dan tangga oranye yang dibuat ADC 3 bit darinya: 8 langkah dari 0 sampai tegangan referensi.">
+        <rect width="700" height="250" fill="#fff"/>
+        <g stroke="#E3E8EF" stroke-width="1"><path d="M60 40 H680"/><path d="M60 70 H680"/><path d="M60 100 H680"/><path d="M60 130 H680"/><path d="M60 160 H680"/><path d="M60 190 H680"/><path d="M60 220 H680"/></g>
+        <path d="M60 20 V220 H680" fill="none" stroke="#1B2A41" stroke-width="2.5"/>
+        <path d="M60 210 C150 205 190 150 260 120 S380 70 440 90 S560 170 620 60 L680 40" fill="none" stroke="#2563C9" stroke-width="3.5"/>
+        <path d="M60 220 H110 V190 H190 V160 H250 V130 H300 V100 H380 V70 H430 V100 H470 V130 H520 V160 H580 V100 H600 V70 H640 V40 H680" fill="none" stroke="#D9621E" stroke-width="3"/>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="13" fill="#1B2A41"><text x="8" y="44">Vref</text><text x="22" y="224">0</text><text x="400" y="244" text-anchor="middle" font-size="12" fill="#4A5A72">time →</text></g>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="12"><text x="70" y="120" fill="#2563C9">voltage</text><text x="120" y="182" fill="#D9621E">steps (codes 0…7)</text></g>
+      </svg>
+      <figcaption lang="en">The voltage is smooth. The ADC only knows steps. More bits means more and smaller steps.</figcaption>
+      <figcaption lang="ar">الجهد ناعم. الـ ADC لا يعرف إلا الخطوات. المزيد من البتات يعني خطوات أكثر وأصغر.</figcaption>
+      <figcaption lang="id">Tegangan itu mulus. ADC hanya mengenal langkah. Lebih banyak bit berarti langkah lebih banyak dan lebih kecil.</figcaption>
+    </figure>
+    <p class="note" lang="en"><strong>Our pictures for this module</strong>An ADC is <b>a ruler with marks</b>. The voltage is measured to the nearest mark. <b>Vref</b> is the length of the ruler. <b>More bits</b> means a ruler with more marks, so you can read finer. A DAC does the opposite: you say a mark number and it gives the voltage at that mark.</p>
+    <p class="note" lang="ar"><strong>الصور التي نستخدمها في هذه الوحدة</strong>الـ ADC هو <b>مسطرة بعلامات</b>. يُقاس الجهد إلى أقرب علامة. و <b>Vref</b> هو طول المسطرة. و<b>المزيد من البتات</b> يعني مسطرة بعلامات أكثر فتقرأ أدق. والـ DAC يفعل العكس: تقول رقم علامة فيعطيك الجهد عند تلك العلامة.</p>
+    <p class="note" lang="id"><strong>Gambaran kita di modul ini</strong>ADC adalah <b>penggaris dengan garis ukur</b>. Tegangan diukur ke garis terdekat. <b>Vref</b> adalah panjang penggarisnya. <b>Lebih banyak bit</b> berarti penggaris dengan lebih banyak garis, jadi bisa dibaca lebih halus. DAC kebalikannya: kamu menyebut nomor garis dan ia memberi tegangan di garis itu.</p>
+<h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>ADC</strong> – Analog-to-Digital Converter: turns a voltage into a number</li>
+      <li><strong>DAC</strong> – Digital-to-Analog Converter: turns a number into a voltage</li>
+      <li><strong>resolution</strong> – how many bits the number has. 10 bits = 1024 steps.</li>
+      <li><strong>step (LSB)</strong> – the voltage of one step = reference ÷ number of steps</li>
+      <li><strong>reference (Vref)</strong> – the voltage that gives the biggest number. It is the length of the ruler.</li>
+      <li><strong>code / count</strong> – the number the ADC gives, for example 512</li>
+      <li><strong>quantization</strong> – the ADC can only say the nearest step. The leftover is an error of up to one step.</li>
+      <li><strong>sample</strong> – one reading of the ADC</li>
+      <li><strong>noise</strong> – small random jumps in the voltage or in the reading</li>
+      <li><strong>averaging</strong> – add N samples and divide by N. The noise gets smaller (about √N times).</li>
+      <li><strong>sensor scale</strong> – how many volts per unit, for example the TMP36: 10 mV per °C</li>
+      <li><strong>PGA</strong> – programmable gain: the ADS1115 can zoom in on small voltages</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>ADC</strong> – محوّل تماثلي إلى رقمي: يحوّل جهداً إلى رقم</li>
+      <li><strong>DAC</strong> – محوّل رقمي إلى تماثلي: يحوّل رقماً إلى جهد</li>
+      <li><strong>resolution</strong> – عدد بتات الرقم. 10 بت = 1024 خطوة.</li>
+      <li><strong>step (LSB)</strong> – جهد خطوة واحدة = المرجع ÷ عدد الخطوات</li>
+      <li><strong>reference (Vref)</strong> – الجهد الذي يعطي أكبر رقم. هو طول المسطرة.</li>
+      <li><strong>code / count</strong> – الرقم الذي يعطيه الـ ADC، مثلاً 512</li>
+      <li><strong>quantization</strong> – الـ ADC لا يستطيع إلا أن يقول أقرب خطوة. والباقي خطأ يصل إلى خطوة واحدة.</li>
+      <li><strong>sample</strong> – قراءة واحدة من الـ ADC</li>
+      <li><strong>noise</strong> – قفزات عشوائية صغيرة في الجهد أو في القراءة</li>
+      <li><strong>averaging</strong> – اجمع N عينة واقسم على N. يصغر الضجيج (نحو √N مرة).</li>
+      <li><strong>sensor scale</strong> – كم فولتاً لكل وحدة، مثلاً TMP36: 10 mV لكل °م</li>
+      <li><strong>PGA</strong> – كسب قابل للبرمجة: الـ ADS1115 يستطيع التكبير على الجهود الصغيرة</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>ADC</strong> – Analog-to-Digital Converter: mengubah tegangan menjadi angka</li>
+      <li><strong>DAC</strong> – Digital-to-Analog Converter: mengubah angka menjadi tegangan</li>
+      <li><strong>resolution</strong> – berapa bit angkanya. 10 bit = 1024 langkah.</li>
+      <li><strong>step (LSB)</strong> – tegangan satu langkah = referensi ÷ jumlah langkah</li>
+      <li><strong>reference (Vref)</strong> – tegangan yang memberi angka terbesar. Itu panjang penggarisnya.</li>
+      <li><strong>code / count</strong> – angka yang diberikan ADC, misalnya 512</li>
+      <li><strong>quantization</strong> – ADC hanya bisa menyebut langkah terdekat. Sisanya adalah error hingga satu langkah.</li>
+      <li><strong>sample</strong> – satu pembacaan ADC</li>
+      <li><strong>noise</strong> – lompatan acak kecil pada tegangan atau pembacaan</li>
+      <li><strong>averaging</strong> – jumlahkan N sampel dan bagi N. Noise mengecil (sekitar √N kali).</li>
+      <li><strong>sensor scale</strong> – berapa volt per satuan, misalnya TMP36: 10 mV per °C</li>
+      <li><strong>PGA</strong> – penguatan terprogram: ADS1115 bisa memperbesar tegangan kecil</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">Feel how an ADC thinks. No code yet.</p>
+    <p class="lead" lang="ar">اشعر كيف يفكر الـ ADC. بدون كود بعد.</p>
+    <p class="lead" lang="id">Rasakan cara ADC berpikir. Belum ada kode.</p>
+    <div class="lab adclab">
+      <h3><span lang="en">Try it: the ADC ruler</span><span lang="ar">جرّب: مسطرة الـ ADC</span><span lang="id">Coba: penggaris ADC</span></h3>
+      <p lang="en">Move the voltage. Change the number of bits and the reference. See the code, the size of one step and the error.</p>
+      <p lang="ar">حرّك الجهد. غيّر عدد البتات والمرجع. شاهد الرقم وحجم الخطوة الواحدة والخطأ.</p>
+      <p lang="id">Geser tegangannya. Ubah jumlah bit dan referensinya. Lihat kode, besar satu langkah, dan error-nya.</p>
+      <div class="lab-row" style="margin-top:0">
+        <label><span lang="en">Input voltage</span><span lang="ar">جهد الدخل</span><span lang="id">Tegangan masukan</span> <input type="range" id="aV" min="0" max="5.5" step="0.01" value="2.5" aria-label="Input voltage"> <b id="aVv"></b></label>
+      </div>
+      <div class="lab-row">
+        <label><span lang="en">Bits</span><span lang="ar">البتات</span><span lang="id">Bit</span> <select id="aBits"><option>8</option><option selected>10</option><option>12</option></select></label>
+        <label><span lang="en">Reference</span><span lang="ar">المرجع</span><span lang="id">Referensi</span> <select id="aRef"><option value="5">5 V</option><option value="3.3">3.3 V</option><option value="1.1">1.1 V</option></select></label>
+      </div>
+      <svg id="adcSvg" class="diagram" viewBox="0 0 720 150" role="img" aria-label="A ruler from 0 V to the reference voltage with its marks. A blue mark shows the real voltage and an orange mark shows the nearest step the ADC reports." data-label-ar="مسطرة من 0 V إلى جهد المرجع مع علاماتها. علامة زرقاء تُظهر الجهد الحقيقي وعلامة برتقالية تُظهر أقرب خطوة يعطيها الـ ADC." data-label-id="Penggaris dari 0 V sampai tegangan referensi dengan garis-garisnya. Penanda biru menunjukkan tegangan sebenarnya dan penanda oranye menunjukkan langkah terdekat yang dilaporkan ADC."></svg>
+      <div class="readout" id="aRead" style="margin-top:10px"></div>
+      <p id="aNote" style="margin:10px 0 0;min-height:3em" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<h3><span lang="en">A. From a number to volts</span><span lang="ar">أ. من رقم إلى فولت</span><span lang="id">A. Dari angka ke volt</span></h3>
+    <p lang="en">One step is the reference divided by the number of steps. Volts = code × step.</p>
+    <p lang="ar">الخطوة الواحدة هي المرجع مقسوماً على عدد الخطوات. الفولت = الرقم × الخطوة.</p>
+    <p lang="id">Satu langkah adalah referensi dibagi jumlah langkah. Volt = kode × langkah.</p>
+<pre data-hl>
+int code = analogRead(A0);            // 0 ... 1023  (10 bits)
+float volts = code * 5.0 / 1024;      // 1 step = 5 V / 1024 = 4.88 mV
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">Bits</span><span lang="ar">البتات</span><span lang="id">Bit</span></th><th><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></th><th><span lang="en">One step at 5 V</span><span lang="ar">الخطوة عند 5 V</span><span lang="id">Satu langkah di 5 V</span></th><th><span lang="en">Where</span><span lang="ar">أين</span><span lang="id">Di mana</span></th></tr></thead>
+        <tbody>
+          <tr><td>8</td><td>256</td><td>19.5 mV</td><td>Timer, small chips</td></tr>
+          <tr><td>10</td><td>1024</td><td>4.88 mV</td><td>Arduino Uno</td></tr>
+          <tr><td>12</td><td>4096</td><td>1.22 mV</td><td>STM32, MCP4725, MCP3208</td></tr>
+          <tr><td>16</td><td>65 536</td><td>76 µV</td><td>ADS1115 (15 bits + sign)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" lang="en"><strong>1024 or 1023?</strong>The ADC has 1024 steps, so the code is <code>floor(V ÷ Vref × 1024)</code> and the biggest code is 1023. Dividing by 1024 is the honest way. Many examples use 1023: the difference is under 0.1 %, smaller than the noise.</p>
+    <p class="note" lang="ar"><strong>1024 أم 1023؟</strong>الـ ADC له 1024 خطوة فالرقم هو <code>floor(V ÷ Vref × 1024)</code> وأكبر رقم 1023. القسمة على 1024 هي الطريقة الصادقة. كثير من الأمثلة تستخدم 1023: والفرق أقل من 0.1 %، أصغر من الضجيج.</p>
+    <p class="note" lang="id"><strong>1024 atau 1023?</strong>ADC punya 1024 langkah, jadi kodenya <code>floor(V ÷ Vref × 1024)</code> dan kode terbesar 1023. Membagi 1024 cara yang jujur. Banyak contoh memakai 1023: selisihnya di bawah 0,1 %, lebih kecil dari noise.</p>
+    <p lang="en"><code>analogReference(INTERNAL)</code> makes the reference 1.1 V on an Uno. Small voltages then read with finer steps (1.07 mV). Never put more than the reference on the pin.</p>
+    <p lang="ar"><code>analogReference(INTERNAL)</code> تجعل المرجع 1.1 V في Uno. الجهود الصغيرة تُقرأ حينئذٍ بخطوات أدق (1.07 mV). لا تضع على الطرف أكثر من المرجع.</p>
+    <p lang="id"><code>analogReference(INTERNAL)</code> membuat referensi 1,1 V di Uno. Tegangan kecil lalu terbaca dengan langkah lebih halus (1,07 mV). Jangan beri pin lebih dari referensinya.</p>
+<h3><span lang="en">B. From volts to units</span><span lang="ar">ب. من الفولت إلى الوحدات</span><span lang="id">B. Dari volt ke satuan</span></h3>
+    <p lang="en">Read the sensor scale in the datasheet: a line with an offset and a slope.</p>
+    <p lang="ar">اقرأ مقياس الحسّاس في الـ datasheet: خط له إزاحة وميل.</p>
+    <p lang="id">Baca skala sensor di datasheet: garis dengan offset dan kemiringan.</p>
+<pre data-hl>
+float volts = code * 5.0 / 1024;
+float celsius = (volts - 0.5) * 100;  // TMP36: 0.5 V at 0 degrees, 10 mV per degree
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">Sensor</span><span lang="ar">الحسّاس</span><span lang="id">Sensor</span></th><th><span lang="en">Output</span><span lang="ar">الخرج</span><span lang="id">Keluaran</span></th><th><span lang="en">Formula</span><span lang="ar">المعادلة</span><span lang="id">Rumus</span></th></tr></thead>
+        <tbody>
+          <tr><td>TMP36</td><td>0.5 V at 0 °C, 10 mV/°C</td><td><code>(V − 0.5) × 100</code></td></tr>
+          <tr><td>LM35</td><td>0 V at 0 °C, 10 mV/°C</td><td><code>V × 100</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+<h3><span lang="en">C. Calm the noise: average</span><span lang="ar">ج. هدّئ الضجيج: المتوسط</span><span lang="id">C. Tenangkan noise: rata-rata</span></h3>
+    <p lang="en">Take many samples and divide. With 16 samples the noise is 4 times smaller. The price: 16 times more time (16 × 0.1 ms here). Use <code>long</code> for the sum so it cannot overflow.</p>
+    <p lang="ar">خذ عينات كثيرة واقسم. مع 16 عينة يصغر الضجيج 4 مرات. الثمن: وقت أكبر 16 مرة (16 × 0.1 ms هنا). استخدم <code>long</code> للمجموع كي لا يفيض.</p>
+    <p lang="id">Ambil banyak sampel lalu bagi. Dengan 16 sampel noise 4 kali lebih kecil. Harganya: waktu 16 kali lebih lama (16 × 0,1 ms di sini). Pakai <code>long</code> untuk jumlahnya agar tidak overflow.</p>
+<pre data-hl>
+long sum = 0;
+for (int i = 0; i < 16; i++) {        // 16 samples
+  sum = sum + analogRead(A0);
+}
+int average = sum / 16;               // calmer than one reading
+</pre>
+<h3><span lang="en">D. An external ADC over SPI: MCP3008</span><span lang="ar">د. ADC خارجي عبر SPI: MCP3008</span><span lang="id">D. ADC eksternal lewat SPI: MCP3008</span></h3>
+    <p lang="en">It has 8 channels and 10 bits. One transfer is 3 bytes. This is the three-step talk of Module 6 again.</p>
+    <p lang="ar">له 8 قنوات و 10 بتات. النقل الواحد 3 بايتات. هذا هو حديث الخطوات الثلاث من الوحدة 6 مرة أخرى.</p>
+    <p lang="id">Ada 8 kanal dan 10 bit. Satu transfer 3 byte. Ini percakapan tiga langkah Modul 6 lagi.</p>
+<pre data-hl>
+int readAdc(byte channel) {           // MCP3008, channel 0 ... 7
+  digitalWrite(CS, LOW);
+  SPI.transfer(0x01);                              // start bit
+  byte top = SPI.transfer(0x80 | (channel << 4));  // single-ended + channel; the top 2 bits come back
+  byte low = SPI.transfer(0x00);                   // the low 8 bits come back
+  digitalWrite(CS, HIGH);
+  return ((top & 0x03) << 8) | low;                // 10 bits
+}
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">Byte</span><span lang="ar">البايت</span><span lang="id">Byte</span></th><th><span lang="en">You send</span><span lang="ar">ترسل</span><span lang="id">Kamu kirim</span></th><th><span lang="en">You get</span><span lang="ar">تستلم</span><span lang="id">Kamu terima</span></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>0x01</code> (start)</td><td>—</td></tr>
+          <tr><td>2</td><td><code>0x80 | (channel &lt;&lt; 4)</code></td><td><code>0000 00B9 B8</code></td></tr>
+          <tr><td>3</td><td><code>0x00</code></td><td><code>B7 … B0</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+<h3><span lang="en">E. An external ADC over I2C: ADS1115</span><span lang="ar">هـ. ADC خارجي عبر I2C: ADS1115</span><span lang="id">E. ADC eksternal lewat I2C: ADS1115</span></h3>
+    <p lang="en">16 bits, 4 inputs and a gain setting (PGA). You write the config drawer, then read the result drawer. Drawers again, like Module 2.</p>
+    <p lang="ar">16 بت و 4 مداخل وإعداد كسب (PGA). تكتب درج الإعدادات ثم تقرأ درج النتيجة. أدراج مرة أخرى، مثل الوحدة 2.</p>
+    <p lang="id">16 bit, 4 input dan pengaturan penguatan (PGA). Kamu menulis laci konfigurasi lalu membaca laci hasil. Laci lagi, seperti Modul 2.</p>
+<pre data-hl>
+const byte ADS = 0x48;
+
+void startConversion() {              // AIN0 against GND, +-4.096 V, one shot
+  Wire.beginTransmission(ADS);
+  Wire.write(0x01);                   // drawer 1 = config
+  Wire.write(0xC3);                   // OS=1, MUX=100 (AIN0), PGA=001 (+-4.096 V), MODE=1
+  Wire.write(0x83);                   // 128 samples per second, comparator off
+  Wire.endTransmission();
+}
+
+int readValue() {
+  Wire.beginTransmission(ADS);
+  Wire.write(0x00);                   // drawer 0 = conversion result
+  Wire.endTransmission();
+  Wire.requestFrom(ADS, 2);
+  int high = Wire.read();
+  int low = Wire.read();
+  return (high << 8) | low;           // signed 16 bit
+}
+// volts = value * 4.096 / 32768;
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">PGA bits</span><span lang="ar">بتات PGA</span><span lang="id">Bit PGA</span></th><th><span lang="en">Full scale</span><span lang="ar">المدى الكامل</span><span lang="id">Skala penuh</span></th><th><span lang="en">One step</span><span lang="ar">الخطوة</span><span lang="id">Satu langkah</span></th></tr></thead>
+        <tbody>
+          <tr><td>000</td><td>±6.144 V</td><td>187.5 µV</td></tr>
+          <tr><td>001</td><td>±4.096 V</td><td>125 µV</td></tr>
+          <tr><td>010 (default)</td><td>±2.048 V</td><td>62.5 µV</td></tr>
+          <tr><td>100</td><td>±0.512 V</td><td>15.6 µV</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" lang="en"><strong>Never more than the supply</strong>The PGA range is only a setting. The input pin must never be higher than the supply of the chip (plus 0.3 V). ±6.144 V does not mean you may apply 6 V.</p>
+    <p class="note" lang="ar"><strong>لا تزد عن جهد التغذية</strong>مدى الـ PGA إعداد فقط. يجب ألا يزيد جهد طرف الدخل عن جهد تغذية الشريحة (زائد 0.3 V). المدى ±6.144 V لا يعني أنك تستطيع تطبيق 6 V.</p>
+    <p class="note" lang="id"><strong>Jangan lebih dari catu daya</strong>Rentang PGA hanyalah pengaturan. Pin masukan tidak boleh lebih tinggi dari catu daya chip (ditambah 0,3 V). ±6,144 V tidak berarti kamu boleh memberi 6 V.</p>
+<h3><span lang="en">F. The other way: a DAC</span><span lang="ar">و. الاتجاه المعاكس: DAC</span><span lang="id">F. Arah sebaliknya: DAC</span></h3>
+    <p lang="en">The MCP4725 has 12 bits. You send a number, it puts out a voltage: <b>V = Vdd × code ÷ 4096</b>.</p>
+    <p lang="ar">الشريحة MCP4725 لها 12 بت. ترسل رقماً فتُخرج جهداً: <b>V = Vdd × الرقم ÷ 4096</b>.</p>
+    <p lang="id">MCP4725 punya 12 bit. Kamu kirim angka, ia mengeluarkan tegangan: <b>V = Vdd × kode ÷ 4096</b>.</p>
+<pre data-hl>
+const byte DAC = 0x60;                // MCP4725
+
+void dacWrite(unsigned int code) {    // code 0 ... 4095
+  Wire.beginTransmission(DAC);
+  Wire.write((code >> 8) & 0x0F);     // fast mode: 0 0 x x + the top 4 bits
+  Wire.write(code & 0xFF);            // the low 8 bits
+  Wire.endTransmission();
+}
+// output voltage = 5.0 * code / 4096     (code = volts * 4096 / 5)
+</pre>
+    <p lang="en">No DAC chip? Use PWM and a filter. <code>analogWrite(9, 128)</code> is HIGH half of the time. An RC filter (10 kΩ and 1 µF) smooths it to about 2.5 V. It is slow and has ripple, but it costs one resistor and one capacitor.</p>
+    <p lang="ar">لا توجد شريحة DAC؟ استخدم PWM ومرشحاً. <code>analogWrite(9, 128)</code> تكون HIGH نصف الوقت. مرشح RC (10 kΩ و 1 µF) يملّسها إلى نحو 2.5 V. إنها بطيئة وفيها تموّج، لكنها تكلف مقاومة ومكثفاً.</p>
+    <p lang="id">Tidak ada chip DAC? Pakai PWM dan filter. <code>analogWrite(9, 128)</code> HIGH separuh waktu. Filter RC (10 kΩ dan 1 µF) menghaluskannya menjadi sekitar 2,5 V. Lambat dan ada riak, tapi hanya butuh satu resistor dan satu kapasitor.</p>
+<h3><span lang="en">G. The same on STM32 (HAL)</span><span lang="ar">ز. نفس الشيء على STM32 (HAL)</span><span lang="id">G. Hal yang sama di STM32 (HAL)</span></h3>
+    <p lang="en">The STM32 ADC has 12 bits and a 3.3 V reference. So the numbers are different from the Uno: 4096 steps, 0.81 mV each. The channel and the speed are chosen in CubeMX.</p>
+    <p lang="ar">الـ ADC في STM32 له 12 بتاً ومرجع 3.3 V. لذلك الأرقام تختلف عن Uno: 4096 خطوة، 0.81 mV لكل واحدة. القناة والسرعة تُختاران في CubeMX.</p>
+    <p lang="id">ADC STM32 punya 12 bit dan referensi 3,3 V. Jadi angkanya berbeda dari Uno: 4096 langkah, masing-masing 0,81 mV. Kanal dan kecepatan dipilih di CubeMX.</p>
+<pre data-hl>
+HAL_ADC_Start(&hadc1);                              // start a conversion on the channel set in CubeMX (PA0)
+HAL_ADC_PollForConversion(&hadc1, 10);              // wait until it is done (at most 10 ms)
+uint32_t value = HAL_ADC_GetValue(&hadc1);          // 0 ... 4095  (12 bits)
+uint32_t millivolts = value * 3300 / 4096;          // the STM32 reference is 3.3 V
+</pre>
+    <div class="scroll">
+      <table class="cheat">
+        <thead><tr><th><span lang="en">Arduino Uno</span><span lang="ar">Arduino Uno</span><span lang="id">Arduino Uno</span></th><th>STM32 HAL</th></tr></thead>
+        <tbody>
+          <tr><td><code>analogRead(A0)</code></td><td><code>HAL_ADC_Start</code> + <code>HAL_ADC_PollForConversion</code> + <code>HAL_ADC_GetValue</code></td></tr>
+          <tr><td><span lang="en">10 bits, 0 … 1023</span><span lang="ar">10 بتات، 0 … 1023</span><span lang="id">10 bit, 0 … 1023</span></td><td><span lang="en">12 bits, 0 … 4095</span><span lang="ar">12 بتاً، 0 … 4095</span><span lang="id">12 bit, 0 … 4095</span></td></tr>
+          <tr><td><span lang="en">reference 5 V</span><span lang="ar">المرجع 5 V</span><span lang="id">referensi 5 V</span></td><td><span lang="en">reference 3.3 V (pins are not 5 V tolerant on every pin: check the datasheet)</span><span lang="ar">المرجع 3.3 V (ليست كل الأطراف تتحمل 5 V: راجع الـ datasheet)</span><span lang="id">referensi 3,3 V (tidak semua pin tahan 5 V: cek datasheet)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Use the slider under each task to change the input voltage while the code runs. Check uses fixed voltages, like a real test.</p>
+    <p class="lead" lang="ar">استخدم المنزلق تحت كل مهمة لتغيير جهد الدخل أثناء عمل الكود. الفحص يستخدم جهوداً ثابتة، مثل اختبار حقيقي.</p>
+    <p class="lead" lang="id">Pakai slider di bawah tiap tugas untuk mengubah tegangan masukan saat kode jalan. Pengecekan memakai tegangan tetap, seperti ujian sungguhan.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Dark or light? (middle school)</span><span lang="ar">مظلم أم مضيء؟ (المرحلة الإعدادية)</span><span lang="id">Gelap atau terang? (SMP)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">A light sensor gives 0.8 V in the dark and 3.2 V in the light. Print <code>DARK</code> when the voltage is below 1.5 V and <code>LIGHT</code> when it is higher. Every 500 ms.</p>
+    <p lang="ar">حسّاس ضوء يعطي 0.8 V في الظلام و 3.2 V في الضوء. اطبع <code>DARK</code> عندما يكون الجهد أقل من 1.5 V و <code>LIGHT</code> عندما يكون أعلى. كل 500 ms.</p>
+    <p lang="id">Sensor cahaya memberi 0,8 V saat gelap dan 3,2 V saat terang. Cetak <code>DARK</code> bila tegangan di bawah 1,5 V dan <code>LIGHT</code> bila lebih tinggi. Setiap 500 ms.</p>
+    <div id="l1"></div>
+      </div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A staircase with the DAC (vocational school)</span><span lang="ar">درج بالـ DAC (المدرسة المهنية)</span><span lang="id">Tangga dengan DAC (SMK)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">Make the MCP4725 put out 0 V, 1 V, 2 V, 3 V and 4 V, 200 ms each. Work out the code for each voltage: <code>code = volts × 4096 / 5</code>.</p>
+    <p lang="ar">اجعل الـ MCP4725 يُخرج 0 V و 1 V و 2 V و 3 V و 4 V، 200 ms لكل منها. احسب الرقم لكل جهد: <code>code = volts × 4096 / 5</code>.</p>
+    <p lang="id">Buat MCP4725 mengeluarkan 0 V, 1 V, 2 V, 3 V dan 4 V, masing-masing 200 ms. Hitung kode tiap tegangan: <code>code = volts × 4096 / 5</code>.</p>
+    <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">STM32 HAL: millivolts from the 12-bit ADC (university and competitions)</span><span lang="ar">STM32 HAL: ملّي فولت من الـ ADC ذي 12 بتاً (الجامعة والمسابقات)</span><span lang="id">STM32 HAL: milivolt dari ADC 12 bit (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">Take 4 samples, average them and print the millivolts with the 3.3 V reference. Use <code>uint32_t</code> so that the multiplication does not overflow.</p>
+    <p lang="ar">خذ 4 عينات واحسب متوسطها واطبع الملّي فولت بمرجع 3.3 V. استخدم <code>uint32_t</code> حتى لا يفيض الضرب.</p>
+    <p lang="id">Ambil 4 sampel, rata-ratakan dan cetak milivolt dengan referensi 3,3 V. Pakai <code>uint32_t</code> agar perkalian tidak overflow.</p>
+    <div id="l3"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead" lang="en">First ask: which reference and how many bits does this converter have?</p>
+    <p class="lead" lang="ar">اسأل أولاً: ما المرجع وكم بتاً لهذا المحوّل؟</p>
+    <p class="lead" lang="id">Tanya dulu: referensinya berapa dan berapa bit konverter ini?</p>
+    <ul class="checklist" data-key="embedded-8">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The voltage is wrong by a constant factor?</span><span class="fix">Wrong reference or wrong number of steps. Uno: 5 V and 1024. STM32: 3.3 V and 4096. After <code>analogReference(INTERNAL)</code> it is 1.1 V.</span></span><span lang="ar"><span class="q">الجهد خاطئ بمعامل ثابت؟</span><span class="fix">مرجع خاطئ أو عدد خطوات خاطئ. Uno: 5 V و 1024. STM32: 3.3 V و 4096. وبعد <code>analogReference(INTERNAL)</code> يصبح 1.1 V.</span></span><span lang="id"><span class="q">Tegangan salah dengan faktor tetap?</span><span class="fix">Referensi salah atau jumlah langkah salah. Uno: 5 V dan 1024. STM32: 3,3 V dan 4096. Setelah <code>analogReference(INTERNAL)</code> menjadi 1,1 V.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The result is 0 or 1 for everything?</span><span class="fix">Integer division. <code>code / 1024 * 5</code> is 0. Write <code>5.0</code> and multiply first: <code>code * 5.0 / 1024</code>.</span></span><span lang="ar"><span class="q">النتيجة 0 أو 1 لكل شيء؟</span><span class="fix">قسمة أعداد صحيحة. <code>code / 1024 * 5</code> تساوي 0. اكتب <code>5.0</code> واضرب أولاً: <code>code * 5.0 / 1024</code>.</span></span><span lang="id"><span class="q">Hasilnya 0 atau 1 untuk semuanya?</span><span class="fix">Pembagian bilangan bulat. <code>code / 1024 * 5</code> hasilnya 0. Tulis <code>5.0</code> dan kalikan dulu: <code>code * 5.0 / 1024</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The reading jumps around?</span><span class="fix">Noise. Average 16 samples. On a real board add a 100 nF capacitor from the pin to GND and keep the wires short.</span></span><span lang="ar"><span class="q">القراءة تقفز؟</span><span class="fix">ضجيج. خذ متوسط 16 عينة. وعلى لوحة حقيقية أضف مكثفاً 100 nF من الطرف إلى GND وأبقِ الأسلاك قصيرة.</span></span><span lang="id"><span class="q">Pembacaan melompat-lompat?</span><span class="fix">Noise. Rata-ratakan 16 sampel. Di papan asli tambahkan kapasitor 100 nF dari pin ke GND dan buat kabel pendek.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The sum is negative or too small?</span><span class="fix">An <code>int</code> overflows at 32 767. 64 samples of 1023 are 65 472. Use <code>long</code> for the sum.</span></span><span lang="ar"><span class="q">المجموع سالب أو صغير جداً؟</span><span class="fix">الـ <code>int</code> يفيض عند 32 767. 64 عينة بقيمة 1023 تساوي 65 472. استخدم <code>long</code> للمجموع.</span></span><span lang="id"><span class="q">Jumlahnya negatif atau terlalu kecil?</span><span class="fix"><code>int</code> overflow di 32.767. 64 sampel bernilai 1023 berjumlah 65.472. Pakai <code>long</code> untuk jumlahnya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The external ADC gives 0 or the maximum?</span><span class="fix">Wrong channel bits or a missing start byte (MCP3008: first byte <code>0x01</code>). Over I2C: write the config first and read the right drawer.</span></span><span lang="ar"><span class="q">الـ ADC الخارجي يعطي 0 أو الحد الأقصى؟</span><span class="fix">بتات القناة خاطئة أو بايت البداية مفقود (MCP3008: البايت الأول <code>0x01</code>). وعبر I2C: اكتب الإعدادات أولاً واقرأ الدرج الصحيح.</span></span><span lang="id"><span class="q">ADC eksternal memberi 0 atau maksimum?</span><span class="fix">Bit kanal salah atau byte start hilang (MCP3008: byte pertama <code>0x01</code>). Lewat I2C: tulis konfigurasi dulu dan baca laci yang benar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The DAC voltage is half of what you expect?</span><span class="fix">Check the supply (Vdd) of the DAC: the output is a part of it. And 12 bits: the biggest code is 4095, not 255.</span></span><span lang="ar"><span class="q">جهد الـ DAC نصف المتوقع؟</span><span class="fix">افحص جهد تغذية الـ DAC (Vdd): الخرج جزء منه. و 12 بتاً: أكبر رقم 4095 وليس 255.</span></span><span lang="id"><span class="q">Tegangan DAC setengah dari yang diharapkan?</span><span class="fix">Cek catu DAC (Vdd): keluarannya adalah bagian darinya. Dan 12 bit: kode terbesar 4095, bukan 255.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="7-uart.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">7. Talking with text: UART</span><span lang="ar">7. التحدث بالنص: UART</span><span lang="id">7. Bicara dengan teks: UART</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to the course &rarr;</span><span lang="ar">العودة إلى الدورة &larr;</span><span lang="id">Kembali ke kursus &rarr;</span></small><span lang="en">All modules done: next, ARM</span><span lang="ar">انتهت كل الوحدات: التالي ARM</span><span lang="id">Semua modul selesai: berikutnya ARM</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 8</span><span lang="ar">الوحدة 8</span><span lang="id">Modul 8</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="8-adc-dac.js"></script>
+</body>
+</html>

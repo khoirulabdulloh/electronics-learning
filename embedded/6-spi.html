@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="شرائح سريعة مع SPI" data-title-id="Chip cepat dengan SPI">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Fast chips with SPI</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .shift { display: grid; gap: 6px; }
+  .reg8 { display: flex; gap: 4px; direction: ltr; align-items: center; flex-wrap: nowrap; }
+  .reg8 b { min-width: 74px; font-size: 0.85rem; }
+  .reg8 i { font-style: normal; width: 34px; height: 34px; flex: 0 1 34px; min-width: 0; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-family: Consolas, monospace; font-weight: 800; }
+  .reg8 i.one { background: var(--marker); }
+  .reg8 code { margin-inline-start: 8px; white-space: nowrap; }
+  .lab input[type=text] { font: inherit; font-family: Consolas, monospace; width: 5em; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; direction: ltr; }
+  @media (max-width: 520px) { .reg8 { gap: 2px; flex-wrap: wrap; } .reg8 code { margin-inline-start: 0; } .reg8 i { width: 26px; height: 30px; flex-basis: 26px; } .reg8 b { min-width: 52px; font-size: 0.75rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+      <h1><span lang="en">Fast chips with SPI</span><span lang="ar">شرائح سريعة مع SPI</span><span lang="id">Chip cepat dengan SPI</span></h1>
+      <p lang="en">SPI is the fast, simple way to talk to a chip. Four wires: a clock, one wire for each direction and a “you, listen” wire for every chip. ADC chips, shift registers, displays, SD cards and many sensors speak SPI.</p>
+      <p lang="ar">SPI هي الطريقة السريعة والبسيطة للتحدث مع شريحة. أربعة أسلاك: ساعة، وسلك لكل اتجاه، وسلك «أنت، استمع» لكل شريحة. شرائح ADC ومسجلات الإزاحة والشاشات وبطاقات SD وكثير من الحسّاسات تتحدث SPI.</p>
+      <p lang="id">SPI adalah cara cepat dan sederhana untuk bicara dengan chip. Empat kabel: satu clock, satu kabel untuk tiap arah, dan satu kabel “kamu, dengarkan” untuk setiap chip. Chip ADC, shift register, layar, kartu SD dan banyak sensor memakai SPI.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="30" width="96" height="160" rx="10" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/>
+        <text x="62" y="58" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff">Uno</text>
+        <rect x="230" y="30" width="96" height="160" rx="10" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/>
+        <text x="278" y="58" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff">chip</text>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="13" text-anchor="middle">
+          <path d="M110 84 H230" stroke="#1E8C5A" stroke-width="4"/><path d="M214 78 L230 84 L214 90" fill="#1E8C5A"/><text x="170" y="76" fill="#1E8C5A">SCK</text>
+          <path d="M110 118 H230" stroke="#2563C9" stroke-width="4"/><path d="M214 112 L230 118 L214 124" fill="#2563C9"/><text x="170" y="110" fill="#2563C9">MOSI</text>
+          <path d="M230 152 H110" stroke="#D9621E" stroke-width="4"/><path d="M126 146 L110 152 L126 158" fill="#D9621E"/><text x="170" y="144" fill="#D9621E">MISO</text>
+          <path d="M110 186 H230" stroke="#5B3A8C" stroke-width="4"/><path d="M214 180 L230 186 L214 192" fill="#5B3A8C"/><text x="170" y="178" fill="#5B3A8C">CS</text>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">SPI is the fast, simple way to talk to a chip. Many chips in the competition kit speak it: ADC chips, LED drivers, displays, memory and sensors.</p>
+    <p class="lead" lang="ar">SPI هي الطريقة السريعة والبسيطة للتحدث مع شريحة. كثير من شرائح عدة المسابقة تتحدثها: شرائح ADC ومشغّلات LED والشاشات والذاكرة والحسّاسات.</p>
+    <p class="lead" lang="id">SPI adalah cara cepat dan sederhana untuk bicara dengan chip. Banyak chip di kit lomba memakainya: chip ADC, driver LED, layar, memori dan sensor.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Fast</b><span>Millions of bits per second. I2C usually runs at 100 000.</span></div>
+      <div><b>Simple</b><span>No addresses. The chip you want is chosen by its own CS wire.</span></div>
+      <div><b>Send and receive together</b><span>Every byte you send gives a byte back at the same time.</span></div>
+      <div><b>Competition tasks</b><span>ADC chips, shift-register LEDs, SPI sensors and displays come back every year.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>سريعة</b><span>ملايين البتات في الثانية. و I2C يعمل عادةً بسرعة 100 000.</span></div>
+      <div><b>بسيطة</b><span>لا عناوين. الشريحة المطلوبة تُختار بسلك CS الخاص بها.</span></div>
+      <div><b>إرسال واستقبال معاً</b><span>كل بايت ترسله يعيد لك بايتاً في نفس اللحظة.</span></div>
+      <div><b>مهام المسابقات</b><span>شرائح ADC وLED على مسجلات الإزاحة وحسّاسات SPI والشاشات تتكرر كل عام.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Cepat</b><span>Jutaan bit per detik. I2C biasanya hanya 100.000.</span></div>
+      <div><b>Sederhana</b><span>Tanpa alamat. Chip yang dipilih ditentukan oleh kabel CS miliknya.</span></div>
+      <div><b>Kirim dan terima bersamaan</b><span>Setiap byte yang kamu kirim langsung memberi satu byte kembali.</span></div>
+      <div><b>Tugas lomba</b><span>Chip ADC, LED shift register, sensor SPI dan layar muncul lagi setiap tahun.</span></div>
+    </div>
+<h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>All tasks run and are checked here. The virtual chip and the 74HC595 LEDs are on the page.</span></div>
+      <div><b>Arduino board (optional)</b><span>Uno or Nano. SPI uses pins 11, 12, 13 and a CS pin of your choice (here 10). Any chip with SPI.</span></div>
+      <div><b>Modules 1 and 2</b><span>Bits and registers, and the drawers of I2C. SPI uses the same drawer idea.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>كل المهام تعمل وتُفحص هنا. الشريحة الافتراضية و LEDs الـ 74HC595 موجودة في الصفحة.</span></div>
+      <div><b>لوحة Arduino (اختياري)</b><span>Uno أو Nano. تستخدم SPI الأطراف 11 و 12 و 13 وطرف CS من اختيارك (هنا 10). أي شريحة بـ SPI.</span></div>
+      <div><b>الوحدتان 1 و 2</b><span>البتات والسجلات، وأدراج I2C. تستخدم SPI نفس فكرة الأدراج.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Semua tugas jalan dan dicek di sini. Chip virtual dan LED 74HC595 ada di halaman.</span></div>
+      <div><b>Papan Arduino (boleh tidak ada)</b><span>Uno atau Nano. SPI memakai pin 11, 12, 13 dan satu pin CS pilihanmu (di sini 10). Chip apa saja dengan SPI.</span></div>
+      <div><b>Modul 1 dan 2</b><span>Bit dan register, dan laci-laci I2C. SPI memakai ide laci yang sama.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 700 250" role="img" aria-label="Two shift registers of 8 boxes in a ring: the Arduino register sends its left bit on MOSI to the chip, the chip sends its left bit on MISO back. SCK pushes both one box along. After 8 pulses the two bytes have swapped." data-label-ar="مسجلا إزاحة من 8 صناديق في حلقة: مسجل الـ Arduino يرسل بته الأيسر على MOSI إلى الشريحة، والشريحة ترسل بتها الأيسر على MISO عائدة. الساعة SCK تدفع الاثنين صندوقاً واحداً. بعد 8 نبضات يتبادل البايتان أماكنهما." data-label-id="Dua shift register 8 kotak dalam satu lingkaran: register Arduino mengirim bit kirinya lewat MOSI ke chip, chip mengirim bit kirinya lewat MISO kembali. SCK menggeser keduanya satu kotak. Setelah 8 pulsa kedua byte bertukar tempat.">
+        <rect width="700" height="250" fill="#fff"/>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="14" text-anchor="middle">
+          <text x="14" y="52" fill="#1B2A41" text-anchor="start">Arduino</text>
+          <g stroke="#1B2A41" stroke-width="2" fill="#FFE45C"><rect x="140" y="30" width="40" height="34"/><rect x="180" y="30" width="40" height="34"/><rect x="220" y="30" width="40" height="34"/><rect x="260" y="30" width="40" height="34"/><rect x="300" y="30" width="40" height="34"/><rect x="340" y="30" width="40" height="34"/><rect x="380" y="30" width="40" height="34"/><rect x="420" y="30" width="40" height="34"/></g>
+          <text x="14" y="212" fill="#1B2A41" text-anchor="start">chip</text>
+          <g stroke="#1B2A41" stroke-width="2" fill="#CFE8FF"><rect x="140" y="190" width="40" height="34"/><rect x="180" y="190" width="40" height="34"/><rect x="220" y="190" width="40" height="34"/><rect x="260" y="190" width="40" height="34"/><rect x="300" y="190" width="40" height="34"/><rect x="340" y="190" width="40" height="34"/><rect x="380" y="190" width="40" height="34"/><rect x="420" y="190" width="40" height="34"/></g>
+          <path d="M140 47 H110 V207 H140" fill="none" stroke="#D9621E" stroke-width="3"/><path d="M130 201 L140 207 L130 213" fill="#D9621E"/>
+          <text x="86" y="130" fill="#D9621E">MISO</text>
+          <path d="M460 47 H500 V207 H460" fill="none" stroke="#2563C9" stroke-width="3"/><path d="M470 41 L460 47 L470 53" fill="#2563C9"/>
+          <text x="530" y="130" fill="#2563C9">MOSI</text>
+          <text x="300" y="126" fill="#1E8C5A">SCK  ▮ ▮ ▮ ▮ ▮ ▮ ▮ ▮</text>
+          <text x="600" y="52" fill="#4A5A72" font-size="12">bit 7 → … → bit 0</text>
+        </g>
+      </svg>
+      <figcaption lang="en">Two shift registers in a ring. Every clock pulse moves one bit each way. After 8 pulses the two bytes have swapped places.</figcaption>
+      <figcaption lang="ar">مسجلا إزاحة في حلقة. كل نبضة ساعة تحرك بتاً في كل اتجاه. بعد 8 نبضات يتبادل البايتان أماكنهما.</figcaption>
+      <figcaption lang="id">Dua shift register dalam lingkaran. Setiap pulsa clock menggeser satu bit ke tiap arah. Setelah 8 pulsa kedua byte bertukar tempat.</figcaption>
+    </figure>
+    <p class="note" lang="en"><strong>Our pictures for this module</strong><b>SCK</b> is <b>a drummer</b>: on every beat one bit steps out and one bit steps in. <b>CS</b> is <b>a tap on the shoulder</b>: “you, listen now”. I2C was “calling a friend by roll number”. In SPI every friend has a private wire, so nobody needs a number.</p>
+    <p class="note" lang="ar"><strong>الصور التي نستخدمها في هذه الوحدة</strong><b>SCK</b> هي <b>عازف الطبل</b>: مع كل ضربة يخرج بت ويدخل بت. و <b>CS</b> هي <b>لمسة على الكتف</b>: «أنت، استمع الآن». في I2C كنا «ننادي صديقاً برقمه». في SPI لكل صديق سلك خاص، فلا يحتاج أحد إلى رقم.</p>
+    <p class="note" lang="id"><strong>Gambaran kita di modul ini</strong><b>SCK</b> adalah <b>penabuh drum</b>: tiap ketukan satu bit keluar dan satu bit masuk. <b>CS</b> adalah <b>tepukan di bahu</b>: “kamu, dengarkan sekarang”. Di I2C kita “memanggil teman dengan nomor absen”. Di SPI setiap teman punya kabel pribadi, jadi tidak perlu nomor.</p>
+<h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>SPI</strong> – Serial Peripheral Interface: a fast link with 4 wires</li>
+      <li><strong>SCK</strong> – the clock wire. One pulse = one bit moves.</li>
+      <li><strong>MOSI</strong> – Master Out, Slave In: bits from the Arduino to the chip</li>
+      <li><strong>MISO</strong> – Master In, Slave Out: bits from the chip to the Arduino</li>
+      <li><strong>CS</strong> – chip select (also SS). LOW = “you, listen!”. HIGH = “you, sleep”.</li>
+      <li><strong>full duplex</strong> – sending and receiving at the same time</li>
+      <li><strong>dummy byte</strong> – a byte you send only to get a byte back (for example 0x00)</li>
+      <li><strong>mode (0–3)</strong> – when the chip looks at the data: on the rising or falling clock edge, and the idle level of the clock</li>
+      <li><strong>MSBFIRST</strong> – the biggest bit (bit 7) goes first</li>
+      <li><strong>transaction</strong> – one talk: CS LOW, some bytes, CS HIGH</li>
+      <li><strong>shift register</strong> – a row of bit boxes. Every clock pulse pushes all bits one box along. A 74HC595 turns a byte into 8 outputs.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>SPI</strong> – Serial Peripheral Interface: وصلة سريعة بأربعة أسلاك</li>
+      <li><strong>SCK</strong> – سلك الساعة. نبضة واحدة = بت واحد يتحرك.</li>
+      <li><strong>MOSI</strong> – بتات من الـ Arduino إلى الشريحة</li>
+      <li><strong>MISO</strong> – بتات من الشريحة إلى الـ Arduino</li>
+      <li><strong>CS</strong> – اختيار الشريحة (أو SS). LOW = «أنت، استمع!». HIGH = «أنت، نم».</li>
+      <li><strong>full duplex</strong> – الإرسال والاستقبال في نفس الوقت</li>
+      <li><strong>dummy byte</strong> – بايت ترسله فقط لتحصل على بايت في المقابل (مثلاً 0x00)</li>
+      <li><strong>mode (0–3)</strong> – متى تنظر الشريحة إلى البيانات: عند الحافة الصاعدة أو الهابطة للساعة، ومستوى الساعة في الراحة</li>
+      <li><strong>MSBFIRST</strong> – البت الأكبر (البت 7) يخرج أولاً</li>
+      <li><strong>transaction</strong> – حديث واحد: CS إلى LOW، عدة بايتات، ثم CS إلى HIGH</li>
+      <li><strong>shift register</strong> – صف من صناديق البتات. كل نبضة ساعة تدفع كل البتات صندوقاً واحداً. الشريحة 74HC595 تحوّل بايتاً إلى 8 مخارج.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>SPI</strong> – Serial Peripheral Interface: hubungan cepat dengan 4 kabel</li>
+      <li><strong>SCK</strong> – kabel clock. Satu pulsa = satu bit bergerak.</li>
+      <li><strong>MOSI</strong> – bit dari Arduino ke chip</li>
+      <li><strong>MISO</strong> – bit dari chip ke Arduino</li>
+      <li><strong>CS</strong> – chip select (juga SS). LOW = “kamu, dengarkan!”. HIGH = “kamu, tidur”.</li>
+      <li><strong>full duplex</strong> – kirim dan terima di waktu yang sama</li>
+      <li><strong>dummy byte</strong> – byte yang kamu kirim hanya untuk mendapat byte kembali (misalnya 0x00)</li>
+      <li><strong>mode (0–3)</strong> – kapan chip melihat data: di edge naik atau turun clock, dan level clock saat diam</li>
+      <li><strong>MSBFIRST</strong> – bit terbesar (bit 7) keluar lebih dulu</li>
+      <li><strong>transaction</strong> – satu percakapan: CS LOW, beberapa byte, CS HIGH</li>
+      <li><strong>shift register</strong> – deretan kotak bit. Setiap pulsa clock menggeser semua bit satu kotak. 74HC595 mengubah satu byte menjadi 8 output.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">This is what SPI really does with a byte. No code yet. Just click.</p>
+    <p class="lead" lang="ar">هذا ما تفعله SPI حقاً بالبايت. بدون كود بعد. فقط اضغط.</p>
+    <p class="lead" lang="id">Inilah yang sebenarnya dilakukan SPI pada sebuah byte. Belum ada kode. Cukup klik.</p>
+    <div class="lab">
+      <h3><span lang="en">Try it: two bytes swap places</span><span lang="ar">جرّب: بايتان يتبادلان الأماكن</span><span lang="id">Coba: dua byte bertukar tempat</span></h3>
+      <p lang="en">The Arduino holds one byte, the chip holds another. Pull CS low, then give clock pulses. Watch what moves on MOSI and MISO.</p>
+      <p lang="ar">الـ Arduino يحمل بايتاً والشريحة تحمل بايتاً آخر. اسحب CS إلى LOW ثم أعطِ نبضات ساعة. راقب ما يتحرك على MOSI و MISO.</p>
+      <p lang="id">Arduino memegang satu byte, chip memegang byte lain. Tarik CS ke LOW, lalu beri pulsa clock. Lihat apa yang bergerak di MOSI dan MISO.</p>
+      <div class="lab-row" style="margin-top:0">
+        <label><span lang="en">Arduino byte (hex)</span><span lang="ar">بايت الـ Arduino (hex)</span><span lang="id">Byte Arduino (hex)</span> <input type="text" id="spA" value="8F" maxlength="2" aria-label="Arduino byte (hex)"></label>
+        <label><span lang="en">Chip byte (hex)</span><span lang="ar">بايت الشريحة (hex)</span><span lang="id">Byte chip (hex)</span> <input type="text" id="spB" value="33" maxlength="2" aria-label="Chip byte (hex)"></label>
+        <button type="button" class="btn" id="spCs" aria-pressed="false"></button>
+      </div>
+      <div class="shift" id="spBoxes" style="margin-top:12px"></div>
+      <div class="lab-row">
+        <button type="button" class="btn primary" id="spPulse"></button>
+        <button type="button" class="btn" id="spRun"></button>
+        <button type="button" class="btn" id="spReset"></button>
+        <span class="p-count" id="spCount"></span>
+      </div>
+      <p id="spNote" style="margin:10px 0 0;min-height:3em" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<h3><span lang="en">A. The four wires</span><span lang="ar">أ. الأسلاك الأربعة</span><span lang="id">A. Empat kabel</span></h3>
+    <p lang="en">Connect the wires with the same names. Add 5V and GND. Every extra chip gets its own CS wire; SCK, MOSI and MISO are shared.</p>
+    <p lang="ar">صِل الأسلاك ذات الأسماء المتطابقة. أضف 5V و GND. كل شريحة إضافية تأخذ سلك CS خاصاً بها؛ أما SCK و MOSI و MISO فمشتركة.</p>
+    <p lang="id">Sambungkan kabel dengan nama yang sama. Tambahkan 5V dan GND. Setiap chip tambahan punya kabel CS sendiri; SCK, MOSI dan MISO dipakai bersama.</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Wiring: Uno pin 13 to SCK, pin 11 to MOSI, pin 12 to MISO, pin 10 to CS, 5V to VCC and GND to GND of the chip." data-label-ar="التوصيل: الطرف 13 في Uno إلى SCK، والطرف 11 إلى MOSI، والطرف 12 إلى MISO، والطرف 10 إلى CS، و 5V إلى VCC و GND إلى GND في الشريحة." data-label-id="Pengkabelan: pin 13 Uno ke SCK, pin 11 ke MOSI, pin 12 ke MISO, pin 10 ke CS, 5V ke VCC dan GND ke GND chip.">
+        <rect width="720" height="300" fill="#fff"/>
+        <rect x="20" y="20" width="170" height="260" rx="12" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/>
+        <rect x="530" y="20" width="170" height="260" rx="12" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/>
+        <g font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff" text-anchor="middle"><text x="105" y="52">Arduino Uno</text><text x="615" y="52">SENS-1 (SPI chip)</text></g>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="14">
+          <g fill="#fff"><text x="34" y="96">13</text><text x="34" y="136">11</text><text x="34" y="176">12</text><text x="34" y="216">10</text><text x="34" y="256">5V / GND</text></g>
+          <g fill="#fff" text-anchor="end"><text x="686" y="96">SCK</text><text x="686" y="136">MOSI</text><text x="686" y="176">MISO</text><text x="686" y="216">CS</text><text x="686" y="256">VCC / GND</text></g>
+          <path d="M120 92 H530" stroke="#1E8C5A" stroke-width="4"/><path d="M120 132 H530" stroke="#2563C9" stroke-width="4"/><path d="M120 172 H530" stroke="#D9621E" stroke-width="4"/><path d="M120 212 H530" stroke="#5B3A8C" stroke-width="4"/><path d="M120 252 H530" stroke="#C62F2F" stroke-width="4" stroke-dasharray="10 6"/>
+          <g text-anchor="middle" fill="#1B2A41"><text x="325" y="84">SCK</text><text x="325" y="124">MOSI →</text><text x="325" y="164">← MISO</text><text x="325" y="204">CS</text></g>
+        </g>
+      </svg>
+      <figcaption lang="en">Same name to same name. Pin 10 is only my choice for CS: any free pin works.</figcaption>
+      <figcaption lang="ar">الاسم إلى نفس الاسم. الطرف 10 هو اختياري لـ CS فقط: أي طرف حر يصلح.</figcaption>
+      <figcaption lang="id">Nama ke nama yang sama. Pin 10 hanya pilihanku untuk CS: pin bebas mana pun boleh.</figcaption>
+    </figure>
+<h3><span lang="en">B. The three-step talk</span><span lang="ar">ب. الحديث بثلاث خطوات</span><span lang="id">B. Percakapan tiga langkah</span></h3>
+    <p lang="en">Always the same: CS low, send bytes, CS high. The first byte is the command: bit 7 says read or write, the other 7 bits are the drawer number.</p>
+    <p lang="ar">دائماً نفس الشيء: CS إلى LOW، إرسال بايتات، CS إلى HIGH. البايت الأول هو الأمر: البت 7 يحدد قراءة أو كتابة، والبتات السبعة الأخرى هي رقم الدرج.</p>
+    <p lang="id">Selalu sama: CS LOW, kirim byte, CS HIGH. Byte pertama adalah perintah: bit 7 menentukan baca atau tulis, 7 bit lainnya nomor laci.</p>
+    <pre data-hl>
+#include &lt;SPI.h&gt;
+</pre>
+<pre data-hl>
+const int CS = 10;
+
+void setup() {
+  pinMode(CS, OUTPUT);
+  digitalWrite(CS, HIGH);            // chip not selected
+  SPI.begin();
+}
+
+byte readReg(byte reg) {
+  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+  digitalWrite(CS, LOW);             // 1. select the chip
+  SPI.transfer(0x80 | reg);          // 2. command: bit 7 = 1 means read, then the drawer number
+  byte value = SPI.transfer(0x00);   //    dummy byte out, the answer comes in
+  digitalWrite(CS, HIGH);            // 3. let go
+  SPI.endTransaction();
+  return value;
+}
+</pre>
+<pre data-hl>
+void writeReg(byte reg, byte value) {
+  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+  digitalWrite(CS, LOW);
+  SPI.transfer(reg);                 // bit 7 = 0 means write
+  SPI.transfer(value);
+  digitalWrite(CS, HIGH);
+  SPI.endTransaction();
+}
+</pre>
+    <p class="note" lang="en"><strong>Dummy byte</strong>To <b>get</b> a byte you must <b>send</b> a byte. The chip only talks while the clock runs, and the clock only runs while you send. That is why <code>SPI.transfer(0x00)</code> is used to read.</p>
+    <p class="note" lang="ar"><strong>البايت الوهمي</strong>لكي <b>تحصل</b> على بايت يجب أن <b>ترسل</b> بايتاً. الشريحة لا تتكلم إلا والساعة تعمل، والساعة لا تعمل إلا وأنت ترسل. لذلك نستخدم <code>SPI.transfer(0x00)</code> للقراءة.</p>
+    <p class="note" lang="id"><strong>Byte kosong</strong>Untuk <b>mendapat</b> byte kamu harus <b>mengirim</b> byte. Chip hanya bicara saat clock berjalan, dan clock hanya berjalan saat kamu mengirim. Karena itu <code>SPI.transfer(0x00)</code> dipakai untuk membaca.</p>
+<h3><span lang="en">C. Read the datasheet table</span><span lang="ar">ج. اقرأ جدول الـ datasheet</span><span lang="id">C. Baca tabel datasheet</span></h3>
+    <p lang="en">Our virtual chip is called SENS-1. Its table is like every real datasheet: drawer, name, what the bits mean.</p>
+    <p lang="ar">شريحتنا الافتراضية اسمها SENS-1. جدولها مثل كل datasheet حقيقي: الدرج، الاسم، ومعنى البتات.</p>
+    <p lang="id">Chip virtual kita bernama SENS-1. Tabelnya seperti datasheet asli: laci, nama, arti bit.</p>
+    <div class="scroll">
+      <table class="cheat">
+        <thead><tr><th>Drawer</th><th><span lang="en">Name</span><span lang="ar">الاسم</span><span lang="id">Nama</span></th><th><span lang="en">Meaning</span><span lang="ar">المعنى</span><span lang="id">Arti</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>0x0F</code></td><td>WHO_AM_I</td><td><span lang="en">always 0x33 (read only). Use it to check the wiring.</span><span lang="ar">دائماً 0x33 (للقراءة فقط). استخدمه للتحقق من التوصيل.</span><span lang="id">selalu 0x33 (hanya baca). Pakai untuk mengecek pengkabelan.</span></td></tr>
+          <tr><td><code>0x20</code></td><td>CTRL</td><td><span lang="en">bit 7 = 1: chip on. At power-up it is 0 and the data drawers read 0.</span><span lang="ar">البت 7 = 1: الشريحة تعمل. عند التشغيل تكون 0 وتقرأ أدراج البيانات 0.</span><span lang="id">bit 7 = 1: chip nyala. Saat awal 0 dan laci data terbaca 0.</span></td></tr>
+          <tr><td><code>0x28</code></td><td>TEMP_L</td><td><span lang="en">temperature, low byte</span><span lang="ar">درجة الحرارة، البايت المنخفض</span><span lang="id">suhu, byte rendah</span></td></tr>
+          <tr><td><code>0x29</code></td><td>TEMP_H</td><td><span lang="en">temperature, high byte. The 16 bits are signed; 1 step = 1/256 °C.</span><span lang="ar">درجة الحرارة، البايت العالي. الـ 16 بت بإشارة؛ الخطوة = 1/256 °م.</span><span lang="id">suhu, byte tinggi. 16 bit bertanda; 1 langkah = 1/256 °C.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+<h3><span lang="en">D. Join two bytes</span><span lang="ar">د. اربط بايتين</span><span lang="id">D. Gabung dua byte</span></h3>
+    <p lang="en">The temperature is bigger than one byte, so it lives in two drawers. Shift the high byte 8 places left and add the low byte (Module 1).</p>
+    <p lang="ar">درجة الحرارة أكبر من بايت واحد فتعيش في درجين. أزح البايت العالي 8 خانات لليسار وأضف البايت المنخفض (الوحدة 1).</p>
+    <p lang="id">Suhu lebih besar dari satu byte, jadi disimpan di dua laci. Geser byte tinggi 8 tempat ke kiri lalu tambahkan byte rendah (Modul 1).</p>
+<pre data-hl>
+byte low  = readReg(0x28);           // temperature, low byte
+byte high = readReg(0x29);           // temperature, high byte
+int raw = (high << 8) | low;         // join: 16 bits, can be negative
+float celsius = raw / 256.0;         // 1 step = 1/256 degree
+</pre>
+    <p lang="en">Example: raw = 6016 = 0x1780. High byte 0x17 = 23, low byte 0x80 = 128 = half a degree. So 23.5 °C.</p>
+    <p lang="ar">مثال: raw = 6016 = 0x1780. البايت العالي 0x17 = 23، والمنخفض 0x80 = 128 = نصف درجة. إذن 23.5 °م.</p>
+    <p lang="id">Contoh: raw = 6016 = 0x1780. Byte tinggi 0x17 = 23, byte rendah 0x80 = 128 = setengah derajat. Jadi 23,5 °C.</p>
+<h3><span lang="en">E. Mode, bit order, speed</span><span lang="ar">هـ. الـ mode وترتيب البتات والسرعة</span><span lang="id">E. Mode, urutan bit, kecepatan</span></h3>
+    <p lang="en">The datasheet tells you three things. Copy them into <code>SPISettings(speed, order, mode)</code>. A wrong value gives garbage, not an error.</p>
+    <p lang="ar">الـ datasheet يعطيك ثلاثة أشياء. انسخها في <code>SPISettings(speed, order, mode)</code>. القيمة الخاطئة تعطي بيانات مشوّشة، وليس رسالة خطأ.</p>
+    <p lang="id">Datasheet memberi tiga hal. Salin ke <code>SPISettings(speed, order, mode)</code>. Nilai yang salah memberi data kacau, bukan pesan error.</p>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">Mode</span><span lang="ar">الـ mode</span><span lang="id">Mode</span></th><th><span lang="en">Clock rests at</span><span lang="ar">الساعة تستريح عند</span><span lang="id">Clock diam di</span></th><th><span lang="en">Chip reads data at</span><span lang="ar">الشريحة تقرأ البيانات عند</span><span lang="id">Chip membaca data di</span></th></tr></thead>
+        <tbody>
+          <tr><td><code>SPI_MODE0</code></td><td>LOW</td><td><span lang="en">rising edge (most chips)</span><span lang="ar">الحافة الصاعدة (معظم الشرائح)</span><span lang="id">edge naik (kebanyakan chip)</span></td></tr>
+          <tr><td><code>SPI_MODE1</code></td><td>LOW</td><td><span lang="en">falling edge</span><span lang="ar">الحافة الهابطة</span><span lang="id">edge turun</span></td></tr>
+          <tr><td><code>SPI_MODE2</code></td><td>HIGH</td><td><span lang="en">falling edge</span><span lang="ar">الحافة الهابطة</span><span lang="id">edge turun</span></td></tr>
+          <tr><td><code>SPI_MODE3</code></td><td>HIGH</td><td><span lang="en">rising edge</span><span lang="ar">الحافة الصاعدة</span><span lang="id">edge naik</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+<h3><span lang="en">F. Outputs: the shift register 74HC595</span><span lang="ar">و. المخارج: مسجل الإزاحة 74HC595</span><span lang="id">F. Output: shift register 74HC595</span></h3>
+    <p lang="en">The 74HC595 has no MISO and no commands. You push one byte in. The outputs change only when its latch pin (our CS) goes from LOW to HIGH. So a whole row of LEDs changes at the same moment.</p>
+    <p lang="ar">الشريحة 74HC595 ليس لها MISO ولا أوامر. تدفع بايتاً واحداً. وتتغير المخارج فقط عندما يصعد طرف الـ latch (هو CS عندنا) من LOW إلى HIGH. لذلك يتغير صف الـ LEDs كله في لحظة واحدة.</p>
+    <p lang="id">74HC595 tidak punya MISO dan tidak punya perintah. Kamu mendorong satu byte. Output berubah hanya saat pin latch (CS kita) naik dari LOW ke HIGH. Jadi satu deret LED berubah di saat yang sama.</p>
+<pre data-hl>
+const int LATCH = 8;                 // the CS pin of the 74HC595
+
+void showLeds(byte pattern) {
+  digitalWrite(LATCH, LOW);
+  SPI.transfer(pattern);             // shift 8 bits in: nothing changes on the outputs yet
+  digitalWrite(LATCH, HIGH);         // latch: all 8 outputs change at once
+}
+// showLeds(0b00000101);  -> LED 0 and LED 2 are on
+</pre>
+<h3><span lang="en">G. Read in one go</span><span lang="ar">ز. القراءة دفعة واحدة</span><span lang="id">G. Baca sekaligus</span></h3>
+    <p lang="en">Many chips count the drawer number up by themselves. Keep CS low and read two drawers in one talk. It is faster and the two bytes belong to the same moment.</p>
+    <p lang="ar">كثير من الشرائح تزيد رقم الدرج بنفسها. أبقِ CS في LOW واقرأ درجين في حديث واحد. هذا أسرع والبايتان ينتميان إلى نفس اللحظة.</p>
+    <p lang="id">Banyak chip menaikkan nomor laci sendiri. Biarkan CS tetap LOW dan baca dua laci dalam satu percakapan. Lebih cepat dan kedua byte berasal dari momen yang sama.</p>
+<pre data-hl>
+digitalWrite(CS, LOW);
+SPI.transfer(0x80 | 0x28);           // start at drawer 0x28
+byte low  = SPI.transfer(0x00);      // drawer 0x28
+byte high = SPI.transfer(0x00);      // drawer 0x29 (the chip counted up by itself)
+digitalWrite(CS, HIGH);
+</pre>
+<h3><span lang="en">H. The same on STM32 (HAL)</span><span lang="ar">ح. نفس الشيء على STM32 (HAL)</span><span lang="id">H. Hal yang sama di STM32 (HAL)</span></h3>
+    <p lang="en">HAL sends and receives a whole list in one call. CS is just a GPIO pin, you pull it yourself. The speed and the mode are set once in CubeMX, not in the code.</p>
+    <p lang="ar">HAL يرسل ويستقبل قائمة كاملة في استدعاء واحد. و CS مجرد طرف GPIO تسحبه بنفسك. السرعة والـ mode تُضبطان مرة واحدة في CubeMX وليس في الكود.</p>
+    <p lang="id">HAL mengirim dan menerima satu daftar penuh dalam satu panggilan. CS hanya pin GPIO, kamu tarik sendiri. Kecepatan dan mode diatur sekali di CubeMX, bukan di kode.</p>
+<pre data-hl>
+uint8_t tx[3] = { 0x80 | 0x28, 0x00, 0x00 };   // command + 2 dummy bytes
+uint8_t rx[3];
+
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_RESET);      // CS low
+HAL_SPI_TransmitReceive(&hspi1, tx, rx, 3, 100);           // send 3, receive 3 at the same time
+HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_SET);        // CS high
+
+int16_t raw = (rx[2] << 8) | rx[1];                       // rx[0] is junk: it came while the command went out
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">Arduino</span><span lang="ar">Arduino</span><span lang="id">Arduino</span></th><th>STM32 HAL</th></tr></thead>
+        <tbody>
+          <tr><td><code>SPI.begin();</code></td><td><span lang="en">CubeMX: SPI1 = Full-Duplex Master, writes <code>MX_SPI1_Init()</code></span><span lang="ar">CubeMX: SPI1 = Full-Duplex Master، ويكتب <code>MX_SPI1_Init()</code></span><span lang="id">CubeMX: SPI1 = Full-Duplex Master, menulis <code>MX_SPI1_Init()</code></span></td></tr>
+          <tr><td><code>SPISettings(…, MSBFIRST, SPI_MODE0)</code></td><td><span lang="en">CubeMX: First Bit = MSB, CPOL = Low, CPHA = 1 Edge</span><span lang="ar">CubeMX: First Bit = MSB و CPOL = Low و CPHA = 1 Edge</span><span lang="id">CubeMX: First Bit = MSB, CPOL = Low, CPHA = 1 Edge</span></td></tr>
+          <tr><td><code>SPI.transfer(b)</code></td><td><code>HAL_SPI_TransmitReceive(&amp;hspi1, tx, rx, n, timeout)</code></td></tr>
+          <tr><td><code>digitalWrite(CS, LOW)</code></td><td><code>HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_RESET)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" lang="en"><strong>rx[0] is junk</strong>While the command goes out, the chip has nothing to say yet. The first received byte is junk. The answer starts at <code>rx[1]</code>. The same is true with Arduino: the value of the first <code>SPI.transfer</code> is ignored.</p>
+    <p class="note" lang="ar"><strong>rx[0] بلا قيمة</strong>بينما يخرج الأمر ليس لدى الشريحة ما تقوله بعد. أول بايت مستلم لا قيمة له. الإجابة تبدأ من <code>rx[1]</code>. وهذا صحيح في Arduino أيضاً: قيمة أول <code>SPI.transfer</code> تُهمل.</p>
+    <p class="note" lang="id"><strong>rx[0] tidak berarti</strong>Saat perintah keluar, chip belum punya apa-apa untuk dikatakan. Byte pertama yang diterima tidak berarti. Jawaban mulai di <code>rx[1]</code>. Sama di Arduino: nilai dari <code>SPI.transfer</code> pertama diabaikan.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Use the CS pattern in every task: LOW, send, HIGH. The SPI panel above each editor shows every byte on the wires.</p>
+    <p class="lead" lang="ar">استخدم نمط CS في كل مهمة: LOW، إرسال، HIGH. لوحة SPI فوق كل محرر تعرض كل بايت على الأسلاك.</p>
+    <p class="lead" lang="id">Pakai pola CS di setiap tugas: LOW, kirim, HIGH. Panel SPI di atas setiap editor menunjukkan setiap byte di kabel.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Blink all 8 LEDs three times (middle school)</span><span lang="ar">اجعل الـ LEDs الثمانية تومض ثلاث مرات (المرحلة الإعدادية)</span><span lang="id">Kedipkan 8 LED tiga kali (SMP)</span></summary>
+      <div class="lvl-body">
+    <div id="l1"></div>
+      </div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Find the wrong SPI mode (vocational school)</span><span lang="ar">ابحث عن الـ mode الخاطئ في SPI (المدرسة المهنية)</span><span lang="id">Temukan mode SPI yang salah (SMK)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">This code reads WHO_AM_I but the answer is junk. The datasheet of this chip says: SPI mode 3. Fix the code. The SPI panel shows what the chip answers.</p>
+    <p lang="ar">هذا الكود يقرأ WHO_AM_I لكن الجواب بلا معنى. الـ datasheet لهذه الشريحة يقول: SPI mode 3. أصلح الكود. لوحة SPI تعرض ما تجيب به الشريحة.</p>
+    <p lang="id">Kode ini membaca WHO_AM_I tetapi jawabannya kacau. Datasheet chip ini berkata: SPI mode 3. Perbaiki kodenya. Panel SPI menunjukkan jawaban chip.</p>
+    <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">STM32 HAL: read in one frame (university and competitions)</span><span lang="ar">STM32 HAL: القراءة في إطار واحد (الجامعة والمسابقات)</span><span lang="id">STM32 HAL: baca dalam satu frame (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">Read the temperature with <b>one</b> <code>HAL_SPI_TransmitReceive</code> of 3 bytes. Use CS on PB6. Print the temperature with integers only: whole part and two decimals.</p>
+    <p lang="ar">اقرأ درجة الحرارة بـ <b>استدعاء واحد</b> لـ <code>HAL_SPI_TransmitReceive</code> من 3 بايتات. استخدم CS على PB6. اطبع درجة الحرارة بأعداد صحيحة فقط: الجزء الصحيح وخانتان عشريتان.</p>
+    <p lang="id">Baca suhu dengan <b>satu</b> <code>HAL_SPI_TransmitReceive</code> sebanyak 3 byte. Pakai CS di PB6. Cetak suhu hanya dengan bilangan bulat: bagian bulat dan dua desimal.</p>
+    <div id="l3"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead" lang="en">Look at the SPI panel first. Does CS go low? Do bytes go out? What comes back?</p>
+    <p class="lead" lang="ar">انظر إلى لوحة SPI أولاً. هل ينزل CS إلى LOW؟ هل تخرج بايتات؟ ماذا يعود؟</p>
+    <p class="lead" lang="id">Lihat panel SPI dulu. Apakah CS turun ke LOW? Apakah byte keluar? Apa yang kembali?</p>
+    <ul class="checklist" data-key="embedded-6">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Every answer is 0xFF?</span><span class="fix">The chip was never selected. Write <code>pinMode(CS, OUTPUT);</code> and pull CS LOW before <code>SPI.transfer</code>. On a real board also check the MISO wire.</span></span><span lang="ar"><span class="q">كل الإجابات 0xFF؟</span><span class="fix">الشريحة لم تُختر أبداً. اكتب <code>pinMode(CS, OUTPUT);</code> واسحب CS إلى LOW قبل <code>SPI.transfer</code>. وعلى لوحة حقيقية افحص سلك MISO أيضاً.</span></span><span lang="id"><span class="q">Semua jawaban 0xFF?</span><span class="fix">Chip tidak pernah dipilih. Tulis <code>pinMode(CS, OUTPUT);</code> dan tarik CS ke LOW sebelum <code>SPI.transfer</code>. Di papan asli cek juga kabel MISO.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Every answer is 0x00?</span><span class="fix">Power or ground is missing, or the chip is still off (a CTRL bit must be set first). Also check that you send a dummy byte to read.</span></span><span lang="ar"><span class="q">كل الإجابات 0x00؟</span><span class="fix">الطاقة أو الأرضي مفقود، أو الشريحة ما زالت مطفأة (يجب ضبط بت في CTRL أولاً). وتأكد أنك ترسل بايتاً وهمياً للقراءة.</span></span><span lang="id"><span class="q">Semua jawaban 0x00?</span><span class="fix">Daya atau ground tidak ada, atau chip masih mati (satu bit CTRL harus diset dulu). Cek juga bahwa kamu mengirim byte kosong untuk membaca.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Strange numbers that change?</span><span class="fix">Wrong mode, wrong bit order or too fast. Copy mode, order and speed from the datasheet into <code>SPISettings</code>.</span></span><span lang="ar"><span class="q">أرقام غريبة تتغير؟</span><span class="fix">mode خاطئ أو ترتيب بتات خاطئ أو سرعة عالية جداً. انسخ الـ mode والترتيب والسرعة من الـ datasheet إلى <code>SPISettings</code>.</span></span><span lang="id"><span class="q">Angka aneh yang berubah-ubah?</span><span class="fix">Mode salah, urutan bit salah, atau terlalu cepat. Salin mode, urutan dan kecepatan dari datasheet ke <code>SPISettings</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The 16-bit value is wrong?</span><span class="fix">High byte first: <code>(high &lt;&lt; 8) | low</code>. Use <code>int</code> so that a negative value stays negative.</span></span><span lang="ar"><span class="q">القيمة ذات 16 بت خاطئة؟</span><span class="fix">البايت العالي أولاً: <code>(high &lt;&lt; 8) | low</code>. استخدم <code>int</code> لتبقى القيمة السالبة سالبة.</span></span><span lang="id"><span class="q">Nilai 16 bit salah?</span><span class="fix">Byte tinggi dulu: <code>(high &lt;&lt; 8) | low</code>. Pakai <code>int</code> supaya nilai negatif tetap negatif.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LEDs of the 74HC595 never change?</span><span class="fix">The latch never went from LOW to HIGH. Pull the latch pin LOW, send the byte, then HIGH.</span></span><span lang="ar"><span class="q">LEDs الـ 74HC595 لا تتغير أبداً؟</span><span class="fix">طرف الـ latch لم ينتقل من LOW إلى HIGH. اسحب طرف الـ latch إلى LOW، أرسل البايت، ثم HIGH.</span></span><span lang="id"><span class="q">LED 74HC595 tidak pernah berubah?</span><span class="fix">Latch tidak pernah naik dari LOW ke HIGH. Tarik pin latch LOW, kirim byte, lalu HIGH.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Two chips on one bus fight?</span><span class="fix">Only one CS may be LOW. At the start of <code>setup()</code> set <b>every</b> CS pin to HIGH.</span></span><span lang="ar"><span class="q">شريحتان على ناقل واحد تتصارعان؟</span><span class="fix">يجب أن يكون CS واحد فقط في LOW. في بداية <code>setup()</code> اجعل <b>كل</b> أطراف CS في HIGH.</span></span><span lang="id"><span class="q">Dua chip di satu bus bertengkar?</span><span class="fix">Hanya satu CS yang boleh LOW. Di awal <code>setup()</code> set <b>semua</b> pin CS ke HIGH.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="5-stm32-hal.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">5. The same patterns on STM32</span><span lang="ar">5. نفس الأنماط على STM32</span><span lang="id">5. Pola yang sama di STM32</span></a>
+    <a class="next" href="7-uart.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">7. Talking with text: UART</span><span lang="ar">7. التحدث بالنص: UART</span><span lang="id">7. Bicara dengan teks: UART</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="6-spi.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="التحدث بالنص: UART" data-title-id="Bicara dengan teks: UART">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Talking with text: UART</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .uartlab .readout span { white-space: nowrap; }
+  .uartlab label { font-weight: 600; }
+  .uartlab input[type=text] { font: inherit; font-family: Consolas, monospace; width: 3em; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; text-align: center; }
+  .uartlab select { font: inherit; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
+  .uartlab .bad { color: var(--red); } .uartlab .good { color: #1E8C5A; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html">Embedded patterns</a></span>
+    <span class="crumb">Embedded patterns · <span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></span>
+      <h1><span lang="en">Talking with text: UART</span><span lang="ar">التحدث بالنص: UART</span><span lang="id">Bicara dengan teks: UART</span></h1>
+      <p lang="en">UART is the oldest and most common serial link. Two wires cross over and there is no clock: both sides agree on a speed before they talk. GPS, Bluetooth, GSM, barcode scanners and many instruments send text or small packets over UART.</p>
+      <p lang="ar">UART هي أقدم وأشهر وصلة تسلسلية. سلكان يتقاطعان وبلا ساعة: يتفق الطرفان على سرعة قبل الحديث. أجهزة GPS و Bluetooth و GSM وماسحات الباركود وكثير من الأجهزة ترسل نصاً أو حزماً صغيرة عبر UART.</p>
+      <p lang="id">UART adalah hubungan serial tertua dan paling umum. Dua kabel disilang dan tidak ada clock: kedua sisi sepakat soal kecepatan sebelum bicara. GPS, Bluetooth, GSM, pemindai barcode dan banyak alat ukur mengirim teks atau paket kecil lewat UART.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="30" width="96" height="160" rx="10" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/>
+        <text x="62" y="58" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff">Uno</text>
+        <rect x="230" y="30" width="96" height="160" rx="10" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/>
+        <text x="278" y="58" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff">GPS</text>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="13" text-anchor="middle">
+          <text x="26" y="96" fill="#fff" text-anchor="start">TX</text><text x="26" y="150" fill="#fff" text-anchor="start">RX</text>
+          <text x="314" y="96" fill="#fff" text-anchor="end">RX</text><text x="314" y="150" fill="#fff" text-anchor="end">TX</text>
+          <path d="M110 92 L230 146" stroke="#2563C9" stroke-width="4"/><path d="M110 146 L230 92" stroke="#D9621E" stroke-width="4"/>
+          <path d="M214 87 L230 92 L218 104" fill="#2563C9"/>
+          <rect x="140" y="160" width="60" height="26" rx="6" fill="#FFE45C" stroke="#1B2A41" stroke-width="2"/><text x="170" y="178" fill="#1B2A41">9600</text>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">UART is the oldest and most common serial link. Your Serial Monitor already uses it. Many devices in a competition kit are connected the same way.</p>
+    <p class="lead" lang="ar">UART هي أقدم وأشهر وصلة تسلسلية. الـ Serial Monitor عندك يستخدمها أصلاً. كثير من الأجهزة في عدة المسابقة تتصل بنفس الطريقة.</p>
+    <p class="lead" lang="id">UART adalah hubungan serial tertua dan paling umum. Serial Monitor-mu sudah memakainya. Banyak alat di kit lomba terhubung dengan cara yang sama.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Everywhere</b><span>The PC, GPS, Bluetooth and Wi-Fi modules, barcode scanners and many instruments talk UART.</span></div>
+      <div><b>Only two wires</b><span>TX, RX and a common ground. No clock wire and no address.</span></div>
+      <div><b>You can read it</b><span>Many devices send text like <code>AT</code> and <code>OK</code>. Print it and you see what happens.</span></div>
+      <div><b>Competition tasks</b><span>“Read a packet from the device, check it and show it.” Lines, commands and checksums are the heart of it.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>في كل مكان</b><span>الحاسوب و GPS ووحدات Bluetooth و Wi-Fi وماسحات الباركود وكثير من الأجهزة تتحدث UART.</span></div>
+      <div><b>سلكان فقط</b><span>TX و RX وأرضي مشترك. لا سلك ساعة ولا عنوان.</span></div>
+      <div><b>يمكنك قراءته</b><span>كثير من الأجهزة ترسل نصاً مثل <code>AT</code> و <code>OK</code>. اطبعه وسترى ما يحدث.</span></div>
+      <div><b>مهام المسابقات</b><span>«اقرأ حزمة من الجهاز وتحقق منها واعرضها.» الأسطر والأوامر والـ checksum هي جوهرها.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Ada di mana-mana</b><span>PC, GPS, modul Bluetooth dan Wi-Fi, pemindai barcode dan banyak alat ukur memakai UART.</span></div>
+      <div><b>Hanya dua kabel</b><span>TX, RX dan ground bersama. Tanpa kabel clock dan tanpa alamat.</span></div>
+      <div><b>Bisa kamu baca</b><span>Banyak alat mengirim teks seperti <code>AT</code> dan <code>OK</code>. Cetak saja dan kamu lihat apa yang terjadi.</span></div>
+      <div><b>Tugas lomba</b><span>“Baca paket dari alat, periksa dan tampilkan.” Baris, perintah dan checksum adalah intinya.</span></div>
+    </div>
+<h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>All tasks run and are checked here. A virtual device is on the other end of the cable.</span></div>
+      <div><b>Arduino board (optional)</b><span>Uno or Nano and any UART module (GPS, Bluetooth HC-05). Check its voltage: 3.3 V or 5 V.</span></div>
+      <div><b>Modules 1 and 4</b><span>Bits (hex, XOR) and millis() for timeouts.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>كل المهام تعمل وتُفحص هنا. جهاز افتراضي على الطرف الآخر من الكابل.</span></div>
+      <div><b>لوحة Arduino (اختياري)</b><span>Uno أو Nano وأي وحدة UART (GPS أو Bluetooth HC-05). تحقق من جهدها: 3.3 V أو 5 V.</span></div>
+      <div><b>الوحدتان 1 و 4</b><span>البتات (hex و XOR) و millis() للمهلات.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Semua tugas jalan dan dicek di sini. Alat virtual ada di ujung kabel yang lain.</span></div>
+      <div><b>Papan Arduino (boleh tidak ada)</b><span>Uno atau Nano dan modul UART apa saja (GPS, Bluetooth HC-05). Cek tegangannya: 3,3 V atau 5 V.</span></div>
+      <div><b>Modul 1 dan 4</b><span>Bit (hex, XOR) dan millis() untuk timeout.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <p class="lead" lang="en">Look at the picture first. Then read the words.</p>
+    <p class="lead" lang="ar">انظر إلى الصورة أولاً. ثم اقرأ الكلمات.</p>
+    <p class="lead" lang="id">Lihat gambarnya dulu. Lalu baca kata-katanya.</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 700 230" role="img" aria-label="Two devices with crossed wires: TX of the Arduino goes to RX of the device and TX of the device goes to RX of the Arduino. Below, one frame: idle high, start bit low, 8 data bits, stop bit high." data-label-ar="جهازان بسلكين متقاطعين: TX في الـ Arduino يذهب إلى RX في الجهاز، و TX في الجهاز يذهب إلى RX في الـ Arduino. في الأسفل إطار واحد: راحة HIGH، بت بداية LOW، 8 بتات بيانات، بت نهاية HIGH." data-label-id="Dua alat dengan kabel disilang: TX Arduino ke RX alat dan TX alat ke RX Arduino. Di bawah, satu frame: diam HIGH, bit start LOW, 8 bit data, bit stop HIGH.">
+        <rect width="700" height="230" fill="#fff"/>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="14" text-anchor="middle">
+          <rect x="30" y="16" width="130" height="80" rx="10" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/><text x="95" y="62" fill="#fff">Arduino</text>
+          <rect x="540" y="16" width="130" height="80" rx="10" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/><text x="605" y="62" fill="#fff">device</text>
+          <path d="M160 36 L540 76" stroke="#2563C9" stroke-width="3.5"/><path d="M160 76 L540 36" stroke="#D9621E" stroke-width="3.5"/>
+          <text x="172" y="30" fill="#2563C9" text-anchor="start">TX</text><text x="528" y="30" fill="#2563C9" text-anchor="end">RX</text>
+          <text x="172" y="92" fill="#D9621E" text-anchor="start">RX</text><text x="528" y="92" fill="#D9621E" text-anchor="end">TX</text>
+          <path d="M30 190 H80 V150 H110 V190 H140 V150 H170 V190 H200 V190 H230 V150 H260 V150 H290 V190 H320 V190 H350 V190 H380 V150 H450 V150" fill="none" stroke="#1B2A41" stroke-width="3"/>
+          <g fill="#4A5A72" font-size="12"><text x="55" y="210">idle</text><text x="95" y="140">start</text><text x="155" y="140">d0</text><text x="215" y="140">d1</text><text x="275" y="140">…</text><text x="365" y="140">d7</text><text x="415" y="140">stop</text></g>
+        </g>
+      </svg>
+      <figcaption lang="en">TX goes to RX, RX goes to TX. One byte = start bit (LOW), 8 data bits (the smallest bit first), stop bit (HIGH).</figcaption>
+      <figcaption lang="ar">TX إلى RX و RX إلى TX. البايت الواحد = بت بداية (LOW)، 8 بتات بيانات (الأصغر أولاً)، بت نهاية (HIGH).</figcaption>
+      <figcaption lang="id">TX ke RX, RX ke TX. Satu byte = bit start (LOW), 8 bit data (bit terkecil dulu), bit stop (HIGH).</figcaption>
+    </figure>
+    <p class="note" lang="en"><strong>Our pictures for this module</strong>Two people with <b>walkie-talkies</b> and <b>no drummer</b>. Before they talk they agree on a speed (<b>baud</b>). Every letter starts with a short “beep” (<b>start bit</b>) so the listener knows when to start counting. If the speeds differ, the listener counts at the wrong moments and writes nonsense.</p>
+    <p class="note" lang="ar"><strong>الصور التي نستخدمها في هذه الوحدة</strong>شخصان مع <b>أجهزة لاسلكي</b> و<b>بدون عازف طبل</b>. قبل الحديث يتفقان على سرعة (<b>baud</b>). كل حرف يبدأ بـ«صفير» قصير (<b>بت البداية</b>) ليعرف المستمع متى يبدأ العد. إذا اختلفت السرعتان يعدّ المستمع في لحظات خاطئة ويكتب كلاماً بلا معنى.</p>
+    <p class="note" lang="id"><strong>Gambaran kita di modul ini</strong>Dua orang dengan <b>walkie-talkie</b> dan <b>tanpa penabuh drum</b>. Sebelum bicara mereka sepakat soal kecepatan (<b>baud</b>). Setiap huruf diawali “bip” pendek (<b>bit start</b>) supaya pendengar tahu kapan mulai menghitung. Kalau kecepatannya beda, pendengar menghitung di saat yang salah dan menulis omong kosong.</p>
+<h3><span lang="en">Word bank</span><span lang="ar">بنك الكلمات</span><span lang="id">Bank kata</span></h3>
+    <ul class="words" lang="en">
+      <li><strong>UART</strong> – Universal Asynchronous Receiver-Transmitter: a serial link with TX and RX</li>
+      <li><strong>TX / RX</strong> – transmit and receive. TX of one side goes to RX of the other (crossed).</li>
+      <li><strong>baud</strong> – speed in bits per second, for example 9600. Both sides must use the same.</li>
+      <li><strong>frame</strong> – one byte on the wire: start bit (0) + 8 data bits + stop bit (1) = 10 bits</li>
+      <li><strong>8N1</strong> – 8 data bits, No parity, 1 stop bit. The usual setting.</li>
+      <li><strong>idle</strong> – the wire rests at HIGH when nobody talks</li>
+      <li><strong>buffer</strong> – a small waiting room. Bytes that arrive wait there until you call read().</li>
+      <li><strong>line</strong> – text that ends with a line end: <code>\n</code> or <code>\r\n</code></li>
+      <li><strong>packet</strong> – a few bytes with a fixed layout: header, length, data, checksum</li>
+      <li><strong>checksum</strong> – a small number made from all other bytes (for example XOR). If it does not match, a byte was damaged.</li>
+      <li><strong>SoftwareSerial</strong> – an Arduino library that makes a second UART on two normal pins</li>
+      <li><strong>timeout</strong> – the longest time you wait for an answer before you give up</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>UART</strong> – Universal Asynchronous Receiver-Transmitter: وصلة تسلسلية بسلكي TX و RX</li>
+      <li><strong>TX / RX</strong> – الإرسال والاستقبال. TX في جهة يذهب إلى RX في الجهة الأخرى (متقاطعان).</li>
+      <li><strong>baud</strong> – السرعة بالبت في الثانية، مثلاً 9600. يجب أن يستخدم الطرفان نفس القيمة.</li>
+      <li><strong>frame</strong> – بايت واحد على السلك: بت البداية (0) + 8 بتات بيانات + بت النهاية (1) = 10 بتات</li>
+      <li><strong>8N1</strong> – 8 بتات بيانات، بدون parity، بت نهاية واحد. الإعداد المعتاد.</li>
+      <li><strong>idle</strong> – السلك يستريح عند HIGH عندما لا يتحدث أحد</li>
+      <li><strong>buffer</strong> – غرفة انتظار صغيرة. البايتات التي تصل تنتظر هناك حتى تستدعي read().</li>
+      <li><strong>line</strong> – نص ينتهي بنهاية سطر: <code>\n</code> أو <code>\r\n</code></li>
+      <li><strong>packet</strong> – عدة بايتات بتخطيط ثابت: header وطول وبيانات و checksum</li>
+      <li><strong>checksum</strong> – رقم صغير يُحسب من كل البايتات الأخرى (مثلاً XOR). إذا لم يتطابق فقد تضرر بايت.</li>
+      <li><strong>SoftwareSerial</strong> – مكتبة Arduino تصنع UART ثانياً على طرفين عاديين</li>
+      <li><strong>timeout</strong> – أطول وقت تنتظره للجواب قبل أن تستسلم</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>UART</strong> – Universal Asynchronous Receiver-Transmitter: hubungan serial dengan TX dan RX</li>
+      <li><strong>TX / RX</strong> – kirim dan terima. TX satu sisi ke RX sisi lain (disilang).</li>
+      <li><strong>baud</strong> – kecepatan dalam bit per detik, misalnya 9600. Kedua sisi harus sama.</li>
+      <li><strong>frame</strong> – satu byte di kabel: bit start (0) + 8 bit data + bit stop (1) = 10 bit</li>
+      <li><strong>8N1</strong> – 8 bit data, tanpa parity, 1 bit stop. Pengaturan yang biasa.</li>
+      <li><strong>idle</strong> – kabel diam di HIGH saat tidak ada yang bicara</li>
+      <li><strong>buffer</strong> – ruang tunggu kecil. Byte yang datang menunggu di situ sampai kamu memanggil read().</li>
+      <li><strong>line</strong> – teks yang diakhiri akhir baris: <code>\n</code> atau <code>\r\n</code></li>
+      <li><strong>packet</strong> – beberapa byte dengan susunan tetap: header, panjang, data, checksum</li>
+      <li><strong>checksum</strong> – angka kecil dari semua byte lain (misalnya XOR). Kalau tidak cocok, ada byte yang rusak.</li>
+      <li><strong>SoftwareSerial</strong> – library Arduino yang membuat UART kedua di dua pin biasa</li>
+      <li><strong>timeout</strong> – waktu terlama menunggu jawaban sebelum menyerah</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">See the bits of one letter. Then break the speed on purpose.</p>
+    <p class="lead" lang="ar">شاهد بتات حرف واحد. ثم أفسد السرعة عمداً.</p>
+    <p class="lead" lang="id">Lihat bit-bit satu huruf. Lalu rusak kecepatannya dengan sengaja.</p>
+    <div class="lab uartlab">
+      <h3><span lang="en">Try it: one letter on the wire</span><span lang="ar">جرّب: حرف واحد على السلك</span><span lang="id">Coba: satu huruf di kabel</span></h3>
+      <p lang="en">Type one letter. You see the 10 bits that travel on the wire. The receiver counts with its own speed: make it different and watch what it writes.</p>
+      <p lang="ar">اكتب حرفاً واحداً. سترى البتات العشرة التي تسير على السلك. المستقبِل يعدّ بسرعته الخاصة: اجعلها مختلفة وانظر ماذا يكتب.</p>
+      <p lang="id">Ketik satu huruf. Kamu melihat 10 bit yang berjalan di kabel. Penerima menghitung dengan kecepatannya sendiri: buat berbeda dan lihat apa yang ditulisnya.</p>
+      <div class="lab-row" style="margin-top:0">
+        <label><span lang="en">Letter</span><span lang="ar">الحرف</span><span lang="id">Huruf</span> <input type="text" id="uChar" value="A" maxlength="1" aria-label="Letter"></label>
+        <label><span lang="en">Sender baud</span><span lang="ar">سرعة المرسِل</span><span lang="id">Baud pengirim</span> <select id="uTx"><option>9600</option><option>4800</option><option>19200</option></select></label>
+        <label><span lang="en">Receiver baud</span><span lang="ar">سرعة المستقبِل</span><span lang="id">Baud penerima</span> <select id="uRx"><option>9600</option><option>4800</option><option>19200</option></select></label>
+      </div>
+      <svg id="uartSvg" class="diagram" viewBox="0 0 720 200" role="img" aria-label="The bits of one UART byte and the moments when the receiver looks at the wire." data-label-ar="بتات بايت UART واحد واللحظات التي ينظر فيها المستقبِل إلى السلك." data-label-id="Bit satu byte UART dan saat-saat penerima melihat kabel."></svg>
+      <div class="readout" id="uRead" style="margin-top:10px"></div>
+      <p id="uNote" style="margin:10px 0 0;min-height:3em" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<h3><span lang="en">A. Cross the wires</span><span lang="ar">أ. اعكس الأسلاك</span><span lang="id">A. Silangkan kabelnya</span></h3>
+    <p lang="en">The Arduino listens on one pin and talks on another. Connect <b>TX to RX</b>, never TX to TX. Both sides need the same GND.</p>
+    <p lang="ar">الـ Arduino يستمع على طرف ويتكلم على طرف آخر. صِل <b>TX بـ RX</b>، وليس TX بـ TX أبداً. ويحتاج الطرفان إلى نفس GND.</p>
+    <p lang="id">Arduino mendengar di satu pin dan bicara di pin lain. Sambungkan <b>TX ke RX</b>, jangan TX ke TX. Kedua sisi perlu GND yang sama.</p>
+    <figure style="max-width:760px">
+      <svg viewBox="0 0 720 220" role="img" aria-label="Wiring: Uno pin 10 (RX) to TX of the device, Uno pin 11 (TX) to RX of the device, GND to GND." data-label-ar="التوصيل: الطرف 10 (RX) في Uno إلى TX في الجهاز، والطرف 11 (TX) إلى RX في الجهاز، و GND إلى GND." data-label-id="Pengkabelan: pin 10 (RX) Uno ke TX alat, pin 11 (TX) Uno ke RX alat, GND ke GND.">
+        <rect width="720" height="220" fill="#fff"/>
+        <rect x="20" y="20" width="170" height="180" rx="12" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/>
+        <rect x="530" y="20" width="170" height="180" rx="12" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/>
+        <g font-family="Consolas, monospace" font-weight="800" font-size="14">
+          <g fill="#fff"><text x="34" y="76">10 (RX)</text><text x="34" y="116">11 (TX)</text><text x="34" y="156">GND</text></g>
+          <g fill="#fff" text-anchor="end"><text x="686" y="76">TX</text><text x="686" y="116">RX</text><text x="686" y="156">GND</text></g>
+          <path d="M110 72 H530" stroke="#2563C9" stroke-width="4"/><path d="M110 112 H530" stroke="#D9621E" stroke-width="4"/><path d="M110 152 H530" stroke="#1B2A41" stroke-width="4"/>
+          <g fill="#1B2A41" text-anchor="middle"><text x="325" y="64">← data from the device</text><text x="325" y="104">data to the device →</text></g>
+        </g>
+      </svg>
+      <figcaption lang="en">The Arduino listens on pin 10 and talks on pin 11. TX meets RX. GND is common. Check 3.3 V or 5 V first.</figcaption>
+      <figcaption lang="ar">الـ Arduino يستمع على الطرف 10 ويتكلم على الطرف 11. TX يلتقي بـ RX. و GND مشترك. تحقق من 3.3 V أو 5 V أولاً.</figcaption>
+      <figcaption lang="id">Arduino mendengar di pin 10 dan bicara di pin 11. TX bertemu RX. GND bersama. Cek dulu 3,3 V atau 5 V.</figcaption>
+    </figure>
+    <p class="note" lang="en"><strong>Voltage levels</strong>A 3.3 V device must not get 5 V on its RX. Use a divider (for example 1 kΩ and 2 kΩ) or a level shifter. The Uno reads 3.3 V as HIGH, so the other way is fine.</p>
+    <p class="note" lang="ar"><strong>مستويات الجهد</strong>الجهاز 3.3 V يجب ألا يتلقى 5 V على RX. استخدم مقسّم جهد (مثلاً 1 kΩ و 2 kΩ) أو محوّل مستوى. الـ Uno يقرأ 3.3 V كـ HIGH، فالاتجاه المعاكس مقبول.</p>
+    <p class="note" lang="id"><strong>Level tegangan</strong>Alat 3,3 V tidak boleh mendapat 5 V di RX-nya. Pakai pembagi tegangan (misalnya 1 kΩ dan 2 kΩ) atau level shifter. Uno membaca 3,3 V sebagai HIGH, jadi arah sebaliknya aman.</p>
+<h3><span lang="en">B. Speed</span><span lang="ar">ب. السرعة</span><span lang="id">B. Kecepatan</span></h3>
+    <p lang="en">One byte is 10 bits. So bytes per second = baud ÷ 10. Slow baud means a long wait for a long message.</p>
+    <p lang="ar">البايت الواحد 10 بتات. إذن البايتات في الثانية = baud ÷ 10. سرعة baud منخفضة تعني انتظاراً طويلاً لرسالة طويلة.</p>
+    <p lang="id">Satu byte 10 bit. Jadi byte per detik = baud ÷ 10. Baud rendah berarti menunggu lama untuk pesan panjang.</p>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th>baud</th><th><span lang="en">bytes per second</span><span lang="ar">بايت في الثانية</span><span lang="id">byte per detik</span></th><th><span lang="en">time for one byte</span><span lang="ar">زمن البايت الواحد</span><span lang="id">waktu satu byte</span></th><th><span lang="en">a line of 20 bytes</span><span lang="ar">سطر من 20 بايت</span><span lang="id">satu baris 20 byte</span></th></tr></thead>
+        <tbody>
+          <tr><td>9600</td><td>960</td><td>1.04 ms</td><td>21 ms</td></tr>
+          <tr><td>115200</td><td>11 520</td><td>87 µs</td><td>1.7 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+<h3><span lang="en">C. Read what has arrived</span><span lang="ar">ج. اقرأ ما وصل</span><span lang="id">C. Baca yang sudah datang</span></h3>
+    <p lang="en"><code>available()</code> says how many bytes wait in the buffer. <code>read()</code> takes one out. <code>Serial</code> (to the PC) works exactly the same.</p>
+    <p lang="ar"><code>available()</code> تقول كم بايتاً ينتظر في المخزن. و <code>read()</code> تأخذ واحداً. و <code>Serial</code> (إلى الحاسوب) تعمل بنفس الطريقة تماماً.</p>
+    <p lang="id"><code>available()</code> memberi tahu berapa byte menunggu di buffer. <code>read()</code> mengambil satu. <code>Serial</code> (ke PC) bekerja persis sama.</p>
+<pre data-hl>
+#include <SoftwareSerial.h>
+SoftwareSerial dev(10, 11);          // (RX pin, TX pin) of the Arduino
+
+void setup() {
+  Serial.begin(9600);                // to the PC
+  dev.begin(9600);                   // to the device: same baud as the device
+}
+
+void loop() {
+  while (dev.available() > 0) {      // are there bytes in the waiting room?
+    char c = dev.read();             // take one out
+    Serial.print(c);                 // show it
+  }
+}
+</pre>
+<h3><span lang="en">D. Build a line</span><span lang="ar">د. ابنِ سطراً</span><span lang="id">D. Susun satu baris</span></h3>
+    <p lang="en">Bytes come one by one. Keep the letters in a list until you see <code>\n</code>. Then the line is complete. Ignore <code>\r</code>.</p>
+    <p lang="ar">البايتات تأتي واحداً واحداً. احتفظ بالحروف في قائمة حتى ترى <code>\n</code>. عندها يكتمل السطر. تجاهل <code>\r</code>.</p>
+    <p lang="id">Byte datang satu per satu. Simpan huruf di daftar sampai kamu melihat <code>\n</code>. Lalu baris selesai. Abaikan <code>\r</code>.</p>
+<pre data-hl>
+char line[20];                       // the letters of the line so far
+int n = 0;
+
+void loop() {
+  while (dev.available() > 0) {
+    char c = dev.read();
+    if (c == '\n') {                 // the line is complete
+      line[n] = 0;                   // end of text
+      Serial.println(line);          // use the line here
+      n = 0;                         // start a new line
+    } else if (c != '\r' && n < 19) {
+      line[n] = c;                   // keep the letter
+      n++;
+    }
+  }
+}
+</pre>
+    <p lang="en">To turn digits into a number: <code>number = number * 10 + (c - '0');</code> for each digit. The letter <code>'7'</code> has the code 55, and <code>'0'</code> has 48, so <code>'7' - '0'</code> is 7.</p>
+    <p lang="ar">لتحويل الأرقام إلى عدد: <code>number = number * 10 + (c - '0');</code> لكل رقم. الحرف <code>'7'</code> رمزه 55 والحرف <code>'0'</code> رمزه 48، إذن <code>'7' - '0'</code> تساوي 7.</p>
+    <p lang="id">Untuk mengubah digit menjadi angka: <code>number = number * 10 + (c - '0');</code> untuk setiap digit. Huruf <code>'7'</code> berkode 55 dan <code>'0'</code> berkode 48, jadi <code>'7' - '0'</code> adalah 7.</p>
+<h3><span lang="en">E. Ask and wait, but not for ever</span><span lang="ar">هـ. اسأل وانتظر، لكن ليس إلى الأبد</span><span lang="id">E. Tanya dan tunggu, tapi tidak selamanya</span></h3>
+    <p lang="en">Send a command, then wait for the answer with a <b>timeout</b>. If the device is off, your program must not hang.</p>
+    <p lang="ar">أرسل أمراً ثم انتظر الجواب مع <b>مهلة</b>. إذا كان الجهاز مطفأً فيجب ألا يتعلق برنامجك.</p>
+    <p lang="id">Kirim perintah, lalu tunggu jawaban dengan <b>timeout</b>. Kalau alat mati, programmu tidak boleh macet.</p>
+<pre data-hl>
+dev.println("AT");                   // sends  A T \r \n
+unsigned long start = millis();
+while (millis() - start < 100) {     // wait at most 100 ms
+  if (dev.available() > 0) {
+    Serial.print((char)dev.read());
+  }
+}
+</pre>
+<h3><span lang="en">F. Packets with a checksum</span><span lang="ar">و. حزم مع checksum</span><span lang="id">F. Paket dengan checksum</span></h3>
+    <p lang="en">Binary devices send packets with a fixed layout. Here is the layout of our virtual device. The checksum is the XOR (<code>^</code>) of all bytes before it.</p>
+    <p lang="ar">الأجهزة الثنائية ترسل حزماً بتخطيط ثابت. هذا هو تخطيط جهازنا الافتراضي. الـ checksum هو XOR (<code>^</code>) لكل البايتات التي قبله.</p>
+    <p lang="id">Alat biner mengirim paket dengan susunan tetap. Ini susunan alat virtual kita. Checksum adalah XOR (<code>^</code>) dari semua byte sebelumnya.</p>
+    <div class="scroll">
+      <table class="cheat">
+        <thead><tr><th><span lang="en">Byte</span><span lang="ar">البايت</span><span lang="id">Byte</span></th><th><span lang="en">Name</span><span lang="ar">الاسم</span><span lang="id">Nama</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span lang="en">header</span><span lang="ar">header</span><span lang="id">header</span></td><td><code>0xAA</code></td></tr>
+          <tr><td>2</td><td><span lang="en">length of the data</span><span lang="ar">طول البيانات</span><span lang="id">panjang data</span></td><td><code>0x02</code></td></tr>
+          <tr><td>3</td><td><span lang="en">data: high byte</span><span lang="ar">البيانات: البايت العالي</span><span lang="id">data: byte tinggi</span></td><td><code>0x01</code></td></tr>
+          <tr><td>4</td><td><span lang="en">data: low byte</span><span lang="ar">البيانات: البايت المنخفض</span><span lang="id">data: byte rendah</span></td><td><code>0x2C</code>  (0x012C = 300)</td></tr>
+          <tr><td>5</td><td>checksum</td><td><code>0xAA ^ 0x02 ^ 0x01 ^ 0x2C = 0x85</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+<pre data-hl>
+byte readByte() {                    // wait for one byte
+  while (dev.available() == 0) { }
+  return dev.read();
+}
+
+void loop() {
+  if (readByte() != 0xAA) return;    // 1. wait for the header
+  byte len = readByte();             // 2. length of the data
+  byte hi = readByte();              // 3. data
+  byte lo = readByte();
+  byte chk = readByte();             // 4. checksum
+  if ((0xAA ^ len ^ hi ^ lo) == chk) {   // 5. same as the sender made?
+    Serial.println(hi * 256 + lo);
+  } else {
+    Serial.println("Bad frame");
+  }
+}
+</pre>
+    <p class="note" lang="en"><strong>Why a header?</strong>If you start listening in the middle of a packet, you must find the beginning. The header byte marks it. A byte that is not the header is skipped.</p>
+    <p class="note" lang="ar"><strong>لماذا header؟</strong>إذا بدأت الاستماع في منتصف حزمة فعليك إيجاد البداية. بايت الـ header يحددها. والبايت الذي ليس header يُتجاوز.</p>
+    <p class="note" lang="id"><strong>Kenapa header?</strong>Kalau kamu mulai mendengar di tengah paket, kamu harus menemukan awalnya. Byte header menandainya. Byte yang bukan header dilewati.</p>
+<h3><span lang="en">G. The same on STM32 (HAL)</span><span lang="ar">ز. نفس الشيء على STM32 (HAL)</span><span lang="id">G. Hal yang sama di STM32 (HAL)</span></h3>
+    <p lang="en">HAL sends and receives a fixed number of bytes and waits at most the timeout. The baud rate is set in CubeMX. <code>printf</code> goes to the PC through USART2 (the ST-LINK cable).</p>
+    <p lang="ar">HAL يرسل ويستقبل عدداً ثابتاً من البايتات وينتظر المهلة على الأكثر. معدل baud يُضبط في CubeMX. و <code>printf</code> تذهب إلى الحاسوب عبر USART2 (كابل ST-LINK).</p>
+    <p lang="id">HAL mengirim dan menerima jumlah byte tetap dan menunggu paling lama sebesar timeout. Baud diatur di CubeMX. <code>printf</code> ke PC lewat USART2 (kabel ST-LINK).</p>
+<pre data-hl>
+uint8_t cmd[] = "AT\r\n";
+uint8_t answer[4];
+
+HAL_UART_Transmit(&huart1, cmd, 4, 100);                 // send 4 bytes, wait at most 100 ms
+HAL_StatusTypeDef st = HAL_UART_Receive(&huart1, answer, 4, 100);   // wait for 4 bytes
+if (st == HAL_OK) { /* answer is "OK\r\n" */ }
+else if (st == HAL_TIMEOUT) { /* the device did not answer */ }
+</pre>
+    <div class="scroll">
+      <table class="cheat ltr">
+        <thead><tr><th><span lang="en">Arduino</span><span lang="ar">Arduino</span><span lang="id">Arduino</span></th><th>STM32 HAL</th></tr></thead>
+        <tbody>
+          <tr><td><code>dev.begin(9600);</code></td><td><span lang="en">CubeMX: USART1, Asynchronous, Baud Rate 9600, 8 bits, None, 1 stop</span><span lang="ar">CubeMX: USART1 و Asynchronous و Baud Rate 9600 و 8 bits و None و 1 stop</span><span lang="id">CubeMX: USART1, Asynchronous, Baud Rate 9600, 8 bits, None, 1 stop</span></td></tr>
+          <tr><td><code>dev.print(…)</code>, <code>dev.write(b)</code></td><td><code>HAL_UART_Transmit(&amp;huart1, buf, n, timeout)</code></td></tr>
+          <tr><td><code>dev.available()</code> + <code>dev.read()</code></td><td><code>HAL_UART_Receive(&amp;huart1, buf, n, timeout)</code></td></tr>
+          <tr><td><code>Serial.print(…)</code> (PC)</td><td><code>printf(…)</code> / <code>HAL_UART_Transmit(&amp;huart2, …)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" lang="en"><strong>Never use HAL_MAX_DELAY here</strong>With <code>HAL_MAX_DELAY</code> the call waits for ever when the device is silent, and your whole program is stuck. Give a real timeout and check the return value.</p>
+    <p class="note" lang="ar"><strong>لا تستخدم HAL_MAX_DELAY هنا</strong>مع <code>HAL_MAX_DELAY</code> ينتظر الاستدعاء إلى الأبد عندما يصمت الجهاز ويتعلق برنامجك كله. أعطِ مهلة حقيقية وافحص القيمة المرجعة.</p>
+    <p class="note" lang="id"><strong>Jangan pakai HAL_MAX_DELAY di sini</strong>Dengan <code>HAL_MAX_DELAY</code> panggilan menunggu selamanya saat alat diam, dan seluruh programmu macet. Beri timeout sungguhan dan periksa nilai kembaliannya.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">The panel above each editor shows what goes over the wires: <b>▸ sent</b> to the device and <b>◂ got</b> from it. Special letters are shown as <code>\r</code> and <code>\n</code>.</p>
+    <p class="lead" lang="ar">اللوحة فوق كل محرر تعرض ما يمر على الأسلاك: <b>▸ مُرسَل</b> إلى الجهاز و <b>◂ مُستلَم</b> منه. الحروف الخاصة تظهر كـ <code>\r</code> و <code>\n</code>.</p>
+    <p class="lead" lang="id">Panel di atas setiap editor menunjukkan apa yang lewat di kabel: <b>▸ dikirim</b> ke alat dan <b>◂ diterima</b> darinya. Huruf khusus tampil sebagai <code>\r</code> dan <code>\n</code>.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Fix the speed (middle school)</span><span lang="ar">أصلح السرعة (المرحلة الإعدادية)</span><span lang="id">Perbaiki kecepatannya (SMP)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">The device sends <code>HELLO</code> at 9600 baud. The code listens at 4800 and prints nonsense. Change one number.</p>
+    <p lang="ar">الجهاز يرسل <code>HELLO</code> بسرعة 9600 baud. الكود يستمع بسرعة 4800 ويطبع كلاماً بلا معنى. غيّر رقماً واحداً.</p>
+    <p lang="id">Alat mengirim <code>HELLO</code> pada 9600 baud. Kode mendengar pada 4800 dan mencetak omong kosong. Ubah satu angka.</p>
+    <div id="l1"></div>
+      </div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Ask with a timeout (vocational school)</span><span lang="ar">اسأل مع مهلة (المدرسة المهنية)</span><span lang="id">Tanya dengan timeout (SMK)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">Send <code>PING</code> and wait at most 200 ms for <code>PONG</code>. Print <code>Got PONG</code> or <code>No answer</code>. Use <code>millis()</code> for the waiting, not <code>delay()</code>. The checker also tries a device that is silent.</p>
+    <p lang="ar">أرسل <code>PING</code> وانتظر 200 ms على الأكثر لـ <code>PONG</code>. اطبع <code>Got PONG</code> أو <code>No answer</code>. استخدم <code>millis()</code> للانتظار وليس <code>delay()</code>. الفاحص يجرّب أيضاً جهازاً صامتاً.</p>
+    <p lang="id">Kirim <code>PING</code> dan tunggu paling lama 200 ms untuk <code>PONG</code>. Cetak <code>Got PONG</code> atau <code>No answer</code>. Pakai <code>millis()</code> untuk menunggu, bukan <code>delay()</code>. Pemeriksa juga mencoba alat yang diam.</p>
+    <div id="l2"></div>
+      </div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">STM32 HAL: command with timeout (university and competitions)</span><span lang="ar">STM32 HAL: أمر مع مهلة (الجامعة والمسابقات)</span><span lang="id">STM32 HAL: perintah dengan timeout (kuliah dan lomba)</span></summary>
+      <div class="lvl-body">
+    <p lang="en">Send <code>AT\r\n</code> on USART1 and receive 4 bytes with a 100 ms timeout. Print <code>OK</code> when the status is <code>HAL_OK</code>, and <code>timeout</code> when it is <code>HAL_TIMEOUT</code>.</p>
+    <p lang="ar">أرسل <code>AT\r\n</code> على USART1 واستقبل 4 بايتات بمهلة 100 ms. اطبع <code>OK</code> عندما تكون الحالة <code>HAL_OK</code> و <code>timeout</code> عندما تكون <code>HAL_TIMEOUT</code>.</p>
+    <p lang="id">Kirim <code>AT\r\n</code> di USART1 dan terima 4 byte dengan timeout 100 ms. Cetak <code>OK</code> bila status <code>HAL_OK</code>, dan <code>timeout</code> bila <code>HAL_TIMEOUT</code>.</p>
+    <div id="l3"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead" lang="en">Look at the panel: is something sent? Does something come back? Is it readable?</p>
+    <p class="lead" lang="ar">انظر إلى اللوحة: هل أُرسل شيء؟ هل عاد شيء؟ هل هو مقروء؟</p>
+    <p class="lead" lang="id">Lihat panelnya: apakah ada yang dikirim? Apakah ada yang kembali? Apakah bisa dibaca?</p>
+    <ul class="checklist" data-key="embedded-7">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Strange letters?</span><span class="fix">The baud rates are different. Both sides need the same number, for example 9600 on <code>begin()</code> and in the device manual.</span></span><span lang="ar"><span class="q">حروف غريبة؟</span><span class="fix">معدلا baud مختلفان. يحتاج الطرفان إلى نفس الرقم، مثلاً 9600 في <code>begin()</code> وفي دليل الجهاز.</span></span><span lang="id"><span class="q">Huruf aneh?</span><span class="fix">Baud berbeda. Kedua sisi harus sama, misalnya 9600 di <code>begin()</code> dan di buku manual alat.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Nothing arrives?</span><span class="fix">TX and RX are not crossed, GND is missing, or the pins in <code>SoftwareSerial dev(RX, TX)</code> are the wrong way round.</span></span><span lang="ar"><span class="q">لا يصل شيء؟</span><span class="fix">TX و RX غير متقاطعين، أو GND مفقود، أو الطرفان في <code>SoftwareSerial dev(RX, TX)</code> بترتيب معكوس.</span></span><span lang="id"><span class="q">Tidak ada yang datang?</span><span class="fix">TX dan RX tidak disilang, GND tidak ada, atau pin di <code>SoftwareSerial dev(RX, TX)</code> terbalik urutannya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The device does not answer your command?</span><span class="fix">Check the line end. Many devices want <code>\r\n</code>: use <code>println</code>. Check upper and lower case too.</span></span><span lang="ar"><span class="q">الجهاز لا يجيب أمرك؟</span><span class="fix">افحص نهاية السطر. كثير من الأجهزة تريد <code>\r\n</code>: استخدم <code>println</code>. وافحص الأحرف الكبيرة والصغيرة أيضاً.</span></span><span lang="id"><span class="q">Alat tidak menjawab perintahmu?</span><span class="fix">Cek akhir barisnya. Banyak alat ingin <code>\r\n</code>: pakai <code>println</code>. Cek juga huruf besar dan kecil.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Lines are cut or joined?</span><span class="fix">You read before the whole line arrived. Collect letters until <code>\n</code>. Do not use <code>delay()</code> to wait for a line.</span></span><span lang="ar"><span class="q">الأسطر مقطوعة أو ملتصقة؟</span><span class="fix">قرأت قبل وصول السطر كاملاً. اجمع الحروف حتى <code>\n</code>. لا تستخدم <code>delay()</code> لانتظار سطر.</span></span><span lang="id"><span class="q">Baris terpotong atau menyatu?</span><span class="fix">Kamu membaca sebelum seluruh baris tiba. Kumpulkan huruf sampai <code>\n</code>. Jangan pakai <code>delay()</code> untuk menunggu baris.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The program hangs?</span><span class="fix">A <code>while (available() == 0)</code> waits for ever when the device is silent. Add a timeout with <code>millis()</code>.</span></span><span lang="ar"><span class="q">البرنامج يتعلق؟</span><span class="fix">الحلقة <code>while (available() == 0)</code> تنتظر إلى الأبد عندما يصمت الجهاز. أضف مهلة بـ <code>millis()</code>.</span></span><span lang="id"><span class="q">Program macet?</span><span class="fix"><code>while (available() == 0)</code> menunggu selamanya saat alat diam. Tambahkan timeout dengan <code>millis()</code>.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Checksum is never right?</span><span class="fix">Which bytes does the checksum cover? Read the layout: header, length and data, but not the checksum itself. Use <code>^</code>, not <code>+</code>.</span></span><span lang="ar"><span class="q">الـ checksum لا يصح أبداً؟</span><span class="fix">ما البايتات التي يغطيها الـ checksum؟ اقرأ التخطيط: الـ header والطول والبيانات، وليس الـ checksum نفسه. استخدم <code>^</code> وليس <code>+</code>.</span></span><span lang="id"><span class="q">Checksum tidak pernah cocok?</span><span class="fix">Byte mana yang dicakup checksum? Baca susunannya: header, panjang dan data, bukan checksum itu sendiri. Pakai <code>^</code>, bukan <code>+</code>.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="6-spi.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">6. Fast chips with SPI</span><span lang="ar">6. شرائح سريعة مع SPI</span><span lang="id">6. Chip cepat dengan SPI</span></a>
+    <a class="next" href="8-adc-dac.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">8. Measure and make voltages: ADC and DAC</span><span lang="ar">8. قياس الجهد وتوليده: ADC و DAC</span><span lang="id">8. Mengukur dan membuat tegangan: ADC dan DAC</span></a>
+  </nav>
+  <footer>Embedded patterns · <span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/arduino-sim.js"></script>
+<script src="../assets/tasks.js"></script>
+<script src="7-uart.js"></script>
+</body>
+</html>

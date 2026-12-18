@@ -105,12 +105,13 @@
   /* ---------------- parser ---------------- */
   var TYPEWORDS = ["int", "long", "float", "double", "bool", "boolean", "char", "byte", "void", "unsigned", "signed", "const", "short", "word", "static", "volatile",
     "uint8_t", "int8_t", "uint16_t", "int16_t", "uint32_t", "int32_t", "GPIO_PinState", "HAL_StatusTypeDef"];
-  var OBJTYPES = { LiquidCrystal_I2C: "lcd", Adafruit_LiquidCrystal: "lcd", LiquidCrystal: "lcd", Keypad: "keypad" };
+  var OBJTYPES = { LiquidCrystal_I2C: "lcd", Adafruit_LiquidCrystal: "lcd", LiquidCrystal: "lcd", Keypad: "keypad", SoftwareSerial: "swserial" };
   var OBJMETHODS = {
     lcd: ["init", "begin", "backlight", "noBacklight", "setBacklight", "clear", "home", "setCursor", "print", "write", "display", "noDisplay", "cursor", "noCursor", "blink", "noBlink"],
-    keypad: ["getKey"]
+    keypad: ["getKey"],
+    swserial: ["begin", "end", "print", "println", "write", "available", "read", "peek", "flush", "listen", "isListening"]
   };
-  var OBJLIB = { LiquidCrystal_I2C: "LiquidCrystal_I2C.h", Adafruit_LiquidCrystal: "Adafruit_LiquidCrystal.h", LiquidCrystal: "LiquidCrystal.h", Keypad: "Keypad.h" };
+  var OBJLIB = { LiquidCrystal_I2C: "LiquidCrystal_I2C.h", Adafruit_LiquidCrystal: "Adafruit_LiquidCrystal.h", LiquidCrystal: "LiquidCrystal.h", Keypad: "Keypad.h", SoftwareSerial: "SoftwareSerial.h" };
   function Parser(toks) { this.toks = toks; this.p = 0; this.calls = {}; this.servos = {}; this.objs = {}; this.enums = {}; this.enumConsts = {}; }
   Parser.prototype = {
     peek: function (k) { return this.toks[this.p + (k || 0)]; },
@@ -537,7 +538,11 @@
     GPIO_PIN_SET: V("int", 1), GPIO_PIN_RESET: V("int", 0), GPIO_PIN_All: V("uint", 0xFFFF),
     HAL_OK: V("int", 0), HAL_ERROR: V("int", 1), HAL_BUSY: V("int", 2), HAL_TIMEOUT: V("int", 3), HAL_MAX_DELAY: V("ulong", 0xFFFFFFFF),
     I2C_MEMADD_SIZE_8BIT: V("int", 1), I2C_MEMADD_SIZE_16BIT: V("int", 2),
-    hi2c1: V("int", 1), hi2c2: V("int", 2), huart2: V("int", 2), huart1: V("int", 1) };
+    hi2c1: V("int", 1), hi2c2: V("int", 2), huart2: V("int", 2), huart1: V("int", 1), hspi1: V("int", 1), hspi2: V("int", 2), hadc1: V("int", 1),
+    /* SPI, analogReference */
+    MSBFIRST: V("int", 1), LSBFIRST: V("int", 0), SPI_MODE0: V("int", 0), SPI_MODE1: V("int", 4), SPI_MODE2: V("int", 8), SPI_MODE3: V("int", 12),
+    SS: V("int", 10), MOSI: V("int", 11), MISO: V("int", 12), SCK: V("int", 13),
+    DEFAULT: V("int", 1), INTERNAL: V("int", 3), EXTERNAL: V("int", 0) };
   for (var gp = 0; gp < 16; gp++) CONSTS["GPIO_PIN_" + gp] = V("uint", 1 << gp);
   var HAL_PORTS = { 0x40020000: 0, 0x40020400: 1, 0x40020800: 2, 0x40020C00: 3 };
   /* internal pin number of an STM32 pin: PA5 (LD2 on a Nucleo board) = 13 (the L light); others 100 + port * 16 + bit */
@@ -551,8 +556,11 @@
     "bitRead", "bitSet", "bitClear", "bitWrite", "bit", "highByte", "lowByte",
     "attachInterrupt", "detachInterrupt", "digitalPinToInterrupt", "interrupts", "noInterrupts",
     "HAL_Init", "SystemClock_Config", "MX_GPIO_Init", "MX_USART2_UART_Init", "MX_I2C1_Init", "HAL_Delay", "HAL_GetTick",
-    "HAL_GPIO_WritePin", "HAL_GPIO_ReadPin", "HAL_GPIO_TogglePin", "HAL_I2C_Mem_Read", "HAL_I2C_Mem_Write", "HAL_I2C_IsDeviceReady", "printf"];
+    "HAL_GPIO_WritePin", "HAL_GPIO_ReadPin", "HAL_GPIO_TogglePin", "HAL_I2C_Mem_Read", "HAL_I2C_Mem_Write", "HAL_I2C_IsDeviceReady", "printf",
+    "analogReference", "SPISettings", "MX_SPI1_Init", "MX_ADC1_Init", "MX_USART1_UART_Init", "HAL_SPI_Transmit", "HAL_SPI_Receive", "HAL_SPI_TransmitReceive",
+    "HAL_UART_Transmit", "HAL_UART_Receive", "HAL_ADC_Start", "HAL_ADC_Stop", "HAL_ADC_PollForConversion", "HAL_ADC_GetValue"];
   var WIRE = ["begin", "beginTransmission", "write", "endTransmission", "requestFrom", "available", "read", "setClock", "end"];
+  var SPILIB = ["begin", "end", "beginTransaction", "endTransaction", "transfer", "setBitOrder", "setDataMode", "setClockDivider"];
   var SERIAL = ["begin", "print", "println", "available", "read", "peek", "parseInt", "parseFloat", "flush", "end", "write"];
 
   /* ---------------- virtual I2C devices ----------------
@@ -636,9 +644,129 @@
       d.read = function (n, t) { d.sync(t); var out = []; for (var k = 0; k < n; k++) { out.push(d.regs[d.ptr]); d.ptr = (d.ptr + 1) % 19; } return out; };
       return d;
     }
+    if (spec.type === "mcp4725") {                              // 12-bit DAC; spec.vdd = supply (default 5 V)
+      if (d.addr === undefined) d.addr = 0x60;
+      d.vdd = spec.vdd || 5; d.value = 0; d.vout = 0; d.regs = [0, 0];
+      d.set = function (v, t) { d.value = v & 0xFFF; (d.hist = d.hist || []).push(d.value); (d.histT = d.histT || []).push(t || 0); d.vout = d.vdd * d.value / 4096; d.regs = [d.value >> 4, (d.value & 15) << 4]; if (d.onChange) d.onChange(d); };
+      d.write = function (bytes, t) {
+        if (bytes.length >= 3 && (bytes[0] & 0xE0) === 0x40) d.set((bytes[1] << 4) | (bytes[2] >> 4), t);       // write DAC register: 010x xxxx, D11-D4, D3-D0 + 0000
+        else if (bytes.length >= 2) d.set(((bytes[0] & 0x0F) << 8) | bytes[1], t);                              // fast mode: 00xx D11-D8, D7-D0
+      };
+      d.read = function (n) { var o = [0x80, d.value >> 4, (d.value & 15) << 4], out = []; for (var k = 0; k < n; k++) out.push(o[k % 3]); return out; };
+      return d;
+    }
+    if (spec.type === "ads1115") {                              // 16-bit ADC, 4 inputs; spec.ch = [volts of AIN0..AIN3] (number, function(ms) or [[ms, volts]])
+      if (d.addr === undefined) d.addr = 0x48;
+      d.w = [0, 0x8583, 0x8000, 0x7FFF]; d.bi = 0; d.ptr = 0;
+      var FSR = [6.144, 4.096, 2.048, 1.024, 0.512, 0.256, 0.256, 0.256];
+      d.conv = function (t) {
+        var cfg = d.w[1], mux = (cfg >> 12) & 7, v = function (k) { return scriptVal((spec.ch || [])[k], t, 0); }, vin;
+        vin = mux >= 4 ? v(mux - 4) : [v(0) - v(1), v(0) - v(3), v(1) - v(3), v(2) - v(3)][mux];
+        return Math.max(-32768, Math.min(32767, Math.floor(vin / FSR[(cfg >> 9) & 7] * 32768))) & 0xFFFF;
+      };
+      d.sync = function (t) { d.w[0] = d.conv(t); d.regs = []; d.w.forEach(function (w) { d.regs.push(w >> 8, w & 255); }); };
+      d.sync(0);
+      d.write = function (bytes, t) {
+        if (!bytes.length) return;
+        d.ptr = bytes[0] & 3; d.bi = 0;
+        if (bytes.length >= 3 && d.ptr > 0) d.w[d.ptr] = ((bytes[1] << 8) | bytes[2]) & 0xFFFF;
+        d.sync(t || 0);
+      };
+      d.read = function (n, t) { d.sync(t); var out = []; for (var k = 0; k < n; k++) { var w = d.ptr === 1 ? d.w[1] | 0x8000 : d.w[d.ptr]; out.push(d.bi ? w & 255 : w >> 8); d.bi ^= 1; } return out; };
+      return d;
+    }
     d.regs = (spec.regs || [0]).slice();
     d.write = function (bytes) { if (!bytes.length) return; d.ptr = bytes[0] % d.regs.length; for (var k = 1; k < bytes.length; k++) { d.regs[d.ptr] = bytes[k]; d.ptr = (d.ptr + 1) % d.regs.length; } };
     d.read = function (n) { var out = []; for (var k = 0; k < n; k++) { out.push(d.regs[d.ptr]); d.ptr = (d.ptr + 1) % d.regs.length; } return out; };
+    return d;
+  }
+
+  /* ---------------- virtual SPI devices ----------------
+     Every device is selected by its CS pin (LOW = selected). While selected, each SPI.transfer(byte) sends one byte and gets one byte back.
+     "spisensor": register chip like a small sensor. First byte after CS goes LOW = command: bit 7 = 1 read, 0 write, bits 6-0 = register.
+                  The register number goes up by itself for the next bytes. 0x0F WHO_AM_I (spec.who, default 0x33), 0x20 CTRL (bit 7 = power on:
+                  the data registers read 0 until it is set), 0x28 / 0x29 temperature low / high byte (signed 16 bit, 1/256 degree C; spec.temp in
+                  degrees C, number or [[ms, value], ...]).
+     "sr595":    74HC595 shift register (spec.chain = number of chips, default 1). Bytes shift in; the outputs change when CS goes HIGH (latch).
+                  dev.out = the latched bytes, bit 0 = QA.
+     "mcp3008":  10-bit ADC. Send 0x01, then 0x80 | (channel << 4), then anything. The answer: 0, the top 2 bits, the low 8 bits.
+                  spec.ch = [volts for channel 0..7] (number, function(ms) or [[ms, volts]]), spec.vref (default 5).
+     spec.mode = SPI mode 0-3 the chip works in (default 0). A wrong mode or bit order gives garbage, as on a real board. */
+  function scriptVal(v, t, dflt) {
+    if (typeof v === "number") return v;
+    if (typeof v === "function") return v(t);
+    if (!v || !v.length) return dflt === undefined ? 0 : dflt;
+    var x = v[0][1];
+    for (var k = 0; k < v.length; k++) if (v[k][0] <= t) x = v[k][1];
+    return x;
+  }
+  function makeSpiDevice(spec) {
+    var d = { type: spec.type, cs: typeof spec.cs === "string" ? halPin(spec.cs) : spec.cs, mode: spec.mode || 0, pos: 0, cmd: 0, regs: [], t: 0 }, i;
+    d.select = function (t) { d.pos = 0; d.t = t; if (d.onSelect) d.onSelect(); };
+    d.deselect = function (t) { d.t = t; if (d.onDeselect) d.onDeselect(); };
+    if (spec.type === "spisensor") {
+      for (i = 0; i < 64; i++) d.regs.push(0);
+      d.regs[0x0F] = spec.who !== undefined ? spec.who : 0x33;
+      d.raw = function (t) { return Math.max(-32768, Math.min(32767, Math.round(scriptVal(spec.temp, t, 23.5) * 256))) & 0xFFFF; };
+      d.get = function (a, t) {
+        if (a === 0x28 || a === 0x29) { if (!(d.regs[0x20] & 0x80)) return 0; var r = d.raw(t); return a === 0x28 ? r & 255 : r >> 8; }
+        return d.regs[a & 63];
+      };
+      d.xfer = function (b, t) {
+        d.t = t;
+        if (d.pos === 0) { d.pos = 1; d.rd = !!(b & 0x80); d.ad = b & 0x7F; return 0; }
+        var a = d.ad; d.ad = (d.ad + 1) & 0x7F; d.pos++;
+        if (d.rd) return d.get(a, t);
+        if (a === 0x20 || a === 0x21) d.regs[a] = b;               // CTRL and CFG are the only drawers you can write
+        return 0;
+      };
+      return d;
+    }
+    if (spec.type === "sr595") {
+      d.chain = spec.chain || 1; d.shift = []; d.out = []; for (i = 0; i < d.chain; i++) d.out.push(0);
+      d.onSelect = function () { d.shift = []; };
+      d.xfer = function (b) { d.shift.push(b); if (d.shift.length > d.chain) d.shift.shift(); return 0; };
+      d.onDeselect = function () { if (d.shift.length) { var o = d.shift.slice(); while (o.length < d.chain) o.unshift(0); d.out = o; d.shift = []; d.latches = (d.latches || 0) + 1; (d.hist = d.hist || []).push(o[o.length - 1]); (d.histT = d.histT || []).push(d.t); if (d.onChange) d.onChange(d); } };
+      return d;
+    }
+    if (spec.type === "mcp3008") {
+      d.vref = spec.vref || 5; d.chv = spec.ch || [];
+      d.conv = function (ch, t) { var v = scriptVal(d.chv[ch], t, 0); return Math.max(0, Math.min(1023, Math.floor(v / d.vref * 1024))); };
+      d.xfer = function (b, t) {
+        d.t = t;
+        if (d.pos === 0) { d.pos = 1; d.start = b === 1; return 0; }
+        if (d.pos === 1) { d.pos = 2; d.ch = (b >> 4) & 7; d.val = d.start && (b & 0x80) ? d.conv(d.ch, t) : 0; return (d.val >> 8) & 3; }
+        d.pos++;
+        return d.pos === 3 ? d.val & 255 : 0;
+      };
+      return d;
+    }
+    throw new Error("unknown SPI device " + spec.type);
+  }
+
+  /* ---------------- virtual UART devices (the other end of a serial cable) ----------------
+     spec = { baud: 9600, pin: MCU receive pin (optional), stream: [[ms, "text" | [bytes]], ...] (the device talks by itself),
+              replies: [{ on: "text" | [bytes], send: "text" | [bytes], after: ms }] (the device answers when it hears "on") }
+     A byte of 8N1 takes 10 bit times. If the program uses another baud rate than the device, the receiver sees garbage and the device does not understand. */
+  function toBytes(x) { if (typeof x === "string") { var o = []; for (var i = 0; i < x.length; i++) o.push(x.charCodeAt(i) & 255); return o; } return (x || []).map(function (v) { return v & 255; }); }
+  function makeUartDevice(spec) {
+    var d = { baud: spec.baud || 9600, pin: spec.pin, rxq: [], txbuf: [], replies: (spec.replies || []).map(function (r) { return { on: toBytes(r.on), send: toBytes(r.send), after: r.after !== undefined ? r.after : 2 }; }) };
+    d.bt = 10000 / d.baud;                                   // ms per byte (start + 8 data + stop = 10 bits)
+    d.push = function (at, bytes) { bytes.forEach(function (b, i) { d.rxq.push({ t: at + i * d.bt, b: b }); }); d.rxq.sort(function (a, c) { return a.t - c.t; }); };
+    (spec.stream || []).forEach(function (s) { d.push(s[0], toBytes(s[1])); });
+    d.feed = function (bytes, now, baud) {                   // the MCU sends bytes
+      if (baud !== d.baud) return;
+      bytes.forEach(function (b, i) {
+        d.txbuf.push(b); if (d.txbuf.length > 64) d.txbuf.shift();
+        d.replies.forEach(function (r) {
+          var n = r.on.length;
+          if (n && d.txbuf.length >= n && d.txbuf.slice(-n).join(",") === r.on.join(",")) { d.push(Math.max(now, (d.lastTx || 0)) + i * d.bt + r.after, r.send); d.txbuf = []; }
+        });
+      });
+      d.lastTx = now + bytes.length * d.bt;
+    };
+    d.ready = function (now) { var n = 0; for (var i = 0; i < d.rxq.length && d.rxq[i].t <= now; i++) n++; return n; };
+    d.take = function (baud) { var x = d.rxq.shift(); return baud === d.baud ? x.b : (x.b * 37 + 91) & 255; };
     return d;
   }
 
@@ -677,7 +805,20 @@
     this.wire = { on: false, tx: null, rx: [] };
     this.i2cLog = [];                                       // { t, addr, rw: "W" | "R", bytes: [...], ack }
     this.i2cDevs = {};
-    (this.opts.i2c || []).forEach(function (d) { var dev = makeI2cDevice(d); this.i2cDevs[dev.addr] = dev; }, this);
+    (this.opts.i2c || []).forEach(function (d) { var dev = makeI2cDevice(d); this.i2cDevs[dev.addr] = dev; if (this.opts.onI2cChange) dev.onChange = this.opts.onI2cChange; }, this);
+    /* SPI bus (SPI library / HAL_SPI_*): opts.spi = [{ type: "spisensor" | "sr595" | "mcp3008", cs: pin, ... }] */
+    this.spi = { on: false, mode: 0, order: 1 };
+    this.spiDevs = (this.opts.spi || []).map(makeSpiDevice);
+    this.spiDevs.forEach(function (d) { if (this.opts.onSpiChange) d.onChange = this.opts.onSpiChange; }, this);
+    this.spiFrames = []; this.spiCur = null; this.spiLost = [];                // frame = { cs, mosi: [], miso: [] } while one CS is LOW
+    /* UART devices at the other end of a serial cable (SoftwareSerial, HAL_UART_*): opts.uart = [{ baud, pin, stream, replies }] */
+    this.uartDevs = (this.opts.uart || []).map(makeUartDevice);
+    this.uartLog = [];                                                          // { t, dir: "tx" (to the device) | "rx" (from the device), b }
+    /* ADC inputs in volts: opts.volts = { A0: number | function(ms) | [[ms, volts]] }, opts.vnoise = { A0: +/- volts } */
+    this.vref = 5; this.voltScript = {}; this.vnoise = {};
+    Object.keys(this.opts.volts || {}).forEach(function (k) { this.voltScript[/^A(\d)$/.exec(k) ? 14 + +k.slice(1) : +k] = this.opts.volts[k]; }, this);
+    Object.keys(this.opts.vnoise || {}).forEach(function (k) { this.vnoise[/^A(\d)$/.exec(k) ? 14 + +k.slice(1) : +k] = this.opts.vnoise[k]; }, this);
+    (this.opts.sensors || []).forEach(function (sp) { if (sp.volts !== undefined) this.voltScript[sp.pin] = sp.volts; }, this);
     /* interrupts: isrs = [{ pin, func, mode (CHANGE 1, FALLING 2, RISING 3), last level, arg }] */
     this.isrs = []; this.inIsr = false; this.intsOff = false; this.isrCount = 0;
     this.statics = new Map();
@@ -690,6 +831,73 @@
     }
   }
   Machine.prototype = {
+    voltAt: function (pin) {                                // the voltage on an analog pin, or null if nothing is set for it
+      var sc = this.voltScript[pin];
+      if (sc === undefined) return null;
+      var v = scriptVal(sc, this.time, 0), amp = this.vnoise[pin];
+      if (amp) v += (this.nrng() * 2 - 1) * amp;
+      return Math.max(0, v);
+    },
+    spiCs: function (pin, on) {
+      this.spiDevs.forEach(function (d) {
+        if (d.cs !== pin) return;
+        if (on) { d.deselect(this.time); this.spiCur = null; }
+        else { d.select(this.time); this.spiCur = { cs: pin, dev: d.type, t: this.time, mosi: [], miso: [] }; this.spiFrames.push(this.spiCur); }
+      }, this);
+    },
+    spiByte: function (b, L) {
+      var self = this, sel = this.spiDevs.filter(function (d) { return self.pins[d.cs] === 0; }), set = this.spi, out;
+      function rev(x) { var r = 0; for (var i = 0; i < 8; i++) if (x & (1 << i)) r |= 128 >> i; return r; }
+      b = ((b % 256) + 256) % 256;
+      this.time += 0.01;                                    // 8 bits at 1 MHz = 8 microseconds
+      if (sel.length > 1) throw new SimError(L, "Two chips are selected at the same time: both CS pins are LOW. Only one CS may be LOW while you talk.");
+      if (!sel.length) {
+        if (!this.warned.spiNoCs) { this.warned.spiNoCs = true; this.warnings.push("spiNoCs"); if (this.opts.onNote) this.opts.onNote("No chip is selected: its CS pin is HIGH. Set the CS pin LOW before SPI.transfer, and HIGH again after it."); }
+        this.spiLost.push(b); out = 0xFF;
+      } else {
+        var d = sel[0], send = set.order === 0 ? rev(b) : b, wrongMode = set.mode !== d.mode;
+        if (wrongMode) send = ((send << 1) | (send >> 7)) & 255;           // clock phase is wrong: the chip sees the bits shifted
+        var r = d.xfer(send, this.time);
+        if (wrongMode) r = ((r >> 1) | (r << 7)) & 255;
+        out = set.order === 0 ? rev(r) : r;
+        if (wrongMode && !this.warned.spiMode) { this.warned.spiMode = true; this.warnings.push("spiMode"); if (this.opts.onNote) this.opts.onNote("The chip uses SPI mode " + d.mode + ", but your code uses mode " + set.mode + ". The data is garbled."); }
+        if (this.spiCur) { this.spiCur.mosi.push(b); this.spiCur.miso.push(out); }
+      }
+      if (this.opts.onSpi) this.opts.onSpi(this.spiFrames, this.spiDevs);
+      return out;
+    },
+    spiCall: function (m, args, L) {
+      var self = this, set = this.spi;
+      function need(k) { if (args.length < k) throw new SimError(L, "SPI." + m + " needs " + k + " value" + (k > 1 ? "s" : "") + " in ( )."); args.forEach(function (a) { if (a.t !== "arr") self.num(a, L, "SPI." + m); }); }
+      if (m !== "begin" && !set.on) throw new SimError(L, "SPI.begin(); is missing in setup(). Call it once before you use the SPI bus.");
+      switch (m) {
+        case "begin": set.on = true; return undefined;
+        case "end": set.on = false; return undefined;
+        case "beginTransaction": need(1); set.mode = (args[0].v >> 2) & 3; set.order = (args[0].v & 1) ? 0 : 1; return undefined;
+        case "endTransaction": return undefined;
+        case "setBitOrder": need(1); set.order = args[0].v ? 1 : 0; return undefined;
+        case "setDataMode": need(1); set.mode = (args[0].v >> 2) & 3; return undefined;
+        case "setClockDivider": return undefined;
+        case "transfer": {
+          need(1);
+          if (args[0].t === "arr") {
+            var ar = args[0].ref, cn = args.length > 1 ? args[1].v : ar.data.length;
+            if (cn < 0 || cn > ar.data.length) throw new SimError(L, "The list " + ar.name + " has room for " + ar.data.length + " bytes, but you asked for " + cn + ".");
+            for (var q = 0; q < cn; q++) ar.data[q] = wrap(ar.t, this.spiByte(ar.data[q], L));
+            return undefined;
+          }
+          return V("byte", this.spiByte(args[0].v, L));
+        }
+      }
+      throw new SimError(L, "SPI." + m + " is not known.");
+    },
+    uartSend: function (o, bytes) {
+      var dev = o.dev, bt = 10000 / o.baud;
+      this.time += bytes.length * bt;                       // the bytes take time on the wire: 10 bits each
+      bytes.forEach(function (b) { this.uartLog.push({ t: this.time, dir: "tx", b: b, name: o.name }); }, this);
+      if (dev) dev.feed(bytes, this.time, o.baud);
+      if (this.opts.onUart) this.opts.onUart(this.uartLog);
+    },
     analogAt: function (pin) {
       var sc = this.analogScript[pin], t = this.time;
       if (sc !== undefined) {
@@ -751,7 +959,9 @@
     },
     setPin: function (pin, on) {
       if (this.pins[pin] !== on || this.pwm[pin] !== undefined) {
+        var prevLevel = this.pins[pin];
         this.pins[pin] = on;
+        if (this.spiDevs.length && prevLevel !== on) this.spiCs(pin, on);
         delete this.pwm[pin];
         this.ledEvents.push({ t: this.time, pin: pin, v: on, level: on ? 255 : 0 });
         if (pin === 13 && this.opts.onLed) this.opts.onLed(!!on);
@@ -879,6 +1089,12 @@
         if (o.type === "LiquidCrystal_I2C") { if (args.length < 3) throw new SimError(o.line, "Write it like this: LiquidCrystal_I2C " + name + "(0x27, 16, 2);"); cols = args[1].v; rows = args[2].v; }
         this.objs[name] = { kind: "lcd", type: o.type, cols: cols, rows: rows, on: false, light: o.type !== "LiquidCrystal_I2C", col: 0, row: 0, buf: [], name: name };
         this.lcdBlank(this.objs[name]);
+      } else if (o.kind === "swserial") {
+        if (args.length < 2) throw new SimError(o.line, "Write it like this: SoftwareSerial " + name + "(10, 11);   // (RX pin, TX pin)");
+        var udev = null;
+        this.uartDevs.forEach(function (ud) { if (!udev && !ud.bound && (ud.pin === undefined || ud.pin === args[0].v)) udev = ud; });
+        if (udev) udev.bound = true;
+        this.objs[name] = { kind: "swserial", rx: args[0].v, tx: args[1].v, dev: udev, baud: 0, on: false, name: name };
       } else if (o.kind === "keypad") {
         if (args.length !== 5 || !args[0] || args[0].t !== "arr") throw new SimError(o.line, "Write it like this: Keypad " + name + " = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);");
         this.objs[name] = { kind: "keypad", keys: args[0].ref, rows: args[3].v, cols: args[4].v, name: name };
@@ -924,6 +1140,38 @@
           }
           default: return undefined;   // display, cursor, blink ...
         }
+      }
+      if (o.kind === "swserial") {
+        if (m !== "begin" && m !== "end" && !o.on) throw new SimError(L, name + ".begin(9600); is missing in setup(). Call it once before you use " + name + ".");
+        switch (m) {
+          case "begin": need(1); o.on = true; o.baud = args[0].v; return undefined;
+          case "end": o.on = false; return undefined;
+          case "listen": case "isListening": return V("bool", 1);
+          case "flush": return undefined;
+          case "available": this.time += 0.02; return V("int", o.dev ? o.dev.ready(this.time) : 0);
+          case "read": case "peek": {
+            this.time += 0.02;
+            if (!o.dev || !o.dev.ready(this.time)) return V("int", -1);
+            if (m === "peek") return V("int", o.baud === o.dev.baud ? o.dev.rxq[0].b : (o.dev.rxq[0].b * 37 + 91) & 255);
+            var ub = o.dev.take(o.baud);
+            this.uartLog.push({ t: this.time, dir: "rx", b: ub, name: name });
+            if (this.opts.onUart) this.opts.onUart(this.uartLog);
+            return V("int", ub);
+          }
+          case "write": {
+            need(1);
+            var wb = args[0].t === "arr" ? args[0].ref.data.slice(0, args.length > 1 ? args[1].v : args[0].ref.data.length) : [args[0].v];
+            this.uartSend(o, wb.map(function (x) { return ((x % 256) + 256) % 256; }));
+            return V("int", wb.length);
+          }
+          case "print": case "println": {
+            if (args.length > 2) throw new SimError(L, name + "." + m + " prints one thing at a time.");
+            var ut = (args.length ? this.fmt(args[0], args[1]) : "") + (m === "println" ? "\r\n" : "");
+            this.uartSend(o, toBytes(ut));
+            return V("int", ut.length);
+          }
+        }
+        return undefined;
       }
       if (o.kind === "keypad") {
         /* getKey: the next key press (once per press), or NO_KEY (0) */
@@ -1130,7 +1378,7 @@
         var sOut = ""; for (var q = 0; q < v.ref.data.length && v.ref.data[q] !== 0; q++) sOut += String.fromCharCode((v.ref.data[q] + 256) % 256);
         return sOut;
       }
-      if (v.t === "char") return String.fromCharCode((v.v + 256) % 256);
+      if (v.t === "char") return base && base.v !== 10 ? ((v.v + 256) % 256).toString(base.v).toUpperCase() : String.fromCharCode((v.v + 256) % 256);   // Serial.print(c, HEX) prints the number
       if (v.t === "float") {
         var d = base === undefined ? 2 : base.v;
         if (!isFinite(v.v)) return isNaN(v.v) ? "nan" : "inf";
@@ -1174,6 +1422,7 @@
       if (e.obj && this.prog.objs && this.prog.objs[e.obj]) return this.objCall(e.obj, n.slice(e.obj.length + 1), args, L);
       if (n === "makeKeymap") { if (!args[0] || args[0].t !== "arr") throw new SimError(L, "makeKeymap needs the name of your keys list: makeKeymap(keys)"); return args[0]; }
       if (e.obj === "Wire") return yield* this.wireCall(n.slice(5), args, L);
+      if (e.obj === "SPI") return this.spiCall(n.slice(4), args, L);
       if (e.obj) {
         if (e.obj !== "Serial") throw new SimError(L, objMsg(e.obj, this.prog));
         var m = n.slice(7);
@@ -1214,7 +1463,7 @@
         case "digitalPinToInterrupt": need(1); return V("int", args[0].v === 2 ? 0 : args[0].v === 3 ? 1 : -1);
         case "interrupts": this.intsOff = false; return undefined;
         case "noInterrupts": this.intsOff = true; return undefined;
-        case "HAL_Init": case "SystemClock_Config": case "MX_GPIO_Init": case "MX_USART2_UART_Init": case "MX_I2C1_Init": return undefined;
+        case "HAL_Init": case "SystemClock_Config": case "MX_GPIO_Init": case "MX_USART2_UART_Init": case "MX_I2C1_Init": case "MX_SPI1_Init": case "MX_ADC1_Init": case "MX_USART1_UART_Init": return undefined;
         case "HAL_Delay": need(1); yield* this.wait(args[0].v, L); return undefined;
         case "HAL_GetTick": if (!this.inIsr) this.time += 0.02; return V("ulong", Math.floor(this.time));
         case "HAL_GPIO_WritePin": case "HAL_GPIO_TogglePin": case "HAL_GPIO_ReadPin": {
@@ -1289,6 +1538,58 @@
           return V("int", pout.length);
         }
         case "micros": return V("ulong", this.time * 1000);
+        case "analogReference": need(1); this.vref = args[0].v === 3 ? 1.1 : args[0].v === 0 ? (this.opts.aref || 3.3) : 5; return undefined;
+        case "SPISettings":
+          if (args.length !== 3) throw new SimError(L, "SPISettings needs 3 values: SPISettings(1000000, MSBFIRST, SPI_MODE0)   // (clock speed, bit order, mode)");
+          need(3);
+          if (args[0].v <= 0) throw new SimError(L, "The first value of SPISettings is the clock speed in Hz, for example 1000000.");
+          return V("long", (args[2].v & 12) | (args[1].v ? 0 : 1));
+        case "HAL_SPI_Transmit": case "HAL_SPI_Receive": case "HAL_SPI_TransmitReceive": {
+          var tr3 = n === "HAL_SPI_TransmitReceive";
+          if (args.length !== (tr3 ? 5 : 4)) throw new SimError(L, n + (tr3 ? " needs 5 values: (&hspi1, txBuffer, rxBuffer, count, timeout)." : " needs 4 values: (&hspi1, buffer, count, timeout)."));
+          var sb = args[1], rb2 = tr3 ? args[2] : args[1], sn = this.num(args[tr3 ? 3 : 2], L, n).v;
+          if (!sb || sb.t !== "arr" || !rb2 || rb2.t !== "arr") throw new SimError(L, "The buffer of " + n + " is your byte list, for example: uint8_t buf[3]; ... buf");
+          if (sn < 1 || sn > sb.ref.data.length || sn > rb2.ref.data.length) throw new SimError(L, "The list has room for " + Math.min(sb.ref.data.length, rb2.ref.data.length) + " bytes, but you asked for " + sn + ".");
+          for (var sk = 0; sk < sn; sk++) {
+            var so = this.spiByte(n === "HAL_SPI_Receive" ? 0 : sb.ref.data[sk], L);
+            if (n !== "HAL_SPI_Transmit") rb2.ref.data[sk] = wrap(rb2.ref.t, so);
+          }
+          return V("int", 0);
+        }
+        case "HAL_UART_Transmit": case "HAL_UART_Receive": {
+          if (args.length !== 4) throw new SimError(L, n + " needs 4 values: (&huart1, buffer, count, timeout).");
+          var up = this.num(args[0], L, n).v, ub2 = args[1], un = this.num(args[2], L, n).v, uto = this.num(args[3], L, n).v, udv = this.uartDevs[0];
+          if (!ub2 || ub2.t !== "arr") throw new SimError(L, "The second value of " + n + " is your byte list (buffer), for example: uint8_t buf[8]; ... buf");
+          if (un < 1 || un > ub2.ref.data.length) throw new SimError(L, "The list " + ub2.ref.name + " has room for " + ub2.ref.data.length + " bytes, but you asked for " + un + ".");
+          if (n === "HAL_UART_Transmit") {
+            var tb = ub2.ref.data.slice(0, un).map(function (x) { return ((x % 256) + 256) % 256; });
+            if (up === 2) this.emit(String.fromCharCode.apply(null, tb).replace(/\r/g, ""));
+            else { this.time += un * (udv ? udv.bt : 0.087); tb.forEach(function (b) { this.uartLog.push({ t: this.time, dir: "tx", b: b }); }, this); if (udv) udv.feed(tb, this.time, udv.baud); if (this.opts.onUart) this.opts.onUart(this.uartLog); }
+            return V("int", 0);
+          }
+          var dl = this.time + (uto === 0xFFFFFFFF ? 1e9 : uto), got = 0;
+          while (got < un) {
+            if (up === 2) { if (!this.inBuf.length) break; ub2.ref.data[got++] = wrap(ub2.ref.t, this.inBuf.charCodeAt(0)); this.inBuf = this.inBuf.slice(1); continue; }
+            if (udv && udv.rxq.length && udv.rxq[0].t <= dl) { this.time = Math.max(this.time, udv.rxq[0].t); var rbt = udv.take(udv.baud); this.uartLog.push({ t: this.time, dir: "rx", b: rbt }); ub2.ref.data[got++] = wrap(ub2.ref.t, rbt); }
+            else break;
+          }
+          if (this.opts.onUart) this.opts.onUart(this.uartLog);
+          if (got < un) {
+            if (uto === 0xFFFFFFFF) throw new SimError(L, "The program waits for ever: with HAL_MAX_DELAY, HAL_UART_Receive never gives up and no more bytes come. Use a timeout, for example 100 (ms).");
+            this.time = dl; return V("int", 3);
+          }
+          return V("int", 0);
+        }
+        case "HAL_ADC_Start": this.adcOn = true; return V("int", 0);
+        case "HAL_ADC_Stop": this.adcOn = false; return V("int", 0);
+        case "HAL_ADC_PollForConversion": if (!this.adcOn) throw new SimError(L, "HAL_ADC_Start(&hadc1); must come before HAL_ADC_PollForConversion."); this.time += 0.02; return V("int", 0);
+        case "HAL_ADC_GetValue": {
+          if (!this.adcOn) throw new SimError(L, "HAL_ADC_Start(&hadc1); is missing. Start the conversion first.");
+          this.adcReads = (this.adcReads || 0) + 1;
+          var hv = this.voltAt(14), hr;
+          if (hv !== null) hr = Math.floor(hv / 3.3 * 4096); else { var ha = this.analogAt(14); hr = ha === null ? 1800 + Math.floor(Math.random() * 300) : Math.round(ha * 4); }
+          return V("ulong", Math.max(0, Math.min(4095, hr)));
+        }
         case "pinMode": need(2); this.modes[args[0].v] = args[1].v; return undefined;
         case "digitalWrite": {
           need(2);
@@ -1317,6 +1618,9 @@
           need(1);
           var apn = args[0].v < 6 ? args[0].v + 14 : args[0].v;          // analogRead(0) = analogRead(A0)
           this.time += 0.1;                                          // one reading takes about 0.1 ms
+          this.adcReads = (this.adcReads || 0) + 1;
+          var vv = this.voltAt(apn);
+          if (vv !== null) return V("int", Math.max(0, Math.min(1023, Math.floor(vv / this.vref * 1024))));   // the real ADC: 1024 steps, code = floor(Vin / Vref * 1024)
           var av = this.analogAt(apn);
           if (av === null) av = 300 + Math.floor(Math.random() * 400);   // nothing connected: noise
           return V("int", Math.max(0, Math.min(1023, Math.round(av))));
@@ -1459,7 +1763,7 @@
     }
   };
   function objMsg(obj, prog) {
-    var sv = Object.keys(prog.servos || {}).concat(Object.keys(prog.objs || {})), near = suggest(obj, sv.concat(["Serial", "Wire"]));
+    var sv = Object.keys(prog.servos || {}).concat(Object.keys(prog.objs || {})), near = suggest(obj, sv.concat(["Serial", "Wire", "SPI"]));
     if (near) return "'" + obj + "' is not known. Did you mean '" + near + "'? (Capital letters matter.)";
     if (/servo/i.test(obj)) return "'" + obj + "' is not known. Make the servo first, at the top: Servo " + obj + ";";
     if (/lcd/i.test(obj)) return "'" + obj + "' is not known. Make the screen first, at the top: LiquidCrystal_I2C " + obj + "(0x27, 16, 2);";
@@ -1496,6 +1800,9 @@
           } else if (e.obj && prog.servos[e.obj]) {
             var sm2 = e.name.slice(e.obj.length + 1);
             if (["attach", "write", "read", "detach", "attached"].indexOf(sm2) < 0) throw new SimError(e.line, e.name + " is not known. A servo has attach, write, read and detach." + (/^Write|^Attach/.test(sm2) ? " (Use small letters.)" : ""));
+          } else if (e.obj === "SPI") {
+            var spm = e.name.slice(4);
+            if (SPILIB.indexOf(spm) < 0) { var spn = suggest(spm, SPILIB); throw new SimError(e.line, "SPI." + spm + " is not known." + (spn ? " Did you mean SPI." + spn + "? (Capital letters matter.)" : "")); }
           } else if (e.obj === "Wire") {
             var wm = e.name.slice(5);
             if (WIRE.indexOf(wm) < 0) { var wn = suggest(wm, WIRE); throw new SimError(e.line, "Wire." + wm + " is not known." + (wn ? " Did you mean Wire." + wn + "? (Capital letters matter.)" : "")); }
@@ -1551,6 +1858,10 @@
         var wl = 1; src.split("\n").some(function (ln, i) { if (/\bWire\./.test(ln)) { wl = i + 1; return true; } return false; });
         throw new SimError(wl, "Wire is the I2C library. Add this line at the very top: #include <Wire.h>");
       }
+      if (Object.keys(prog.calls).some(function (k) { return /^SPI\./.test(k); }) && !/^[ \t]*#\s*include\s*<SPI\.h>/m.test(src)) {
+        var sl = 1; src.split("\n").some(function (ln, i) { if (/\bSPI\./.test(ln)) { sl = i + 1; return true; } return false; });
+        throw new SimError(sl, "SPI is the SPI library. Add this line at the very top: #include <SPI.h>");
+      }
       if (svn.length && !/^[ \t]*#\s*include\s*<Servo\.h>/m.test(src)) throw new SimError(prog.servos[svn[0]], "Servo is part of the Servo library. Add this line at the very top: #include <Servo.h>");
       prog.src = src;
       return { ok: true, prog: prog };
@@ -1569,7 +1880,7 @@
   /* Fast run for checking: virtual time, inputs typed one after another. */
   function runFast(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { seed: o.seed, buttons: o.buttons, presses: o.presses, analog: o.analog, sensors: o.sensors, keys: o.keys, i2c: o.i2c });
+    var m = new Machine(prog, { seed: o.seed, buttons: o.buttons, presses: o.presses, analog: o.analog, sensors: o.sensors, keys: o.keys, i2c: o.i2c, spi: o.spi, uart: o.uart, volts: o.volts, vnoise: o.vnoise, aref: o.aref });
     var gen = m.run(), loops = 0, maxLoops = o.loops || 5, maxSteps = o.maxSteps || 300000 + (o.untilMs || 0) * 200, maxMs = o.maxMs || Math.max(120000, (o.untilMs || 0) + 1000);
     var until = o.untilMs || 0;
     var inputs = (o.inputs || []).slice(), lastIn = -1e9, res = { error: null, timedOut: false, stuck: false };
@@ -1589,6 +1900,7 @@
         }
         if (m.steps > maxSteps) { res.stuck = true; break; }
         if (m.time > maxMs) { res.timedOut = true; break; }
+        if (o.endAtMs && m.time >= o.endAtMs) break;          // a blocking wait (while (!available()) {}) has no end: stop the check at this time
       }
     } catch (e) { res.error = errOf(e); }
     res.out = m.out; res.loops = loops; res.time = m.time; res.ledEvents = m.ledEvents; res.warnings = m.warnings; res.steps = m.steps;
@@ -1613,6 +1925,9 @@
     res.lcdEvents = m.lcdEvents;
     res.isrCount = m.isrCount;
     res.i2cLog = m.i2cLog;
+    res.spiFrames = m.spiFrames; res.spiLost = m.spiLost; res.spiDev = function (i) { return m.spiDevs[i || 0] || null; };
+    res.uartLog = m.uartLog; res.uartDev = function (i) { return m.uartDevs[i || 0] || null; };
+    res.vref = m.vref; res.adcReads = m.adcReads || 0;
     /* a virtual I2C device after the run: { type, addr, regs: [...] } (regs as they are at the end) */
     res.i2cDev = function (a) { var d = m.i2cDevs[a]; if (d && d.sync) d.sync(m.time); return d || null; };
     /* the screen at time t: ["line 1", "line 2"] (trailing spaces kept), or null if nothing was shown yet */
@@ -1628,7 +1943,7 @@
   /* Real-time run: delays are real (up to a speed factor), output streamed. */
   function runLive(prog, o) {
     o = o || {};
-    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, onLcd: o.onLcd, onI2c: o.onI2c, i2c: o.i2c, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
+    var m = new Machine(prog, { onOut: o.onOut, onLed: o.onLed, onNote: o.onNote, onPin: o.onPin, onTone: o.onTone, onServo: o.onServo, onLcd: o.onLcd, onI2c: o.onI2c, i2c: o.i2c, spi: o.spi, uart: o.uart, volts: o.volts, vnoise: o.vnoise, onSpi: o.onSpi, onUart: o.onUart, onSpiChange: o.onSpiChange, onI2cChange: o.onI2cChange, buttons: o.buttons, sensors: o.sensors, noise: o.noise, seed: Date.now() & 0xffff });
     var gen = m.run(), stopped = false, timer = null, quietLoops = 0, started = Date.now(), maxSec = o.maxSeconds || 120;
     function finish(err, why) { stopped = true; clearTimeout(timer); if (o.onEnd) o.onEnd(err ? errOf(err) : null, why); }
     function step() {
@@ -1653,6 +1968,7 @@
       send: function (txt) { m.inBuf += txt; },
       setButton: function (pin, pressed) { m.buttons[pin] = !!pressed; },
       setAnalog: function (pin, value) { m.analog[pin] = value; },
+      setVolts: function (pin, v) { m.voltScript[pin] = v; },
       pressKey: function (label) { m.keyQueue.push(label); },
       setI2cInput: function (addr, port, value) { var d = m.i2cDevs[addr]; if (d && d.setInput) { d.setInput(port, value); if (o.onI2c) o.onI2c(null, m.i2cDevs); } },
       machine: m

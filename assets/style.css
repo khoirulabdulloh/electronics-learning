@@ -495,6 +495,11 @@ details.level .lvl-body { padding: 0 16px 14px; }
 .i2c-log { margin-top: 10px; }
 .i2c-log small { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
 .i2c-log pre { margin: 2px 0 0; background: #17212F; color: #E6EDF3; border-radius: 8px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 0.85rem; min-height: 2.4em; max-height: 11em; overflow: auto; direction: ltr; text-align: left; white-space: pre; }
+.bus-panel { margin: 0 0 12px; padding: 12px; background: #F1F5FA; border: 1.5px solid #9AA7B8; border-radius: 12px; }
+.bus-title { display: block; margin-bottom: 8px; }
+.bus-extra:not(:empty) { margin-bottom: 8px; }
+.bus-extra small { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); margin: 4px 0; }
+.bus-log { margin: 0; background: #17212F; color: #E6EDF3; border-radius: 8px; padding: 6px 10px; font-family: Consolas, monospace; font-size: 0.85rem; min-height: 2.4em; max-height: 11em; overflow: auto; direction: ltr; text-align: left; white-space: pre; }
 .oplab .codeline:empty { display: none; }
 
 /* ---------- Instruments course (assets/instruments.js) ---------- */
