@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="أعطال الدوائر الرقمية والمتحكمات" data-title-id="Kerusakan digital dan mikrokontroler">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Digital and microcontroller faults</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span></a></span>
+    <span class="crumb"><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+      <h1><span lang="en">Digital and microcontroller faults</span><span lang="ar">أعطال الدوائر الرقمية والمتحكمات</span><span lang="id">Kerusakan digital dan mikrokontroler</span></h1>
+<p lang="en">Logic levels, floating pins, reset, clock and I2C lines that stay low. <mark>Read measurements, find mistakes in a waveform and choose the next measurement like a technician.</mark></p>
+<p lang="ar">مستويات المنطق والأطراف العائمة و reset والساعة وخطوط I2C التي تبقى منخفضة. <mark>اقرأ القياسات، واعثر على الأخطاء في شكل موجة، واختر القياس التالي مثل الفني.</mark></p>
+<p lang="id">Level logika, pin mengambang, reset, clock dan jalur I2C yang tertahan low. <mark>Baca hasil ukur, temukan kesalahan di bentuk gelombang dan pilih pengukuran berikutnya seperti teknisi.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="220" fill="#fff"/><rect x="20" y="30" width="200" height="150" rx="12" fill="#1F6E43"/><rect x="60" y="70" width="40" height="30" rx="3" fill="#1B2A41"/><rect x="120" y="120" width="50" height="16" rx="6" fill="#D8C39A"/><circle cx="180" cy="70" r="12" fill="#E2412E"/><g fill="#F5D90A"><circle cx="50" cy="150" r="6"/><circle cx="110" cy="56" r="6"/><circle cx="196" cy="150" r="6"/></g><path d="M240 60 L196 150" stroke="#C62F2F" stroke-width="5" stroke-linecap="round"/><path d="M262 70 L50 150" stroke="#11161D" stroke-width="5" stroke-linecap="round" opacity="0.0"/><rect x="236" y="40" width="90" height="130" rx="12" fill="#1B2A41"/><rect x="246" y="52" width="70" height="34" rx="4" fill="#C9D7C2"/><text x="281" y="76" font-family="Consolas,monospace" font-size="17" font-weight="800" fill="#1B2A41" text-anchor="middle">1 / 0 / ?</text><text x="170" y="206" font-size="15" font-weight="800" fill="#2563C9" text-anchor="middle">Vcc · RST · CLK</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A digital board has no 'a little wrong'. A pin is high, low or <b>undefined</b>. Most digital faults are one of five: <b>power, reset, clock, a floating or stuck pin, or a bus line held low</b>.</p>
+<p class="lead" lang="ar">اللوحة الرقمية ليس فيها 'خطأ بسيط'. الطرف إما عالٍ أو منخفض أو <b>غير معرّف</b>. معظم الأعطال الرقمية واحد من خمسة: <b>التغذية، إعادة الضبط، الساعة، طرف عائم أو عالق، أو خط ناقل ممسوك منخفضاً</b>.</p>
+<p class="lead" lang="id">Papan digital tidak punya 'sedikit salah'. Sebuah pin itu high, low, atau <b>tidak jelas</b>. Kebanyakan kerusakan digital adalah salah satu dari lima: <b>daya, reset, clock, pin mengambang atau macet, atau jalur bus yang tertahan low</b>.</p>
+<div class="why-grid" lang="en"><div><b>Same method, new signals</b><span>You still go from the symptom to the area. Now you look at levels and time, not only at DC volts.</span></div><div><b>A meter can mislead</b><span>A meter shows the average. A clock of 5 V and 0 V at 16 MHz reads about 2.5 V.</span></div><div><b>Mixed voltages</b><span>3.3 V and 5 V parts on one board are common. One wrong connection can stop it or burn it.</span></div><div><b>Competition tasks</b><span>Task C of WorldSkills 2024 was a fault-finding task on a microcontroller board (a compass).</span></div></div>
+<div class="why-grid" lang="ar"><div><b>نفس الطريقة بإشارات جديدة</b><span>ما زلت تنتقل من العَرَض إلى المنطقة. الآن تنظر إلى المستويات والزمن لا إلى الفولت DC فقط.</span></div><div><b>المقياس قد يضلل</b><span>المقياس يظهر المتوسط. ساعة 5 V و 0 V عند 16 MHz تقرأ حوالي 2.5 V.</span></div><div><b>جهود مختلطة</b><span>قطع 3.3 V و 5 V على لوحة واحدة شائعة. توصيل خاطئ واحد قد يوقفها أو يحرقها.</span></div><div><b>مهام المسابقة</b><span>المهمة C في WorldSkills 2024 كانت إيجاد أعطال في لوحة متحكم (بوصلة).</span></div></div>
+<div class="why-grid" lang="id"><div><b>Metode sama, sinyal baru</b><span>Kamu tetap bergerak dari gejala ke area. Sekarang melihat level dan waktu, bukan hanya volt DC.</span></div><div><b>Meter bisa menyesatkan</b><span>Meter menunjukkan rata-rata. Clock 5 V dan 0 V pada 16 MHz terbaca sekitar 2,5 V.</span></div><div><b>Tegangan campuran</b><span>Komponen 3,3 V dan 5 V di satu papan itu umum. Satu sambungan salah bisa menghentikan atau membakarnya.</span></div><div><b>Soal lomba</b><span>Tugas C WorldSkills 2024 adalah fault finding pada papan mikrokontroler (kompas).</span></div></div>
+<p class="note" lang="en"><strong>Which board?</strong>The page practises the thinking with readings and pictures. In the lab the trainer uses a small microcontroller board (for example an Arduino Uno) with one fault added. Logic analyzers come later in the Instruments course.</p>
+<p class="note" lang="ar"><strong>أي لوحة؟</strong>تتدرب الصفحة على التفكير بالقراءات والصور. في المختبر يستخدم المدرب لوحة متحكم صغيرة (مثل Arduino Uno) مع إضافة عطل واحد. محللات المنطق تأتي لاحقاً في دورة أجهزة القياس.</p>
+<p class="note" lang="id"><strong>Papan yang mana?</strong>Halaman ini melatih cara berpikir dengan hasil ukur dan gambar. Di lab, pelatih memakai papan mikrokontroler kecil (misalnya Arduino Uno) dengan satu kerusakan ditambahkan. Logic analyzer menyusul di kursus Instrumen.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Logic level</strong> – the voltage that means 0 or 1. It depends on the chip family.</li><li><strong>VIL, VIH</strong> – the highest voltage an input still reads as low, and the lowest it reads as high. Between them: undefined.</li><li><strong>VOL, VOH</strong> – the output voltage for low and for high. VOH must be above the VIH of the next input.</li><li><strong>Floating input</strong> – a pin connected to nothing. It picks up noise and reads random values.</li><li><strong>Pull-up / pull-down</strong> – a resistor to the supply or to GND that gives a floating pin a clear level.</li><li><strong>Reset</strong> – a pin that restarts the chip when it is low. Low for ever = the chip never runs.</li><li><strong>Clock</strong> – the regular pulses that run the chip. No clock = no program.</li><li><strong>Open-drain, I2C</strong> – a line that devices only pull low. Resistors pull it high. Without the resistors it floats.</li></ul>
+<ul class="words" lang="ar"><li><strong>مستوى المنطق</strong> – الجهد الذي يعني 0 أو 1. يعتمد على عائلة الشريحة.</li><li><strong>‏VIL و VIH</strong> – أعلى جهد يقرأه المدخل منخفضاً وأدنى جهد يقرأه عالياً. بينهما: غير معرّف.</li><li><strong>‏VOL و VOH</strong> – جهد المخرج للمنخفض وللعالي. يجب أن يكون VOH فوق VIH للمدخل التالي.</li><li><strong>مدخل عائم</strong> – طرف غير موصول بشيء. يلتقط الضجيج ويقرأ قيماً عشوائية.</li><li><strong>مقاومة رفع / خفض</strong> – مقاومة إلى التغذية أو إلى GND تعطي الطرف العائم مستوى واضحاً.</li><li><strong>إعادة الضبط (reset)</strong> – طرف يعيد تشغيل الشريحة عندما يكون منخفضاً. منخفض دائماً = الشريحة لا تعمل أبداً.</li><li><strong>الساعة (clock)</strong> – النبضات المنتظمة التي تشغّل الشريحة. لا ساعة = لا برنامج.</li><li><strong>الصرف المفتوح، I2C</strong> – خط تسحبه الأجهزة للأسفل فقط. المقاومات ترفعه. بدونها يصبح عائماً.</li></ul>
+<ul class="words" lang="id"><li><strong>Level logika</strong> – tegangan yang berarti 0 atau 1. Tergantung keluarga chip.</li><li><strong>VIL, VIH</strong> – tegangan tertinggi yang masih dibaca low, dan terendah yang dibaca high. Di antaranya: tidak jelas.</li><li><strong>VOL, VOH</strong> – tegangan output untuk low dan high. VOH harus di atas VIH input berikutnya.</li><li><strong>Input mengambang</strong> – pin yang tidak tersambung ke apa pun. Menangkap noise dan terbaca acak.</li><li><strong>Pull-up / pull-down</strong> – resistor ke catu atau ke GND yang memberi pin mengambang level yang jelas.</li><li><strong>Reset</strong> – pin yang me-restart chip saat low. Low terus = chip tidak pernah jalan.</li><li><strong>Clock</strong> – pulsa teratur yang menjalankan chip. Tanpa clock = tanpa program.</li><li><strong>Open-drain, I2C</strong> – jalur yang hanya ditarik low oleh perangkat. Resistor menariknya high. Tanpa resistor jalur mengambang.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">What does the chip read? Choose a family and move the input voltage. The coloured bar shows the zones.</p>
+<p class="lead" lang="ar">ماذا تقرأ الشريحة؟ اختر عائلة وحرّك جهد المدخل. يُظهر الشريط الملوّن المناطق.</p>
+<p class="lead" lang="id">Apa yang dibaca chip? Pilih keluarga dan geser tegangan input. Bar berwarna menunjukkan zona-zonanya.</p>
+<div class="lab"><div id="lvTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Check in this order: <b>1 power, 2 reset, 3 clock, 4 inputs, 5 outputs, 6 buses</b>. Each step takes a minute and excludes a whole area.</p>
+<p class="lead" lang="ar">افحص بهذا الترتيب: <b>1 التغذية، 2 reset، 3 الساعة، 4 المداخل، 5 المخارج، 6 النواقل</b>. كل خطوة تأخذ دقيقة وتستبعد منطقة كاملة.</p>
+<p class="lead" lang="id">Periksa dengan urutan ini: <b>1 daya, 2 reset, 3 clock, 4 input, 5 output, 6 bus</b>. Tiap langkah semenit dan menyingkirkan satu area penuh.</p>
+<ol class="steps" lang="en"><li>Power: measure Vcc at the chip pins, not at the connector. Look for dips when the board is busy.</li><li>Reset: the pin must be high (or as the datasheet says) while running. Press the button: it must drop and return.</li><li>Clock: look with the scope at the crystal or the clock pin. A meter is not enough.</li><li>Inputs: a clear level, not 1.8 V. A pull-up or pull-down must be there for every input that can be open.</li><li>Outputs: compare the pin with the code. Does it change when it should?</li><li>Buses (I2C): both lines high when idle. If one stays low, unplug the devices one by one.</li></ol>
+<ol class="steps" lang="ar"><li>التغذية: قِس Vcc عند أطراف الشريحة لا عند الموصل. ابحث عن هبوطات عندما تنشغل اللوحة.</li><li>Reset: يجب أن يكون الطرف عالياً (أو كما يقول الـ datasheet) أثناء التشغيل. اضغط الزر: يجب أن ينخفض ثم يعود.</li><li>الساعة: انظر بالأوسيلوسكوب إلى الكريستال أو طرف الساعة. المقياس لا يكفي.</li><li>المداخل: مستوى واضح لا 1.8 V. يجب وجود مقاومة رفع أو خفض لكل مدخل قد يكون مفتوحاً.</li><li>المخارج: قارن الطرف بالكود. هل يتغير عندما يجب؟</li><li>النواقل (I2C): الخطان عاليان عند الخمول. إذا بقي أحدهما منخفضاً افصل الأجهزة واحداً واحداً.</li></ol>
+<ol class="steps" lang="id"><li>Daya: ukur Vcc di pin chip, bukan di konektor. Cari penurunan saat papan sibuk.</li><li>Reset: pin harus high (atau sesuai datasheet) saat jalan. Tekan tombol: harus turun lalu kembali.</li><li>Clock: lihat dengan scope di kristal atau pin clock. Meter saja tidak cukup.</li><li>Input: level jelas, bukan 1,8 V. Harus ada pull-up atau pull-down untuk setiap input yang bisa terbuka.</li><li>Output: bandingkan pin dengan kode. Apakah berubah saat seharusnya?</li><li>Bus (I2C): kedua jalur high saat idle. Kalau satu tetap low, cabut perangkat satu per satu.</li></ol>
+<div class="scroll"><table style="min-width:480px"><thead><tr><th><span lang="en">Symptom</span><span lang="ar">العَرَض</span><span lang="id">Gejala</span></th><th><span lang="en">Likely cause</span><span lang="ar">السبب المحتمل</span><span lang="id">Penyebab mungkin</span></th></tr></thead><tbody><tr><td><span lang="en">Nothing runs, Vcc good</span><span lang="ar">لا شيء يعمل والتغذية سليمة</span><span lang="id">Tidak ada yang jalan, Vcc bagus</span></td><td><span lang="en">reset low, no clock</span><span lang="ar">reset منخفض، لا ساعة</span><span lang="id">reset low, tanpa clock</span></td></tr><tr><td><span lang="en">Runs, then restarts alone</span><span lang="ar">يعمل ثم يعيد التشغيل وحده</span><span lang="id">Jalan, lalu restart sendiri</span></td><td><span lang="en">supply dips, reset noise, watchdog</span><span lang="ar">هبوط التغذية، ضجيج reset، watchdog</span><span lang="id">catu turun, noise reset, watchdog</span></td></tr><tr><td><span lang="en">Input reads random</span><span lang="ar">المدخل يقرأ عشوائياً</span><span lang="id">Input terbaca acak</span></td><td><span lang="en">floating, missing pull-up/down</span><span lang="ar">عائم، مقاومة رفع/خفض مفقودة</span><span lang="id">mengambang, pull-up/down hilang</span></td></tr><tr><td><span lang="en">I2C device never answers</span><span lang="ar">جهاز I2C لا يجيب</span><span lang="id">Perangkat I2C tidak menjawab</span></td><td><span lang="en">line stuck low, no pull-ups, wrong address</span><span lang="ar">خط عالق منخفض، لا مقاومات رفع، عنوان خاطئ</span><span lang="id">jalur macet low, tanpa pull-up, alamat salah</span></td></tr><tr><td><span lang="en">Output stays at 2 V</span><span lang="ar">المخرج يبقى عند 2 V</span><span lang="id">Output tetap di 2 V</span></td><td><span lang="en">two outputs fight, or pin set as input</span><span lang="ar">مخرجان يتصارعان أو الطرف مضبوط كمدخل</span><span lang="id">dua output berlawanan, atau pin diset sebagai input</span></td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>Datasheet values</strong>The levels on this page are typical examples. Always read VIL, VIH, VOL and VOH in the datasheet of the part you use. <span class="std">trainer: check the current edition</span></p>
+<p class="note" lang="ar"><strong>قيم الـ datasheet</strong>المستويات في هذه الصفحة أمثلة نموذجية. اقرأ دائماً VIL و VIH و VOL و VOH في الـ datasheet للقطعة التي تستخدمها. <span class="std">المدرب: تحقّق من الإصدار الحالي</span></p>
+<p class="note" lang="id"><strong>Nilai datasheet</strong>Level di halaman ini adalah contoh umum. Selalu baca VIL, VIH, VOL dan VOH di datasheet komponen yang kamu pakai. <span class="std">pelatih: cek edisi terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A pin that is connected to nothing (middle school)</span><span lang="ar">طرف غير موصول بشيء (المرحلة المتوسطة)</span><span lang="id">Pin yang tidak tersambung (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Choose the I2C pull-up (vocational school)</span><span lang="ar">اختر مقاومة رفع I2C (المدرسة المهنية)</span><span lang="id">Pilih pull-up I2C (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Choose the next measurement (university and competitions)</span><span lang="ar">اختر القياس التالي (الجامعة والمسابقات)</span><span lang="id">Pilih pengukuran berikutnya (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> F6 – <span lang="en">Three faults on a microcontroller board</span><span lang="ar">ثلاثة أعطال في لوحة متحكم</span><span lang="id">Tiga kerusakan pada papan mikrokontroler</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> find three faults on a small microcontroller board that runs a simple program (LED blink and an I2C sensor reading). Use the six checks. Write evidence for each fault.</p>
+<p lang="ar"><b>الهدف:</b> اعثر على ثلاثة أعطال في لوحة متحكم صغيرة تشغّل برنامجاً بسيطاً (وميض LED وقراءة حساس I2C). استخدم الفحوص الستة. اكتب دليلاً لكل عطل.</p>
+<p lang="id"><b>Tujuan:</b> temukan tiga kerusakan pada papan mikrokontroler kecil yang menjalankan program sederhana (LED berkedip dan pembacaan sensor I2C). Pakai enam pemeriksaan. Tulis bukti untuk tiap kerusakan.</p>
+<p lang="en"><b>Time:</b> 45 minutes. The trainer adds the faults: for example a lifted reset resistor, a shorted I2C line and a missing pull-up.</p>
+<p lang="ar"><b>الوقت:</b> 45 دقيقة. يضيف المدرب الأعطال: مثلاً مقاومة reset مرفوعة، وخط I2C مقصور، ومقاومة رفع مفقودة.</p>
+<p lang="id"><b>Waktu:</b> 45 menit. Pelatih menambahkan kerusakan: misalnya resistor reset yang terangkat, jalur I2C yang korslet dan pull-up yang hilang.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>microcontroller board with the three faults</li><li>multimeter, oscilloscope with probes</li><li>the schematic and the program</li></ul>
+<ul class="plain" lang="ar"><li>لوحة متحكم فيها الأعطال الثلاثة</li><li>مقياس متعدد، أوسيلوسكوب مع مجسات</li><li>المخطط والبرنامج</li></ul>
+<ul class="plain" lang="id"><li>papan mikrokontroler dengan tiga kerusakan</li><li>multimeter, osiloskop dengan probe</li><li>skema dan program</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Write the expected value for Vcc, reset, clock and both I2C lines.</li><li>Measure them in this order. Write measured values next to expected ones.</li><li>When one is wrong, narrow it down: unplug devices, measure power off (Ω).</li><li>Name the part and the fault type. Do not repair until the trainer has seen the evidence.</li><li>Repair, then measure again and write the new values.</li></ol>
+<ol class="plain" lang="ar"><li>اكتب القيمة المتوقعة لـ Vcc و reset والساعة وخطي I2C.</li><li>قسها بهذا الترتيب. اكتب القيم المقيسة بجانب المتوقعة.</li><li>عندما تكون إحداها خاطئة ضيّق المنطقة: افصل الأجهزة، قِس بدون تغذية (Ω).</li><li>سمِّ القطعة ونوع العطل. لا تصلح قبل أن يرى المدرب الدليل.</li><li>أصلح ثم قِس مرة أخرى واكتب القيم الجديدة.</li></ol>
+<ol class="plain" lang="id"><li>Tulis nilai yang diharapkan untuk Vcc, reset, clock dan kedua jalur I2C.</li><li>Ukur sesuai urutan ini. Tulis nilai terukur di samping nilai harapan.</li><li>Kalau ada yang salah, persempit: cabut perangkat, ukur tanpa daya (Ω).</li><li>Sebutkan komponen dan jenis kerusakan. Jangan perbaiki sebelum pelatih melihat buktinya.</li><li>Perbaiki, lalu ukur lagi dan tulis nilai baru.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Table: expected vs measured for each fault</li><li>A scope screenshot of the clock and of the I2C lines</li><li>Part and fault type for each fault</li><li>Values after the repair</li></ul>
+<ul class="box" lang="ar"><li>جدول: المتوقع مقابل المقيس لكل عطل</li><li>لقطة أوسيلوسكوب للساعة وخطي I2C</li><li>القطعة ونوع العطل لكل عطل</li><li>القيم بعد الإصلاح</li></ul>
+<ul class="box" lang="id"><li>Tabel: harapan vs terukur untuk tiap kerusakan</li><li>Screenshot scope untuk clock dan jalur I2C</li><li>Komponen dan jenis kerusakan tiap kerusakan</li><li>Nilai setelah perbaikan</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Method</span><span lang="ar">الطريقة</span><span lang="id">Metode</span></td><td><span lang="en">follows the order power, reset, clock, inputs, outputs, buses</span><span lang="ar">يتبع الترتيب: تغذية، reset، ساعة، مداخل، مخارج، نواقل</span><span lang="id">mengikuti urutan daya, reset, clock, input, output, bus</span></td><td class="sc"></td></tr><tr><td><span lang="en">Evidence</span><span lang="ar">الدليل</span><span lang="id">Bukti</span></td><td><span lang="en">expected and measured values, units, screenshots</span><span lang="ar">قيم متوقعة ومقيسة، وحدات، لقطات</span><span lang="id">nilai harapan dan terukur, satuan, screenshot</span></td><td class="sc"></td></tr><tr><td><span lang="en">Diagnosis</span><span lang="ar">التشخيص</span><span lang="id">Diagnosis</span></td><td><span lang="en">part and type correct for all three faults</span><span lang="ar">القطعة والنوع صحيحان للأعطال الثلاثة</span><span lang="id">komponen dan jenis benar untuk ketiga kerusakan</span></td><td class="sc"></td></tr><tr><td><span lang="en">Safety</span><span lang="ar">السلامة</span><span lang="id">Keselamatan</span></td><td><span lang="en">probe ground clip placed safely, nothing shorted by the probe</span><span lang="ar">مشبك أرضي المجس موضوع بأمان، لا قصر بالمجس</span><span lang="id">klip ground probe aman, tidak ada yang dikorsletkan probe</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en"><span class="std">Levels and limits: from the datasheet of the part. Trainer: check the board and the faults before the lesson.</span></p>
+<p class="js-std" lang="ar"><span class="std">المستويات والحدود: من الـ datasheet للقطعة. المدرب: افحص اللوحة والأعطال قبل الدرس.</span></p>
+<p class="js-std" lang="id"><span class="std">Level dan batas: dari datasheet komponen. Pelatih: cek papan dan kerusakannya sebelum pelajaran.</span></p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="faults-6"></span></p>
+<ul class="checklist" data-key="faults-6">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The scope shows a different clock from the code?</span><span class="fix">Check the fuse bits or the clock setting (internal vs crystal). Compare with the datasheet.</span></span><span lang="ar"><span class="q">الأوسيلوسكوب يظهر ساعة غير ما في الكود؟</span><span class="fix">افحص fuse bits أو إعداد الساعة (داخلية أم كريستال). قارن مع الـ datasheet.</span></span><span lang="id"><span class="q">Scope menunjukkan clock yang beda dari kode?</span><span class="fix">Cek fuse bit atau pengaturan clock (internal atau kristal). Bandingkan dengan datasheet.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The meter says 2.5 V on a signal pin?</span><span class="fix">It is probably a fast signal, and the meter averages. Look with the scope.</span></span><span lang="ar"><span class="q">المقياس يقرأ 2.5 V على طرف إشارة؟</span><span class="fix">غالباً إشارة سريعة والمقياس يأخذ المتوسط. انظر بالأوسيلوسكوب.</span></span><span lang="id"><span class="q">Meter menunjukkan 2,5 V di pin sinyal?</span><span class="fix">Mungkin sinyal cepat dan meter merata-ratakan. Lihat dengan scope.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">An I2C line is low and you do not know why?</span><span class="fix">Unplug the devices one by one. When the line goes high, the last device you removed, or its wire, is the cause.</span></span><span lang="ar"><span class="q">خط I2C منخفض ولا تعرف السبب؟</span><span class="fix">افصل الأجهزة واحداً واحداً. عندما يرتفع الخط فآخر جهاز أزلته أو سلكه هو السبب.</span></span><span lang="id"><span class="q">Jalur I2C low dan tidak tahu sebabnya?</span><span class="fix">Cabut perangkat satu per satu. Saat jalur jadi high, perangkat terakhir yang dicabut, atau kabelnya, penyebabnya.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The chip is hot?</span><span class="fix">Switch off. Look for a reversed part or a short, and check the supply with the current limit before you try again.</span></span><span lang="ar"><span class="q">الشريحة ساخنة؟</span><span class="fix">افصل التغذية. ابحث عن قطعة معكوسة أو قصر، وافحص التغذية بحد التيار قبل أن تحاول مرة أخرى.</span></span><span lang="id"><span class="q">Chip panas?</span><span class="fix">Matikan. Cari komponen terbalik atau korsleting, dan cek catu dengan batas arus sebelum mencoba lagi.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="5-modification.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">5. Modify a circuit</span><span lang="ar">5. عدّل دائرة</span><span lang="id">5. Modifikasi rangkaian</span></a>
+    <a class="next" href="7-mock-test.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">7. Mock test: competition format</span><span lang="ar">7. اختبار تجريبي: صيغة المسابقة</span><span lang="id">7. Uji coba: format lomba</span></a>
+  </nav>
+  <footer><span lang="en">Fault finding</span><span lang="ar">إيجاد الأعطال</span><span lang="id">Fault finding</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="6-digital-faults.js"></script>
+</body>
+</html>

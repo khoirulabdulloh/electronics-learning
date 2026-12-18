@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="البصمات من الـ datasheet" data-title-id="Footprint dari datasheet">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Footprints from a datasheet</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span></a></span>
+    <span class="crumb"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+      <h1><span lang="en">Footprints from a datasheet</span><span lang="ar">البصمات من الـ datasheet</span><span lang="id">Footprint dari datasheet</span></h1>
+<p lang="en">Read a package drawing and build a symbol and a footprint yourself. <mark>Draw pads from numbers, find five mistakes and match the real part.</mark></p>
+<p lang="ar">اقرأ رسم الحزمة وابنِ الرمز والبصمة بنفسك. <mark>ارسم الوسادات من الأرقام، واعثر على خمسة أخطاء، وطابق القطعة الحقيقية.</mark></p>
+<p lang="id">Baca gambar kemasan dan buat simbol serta footprint sendiri. <mark>Gambar pad dari angka, temukan lima kesalahan dan cocokkan dengan komponen asli.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="200" rx="12" fill="#1F6E43"/><g fill="#D9B54A"><rect x="104" y="40" width="22" height="20"/><circle cx="115" cy="80" r="10"/><circle cx="115" cy="110" r="10"/><circle cx="115" cy="140" r="10"/><circle cx="225" cy="50" r="10"/><circle cx="225" cy="80" r="10"/><circle cx="225" cy="110" r="10"/><circle cx="225" cy="140" r="10"/></g><g fill="#0F1722"><circle cx="115" cy="80" r="4"/><circle cx="115" cy="110" r="4"/><circle cx="115" cy="140" r="4"/><circle cx="225" cy="50" r="4"/><circle cx="225" cy="80" r="4"/><circle cx="225" cy="110" r="4"/><circle cx="225" cy="140" r="4"/><circle cx="115" cy="50" r="4"/></g><rect x="140" y="36" width="70" height="128" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="152" cy="48" r="4" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="1.5"><path d="M86 50 V80 M82 50 H90 M82 80 H90"/></g><text x="78" y="70" font-size="12" font-weight="700" fill="#fff" text-anchor="end">2.54</text><text x="115" y="188" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">1</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A footprint is a promise: the copper on the board will match the real part. If the promise is wrong, the part does not fit, and you cannot fix a printed board with a pen. <b>The datasheet drawing is the only truth.</b></p>
+<p class="lead" lang="ar">البصمة وعد: النحاس على اللوحة سيطابق القطعة الحقيقية. إذا كان الوعد خاطئاً فلن تدخل القطعة، ولا يمكن إصلاح لوحة مطبوعة بقلم. <b>رسم الـ datasheet هو الحقيقة الوحيدة.</b></p>
+<p class="lead" lang="id">Footprint adalah janji: tembaga di papan akan cocok dengan komponen asli. Kalau janjinya salah, komponen tidak masuk, dan papan yang sudah dicetak tidak bisa diperbaiki dengan pulpen. <b>Gambar di datasheet adalah satu-satunya kebenaran.</b></p>
+<div class="why-grid" lang="en"><div><b>Library parts can be wrong</b><span>A footprint from the internet may be for another package size. Always compare it with the datasheet.</span></div><div><b>Pin 1 decides everything</b><span>One mirrored pin numbering turns the whole chip around.</span></div><div><b>Holes need room</b><span>A hole that is too small stops the part. A hole that is too big makes a weak joint.</span></div><div><b>Competition task</b><span>Tasks often give a part that is not in the library. You must build it from the dimension drawing.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>قطع المكتبة قد تكون خاطئة</b><span>بصمة من الإنترنت قد تكون لحجم حزمة آخر. قارنها دائماً مع الـ datasheet.</span></div><div><b>الطرف 1 يقرر كل شيء</b><span>ترقيم واحد معكوس يقلب الشريحة كلها.</span></div><div><b>الثقوب تحتاج مجالاً</b><span>ثقب صغير جداً يمنع القطعة. وثقب كبير جداً يعطي لحاماً ضعيفاً.</span></div><div><b>مهمة المسابقة</b><span>المهام تعطي غالباً قطعة ليست في المكتبة. يجب أن تبنيها من رسم الأبعاد.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Part library bisa salah</b><span>Footprint dari internet bisa untuk ukuran kemasan lain. Selalu bandingkan dengan datasheet.</span></div><div><b>Pin 1 menentukan segalanya</b><span>Satu penomoran yang terbalik memutar seluruh chip.</span></div><div><b>Lubang perlu ruang</b><span>Lubang terlalu kecil menahan komponen. Lubang terlalu besar membuat solder lemah.</span></div><div><b>Soal lomba</b><span>Soal sering memberi komponen yang tidak ada di library. Kamu harus membuatnya dari gambar dimensi.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Symbol</strong> – the drawing of the part in the schematic, with pin names and numbers.</li><li><strong>Land pattern</strong> – another name for footprint: the copper shapes where the part is soldered.</li><li><strong>Pitch</strong> – the distance from the centre of one pin to the centre of the next. DIP 2.54 mm, SOIC 1.27 mm.</li><li><strong>Row spacing</strong> – the distance between the two rows of pins. DIP is 7.62 mm (300 mil).</li><li><strong>BSC</strong> – basic dimension: an exact number with no tolerance, like pitch 1.27 BSC.</li><li><strong>Drill (hole) size</strong> – the finished hole diameter for a through-hole pin.</li><li><strong>Annular ring</strong> – the copper ring left around a hole. Too thin and it breaks.</li><li><strong>Courtyard</strong> – an empty box around the part. Other parts must stay outside it.</li><li><strong>Pin 1 marker</strong> – a square pad and a dot on the silkscreen that show where pin 1 is.</li></ul>
+<ul class="words" lang="ar"><li><strong>الرمز (symbol)</strong> – رسم القطعة في المخطط مع أسماء الأطراف وأرقامها.</li><li><strong>نمط الوسادات (land pattern)</strong> – اسم آخر للبصمة: أشكال النحاس التي تُلحم عليها القطعة.</li><li><strong>المسافة بين الأطراف (pitch)</strong> – المسافة من مركز طرف إلى مركز الطرف التالي. ‏DIP ‏2.54 mm و SOIC ‏1.27 mm.</li><li><strong>المسافة بين الصفين</strong> – المسافة بين صفّي الأطراف. ‏DIP ‏7.62 mm (300 mil).</li><li><strong>BSC</strong> – بُعد أساسي: رقم دقيق بلا تفاوت، مثل pitch ‏1.27 BSC.</li><li><strong>حجم الثقب</strong> – قطر الثقب النهائي للطرف العابر.</li><li><strong>الحلقة النحاسية (annular ring)</strong> – حلقة النحاس حول الثقب. إذا كانت رفيعة جداً تنكسر.</li><li><strong>الفناء (courtyard)</strong> – صندوق فارغ حول القطعة. يجب أن تبقى القطع الأخرى خارجه.</li><li><strong>علامة الطرف 1</strong> – وسادة مربعة ونقطة على الطباعة تبيّن موضع الطرف 1.</li></ul>
+<ul class="words" lang="id"><li><strong>Simbol</strong> – gambar komponen di skema, dengan nama dan nomor pin.</li><li><strong>Land pattern</strong> – nama lain footprint: bentuk tembaga tempat komponen disolder.</li><li><strong>Pitch</strong> – jarak dari tengah satu kaki ke tengah kaki berikutnya. DIP 2,54 mm, SOIC 1,27 mm.</li><li><strong>Jarak antar baris</strong> – jarak antara dua baris kaki. DIP 7,62 mm (300 mil).</li><li><strong>BSC</strong> – dimensi dasar: angka pas tanpa toleransi, misalnya pitch 1,27 BSC.</li><li><strong>Ukuran lubang (drill)</strong> – diameter lubang jadi untuk kaki through-hole.</li><li><strong>Annular ring</strong> – cincin tembaga di sekeliling lubang. Terlalu tipis akan patah.</li><li><strong>Courtyard</strong> – kotak kosong di sekeliling komponen. Komponen lain harus di luar kotak itu.</li><li><strong>Penanda pin 1</strong> – pad persegi dan titik di silkscreen yang menunjukkan posisi pin 1.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Build a chip footprint from three numbers. Choose the package and the number of pins. The page draws the pads and gives the coordinates of each pin. Pin 1 is at X = 0, Y = 0.</p>
+<p class="lead" lang="ar">ابنِ بصمة شريحة من ثلاثة أرقام. اختر الحزمة وعدد الأطراف. الصفحة ترسم الوسادات وتعطي إحداثيات كل طرف. الطرف 1 عند X = 0 و Y = 0.</p>
+<p class="lead" lang="id">Buat footprint chip dari tiga angka. Pilih kemasan dan jumlah pin. Halaman menggambar pad dan memberi koordinat tiap pin. Pin 1 ada di X = 0, Y = 0.</p>
+<div class="lab"><div id="fpTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Make a footprint in this order: <b>read the drawing, write the numbers, place pin 1, copy the pitch, check the holes, mark pin 1, draw the courtyard</b>.</p>
+<p class="lead" lang="ar">ابنِ البصمة بهذا الترتيب: <b>اقرأ الرسم، اكتب الأرقام، ضع الطرف 1، انسخ المسافة، افحص الثقوب، علّم الطرف 1، ارسم الفناء</b>.</p>
+<p class="lead" lang="id">Buat footprint dengan urutan ini: <b>baca gambar, tulis angkanya, taruh pin 1, salin pitch, cek lubang, tandai pin 1, gambar courtyard</b>.</p>
+<ol class="steps" lang="en"><li>Open the datasheet page called <i>package outline</i> or <i>mechanical data</i>. Take the top view and the side view.</li><li>Write down: pin count, pitch (e), row spacing or lead span, lead width and thickness. Note which numbers are BSC.</li><li>Put pin 1 at the origin. Number the pins counter-clockwise, seen from the top: down the left side, then up the right side.</li><li>Copy the pitch exactly: pad k is at Y = (k − 1) × pitch. Never measure it on the screen.</li><li>Through-hole: choose the hole and the pad (see the rule below). Surface mount: choose the pad length and width from the land pattern in the datasheet.</li><li>Make pin 1 square and add a dot on the silkscreen. Draw the part outline and the courtyard.</li><li>Check: print the footprint 1:1 on paper and put the real part on it.</li></ol>
+<ol class="steps" lang="ar"><li>افتح صفحة الـ datasheet المسماة <i>package outline</i> أو <i>mechanical data</i>. خذ المنظر العلوي والجانبي.</li><li>اكتب: عدد الأطراف، والمسافة e، والمسافة بين الصفين أو امتداد الأطراف، وعرض الطرف وسماكته. دوّن أي الأرقام BSC.</li><li>ضع الطرف 1 عند نقطة الأصل. رقّم الأطراف عكس عقارب الساعة من الأعلى: نزولاً على اليسار ثم صعوداً على اليمين.</li><li>انسخ المسافة بدقة: الوسادة k عند Y = (k − 1) × pitch. لا تقسها على الشاشة أبداً.</li><li>الثقب العابر: اختر الثقب والوسادة (انظر القاعدة أدناه). التركيب السطحي: اختر طول الوسادة وعرضها من land pattern في الـ datasheet.</li><li>اجعل الطرف 1 مربعاً وأضف نقطة على الطباعة. ارسم حدود القطعة والفناء.</li><li>افحص: اطبع البصمة بمقياس 1:1 على الورق وضع القطعة الحقيقية عليها.</li></ol>
+<ol class="steps" lang="id"><li>Buka halaman datasheet bernama <i>package outline</i> atau <i>mechanical data</i>. Ambil gambar atas dan samping.</li><li>Tulis: jumlah pin, pitch (e), jarak baris atau lead span, lebar dan tebal kaki. Catat angka mana yang BSC.</li><li>Taruh pin 1 di titik asal. Beri nomor berlawanan arah jarum jam dari atas: turun di sisi kiri, lalu naik di sisi kanan.</li><li>Salin pitch persis: pad k ada di Y = (k − 1) × pitch. Jangan mengukur di layar.</li><li>Through-hole: pilih lubang dan pad (lihat aturan di bawah). Surface mount: pilih panjang dan lebar pad dari land pattern di datasheet.</li><li>Buat pin 1 persegi dan tambahkan titik di silkscreen. Gambar garis luar komponen dan courtyard.</li><li>Cek: cetak footprint skala 1:1 di kertas dan taruh komponen aslinya di atasnya.</li></ol>
+<h3><span lang="en">Rules of thumb for through-hole</span><span lang="ar">قواعد تقريبية للثقب العابر</span><span lang="id">Aturan praktis untuk through-hole</span></h3>
+<pre class="want">lead diagonal d = √(width² + thickness²)      (round lead: d = diameter)
+hole  = d + 0.2 … 0.3 mm
+pad   = hole + 2 × annular ring      (ring ≥ 0.25 mm is a good start)</pre>
+<div class="scroll"><table class="ltr" style="min-width:520px"><thead><tr><th><span lang="en">Package</span><span lang="ar">الحزمة</span><span lang="id">Kemasan</span></th><th><span lang="en">Pitch</span><span lang="ar">المسافة</span><span lang="id">Pitch</span></th><th><span lang="en">Row spacing</span><span lang="ar">بين الصفين</span><span lang="id">Jarak baris</span></th><th><span lang="en">Pin 1 and numbers</span><span lang="ar">الطرف 1 والترقيم</span><span lang="id">Pin 1 dan nomor</span></th></tr></thead><tbody><tr><td>DIP-8 / 14 / 16</td><td>2.54 mm</td><td>7.62 mm</td><td><span lang="en">1 top left, then down</span><span lang="ar">1 أعلى اليسار ثم نزولاً</span><span lang="id">1 kiri atas, lalu turun</span></td></tr><tr><td>SOIC-8 / 14 / 16</td><td>1.27 mm</td><td><span lang="en">≈ 5.2 mm (pad centres)</span><span lang="ar">≈ 5.2 mm (مراكز الوسادات)</span><span lang="id">≈ 5,2 mm (tengah pad)</span></td><td><span lang="en">same as DIP</span><span lang="ar">مثل DIP</span><span lang="id">sama dengan DIP</span></td></tr><tr><td>TO-220</td><td>2.54 mm</td><td>–</td><td><span lang="en">1 left, seen from the front</span><span lang="ar">1 يسار، من الأمام</span><span lang="id">1 kiri, dilihat dari depan</span></td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>The datasheet wins</strong>The numbers above are typical. Land pattern names and sizes follow IPC-7351; each chip maker also gives a recommended land pattern. Use the maker's drawing when the task gives it. <span class="std">trainer: check the current edition</span></p>
+<p class="note" lang="ar"><strong>الـ datasheet يفوز</strong>الأرقام أعلاه نموذجية. أسماء وأحجام land pattern تتبع IPC-7351؛ وكل مصنّع يعطي أيضاً land pattern موصى به. استخدم رسم المصنّع عندما تعطيه المهمة. <span class="std">المدرب: تحقّق من الإصدار الحالي</span></p>
+<p class="note" lang="id"><strong>Datasheet yang menang</strong>Angka di atas adalah nilai umum. Nama dan ukuran land pattern mengikuti IPC-7351; tiap pembuat chip juga memberi land pattern yang disarankan. Pakai gambar pembuat chip kalau soal memberikannya. <span class="std">pelatih: cek edisi terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which pin is across? (middle school)</span><span lang="ar">أي طرف في المقابل؟ (المرحلة المتوسطة)</span><span lang="id">Pin mana yang di seberang? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Surface-mount land pattern (vocational school)</span><span lang="ar">land pattern للتركيب السطحي (المدرسة المهنية)</span><span lang="id">Land pattern surface mount (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Review a footprint like a judge (university and competitions)</span><span lang="ar">راجع بصمة مثل الحَكَم (الجامعة والمسابقات)</span><span lang="id">Review footprint seperti juri (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> D6 – <span lang="en">A TO-220 part from the datasheet</span><span lang="ar">قطعة TO-220 من الـ datasheet</span><span lang="id">Komponen TO-220 dari datasheet</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> make the symbol and the footprint of a 5 V regulator in a TO-220 package (3 pins, pitch 2.54 mm) from its datasheet, then use it on the board.</p>
+<p lang="ar"><b>الهدف:</b> اصنع الرمز والبصمة لمنظم 5 V في حزمة TO-220 (3 أطراف، المسافة 2.54 mm) من الـ datasheet، ثم استخدمه على اللوحة.</p>
+<p lang="id"><b>Tujuan:</b> buat simbol dan footprint regulator 5 V kemasan TO-220 (3 pin, pitch 2,54 mm) dari datasheetnya, lalu pakai di papan.</p>
+<p lang="en"><b>Time:</b> 60 minutes. Use only numbers from the datasheet of the part you have in your hand.</p>
+<p lang="ar"><b>الوقت:</b> 60 دقيقة. استخدم فقط أرقاماً من الـ datasheet للقطعة التي بيدك.</p>
+<p lang="id"><b>Waktu:</b> 60 menit. Pakai hanya angka dari datasheet komponen yang ada di tanganmu.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>PC with the schematic and PCB program</li><li>the datasheet (PDF) and one real part</li><li>calipers or a ruler</li></ul>
+<ul class="plain" lang="ar"><li>حاسوب فيه برنامج المخطط والـ PCB</li><li>الـ datasheet (PDF) وقطعة حقيقية</li><li>قدمة قياس أو مسطرة</li></ul>
+<ul class="plain" lang="id"><li>PC dengan program skema dan PCB</li><li>datasheet (PDF) dan satu komponen asli</li><li>jangka sorong atau penggaris</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Write the table: pin names, pitch, lead width and thickness, hole size, pad size.</li><li>Make the symbol: pin numbers must match the datasheet (IN, GND, OUT).</li><li>Make the footprint with pin 1 square. Add the outline and the courtyard.</li><li>Link the symbol to the footprint (pin 1 = pad 1, and so on).</li><li>Print the footprint 1:1 and push the real part onto the paper.</li></ol>
+<ol class="plain" lang="ar"><li>اكتب الجدول: أسماء الأطراف، المسافة، عرض الطرف وسماكته، حجم الثقب والوسادة.</li><li>اصنع الرمز: أرقام الأطراف يجب أن تطابق الـ datasheet (IN و GND و OUT).</li><li>اصنع البصمة والطرف 1 مربع. أضف الحدود والفناء.</li><li>اربط الرمز بالبصمة (الطرف 1 = الوسادة 1 وهكذا).</li><li>اطبع البصمة 1:1 وادفع القطعة الحقيقية على الورقة.</li></ol>
+<ol class="plain" lang="id"><li>Tulis tabelnya: nama pin, pitch, lebar dan tebal kaki, ukuran lubang, ukuran pad.</li><li>Buat simbol: nomor pin harus sama dengan datasheet (IN, GND, OUT).</li><li>Buat footprint dengan pin 1 persegi. Tambahkan outline dan courtyard.</li><li>Hubungkan simbol ke footprint (pin 1 = pad 1, dan seterusnya).</li><li>Cetak footprint 1:1 dan tusukkan komponen asli ke kertas.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Table of dimensions with the page number of the datasheet</li><li>Screenshot of the symbol and the footprint</li><li>Photo of the real part on the 1:1 print</li></ul>
+<ul class="box" lang="ar"><li>جدول الأبعاد مع رقم صفحة الـ datasheet</li><li>لقطة للرمز والبصمة</li><li>صورة للقطعة الحقيقية على الطباعة 1:1</li></ul>
+<ul class="box" lang="id"><li>Tabel dimensi dengan nomor halaman datasheet</li><li>Screenshot simbol dan footprint</li><li>Foto komponen asli di atas cetakan 1:1</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Numbers</span><span lang="ar">الأرقام</span><span lang="id">Angka</span></td><td><span lang="en">every number comes from the datasheet, with its page</span><span lang="ar">كل رقم من الـ datasheet مع صفحته</span><span lang="id">setiap angka dari datasheet, lengkap dengan halamannya</span></td><td class="sc"></td></tr><tr><td><span lang="en">Pins</span><span lang="ar">الأطراف</span><span lang="id">Pin</span></td><td><span lang="en">pin 1 square, numbers match the symbol and the datasheet</span><span lang="ar">الطرف 1 مربع والأرقام تطابق الرمز والـ datasheet</span><span lang="id">pin 1 persegi, nomor cocok dengan simbol dan datasheet</span></td><td class="sc"></td></tr><tr><td><span lang="en">Fit</span><span lang="ar">الملاءمة</span><span lang="id">Kecocokan</span></td><td><span lang="en">the real part fits the 1:1 print without force</span><span lang="ar">القطعة الحقيقية تدخل في الطباعة 1:1 بلا قوة</span><span lang="id">komponen asli masuk ke cetakan 1:1 tanpa dipaksa</span></td><td class="sc"></td></tr><tr><td><span lang="en">Extras</span><span lang="ar">الإضافات</span><span lang="id">Tambahan</span></td><td><span lang="en">outline, courtyard and silkscreen are on the right layers</span><span lang="ar">الحدود والفناء والطباعة على الطبقات الصحيحة</span><span lang="id">outline, courtyard dan silkscreen di layer yang benar</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Land pattern sizes: IPC-7351 as a guide; the maker's drawing wins. Trainer: check the current edition.</p>
+<p class="js-std" lang="ar">أحجام land pattern: ‏IPC-7351 كدليل؛ رسم المصنّع يفوز. المدرب: تحقّق من الإصدار الحالي.</p>
+<p class="js-std" lang="id">Ukuran land pattern: IPC-7351 sebagai panduan; gambar pembuat chip yang menang. Pelatih: cek edisi terbaru.</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="design-6"></span></p>
+<ul class="checklist" data-key="design-6">
+<li><label><input type="checkbox"><span lang="en"><span class="q">The part does not fit the holes?</span><span class="fix">Compare the real lead with the hole: use the lead diagonal + 0.2 to 0.3 mm. Measure the pitch over 10 pins (it is easier) and divide.</span></span><span lang="ar"><span class="q">القطعة لا تدخل الثقوب؟</span><span class="fix">قارن الطرف الحقيقي بالثقب: استخدم قطر الطرف + 0.2 إلى 0.3 mm. قِس المسافة على 10 أطراف (أسهل) واقسم.</span></span><span lang="id"><span class="q">Komponen tidak masuk lubang?</span><span class="fix">Bandingkan kaki asli dengan lubang: pakai diagonal kaki + 0,2 sampai 0,3 mm. Ukur pitch di 10 pin (lebih mudah) lalu bagi.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The chip is turned around?</span><span class="fix">Check pin 1: square pad, dot on the silkscreen, and numbers counter-clockwise from the top.</span></span><span lang="ar"><span class="q">الشريحة مقلوبة؟</span><span class="fix">افحص الطرف 1: وسادة مربعة ونقطة على الطباعة والأرقام عكس عقارب الساعة من الأعلى.</span></span><span lang="id"><span class="q">Chip terbalik?</span><span class="fix">Cek pin 1: pad persegi, titik di silkscreen, dan nomor berlawanan arah jarum jam dari atas.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The pads are too close and bridge?</span><span class="fix">The gap between pads is pitch − pad width. For SOIC (1.27 mm) keep it at least 0.3 mm. Check the DRC.</span></span><span lang="ar"><span class="q">الوسادات قريبة وتتلامس؟</span><span class="fix">الفراغ بين الوسادات = pitch − عرض الوسادة. في SOIC (‏1.27 mm) أبقه 0.3 mm على الأقل. افحص DRC.</span></span><span lang="id"><span class="q">Pad terlalu dekat dan menjembatani?</span><span class="fix">Celah antar pad = pitch − lebar pad. Untuk SOIC (1,27 mm) jaga minimal 0,3 mm. Cek DRC.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The symbol and the footprint do not match?</span><span class="fix">Open the pin table: pin number in the symbol must be the pad number in the footprint. Pin names are only labels.</span></span><span lang="ar"><span class="q">الرمز والبصمة لا يتطابقان؟</span><span class="fix">افتح جدول الأطراف: رقم الطرف في الرمز يجب أن يكون رقم الوسادة في البصمة. الأسماء مجرد تسميات.</span></span><span lang="id"><span class="q">Simbol dan footprint tidak cocok?</span><span class="fix">Buka tabel pin: nomor pin di simbol harus sama dengan nomor pad di footprint. Nama pin hanya label.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="5-pcb-basics.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">5. PCB basics</span><span lang="ar">5. أساسيات اللوحة المطبوعة PCB</span><span lang="id">5. Dasar PCB</span></a>
+    <a class="next" href="7-pcb-production.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">7. PCB 2: ready for production</span><span lang="ar">7. PCB 2: جاهزة للإنتاج</span><span lang="id">7. PCB 2: siap produksi</span></a>
+  </nav>
+  <footer><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="6-footprints-from-datasheet.js"></script>
+</body>
+</html>

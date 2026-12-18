@@ -24,9 +24,9 @@ You do not need a GitHub account or any download to use the lessons.
 |---|---|---|
 | `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, op-amps, 555 and PWM, digital logic | Modules 1–6 done; older lessons 1–2 (English only) |
 | `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
-| `design/` | Circuit design (English, العربية, Indonesia): read and draw schematics, LTspice, PCB basics | Modules 1–5 done; 6 symbols/footprints from a datasheet, 7 PCB for production planned |
-| `assembly/` | Assembly (English, العربية, Indonesia): IPC standards, through-hole soldering, cleaning, testing | Modules 1–4 done; 5 SMD, 6 wires and connectors planned |
-| `faults/` | Fault finding and repair (English, العربية, Indonesia): expected values, finding faults, evidence, repair, modification | Modules 1–5 done; 6 digital faults, 7 mock test planned |
+| `design/` | Circuit design (English, العربية, Indonesia): read and draw schematics, LTspice, PCB basics | Modules 1–7 done |
+| `assembly/` | Assembly (English, العربية, Indonesia): IPC standards, through-hole soldering, cleaning, testing | Modules 1–6 done |
+| `faults/` | Fault finding and repair (English, العربية, Indonesia): expected values, finding faults, evidence, repair, modification | Modules 1–7 done |
 | `arduino/` | Arduino (English, العربية, Indonesia): from installing the IDE to final projects | Parts 0–6 done (complete) |
 | `contest/` | Contest prep (English, العربية, Indonesia): marking scheme and evidence format, task map to the lessons, timed mock test with printable sheet; one data file per year in `contest/maps/` | Modules 1–3 done (WSC2024 data) |
 | `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL, SPI, UART, ADC and DAC | Modules 1–8 done |

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="PCB 2: جاهزة للإنتاج" data-title-id="PCB 2: siap produksi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>PCB 2: ready for production</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/practice.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span></a></span>
+    <span class="crumb"><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></span>
+  </div>
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></span>
+      <h1><span lang="en">PCB 2: ready for production</span><span lang="ar">PCB 2: جاهزة للإنتاج</span><span lang="id">PCB 2: siap produksi</span></h1>
+<p lang="en">Copper pour, thermal relief, placing parts by coordinates and checking Gerber files. <mark>Find pour mistakes, convert coordinates and check a file package before it goes to the factory.</mark></p>
+<p lang="ar">سكب النحاس والتخفيف الحراري ووضع القطع بالإحداثيات وفحص ملفات Gerber. <mark>اعثر على أخطاء السكب، وحوّل الإحداثيات، وافحص حزمة الملفات قبل إرسالها إلى المصنع.</mark></p>
+<p lang="id">Copper pour, thermal relief, menempatkan komponen dengan koordinat dan memeriksa file Gerber. <mark>Temukan kesalahan pour, konversi koordinat dan periksa paket file sebelum dikirim ke pabrik.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="320" height="200" rx="12" fill="#1F6E43"/><rect x="30" y="30" width="280" height="160" fill="#2E8B57"/><g fill="#1F6E43"><circle cx="110" cy="100" r="22"/><circle cx="230" cy="130" r="22"/></g><g stroke="#2E8B57" stroke-width="7"><path d="M88 100 H132 M110 78 V122 M208 130 H252 M230 108 V152" /></g><g fill="#D9B54A"><circle cx="110" cy="100" r="11"/><circle cx="230" cy="130" r="11"/></g><g fill="#0F1722"><circle cx="110" cy="100" r="4"/><circle cx="230" cy="130" r="4"/></g><path d="M10 210 V10" stroke="#fff" stroke-width="0"/><g stroke="#fff" stroke-width="2"><path d="M30 190 V160 M30 190 H60"/></g><text x="66" y="188" font-size="12" font-weight="800" fill="#fff">0,0</text><rect x="224" y="168" width="96" height="30" rx="6" fill="#fff"/><text x="272" y="188" font-size="13" font-weight="800" fill="#1E8C5A" text-anchor="middle">Gerber ✓</text></svg>
+    </div>
+  </header>
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A board that passes DRC can still be made wrong. <b>The factory sees only your files, and the assembler sees only your coordinates.</b> This module is the last check before you send the board.</p>
+<p class="lead" lang="ar">لوحة تجتاز DRC قد تُصنع خطأً مع ذلك. <b>المصنع يرى ملفاتك فقط، والمُجمّع يرى إحداثياتك فقط.</b> هذه الوحدة هي الفحص الأخير قبل إرسال اللوحة.</p>
+<p class="lead" lang="id">Papan yang lolos DRC masih bisa dibuat salah. <b>Pabrik hanya melihat file-mu, dan perakit hanya melihat koordinatmu.</b> Modul ini adalah pemeriksaan terakhir sebelum papan dikirim.</p>
+<div class="why-grid" lang="en"><div><b>Copper pour saves etching</b><span>A big GND area is less noise and less chemicals. But it needs rules.</span></div><div><b>Heat runs away</b><span>A pad inside a big pour loses heat. The solder will not melt well. Thermal relief fixes that.</span></div><div><b>Coordinates are exact</b><span>Tasks say: J1 at X = 5, Y = 25. One wrong origin moves every part.</span></div><div><b>Files can lie</b><span>Mirrored layers, missing outline or inches instead of mm are common. Look at the files in a viewer.</span></div></div>
+<div class="why-grid" lang="ar"><div><b>سكب النحاس يوفّر الحفر</b><span>مساحة GND كبيرة تعني ضجيجاً أقل ومواد كيميائية أقل. لكنها تحتاج قواعد.</span></div><div><b>الحرارة تهرب</b><span>وسادة داخل سكب كبير تفقد الحرارة. اللحام لا ينصهر جيداً. التخفيف الحراري يعالج ذلك.</span></div><div><b>الإحداثيات دقيقة</b><span>المهام تقول: ‏J1 عند X = 5 و Y = 25. نقطة أصل خاطئة تزيح كل القطع.</span></div><div><b>الملفات قد تخدع</b><span>طبقات معكوسة أو حدود مفقودة أو بوصات بدل mm أخطاء شائعة. انظر إلى الملفات في عارض.</span></div></div>
+<div class="why-grid" lang="id"><div><b>Pour tembaga menghemat etching</b><span>Area GND besar berarti noise lebih kecil dan bahan kimia lebih sedikit. Tapi perlu aturan.</span></div><div><b>Panas lari</b><span>Pad di dalam pour besar kehilangan panas. Solder sulit meleleh. Thermal relief mengatasinya.</span></div><div><b>Koordinat itu pasti</b><span>Soal bilang: J1 di X = 5, Y = 25. Satu titik asal yang salah menggeser semua komponen.</span></div><div><b>File bisa menipu</b><span>Layer terbalik, outline hilang atau inci bukan mm itu sering. Lihat file di viewer.</span></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<ul class="words" lang="en"><li><strong>Copper pour</strong> – a copper area (fill) connected to one net, usually GND.</li><li><strong>Thermal relief</strong> – thin spokes between a pad and the pour, so heat stays at the pad.</li><li><strong>Spoke</strong> – one thin copper bridge of a thermal relief. Usually four per pad.</li><li><strong>Island</strong> – a piece of copper that touches nothing. It can act like an antenna or break away.</li><li><strong>Origin</strong> – the point X = 0, Y = 0 of the coordinates. Bottom-left corner, or the centre.</li><li><strong>Gerber</strong> – the standard file for one layer (copper, mask, silkscreen, outline).</li><li><strong>Drill file</strong> – all hole positions and sizes. Often called Excellon.</li><li><strong>Board outline</strong> – the line that shows where the factory cuts the board.</li><li><strong>Rotation</strong> – turning a part. Positive is counter-clockwise, seen from the top.</li></ul>
+<ul class="words" lang="ar"><li><strong>سكب النحاس (pour)</strong> – مساحة نحاسية (تعبئة) موصولة بشبكة واحدة، عادةً GND.</li><li><strong>التخفيف الحراري</strong> – شعاعات رفيعة بين الوسادة والسكب، لتبقى الحرارة عند الوسادة.</li><li><strong>الشعاع (spoke)</strong> – جسر نحاسي رفيع من التخفيف الحراري. عادةً أربعة لكل وسادة.</li><li><strong>الجزيرة (island)</strong> – قطعة نحاس لا تلمس شيئاً. قد تعمل كهوائي أو تنفصل.</li><li><strong>نقطة الأصل</strong> – النقطة X = 0 و Y = 0 للإحداثيات. الزاوية السفلية اليسرى أو المركز.</li><li><strong>Gerber</strong> – الملف المعياري لطبقة واحدة (نحاس، قناع، طباعة، حدود).</li><li><strong>ملف الثقوب</strong> – مواضع وأحجام كل الثقوب. يسمى غالباً Excellon.</li><li><strong>حدود اللوحة (outline)</strong> – الخط الذي يبيّن أين يقص المصنع اللوحة.</li><li><strong>الدوران</strong> – تدوير القطعة. الموجب عكس عقارب الساعة من الأعلى.</li></ul>
+<ul class="words" lang="id"><li><strong>Copper pour</strong> – area tembaga (fill) yang tersambung ke satu net, biasanya GND.</li><li><strong>Thermal relief</strong> – jari tipis antara pad dan pour, supaya panas tetap di pad.</li><li><strong>Spoke</strong> – satu jembatan tembaga tipis dari thermal relief. Biasanya empat per pad.</li><li><strong>Island</strong> – potongan tembaga yang tidak menyentuh apa pun. Bisa jadi antena atau lepas.</li><li><strong>Titik asal (origin)</strong> – titik X = 0, Y = 0 koordinat. Sudut kiri bawah, atau tengah.</li><li><strong>Gerber</strong> – file standar untuk satu layer (tembaga, mask, silkscreen, outline).</li><li><strong>File drill</strong> – posisi dan ukuran semua lubang. Sering disebut Excellon.</li><li><strong>Outline papan</strong> – garis yang menunjukkan di mana pabrik memotong papan.</li><li><strong>Rotasi</strong> – memutar komponen. Positif berlawanan arah jarum jam dari atas.</li></ul>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Same point, two origins. Move the sliders: the page shows the point from the bottom-left corner and from the board centre. Many tasks use one, and many tools use the other.</p>
+<p class="lead" lang="ar">نفس النقطة بنقطتَي أصل. حرّك المنزلقات: تُظهر الصفحة النقطة من الزاوية السفلية اليسرى ومن مركز اللوحة. كثير من المهام تستخدم إحداهما وكثير من الأدوات تستخدم الأخرى.</p>
+<p class="lead" lang="id">Titik yang sama, dua titik asal. Geser slider: halaman menunjukkan titik dari sudut kiri bawah dan dari tengah papan. Banyak soal memakai yang satu, banyak alat memakai yang lain.</p>
+<div class="lab"><div id="coTry"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Prepare the board for the factory in this order: <b>pour, relief, rebuild, DRC, origin, export, open the files, zip</b>.</p>
+<p class="lead" lang="ar">جهّز اللوحة للمصنع بهذا الترتيب: <b>السكب، التخفيف، إعادة البناء، DRC، نقطة الأصل، التصدير، افتح الملفات، اضغط</b>.</p>
+<p class="lead" lang="id">Siapkan papan untuk pabrik dengan urutan ini: <b>pour, relief, rebuild, DRC, titik asal, ekspor, buka file, zip</b>.</p>
+<ol class="steps" lang="en"><li>Pour GND on the bottom (and top) layer. Keep it away from the board edge and from other nets by the clearance in the task.</li><li>Set thermal relief for through-hole pads: 4 spokes, each at least 0.3 mm wide (check the task).</li><li>Rebuild all pours. Look for islands and remove them, or connect them with a via.</li><li>Run DRC again. A pour can break the rules you had before.</li><li>Place the parts by the coordinates of the task. Check the origin first: bottom-left or centre.</li><li>Export Gerber (all layers + outline) and drill, in the same units, with the same origin.</li><li>Open every file in a Gerber viewer. Look at each layer, then all together.</li><li>Zip the files and name the zip as the task asks.</li></ol>
+<ol class="steps" lang="ar"><li>اسكب GND على الطبقة السفلية (والعلوية). أبعده عن حافة اللوحة وعن الشبكات الأخرى بمقدار الخلوص في المهمة.</li><li>اضبط التخفيف الحراري للوسادات العابرة: 4 شعاعات، عرض كل منها 0.3 mm على الأقل (راجع المهمة).</li><li>أعد بناء كل السكب. ابحث عن الجزر وأزلها أو صلها بثقب موصل.</li><li>شغّل DRC مرة أخرى. السكب قد يكسر القواعد التي كانت قبله.</li><li>ضع القطع حسب إحداثيات المهمة. افحص نقطة الأصل أولاً: السفلية اليسرى أم المركز.</li><li>صدّر Gerber (كل الطبقات + الحدود) وملف الثقوب بنفس الوحدات ونفس نقطة الأصل.</li><li>افتح كل ملف في عارض Gerber. انظر إلى كل طبقة ثم إلى الكل معاً.</li><li>اضغط الملفات في zip وسمِّه كما تطلب المهمة.</li></ol>
+<ol class="steps" lang="id"><li>Pour GND di layer bawah (dan atas). Jauhkan dari tepi papan dan net lain sejauh clearance di soal.</li><li>Atur thermal relief untuk pad through-hole: 4 spoke, masing-masing minimal 0,3 mm (cek soal).</li><li>Rebuild semua pour. Cari island dan hapus, atau sambungkan dengan via.</li><li>Jalankan DRC lagi. Pour bisa merusak aturan yang tadinya aman.</li><li>Taruh komponen sesuai koordinat soal. Cek titik asal dulu: kiri bawah atau tengah.</li><li>Ekspor Gerber (semua layer + outline) dan drill, dengan satuan dan titik asal yang sama.</li><li>Buka setiap file di Gerber viewer. Lihat tiap layer, lalu semuanya bersama.</li><li>Zip file-nya dan beri nama sesuai permintaan soal.</li></ol>
+<h3><span lang="en">Files of a two-layer board</span><span lang="ar">ملفات لوحة بطبقتين</span><span lang="id">File papan dua layer</span></h3>
+<div class="scroll"><table style="min-width:360px"><thead><tr><th><span lang="en">Layer</span><span lang="ar">الطبقة</span><span lang="id">Layer</span></th><th><span lang="en">Typical extension</span><span lang="ar">الامتداد المعتاد</span><span lang="id">Ekstensi umum</span></th></tr></thead><tbody><tr><td><span lang="en">Top copper</span><span lang="ar">النحاس العلوي</span><span lang="id">Tembaga atas</span></td><td>.GTL</td></tr><tr><td><span lang="en">Bottom copper</span><span lang="ar">النحاس السفلي</span><span lang="id">Tembaga bawah</span></td><td>.GBL</td></tr><tr><td><span lang="en">Top / bottom solder mask</span><span lang="ar">قناع اللحام علوي / سفلي</span><span lang="id">Solder mask atas / bawah</span></td><td>.GTS / .GBS</td></tr><tr><td><span lang="en">Top / bottom silkscreen</span><span lang="ar">الطباعة علوي / سفلي</span><span lang="id">Silkscreen atas / bawah</span></td><td>.GTO / .GBO</td></tr><tr><td><span lang="en">Board outline</span><span lang="ar">حدود اللوحة</span><span lang="id">Outline papan</span></td><td>.GKO or .GM1</td></tr><tr><td><span lang="en">Holes</span><span lang="ar">الثقوب</span><span lang="id">Lubang</span></td><td>.DRL</td></tr></tbody></table></div>
+<div class="scroll"><table class="ltr" style="min-width:420px"><thead><tr><th><span lang="en">Coordinates</span><span lang="ar">الإحداثيات</span><span lang="id">Koordinat</span></th><th><span lang="en">Formula (board W × H)</span><span lang="ar">المعادلة (اللوحة W × H)</span><span lang="id">Rumus (papan W × H)</span></th></tr></thead><tbody><tr><td><span lang="en">From bottom-left to centre</span><span lang="ar">من الزاوية السفلية اليسرى إلى المركز</span><span lang="id">Dari kiri bawah ke tengah</span></td><td>Xc = X − W/2     Yc = Y − H/2</td></tr><tr><td><span lang="en">Rotate by θ (counter-clockwise)</span><span lang="ar">دوران بزاوية θ (عكس عقارب الساعة)</span><span lang="id">Putar sudut θ (berlawanan jarum jam)</span></td><td>x′ = x·cosθ − y·sinθ     y′ = x·sinθ + y·cosθ</td></tr></tbody></table></div>
+<p class="note" lang="en"><strong>Names and settings change</strong>File names depend on the program (KiCad, Altium, EasyEDA). The factory or the task tells you what it needs. <span class="std">trainer: check the current edition</span></p>
+<p class="note" lang="ar"><strong>الأسماء والإعدادات تتغير</strong>أسماء الملفات تعتمد على البرنامج (KiCad و Altium و EasyEDA). المصنع أو المهمة تخبرك بما يلزم. <span class="std">المدرب: تحقّق من الإصدار الحالي</span></p>
+<p class="note" lang="id"><strong>Nama dan pengaturan berubah</strong>Nama file tergantung program (KiCad, Altium, EasyEDA). Pabrik atau soal memberi tahu apa yang dibutuhkan. <span class="std">pelatih: cek edisi terbaru</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<div id="t1"></div>
+<div id="t2"></div>
+<div id="t3"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+<p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+<p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+<details class="level basic">
+<summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Why a relief? (middle school)</span><span lang="ar">لماذا التخفيف؟ (المرحلة المتوسطة)</span><span lang="id">Kenapa relief? (SMP)</span></summary>
+<div class="lvl-body"><div id="l1"></div></div>
+</details>
+<details class="level mid">
+<summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A turned part (vocational school)</span><span lang="ar">قطعة مدوّرة (المدرسة المهنية)</span><span lang="id">Komponen yang diputar (SMK)</span></summary>
+<div class="lvl-body"><div id="l2"></div></div>
+</details>
+<details class="level adv">
+<summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Read a Gerber viewer report (university and competitions)</span><span lang="ar">اقرأ تقرير عارض Gerber (الجامعة والمسابقات)</span><span lang="id">Baca laporan Gerber viewer (kuliah dan lomba)</span></summary>
+<div class="lvl-body"><div id="l3"></div></div>
+</details>
+<h3><span lang="en">Lab job sheet</span><span lang="ar">ورقة عمل المختبر</span><span lang="id">Job sheet lab</span></h3>
+<div class="jobsheet">
+<div class="print-row"><button type="button" class="btn primary print-sheet"><span lang="en">🖨 Print this job sheet</span><span lang="ar">🖨 اطبع ورقة العمل هذه</span><span lang="id">🖨 Cetak job sheet ini</span></button></div>
+<h3><span lang="en">Job sheet</span><span lang="ar">ورقة عمل</span><span lang="id">Job sheet</span> D7 – <span lang="en">Production package for FB-1</span><span lang="ar">حزمة الإنتاج للوحة FB-1</span><span lang="id">Paket produksi untuk FB-1</span></h3>
+<div class="js-meta"><span><span lang="en">Name:</span><span lang="ar">الاسم:</span><span lang="id">Nama:</span></span><span><span lang="en">Class / group:</span><span lang="ar">الصف / المجموعة:</span><span lang="id">Kelas / kelompok:</span></span><span><span lang="en">Date:</span><span lang="ar">التاريخ:</span><span lang="id">Tanggal:</span></span><span><span lang="en">Time used:</span><span lang="ar">الوقت المستخدم:</span><span lang="id">Waktu dipakai:</span></span></div>
+<p lang="en"><b>Goal:</b> take your FB-1 layout from module 5 and make a production package: GND pour with thermal relief, parts at the task coordinates, Gerber and drill files, and a short readme.</p>
+<p lang="ar"><b>الهدف:</b> خذ تصميم FB-1 من الوحدة 5 واصنع حزمة إنتاج: سكب GND مع تخفيف حراري، والقطع عند إحداثيات المهمة، وملفات Gerber والثقوب، وملف readme قصير.</p>
+<p lang="id"><b>Tujuan:</b> ambil layout FB-1 dari modul 5 dan buat paket produksi: GND pour dengan thermal relief, komponen di koordinat soal, file Gerber dan drill, dan readme singkat.</p>
+<p lang="en"><b>Time:</b> 60 minutes. Board 50 × 40 mm, origin bottom-left. J1 at X = 5, Y = 25. D2 at X = 40, Y = 30.</p>
+<p lang="ar"><b>الوقت:</b> 60 دقيقة. اللوحة 50 × 40 mm، نقطة الأصل أسفل اليسار. ‏J1 عند X = 5 و Y = 25. ‏D2 عند X = 40 و Y = 30.</p>
+<p lang="id"><b>Waktu:</b> 60 menit. Papan 50 × 40 mm, titik asal kiri bawah. J1 di X = 5, Y = 25. D2 di X = 40, Y = 30.</p>
+<h4><span lang="en">You need</span><span lang="ar">تحتاج</span><span lang="id">Yang dibutuhkan</span></h4>
+<ul class="plain" lang="en"><li>PC with the PCB program and a Gerber viewer</li><li>your layout from job sheet D5</li></ul>
+<ul class="plain" lang="ar"><li>حاسوب فيه برنامج PCB وعارض Gerber</li><li>تصميمك من ورقة العمل D5</li></ul>
+<ul class="plain" lang="id"><li>PC dengan program PCB dan Gerber viewer</li><li>layout kamu dari job sheet D5</li></ul>
+<h4><span lang="en">Steps</span><span lang="ar">الخطوات</span><span lang="id">Langkah</span></h4>
+<ol class="plain" lang="en"><li>Move J1 and D2 to the task coordinates. Check the origin of the tool.</li><li>Add the GND pour. Set relief with 4 spokes of 0.3 mm.</li><li>Rebuild, remove islands, run DRC: 0 errors.</li><li>Export Gerber (6 files + outline) and drill, same units.</li><li>Open all files in the viewer. Screenshot each layer and the stack.</li><li>Write readme.txt: board size, layers, copper thickness, finish, file list.</li></ol>
+<ol class="plain" lang="ar"><li>انقل J1 و D2 إلى إحداثيات المهمة. افحص نقطة الأصل في الأداة.</li><li>أضف سكب GND. اضبط التخفيف بأربعة شعاعات 0.3 mm.</li><li>أعد البناء، أزل الجزر، شغّل DRC: بلا أخطاء.</li><li>صدّر Gerber (6 ملفات + الحدود) وملف الثقوب بنفس الوحدات.</li><li>افتح كل الملفات في العارض. التقط لقطة لكل طبقة وللتراكب.</li><li>اكتب readme.txt: مقاس اللوحة، الطبقات، سماكة النحاس، التشطيب، قائمة الملفات.</li></ol>
+<ol class="plain" lang="id"><li>Pindahkan J1 dan D2 ke koordinat soal. Cek titik asal alat.</li><li>Tambahkan GND pour. Atur relief 4 spoke 0,3 mm.</li><li>Rebuild, hapus island, jalankan DRC: 0 error.</li><li>Ekspor Gerber (6 file + outline) dan drill, satuan sama.</li><li>Buka semua file di viewer. Screenshot tiap layer dan gabungannya.</li><li>Tulis readme.txt: ukuran papan, layer, tebal tembaga, finishing, daftar file.</li></ol>
+<h4><span lang="en">Evidence checklist (tick when done)</span><span lang="ar">قائمة الإثبات (ضع علامة عند الإنجاز)</span><span lang="id">Checklist bukti (centang kalau sudah)</span></h4>
+<ul class="box" lang="en"><li>Screenshot: DRC 0 errors</li><li>Screenshot of the viewer with all layers</li><li>The zip with the right name</li><li>readme.txt</li></ul>
+<ul class="box" lang="ar"><li>لقطة: DRC بلا أخطاء</li><li>لقطة العارض بكل الطبقات</li><li>ملف zip بالاسم الصحيح</li><li>readme.txt</li></ul>
+<ul class="box" lang="id"><li>Screenshot: DRC 0 error</li><li>Screenshot viewer dengan semua layer</li><li>Zip dengan nama yang benar</li><li>readme.txt</li></ul>
+<h4><span lang="en">Score (trainer)</span><span lang="ar">الدرجة (المدرب)</span><span lang="id">Nilai (pelatih)</span></h4>
+<div class="scroll"><table style="min-width:420px"><thead><tr><th><span lang="en">Aspect</span><span lang="ar">الجانب</span><span lang="id">Aspek</span></th><th><span lang="en">3 points look like this</span><span lang="ar">هكذا تبدو 3 نقاط</span><span lang="id">Seperti ini untuk 3 poin</span></th><th><span lang="en">Score 0–3</span><span lang="ar">الدرجة 0–3</span><span lang="id">Skor 0–3</span></th></tr></thead><tbody><tr><td><span lang="en">Pour and relief</span><span lang="ar">السكب والتخفيف</span><span lang="id">Pour dan relief</span></td><td><span lang="en">no islands, relief on every through-hole GND pad</span><span lang="ar">لا جزر، تخفيف على كل وسادة GND عابرة</span><span lang="id">tidak ada island, relief di semua pad GND through-hole</span></td><td class="sc"></td></tr><tr><td><span lang="en">Coordinates</span><span lang="ar">الإحداثيات</span><span lang="id">Koordinat</span></td><td><span lang="en">J1 and D2 within 0.1 mm of the task</span><span lang="ar">J1 و D2 ضمن 0.1 mm من المهمة</span><span lang="id">J1 dan D2 dalam 0,1 mm dari soal</span></td><td class="sc"></td></tr><tr><td><span lang="en">Files</span><span lang="ar">الملفات</span><span lang="id">File</span></td><td><span lang="en">all layers, outline and drill, same units, open in the viewer</span><span lang="ar">كل الطبقات والحدود والثقوب بنفس الوحدات وتفتح في العارض</span><span lang="id">semua layer, outline dan drill, satuan sama, terbuka di viewer</span></td><td class="sc"></td></tr><tr><td><span lang="en">Documents</span><span lang="ar">المستندات</span><span lang="id">Dokumen</span></td><td><span lang="en">readme complete, zip named as asked</span><span lang="ar">readme كامل و zip بالاسم المطلوب</span><span lang="id">readme lengkap, zip bernama sesuai permintaan</span></td><td class="sc"></td></tr></tbody></table></div>
+<div class="js-sign"><span><span lang="en">Student signature</span><span lang="ar">توقيع الطالب</span><span lang="id">Tanda tangan siswa</span></span><span><span lang="en">Trainer signature</span><span lang="ar">توقيع المدرب</span><span lang="id">Tanda tangan pelatih</span></span></div>
+<p class="js-std" lang="en">Spoke width, clearance and file names: the task wins. Trainer: check the current IPC-2221 / factory rules.</p>
+<p class="js-std" lang="ar">عرض الشعاع والخلوص وأسماء الملفات: المهمة تفوز. المدرب: تحقّق من IPC-2221 وقواعد المصنع الحالية.</p>
+<p class="js-std" lang="id">Lebar spoke, clearance dan nama file: soal yang menang. Pelatih: cek IPC-2221 / aturan pabrik terbaru.</p>
+</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+<p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="design-7"></span></p>
+<ul class="checklist" data-key="design-7">
+<li><label><input type="checkbox"><span lang="en"><span class="q">Parts are in the wrong place after export?</span><span class="fix">Check the origin of the export (auxiliary origin vs drill/place origin) and the units. Open the file and measure one part.</span></span><span lang="ar"><span class="q">القطع في مكان خطأ بعد التصدير؟</span><span class="fix">افحص نقطة الأصل للتصدير والوحدات. افتح الملف وقِس قطعة واحدة.</span></span><span lang="id"><span class="q">Komponen salah tempat setelah ekspor?</span><span class="fix">Cek titik asal ekspor dan satuannya. Buka file dan ukur satu komponen.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The pour does not appear in the Gerber?</span><span class="fix">Rebuild (refill) all pours before export, and check the pour is on the layer you exported.</span></span><span lang="ar"><span class="q">السكب لا يظهر في Gerber؟</span><span class="fix">أعد بناء (ملء) كل السكب قبل التصدير، وتأكّد أنه على الطبقة المصدّرة.</span></span><span lang="id"><span class="q">Pour tidak muncul di Gerber?</span><span class="fix">Rebuild (refill) semua pour sebelum ekspor, dan cek pour ada di layer yang diekspor.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">The viewer shows the bottom layer mirrored?</span><span class="fix">Some viewers show the bottom as seen through the board. Check with the silkscreen text: it must read correctly.</span></span><span lang="ar"><span class="q">العارض يُظهر الطبقة السفلية معكوسة؟</span><span class="fix">بعض العارضات تُظهر السفلية كما تُرى من خلال اللوحة. افحص بنص الطباعة: يجب أن يُقرأ صحيحاً.</span></span><span lang="id"><span class="q">Viewer menampilkan layer bawah terbalik?</span><span class="fix">Sebagian viewer menampilkan sisi bawah seperti dilihat tembus papan. Cek dengan teks silkscreen: harus terbaca benar.</span></span></label></li>
+<li><label><input type="checkbox"><span lang="en"><span class="q">Holes and copper do not line up?</span><span class="fix">Drill and Gerber have different units or origins. Export them with the same settings.</span></span><span lang="ar"><span class="q">الثقوب والنحاس غير متطابقين؟</span><span class="fix">ملف الثقوب و Gerber بوحدات أو نقاط أصل مختلفة. صدّرهما بنفس الإعدادات.</span></span><span lang="id"><span class="q">Lubang dan tembaga tidak sejajar?</span><span class="fix">Drill dan Gerber beda satuan atau titik asal. Ekspor dengan pengaturan yang sama.</span></span></label></li>
+</ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="6-footprints-from-datasheet.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">6. Footprints from a datasheet</span><span lang="ar">6. البصمات من الـ datasheet</span><span lang="id">6. Footprint dari datasheet</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Back to &rarr;</span><span lang="ar">عودة إلى &larr;</span><span lang="id">Kembali ke &rarr;</span></small><span lang="en">the course page</span><span lang="ar">صفحة الدورة</span><span lang="id">halaman kursus</span></a>
+  </nav>
+  <footer><span lang="en">Circuit design</span><span lang="ar">تصميم الدوائر</span><span lang="id">Desain rangkaian</span> · <span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="7-pcb-production.js"></script>
+</body>
+</html>
