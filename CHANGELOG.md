@@ -2,6 +2,11 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-20 (Dashboard button)
+
+### Changed
+- Dashboard: "Open course" is now a real full-width button at the bottom of each course card, text centred, same gap in all cards, EN/AR/ID, checked at 900 and 375 px.
+
 ## 2026-12-18 (Circuit design, Assembly and Fault finding completed)
 
 ### Added
