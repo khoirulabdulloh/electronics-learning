@@ -12,6 +12,15 @@ All notable changes to the Electronics Learning site. Newest first.
 ### Changed
 - Dashboard: "Open course" is now a real full-width button at the bottom of each course card, text centred, same gap in all cards, EN/AR/ID, checked at 900 and 375 px.
 
+## 2026-12-20 (Analog and Digital electronics split from Basic)
+
+### Changed
+- **Op-amps and digital logic are no longer in Basic electronics** (too advanced for a first course). Op-amps are now **Analog electronics** (`analog/`, module 1) and logic gates are **Digital electronics** (`digital/`, module 1). Both are new courses in EN/AR/ID with their own course page.
+- Basic electronics now has 4 modules: Ohm/Kirchhoff, passive parts and RC, diodes and transistors, 555 and PWM (`4-555-timer-and-pwm`, was module 5). Its course page text is shorter.
+- Course order on the dashboard: 1 Basic, 2 Instruments, 3 Analog, 4 Digital, 5 Circuit design, 6 Assembly, 7 Fault finding, 8 Arduino, 9 Embedded patterns, 10 Contest prep, 11 ARM. Pagers link the courses in this order.
+- Contest task map (`contest/maps/2024.js`): lesson keys `analog1`, `digital1`, and `basics4` is now the 555 module.
+- Saved task progress of the moved modules starts again (the keys are now `analog-1-*`, `digital-1-*`, `basics-4-*`).
+
 ## 2026-12-18 (Circuit design, Assembly and Fault finding completed)
 
 ### Added

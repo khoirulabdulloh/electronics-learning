@@ -1,4 +1,4 @@
-/* Basic electronics, module 6 "Digital logic and gates": the gate bench and the checked tasks. */
+/* Digital electronics, module 1 "Digital logic and gates": the gate bench and the checked tasks. */
 (function () {
   "use strict";
   var T = window.I18N ? window.I18N.t : function (o) { return o.en; };
@@ -65,7 +65,7 @@
   /* ---------- your turn ---------- */
   var ROWS = ["00", "01", "10", "11"];
   Instr.task(document.getElementById("t1"), {
-    id: "basics-6-mystery",
+    id: "digital-1-mystery",
     title: { en: "The mystery gate", ar: "البوابة الغامضة", id: "Gerbang misterius" },
     html: { en: "<p>A gate gives 1 <b>only when both inputs are 0</b>. Fill its truth table and name it.</p>", ar: "<p>بوابة تعطي 1 <b>فقط عندما يكون المدخلان 0</b>. املأ جدول حقيقتها وسمّها.</p>", id: "<p>Sebuah gerbang memberi 1 <b>hanya kalau kedua input 0</b>. Isi tabel kebenarannya dan sebutkan namanya.</p>" },
     example: "A B | Y\n0 0 | 1\n…",
@@ -80,7 +80,7 @@
   var TA = [0, 1, 1, 0, 1, 0], TB = [0, 0, 1, 1, 1, 0];
   function wave(bits, y0, col) { var d = "M30 " + (y0 + (bits[0] ? 0 : 30)); bits.forEach(function (v, i) { var x = 30 + i * 70, y = y0 + (v ? 0 : 30); d += " V" + y + " H" + (x + 70); }); return '<path d="' + d + '" stroke="' + col + '" stroke-width="3" fill="none"/>'; }
   Instr.task(document.getElementById("t2"), {
-    id: "basics-6-timing",
+    id: "digital-1-timing",
     title: { en: "XOR from a timing diagram", ar: "‏XOR من مخطط التوقيت", id: "XOR dari diagram waktu" },
     html: { en: "<p>A and B go into an XOR gate. Read the six slices and give Y in each one.</p>", ar: "<p>A و B يدخلان بوابة XOR. اقرأ الشرائح الست وأعطِ Y في كل واحدة.</p>", id: "<p>A dan B masuk ke gerbang XOR. Baca enam irisan dan beri Y di setiap irisan.</p>" },
     example: "slice 1: Y = 0",
@@ -101,7 +101,7 @@
 
   var CR = [[1, 1, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0]];
   Instr.task(document.getElementById("t3"), {
-    id: "basics-6-combo",
+    id: "digital-1-combo",
     title: { en: "Two gates together", ar: "بوابتان معاً", id: "Dua gerbang bersama" },
     html: { en: "<p>Y = (A AND B) OR C. Work out Y for these four inputs.</p>", ar: "<p>Y = (A AND B) OR C. احسب Y لهذه المداخل الأربعة.</p>", id: "<p>Y = (A AND B) OR C. Hitung Y untuk empat input ini.</p>" },
     example: "A=1 B=1 C=0 → Y = 1",
@@ -111,7 +111,7 @@
   });
 
   Instr.task(document.getElementById("t4"), {
-    id: "basics-6-float",
+    id: "digital-1-float",
     title: { en: "A button on a CMOS input", ar: "زر على مدخل CMOS", id: "Tombol pada input CMOS" },
     html: { en: "<p>A button connects a 4081 input to +9 V when pressed. When it is not pressed, the input must be 0. What do you add? And what do you do with the unused inputs of the chip?</p>", ar: "<p>زر يصل مدخل 4081 بـ +9 V عند الضغط. عندما لا يُضغط، يجب أن يكون المدخل 0. ماذا تضيف؟ وماذا تفعل بالمداخل غير المستخدمة في الشريحة؟</p>", id: "<p>Tombol menyambung input 4081 ke +9 V saat ditekan. Saat tidak ditekan, input harus 0. Apa yang kamu tambahkan? Dan apa yang dilakukan pada input chip yang tidak dipakai?</p>" },
     inputs: [
@@ -128,7 +128,7 @@
   /* ---------- level up ---------- */
   var GO = ["AND", "OR", "NOT", "XOR"].map(function (n) { return [n, n]; });
   Instr.task(document.getElementById("l1"), {
-    id: "basics-6-l1",
+    id: "digital-1-l1",
     title: { en: "Sentences into gates", ar: "جمل إلى بوابات", id: "Kalimat menjadi gerbang" },
     html: { en: "<p>a) The alarm rings if the door is open or the window is open. b) The car beeps if the key is in and the door is open. c) The fan runs when the switch is NOT on \"off\".</p>", ar: "<p>أ) الإنذار يرن إذا كان الباب مفتوحاً أو النافذة مفتوحة. ب) السيارة تصفّر إذا كان المفتاح في مكانه والباب مفتوحاً. ج) المروحة تعمل عندما لا يكون المفتاح على \"إيقاف\".</p>", id: "<p>a) Alarm berbunyi kalau pintu terbuka atau jendela terbuka. b) Mobil berbunyi kalau kunci terpasang dan pintu terbuka. c) Kipas berputar saat saklar TIDAK di \"mati\".</p>" },
     inputs: [{ id: "a", label: "a)", options: GO }, { id: "b", label: "b)", options: GO }, { id: "c", label: "c)", options: GO }],
@@ -141,7 +141,7 @@
   });
 
   Instr.task(document.getElementById("l2"), {
-    id: "basics-6-l2",
+    id: "digital-1-l2",
     title: { en: "Everything from NAND", ar: "كل شيء من NAND", id: "Semua dari NAND" },
     html: { en: "<p>How many 2-input NAND gates do you need for: a) NOT (join both inputs), b) AND, c) OR?</p>", ar: "<p>كم بوابة NAND بمدخلين تحتاج لـ: أ) NOT (صِل المدخلين معاً)، ب) AND، ج) OR؟</p>", id: "<p>Berapa gerbang NAND 2-input yang dibutuhkan untuk: a) NOT (gabung kedua input), b) AND, c) OR?</p>" },
     example: "a) 1",
@@ -155,7 +155,7 @@
   });
 
   Instr.task(document.getElementById("l3"), {
-    id: "basics-6-l3",
+    id: "digital-1-l3",
     title: { en: "Logic levels between two systems", ar: "المستويات المنطقية بين نظامين", id: "Level logika antara dua sistem" },
     html: { en: "<p>A CMOS 4000 chip runs on V<sub>DD</sub> = 10 V. Work out the lowest valid HIGH (70 %) and the highest valid LOW (30 %). A 5 V board sends HIGH = 5 V to it. Is that a valid 1?</p>", ar: "<p>شريحة CMOS 4000 تعمل على V<sub>DD</sub> = 10 V. احسب أدنى HIGH صحيح (70 %) وأعلى LOW صحيح (30 %). لوحة 5 V ترسل إليها HIGH = 5 V. هل هذا 1 صحيح؟</p>", id: "<p>Chip CMOS 4000 bekerja pada V<sub>DD</sub> = 10 V. Hitung HIGH sah terendah (70 %) dan LOW sah tertinggi (30 %). Papan 5 V mengirim HIGH = 5 V. Apakah itu 1 yang sah?</p>" },
     example: "VIH = 7 V   VIL = … V",

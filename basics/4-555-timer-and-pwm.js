@@ -1,4 +1,4 @@
-/* Basic electronics, module 5 "The 555 timer and PWM": 555 astable on a scope, PWM average, checked tasks. */
+/* Basic electronics, module 4 "The 555 timer and PWM": 555 astable on a scope, PWM average, checked tasks. */
 (function () {
   "use strict";
   var T = window.I18N ? window.I18N.t : function (o) { return o.en; };
@@ -47,7 +47,7 @@
 
   /* ---------- your turn ---------- */
   Instr.task(document.getElementById("t1"), {
-    id: "basics-5-astable",
+    id: "basics-4-astable",
     title: { en: "Astable: frequency and duty", ar: "Astable: التردد ونسبة التشغيل", id: "Astable: frekuensi dan duty" },
     html: { en: "<p>R1 = 1 kΩ, R2 = 10 kΩ, C = 100 nF. Work out f and the duty cycle.</p>", ar: "<p>R1 = 1 kΩ، و R2 = 10 kΩ، و C = 100 nF. احسب f ونسبة التشغيل.</p>", id: "<p>R1 = 1 kΩ, R2 = 10 kΩ, C = 100 nF. Hitung f dan duty cycle.</p>" },
     example: "f = … Hz   D = … %",
@@ -60,7 +60,7 @@
   });
 
   Instr.task(document.getElementById("t2"), {
-    id: "basics-5-mono",
+    id: "basics-4-mono",
     title: { en: "Monostable delay", ar: "تأخير monostable", id: "Tunda monostable" },
     html: { en: "<p>A 555 monostable with R = 100 kΩ and C = 100 µF. How long does the light stay on after one press?</p>", ar: "<p>‏555 في وضع monostable مع R = 100 kΩ و C = 100 µF. كم يبقى الضوء مشتعلاً بعد ضغطة واحدة؟</p>", id: "<p>555 monostable dengan R = 100 kΩ dan C = 100 µF. Berapa lama lampu menyala setelah satu tekan?</p>" },
     example: "T = … s",
@@ -70,7 +70,7 @@
   });
 
   Instr.task(document.getElementById("t3"), {
-    id: "basics-5-scope",
+    id: "basics-4-scope",
     title: { en: "Read the 555 on the scope", ar: "اقرأ الـ 555 على راسم الإشارة", id: "Baca 555 di osiloskop" },
     html: { en: "<p>This is pin 3 of a 555 on 9 V. Read Freq and Duty from the screen. Then work out the average voltage.</p>", ar: "<p>هذا الطرف 3 من 555 على 9 V. اقرأ Freq و Duty من الشاشة. ثم احسب متوسط الجهد.</p>", id: "<p>Ini pin 3 dari 555 pada 9 V. Baca Freq dan Duty di layar. Lalu hitung tegangan rata-ratanya.</p>" },
     example: "f = 1.20 kHz   D = 70 %   Vavg = …",
@@ -85,7 +85,7 @@
   });
 
   Instr.task(document.getElementById("t4"), {
-    id: "basics-5-pwm",
+    id: "basics-4-pwm",
     title: { en: "PWM for a 12 V motor", ar: "‏PWM لمحرك 12 V", id: "PWM untuk motor 12 V" },
     html: { en: "<p>A 12 V motor gets PWM. a) Duty 25 %: what is the average voltage? b) Which duty cycle gives an average of 9 V?</p>", ar: "<p>محرك 12 V يأخذ PWM. أ) نسبة التشغيل 25 %: كم متوسط الجهد؟ ب) أي نسبة تشغيل تعطي متوسطاً 9 V؟</p>", id: "<p>Motor 12 V mendapat PWM. a) Duty 25 %: berapa tegangan rata-ratanya? b) Duty berapa yang memberi rata-rata 9 V?</p>" },
     example: "a) 3 V",
@@ -100,7 +100,7 @@
   /* ---------- level up ---------- */
   var CS = [["1u", "1 µF"], ["10u", "10 µF"], ["100u", "100 µF"]];
   Instr.task(document.getElementById("l1"), {
-    id: "basics-5-l1",
+    id: "basics-4-l1",
     title: { en: "A 1 Hz blinker", ar: "مومض 1 Hz", id: "Lampu kedip 1 Hz" },
     html: { en: "<p>R1 = 1 kΩ, R2 = 68 kΩ. You want about 1 blink per second (1 Hz). Work out C, then choose the nearest capacitor.</p>", ar: "<p>R1 = 1 kΩ، و R2 = 68 kΩ. تريد ومضة تقريباً كل ثانية (1 Hz). احسب C، ثم اختر أقرب مكثف.</p>", id: "<p>R1 = 1 kΩ, R2 = 68 kΩ. Kamu ingin sekitar 1 kedip per detik (1 Hz). Hitung C, lalu pilih kapasitor terdekat.</p>" },
     example: "C = … µF",
@@ -113,7 +113,7 @@
   });
 
   Instr.task(document.getElementById("l2"), {
-    id: "basics-5-l2",
+    id: "basics-4-l2",
     title: { en: "A 5 second timer", ar: "مؤقّت 5 ثوانٍ", id: "Timer 5 detik" },
     html: { en: "<p>Monostable, T = 5 s, C = 47 µF. Work out R. Choose the nearest E12 value. What is the real time with it?</p>", ar: "<p>Monostable، ‏T = 5 s، و C = 47 µF. احسب R. اختر أقرب قيمة E12. كم الزمن الحقيقي بها؟</p>", id: "<p>Monostable, T = 5 s, C = 47 µF. Hitung R. Pilih nilai E12 terdekat. Berapa waktu sebenarnya?</p>" },
     example: "R = 96.7 kΩ → E12 … → T = …",
@@ -127,7 +127,7 @@
   });
 
   Instr.task(document.getElementById("l3"), {
-    id: "basics-5-l3",
+    id: "basics-4-l3",
     title: { en: "10 kHz, 25 % with a diode", ar: "‏10 kHz و 25 % مع دايود", id: "10 kHz, 25 % dengan dioda" },
     html: { en: "<p>A diode across R2 makes t<sub>H</sub> = 0.693 × R1 × C and t<sub>L</sub> = 0.693 × R2 × C. You want f = 10 kHz and D = 25 % with C = 10 nF. Work out R1 and R2.</p>", ar: "<p>دايود على R2 يجعل t<sub>H</sub> = 0.693 × R1 × C و t<sub>L</sub> = 0.693 × R2 × C. تريد f = 10 kHz و D = 25 % مع C = 10 nF. احسب R1 و R2.</p>", id: "<p>Dioda paralel R2 membuat t<sub>H</sub> = 0,693 × R1 × C dan t<sub>L</sub> = 0,693 × R2 × C. Kamu ingin f = 10 kHz dan D = 25 % dengan C = 10 nF. Hitung R1 dan R2.</p>" },
     example: "tH = 25 µs   tL = 75 µs",
