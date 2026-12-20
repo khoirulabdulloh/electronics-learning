@@ -1,4 +1,4 @@
-/* Basic electronics, module 4 "Op-amps": the op-amp bench (input and output waves) and the checked tasks. */
+/* Analog electronics, module 1 "Op-amps": the op-amp bench (input and output waves) and the checked tasks. */
 (function () {
   "use strict";
   var T = window.I18N ? window.I18N.t : function (o) { return o.en; };
@@ -60,7 +60,7 @@
 
   /* ---------- your turn ---------- */
   Instr.task(document.getElementById("t1"), {
-    id: "basics-4-noninv",
+    id: "analog-1-noninv",
     title: { en: "Non-inverting amplifier", ar: "مكبّر غير عاكس", id: "Penguat non-inverting" },
     html: { en: "<p>Rf = 47 kΩ, Rg = 10 kΩ. The input is 0.5 V DC. Find the gain and the output voltage.</p>", ar: "<p>Rf = 47 kΩ، و Rg = 10 kΩ. الدخل 0.5 V مستمر. أوجد الكسب وجهد الخرج.</p>", id: "<p>Rf = 47 kΩ, Rg = 10 kΩ. Input 0,5 V DC. Cari penguatan dan tegangan output.</p>" },
     example: "G = …   Vout = … V",
@@ -73,7 +73,7 @@
   });
 
   Instr.task(document.getElementById("t2"), {
-    id: "basics-4-inv",
+    id: "analog-1-inv",
     title: { en: "Inverting amplifier", ar: "مكبّر عاكس", id: "Penguat inverting" },
     html: { en: "<p>Rf = 22 kΩ, Rin = 10 kΩ. The input is +1 V DC. Find the gain (with its sign) and the output voltage.</p>", ar: "<p>Rf = 22 kΩ، و Rin = 10 kΩ. الدخل +1 V مستمر. أوجد الكسب (مع إشارته) وجهد الخرج.</p>", id: "<p>Rf = 22 kΩ, Rin = 10 kΩ. Input +1 V DC. Cari penguatan (dengan tandanya) dan tegangan output.</p>" },
     example: "G = −…   Vout = −… V",
@@ -86,7 +86,7 @@
   });
 
   Instr.task(document.getElementById("t3"), {
-    id: "basics-4-clip",
+    id: "analog-1-clip",
     title: { en: "Too much gain", ar: "كسب أكثر من اللازم", id: "Penguatan terlalu besar" },
     html: { en: "<p>Non-inverting, gain 10. The input is 2 V DC. The output can reach at most ±10.5 V. What does the output really show?</p>", ar: "<p>غير عاكس، الكسب 10. الدخل 2 V مستمر. الخرج يصل إلى ±10.5 V على الأكثر. ماذا يعرض الخرج فعلاً؟</p>", id: "<p>Non-inverting, penguatan 10. Input 2 V DC. Output paling jauh ±10,5 V. Apa yang benar-benar tampil di output?</p>" },
     example: "Vout = … V",
@@ -97,7 +97,7 @@
 
   var HL = [["high", { en: "high (about +10.5 V)", ar: "مرتفع (حوالي +10.5 V)", id: "tinggi (sekitar +10,5 V)" }], ["low", { en: "low (about −10.5 V)", ar: "منخفض (حوالي −10.5 V)", id: "rendah (sekitar −10,5 V)" }]];
   Instr.task(document.getElementById("t4"), {
-    id: "basics-4-comp",
+    id: "analog-1-comp",
     title: { en: "Comparator", ar: "المقارن", id: "Pembanding" },
     html: { en: "<p>A comparator: the sensor goes to the <b>+</b> input, a 2.5 V reference to the <b>−</b> input. What is the output when the sensor gives 3.1 V? And when it gives 1.8 V?</p>", ar: "<p>مقارن: الحسّاس إلى المدخل <b>+</b>، ومرجع 2.5 V إلى المدخل <b>−</b>. كم الخرج عندما يعطي الحسّاس 3.1 V؟ وعندما يعطي 1.8 V؟</p>", id: "<p>Pembanding: sensor ke input <b>+</b>, acuan 2,5 V ke input <b>−</b>. Bagaimana output saat sensor memberi 3,1 V? Dan saat 1,8 V?</p>" },
     inputs: [{ id: "a", label: "3.1 V", options: HL }, { id: "b", label: "1.8 V", options: HL }],
@@ -110,7 +110,7 @@
 
   /* ---------- level up ---------- */
   Instr.task(document.getElementById("l1"), {
-    id: "basics-4-l1",
+    id: "analog-1-l1",
     title: { en: "Why a buffer?", ar: "لماذا العازل؟", id: "Kenapa buffer?" },
     html: { en: "<p>A divider of two 100 kΩ resistors gives 2.5 V. You connect a 1 kΩ load and the voltage falls. You put a buffer between them. What is the gain of a buffer, and why does it help?</p>", ar: "<p>مقسّم من مقاومتين 100 kΩ يعطي 2.5 V. توصل حِملاً 1 kΩ فينخفض الجهد. تضع عازلاً بينهما. كم كسب العازل، ولماذا يساعد؟</p>", id: "<p>Pembagi dari dua resistor 100 kΩ memberi 2,5 V. Kamu menyambung beban 1 kΩ dan tegangannya turun. Kamu memasang buffer di antaranya. Berapa penguatan buffer, dan kenapa membantu?</p>" },
     inputs: [{ id: "g", label: "G", placeholder: "" }, { id: "w", label: { en: "It helps because …", ar: "يساعد لأنه …", id: "Membantu karena …" }, options: [["big", { en: "it makes the voltage bigger", ar: "يجعل الجهد أكبر", id: "membuat tegangan lebih besar" }], ["nocur", { en: "its input takes almost no current", ar: "مدخله لا يسحب تياراً تقريباً", id: "inputnya hampir tidak mengambil arus" }], ["filter", { en: "it filters noise", ar: "يرشّح الضجيج", id: "menyaring derau" }]] }],
@@ -122,7 +122,7 @@
   });
 
   Instr.task(document.getElementById("l2"), {
-    id: "basics-4-l2",
+    id: "analog-1-l2",
     title: { en: "Design for a gain", ar: "صمّم لكسب محدد", id: "Rancang untuk penguatan" },
     html: { en: "<p>a) Non-inverting, gain 11, Rg = 1 kΩ. Find Rf. b) Inverting, gain −4.7, Rin = 10 kΩ. Find Rf.</p>", ar: "<p>أ) غير عاكس، الكسب 11، و Rg = 1 kΩ. أوجد Rf. ب) عاكس، الكسب −4.7، و Rin = 10 kΩ. أوجد Rf.</p>", id: "<p>a) Non-inverting, penguatan 11, Rg = 1 kΩ. Cari Rf. b) Inverting, penguatan −4,7, Rin = 10 kΩ. Cari Rf.</p>" },
     example: "a) Rf = … kΩ",
@@ -135,7 +135,7 @@
   });
 
   Instr.task(document.getElementById("l3"), {
-    id: "basics-4-l3",
+    id: "analog-1-l3",
     title: { en: "Schmitt trigger thresholds", ar: "عتبات قادح شميت", id: "Ambang Schmitt trigger" },
     html: { en: "<p>Inverting Schmitt trigger with a rail-to-rail op-amp on ±12 V (output ±12 V). R2 = 100 kΩ from the output to +, R1 = 10 kΩ from + to GND. The signal goes into −. Find the upper switching point and the width of the hysteresis.</p>", ar: "<p>قادح شميت عاكس بمضخّم rail-to-rail على ±12 V (الخرج ±12 V). ‏R2 = 100 kΩ من الخرج إلى +، و R1 = 10 kΩ من + إلى GND. الإشارة تدخل إلى −. أوجد نقطة التبديل العليا وعرض التخلّف.</p>", id: "<p>Schmitt trigger inverting dengan op-amp rail-to-rail di ±12 V (output ±12 V). R2 = 100 kΩ dari output ke +, R1 = 10 kΩ dari + ke GND. Sinyal masuk ke −. Cari titik pindah atas dan lebar histeresisnya.</p>" },
     example: "upper = +1.09 V   width = … V",
