@@ -2,6 +2,11 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-20 (Shorter dashboard text)
+
+### Changed
+- Dashboard: removed the long "Choose a course" intro, shortened the hero sentence and every course card description to one short line (EN/AR/ID).
+
 ## 2026-12-18 (Circuit design, Assembly and Fault finding completed)
 
 ### Added
