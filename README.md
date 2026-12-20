@@ -7,7 +7,7 @@ Pictures, animations you can click, and step-by-step projects. Every project als
 
 ## For students
 1. Open the link above (phone, tablet or computer).
-2. Pick a course. New here? Start with **Basic electronics**, then **Instruments**, **Analog** and **Digital electronics**, then **Arduino**.
+2. Pick a course. New here? Start with **Basic electronics**, then **Instruments**, **Digital** and **Analog electronics**, then **Arduino**.
 3. In a lesson, read one part, try it, then press **Next**. Your place is remembered in your browser.
 
 You do not need a GitHub account or any download to use the lessons.
