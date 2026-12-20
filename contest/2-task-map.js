@@ -76,7 +76,7 @@
   });
 
   /* ---------- your turn 2: pick the lesson ---------- */
-  var LES = ["basics4", "design4", "emb2", "emb3", "fault2", "asm2", "instr4"].map(function (k) { return [k, t(window.ContestMods[k][1])]; });
+  var LES = ["analog1", "design4", "emb2", "emb3", "fault2", "asm2", "instr4"].map(function (k) { return [k, t(window.ContestMods[k][1])]; });
   Instr.task(document.getElementById("t2"), {
     id: "contest-2-lesson",
     title: { en: "Pick the lesson to train first", ar: "اختر الدرس الذي تدرّب عليه أولاً", id: "Pilih pelajaran untuk dilatih dulu" },

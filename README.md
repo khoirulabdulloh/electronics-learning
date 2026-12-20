@@ -7,7 +7,7 @@ Pictures, animations you can click, and step-by-step projects. Every project als
 
 ## For students
 1. Open the link above (phone, tablet or computer).
-2. Pick a course. New here? Start with **Basic electronics**, then **Arduino**.
+2. Pick a course. New here? Start with **Basic electronics**, then **Instruments**, **Analog** and **Digital electronics**, then **Arduino**.
 3. In a lesson, read one part, try it, then press **Next**. Your place is remembered in your browser.
 
 You do not need a GitHub account or any download to use the lessons.
@@ -22,7 +22,9 @@ You do not need a GitHub account or any download to use the lessons.
 
 | Folder | Course | Status |
 |---|---|---|
-| `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, op-amps, 555 and PWM, digital logic | Modules 1–6 done; older lessons 1–2 (English only) |
+| `basics/` | Basic electronics (English, العربية, Indonesia): Ohm/Kirchhoff/power, passive parts and RC, diodes and transistor switches, 555 and PWM | Modules 1–4 done; older lessons 1–2 (English only) |
+| `analog/` | Analog electronics (English, العربية, Indonesia): op-amps (op-amp 2, power stage, ADC planned) | Module 1 done |
+| `digital/` | Digital electronics (English, العربية, Indonesia): logic gates, truth tables, timing diagrams (flip-flops, counters planned) | Module 1 done |
 | `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
 | `design/` | Circuit design (English, العربية, Indonesia): read and draw schematics, LTspice, PCB basics | Modules 1–7 done |
 | `assembly/` | Assembly (English, العربية, Indonesia): IPC standards, through-hole soldering, cleaning, testing | Modules 1–6 done |
@@ -32,7 +34,7 @@ You do not need a GitHub account or any download to use the lessons.
 | `embedded/` | Embedded patterns (English, العربية, Indonesia): bits and registers, I2C without a library, state machines, code that never waits, STM32 HAL, SPI, UART, ADC and DAC | Modules 1–8 done |
 | `arm/` | ARM microcontrollers | Coming soon |
 
-All courses (Basic electronics, Instruments, Circuit design, Assembly, Fault finding, Arduino, Embedded patterns, Contest prep), the dashboard and the menus: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
+All courses (Basic electronics, Instruments, Analog electronics, Digital electronics, Circuit design, Assembly, Fault finding, Arduino, Embedded patterns, Contest prep), the dashboard and the menus: pages in English, Arabic and Indonesian (`?lang=en|ar|id`). Arabic and Indonesian are drafts until a native speaker checks them.
 
 Arduino plan: Part 0 getting ready · 1 code basics (Serial Monitor) · 2 light and switches · 3 sensors · 4 sound and motion · 5 displays and inputs · 6 final projects.
 
@@ -48,6 +50,8 @@ index.html        dashboard
 404.html          "page not found" page
 assets/           shared style.css, common.js, icon.svg
 basics/           Basic electronics course
+analog/           Analog electronics course (3 languages)
+digital/          Digital electronics course (3 languages)
 instruments/      Instruments course (3 languages; instruments on the page: assets/instruments.js)
 design/           Circuit design course (3 languages; small SPICE in assets/practice.js)
 assembly/         Assembly course (3 languages)
