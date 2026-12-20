@@ -20,9 +20,11 @@
   .track .step { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
   .track h3 { margin: 2px 0 6px; font-size: 1.4rem; }
   .track p { margin: 0 0 12px; font-size: 0.98rem; color: var(--ink-soft); }
-  .track .go { margin-top: auto; font-weight: 700; color: var(--volt); }
+  .track p { flex-grow: 1; }
+  .track .go { display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; width: 100%; min-height: 46px; margin-top: 4px; padding: 10px 20px; font-weight: 700; font-size: 1.05rem; line-height: 1.3; color: #fff; background: var(--volt); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); }
+  a.track:hover .go { background: var(--ink); }
   .track.soon { border-style: dashed; box-shadow: none; background: #F7F9FC; }
-  .track.soon .go { color: var(--ink-soft); }
+  .track.soon .go { color: var(--ink-soft); background: transparent; border-style: dashed; border-color: var(--ink-soft); box-shadow: none; }
   .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; margin: 6px 0 0; }
   .path span { background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 14px; }
 </style>
@@ -79,9 +81,9 @@
 <p lang="en">Ohm's law, resistors, capacitors, diodes, transistors, 555.</p>
 <p lang="ar">قانون أوم، المقاومات، المكثفات، الثنائيات، الترانزستورات، 555.</p>
 <p lang="id">Hukum Ohm, resistor, kapasitor, dioda, transistor, 555.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="instruments/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FDEEE3" height="120" width="300"></rect><rect fill="#0B1220" height="88" rx="8" width="150" x="20" y="16"></rect><path d="M20 80 H44 V40 H84 V80 H124 V40 H164 V80 H170" fill="none" stroke="#F5D90A" stroke-width="3"></path><rect fill="#E8A317" height="96" rx="10" width="74" x="200" y="14"></rect><rect fill="#2B3442" height="82" rx="6" width="60" x="207" y="21"></rect><rect fill="#B9C9A7" height="20" rx="3" width="48" x="213" y="27"></rect><text fill="#11161D" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="end" x="257" y="42">4.98</text><circle cx="237" cy="72" fill="#11161D" r="13" stroke="#9AA7B8" stroke-width="2"></circle></svg>
@@ -94,9 +96,9 @@
 <p lang="en">Power supply, multimeter, oscilloscope, function generator.</p>
 <p lang="ar">مصدر الطاقة، المقياس المتعدد، راسم الذبذبات، مولّد الإشارات.</p>
 <p lang="id">Catu daya, multimeter, osiloskop, generator fungsi.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="design/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#E3F4EB" height="120" width="300"></rect><rect fill="#fff" height="88" rx="8" stroke="#1B2A41" stroke-width="2" width="130" x="18" y="16"></rect><path d="M30 60 H58 M88 60 H110 V44 M110 76 V92 H30" fill="none" stroke="#1B2A41" stroke-width="3"></path><rect fill="#fff" height="16" stroke="#1B2A41" stroke-width="3" width="30" x="58" y="52"></rect><path d="M100 44 H120 M100 76 H120" stroke="#1B2A41" stroke-width="4"></path><rect fill="#1F6E43" height="88" rx="8" width="118" x="164" y="16"></rect><path d="M180 40 H230 L250 60 H270 M180 84 H260" fill="none" stroke="#D9B54A" stroke-linecap="round" stroke-width="5"></path><circle cx="180" cy="40" fill="#D9B54A" r="7"></circle><circle cx="180" cy="84" fill="#D9B54A" r="7"></circle></svg>
@@ -109,9 +111,9 @@
 <p lang="en">Schematics, LTspice, PCB.</p>
 <p lang="ar">المخططات، LTspice، PCB.</p>
 <p lang="id">Skema, LTspice, PCB.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="assembly/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FFF4DB" height="120" width="300"></rect><rect fill="#1F6E43" height="22" width="260" x="20" y="78"></rect><rect fill="#C87533" height="4" width="60" x="104" y="74"></rect><path d="M104 76 Q 128 75 131 48 L137 48 Q 140 75 164 76 Z" fill="#C8CDD3" stroke="#7D8590" stroke-width="1.5"></path><rect fill="#9AA7B8" height="70" width="6" x="131" y="30"></rect><path d="M40 16 L118 66" stroke="#5B6573" stroke-linecap="round" stroke-width="12"></path><path d="M260 20 Q 220 30 170 62" fill="none" stroke="#C8CDD3" stroke-width="4"></path><text fill="#1E8C5A" font-size="16" font-weight="800" x="230" y="64">IPC ✓</text></svg>
@@ -124,9 +126,9 @@
 <p lang="en">IPC, soldering, cleaning, testing.</p>
 <p lang="ar">IPC، اللحام، التنظيف، الاختبار.</p>
 <p lang="id">IPC, solder, pembersihan, pengujian.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="faults/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FBE6E6" height="120" width="300"></rect><rect fill="#1F6E43" height="88" rx="10" width="170" x="20" y="16"></rect><rect fill="#1B2A41" height="26" rx="3" width="34" x="50" y="40"></rect><rect fill="#D8C39A" height="14" rx="6" width="44" x="104" y="70"></rect><circle cx="160" cy="40" fill="#F2B8B8" r="10"></circle><g fill="#F5D90A"><circle cx="40" cy="90" r="5"></circle><circle cx="96" cy="30" r="5"></circle><circle cx="174" cy="90" r="5"></circle></g><rect fill="#1B2A41" height="88" rx="10" width="76" x="206" y="16"></rect><rect fill="#C9D7C2" height="26" rx="4" width="60" x="214" y="26"></rect><text fill="#1B2A41" font-family="Consolas, monospace" font-size="14" font-weight="800" text-anchor="middle" x="244" y="45">0.00</text><path d="M226 72 L174 90" stroke="#C62F2F" stroke-linecap="round" stroke-width="4"></path></svg>
@@ -139,9 +141,9 @@
 <p lang="en">Find faults, record evidence, repair.</p>
 <p lang="ar">إيجاد الأعطال، تسجيل الأدلة، الإصلاح.</p>
 <p lang="id">Cari kerusakan, catat bukti, perbaiki.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="arduino/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#E0F3F4" height="120" width="300"></rect><rect fill="#00878F" height="84" rx="8" width="130" x="30" y="20"></rect><rect fill="#B8C2CF" height="20" width="22" x="22" y="36"></rect><rect fill="#1B2A41" height="8" width="80" x="70" y="26"></rect><rect fill="#1B2A41" height="16" width="54" x="80" y="64"></rect><rect fill="#17212F" height="84" rx="6" width="96" x="180" y="20"></rect><g fill="#9ECE6A" font-family="Consolas, monospace" font-size="11"><text x="188" y="44">Hello!</text><text x="188" y="62">LED ON</text><text x="188" y="80">LED OFF</text></g></svg>
@@ -152,9 +154,9 @@
 <p lang="en">Lights, buttons, sensors, motors, displays.</p>
 <p lang="ar">أضواء، أزرار، حساسات، محركات، شاشات.</p>
 <p lang="id">Lampu, tombol, sensor, motor, layar.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="embedded/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#F0EAFA" height="120" width="300"></rect><rect fill="#17212F" height="84" rx="8" width="160" x="20" y="18"></rect><g font-family="Consolas, monospace" font-size="11" font-weight="700"><text fill="#FF9E64" x="30" y="42">reg |= (1&lt;&lt;3);</text><text fill="#7DCFFF" x="30" y="62">Wire.write(0x00);</text><text fill="#E0AF68" x="30" y="82">0x59 -&gt; 59</text></g><rect fill="#5B3A8C" height="34" rx="4" width="44" x="200" y="30"></rect><text fill="#fff" font-size="10" font-weight="800" text-anchor="middle" x="222" y="52">0x20</text><rect fill="#1E4F9A" height="34" rx="4" width="44" x="250" y="66"></rect><text fill="#fff" font-size="10" font-weight="800" text-anchor="middle" x="272" y="88">0x68</text><path d="M180 50 H200 M180 82 H250" stroke="#2563C9" stroke-width="3"></path></svg>
@@ -167,9 +169,9 @@
 <p lang="en">Bits, I2C, state machines, STM32.</p>
 <p lang="ar">البتات، I2C، آلات الحالة، STM32.</p>
 <p lang="id">Bit, I2C, mesin status, STM32.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <a class="track" href="contest/index.html">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#FFF4D6" height="120" width="300"></rect><rect fill="#fff" height="96" rx="8" stroke="#1B2A41" stroke-width="3" width="120" x="26" y="12"></rect><g font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1B2A41"><text x="38" y="38">A1 15</text><text x="38" y="58">B2 19</text><text x="38" y="78">C1 10</text></g><rect fill="#2563C9" height="18" rx="5" width="96" x="38" y="86"></rect><text fill="#fff" font-size="10" font-weight="800" x="50" y="99">73.4 + 26.6</text><circle cx="214" cy="66" fill="#fff" r="42" stroke="#1B2A41" stroke-width="5"></circle><path d="M214 66 V38 M214 66 L234 78" stroke="#C62F2F" stroke-linecap="round" stroke-width="5"></path><rect fill="#1B2A41" height="10" rx="3" width="24" x="202" y="14"></rect></svg>
@@ -182,9 +184,9 @@
 <p lang="en">Marking, task map, mock test.</p>
 <p lang="ar">التقييم، خريطة المهام، اختبار تجريبي.</p>
 <p lang="id">Penilaian, peta task, mock test.</p>
-<span class="go" lang="en">Open course →</span>
-<span class="go" lang="ar">افتح الدورة ←</span>
-<span class="go" lang="id">Buka kursus →</span>
+<span class="go" lang="en">Open Course</span>
+<span class="go" lang="ar">افتح الدورة</span>
+<span class="go" lang="id">Buka Kursus</span>
 </a>
 <div class="track soon">
 <svg aria-hidden="true" viewbox="0 0 300 120"><rect fill="#F0F2F5" height="120" width="300"></rect><rect fill="#4A5A72" height="72" rx="6" width="80" x="110" y="24"></rect><g fill="#9AA7B8"><rect height="10" width="5" x="118" y="14"></rect><rect height="10" width="5" x="132" y="14"></rect><rect height="10" width="5" x="146" y="14"></rect><rect height="10" width="5" x="160" y="14"></rect><rect height="10" width="5" x="174" y="14"></rect><rect height="10" width="5" x="118" y="96"></rect><rect height="10" width="5" x="132" y="96"></rect><rect height="10" width="5" x="146" y="96"></rect><rect height="10" width="5" x="160" y="96"></rect><rect height="10" width="5" x="174" y="96"></rect></g><text fill="#fff" font-size="18" font-weight="800" text-anchor="middle" x="150" y="66">ARM</text></svg>
@@ -197,9 +199,9 @@
 <p lang="en">Faster 32-bit chips.</p>
 <p lang="ar">شرائح 32 بت أسرع.</p>
 <p lang="id">Chip 32-bit yang lebih cepat.</p>
-<span class="go" lang="en">Coming soon</span>
+<span class="go" lang="en">Coming Soon</span>
 <span class="go" lang="ar">قريباً</span>
-<span class="go" lang="id">Segera hadir</span>
+<span class="go" lang="id">Segera Hadir</span>
 </div>
 </div>
 </section>
