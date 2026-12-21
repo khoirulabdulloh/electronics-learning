@@ -2,6 +2,12 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (new course: Power analog electronics)
+- New course `power/` (EN/AR/ID, same 7 steps, 3 checked tasks + 3 level-up tasks each): 1 Rectifier and filter, 2 Zener and linear regulators, 3 The transistor as an amplifier, 4 Power MOSFET and heat, 5 Inductor, flyback and buck. Course 5 on the dashboard (later courses renumbered 6-12); analog and power pager links updated; overlap-scan list extended.
+
+## 2026-12-21 (Capacitor lab inside Basic module 6)
+- `basics/6-capacitor`: the charge/discharge capacitor lab (battery, switch, tank, LED) now sits in step 3 next to the RC curve, EN/AR/ID. Script moved into `6-capacitor.js`, styles into `style.css`. `capacitor-lab.html` stays as the old standalone page.
+
 ## 2026-12-21 (Basic electronics reorder, part 3 of 3)
 
 ### Changed

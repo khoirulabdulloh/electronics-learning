@@ -598,3 +598,14 @@ details.level .lvl-body { padding: 0 16px 14px; }
 [dir="rtl"] .ans input { text-align: right; }
 .evid { display: grid; gap: 4px; font-family: Consolas, monospace; }
 .mtable td, .mtable th { white-space: nowrap; }
+
+/* capacitor lab (embedded in basics/6-capacitor) */
+.cap-lab svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+.cap-lab .explain { margin-top: 4px; color: var(--ink-soft); }
+.cap-lab .result { margin-top: 14px; font-weight: 700; }
+.cl-controls { margin-top: 14px; }
+.cl-controls label { display: block; margin-bottom: 4px; }
+.cl-controls input[type="range"] { width: 100%; height: 28px; accent-color: #1E8C5A; }
+.cl-ends { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--ink-soft); }
+.cl-gauge { height: 14px; border-radius: 999px; background: #E3F4EB; border: 1.5px solid #1E8C5A; margin-top: 14px; overflow: hidden; }
+.cl-gauge div { height: 100%; width: 0%; background: #1E8C5A; border-radius: 999px; transition: width 0.25s; }

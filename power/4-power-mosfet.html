@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="MOSFET القدرة والحرارة · 16-Electronics" data-title-id="MOSFET daya dan panas · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Power MOSFET and heat · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span></a></span>
+    <span class="crumb"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">Power MOSFET and heat</span><span lang="ar">MOSFET القدرة والحرارة</span><span lang="id">MOSFET daya dan panas</span></h1>
+      <p lang="en">Big currents make heat. <mark>Tj = Tamb + P × Rθ. Keep Tj below 125 °C.</mark></p>
+    <p lang="ar">التيارات الكبيرة تصنع حرارة. <mark>Tj = Tamb + P × Rθ. أبقِ Tj تحت 125 °C.</mark></p>
+    <p lang="id">Arus besar menghasilkan panas. <mark>Tj = Tamb + P × Rθ. Jaga Tj di bawah 125 °C.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="110" y="50" width="100" height="90" rx="6" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><path d="M130 140 v40 M160 140 v40 M190 140 v40" stroke="#1B2A41" stroke-width="5"/><path d="M230 70 v-26 M250 80 v-36 M270 70 v-26" stroke="#C62F2F" stroke-width="4" stroke-linecap="round"/><text x="160" y="104" font-size="16" font-weight="800" fill="#7A4BC2" text-anchor="middle">MOSFET</text><text x="170" y="210" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">P = I² × RDS(on)</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Motors, heaters and LED strips need amps. A power MOSFET switches them with almost no loss, but only if you drive the gate hard and keep it cool.</p>
+    <p class="lead" lang="ar">المحركات والسخانات وشرائط LED تحتاج أمبيرات. الـ MOSFET القدرة يشغّلها بخسارة قليلة جداً، لكن فقط إذا قدت البوابة بقوة وأبقيته بارداً.</p>
+    <p class="lead" lang="id">Motor, pemanas dan strip LED butuh ampere. MOSFET daya menyalakannya hampir tanpa rugi, tetapi hanya jika gate didorong kuat dan tetap dingin.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Motors and lamps</b><span>Amps from a small signal.</span></div>
+      <div><b>Heat</b><span>Heat grows with the square of current.</span></div>
+      <div><b>Part choice</b><span>RDS(on), gate voltage, heatsink.</span></div>
+      <div><b>Fault finding</b><span>A MOSFET that is too hot to touch is a clue.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>المحركات والمصابيح</b><span>أمبيرات من إشارة صغيرة.</span></div>
+      <div><b>الحرارة</b><span>الحرارة تنمو مع مربع التيار.</span></div>
+      <div><b>اختيار القطع</b><span>‏RDS(on)، جهد البوابة، المشتت.</span></div>
+      <div><b>البحث عن الأعطال</b><span>‏MOSFET ساخن لا يُلمس دليل.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Motor dan lampu</b><span>Ampere dari sinyal kecil.</span></div>
+      <div><b>Panas</b><span>Panas tumbuh dengan kuadrat arus.</span></div>
+      <div><b>Memilih komponen</b><span>RDS(on), tegangan gate, heatsink.</span></div>
+      <div><b>Cari kerusakan</b><span>MOSFET terlalu panas untuk disentuh adalah petunjuk.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Logic-level MOSFET (for example IRLZ44N), 12 V lamp or motor, 100 Ω resistor, a heatsink, a thermometer or your finger (carefully).</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>‏MOSFET من نوع logic-level (مثل IRLZ44N)، مصباح أو محرك 12 V، مقاومة 100 Ω، مشتت حراري، مقياس حرارة أو إصبعك (بحذر).</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>MOSFET logic-level (misalnya IRLZ44N), lampu atau motor 12 V, resistor 100 Ω, heatsink, termometer atau jari (hati-hati).</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="../basics/9-transistor-switching.html">Basic module 9</a> first. You already know RDS(on) and P = I² × R.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="../basics/9-transistor-switching.html">الوحدة الأساسية 9</a>. أنت تعرف RDS(on) و P = I² × R.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="../basics/9-transistor-switching.html">modul Dasar 9</a> dulu. Kamu sudah tahu RDS(on) dan P = I² × R.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Heat flows like current. The thermal resistance Rθ tells how many degrees you gain for every watt. A heatsink makes Rθ small.</p>
+    <p class="lead" lang="ar">الحرارة تتدفق كالتيار. المقاومة الحرارية Rθ تقول كم درجة تكسب لكل واط. المشتت يجعل Rθ صغيرة.</p>
+    <p class="lead" lang="id">Panas mengalir seperti arus. Hambatan termal Rθ menyatakan berapa derajat naik untuk setiap watt. Heatsink membuat Rθ kecil.</p>
+    <ul class="words" lang="en">
+      <li><strong>RDS(on)</strong> – resistance of a fully ON MOSFET, in mΩ. It rises when hot.</li>
+      <li><strong>Logic-level</strong> – fully ON at 4.5 V or 5 V on the gate.</li>
+      <li><strong>Gate charge Qg</strong> – charge needed to switch it, in nC. A big Qg means a slow switch from a weak pin.</li>
+      <li><strong>Gate resistor Rg</strong> – limits the gate current: Ig = Vdrive ÷ Rg. Switching time t ≈ Qg ÷ Ig.</li>
+      <li><strong>Thermal resistance Rθ (°C/W)</strong> – junction to case + case to heatsink + heatsink to air. They add up.</li>
+      <li><strong>Junction temperature Tj</strong> – the chip itself. Keep it under 125 °C. Maximum is 150 °C.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>‏RDS(on)</strong> – مقاومة MOSFET يعمل بالكامل، بالـ mΩ. ترتفع عند السخونة.</li>
+      <li><strong>مستوى منطقي (logic-level)</strong> – يعمل بالكامل عند 4.5 V أو 5 V على البوابة.</li>
+      <li><strong>شحنة البوابة Qg</strong> – الشحنة اللازمة لتشغيله، بالـ nC. Qg كبيرة تعني تشغيلاً بطيئاً من طرف ضعيف.</li>
+      <li><strong>مقاومة البوابة Rg</strong> – تحدد تيار البوابة: ‏Ig = Vdrive ÷ Rg. زمن التشغيل t ≈ Qg ÷ Ig.</li>
+      <li><strong>المقاومة الحرارية Rθ ‏(°C/W)</strong> – من الوصلة إلى العلبة + من العلبة إلى المشتت + من المشتت إلى الهواء. تُجمع.</li>
+      <li><strong>حرارة الوصلة Tj</strong> – الشريحة نفسها. أبقها تحت 125 °C. الحد الأقصى 150 °C.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>RDS(on)</strong> – hambatan MOSFET yang ON penuh, dalam mΩ. Naik saat panas.</li>
+      <li><strong>Logic-level</strong> – ON penuh pada gate 4,5 V atau 5 V.</li>
+      <li><strong>Muatan gate Qg</strong> – muatan untuk menyalakannya, dalam nC. Qg besar berarti lambat jika dari pin lemah.</li>
+      <li><strong>Resistor gate Rg</strong> – membatasi arus gate: Ig = Vdrive ÷ Rg. Waktu switching t ≈ Qg ÷ Ig.</li>
+      <li><strong>Hambatan termal Rθ (°C/W)</strong> – junction ke case + case ke heatsink + heatsink ke udara. Dijumlahkan.</li>
+      <li><strong>Suhu junction Tj</strong> – chip itu sendiri. Jaga di bawah 125 °C. Maksimum 150 °C.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Raise the current and watch the heat grow fast. Then fit a heatsink and see Tj fall.</p>
+    <p class="lead" lang="ar">ارفع التيار وراقب الحرارة تنمو بسرعة. ثم ركّب مشتتاً وشاهد Tj تنخفض.</p>
+    <p class="lead" lang="id">Naikkan arus dan lihat panas membesar cepat. Lalu pasang heatsink dan lihat Tj turun.</p>
+    <div class="lab">
+      <h3><span lang="en">MOSFET heat</span><span lang="ar">حرارة الـ MOSFET</span><span lang="id">Panas MOSFET</span></h3>
+      <div id="mosTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set 15 A, 20 mΩ, no heatsink: Tj is far over the limit. Choose the 8 °C/W heatsink: Tj becomes about 76 °C. Now choose the 5 mΩ part with no heatsink: Tj is about 110 °C, allowed but warm. A smaller RDS(on) or a heatsink both work.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل 15 A و 20 mΩ بلا مشتت: Tj فوق الحد بكثير. اختر مشتتاً 8 °C/W: تصبح Tj نحو 76 °C. الآن اختر القطعة 5 mΩ بلا مشتت: تكون Tj نحو 110 °C، مسموح لكن دافئ. RDS(on) أصغر أو مشتت، كلاهما ينفع.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set 15 A, 20 mΩ, tanpa heatsink: Tj jauh di atas batas. Pilih heatsink 8 °C/W: Tj menjadi sekitar 76 °C. Sekarang pilih 5 mΩ tanpa heatsink: Tj sekitar 110 °C, boleh tapi hangat. RDS(on) lebih kecil atau heatsink, keduanya berhasil.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Conduction heat</span><span lang="ar">حرارة التوصيل</span><span lang="id">Panas konduksi</span></td><td><code>P = I² × RDS(on)</code></td><td><code>15² × 0.02 = 4.5 W</code></td></tr>
+        <tr><td><span lang="en">Total thermal resistance</span><span lang="ar">المقاومة الحرارية الكلية</span><span lang="id">Hambatan termal total</span></td><td><code>Rθ = Rθjc + Rθcs + Rθsa</code></td><td><code>1.5 + 0.5 + 6 = 8 °C/W</code></td></tr>
+        <tr><td><span lang="en">Junction temperature</span><span lang="ar">حرارة الوصلة</span><span lang="id">Suhu junction</span></td><td><code>Tj = Tamb + P × Rθ</code></td><td><code>40 + 4.5 × 8 = 76 °C</code></td></tr>
+        <tr><td><span lang="en">Biggest P</span><span lang="ar">أكبر P</span><span lang="id">P terbesar</span></td><td><code>P = (Tjmax − Tamb) ÷ Rθ</code></td><td><code>(125 − 40) ÷ 8 = 10.6 W</code></td></tr>
+        <tr><td><span lang="en">Gate current</span><span lang="ar">تيار البوابة</span><span lang="id">Arus gate</span></td><td><code>Ig = Vdrive ÷ Rg</code></td><td><code>12 V ÷ 10 Ω = 1.2 A</code></td></tr>
+        <tr><td><span lang="en">Switching time</span><span lang="ar">زمن التشغيل</span><span lang="id">Waktu switching</span></td><td><code>t ≈ Qg ÷ Ig</code></td><td><code>30 nC ÷ 1.2 A = 25 ns</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>Hot MOSFET:</b> RDS(on) goes up by about 1.5 times at 100 °C, so the heat grows again. The datasheet graph shows it.</p>
+    <p lang="ar"><b>MOSFET ساخن:</b> ترتفع RDS(on) نحو 1.5 ضعف عند 100 °C، فتزيد الحرارة مرة أخرى. منحنى ورقة البيانات يبيّن ذلك.</p>
+    <p lang="id"><b>MOSFET panas:</b> RDS(on) naik sekitar 1,5 kali pada 100 °C, jadi panas bertambah lagi. Grafik di datasheet menunjukkannya.</p>
+    <p lang="en"><b>Always:</b> a pull-down resistor (10 kΩ) from gate to ground, so the MOSFET is OFF when the pin floats.</p>
+    <p lang="ar"><b>دائماً:</b> مقاومة سحب للأسفل (10 kΩ) من البوابة إلى الأرضي، ليكون الـ MOSFET مفصولاً عندما يطفو الطرف.</p>
+    <p lang="id"><b>Selalu:</b> resistor pull-down (10 kΩ) dari gate ke ground, agar MOSFET OFF saat pin mengambang.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which MOSFET for a 5 V pin? (middle school)</span><span lang="ar">أي MOSFET لطرف 5 V؟ (المرحلة المتوسطة)</span><span lang="id">MOSFET mana untuk pin 5 V? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">How much heat can the heatsink take? (vocational school)</span><span lang="ar">كم حرارة يتحمل المشتت؟ (المدرسة المهنية)</span><span lang="id">Berapa panas yang sanggup heatsink? (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">A hot MOSFET (university and competitions)</span><span lang="ar">‏MOSFET ساخن (الجامعة والمسابقات)</span><span lang="id">MOSFET yang panas (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Read the datasheet of your MOSFET: RDS(on) at your gate voltage, Rθjc, Qg. Time: 10 minutes.</li>
+      <li>Build the switch with a 12 V lamp. Add the 10 kΩ pull-down and a 100 Ω gate resistor. Measure the voltage across the MOSFET when ON. Time: 20 minutes.</li>
+      <li>Work out P from that voltage and the current. Compare it with I² × RDS(on). Time: 15 minutes.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>اقرأ ورقة بيانات الـ MOSFET: ‏RDS(on) عند جهد بوابتك و Rθjc و Qg. الوقت: 10 دقائق.</li>
+      <li>ابنِ المفتاح مع مصباح 12 V. أضف مقاومة السحب 10 kΩ ومقاومة البوابة 100 Ω. قِس الجهد على الـ MOSFET عند التشغيل. الوقت: 20 دقيقة.</li>
+      <li>احسب P من ذلك الجهد والتيار. قارنها مع I² × RDS(on). الوقت: 15 دقيقة.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Baca datasheet MOSFET kamu: RDS(on) pada tegangan gate kamu, Rθjc, Qg. Waktu: 10 menit.</li>
+      <li>Rakit saklar dengan lampu 12 V. Tambah pull-down 10 kΩ dan resistor gate 100 Ω. Ukur tegangan pada MOSFET saat ON. Waktu: 20 menit.</li>
+      <li>Hitung P dari tegangan itu dan arusnya. Bandingkan dengan I² × RDS(on). Waktu: 15 menit.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="power-4"></span></p>
+    <ul class="checklist" data-key="power-4">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The MOSFET gets hot with a small load?</span><span class="fix">The gate voltage is too low, so it is half ON. Measure VDS: it should be tiny.</span></span><span lang="ar"><span class="q">الـ MOSFET يسخن مع حِمل صغير؟</span><span class="fix">جهد البوابة منخفض فيعمل نصف تشغيل. قِس VDS: يجب أن يكون صغيراً جداً.</span></span><span lang="id"><span class="q">MOSFET panas dengan beban kecil?</span><span class="fix">Tegangan gate terlalu rendah, jadi setengah ON. Ukur VDS: harus sangat kecil.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">It switches on by itself?</span><span class="fix">The gate floats. Add 10 kΩ from gate to ground.</span></span><span lang="ar"><span class="q">يعمل من تلقاء نفسه؟</span><span class="fix">البوابة تطفو. أضف 10 kΩ من البوابة إلى الأرضي.</span></span><span lang="id"><span class="q">Menyala sendiri?</span><span class="fix">Gate mengambang. Tambah 10 kΩ dari gate ke ground.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The pin or driver gets warm?</span><span class="fix">The gate charge is too big for it. Use a gate driver, or a bigger Rg and a slower switch.</span></span><span lang="ar"><span class="q">الطرف أو المشغّل يسخن؟</span><span class="fix">شحنة البوابة كبيرة عليه. استخدم مشغّل بوابة أو Rg أكبر وتشغيلاً أبطأ.</span></span><span lang="id"><span class="q">Pin atau driver hangat?</span><span class="fix">Muatan gate terlalu besar baginya. Pakai gate driver, atau Rg lebih besar dan switching lebih lambat.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The motor makes a spark noise or resets the board?</span><span class="fix">Add a flyback diode across the motor and a capacitor close to the MOSFET.</span></span><span lang="ar"><span class="q">المحرك يصدر شرارات أو يعيد تشغيل اللوحة؟</span><span class="fix">أضف دايود حماية على المحرك ومكثفاً قرب الـ MOSFET.</span></span><span lang="id"><span class="q">Motor berbunyi percikan atau mereset papan?</span><span class="fix">Tambah dioda flyback di motor dan kapasitor dekat MOSFET.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-amplifier.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. The transistor as an amplifier</span><span lang="ar">3. الترانزستور كمضخّم</span><span lang="id">3. Transistor sebagai penguat</span></a>
+    <a class="next" href="5-inductor-buck.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">5. Inductor, flyback and buck</span><span lang="ar">5. الملف والفلاي باك والباك</span><span lang="id">5. Induktor, flyback dan buck</span></a>
+  </nav>
+  <footer><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="4-power-mosfet.js"></script>
+</body>
+</html>

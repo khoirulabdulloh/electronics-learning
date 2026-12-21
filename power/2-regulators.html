@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الزينر والمنظّمات الخطية · 16-Electronics" data-title-id="Zener dan regulator linear · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Zener and linear regulators · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span></a></span>
+    <span class="crumb"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Zener and linear regulators</span><span lang="ar">الزينر والمنظّمات الخطية</span><span lang="id">Zener dan regulator linear</span></h1>
+      <p lang="en">A regulator holds the voltage still. <mark>A linear regulator burns the extra voltage as heat: P = (Vin − Vout) × I.</mark></p>
+    <p lang="ar">المنظّم يثبّت الجهد. <mark>المنظّم الخطي يحرق الجهد الزائد حرارة: P = (Vin − Vout) × I.</mark></p>
+    <p lang="id">Regulator menjaga tegangan tetap. <mark>Regulator linear membakar kelebihan tegangan menjadi panas: P = (Vin − Vout) × I.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 110 H110 M230 110 H310" stroke="#1B2A41" stroke-width="4"/><rect x="110" y="78" width="120" height="64" rx="8" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><text x="170" y="117" font-size="22" font-weight="800" fill="#7A4BC2" text-anchor="middle">7805</text><text x="50" y="96" font-size="14" font-weight="700" fill="#1B2A41">12 V</text><text x="262" y="96" font-size="14" font-weight="700" fill="#1B2A41">5 V</text><text x="170" y="176" font-size="14" font-weight="800" fill="#C62F2F" text-anchor="middle">7 V × I = heat</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A rectifier gives a voltage that moves with the load. A chip wants a steady 5 V. Two parts fix that: a zener for small loads and a regulator chip for bigger ones.</p>
+    <p class="lead" lang="ar">المقوّم يعطي جهداً يتحرك مع الحِمل. الشريحة تريد 5 V ثابتة. قطعتان تحلان ذلك: زينر للأحمال الصغيرة وشريحة منظّم للأكبر.</p>
+    <p class="lead" lang="id">Penyearah memberi tegangan yang bergerak mengikuti beban. Chip butuh 5 V tetap. Dua komponen memperbaikinya: zener untuk beban kecil dan chip regulator untuk beban lebih besar.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Steady supply</b><span>Chips need a fixed voltage.</span></div>
+      <div><b>Heat</b><span>The big drop is lost as heat.</span></div>
+      <div><b>Part choice</b><span>Rs for a zener, heatsink for a 7805.</span></div>
+      <div><b>Fault finding</b><span>A hot regulator means a big drop or a short.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>مصدر ثابت</b><span>الشرائح تحتاج جهداً ثابتاً.</span></div>
+      <div><b>الحرارة</b><span>الهبوط الكبير يضيع حرارة.</span></div>
+      <div><b>اختيار القطع</b><span>Rs للزينر، ومشتت حراري لـ 7805.</span></div>
+      <div><b>البحث عن الأعطال</b><span>منظّم ساخن يعني هبوطاً كبيراً أو قصراً.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Catu stabil</b><span>Chip butuh tegangan tetap.</span></div>
+      <div><b>Panas</b><span>Penurunan besar hilang jadi panas.</span></div>
+      <div><b>Memilih komponen</b><span>Rs untuk zener, heatsink untuk 7805.</span></div>
+      <div><b>Cari kerusakan</b><span>Regulator panas berarti selisih tegangan besar atau korsleting.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Supply 12 V, zener 5.1 V, resistor 270 Ω, a 7805 with two capacitors, a load resistor, multimeter.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد 12 V، زينر 5.1 V، مقاومة 270 Ω، منظّم 7805 مع مكثفين، مقاومة حِمل، جهاز قياس.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Catu 12 V, zener 5,1 V, resistor 270 Ω, 7805 dengan dua kapasitor, resistor beban, multimeter.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="1-rectifier.html">module 1</a> and <a href="../basics/3-kvl-divider.html">Basic module 3</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="1-rectifier.html">الوحدة 1</a> و <a href="../basics/3-kvl-divider.html">الوحدة الأساسية 3</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="1-rectifier.html">modul 1</a> dan <a href="../basics/3-kvl-divider.html">modul Dasar 3</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">A zener diode is a diode that holds a fixed voltage when it is pushed backwards. A resistor in front of it takes the rest.</p>
+    <p class="lead" lang="ar">الزينر دايود يثبّت جهداً محدداً عندما يُوصَّل بالعكس. مقاومة أمامه تأخذ الباقي.</p>
+    <p class="lead" lang="id">Dioda zener menahan tegangan tertentu saat dipasang terbalik. Resistor di depannya menanggung sisanya.</p>
+    <ul class="words" lang="en">
+      <li><strong>Zener voltage Vz</strong> – the voltage it holds, for example 5.1 V.</li>
+      <li><strong>Series resistor Rs</strong> – sets the current: Is = (Vin − Vz) ÷ Rs.</li>
+      <li><strong>Zener current Iz</strong> – what the load does not take: Iz = Is − IL. Keep at least 5 mA.</li>
+      <li><strong>Linear regulator (78xx)</strong> – a chip with 3 pins: in, ground, out. 7805 = 5 V, 7812 = 12 V.</li>
+      <li><strong>Dropout</strong> – the smallest Vin − Vout that still works. 7805: about 2 V. An LDO: 0.3 V.</li>
+      <li><strong>Efficiency</strong> – η = Vout ÷ Vin for a linear regulator. 5 V from 12 V is only 42 %.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>جهد الزينر Vz</strong> – الجهد الذي يثبّته، مثلاً 5.1 V.</li>
+      <li><strong>المقاومة التسلسلية Rs</strong> – تحدد التيار: Is = (Vin − Vz) ÷ Rs.</li>
+      <li><strong>تيار الزينر Iz</strong> – ما لا يأخذه الحِمل: Iz = Is − IL. أبقِ 5 mA على الأقل.</li>
+      <li><strong>المنظّم الخطي (78xx)</strong> – شريحة بثلاثة أطراف: دخل، أرضي، خرج. 7805 = 5 V، 7812 = 12 V.</li>
+      <li><strong>هبوط الجهد الأدنى (dropout)</strong> – أصغر Vin − Vout ما زال يعمل. 7805: نحو 2 V. LDO: ‏0.3 V.</li>
+      <li><strong>الكفاءة</strong> – η = Vout ÷ Vin للمنظّم الخطي. 5 V من 12 V تعطي 42 % فقط.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Tegangan zener Vz</strong> – tegangan yang ditahannya, misalnya 5,1 V.</li>
+      <li><strong>Resistor seri Rs</strong> – menentukan arus: Is = (Vin − Vz) ÷ Rs.</li>
+      <li><strong>Arus zener Iz</strong> – yang tidak diambil beban: Iz = Is − IL. Jaga minimal 5 mA.</li>
+      <li><strong>Regulator linear (78xx)</strong> – chip 3 kaki: masuk, ground, keluar. 7805 = 5 V, 7812 = 12 V.</li>
+      <li><strong>Dropout</strong> – selisih Vin − Vout terkecil yang masih bekerja. 7805: sekitar 2 V. LDO: 0,3 V.</li>
+      <li><strong>Efisiensi</strong> – η = Vout ÷ Vin untuk regulator linear. 5 V dari 12 V hanya 42 %.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Change Vin, Rs and the load. Watch Iz. When Iz falls to zero the zener stops holding the voltage.</p>
+    <p class="lead" lang="ar">غيّر Vin و Rs والحِمل. راقب Iz. عندما يصل Iz إلى الصفر يتوقف الزينر عن تثبيت الجهد.</p>
+    <p class="lead" lang="id">Ubah Vin, Rs dan beban. Lihat Iz. Saat Iz menjadi nol, zener tidak lagi menahan tegangan.</p>
+    <div class="lab">
+      <h3><span lang="en">Zener regulator, 5.1 V</span><span lang="ar">منظّم زينر، 5.1 V</span><span lang="id">Regulator zener, 5,1 V</span></h3>
+      <div id="zenTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set Vin = 12 V, Rs = 270 Ω, load 1 kΩ. Iz is about 20 mA. Now make the load 100 Ω: the output falls. Why? The load takes all the current and Iz is zero.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل Vin = 12 V و Rs = 270 Ω والحِمل 1 kΩ. يكون Iz نحو 20 mA. اجعل الحِمل 100 Ω: ينخفض الخرج. لماذا؟ الحِمل يأخذ كل التيار و Iz صفر.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set Vin = 12 V, Rs = 270 Ω, beban 1 kΩ. Iz sekitar 20 mA. Lalu beban 100 Ω: keluaran turun. Kenapa? Beban mengambil semua arus dan Iz nol.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Zener Rs (maximum)</span><span lang="ar">Rs للزينر (الأعلى)</span><span lang="id">Rs zener (maksimum)</span></td><td><code>Rs = (Vin − Vz) ÷ (IL + 5 mA)</code></td><td><code>(12 − 5.1) ÷ 25 mA = 276 Ω</code></td></tr>
+        <tr><td><span lang="en">Zener current</span><span lang="ar">تيار الزينر</span><span lang="id">Arus zener</span></td><td><code>Iz = (Vin − Vz) ÷ Rs − IL</code></td><td><code>6.9 ÷ 270 − 20 mA = 5.6 mA</code></td></tr>
+        <tr><td><span lang="en">Zener heat</span><span lang="ar">حرارة الزينر</span><span lang="id">Panas zener</span></td><td><code>Pz = Vz × Iz</code></td><td><code>5.1 V × 25.6 mA = 0.13 W</code></td></tr>
+        <tr><td><span lang="en">Linear heat</span><span lang="ar">حرارة المنظّم</span><span lang="id">Panas regulator linear</span></td><td><code>P = (Vin − Vout) × I</code></td><td><code>(12 − 5) × 0.5 A = 3.5 W</code></td></tr>
+        <tr><td><span lang="en">Minimum Vin</span><span lang="ar">أقل Vin</span><span lang="id">Vin minimum</span></td><td><code>Vin ≥ Vout + dropout</code></td><td><code>7805: 5 + 2 = 7 V</code></td></tr>
+        <tr><td><span lang="en">Efficiency</span><span lang="ar">الكفاءة</span><span lang="id">Efisiensi</span></td><td><code>η = Vout ÷ Vin</code></td><td><code>5 ÷ 12 = 42 %</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>Why a zener fails at big loads:</b> it must carry all of Is when the load is off. At 500 mA that is a big resistor and a hot zener. Use a regulator chip.</p>
+    <p lang="ar"><b>لماذا يفشل الزينر مع الأحمال الكبيرة:</b> يجب أن يحمل كل Is عندما يُفصل الحِمل. عند 500 mA يعني مقاومة كبيرة وزينر ساخناً. استخدم شريحة منظّم.</p>
+    <p lang="id"><b>Kenapa zener gagal untuk beban besar:</b> ia harus menanggung seluruh Is saat beban lepas. Pada 500 mA itu berarti resistor besar dan zener panas. Pakai chip regulator.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Why not a zener for 500 mA? (middle school)</span><span lang="ar">لماذا ليس زينر لـ 500 mA؟ (المرحلة المتوسطة)</span><span lang="id">Kenapa bukan zener untuk 500 mA? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Smallest input voltage for a 7805 (vocational school)</span><span lang="ar">أصغر جهد دخل لـ 7805 (المدرسة المهنية)</span><span lang="id">Tegangan masuk terkecil untuk 7805 (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Heat and efficiency of a linear regulator (university and competitions)</span><span lang="ar">الحرارة والكفاءة لمنظّم خطي (الجامعة والمسابقات)</span><span lang="id">Panas dan efisiensi regulator linear (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Calculate Rs for a 5.1 V zener from 12 V with a 20 mA load. Pick the E12 value below it. Time: 10 minutes.</li>
+      <li>Build it. Measure Vout with the load on and with the load off. Time: 20 minutes.</li>
+      <li>Replace it by a 7805 with 100 nF at the input and 10 µF at the output. Feel the temperature after 1 minute at 0.3 A (with care). Time: 20 minutes.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>احسب Rs لزينر 5.1 V من 12 V مع حِمل 20 mA. اختر قيمة E12 الأقل منها. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة. قِس Vout مع الحِمل وبدونه. الوقت: 20 دقيقة.</li>
+      <li>استبدلها بـ 7805 مع 100 nF عند الدخل و 10 µF عند الخرج. تحسّس الحرارة بعد دقيقة عند 0.3 A (بحذر). الوقت: 20 دقيقة.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Hitung Rs untuk zener 5,1 V dari 12 V dengan beban 20 mA. Pilih nilai E12 di bawahnya. Waktu: 10 menit.</li>
+      <li>Rakit. Ukur Vout dengan beban terpasang dan terlepas. Waktu: 20 menit.</li>
+      <li>Ganti dengan 7805, 100 nF di masukan dan 10 µF di keluaran. Rasakan suhu setelah 1 menit pada 0,3 A (hati-hati). Waktu: 20 menit.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="power-2"></span></p>
+    <ul class="checklist" data-key="power-2">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Vout is lower than the zener voltage?</span><span class="fix">Iz is zero: Rs is too big or the load too heavy. Use a smaller Rs.</span></span><span lang="ar"><span class="q">Vout أقل من جهد الزينر؟</span><span class="fix">‏Iz صفر: Rs كبيرة أو الحِمل ثقيل. استخدم Rs أصغر.</span></span><span lang="id"><span class="q">Vout lebih rendah dari tegangan zener?</span><span class="fix">Iz nol: Rs terlalu besar atau beban terlalu berat. Pakai Rs lebih kecil.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The zener or the resistor is very hot?</span><span class="fix">Check the power: Pz = Vz × Iz and P(Rs) = Is² × Rs. Use a bigger watt rating.</span></span><span lang="ar"><span class="q">الزينر أو المقاومة ساخنة جداً؟</span><span class="fix">افحص القدرة: ‏Pz = Vz × Iz و P(Rs) = Is² × Rs. استخدم قدرة أكبر.</span></span><span lang="id"><span class="q">Zener atau resistor sangat panas?</span><span class="fix">Cek dayanya: Pz = Vz × Iz dan P(Rs) = Is² × Rs. Pakai rating watt lebih besar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The 7805 output oscillates or is noisy?</span><span class="fix">Put the capacitors close to the pins: 100 nF in and 10 µF out.</span></span><span lang="ar"><span class="q">خرج 7805 يتذبذب أو فيه ضجيج؟</span><span class="fix">ضع المكثفات قرب الأطراف: ‏100 nF للدخل و 10 µF للخرج.</span></span><span lang="id"><span class="q">Keluaran 7805 berosilasi atau berderau?</span><span class="fix">Pasang kapasitor dekat kaki: 100 nF masuk dan 10 µF keluar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The 7805 gives less than 5 V?</span><span class="fix">Vin is under 7 V (dropout), or the chip is in thermal shutdown. Let it cool.</span></span><span lang="ar"><span class="q">الـ 7805 يعطي أقل من 5 V؟</span><span class="fix">‏Vin أقل من 7 V (dropout)، أو دخلت الشريحة في الإيقاف الحراري. دعها تبرد.</span></span><span lang="id"><span class="q">7805 memberi kurang dari 5 V?</span><span class="fix">Vin di bawah 7 V (dropout), atau chip masuk thermal shutdown. Biarkan dingin.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-rectifier.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Rectifier and filter</span><span lang="ar">1. المقوّم والمرشح</span><span lang="id">1. Penyearah dan filter</span></a>
+    <a class="next" href="3-amplifier.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. The transistor as an amplifier</span><span lang="ar">3. الترانزستور كمضخّم</span><span lang="id">3. Transistor sebagai penguat</span></a>
+  </nav>
+  <footer><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="2-regulators.js"></script>
+</body>
+</html>

@@ -23,7 +23,8 @@ You do not need a GitHub account or any download to use the lessons.
 | Folder | Course | Status |
 |---|---|---|
 | `basics/` | Basic electronics (English, العربية, Indonesia): Ohm's law, series/parallel, KVL + divider, KCL, power, capacitor, LED, diodes, transistor switching, 555 with PWM and bistable (10 modules) | Modules 1–10 done; older lessons (English only) |
-| `analog/` | Analog electronics (English, العربية, Indonesia): op-amps (op-amp 2, power stage, ADC planned) | Module 1 done |
+| `analog/` | Analog electronics (English, العربية, Indonesia): op-amps (op-amp 2, ADC planned) | Module 1 done |
+| `power/` | Power analog electronics (English, العربية, Indonesia): rectifier, regulators, amplifier, power MOSFET, buck | 5 modules done |
 | `digital/` | Digital electronics (English, العربية, Indonesia): logic gates, truth tables, timing diagrams (flip-flops, counters planned) | Module 1 done |
 | `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
 | `design/` | Circuit design (English, العربية, Indonesia): read and draw schematics, LTspice, PCB basics | Modules 1–7 done |
@@ -51,6 +52,7 @@ index.html        dashboard
 assets/           shared style.css, common.js, icon.svg
 basics/           Basic electronics course
 analog/           Analog electronics course (3 languages)
+power/            Power analog electronics course (3 languages)
 digital/          Digital electronics course (3 languages)
 instruments/      Instruments course (3 languages; instruments on the page: assets/instruments.js)
 design/           Circuit design course (3 languages; small SPICE in assets/practice.js)

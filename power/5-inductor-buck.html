@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الملف والفلاي باك والباك · 16-Electronics" data-title-id="Induktor, flyback dan buck · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Inductor, flyback and buck · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span></a></span>
+    <span class="crumb"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+      <h1><span lang="en">Inductor, flyback and buck</span><span lang="ar">الملف والفلاي باك والباك</span><span lang="id">Induktor, flyback dan buck</span></h1>
+      <p lang="en">An inductor resists change of current. <mark>A buck converter switches fast and uses it to turn 12 V into 5 V with little heat.</mark></p>
+    <p lang="ar">الملف يقاوم تغيّر التيار. <mark>محوّل الباك يقطع بسرعة ويستخدمه ليحوّل 12 V إلى 5 V بحرارة قليلة.</mark></p>
+    <p lang="id">Induktor melawan perubahan arus. <mark>Konverter buck mengalihkan cepat dan memakainya untuk mengubah 12 V menjadi 5 V dengan sedikit panas.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 110 H60 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 q10 -30 20 0 H190" stroke="#7A4BC2" stroke-width="5" fill="none"/><path d="M190 110 H320" stroke="#1B2A41" stroke-width="4"/><path d="M230 110 V170" stroke="#1B2A41" stroke-width="4"/><path d="M215 140 H245 L230 165 Z" fill="#fff" stroke="#1B2A41" stroke-width="3"/><text x="100" y="80" font-size="16" font-weight="800" fill="#7A4BC2" text-anchor="middle">L</text><text x="170" y="205" font-size="14" font-weight="800" fill="#1B2A41" text-anchor="middle">Vout = D × Vin</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A 7805 turns 7 V of a 12 V supply into heat. A buck converter wastes only a little. Every phone charger and every battery robot uses one. And every coil you switch off makes a spike, so you must know why.</p>
+    <p class="lead" lang="ar">المنظّم 7805 يحوّل 7 V من مصدر 12 V إلى حرارة. محوّل الباك يهدر القليل فقط. كل شاحن هاتف وكل روبوت ببطارية يستخدم واحداً. وكل ملف تفصله يصنع قفزة، لذا يجب أن تعرف السبب.</p>
+    <p class="lead" lang="id">7805 mengubah 7 V dari catu 12 V menjadi panas. Konverter buck hanya membuang sedikit. Setiap charger HP dan robot baterai memakainya. Dan setiap kumparan yang dimatikan membuat lonjakan, jadi kamu harus tahu sebabnya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Efficiency</b><span>Batteries last longer.</span></div>
+      <div><b>Spikes</b><span>Coils kill transistors without a diode.</span></div>
+      <div><b>Part choice</b><span>L, switching frequency, diode.</span></div>
+      <div><b>Fault finding</b><span>A whine or a hot coil means the converter is stressed.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>الكفاءة</b><span>تدوم البطاريات أطول.</span></div>
+      <div><b>القفزات</b><span>الملفات تقتل الترانزستورات بلا دايود.</span></div>
+      <div><b>اختيار القطع</b><span>‏L وتردد القطع والدايود.</span></div>
+      <div><b>البحث عن الأعطال</b><span>صفير أو ملف ساخن يعني أن المحوّل مُجهَد.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Efisiensi</b><span>Baterai lebih awet.</span></div>
+      <div><b>Lonjakan</b><span>Kumparan membunuh transistor tanpa dioda.</span></div>
+      <div><b>Memilih komponen</b><span>L, frekuensi switching, dioda.</span></div>
+      <div><b>Cari kerusakan</b><span>Mendengking atau kumparan panas berarti konverter tertekan.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>A ready buck module (for example LM2596), 12 V supply, load resistor 10 Ω, multimeter, scope.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>وحدة باك جاهزة (مثل LM2596)، مزوّد 12 V، مقاومة حِمل 10 Ω، جهاز قياس، راسم.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Modul buck siap pakai (misalnya LM2596), catu 12 V, resistor beban 10 Ω, multimeter, scope.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="4-power-mosfet.html">module 4</a> and <a href="../basics/9-transistor-switching.html">Basic module 9</a> (flyback diode) first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="4-power-mosfet.html">الوحدة 4</a> و <a href="../basics/9-transistor-switching.html">الوحدة الأساسية 9</a> (دايود الحماية).</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="4-power-mosfet.html">modul 4</a> dan <a href="../basics/9-transistor-switching.html">modul Dasar 9</a> (dioda flyback) dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Water in a long pipe has weight. It is hard to start and hard to stop. A coil is the same for current.</p>
+    <p class="lead" lang="ar">الماء في أنبوب طويل له ثقل. يصعب إطلاقه ويصعب إيقافه. الملف هكذا مع التيار.</p>
+    <p class="lead" lang="id">Air di pipa panjang punya bobot. Sulit dimulai dan sulit dihentikan. Kumparan begitu juga untuk arus.</p>
+    <ul class="words" lang="en">
+      <li><strong>Inductor (L, henry H)</strong> – a coil that stores energy in a magnetic field. 1 mH = 0.001 H.</li>
+      <li><strong>v = L × di/dt</strong> – the coil makes a voltage when the current changes fast. Stop the current quickly and the voltage is huge.</li>
+      <li><strong>Flyback spike</strong> – that huge voltage when a coil is switched off. A diode across the coil gives the current a path.</li>
+      <li><strong>Duty cycle D</strong> – the part of the time the switch is ON, as a fraction or %.</li>
+      <li><strong>Buck converter</strong> – a switch, a diode and a coil. It steps the voltage down: Vout = D × Vin.</li>
+      <li><strong>Ripple current ΔI</strong> – how much the coil current goes up and down. A bigger L or a faster switch makes it smaller.</li>
+      <li><strong>Energy E</strong> – E = ½ × L × I². The coil keeps this energy until it is used.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الملف (L، هنري H)</strong> – لفة تخزّن الطاقة في مجال مغناطيسي. 1 mH = 0.001 H.</li>
+      <li><strong>‏v = L × di/dt</strong> – الملف يصنع جهداً عندما يتغير التيار بسرعة. أوقف التيار بسرعة فيكون الجهد هائلاً.</li>
+      <li><strong>قفزة الفلاي باك</strong> – ذلك الجهد الهائل عند فصل ملف. دايود على الملف يعطي التيار مساراً.</li>
+      <li><strong>دورة التشغيل D</strong> – الجزء من الزمن الذي يكون فيه المفتاح ON، كنسبة أو %.</li>
+      <li><strong>محوّل الباك</strong> – مفتاح ودايود وملف. يخفض الجهد: ‏Vout = D × Vin.</li>
+      <li><strong>تيار التموج ΔI</strong> – مقدار صعود وهبوط تيار الملف. L أكبر أو قطع أسرع يجعله أصغر.</li>
+      <li><strong>الطاقة E</strong> – ‏E = ½ × L × I². يحتفظ الملف بهذه الطاقة حتى تُستخدم.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Induktor (L, henry H)</strong> – kumparan yang menyimpan energi di medan magnet. 1 mH = 0,001 H.</li>
+      <li><strong>v = L × di/dt</strong> – kumparan membuat tegangan saat arus berubah cepat. Hentikan arus cepat dan tegangannya sangat besar.</li>
+      <li><strong>Lonjakan flyback</strong> – tegangan besar itu saat kumparan dimatikan. Dioda di kumparan memberi jalan bagi arus.</li>
+      <li><strong>Duty cycle D</strong> – bagian waktu saklar ON, sebagai pecahan atau %.</li>
+      <li><strong>Konverter buck</strong> – saklar, dioda dan kumparan. Menurunkan tegangan: Vout = D × Vin.</li>
+      <li><strong>Arus riak ΔI</strong> – seberapa naik turun arus kumparan. L lebih besar atau switching lebih cepat membuatnya lebih kecil.</li>
+      <li><strong>Energi E</strong> – E = ½ × L × I². Kumparan menyimpan energi ini sampai dipakai.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Change the duty cycle: Vout follows it. Change L: the ripple current changes. Compare with a linear regulator at the same current.</p>
+    <p class="lead" lang="ar">غيّر دورة التشغيل: يتبعها Vout. غيّر L: يتغير تيار التموج. قارن مع منظّم خطي عند التيار نفسه.</p>
+    <p class="lead" lang="id">Ubah duty cycle: Vout mengikutinya. Ubah L: arus riak berubah. Bandingkan dengan regulator linear pada arus yang sama.</p>
+    <div class="lab">
+      <h3><span lang="en">Buck converter, 12 V in</span><span lang="ar">محوّل باك، دخل 12 V</span><span lang="id">Konverter buck, masukan 12 V</span></h3>
+      <div id="buckTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set D = 42 %: Vout is about 5 V. At 1 A a linear regulator would burn 7 W; the buck burns well under 1 W. Now lower L to 22 µH: the ripple current gets much bigger.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل D = 42 %: يكون Vout نحو 5 V. عند 1 A المنظّم الخطي يحرق 7 W؛ والباك يحرق أقل بكثير من 1 W. الآن اخفض L إلى 22 µH: يكبر تيار التموج كثيراً.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set D = 42 %: Vout sekitar 5 V. Pada 1 A regulator linear membakar 7 W; buck jauh di bawah 1 W. Sekarang turunkan L ke 22 µH: arus riak jauh lebih besar.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Coil voltage</span><span lang="ar">جهد الملف</span><span lang="id">Tegangan kumparan</span></td><td><code>v = L × ΔI ÷ Δt</code></td><td><code>10 mH × 0.5 A ÷ 10 µs = 500 V</code></td></tr>
+        <tr><td><span lang="en">Buck output</span><span lang="ar">خرج الباك</span><span lang="id">Keluaran buck</span></td><td><code>Vout = D × Vin</code></td><td><code>0.42 × 12 = 5 V</code></td></tr>
+        <tr><td><span lang="en">Duty cycle</span><span lang="ar">دورة التشغيل</span><span lang="id">Duty cycle</span></td><td><code>D = Vout ÷ Vin</code></td><td><code>5 ÷ 12 = 41.7 %</code></td></tr>
+        <tr><td><span lang="en">Ripple current</span><span lang="ar">تيار التموج</span><span lang="id">Arus riak</span></td><td><code>ΔI = (Vin − Vout) × D ÷ (L × f)</code></td><td><code>7 × 0.417 ÷ (100 µH × 100 kHz) = 0.29 A</code></td></tr>
+        <tr><td><span lang="en">Coil for a ripple</span><span lang="ar">الملف لتموج معيّن</span><span lang="id">Kumparan untuk riak</span></td><td><code>L = (Vin − Vout) × D ÷ (f × ΔI)</code></td><td><code>2.9 ÷ (100 kHz × 0.3 A) = 97 µH</code></td></tr>
+        <tr><td><span lang="en">Stored energy</span><span lang="ar">الطاقة المخزنة</span><span lang="id">Energi tersimpan</span></td><td><code>E = ½ × L × I²</code></td><td><code>½ × 100 µH × 2² = 200 µJ</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>Rule of thumb:</b> choose the ripple at 20 to 40 % of the load current. And choose a coil whose saturation current is above the peak current, or it stops being a coil.</p>
+    <p lang="ar"><b>قاعدة تقريبية:</b> اختر التموج 20 إلى 40 % من تيار الحِمل. واختر ملفاً تيار تشبّعه فوق تيار الذروة، وإلا يتوقف عن كونه ملفاً.</p>
+    <p lang="id"><b>Aturan kasar:</b> pilih riak 20 sampai 40 % dari arus beban. Dan pilih kumparan yang arus saturasinya di atas arus puncak, kalau tidak ia berhenti menjadi kumparan.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Why is a buck better than a 7805? (middle school)</span><span lang="ar">لماذا الباك أفضل من 7805؟ (المرحلة المتوسطة)</span><span lang="id">Kenapa buck lebih baik dari 7805? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Choose the coil (vocational school)</span><span lang="ar">اختر الملف (المدرسة المهنية)</span><span lang="id">Pilih kumparan (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Energy in a coil (university and competitions)</span><span lang="ar">الطاقة في ملف (الجامعة والمسابقات)</span><span lang="id">Energi dalam kumparan (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Calculate the duty cycle for 12 V to 5 V. Time: 5 minutes.</li>
+      <li>Set a buck module to 5 V with the small screw. Load it with 10 Ω (0.5 A). Measure Vin, Vout and the currents. Time: 20 minutes.</li>
+      <li>Work out the efficiency: (Vout × Iout) ÷ (Vin × Iin). Compare with a 7805 (42 %). Time: 15 minutes.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>احسب دورة التشغيل من 12 V إلى 5 V. الوقت: 5 دقائق.</li>
+      <li>اضبط وحدة الباك على 5 V بالمفك الصغير. حمّلها بـ 10 Ω (0.5 A). قِس Vin و Vout والتيارات. الوقت: 20 دقيقة.</li>
+      <li>احسب الكفاءة: ‏(Vout × Iout) ÷ (Vin × Iin). قارنها بـ 7805 (42 %). الوقت: 15 دقيقة.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Hitung duty cycle untuk 12 V ke 5 V. Waktu: 5 menit.</li>
+      <li>Atur modul buck ke 5 V dengan obeng kecil. Bebani 10 Ω (0,5 A). Ukur Vin, Vout dan arusnya. Waktu: 20 menit.</li>
+      <li>Hitung efisiensi: (Vout × Iout) ÷ (Vin × Iin). Bandingkan dengan 7805 (42 %). Waktu: 15 menit.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="power-5"></span></p>
+    <ul class="checklist" data-key="power-5">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output is wrong or falls when loaded?</span><span class="fix">Vin is too close to Vout, or the coil saturates. Raise Vin by 2 V or use a bigger coil.</span></span><span lang="ar"><span class="q">الخرج خاطئ أو ينخفض مع الحِمل؟</span><span class="fix">‏Vin قريب جداً من Vout، أو الملف يتشبّع. ارفع Vin بمقدار 2 V أو استخدم ملفاً أكبر.</span></span><span lang="id"><span class="q">Keluaran salah atau turun saat berbeban?</span><span class="fix">Vin terlalu dekat dengan Vout, atau kumparan saturasi. Naikkan Vin 2 V atau pakai kumparan lebih besar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">A whine comes from the coil?</span><span class="fix">The converter is at the edge of its range or the load is light. It is often harmless.</span></span><span lang="ar"><span class="q">صفير يأتي من الملف؟</span><span class="fix">المحوّل عند حدود مداه أو الحِمل خفيف. كثيراً ما يكون غير ضار.</span></span><span lang="id"><span class="q">Ada suara mendengking dari kumparan?</span><span class="fix">Konverter di tepi rentangnya atau beban ringan. Sering tidak berbahaya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The coil gets very hot?</span><span class="fix">Peak current is above its rating. Check ΔI and the load.</span></span><span lang="ar"><span class="q">الملف يسخن كثيراً؟</span><span class="fix">تيار الذروة فوق مواصفته. افحص ΔI والحِمل.</span></span><span lang="id"><span class="q">Kumparan sangat panas?</span><span class="fix">Arus puncak melebihi rating. Cek ΔI dan beban.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The scope shows a lot of noise on Vout?</span><span class="fix">That is the switching ripple. Use a short ground spring on the probe and compare with ΔI.</span></span><span lang="ar"><span class="q">الراسم يعرض ضجيجاً كثيراً على Vout؟</span><span class="fix">هذا تموج القطع. استخدم نابض أرضي قصيراً على المسبار وقارن مع ΔI.</span></span><span lang="id"><span class="q">Scope menunjukkan banyak derau di Vout?</span><span class="fix">Itu riak switching. Pakai pegas ground pendek di probe dan bandingkan dengan ΔI.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-power-mosfet.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. Power MOSFET and heat</span><span lang="ar">4. MOSFET القدرة والحرارة</span><span lang="id">4. MOSFET daya dan panas</span></a>
+    <a class="next" href="index.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">Course overview</span><span lang="ar">نظرة على الدورة</span><span lang="id">Ikhtisar kursus</span></a>
+  </nav>
+  <footer><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="5-inductor-buck.js"></script>
+</body>
+</html>

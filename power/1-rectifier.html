@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="المقوّم والمرشح · 16-Electronics" data-title-id="Penyearah dan filter · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Rectifier and filter · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span></a></span>
+    <span class="crumb"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Rectifier and filter</span><span lang="ar">المقوّم والمرشح</span><span lang="id">Penyearah dan filter</span></h1>
+      <p lang="en">Diodes turn AC into bumpy DC. <mark>A capacitor smooths the bumps: ripple = I ÷ (f × C).</mark></p>
+    <p lang="ar">الدايودات تحوّل التيار المتناوب إلى مستمر متعرّج. <mark>المكثف يسوّي التعرجات: التموج = I ÷ (f × C).</mark></p>
+    <p lang="id">Dioda mengubah AC menjadi DC bergelombang. <mark>Kapasitor menghaluskannya: riak = I ÷ (f × C).</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 150 q20 -90 40 0 t40 0 t40 0" stroke="#2563C9" stroke-width="4" fill="none"/><path d="M180 150 q20 -90 40 0 q20 -90 40 0 q20 -90 40 0" stroke="#C62F2F" stroke-width="4" fill="none"/><path d="M150 100 h22 m-6 -6 l6 6 l-6 6" stroke="#1B2A41" stroke-width="3" fill="none"/><text x="70" y="190" font-size="14" font-weight="700" fill="#2563C9" text-anchor="middle">AC</text><text x="230" y="190" font-size="14" font-weight="700" fill="#C62F2F" text-anchor="middle">DC</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">The wall gives AC. Every chip needs DC. A rectifier and one big capacitor are the first step of almost every power supply.</p>
+    <p class="lead" lang="ar">المقبس يعطي تياراً متناوباً. كل شريحة تحتاج تياراً مستمراً. المقوّم ومكثف كبير هما الخطوة الأولى في كل مزوّد طاقة تقريباً.</p>
+    <p class="lead" lang="id">Stopkontak memberi AC. Setiap chip butuh DC. Penyearah dan satu kapasitor besar adalah langkah pertama hampir semua catu daya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Power supplies</b><span>Adapters, chargers, benches.</span></div>
+      <div><b>Ripple</b><span>Too much ripple resets chips.</span></div>
+      <div><b>Part choice</b><span>Diode voltage and capacitor size.</span></div>
+      <div><b>Fault finding</b><span>100 Hz hum on the scope means a bridge works.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>مزوّدات الطاقة</b><span>المحوّلات والشواحن والمزوّدات.</span></div>
+      <div><b>التموج</b><span>التموج الكثير يعيد تشغيل الشرائح.</span></div>
+      <div><b>اختيار القطع</b><span>جهد الدايود وحجم المكثف.</span></div>
+      <div><b>البحث عن الأعطال</b><span>طنين 100 Hz على الراسم يعني أن القنطرة تعمل.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Catu daya</b><span>Adaptor, charger, catu bangku.</span></div>
+      <div><b>Riak</b><span>Riak besar mereset chip.</span></div>
+      <div><b>Memilih komponen</b><span>Tegangan dioda dan ukuran kapasitor.</span></div>
+      <div><b>Cari kerusakan</b><span>Dengung 100 Hz di scope berarti bridge bekerja.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Transformer 12 Vac (low voltage only), 4 diodes 1N4007, capacitor 1000 µF, resistor 100 Ω, scope.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>محوّل 12 Vac (جهد منخفض فقط)، 4 دايودات 1N4007، مكثف 1000 µF، مقاومة 100 Ω، راسم.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Trafo 12 Vac (hanya tegangan rendah), 4 dioda 1N4007, kapasitor 1000 µF, resistor 100 Ω, scope.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="../basics/8-diodes.html">Basic module 8</a> and <a href="../basics/6-capacitor.html">module 6</a> first. Never build from mains voltage in class: use a 12 V transformer.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="../basics/8-diodes.html">الوحدة الأساسية 8</a> و <a href="../basics/6-capacitor.html">الوحدة 6</a>. لا تبنِ أبداً من جهد الشبكة في الصف: استخدم محوّلاً 12 V.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="../basics/8-diodes.html">modul Dasar 8</a> dan <a href="../basics/6-capacitor.html">modul 6</a> dulu. Jangan pernah merakit dari tegangan listrik PLN di kelas: pakai trafo 12 V.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">AC swings up and down. A diode lets only one direction through. The capacitor is a small tank that fills at each peak.</p>
+    <p class="lead" lang="ar">التيار المتناوب يتأرجح صعوداً وهبوطاً. الدايود يمرّر اتجاهاً واحداً فقط. المكثف خزان صغير يمتلئ عند كل قمة.</p>
+    <p class="lead" lang="id">AC naik turun. Dioda hanya meloloskan satu arah. Kapasitor adalah tangki kecil yang terisi di setiap puncak.</p>
+    <ul class="words" lang="en">
+      <li><strong>Vac and peak</strong> – a 12 Vac transformer swings to 12 × 1.414 = 17 V.</li>
+      <li><strong>Half-wave</strong> – one diode. Uses only half of each cycle.</li>
+      <li><strong>Bridge</strong> – four diodes. Uses both halves. Two diodes are in the path, so 2 × 0.7 V is lost.</li>
+      <li><strong>Filter capacitor</strong> – holds the voltage between the peaks.</li>
+      <li><strong>Ripple (Vr)</strong> – how far the voltage sags between peaks.</li>
+      <li><strong>Ripple frequency</strong> – half-wave 50 Hz, bridge 100 Hz (mains 50 Hz).</li>
+      <li><strong>Reverse voltage (PIV)</strong> – the most a diode must block. Take 2 times the peak to be safe.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الجهد المتناوب والذروة</strong> – محوّل 12 Vac يصل إلى 12 × 1.414 = 17 V.</li>
+      <li><strong>نصف موجة</strong> – دايود واحد. يستخدم نصف كل دورة فقط.</li>
+      <li><strong>قنطرة (bridge)</strong> – أربعة دايودات. تستخدم النصفين. دايودان في المسار، فيضيع 2 × 0.7 V.</li>
+      <li><strong>مكثف الترشيح</strong> – يحتفظ بالجهد بين القمم.</li>
+      <li><strong>التموج (Vr)</strong> – مقدار هبوط الجهد بين القمم.</li>
+      <li><strong>تردد التموج</strong> – نصف موجة 50 Hz، قنطرة 100 Hz (الشبكة 50 Hz).</li>
+      <li><strong>الجهد العكسي (PIV)</strong> – أكبر جهد يجب أن يحجبه الدايود. خذ ضعف الذروة للأمان.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Vac dan puncak</strong> – trafo 12 Vac mencapai 12 × 1,414 = 17 V.</li>
+      <li><strong>Setengah gelombang</strong> – satu dioda. Hanya memakai separuh tiap siklus.</li>
+      <li><strong>Bridge</strong> – empat dioda. Memakai kedua separuh. Dua dioda di jalur, jadi 2 × 0,7 V hilang.</li>
+      <li><strong>Kapasitor filter</strong> – menahan tegangan di antara puncak.</li>
+      <li><strong>Riak (Vr)</strong> – seberapa jauh tegangan turun di antara puncak.</li>
+      <li><strong>Frekuensi riak</strong> – setengah gelombang 50 Hz, bridge 100 Hz (listrik 50 Hz).</li>
+      <li><strong>Tegangan balik (PIV)</strong> – tegangan terbesar yang harus ditahan dioda. Ambil 2 kali puncak agar aman.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Choose half-wave or bridge. Make C smaller and watch the ripple grow. Make the load heavier (smaller R): same thing.</p>
+    <p class="lead" lang="ar">اختر نصف موجة أو قنطرة. صغّر C وراقب نمو التموج. زد الحِمل (R أصغر): النتيجة نفسها.</p>
+    <p class="lead" lang="id">Pilih setengah gelombang atau bridge. Kecilkan C dan lihat riak membesar. Beban lebih berat (R lebih kecil): hasilnya sama.</p>
+    <div class="lab">
+      <h3><span lang="en">Rectifier with a filter capacitor</span><span lang="ar">مقوّم مع مكثف ترشيح</span><span lang="id">Penyearah dengan kapasitor filter</span></h3>
+      <div id="rectTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set bridge, 12 Vac, 1000 µF, 100 Ω. Read the ripple. Then change to half-wave: the ripple doubles, because there are half as many peaks.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اختر قنطرة، 12 Vac، 1000 µF، 100 Ω. اقرأ التموج. ثم غيّر إلى نصف موجة: يتضاعف التموج لأن القمم أقل بالنصف.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Pilih bridge, 12 Vac, 1000 µF, 100 Ω. Baca riaknya. Lalu ganti ke setengah gelombang: riak menjadi dua kali karena puncaknya setengah.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Peak (bridge)</span><span lang="ar">الذروة (قنطرة)</span><span lang="id">Puncak (bridge)</span></td><td><code>Vpk = Vac × 1.414 − 2 × 0.7</code></td><td><code>12 Vac: 17 − 1.4 = 15.6 V</code></td></tr>
+        <tr><td><span lang="en">Peak (half-wave)</span><span lang="ar">الذروة (نصف موجة)</span><span lang="id">Puncak (setengah gel.)</span></td><td><code>Vpk = Vac × 1.414 − 0.7</code></td><td><code>12 Vac: 16.3 V</code></td></tr>
+        <tr><td><span lang="en">Ripple</span><span lang="ar">التموج</span><span lang="id">Riak</span></td><td><code>Vr = I ÷ (f × C)</code></td><td><code>0.5 A ÷ (100 × 2200 µF) = 2.3 V</code></td></tr>
+        <tr><td><span lang="en">Capacitor for a ripple</span><span lang="ar">المكثف لتموج معيّن</span><span lang="id">Kapasitor untuk riak</span></td><td><code>C = I ÷ (f × Vr)</code></td><td><code>0.5 A, 1 V: 5000 µF</code></td></tr>
+        <tr><td><span lang="en">Diode rating</span><span lang="ar">مواصفة الدايود</span><span lang="id">Rating dioda</span></td><td><code>PIV ≥ 2 × Vpk</code></td><td><code>16 V → 50 V or more</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>Rule of thumb:</b> start with about 1000 µF per ampere for a bridge on 50 Hz, then check the ripple with the formula.</p>
+    <p lang="ar"><b>قاعدة تقريبية:</b> ابدأ بنحو 1000 µF لكل أمبير لقنطرة على 50 Hz، ثم تحقق من التموج بالقانون.</p>
+    <p lang="id"><b>Aturan kasar:</b> mulai dari sekitar 1000 µF per ampere untuk bridge di 50 Hz, lalu cek riak dengan rumus.</p>
+    <p lang="en"><b>Safety:</b> the capacitor stays charged after switch-off. Empty it through a resistor before you touch it.</p>
+    <p lang="ar"><b>السلامة:</b> يبقى المكثف مشحوناً بعد الفصل. فرّغه عبر مقاومة قبل أن تلمسه.</p>
+    <p lang="id"><b>Keselamatan:</b> kapasitor tetap bermuatan setelah dimatikan. Kosongkan lewat resistor sebelum disentuh.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which circuit uses both halves? (middle school)</span><span lang="ar">أي دائرة تستخدم النصفين؟ (المرحلة المتوسطة)</span><span lang="id">Rangkaian mana memakai kedua separuh? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Choose the diode voltage rating (vocational school)</span><span lang="ar">اختر جهد الدايود المقنّن (المدرسة المهنية)</span><span lang="id">Pilih rating tegangan dioda (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Half-wave against bridge (university and competitions)</span><span lang="ar">نصف موجة مقابل قنطرة (الجامعة والمسابقات)</span><span lang="id">Setengah gelombang lawan bridge (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict the peak voltage of your 12 Vac transformer after the bridge. Time: 5 minutes.</li>
+      <li>Build the bridge and 1000 µF with a 100 Ω load. Measure DC with the meter. Time: 20 minutes.</li>
+      <li>Look at the ripple on the scope (AC coupling). Replace the capacitor by 100 µF and compare. Time: 15 minutes.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع جهد الذروة لمحوّلك 12 Vac بعد القنطرة. الوقت: 5 دقائق.</li>
+      <li>ابنِ القنطرة والمكثف 1000 µF مع حِمل 100 Ω. قِس الجهد المستمر. الوقت: 20 دقيقة.</li>
+      <li>شاهد التموج على الراسم (توصيل AC). استبدل المكثف بـ 100 µF وقارن. الوقت: 15 دقيقة.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi tegangan puncak trafo 12 Vac setelah bridge. Waktu: 5 menit.</li>
+      <li>Rakit bridge dan 1000 µF dengan beban 100 Ω. Ukur DC dengan multimeter. Waktu: 20 menit.</li>
+      <li>Lihat riak di scope (kopling AC). Ganti kapasitor dengan 100 µF dan bandingkan. Waktu: 15 menit.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="power-1"></span></p>
+    <ul class="checklist" data-key="power-1">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output is half of what you expect?</span><span class="fix">A diode is backwards or missing: the bridge works as half-wave. Check the stripes.</span></span><span lang="ar"><span class="q">الخرج نصف المتوقع؟</span><span class="fix">دايود معكوس أو ناقص: تعمل القنطرة كنصف موجة. افحص الأشرطة.</span></span><span lang="id"><span class="q">Keluaran separuh dari harapan?</span><span class="fix">Ada dioda terbalik atau hilang: bridge bekerja sebagai setengah gelombang. Cek garis katoda.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The scope shows 50 Hz ripple, not 100 Hz?</span><span class="fix">One diode of the bridge is open.</span></span><span lang="ar"><span class="q">الراسم يعرض تموج 50 Hz لا 100 Hz؟</span><span class="fix">أحد دايودات القنطرة مفتوح.</span></span><span lang="id"><span class="q">Scope menunjukkan riak 50 Hz, bukan 100 Hz?</span><span class="fix">Salah satu dioda bridge putus.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The electrolytic capacitor gets warm?</span><span class="fix">Wrong polarity or too much ripple current. Switch off and check.</span></span><span lang="ar"><span class="q">المكثف الإلكتروليتي يسخن؟</span><span class="fix">قطبية خاطئة أو تيار تموج كبير. افصل الطاقة وافحص.</span></span><span lang="id"><span class="q">Kapasitor elco hangat?</span><span class="fix">Polaritas salah atau arus riak terlalu besar. Matikan dan cek.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The scope reading is far too high?</span><span class="fix">The transformer volts are lower under load. An unloaded transformer shows more than its label.</span></span><span lang="ar"><span class="q">قراءة الراسم عالية جداً؟</span><span class="fix">جهد المحوّل ينخفض تحت الحِمل. المحوّل بلا حِمل يعطي أكثر من ملصقه.</span></span><span lang="id"><span class="q">Bacaan scope terlalu tinggi?</span><span class="fix">Tegangan trafo turun saat berbeban. Trafo tanpa beban menunjukkan lebih dari labelnya.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Course</span><span lang="ar">&rarr; الدورة</span><span lang="id">&larr; Kursus</span></small><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span></a>
+    <a class="next" href="2-regulators.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. Zener and linear regulators</span><span lang="ar">2. الزينر والمنظّمات الخطية</span><span lang="id">2. Zener dan regulator linear</span></a>
+  </nav>
+  <footer><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="1-rectifier.js"></script>
+</body>
+</html>
