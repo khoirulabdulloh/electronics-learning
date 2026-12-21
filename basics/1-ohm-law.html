@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="قانون أوم · 16-Electronics" data-title-id="Hukum Ohm · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Ohm's law · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span></span>
+      <h1><span lang="en">Ohm's law</span><span lang="ar">قانون أوم</span><span lang="id">Hukum Ohm</span></h1>
+      <p lang="en">One rule links push, flow and blocking. <mark>V = I × R.</mark> Know two, and you can find the third.</p>
+    <p lang="ar">قاعدة واحدة تربط الدفع والتدفق والإعاقة. <mark>V = I × R.</mark> إذا عرفت اثنين تجد الثالث.</p>
+    <p lang="id">Satu aturan menghubungkan dorongan, aliran dan hambatan. <mark>V = I × R.</mark> Kalau dua diketahui, yang ketiga bisa dicari.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="60" y="50" width="220" height="120" fill="none" stroke="#1B2A41" stroke-width="4"/><rect x="40" y="92" width="40" height="40" fill="#fff"/><path d="M40 100 H80" stroke="#2563C9" stroke-width="5"/><path d="M50 116 H70" stroke="#2563C9" stroke-width="9"/><rect x="140" y="36" width="60" height="28" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><text x="170" y="26" font-size="16" font-weight="800" fill="#7A4BC2" text-anchor="middle">R</text><text x="100" y="116" font-size="18" font-weight="800" fill="#2563C9">V</text><path d="M230 50 l-12 -7 v14 z" fill="#D9621E"/><text x="244" y="40" font-size="18" font-weight="800" fill="#D9621E">I</text><text x="170" y="118" font-size="24" font-weight="800" fill="#1B2A41" text-anchor="middle">V = I × R</text><text x="170" y="200" font-size="14" font-weight="700" fill="#5A6B82" text-anchor="middle">push = flow × blocking</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A battery, a resistor, a wire. How much current flows? One small sum tells you, and it works for every circuit.</p>
+    <p class="lead" lang="ar">بطارية ومقاومة وسلك. كم تيار يمر؟ عملية حسابية صغيرة تخبرك، وتصلح لكل دائرة.</p>
+    <p class="lead" lang="id">Baterai, resistor, kabel. Berapa arus yang mengalir? Satu hitungan kecil memberi tahu, dan berlaku untuk semua rangkaian.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Find the current</b><span>Know V and R? Then you know I.</span></div>
+      <div><b>Find a resistor</b><span>Want 20 mA from 5 V? R = V ÷ I.</span></div>
+      <div><b>Check a measurement</b><span>Does V ÷ R match the ammeter? If not, look for a fault.</span></div>
+      <div><b>Competitions</b><span>Every calculation task starts here.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>أوجد التيار</b><span>تعرف V و R؟ إذن تعرف I.</span></div>
+      <div><b>أوجد المقاومة</b><span>تريد 20 mA من 5 V؟ R = V ÷ I.</span></div>
+      <div><b>افحص قياساً</b><span>هل V ÷ R يطابق الأميتر؟ إذا لا، ابحث عن عطل.</span></div>
+      <div><b>المسابقات</b><span>كل مهمة حساب تبدأ من هنا.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Cari arusnya</b><span>Tahu V dan R? Berarti tahu I.</span></div>
+      <div><b>Cari resistornya</b><span>Mau 20 mA dari 5 V? R = V ÷ I.</span></div>
+      <div><b>Cek hasil ukur</b><span>Apakah V ÷ R cocok dengan amperemeter? Kalau tidak, cari kerusakannya.</span></div>
+      <div><b>Lomba</b><span>Setiap soal hitungan dimulai dari sini.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply, multimeter, resistors 1 kΩ and 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة، جهاز قياس، مقاومتان 1 kΩ و 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply, multimeter, resistor 1 kΩ dan 4,7 kΩ.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>You should know volts, amps, ohms and the prefixes m and k. If not, read <a href="1-basic-electronics.html">Basic electronics, made simple</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>يجب أن تعرف الفولت والأمبير والأوم والبادئتين m و k. إذا لم تعرفها، اقرأ <a href="1-basic-electronics.html">الإلكترونيات الأساسية ببساطة</a> أولاً.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kamu perlu tahu volt, ampere, ohm dan awalan m dan k. Kalau belum, baca <a href="1-basic-electronics.html">Dasar elektronika, dibuat mudah</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Think of water in pipes. The pump pushes, the water flows, a thin pipe blocks.</p>
+    <p class="lead" lang="ar">فكّر في الماء داخل الأنابيب. المضخة تدفع، والماء يتدفق، والأنبوب الرفيع يعيق.</p>
+    <p class="lead" lang="id">Bayangkan air di dalam pipa. Pompa mendorong, air mengalir, pipa kecil menghambat.</p>
+    <ul class="words" lang="en">
+      <li><strong>Voltage (V, volt)</strong> – the push. Like the pump.</li>
+      <li><strong>Current (I, ampere A)</strong> – the flow. 1 mA = 0.001 A.</li>
+      <li><strong>Resistance (R, ohm Ω)</strong> – the blocking. Like a thin pipe. 1 kΩ = 1000 Ω.</li>
+      <li><strong>Ohm's law</strong> – V = I × R. More push, more flow. More blocking, less flow.</li>
+      <li><strong>Linear</strong> – Double V, and I doubles too. A plain resistor is linear. A diode is not.</li>
+      <li><strong>Prefix</strong> – m = ÷1000, k = ×1000. 4.7 kΩ = 4700 Ω.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الجهد (V، فولت)</strong> – الدفع. مثل المضخة.</li>
+      <li><strong>التيار (I، أمبير A)</strong> – التدفق. 1 mA = 0.001 A.</li>
+      <li><strong>المقاومة (R، أوم Ω)</strong> – الإعاقة. مثل أنبوب رفيع. 1 kΩ = 1000 Ω.</li>
+      <li><strong>قانون أوم</strong> – V = I × R. دفع أكثر، تدفق أكثر. إعاقة أكثر، تدفق أقل.</li>
+      <li><strong>خطي (linear)</strong> – ضاعف V فيتضاعف I أيضاً. المقاومة العادية خطية. الدايود ليس كذلك.</li>
+      <li><strong>البادئة (prefix)</strong> – m = ÷1000، k = ×1000. 4.7 kΩ = 4700 Ω.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Tegangan (V, volt)</strong> – dorongan. Seperti pompa.</li>
+      <li><strong>Arus (I, ampere A)</strong> – aliran. 1 mA = 0,001 A.</li>
+      <li><strong>Hambatan (R, ohm Ω)</strong> – penghambat. Seperti pipa kecil. 1 kΩ = 1000 Ω.</li>
+      <li><strong>Hukum Ohm</strong> – V = I × R. Dorongan lebih, aliran lebih. Hambatan lebih, aliran kurang.</li>
+      <li><strong>Linear</strong> – V dua kali, I juga dua kali. Resistor biasa itu linear. Dioda tidak.</li>
+      <li><strong>Awalan</strong> – m = ÷1000, k = ×1000. 4,7 kΩ = 4700 Ω.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Move the sliders. Watch the current I and the arrows. Double R: what happens to I? Double V?</p>
+    <p class="lead" lang="ar">حرّك المنزلقات. راقب التيار I والأسهم. ضاعف R: ماذا يحدث لـ I؟ ضاعف V؟</p>
+    <p class="lead" lang="id">Geser slider. Perhatikan arus I dan panahnya. R dua kali: apa yang terjadi pada I? V dua kali?</p>
+    <div class="lab">
+      <h3><span lang="en">One resistor on a supply</span><span lang="ar">مقاومة واحدة على مصدر</span><span lang="id">Satu resistor pada sumber</span></h3>
+      <div id="ohmTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set V = 6 V and R = 1 kΩ. Read I. Now halve R. Is I double? Then try to get exactly 10 mA.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل V = 6 V و R = 1 kΩ. اقرأ I. ثم اجعل R نصفاً. هل I ضعف؟ ثم حاول الحصول على 10 mA بالضبط.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set V = 6 V dan R = 1 kΩ. Baca I. Lalu R jadi setengah. Apakah I dua kali? Lalu coba dapatkan tepat 10 mA.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Cover the letter you want. What is left tells you the sum.</p>
+    <p class="lead" lang="ar">غطِّ الحرف الذي تريده. ما يبقى يخبرك بالعملية.</p>
+    <p class="lead" lang="id">Tutup huruf yang kamu cari. Yang tersisa menunjukkan hitungannya.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Current</span><span lang="ar">التيار</span><span lang="id">Arus</span></td><td><code>I = V ÷ R</code></td><td><code>9 V ÷ 1 kΩ = 9 mA</code></td></tr>
+        <tr><td><span lang="en">Voltage</span><span lang="ar">الجهد</span><span lang="id">Tegangan</span></td><td><code>V = I × R</code></td><td><code>2 mA × 4.7 kΩ = 9.4 V</code></td></tr>
+        <tr><td><span lang="en">Resistance</span><span lang="ar">المقاومة</span><span lang="id">Hambatan</span></td><td><code>R = V ÷ I</code></td><td><code>3 V ÷ 10 mA = 300 Ω</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>Units:</b> volt ÷ ohm = ampere. Volt ÷ kΩ = mA. Volt ÷ mA = kΩ. Use these shortcuts and the zeros look after themselves.</p>
+    <p lang="ar"><b>الوحدات:</b> فولت ÷ أوم = أمبير. فولت ÷ kΩ = mA. فولت ÷ mA = kΩ. استعمل هذه الاختصارات وستعتني الأصفار بنفسها.</p>
+    <p lang="id"><b>Satuan:</b> volt ÷ ohm = ampere. Volt ÷ kΩ = mA. Volt ÷ mA = kΩ. Pakai pintasan ini dan nolnya beres sendiri.</p>
+    <p lang="en"><b>Water picture:</b> pump = V, flow = I, thin pipe = R. A stronger pump gives more flow. A thinner pipe gives less flow.</p>
+    <p lang="ar"><b>صورة الماء:</b> المضخة = V، التدفق = I، الأنبوب الرفيع = R. مضخة أقوى تعطي تدفقاً أكثر. أنبوب أرفع يعطي تدفقاً أقل.</p>
+    <p lang="id"><b>Gambar air:</b> pompa = V, aliran = I, pipa kecil = R. Pompa lebih kuat, aliran lebih besar. Pipa lebih kecil, aliran lebih kecil.</p>
+    <p class="note warn" lang="en">Three things to check: a <b>real</b> supply can sag when the current is big, a resistor changes a little with heat, and a diode or LED does <b>not</b> follow V = I × R.</p>
+    <p class="note warn" lang="ar">ثلاثة أشياء للفحص: المصدر <b>الحقيقي</b> قد ينخفض جهده عند التيار الكبير، والمقاومة تتغير قليلاً بالحرارة، والدايود أو الـ LED <b>لا</b> يتبع V = I × R.</p>
+    <p class="note warn" lang="id">Tiga hal untuk dicek: sumber <b>nyata</b> bisa turun tegangannya saat arus besar, resistor berubah sedikit karena panas, dan dioda atau LED <b>tidak</b> mengikuti V = I × R.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Double the push (middle school)</span><span lang="ar">ضاعف الدفع (المرحلة المتوسطة)</span><span lang="id">Dorongan dua kali (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Find an unknown resistor (vocational school)</span><span lang="ar">أوجد مقاومة مجهولة (المدرسة المهنية)</span><span lang="id">Cari resistor yang tidak diketahui (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">A real supply sags (university and competitions)</span><span lang="ar">مصدر حقيقي ينخفض جهده (الجامعة والمسابقات)</span><span lang="id">Sumber nyata turun tegangannya (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 5 V and 1 kΩ. Write I. Time: 5 minutes.</li>
+      <li>Build it. Set the supply to 5 V with a current limit of 20 mA. Measure V across the resistor and I in series. Time: 15 minutes.</li>
+      <li>Pass: I is within 5 % of your prediction, and V ÷ I is within 5 % of the colour-code value.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 5 V و 1 kΩ. اكتب I. الوقت: 5 دقائق.</li>
+      <li>ابنِ الدائرة. اضبط المصدر على 5 V وحد التيار 20 mA. قِس V على المقاومة و I على التوالي. الوقت: 15 دقيقة.</li>
+      <li>النجاح: I ضمن 5 % من توقّعك، و V ÷ I ضمن 5 % من قيمة كود الألوان.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 5 V dan 1 kΩ. Tulis I. Waktu: 5 menit.</li>
+      <li>Rakit. Atur sumber 5 V dengan batas arus 20 mA. Ukur V di resistor dan I (seri). Waktu: 15 menit.</li>
+      <li>Lulus: I dalam 5 % dari prediksimu, dan V ÷ I dalam 5 % dari nilai kode warna.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-1"></span></p>
+    <ul class="checklist" data-key="basics-1">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your answer is 1000 times too big or too small?</span><span class="fix">Check the prefixes. Use V ÷ kΩ = mA.</span></span><span lang="ar"><span class="q">إجابتك أكبر أو أصغر 1000 مرة؟</span><span class="fix">افحص البادئات. استعمل V ÷ kΩ = mA.</span></span><span lang="id"><span class="q">Jawabanmu 1000 kali terlalu besar atau kecil?</span><span class="fix">Cek awalan. Pakai V ÷ kΩ = mA.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The current is bigger than you predicted?</span><span class="fix">Check the resistor value with the colour code or the meter. Also check that you did not forget a second resistor.</span></span><span lang="ar"><span class="q">التيار أكبر من توقّعك؟</span><span class="fix">افحص قيمة المقاومة بكود الألوان أو بالجهاز. وتأكد أنك لم تنسَ مقاومة ثانية.</span></span><span lang="id"><span class="q">Arus lebih besar dari prediksi?</span><span class="fix">Cek nilai resistor dengan kode warna atau meter. Cek juga kamu tidak lupa resistor kedua.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The supply voltage drops when you connect the load?</span><span class="fix">The current limit is too low, so the supply is limiting. Raise the limit a little.</span></span><span lang="ar"><span class="q">جهد المصدر ينخفض عند توصيل الحِمل؟</span><span class="fix">حد التيار منخفض جداً فالمصدر يحدّ. ارفع الحد قليلاً.</span></span><span lang="id"><span class="q">Tegangan sumber turun saat beban dipasang?</span><span class="fix">Batas arus terlalu rendah, jadi sumber membatasi. Naikkan batasnya sedikit.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The ammeter reads 0?</span><span class="fix">An ammeter goes in series, in the loop. Check the meter lead is in the mA socket and the fuse is good.</span></span><span lang="ar"><span class="q">الأميتر يقرأ 0؟</span><span class="fix">الأميتر يوصل على التوالي داخل الحلقة. افحص أن السلك في مقبس mA وأن الفيوز سليم.</span></span><span lang="id"><span class="q">Amperemeter membaca 0?</span><span class="fix">Amperemeter dipasang seri, di dalam loop. Cek kabel meter ada di soket mA dan sekering baik.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="index.html"><small><span lang="en">&larr; Course</span><span lang="ar">&rarr; الدورة</span><span lang="id">&larr; Kursus</span></small><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a>
+    <a class="next" href="2-series-parallel.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">2. Resistors in series and parallel</span><span lang="ar">2. المقاومات على التوالي والتوازي</span><span lang="id">2. Resistor seri dan paralel</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 1</span><span lang="ar">الوحدة 1</span><span lang="id">Modul 1</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="1-ohm-law.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="KVL ومقسّم الجهد · 16-Electronics" data-title-id="KVL dan pembagi tegangan · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>KVL and the voltage divider · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">KVL and the voltage divider</span><span lang="ar">KVL ومقسّم الجهد</span><span lang="id">KVL dan pembagi tegangan</span></h1>
+      <p lang="en">Go round a loop. The voltage drops add up to the supply. <mark>V1 + V2 = V. Two resistors make a divider.</mark></p>
+    <p lang="ar">امشِ حول حلقة. هبوط الجهد مجموعه يساوي المصدر. <mark>V1 + V2 = V. مقاومتان تصنعان مقسّماً.</mark></p>
+    <p lang="id">Berjalanlah keliling loop. Jumlah tegangan jatuh sama dengan sumber. <mark>V1 + V2 = V. Dua resistor membuat pembagi.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 50 H280 V170 H60 Z" fill="none" stroke="#1B2A41" stroke-width="4"/><rect x="40" y="92" width="40" height="40" fill="#fff"/><path d="M40 100 H80" stroke="#2563C9" stroke-width="5"/><path d="M50 116 H70" stroke="#2563C9" stroke-width="9"/><rect x="120" y="38" width="60" height="24" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><rect x="262" y="80" width="36" height="60" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><text x="150" y="28" font-size="15" font-weight="800" fill="#7A4BC2" text-anchor="middle">R1</text><text x="312" y="116" font-size="15" font-weight="800" fill="#7A4BC2">R2</text><path d="M280 110 H330" stroke="#D9621E" stroke-width="3"/><text x="170" y="118" font-size="22" font-weight="800" fill="#1B2A41" text-anchor="middle">V1 + V2 = V</text><text x="170" y="204" font-size="14" font-weight="700" fill="#D9621E" text-anchor="middle">Vout = V × R2 ÷ (R1 + R2)</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A sensor needs 3.3 V but the supply is 5 V. A meter says 1.6 V where you expected 2.5 V. Both are answered by one rule about loops.</p>
+    <p class="lead" lang="ar">حسّاس يحتاج 3.3 V والمصدر 5 V. جهاز يقرأ 1.6 V حيث توقّعت 2.5 V. الاثنان يجيب عنهما قانون واحد عن الحلقات.</p>
+    <p class="lead" lang="id">Sensor butuh 3,3 V padahal sumber 5 V. Meter menunjukkan 1,6 V padahal kamu mengira 2,5 V. Keduanya dijawab satu aturan tentang loop.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Lower a voltage</b><span>5 V to 3.3 V with two resistors.</span></div>
+      <div><b>Read a sensor</b><span>LDR, thermistor and knob all make a divider.</span></div>
+      <div><b>Check a measurement</b><span>Do the drops add up to the supply? If not, find the fault.</span></div>
+      <div><b>Fault finding</b><span>A wrong divider voltage is a classic fault.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>اخفض جهداً</b><span>من 5 V إلى 3.3 V بمقاومتين.</span></div>
+      <div><b>اقرأ حسّاساً</b><span>LDR والثرمستور والمقبض كلها تصنع مقسّماً.</span></div>
+      <div><b>افحص قياساً</b><span>هل مجموع الهبوط يساوي المصدر؟ إذا لا، ابحث عن العطل.</span></div>
+      <div><b>البحث عن الأعطال</b><span>جهد مقسّم خاطئ عطل كلاسيكي.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Turunkan tegangan</b><span>5 V jadi 3,3 V dengan dua resistor.</span></div>
+      <div><b>Baca sensor</b><span>LDR, termistor dan potensio semuanya membuat pembagi.</span></div>
+      <div><b>Cek hasil ukur</b><span>Apakah jumlah tegangan jatuh sama dengan sumber? Kalau tidak, cari kerusakannya.</span></div>
+      <div><b>Cari kerusakan</b><span>Tegangan pembagi yang salah adalah kerusakan klasik.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply, multimeter, resistors 1 kΩ, 2.2 kΩ, 4.7 kΩ, 10 kΩ.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة، جهاز قياس، مقاومات 1 kΩ و 2.2 kΩ و 4.7 kΩ و 10 kΩ.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply, multimeter, resistor 1 kΩ, 2,2 kΩ, 4,7 kΩ, 10 kΩ.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="2-series-parallel.html">module 2</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="2-series-parallel.html">الوحدة 2</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="2-series-parallel.html">modul 2</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Think of a hill. You walk down in steps. The steps add up to the height of the hill.</p>
+    <p class="lead" lang="ar">فكّر في تل. تنزل بخطوات. الخطوات مجموعها ارتفاع التل.</p>
+    <p class="lead" lang="id">Bayangkan bukit. Kamu turun bertahap. Jumlah anak tangga sama dengan tinggi bukit.</p>
+    <ul class="words" lang="en">
+      <li><strong>Loop</strong> – a closed path round the circuit, back to where you started.</li>
+      <li><strong>Voltage drop</strong> – the voltage lost across one part. V = I × R.</li>
+      <li><strong>KVL (Kirchhoff's voltage law)</strong> – round a loop, the drops add up to the supply. Sum of all voltages in a loop = 0.</li>
+      <li><strong>Voltage divider</strong> – two resistors in series. The middle point gives a smaller voltage.</li>
+      <li><strong>Vout</strong> – the voltage at the middle point, measured to GND.</li>
+      <li><strong>Load</strong> – something connected to Vout that takes current.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الحلقة (loop)</strong> – مسار مغلق حول الدائرة، يعود إلى حيث بدأت.</li>
+      <li><strong>هبوط الجهد (voltage drop)</strong> – الجهد المفقود عبر قطعة واحدة. V = I × R.</li>
+      <li><strong>KVL (قانون كيرشوف للجهد)</strong> – حول الحلقة، مجموع الهبوط يساوي المصدر. مجموع كل الجهود في حلقة = 0.</li>
+      <li><strong>مقسّم الجهد (voltage divider)</strong> – مقاومتان على التوالي. النقطة الوسطى تعطي جهداً أصغر.</li>
+      <li><strong>Vout</strong> – الجهد عند النقطة الوسطى، مقيساً إلى GND.</li>
+      <li><strong>الحِمل (load)</strong> – شيء موصول بـ Vout ويسحب تياراً.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Loop</strong> – jalur tertutup keliling rangkaian, kembali ke titik awal.</li>
+      <li><strong>Tegangan jatuh</strong> – tegangan yang hilang di satu komponen. V = I × R.</li>
+      <li><strong>KVL (hukum tegangan Kirchhoff)</strong> – dalam satu loop, jumlah tegangan jatuh sama dengan sumber. Jumlah semua tegangan dalam loop = 0.</li>
+      <li><strong>Pembagi tegangan</strong> – dua resistor seri. Titik tengahnya memberi tegangan lebih kecil.</li>
+      <li><strong>Vout</strong> – tegangan di titik tengah, diukur terhadap GND.</li>
+      <li><strong>Beban</strong> – sesuatu yang tersambung ke Vout dan mengambil arus.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Move the sliders. Check that V1 + V2 = V. Then switch the load on and watch Vout fall.</p>
+    <p class="lead" lang="ar">حرّك المنزلقات. تأكد أن V1 + V2 = V. ثم شغّل الحِمل وراقب انخفاض Vout.</p>
+    <p class="lead" lang="id">Geser slider. Cek bahwa V1 + V2 = V. Lalu nyalakan beban dan lihat Vout turun.</p>
+    <div class="lab">
+      <h3><span lang="en">A voltage divider with a switchable load</span><span lang="ar">مقسّم جهد مع حِمل قابل للتشغيل</span><span lang="id">Pembagi tegangan dengan beban yang bisa dinyalakan</span></h3>
+      <div id="kvlTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set R1 = R2. Vout is half of V. Now switch the load on with R_load = R2. What is Vout now? Make R_load 10 times bigger. What happens?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل R1 = R2. Vout نصف V. الآن شغّل الحِمل بقيمة R_load = R2. كم Vout الآن؟ اجعل R_load أكبر 10 مرات. ماذا يحدث؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set R1 = R2. Vout setengah V. Sekarang nyalakan beban dengan R_load = R2. Berapa Vout sekarang? Buat R_load 10 kali lebih besar. Apa yang terjadi?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">KVL: walk round the loop and add the drops. Then the divider is just KVL with one current.</p>
+    <p class="lead" lang="ar">KVL: امشِ حول الحلقة واجمع الهبوط. ثم المقسّم هو KVL بتيار واحد.</p>
+    <p class="lead" lang="id">KVL: berjalan keliling loop dan jumlahkan tegangan jatuh. Pembagi hanyalah KVL dengan satu arus.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><code>KVL</code></td><td><code>V = V1 + V2 + V3</code></td><td><code>12 V = 2 + 4 + 6</code></td></tr>
+        <tr><td><span lang="en">Missing drop</span><span lang="ar">هبوط مفقود</span><span lang="id">Tegangan jatuh yang hilang</span></td><td><code>V3 = V − V1 − V2</code></td><td><code>9 − 3.5 − 2.2 = 3.3 V</code></td></tr>
+        <tr><td><span lang="en">Current (series)</span><span lang="ar">التيار (توالٍ)</span><span lang="id">Arus (seri)</span></td><td><code>I = V ÷ (R1 + R2)</code></td><td><code>12 V ÷ 3 kΩ = 4 mA</code></td></tr>
+        <tr><td><span lang="en">Divider</span><span lang="ar">المقسّم</span><span lang="id">Pembagi</span></td><td><code>Vout = Vin × R2 ÷ (R1 + R2)</code></td><td><code>10 V × 1 k ÷ 2 k = 5 V</code></td></tr>
+        <tr><td><span lang="en">Divider with load</span><span lang="ar">المقسّم مع حِمل</span><span lang="id">Pembagi dengan beban</span></td><td><code>R2' = R2 ∥ Rload</code></td><td><code>10 k ∥ 10 k = 5 k</code></td></tr>
+        </tbody></table></div>
+    <p lang="en">The bigger resistor takes the bigger part of the voltage. Same current, so bigger R means bigger V = I × R.</p>
+    <p lang="ar">المقاومة الأكبر تأخذ الجزء الأكبر من الجهد. نفس التيار، فـ R الأكبر تعني V = I × R أكبر.</p>
+    <p lang="id">Resistor yang lebih besar mengambil bagian tegangan yang lebih besar. Arus sama, jadi R lebih besar berarti V = I × R lebih besar.</p>
+    <p class="note warn" lang="en"><b>The loaded divider.</b> Vout = Vin × R2 ÷ (R1 + R2) is true only when nothing takes current from the middle point. A load in parallel with R2 makes R2 smaller, so Vout drops. Rule of thumb: the load should be at least 10 times bigger than R2.</p>
+    <p class="note warn" lang="ar"><b>المقسّم مع حِمل.</b> القاعدة Vout = Vin × R2 ÷ (R1 + R2) صحيحة فقط عندما لا يسحب شيء تياراً من النقطة الوسطى. الحِمل على التوازي مع R2 يجعل R2 أصغر، فينخفض Vout. قاعدة عملية: يجب أن يكون الحِمل أكبر من R2 بعشر مرات على الأقل.</p>
+    <p class="note warn" lang="id"><b>Pembagi dengan beban.</b> Vout = Vin × R2 ÷ (R1 + R2) hanya benar kalau tidak ada yang mengambil arus dari titik tengah. Beban paralel dengan R2 membuat R2 lebih kecil, jadi Vout turun. Aturan praktis: beban minimal 10 kali lebih besar dari R2.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which resistor drops more? (middle school)</span><span lang="ar">أي مقاومة تهبط أكثر؟ (المرحلة المتوسطة)</span><span lang="id">Resistor mana yang jatuh lebih besar? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Pick R2 for 3.3 V (vocational school)</span><span lang="ar">اختر R2 لجهد 3.3 V (المدرسة المهنية)</span><span lang="id">Pilih R2 untuk 3,3 V (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">An ADC input loads the divider (university and competitions)</span><span lang="ar">مدخل ADC يحمّل المقسّم (الجامعة والمسابقات)</span><span lang="id">Input ADC membebani pembagi (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 10 V, R1 = 4.7 kΩ and R2 = 4.7 kΩ in series. Write V1, V2 and Vout. Time: 10 minutes.</li>
+      <li>Build it. Current limit 5 mA. Measure V1 and V2 and the supply. Then connect a 4.7 kΩ load from Vout to GND and measure Vout again. Time: 20 minutes.</li>
+      <li>Pass: V1 + V2 is within 2 % of the supply, Vout without load is within 5 % of your prediction, and you can say why Vout fell with the load.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 10 V، و R1 = 4.7 kΩ و R2 = 4.7 kΩ على التوالي. اكتب V1 و V2 و Vout. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة. حد التيار 5 mA. قِس V1 و V2 والمصدر. ثم صِل حِملاً 4.7 kΩ من Vout إلى GND وقِس Vout مرة أخرى. الوقت: 20 دقيقة.</li>
+      <li>النجاح: V1 + V2 ضمن 2 % من المصدر، و Vout بدون حِمل ضمن 5 % من توقّعك، وتستطيع أن تشرح لماذا انخفض Vout مع الحِمل.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 10 V, R1 = 4,7 kΩ dan R2 = 4,7 kΩ seri. Tulis V1, V2 dan Vout. Waktu: 10 menit.</li>
+      <li>Rakit. Batas arus 5 mA. Ukur V1, V2 dan sumber. Lalu pasang beban 4,7 kΩ dari Vout ke GND dan ukur Vout lagi. Waktu: 20 menit.</li>
+      <li>Lulus: V1 + V2 dalam 2 % dari sumber, Vout tanpa beban dalam 5 % dari prediksi, dan kamu bisa menjelaskan kenapa Vout turun saat diberi beban.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-3"></span></p>
+    <ul class="checklist" data-key="basics-3">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The voltages in the loop do not add up?</span><span class="fix">You may have used a different current for each resistor. In series, the current is the same everywhere.</span></span><span lang="ar"><span class="q">الجهود في الحلقة مجموعها غير صحيح؟</span><span class="fix">ربما استخدمت تياراً مختلفاً لكل مقاومة. على التوالي، التيار نفسه في كل مكان.</span></span><span lang="id"><span class="q">Jumlah tegangan di loop tidak cocok?</span><span class="fix">Mungkin kamu memakai arus berbeda untuk setiap resistor. Di rangkaian seri, arusnya sama di mana-mana.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The measured divider voltage is lower than the sum?</span><span class="fix">Something takes current from the middle point (a load, or a meter with low resistance). Work it out with the load in parallel with R2.</span></span><span lang="ar"><span class="q">جهد المقسّم المقاس أقل من الحساب؟</span><span class="fix">شيء ما يسحب تياراً من النقطة الوسطى (حِمل، أو جهاز بمقاومة صغيرة). احسبه مع الحِمل على التوازي مع R2.</span></span><span lang="id"><span class="q">Tegangan pembagi yang terukur lebih rendah dari hitungan?</span><span class="fix">Ada yang mengambil arus dari titik tengah (beban, atau meter dengan hambatan kecil). Hitung dengan beban paralel dengan R2.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Vout is the wrong way round (it is V − Vout)?</span><span class="fix">Vout is measured across R2, the one to GND. The top resistor is R1.</span></span><span lang="ar"><span class="q">Vout معكوس (يساوي V − Vout)؟</span><span class="fix">يُقاس Vout على R2، المتصلة بـ GND. والمقاومة العليا هي R1.</span></span><span lang="id"><span class="q">Vout terbalik (hasilnya V − Vout)?</span><span class="fix">Vout diukur di R2, yang ke GND. Resistor atas adalah R1.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your answer is 1000 times too big or too small?</span><span class="fix">Check the prefixes. The ratio R2 ÷ (R1 + R2) has no unit, so k and k cancel.</span></span><span lang="ar"><span class="q">إجابتك أكبر أو أصغر 1000 مرة؟</span><span class="fix">افحص البادئات. النسبة R2 ÷ (R1 + R2) بلا وحدة، فتُلغي k نفسها.</span></span><span lang="id"><span class="q">Jawabanmu 1000 kali terlalu besar atau kecil?</span><span class="fix">Cek awalan. Rasio R2 ÷ (R1 + R2) tanpa satuan, jadi k dan k saling meniadakan.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-series-parallel.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Resistors in series and parallel</span><span lang="ar">2. المقاومات على التوالي والتوازي</span><span lang="id">2. Resistor seri dan paralel</span></a>
+    <a class="next" href="4-kcl.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. KCL</span><span lang="ar">4. KCL</span><span lang="id">4. KCL</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="3-kvl-divider.js"></script>
+</body>
+</html>

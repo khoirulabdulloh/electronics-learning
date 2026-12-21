@@ -2,6 +2,31 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (Basic electronics reorder, part 3 of 3)
+
+### Changed
+- New order complete: 9 Transistor switching and 10 The 555 timer and PWM. Module 9 is the old "Diodes, LEDs and transistor switches" without the LED, zener and rectifier parts (LED is module 7, diodes module 8), with two new level-up tasks (which part, relay driver). Module 10 is the old 555 module with a new bistable part (words, text and a checked task).
+- `3-diodes-and-transistor-switches.html` and `4-555-timer-and-pwm.html` now redirect (to module 8 and module 10). Task keys changed (`basics-3-…`, `basics-4-…` became `basics-9-…`, `basics-10-…`), so old ticks of those modules are not carried over.
+- Contest map: `basics3` points to module 9, `basics4` to module 10, new `basics7` (LED) is used for the "LED fitted backwards" fault.
+- The "Being moved" block on the course page is gone: all ten modules are in the new order.
+
+## 2026-12-21 (Basic electronics reorder, part 2 of 3)
+
+### Changed
+- New modules 6 The capacitor (charge and discharge, τ, values and codes, rating and polarity, RC filter; links to the capacitor lab), 7 The LED (Vf, resistor, series and parallel LEDs) and 8 Diodes: forward and reverse (reverse protection, diode OR gate with HIGH and LOW). EN/AR/ID, same 7 steps, checked tasks, job sheets.
+- The old module 2 "Passive parts and RC timing" is replaced: colour/SMD codes and E12 moved to module 2, capacitor and RC to module 6. `2-passive-parts-and-rc.html` redirects to module 6. The short inductor text is not carried over (it can go to the power analog notes).
+- The old module 3 stays for now (it still holds the transistor switches and the flyback diode for module 9). The LED and diode parts of it are now modules 7 and 8.
+- Contest map: `basics2` points to module 6. Rectifiers and zener regulators are not in Diodes: they are notes for a power analog course.
+
+## 2026-12-21 (Basic electronics reorder, part 1 of 3)
+
+### Changed
+- Basic electronics is being rebuilt in the order the user chose: 1 Ohm's law, 2 Resistors in series and parallel, 3 KVL and the voltage divider, 4 KCL, 5 The power law, then (next updates) 6 Capacitor, 7 LED, 8 Diodes, 9 Transistor switching, 10 The 555 timer.
+- New modules 1-5 (EN/AR/ID, same 7 steps, checked tasks, job sheets). They replace the old module 1 "Ohm's law, power and Kirchhoff"; `1-ohm-power-kirchhoff.html` now redirects to module 1. Task keys changed (`basics-1-…` became `basics-1-current` etc.), so old ticks of that module are not carried over.
+- The old modules 2-4 (passive parts and RC, diodes and transistor switches, 555) stay for now under "Being moved". Their order changes in the next two updates.
+- Contest map: `basics1` now points to module 3 (KVL and divider).
+- Rectifiers and transistor amplification are no longer in Basic. They are notes for a future power analog course (not created yet).
+
 ## 2026-12-21 (Dashboard picture)
 
 ### Changed

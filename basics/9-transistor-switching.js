@@ -1,40 +1,8 @@
-/* Basic electronics, module 3 "Diodes, LEDs and transistor switches": LED and NPN switch try-its, checked tasks. */
+/* Basic electronics, module 9 "Transistor switching": NPN switch try-it, checked tasks. */
 (function () {
   "use strict";
   var T = window.I18N ? window.I18N.t : function (o) { return o.en; };
   var eng = Instr.eng, Q = Bench.checkQ;
-
-  /* ---------- try it 1: LED ---------- */
-  var LEDS = [{ n: { en: "red", ar: "أحمر", id: "merah" }, vf: 2.0, c: "#E2412E" }, { n: { en: "green", ar: "أخضر", id: "hijau" }, vf: 2.2, c: "#2E9E4F" }, { n: { en: "blue", ar: "أزرق", id: "biru" }, vf: 3.0, c: "#2563C9" }];
-  var lb = document.getElementById("ledTry");
-  var lp = document.createElement("div");
-  lp.innerHTML = '<svg class="bench-pic" viewBox="0 0 520 200" role="img" aria-label="Supply, resistor R and an LED in a loop." data-label-ar="مصدر ومقاومة R و LED في حلقة." data-label-id="Sumber, resistor R dan LED dalam satu loop.">' +
-    '<g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M70 40 H190 M270 40 H400 V80 M400 110 V170 H70 V40"/></g>' +
-    '<rect x="50" y="80" width="40" height="40" fill="#fff"/><path d="M50 88 H90" stroke="#2563C9" stroke-width="5"/><path d="M60 106 H80" stroke="#2563C9" stroke-width="9"/>' +
-    '<text id="lVs" x="100" y="110" font-size="16" font-weight="800" fill="#2563C9">5 V</text>' +
-    '<rect x="190" y="28" width="80" height="24" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="3"/><text id="lR" x="230" y="76" font-size="15" font-weight="800" fill="#7A4BC2" text-anchor="middle">R</text>' +
-    '<circle id="glow" cx="400" cy="95" r="34" fill="#E2412E" opacity="0"/>' +
-    '<path id="ledTri" d="M384 80 H416 L400 110 Z" fill="#F2B8B8" stroke="#1B2A41" stroke-width="2.5"/><path d="M384 110 H416" stroke="#1B2A41" stroke-width="3"/>' +
-    '<g stroke="#1B2A41" stroke-width="2" fill="#1B2A41"><path d="M422 88 L440 76"/><path d="M440 76 l-8 1 l4 6 z"/><path d="M424 102 L442 90"/><path d="M442 90 l-8 1 l4 6 z"/></g>' +
-    '<text id="lI" x="235" y="160" font-size="16" font-weight="800" fill="#D9621E" text-anchor="middle">I</text></svg>';
-  lb.appendChild(lp);
-  var lbench = document.createElement("div"); lbench.className = "bench"; lb.appendChild(lbench);
-  var lout = Bench.readout(lb);
-  var sCol = Bench.slider(lbench, { label: { en: "LED colour", ar: "لون الـ LED", id: "Warna LED" }, list: [0, 1, 2], value: 0, fmt: function (i) { return T(LEDS[i].n) + " " + LEDS[i].vf.toFixed(1) + " V"; }, onInput: drawLed });
-  var sVs = Bench.slider(lbench, { label: "Vs", min: 3, max: 12, step: 0.5, value: 5, fmt: function (v) { return v.toFixed(1) + " V"; }, onInput: drawLed });
-  var sR = Bench.slider(lbench, { label: "R", list: Bench.series(Bench.E12, 47, 2200), value: 220, unit: "Ω", onInput: drawLed });
-  function drawLed() {
-    var L = LEDS[sCol.get()], vs = sVs.get(), r = sR.get(), i = Math.max(0, (vs - L.vf) / r);
-    lp.querySelector("#lVs").textContent = vs.toFixed(1) + " V";
-    lp.querySelector("#lR").textContent = "R = " + eng(r, "Ω", 3);
-    lp.querySelector("#lI").textContent = "I = " + eng(i, "A", 3);
-    var g = lp.querySelector("#glow"), burnt = i > 0.03;
-    g.setAttribute("fill", L.c); g.setAttribute("opacity", burnt ? 0 : Math.min(0.8, i / 0.02 * 0.6));
-    lp.querySelector("#ledTri").setAttribute("fill", burnt ? "#5A6B82" : L.c);
-    var st = i > 0.03 ? ["bad", { en: "Too much: the LED burns out", ar: "كثير جداً: الـ LED يحترق", id: "Terlalu besar: LED terbakar" }] : i > 0.02 ? ["warn", { en: "Bright, but above 20 mA", ar: "ساطع، لكن فوق 20 mA", id: "Terang, tapi di atas 20 mA" }] : i < 0.002 ? ["warn", { en: "Very dim", ar: "خافت جداً", id: "Sangat redup" }] : ["good", { en: "Good: 2 to 20 mA", ar: "جيد: من 2 إلى 20 mA", id: "Bagus: 2 sampai 20 mA" }];
-    lout.set([["I = (Vs − VF) ÷ R", eng(i, "A", 3), st[0]], [{ en: "Result", ar: "النتيجة", id: "Hasil" }, st[1], st[0]], ["P (R)", eng(i * i * r, "W", 3)]]);
-  }
-  drawLed();
 
   /* ---------- try it 2: NPN switch ---------- */
   var bb = document.getElementById("bjtTry");
@@ -80,21 +48,7 @@
 
   /* ---------- your turn ---------- */
   Instr.task(document.getElementById("t1"), {
-    id: "basics-3-led",
-    title: { en: "Resistor for a red LED", ar: "مقاومة لـ LED أحمر", id: "Resistor untuk LED merah" },
-    html: { en: "<p>Supply 5 V. Red LED, V<sub>F</sub> = 2.0 V. You want 15 mA. Work out R. Then choose an E12 value: go <b>up</b> to the next value, so the current is a little smaller. What is the current with that value?</p>", ar: "<p>المصدر 5 V. ‏LED أحمر، V<sub>F</sub> = 2.0 V. تريد 15 mA. احسب R. ثم اختر قيمة E12: اصعد <b>للأعلى</b> إلى القيمة التالية، ليكون التيار أصغر قليلاً. كم التيار بتلك القيمة؟</p>", id: "<p>Sumber 5 V. LED merah, V<sub>F</sub> = 2,0 V. Kamu ingin 15 mA. Hitung R. Lalu pilih nilai E12: naik ke nilai <b>berikutnya</b>, supaya arusnya sedikit lebih kecil. Berapa arusnya dengan nilai itu?</p>" },
-    example: "R = 200 Ω → E12: … → I = …",
-    inputs: [{ id: "r", label: { en: "R (calculated)", ar: "R (محسوبة)", id: "R (hitungan)" }, placeholder: "Ω" }, { id: "e", label: "E12", options: [["180", "180 Ω"], ["220", "220 Ω"], ["270", "270 Ω"], ["330", "330 Ω"]] }, { id: "i", label: { en: "I with E12", ar: "I مع E12", id: "I dengan E12" }, placeholder: "mA" }],
-    checks: [
-      { label: "R = (Vs − VF) ÷ I", test: function (c) { return Q(c, "r", 200, "Ω"); } },
-      { label: { en: "Next E12 value up", ar: "قيمة E12 التالية للأعلى", id: "Nilai E12 berikutnya ke atas" }, test: function (c) { var v = c.val("e"); return v === "220" || (v === "180" ? { en: "180 Ω gives more than 15 mA. Go up.", ar: "‏180 Ω تعطي أكثر من 15 mA. اصعد للأعلى.", id: "180 Ω memberi lebih dari 15 mA. Naik." } : false); } },
-      { label: { en: "Current with 220 Ω", ar: "التيار مع 220 Ω", id: "Arus dengan 220 Ω" }, test: function (c) { return Q(c, "i", 3 / 220, "A"); } }
-    ],
-    hints: [{ en: "(5 − 2) ÷ 0.015 = 200 Ω.", ar: "‏(5 − 2) ÷ 0.015 = 200 Ω.", id: "(5 − 2) ÷ 0,015 = 200 Ω." }, { en: "3 V ÷ 220 Ω = ?", ar: "‏3 V ÷ 220 Ω = ؟", id: "3 V ÷ 220 Ω = ?" }]
-  });
-
-  Instr.task(document.getElementById("t2"), {
-    id: "basics-3-bjt",
+    id: "basics-9-bjt",
     title: { en: "Base resistor for a relay", ar: "مقاومة القاعدة لمُرحّل", id: "Resistor basis untuk relay" },
     html: { en: "<p>A 5 V pin switches a relay coil of 100 mA with an NPN transistor (h<sub>FE</sub> about 100). Use the rule I<sub>B</sub> = I<sub>C</sub> ÷ 10 and V<sub>BE</sub> = 0.7 V.</p>", ar: "<p>طرف 5 V يشغّل ملف مُرحّل 100 mA بترانزستور NPN ‏(h<sub>FE</sub> حوالي 100). استخدم القاعدة I<sub>B</sub> = I<sub>C</sub> ÷ 10 و V<sub>BE</sub> = 0.7 V.</p>", id: "<p>Pin 5 V menyalakan kumparan relay 100 mA dengan transistor NPN (h<sub>FE</sub> sekitar 100). Pakai aturan I<sub>B</sub> = I<sub>C</sub> ÷ 10 dan V<sub>BE</sub> = 0,7 V.</p>" },
     example: "IB = 10 mA   RB = … Ω",
@@ -107,8 +61,8 @@
   });
 
   var MOS = [["a", { en: "A: RDS(on) 0.04 Ω at VGS = 10 V only, VGS(th) 2 to 4 V", ar: "A: ‏RDS(on) 0.04 Ω عند VGS = 10 V فقط، VGS(th) من 2 إلى 4 V", id: "A: RDS(on) 0,04 Ω hanya pada VGS = 10 V, VGS(th) 2 sampai 4 V" }], ["b", { en: "B: logic-level, RDS(on) 0.03 Ω at VGS = 4.5 V", ar: "B: ‏logic-level، RDS(on) 0.03 Ω عند VGS = 4.5 V", id: "B: logic-level, RDS(on) 0,03 Ω pada VGS = 4,5 V" }], ["c", { en: "C: RDS(on) 0.5 Ω at VGS = 4.5 V", ar: "C: ‏RDS(on) 0.5 Ω عند VGS = 4.5 V", id: "C: RDS(on) 0,5 Ω pada VGS = 4,5 V" }]];
-  Instr.task(document.getElementById("t3"), {
-    id: "basics-3-mosfet",
+  Instr.task(document.getElementById("t2"), {
+    id: "basics-9-mosfet",
     title: { en: "Choose a MOSFET for 2 A", ar: "اختر MOSFET لـ 2 A", id: "Pilih MOSFET untuk 2 A" },
     html: { en: "<p>A 5 V pin drives the gate. The load takes 2 A. Choose the best MOSFET, then work out its heat P = I² × R<sub>DS(on)</sub>.</p>", ar: "<p>طرف 5 V يقود البوابة. الحِمل يأخذ 2 A. اختر أفضل MOSFET، ثم احسب حرارته P = I² × R<sub>DS(on)</sub>.</p>", id: "<p>Pin 5 V menggerakkan gate. Beban mengambil 2 A. Pilih MOSFET terbaik, lalu hitung panasnya P = I² × R<sub>DS(on)</sub>.</p>" },
     example: "MOSFET: …   P = … W",
@@ -120,8 +74,8 @@
     hints: [{ en: "Only one line matches a 5 V gate and is small.", ar: "سطر واحد فقط يطابق بوابة 5 V وقيمته صغيرة.", id: "Hanya satu baris yang cocok untuk gate 5 V dan kecil." }, { en: "2 × 2 × 0.03 = ?", ar: "‏2 × 2 × 0.03 = ؟", id: "2 × 2 × 0,03 = ?" }]
   });
 
-  Instr.task(document.getElementById("t4"), {
-    id: "basics-3-flyback",
+  Instr.task(document.getElementById("t3"), {
+    id: "basics-9-flyback",
     title: { en: "Where does the flyback diode go?", ar: "أين يوضع دايود الحماية؟", id: "Di mana dioda flyback dipasang?" },
     html: { en: "<p>A low-side MOSFET switches a 12 V motor (like the picture in step 4). Where do you put the diode, and what does it stop?</p>", ar: "<p>‏MOSFET في الجهة المنخفضة يشغّل محركاً 12 V (مثل الصورة في الخطوة 4). أين تضع الدايود، وماذا يوقف؟</p>", id: "<p>MOSFET low-side menyalakan motor 12 V (seperti gambar di langkah 4). Di mana dioda dipasang, dan apa yang ditahannya?</p>" },
     inputs: [
@@ -137,33 +91,27 @@
 
   /* ---------- level up ---------- */
   Instr.task(document.getElementById("l1"), {
-    id: "basics-3-l1",
-    title: { en: "A blue LED on 9 V", ar: "‏LED أزرق على 9 V", id: "LED biru pada 9 V" },
-    html: { en: "<p>Blue LED: V<sub>F</sub> = 3.0 V, 20 mA. Battery 9 V. Work out R. Which leg of the LED goes to +?</p>", ar: "<p>‏LED أزرق: V<sub>F</sub> = 3.0 V، و 20 mA. بطارية 9 V. احسب R. أي رِجل من الـ LED تذهب إلى +؟</p>", id: "<p>LED biru: V<sub>F</sub> = 3,0 V, 20 mA. Baterai 9 V. Hitung R. Kaki LED yang mana ke +?</p>" },
-    example: "R = … Ω",
-    inputs: [{ id: "r", label: "R", placeholder: "Ω" }, { id: "l", label: { en: "To +", ar: "إلى +", id: "Ke +" }, options: [["long", { en: "long leg (anode)", ar: "الرِجل الطويلة (المصعد)", id: "kaki panjang (anoda)" }], ["short", { en: "short leg (cathode)", ar: "الرِجل القصيرة (المهبط)", id: "kaki pendek (katoda)" }]] }],
-    checks: [
-      { label: "R = (9 − 3) ÷ 20 mA", test: function (c) { return Q(c, "r", 300, "Ω"); } },
-      { label: { en: "Polarity", ar: "القطبية", id: "Polaritas" }, test: function (c) { return c.val("l") === "long"; } }
-    ],
-    hints: [{ en: "6 V ÷ 0.02 A = ?", ar: "‏6 V ÷ 0.02 A = ؟", id: "6 V ÷ 0,02 A = ?" }]
+    id: "basics-9-l1",
+    title: { en: "Which part do I need?", ar: "أي قطعة أحتاج؟", id: "Komponen mana yang kubutuhkan?" },
+    html: { en: "<p>A 5 V pin gives at most 20 mA. A lamp needs 100 mA at 12 V. Which part do you put between the pin and the lamp? And what must you add across a relay coil?</p>", ar: "<p>طرف 5 V يعطي 20 mA على الأكثر. مصباح يحتاج 100 mA عند 12 V. أي قطعة تضع بين الطرف والمصباح؟ وماذا يجب أن تضيف على ملف مُرحّل؟</p>", id: "<p>Pin 5 V memberi paling banyak 20 mA. Lampu butuh 100 mA pada 12 V. Komponen apa yang dipasang di antara pin dan lampu? Dan apa yang harus ditambah di kumparan relay?</p>" },
+    example: "…, …",
+    inputs: [{ id: "a", label: { en: "Between pin and lamp", ar: "بين الطرف والمصباح", id: "Antara pin dan lampu" }, options: [["res", { en: "a resistor only", ar: "مقاومة فقط", id: "hanya resistor" }], ["tr", { en: "a transistor switch", ar: "مفتاح ترانزستور", id: "saklar transistor" }], ["dio", { en: "a diode only", ar: "دايود فقط", id: "hanya dioda" }]] }, { id: "b", label: { en: "Across the relay coil", ar: "على ملف المُرحّل", id: "Di kumparan relay" }, options: [["cap", { en: "a capacitor", ar: "مكثف", id: "kapasitor" }], ["fly", { en: "a flyback diode", ar: "دايود حماية (flyback)", id: "dioda flyback" }], ["led", { en: "an LED", ar: "‏LED", id: "LED" }]] }],
+    checks: [{ label: { en: "A transistor does the heavy work", ar: "الترانزستور يقوم بالعمل الثقيل", id: "Transistor mengerjakan beban berat" }, test: function (c) { return c.val("a") === "tr"; } }, { label: { en: "The coil spike needs a flyback diode", ar: "قفزة الملف تحتاج دايود حماية", id: "Lonjakan kumparan butuh dioda flyback" }, test: function (c) { return c.val("b") === "fly"; } }],
+    hints: [{ en: "A resistor cannot give more current than the pin can. A transistor can switch a big current with a small one.", ar: "المقاومة لا تعطي تياراً أكبر مما يعطيه الطرف. الترانزستور يشغّل تياراً كبيراً بتيار صغير.", id: "Resistor tidak bisa memberi arus lebih dari kemampuan pin. Transistor bisa menyalakan arus besar dengan arus kecil." }]
   });
 
   Instr.task(document.getElementById("l2"), {
-    id: "basics-3-l2",
-    title: { en: "Zener reference", ar: "مرجع زينر", id: "Acuan zener" },
-    html: { en: "<p>12 V in. A 5.1 V zener makes 5.1 V for a load of 10 mA. The zener itself needs 5 mA. Work out the series resistor and its power.</p>", ar: "<p>الدخل 12 V. دايود زينر 5.1 V يصنع 5.1 V لحِمل 10 mA. الزينر نفسه يحتاج 5 mA. احسب مقاومة التوالي وقدرتها.</p>", id: "<p>Masuk 12 V. Zener 5,1 V membuat 5,1 V untuk beban 10 mA. Zener sendiri butuh 5 mA. Hitung resistor seri dan dayanya.</p>" },
-    example: "R = … Ω   P = … W",
-    inputs: [{ id: "r", label: "R", placeholder: "Ω" }, { id: "p", label: "P (R)", placeholder: "W" }],
-    checks: [
-      { label: "R = (12 − 5.1) ÷ (10 + 5) mA", test: function (c) { return Q(c, "r", 6.9 / 0.015, "Ω"); } },
-      { label: "P = V × I", test: function (c) { return Q(c, "p", 6.9 * 0.015, "W", 0.03); } }
-    ],
-    hints: [{ en: "The resistor carries both currents: 15 mA. It has 12 − 5.1 = 6.9 V on it.", ar: "المقاومة تحمل التيارين معاً: 15 mA. وعليها 12 − 5.1 = 6.9 V.", id: "Resistor membawa kedua arus: 15 mA. Tegangannya 12 − 5,1 = 6,9 V." }]
+    id: "basics-9-l2",
+    title: { en: "A relay driver", ar: "قيادة مُرحّل", id: "Driver relay" },
+    html: { en: "<p>A 5 V relay coil takes 60 mA. A 5 V pin drives an NPN (V<sub>BE</sub> = 0.7 V). Work out I<sub>B</sub> (rule: I<sub>C</sub> ÷ 10), then R<sub>B</sub>, and pick the E12 value (round down, so the transistor is surely ON).</p>", ar: "<p>ملف مُرحّل 5 V يأخذ 60 mA. طرف 5 V يقود ترانزستور NPN (V<sub>BE</sub> = 0.7 V). احسب I<sub>B</sub> (القاعدة: I<sub>C</sub> ÷ 10)، ثم R<sub>B</sub>، واختر قيمة E12 (قرّب للأسفل ليكون الترانزستور في حالة تشغيل بالتأكيد).</p>", id: "<p>Kumparan relay 5 V menarik 60 mA. Pin 5 V menggerakkan NPN (V<sub>BE</sub> = 0,7 V). Hitung I<sub>B</sub> (aturan: I<sub>C</sub> ÷ 10), lalu R<sub>B</sub>, dan pilih nilai E12 (bulatkan ke bawah, supaya transistor pasti ON).</p>" },
+    example: "IB = … mA   RB = …   E12 = …",
+    inputs: [{ id: "ib", label: "IB", placeholder: "mA" }, { id: "rb", label: "RB", placeholder: "Ω" }, { id: "e", label: "E12", placeholder: "Ω" }],
+    checks: [{ label: "IB = IC ÷ 10", test: function (c) { return Q(c, "ib", 0.006, "A"); } }, { label: "RB = (5 − 0.7) ÷ IB", test: function (c) { return Q(c, "rb", 4.3 / 0.006, "Ω", 0.02); } }, { label: { en: "Next E12 value down", ar: "قيمة E12 التالية الأقل", id: "Nilai E12 berikutnya ke bawah" }, test: function (c) { return Q(c, "e", 680, "Ω", 0.005); } }],
+    hints: [{ en: "60 mA ÷ 10 = 6 mA. 4.3 V ÷ 6 mA = 717 Ω. E12 neighbours: 680 and 820.", ar: "‏60 mA ÷ 10 = 6 mA. ‏4.3 V ÷ 6 mA = 717 Ω. جارا E12: 680 و 820.", id: "60 mA ÷ 10 = 6 mA. 4,3 V ÷ 6 mA = 717 Ω. Tetangga E12: 680 dan 820." }]
   });
 
   Instr.task(document.getElementById("l3"), {
-    id: "basics-3-l3",
+    id: "basics-9-l3",
     title: { en: "MOSFET temperature", ar: "حرارة الـ MOSFET", id: "Suhu MOSFET" },
     html: { en: "<p>R<sub>DS(on)</sub> = 0.02 Ω. No heatsink: R<sub>θJA</sub> = 62 °C/W. Room 25 °C. Junction maximum 150 °C, but keep it below 125 °C. Work out P and the junction temperature at 5 A. Then at 10 A: is it OK without a heatsink?</p>", ar: "<p>R<sub>DS(on)</sub> = 0.02 Ω. بدون مشتت حرارة: R<sub>θJA</sub> = 62 °C/W. الغرفة 25 °C. أقصى حرارة للوصلة 150 °C، لكن أبقها تحت 125 °C. احسب P وحرارة الوصلة عند 5 A. ثم عند 10 A: هل هو مقبول بدون مشتت؟</p>", id: "<p>R<sub>DS(on)</sub> = 0,02 Ω. Tanpa heatsink: R<sub>θJA</sub> = 62 °C/W. Ruangan 25 °C. Junction maksimum 150 °C, tapi jaga di bawah 125 °C. Hitung P dan suhu junction pada 5 A. Lalu pada 10 A: apakah aman tanpa heatsink?</p>" },
     example: "P = 0.5 W   Tj = 25 + P × 62 = … °C",

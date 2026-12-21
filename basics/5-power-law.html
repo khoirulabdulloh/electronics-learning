@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="قانون القدرة · 16-Electronics" data-title-id="Hukum daya · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The power law · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span></span>
+      <h1><span lang="en">The power law</span><span lang="ar">قانون القدرة</span><span lang="id">Hukum daya</span></h1>
+      <p lang="en">Every part turns some electricity into heat. <mark>P = V × I. Choose a rating with a margin of 2.</mark></p>
+    <p lang="ar">كل قطعة تحوّل بعض الكهرباء إلى حرارة. <mark>P = V × I. اختر قدرة مقنّنة بهامش 2.</mark></p>
+    <p lang="id">Setiap komponen mengubah sebagian listrik jadi panas. <mark>P = V × I. Pilih rating dengan margin 2.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="120" y="70" width="100" height="40" fill="#FFE0B8" stroke="#D9621E" stroke-width="5"/><path d="M60 90 H120 M220 90 H280" stroke="#1B2A41" stroke-width="4"/><g stroke="#D9621E" stroke-width="3" fill="none"><path d="M140 56 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M170 56 q-6 -10 0 -20 q6 -10 0 -20"/><path d="M200 56 q-6 -10 0 -20 q6 -10 0 -20"/></g><text x="170" y="96" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">R</text><text x="170" y="150" font-size="24" font-weight="800" fill="#D9621E" text-anchor="middle">P = V × I</text><text x="170" y="184" font-size="14" font-weight="700" fill="#5A6B82" text-anchor="middle">= I² × R = V² ÷ R</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A 100 Ω resistor on 12 V gets so hot that it smells. A 1/4 W resistor cannot take that. Power tells you before you build.</p>
+    <p class="lead" lang="ar">مقاومة 100 Ω على 12 V تسخن حتى تصدر رائحة. مقاومة 1/4 W لا تتحمل ذلك. القدرة تخبرك قبل أن تبني.</p>
+    <p class="lead" lang="id">Resistor 100 Ω pada 12 V panas sampai berbau. Resistor 1/4 W tidak kuat. Daya memberi tahu sebelum kamu merakit.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Choose the rating</b><span>1/4 W or 1/2 W? Work out P first.</span></div>
+      <div><b>Stop burning parts</b><span>Too hot means too small a rating.</span></div>
+      <div><b>Battery life</b><span>Energy ÷ power = hours.</span></div>
+      <div><b>Efficiency</b><span>Heat is wasted power.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>اختر القدرة المقنّنة</b><span>1/4 W أم 1/2 W؟ احسب P أولاً.</span></div>
+      <div><b>لا تحرق القطع</b><span>الحرارة الزائدة تعني قدرة مقنّنة صغيرة.</span></div>
+      <div><b>عمر البطارية</b><span>الطاقة ÷ القدرة = ساعات.</span></div>
+      <div><b>الكفاءة</b><span>الحرارة قدرة مهدورة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Pilih rating</b><span>1/4 W atau 1/2 W? Hitung P dulu.</span></div>
+      <div><b>Jangan bakar komponen</b><span>Terlalu panas berarti rating terlalu kecil.</span></div>
+      <div><b>Umur baterai</b><span>Energi ÷ daya = jam.</span></div>
+      <div><b>Efisiensi</b><span>Panas adalah daya yang terbuang.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply with current limit, multimeter, a 100 Ω 1/4 W and a 100 Ω 1 W resistor.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة بحد تيار، جهاز قياس، مقاومة 100 Ω بقدرة 1/4 W وأخرى 1 W.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply dengan batas arus, multimeter, resistor 100 Ω 1/4 W dan 100 Ω 1 W.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="1-ohm-law.html">module 1</a> first. You will use V = I × R again.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="1-ohm-law.html">الوحدة 1</a>. ستستعمل V = I × R مرة أخرى.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="1-ohm-law.html">modul 1</a> dulu. Kamu akan memakai V = I × R lagi.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Power is how fast a part turns electricity into something else: heat, light or motion.</p>
+    <p class="lead" lang="ar">القدرة هي سرعة تحويل القطعة للكهرباء إلى شيء آخر: حرارة أو ضوء أو حركة.</p>
+    <p class="lead" lang="id">Daya adalah seberapa cepat komponen mengubah listrik menjadi hal lain: panas, cahaya atau gerak.</p>
+    <ul class="words" lang="en">
+      <li><strong>Power (P, watt W)</strong> – 1 W = 1 V × 1 A. 1 mW = 0.001 W.</li>
+      <li><strong>Power rating</strong> – the most power a part can take. Common resistors: 1/4 W (0.25 W).</li>
+      <li><strong>Margin</strong> – extra room. Choose a rating 2 times bigger than P.</li>
+      <li><strong>Energy (E, joule J or Wh)</strong> – power × time. 1 W for 1 hour = 1 Wh.</li>
+      <li><strong>Capacity (mAh)</strong> – how much charge a battery holds. 1000 mAh at 100 mA lasts 10 h.</li>
+      <li><strong>Efficiency</strong> – useful power ÷ total power. The rest is heat.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>القدرة (P، واط W)</strong> – 1 W = 1 V × 1 A. 1 mW = 0.001 W.</li>
+      <li><strong>القدرة المقنّنة (power rating)</strong> – أكبر قدرة تتحملها القطعة. المقاومات الشائعة: 1/4 W (0.25 W).</li>
+      <li><strong>الهامش (margin)</strong> – مساحة إضافية. اختر قدرة مقنّنة أكبر من P بمرتين.</li>
+      <li><strong>الطاقة (E، جول J أو Wh)</strong> – القدرة × الزمن. 1 W لمدة ساعة = 1 Wh.</li>
+      <li><strong>السعة (mAh)</strong> – كم شحنة تحمل البطارية. 1000 mAh عند 100 mA تدوم 10 ساعات.</li>
+      <li><strong>الكفاءة (efficiency)</strong> – القدرة المفيدة ÷ القدرة الكلية. والباقي حرارة.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Daya (P, watt W)</strong> – 1 W = 1 V × 1 A. 1 mW = 0,001 W.</li>
+      <li><strong>Rating daya</strong> – daya terbesar yang boleh diterima komponen. Resistor biasa: 1/4 W (0,25 W).</li>
+      <li><strong>Margin</strong> – ruang tambahan. Pilih rating 2 kali lebih besar dari P.</li>
+      <li><strong>Energi (E, joule J atau Wh)</strong> – daya × waktu. 1 W selama 1 jam = 1 Wh.</li>
+      <li><strong>Kapasitas (mAh)</strong> – berapa muatan yang disimpan baterai. 1000 mAh pada 100 mA bertahan 10 jam.</li>
+      <li><strong>Efisiensi</strong> – daya berguna ÷ daya total. Sisanya panas.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Move V and R. Watch P and the colour of the resistor. Green is safe. Orange is warm. Red is too hot for the rating you chose.</p>
+    <p class="lead" lang="ar">حرّك V و R. راقب P ولون المقاومة. الأخضر آمن. البرتقالي دافئ. الأحمر ساخن جداً للقدرة التي اخترتها.</p>
+    <p class="lead" lang="id">Geser V dan R. Perhatikan P dan warna resistor. Hijau aman. Oranye hangat. Merah terlalu panas untuk rating yang kamu pilih.</p>
+    <div class="lab">
+      <h3><span lang="en">Power in one resistor</span><span lang="ar">القدرة في مقاومة واحدة</span><span lang="id">Daya di satu resistor</span></h3>
+      <div id="pwTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set 12 V and 100 Ω, rating 0.25 W. Why is it red? Which rating makes it green? Now halve V: what happens to P?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل 12 V و 100 Ω والقدرة المقنّنة 0.25 W. لماذا هي حمراء؟ أي قدرة مقنّنة تجعلها خضراء؟ الآن اجعل V نصفاً: ماذا يحدث لـ P؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set 12 V dan 100 Ω, rating 0,25 W. Kenapa merah? Rating mana yang membuatnya hijau? Sekarang V jadi setengah: apa yang terjadi pada P?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">You know two of V, I and R? Then pick the P rule that uses them.</p>
+    <p class="lead" lang="ar">تعرف اثنين من V و I و R؟ اختر قاعدة P التي تستعملهما.</p>
+    <p class="lead" lang="id">Tahu dua dari V, I dan R? Pilih rumus P yang memakainya.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">You know</span><span lang="ar">تعرف</span><span lang="id">Kamu tahu</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><code>V, I</code></td><td><code>P = V × I</code></td><td><code>9 V × 20 mA = 180 mW</code></td></tr>
+        <tr><td><code>I, R</code></td><td><code>P = I² × R</code></td><td><code>(20 mA)² × 220 Ω = 88 mW</code></td></tr>
+        <tr><td><code>V, R</code></td><td><code>P = V² ÷ R</code></td><td><code>(12 V)² ÷ 100 Ω = 1.44 W</code></td></tr>
+        <tr><td><span lang="en">Energy</span><span lang="ar">الطاقة</span><span lang="id">Energi</span></td><td><code>E = P × t</code></td><td><code>0.5 W × 4 h = 2 Wh</code></td></tr>
+        <tr><td><span lang="en">Battery hours</span><span lang="ar">ساعات البطارية</span><span lang="id">Jam baterai</span></td><td><code>t = mAh ÷ mA</code></td><td><code>1200 mAh ÷ 60 mA = 20 h</code></td></tr>
+        <tr><td><span lang="en">Efficiency</span><span lang="ar">الكفاءة</span><span lang="id">Efisiensi</span></td><td><code>η = P_out ÷ P_in</code></td><td><code>1 W ÷ 2.4 W = 42 %</code></td></tr>
+        </tbody></table></div>
+    <h3 lang="en">Choose the power rating: margin ×2</h3>
+    <h3 lang="ar">اختر القدرة المقنّنة: هامش ×2</h3>
+    <h3 lang="id">Pilih rating daya: margin ×2</h3>
+    <p lang="en">Work out P. Multiply by 2. Choose the next rating that is bigger: 0.125 W, 0.25 W, 0.5 W, 1 W, 2 W. A resistor at its full rating is too hot to touch.</p>
+    <p lang="ar">احسب P. اضربها في 2. اختر القدرة التالية الأكبر: 0.125 W، 0.25 W، 0.5 W، 1 W، 2 W. المقاومة عند قدرتها الكاملة ساخنة جداً لا يمكن لمسها.</p>
+    <p lang="id">Hitung P. Kalikan 2. Pilih rating berikutnya yang lebih besar: 0,125 W, 0,25 W, 0,5 W, 1 W, 2 W. Resistor yang bekerja di rating penuh terlalu panas untuk disentuh.</p>
+    <p class="note warn" lang="en"><b>Two times the voltage = four times the power</b> (same R). P grows with the square.</p>
+    <p class="note warn" lang="ar"><b>ضعف الجهد = أربعة أضعاف القدرة</b> (نفس R). P تنمو بالتربيع.</p>
+    <p class="note warn" lang="id"><b>Tegangan dua kali = daya empat kali</b> (R sama). P tumbuh dengan kuadrat.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which one gets hotter? (middle school)</span><span lang="ar">أيهما يسخن أكثر؟ (المرحلة المتوسطة)</span><span lang="id">Mana yang lebih panas? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Two resistors in series (vocational school)</span><span lang="ar">مقاومتان على التوالي (المدرسة المهنية)</span><span lang="id">Dua resistor seri (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">A dropper wastes power (university and competitions)</span><span lang="ar">مخفّض الجهد يهدر القدرة (الجامعة والمسابقات)</span><span lang="id">Resistor penurun membuang daya (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 100 Ω on 5 V. Write I and P and the rating you would choose. Time: 5 minutes.</li>
+      <li>Build it with a 1 W resistor. Set 5 V, limit 100 mA. Measure V and I, calculate P. Touch the resistor after 2 minutes (only with a 1 W part at 5 V). Time: 15 minutes.</li>
+      <li>Pass: P from your measurement is within 5 % of the prediction, and you can say what rating you would use for 12 V.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 100 Ω على 5 V. اكتب I و P والقدرة المقنّنة التي ستختارها. الوقت: 5 دقائق.</li>
+      <li>ابنِها بمقاومة 1 W. اضبط 5 V وحد 100 mA. قِس V و I واحسب P. المس المقاومة بعد دقيقتين (فقط مع قطعة 1 W عند 5 V). الوقت: 15 دقيقة.</li>
+      <li>النجاح: P من قياسك ضمن 5 % من التوقّع، وتستطيع أن تقول أي قدرة مقنّنة ستستعمل عند 12 V.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 100 Ω pada 5 V. Tulis I, P dan rating yang kamu pilih. Waktu: 5 menit.</li>
+      <li>Rakit dengan resistor 1 W. Set 5 V, batas 100 mA. Ukur V dan I, hitung P. Sentuh resistor setelah 2 menit (hanya dengan komponen 1 W pada 5 V). Waktu: 15 menit.</li>
+      <li>Lulus: P dari pengukuranmu dalam 5 % dari prediksi, dan kamu bisa menyebut rating yang dipakai untuk 12 V.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-5"></span></p>
+    <ul class="checklist" data-key="basics-5">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The resistor gets hot in the lab?</span><span class="fix">Work out P = I² × R. If it is more than half the rating, use a bigger rating or a bigger R.</span></span><span lang="ar"><span class="q">المقاومة تسخن في المختبر؟</span><span class="fix">احسب P = I² × R. إذا كانت أكثر من نصف القدرة المقنّنة، استعمل قدرة أكبر أو R أكبر.</span></span><span lang="id"><span class="q">Resistor panas di lab?</span><span class="fix">Hitung P = I² × R. Kalau lebih dari setengah rating, pakai rating lebih besar atau R lebih besar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">You used I in mA in P = I² × R?</span><span class="fix">Change to amperes first, or the answer is 1 000 000 times too big. 20 mA = 0.02 A.</span></span><span lang="ar"><span class="q">استعملت I بـ mA في P = I² × R؟</span><span class="fix">حوّل إلى أمبير أولاً وإلا تكون الإجابة أكبر 1 000 000 مرة. 20 mA = 0.02 A.</span></span><span lang="id"><span class="q">Kamu memakai I dalam mA di P = I² × R?</span><span class="fix">Ubah ke ampere dulu, kalau tidak jawabannya 1 000 000 kali terlalu besar. 20 mA = 0,02 A.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The rating answer is exactly equal to P?</span><span class="fix">Add the margin: multiply P by 2, then go up to the next standard rating.</span></span><span lang="ar"><span class="q">القدرة المقنّنة تساوي P تماماً؟</span><span class="fix">أضف الهامش: اضرب P في 2 ثم اصعد إلى القدرة القياسية التالية.</span></span><span lang="id"><span class="q">Jawaban rating sama persis dengan P?</span><span class="fix">Tambahkan margin: kalikan P dengan 2, lalu naik ke rating standar berikutnya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The battery lasts less than you calculated?</span><span class="fix">The real capacity is smaller at high current and when cold. Use 70 % of the printed mAh for a first guess.</span></span><span lang="ar"><span class="q">البطارية تدوم أقل مما حسبت؟</span><span class="fix">السعة الحقيقية أصغر عند التيار العالي وفي البرد. استعمل 70 % من mAh المكتوبة كتقدير أولي.</span></span><span lang="id"><span class="q">Baterai bertahan lebih sebentar dari hitunganmu?</span><span class="fix">Kapasitas nyata lebih kecil pada arus tinggi dan saat dingin. Pakai 70 % dari mAh tertulis sebagai perkiraan awal.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="4-kcl.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">4. KCL</span><span lang="ar">4. KCL</span><span lang="id">4. KCL</span></a>
+    <a class="next" href="6-capacitor.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">6. The capacitor</span><span lang="ar">6. المكثف</span><span lang="id">6. Kapasitor</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 5</span><span lang="ar">الوحدة 5</span><span lang="id">Modul 5</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="5-power-law.js"></script>
+</body>
+</html>
