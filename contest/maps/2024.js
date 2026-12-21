@@ -27,7 +27,7 @@
   /* course modules on this site, by short key -> [path from contest/, label] */
   window.ContestMods = window.ContestMods || {
     "basics1": ["../basics/3-kvl-divider.html", { en: "Basics 3 KVL and divider", ar: "الأساسيات 3 KVL والمقسّم", id: "Dasar 3 KVL dan pembagi" }],
-    "basics2": ["../basics/2-passive-parts-and-rc.html", { en: "Basics 2 Passive parts and RC", ar: "الأساسيات 2 المكوّنات السلبية وRC", id: "Dasar 2 Komponen pasif dan RC" }],
+    "basics2": ["../basics/6-capacitor.html", { en: "Basics 6 The capacitor and RC", ar: "الأساسيات 6 المكثف وRC", id: "Dasar 6 Kapasitor dan RC" }],
     "basics3": ["../basics/3-diodes-and-transistor-switches.html", { en: "Basics 3 Diodes and transistor switches", ar: "الأساسيات 3 الثنائيات ومفاتيح الترانزستور", id: "Dasar 3 Dioda dan saklar transistor" }],
     "analog1": ["../analog/1-op-amps.html", { en: "Analog 1 Op-amps", ar: "التناظرية 1 المضخمات التشغيلية", id: "Analog 1 Op-amp" }],
     "basics4": ["../basics/4-555-timer-and-pwm.html", { en: "Basics 4 555 and PWM", ar: "الأساسيات 4 المؤقت 555 وPWM", id: "Dasar 4 555 dan PWM" }],

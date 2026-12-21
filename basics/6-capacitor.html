@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="المكثف · 16-Electronics" data-title-id="Kapasitor · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The capacitor · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span></span>
+      <h1><span lang="en">The capacitor</span><span lang="ar">المكثف</span><span lang="id">Kapasitor</span></h1>
+      <p lang="en">A capacitor is a small tank for charge. <mark>It fills and empties in a time τ = R × C.</mark></p>
+    <p lang="ar">المكثف خزان صغير للشحنة. <mark>يمتلئ ويفرغ في زمن τ = R × C.</mark></p>
+    <p lang="id">Kapasitor adalah tangki kecil untuk muatan. <mark>Ia terisi dan kosong dalam waktu τ = R × C.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 110 H140 M200 110 H300" stroke="#1B2A41" stroke-width="4"/><path d="M140 70 V150 M200 70 V150" stroke="#1E8C5A" stroke-width="8"/><text x="170" y="56" font-size="18" font-weight="800" fill="#1E8C5A" text-anchor="middle">C</text><path d="M40 190 q40 -80 90 -60 t170 -20" stroke="#2563C9" stroke-width="4" fill="none" transform="translate(0 -4)"/><text x="170" y="212" font-size="14" font-weight="700" fill="#1B2A41" text-anchor="middle">τ = R × C</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A button must not bounce. A light must fade slowly. A noisy signal must be smoothed. All three use a capacitor and a resistor.</p>
+    <p class="lead" lang="ar">زر يجب ألا يرتد. ضوء يجب أن يخفت ببطء. إشارة ضجيج يجب تنعيمها. الثلاثة تستعمل مكثفاً ومقاومة.</p>
+    <p class="lead" lang="id">Tombol tidak boleh memantul. Lampu harus meredup pelan. Sinyal berisik harus dihaluskan. Ketiganya memakai kapasitor dan resistor.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Timing</b><span>R and C set how long something takes.</span></div>
+      <div><b>Filtering</b><span>Remove noise, keep the slow signal.</span></div>
+      <div><b>Storing</b><span>A supply that holds for a moment.</span></div>
+      <div><b>Safety</b><span>A charged capacitor can bite. Know how to empty it.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>التوقيت</b><span>R و C تحددان كم يستغرق الشيء.</span></div>
+      <div><b>الترشيح</b><span>أزل الضجيج وأبقِ الإشارة البطيئة.</span></div>
+      <div><b>التخزين</b><span>مصدر يصمد للحظة.</span></div>
+      <div><b>السلامة</b><span>المكثف المشحون قد يؤذي. اعرف كيف تفرّغه.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Waktu</b><span>R dan C menentukan berapa lama sesuatu berlangsung.</span></div>
+      <div><b>Penyaringan</b><span>Buang derau, pertahankan sinyal lambat.</span></div>
+      <div><b>Menyimpan</b><span>Sumber yang bertahan sejenak.</span></div>
+      <div><b>Keamanan</b><span>Kapasitor bermuatan bisa menyengat. Tahu cara mengosongkannya.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply, multimeter, capacitor 100 µF, resistor 10 kΩ, a stopwatch.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة، جهاز قياس، مكثف 100 µF، مقاومة 10 kΩ، ساعة إيقاف.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply, multimeter, kapasitor 100 µF, resistor 10 kΩ, stopwatch.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="5-power-law.html">module 5</a> first. For the animation of charge, open the <a href="capacitor-lab.html">capacitor lab</a>.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="5-power-law.html">الوحدة 5</a>. للرسم المتحرك للشحنة افتح <a href="capacitor-lab.html">مختبر المكثف</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="5-power-law.html">modul 5</a> dulu. Untuk animasi muatan, buka <a href="capacitor-lab.html">lab kapasitor</a>.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Think of a water tank. A big tank takes longer to fill. A thin pipe fills it slower.</p>
+    <p class="lead" lang="ar">فكّر في خزان ماء. الخزان الكبير يحتاج وقتاً أطول للامتلاء. الأنبوب الرفيع يملؤه أبطأ.</p>
+    <p class="lead" lang="id">Bayangkan tangki air. Tangki besar lebih lama penuh. Pipa kecil mengisinya lebih lambat.</p>
+    <ul class="words" lang="en">
+      <li><strong>Capacitor (C, farad F)</strong> – stores charge. 1 µF = 0.000001 F, 1 nF = 1000 pF.</li>
+      <li><strong>Charge and discharge</strong> – filling and emptying the tank.</li>
+      <li><strong>Time constant τ (tau)</strong> – τ = R × C. After 1 τ the capacitor is 63 % full. After 5 τ it is full.</li>
+      <li><strong>Polarity</strong> – an electrolytic capacitor has a + and a −. The stripe marks the −. Backwards can make it burst.</li>
+      <li><strong>Voltage rating</strong> – the most voltage it may see. Take at least 1.5 times the supply.</li>
+      <li><strong>Low-pass filter</strong> – an R and a C that pass slow signals and weaken fast ones. fc = 1 ÷ (2π R C).</li>
+      <li><strong>Decoupling</strong> – a 100 nF capacitor next to a chip. It gives the chip a quick sip of current.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>المكثف (C، فاراد F)</strong> – يخزن الشحنة. 1 µF = 0.000001 F، 1 nF = 1000 pF.</li>
+      <li><strong>الشحن والتفريغ</strong> – ملء الخزان وإفراغه.</li>
+      <li><strong>ثابت الزمن τ</strong> – τ = R × C. بعد 1 τ يمتلئ المكثف بنسبة 63 %. بعد 5 τ يمتلئ تماماً.</li>
+      <li><strong>القطبية (polarity)</strong> – المكثف الإلكتروليتي له + و −. الشريط يدل على −. التوصيل المعكوس قد يفجّره.</li>
+      <li><strong>الجهد المقنّن</strong> – أكبر جهد يتحمله. خذ على الأقل 1.5 ضعف المصدر.</li>
+      <li><strong>مرشح التمرير المنخفض</strong> – R و C تمرّران الإشارات البطيئة وتُضعفان السريعة. fc = 1 ÷ (2π R C).</li>
+      <li><strong>فصل التغذية (decoupling)</strong> – مكثف 100 nF بجانب الشريحة. يعطيها جرعة تيار سريعة.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Kapasitor (C, farad F)</strong> – menyimpan muatan. 1 µF = 0,000001 F, 1 nF = 1000 pF.</li>
+      <li><strong>Mengisi dan mengosongkan</strong> – mengisi dan mengosongkan tangki.</li>
+      <li><strong>Konstanta waktu τ</strong> – τ = R × C. Setelah 1 τ kapasitor terisi 63 %. Setelah 5 τ penuh.</li>
+      <li><strong>Polaritas</strong> – kapasitor elektrolit punya + dan −. Garis menandai −. Terbalik bisa membuatnya meletus.</li>
+      <li><strong>Rating tegangan</strong> – tegangan terbesar yang boleh diterimanya. Ambil minimal 1,5 kali sumber.</li>
+      <li><strong>Filter low-pass</strong> – R dan C yang meloloskan sinyal lambat dan melemahkan sinyal cepat. fc = 1 ÷ (2π R C).</li>
+      <li><strong>Decoupling</strong> – kapasitor 100 nF di samping chip. Memberi chip seteguk arus cepat.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Move R, C and the time t. Watch the curve. At t = τ the voltage is 63 %. Make R bigger: does it charge faster or slower?</p>
+    <p class="lead" lang="ar">حرّك R و C والزمن t. راقب المنحنى. عند t = τ يكون الجهد 63 %. اجعل R أكبر: هل يشحن أسرع أم أبطأ؟</p>
+    <p class="lead" lang="id">Geser R, C dan waktu t. Perhatikan kurvanya. Pada t = τ tegangan 63 %. Buat R lebih besar: mengisi lebih cepat atau lambat?</p>
+    <div class="lab">
+      <h3><span lang="en">Charge a capacitor</span><span lang="ar">اشحن مكثفاً</span><span lang="id">Isi kapasitor</span></h3>
+      <div id="rcTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set R = 10 kΩ and C = 100 µF. Find τ. Put t on τ. Is the voltage 63 % of 9 V? For a picture of the charge moving, open the <a href="capacitor-lab.html">capacitor lab</a>.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل R = 10 kΩ و C = 100 µF. أوجد τ. ضع t على τ. هل الجهد 63 % من 9 V؟ لرؤية الشحنة تتحرك افتح <a href="capacitor-lab.html">مختبر المكثف</a>.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set R = 10 kΩ dan C = 100 µF. Cari τ. Taruh t di τ. Apakah tegangan 63 % dari 9 V? Untuk melihat muatan bergerak, buka <a href="capacitor-lab.html">lab kapasitor</a>.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Time constant</span><span lang="ar">ثابت الزمن</span><span lang="id">Konstanta waktu</span></td><td><code>τ = R × C</code></td><td><code>10 kΩ × 100 µF = 1 s</code></td></tr>
+        <tr><td><span lang="en">Charging</span><span lang="ar">الشحن</span><span lang="id">Mengisi</span></td><td><code>V = Vs × (1 − e^(−t/τ))</code></td><td><code>1 τ: 63 %, 5 τ: 99 %</code></td></tr>
+        <tr><td><span lang="en">Discharging</span><span lang="ar">التفريغ</span><span lang="id">Mengosongkan</span></td><td><code>V = V0 × e^(−t/τ)</code></td><td><code>1 τ: 37 %, 2 τ: 14 %</code></td></tr>
+        <tr><td><span lang="en">Parallel</span><span lang="ar">توازٍ</span><span lang="id">Paralel</span></td><td><code>C = C1 + C2</code></td><td><code>10 µF + 22 µF = 32 µF</code></td></tr>
+        <tr><td><span lang="en">Series</span><span lang="ar">توالٍ</span><span lang="id">Seri</span></td><td><code>C = C1 × C2 ÷ (C1 + C2)</code></td><td><code>10 µF ∥ 10 µF = 5 µF</code></td></tr>
+        <tr><td><span lang="en">Cut-off frequency</span><span lang="ar">تردد القطع</span><span lang="id">Frekuensi cut-off</span></td><td><code>fc = 1 ÷ (2π × R × C)</code></td><td><code>1.6 kΩ, 100 nF: 995 Hz</code></td></tr>
+        <tr><td><span lang="en">Rating</span><span lang="ar">القدرة المقنّنة</span><span lang="id">Rating</span></td><td><code>V_rating ≥ 1.5 × V_supply</code></td><td><code>12 V → 25 V</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>SMD capacitor code:</b> like resistors, in pF. <code>104</code> = 10 and 4 zeros = 100 000 pF = 100 nF.</p>
+    <p lang="ar"><b>كود مكثف SMD:</b> مثل المقاومات، بالـ pF. <code>104</code> = 10 وأربعة أصفار = 100 000 pF = 100 nF.</p>
+    <p lang="id"><b>Kode kapasitor SMD:</b> seperti resistor, dalam pF. <code>104</code> = 10 dan 4 nol = 100 000 pF = 100 nF.</p>
+    <p class="note warn" lang="en"><b>Safety:</b> before you touch a big capacitor in a circuit, empty it with a resistor (for example 1 kΩ), never with a screwdriver. Check with the meter that it is 0 V.</p>
+    <p class="note warn" lang="ar"><b>السلامة:</b> قبل أن تلمس مكثفاً كبيراً في دائرة، فرّغه بمقاومة (مثلاً 1 kΩ)، وليس بمفك. تأكد بالجهاز أنه 0 V.</p>
+    <p class="note warn" lang="id"><b>Keselamatan:</b> sebelum menyentuh kapasitor besar di rangkaian, kosongkan dengan resistor (misalnya 1 kΩ), jangan dengan obeng. Cek dengan meter bahwa 0 V.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Pick a safe capacitor (middle school)</span><span lang="ar">اختر مكثفاً آمناً (المرحلة المتوسطة)</span><span lang="id">Pilih kapasitor yang aman (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Empty a capacitor safely (vocational school)</span><span lang="ar">فرّغ مكثفاً بأمان (المدرسة المهنية)</span><span lang="id">Kosongkan kapasitor dengan aman (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Design a 1 kHz filter with real parts (university and competitions)</span><span lang="ar">صمّم مرشح 1 kHz بقطع حقيقية (الجامعة والمسابقات)</span><span lang="id">Rancang filter 1 kHz dengan komponen nyata (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 10 kΩ and 100 µF on 9 V. Write τ and the voltage after 1 s. Time: 10 minutes.</li>
+      <li>Build it. Empty the capacitor first with the 10 kΩ resistor. Connect the 9 V and start the stopwatch. Read the voltage after 1 s, 2 s and 5 s. Time: 20 minutes.</li>
+      <li>Pass: after 1 s the voltage is within 10 % of 5.7 V (capacitors have a wide tolerance), and you empty the capacitor safely at the end.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 10 kΩ و 100 µF على 9 V. اكتب τ والجهد بعد 1 s. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة. فرّغ المكثف أولاً بمقاومة 10 kΩ. صِل 9 V وشغّل ساعة الإيقاف. اقرأ الجهد بعد 1 s و 2 s و 5 s. الوقت: 20 دقيقة.</li>
+      <li>النجاح: بعد 1 s الجهد ضمن 10 % من 5.7 V (للمكثفات تفاوت كبير)، وتفرّغ المكثف بأمان في النهاية.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 10 kΩ dan 100 µF pada 9 V. Tulis τ dan tegangan setelah 1 s. Waktu: 10 menit.</li>
+      <li>Rakit. Kosongkan kapasitor dulu dengan resistor 10 kΩ. Sambung 9 V dan mulai stopwatch. Baca tegangan setelah 1 s, 2 s dan 5 s. Waktu: 20 menit.</li>
+      <li>Lulus: setelah 1 s tegangan dalam 10 % dari 5,7 V (kapasitor punya toleransi lebar), dan kamu mengosongkan kapasitor dengan aman di akhir.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-6"></span></p>
+    <ul class="checklist" data-key="basics-6">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The charge is much faster or slower than predicted?</span><span class="fix">Capacitors can be ±20 %. Also the meter takes current: a 10 MΩ meter on a 10 kΩ circuit is fine, a 1 MΩ one is not.</span></span><span lang="ar"><span class="q">الشحن أسرع أو أبطأ بكثير من المتوقع؟</span><span class="fix">قد يكون تفاوت المكثفات ±20 %. وجهاز القياس يسحب تياراً: جهاز 10 MΩ على دائرة 10 kΩ مقبول، و 1 MΩ لا.</span></span><span lang="id"><span class="q">Pengisian jauh lebih cepat atau lambat dari prediksi?</span><span class="fix">Kapasitor bisa ±20 %. Meter juga mengambil arus: meter 10 MΩ di rangkaian 10 kΩ tidak masalah, meter 1 MΩ bermasalah.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The capacitor gets hot or smells?</span><span class="fix">Switch off now. Check the polarity and the voltage rating.</span></span><span lang="ar"><span class="q">المكثف يسخن أو تصدر منه رائحة؟</span><span class="fix">افصل الطاقة فوراً. افحص القطبية والجهد المقنّن.</span></span><span lang="id"><span class="q">Kapasitor panas atau berbau?</span><span class="fix">Matikan sekarang. Cek polaritas dan rating tegangan.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The capacitor never reaches the supply voltage?</span><span class="fix">Leakage (old electrolytics) or a load in parallel. Wait for 5 τ, then measure.</span></span><span lang="ar"><span class="q">المكثف لا يصل أبداً إلى جهد المصدر؟</span><span class="fix">تسرّب (إلكتروليتي قديم) أو حِمل على التوازي. انتظر 5 τ ثم قِس.</span></span><span lang="id"><span class="q">Kapasitor tidak pernah mencapai tegangan sumber?</span><span class="fix">Bocor (elektrolit tua) atau ada beban paralel. Tunggu 5 τ, lalu ukur.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your answer is 1000 times off?</span><span class="fix">µ = 0.000001 and n = 0.000000001. 100 µF × 10 kΩ = 1 s, not 1000 s.</span></span><span lang="ar"><span class="q">إجابتك خاطئة بمقدار 1000 مرة؟</span><span class="fix">µ = 0.000001 و n = 0.000000001. ‏100 µF × 10 kΩ = 1 s وليس 1000 s.</span></span><span lang="id"><span class="q">Jawabanmu meleset 1000 kali?</span><span class="fix">µ = 0,000001 dan n = 0,000000001. 100 µF × 10 kΩ = 1 s, bukan 1000 s.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="5-power-law.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">5. The power law</span><span lang="ar">5. قانون القدرة</span><span lang="id">5. Hukum daya</span></a>
+    <a class="next" href="7-led.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">7. The LED</span><span lang="ar">7. الـ LED</span><span lang="id">7. LED</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 6</span><span lang="ar">الوحدة 6</span><span lang="id">Modul 6</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="6-capacitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الـ LED · 16-Electronics" data-title-id="LED · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The LED · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span></span>
+      <h1><span lang="en">The LED</span><span lang="ar">الـ LED</span><span lang="id">LED</span></h1>
+      <p lang="en">An LED needs a resistor. <mark>R = (V − Vf) ÷ I. Without it, the LED dies.</mark></p>
+    <p lang="ar">الـ LED يحتاج مقاومة. <mark>R = (V − Vf) ÷ I. بدونها يموت الـ LED.</mark></p>
+    <p lang="id">LED butuh resistor. <mark>R = (V − Vf) ÷ I. Tanpa itu, LED mati.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 110 H110 M230 110 H300" stroke="#1B2A41" stroke-width="4"/><rect x="110" y="96" width="60" height="28" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><path d="M200 80 V140 L240 110 Z" fill="#FFE0E0" stroke="#C62F2F" stroke-width="4"/><path d="M240 80 V140" stroke="#C62F2F" stroke-width="4"/><g stroke="#D9621E" stroke-width="3"><path d="M222 72 l16 -18 m-6 2 l6 -2 l-2 6"/><path d="M238 80 l16 -18 m-6 2 l6 -2 l-2 6"/></g><text x="140" y="86" font-size="15" font-weight="800" fill="#7A4BC2" text-anchor="middle">R</text><text x="170" y="190" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">R = (V − Vf) ÷ I</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Connect an LED straight to a battery and it flashes once, then dies. One resistor and one sum prevent that.</p>
+    <p class="lead" lang="ar">صِل LED مباشرة ببطارية فيومض مرة ثم يموت. مقاومة واحدة وعملية واحدة تمنعان ذلك.</p>
+    <p class="lead" lang="id">Sambungkan LED langsung ke baterai, ia menyala sekali lalu mati. Satu resistor dan satu hitungan mencegahnya.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Indicators</b><span>Every board has LEDs.</span></div>
+      <div><b>Protect it</b><span>Too much current kills it.</span></div>
+      <div><b>Pick the resistor</b><span>E12 values only, so round up.</span></div>
+      <div><b>Fault finding</b><span>A backwards LED is a classic fault.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>المؤشرات</b><span>كل لوحة فيها LED.</span></div>
+      <div><b>احمِه</b><span>التيار الزائد يقتله.</span></div>
+      <div><b>اختر المقاومة</b><span>قيم E12 فقط، لذا قرّب للأعلى.</span></div>
+      <div><b>البحث عن الأعطال</b><span>LED معكوس عطل كلاسيكي.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Indikator</b><span>Setiap papan punya LED.</span></div>
+      <div><b>Lindungi</b><span>Arus berlebih membunuhnya.</span></div>
+      <div><b>Pilih resistornya</b><span>Hanya nilai E12, jadi bulatkan ke atas.</span></div>
+      <div><b>Cari kerusakan</b><span>LED terbalik adalah kerusakan klasik.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply 5 V, breadboard, a red LED, resistors 220 Ω and 1 kΩ, multimeter.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد 5 V، لوح تجارب، LED أحمر، مقاومتان 220 Ω و 1 kΩ، جهاز قياس.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply 5 V, breadboard, LED merah, resistor 220 Ω dan 1 kΩ, multimeter.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="1-ohm-law.html">module 1</a> and <a href="3-kvl-divider.html">module 3</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="1-ohm-law.html">الوحدة 1</a> و <a href="3-kvl-divider.html">الوحدة 3</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="1-ohm-law.html">modul 1</a> dan <a href="3-kvl-divider.html">modul 3</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">An LED is a one-way light. It takes almost the same voltage whatever the current. The resistor takes the rest.</p>
+    <p class="lead" lang="ar">الـ LED ضوء باتجاه واحد. يأخذ تقريباً نفس الجهد مهما كان التيار. والمقاومة تأخذ الباقي.</p>
+    <p class="lead" lang="id">LED adalah lampu satu arah. Ia mengambil tegangan hampir sama berapa pun arusnya. Resistor mengambil sisanya.</p>
+    <ul class="words" lang="en">
+      <li><strong>LED (light emitting diode)</strong> – gives light when current flows the right way.</li>
+      <li><strong>Anode (+) and cathode (−)</strong> – current goes in at the anode. The long leg and the round side is the anode; the flat side and short leg is the cathode.</li>
+      <li><strong>Forward voltage Vf</strong> – the voltage across a lit LED. Red about 2 V, green 2.2 V, blue and white about 3 V.</li>
+      <li><strong>Current-limiting resistor</strong> – the resistor in series that sets the current.</li>
+      <li><strong>Typical current</strong> – about 5 to 20 mA. 10 mA is bright enough and safe.</li>
+      <li><strong>Round up</strong> – choose the next bigger E12 value. Smaller current is safe, bigger is not.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>LED (دايود باعث للضوء)</strong> – يعطي ضوءاً عندما يمر التيار في الاتجاه الصحيح.</li>
+      <li><strong>المصعد (+) والمهبط (−)</strong> – التيار يدخل من المصعد. الساق الطويلة هي المصعد، والجانب المسطح والساق القصيرة هي المهبط.</li>
+      <li><strong>جهد التوصيل Vf</strong> – الجهد على LED مضاء. الأحمر نحو 2 V، الأخضر 2.2 V، الأزرق والأبيض نحو 3 V.</li>
+      <li><strong>مقاومة تحديد التيار</strong> – المقاومة على التوالي التي تحدد التيار.</li>
+      <li><strong>التيار المعتاد</strong> – نحو 5 إلى 20 mA. 10 mA كافٍ للسطوع وآمن.</li>
+      <li><strong>قرّب للأعلى</strong> – اختر قيمة E12 التالية الأكبر. التيار الأصغر آمن والأكبر لا.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>LED (dioda pemancar cahaya)</strong> – memberi cahaya ketika arus mengalir ke arah yang benar.</li>
+      <li><strong>Anoda (+) dan katoda (−)</strong> – arus masuk di anoda. Kaki panjang adalah anoda; sisi datar dan kaki pendek adalah katoda.</li>
+      <li><strong>Tegangan maju Vf</strong> – tegangan di LED yang menyala. Merah sekitar 2 V, hijau 2,2 V, biru dan putih sekitar 3 V.</li>
+      <li><strong>Resistor pembatas arus</strong> – resistor seri yang menentukan arus.</li>
+      <li><strong>Arus umum</strong> – sekitar 5 sampai 20 mA. 10 mA cukup terang dan aman.</li>
+      <li><strong>Bulatkan ke atas</strong> – pilih nilai E12 berikutnya yang lebih besar. Arus lebih kecil aman, lebih besar tidak.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Choose a colour, the supply and R. Watch the current. Red means too much. Look for a good value between 2 and 20 mA.</p>
+    <p class="lead" lang="ar">اختر لوناً والمصدر و R. راقب التيار. الأحمر يعني زيادة. ابحث عن قيمة جيدة بين 2 و 20 mA.</p>
+    <p class="lead" lang="id">Pilih warna, sumber dan R. Perhatikan arusnya. Merah berarti berlebih. Cari nilai yang baik antara 2 dan 20 mA.</p>
+    <div class="lab">
+      <h3><span lang="en">An LED and its resistor</span><span lang="ar">LED ومقاومته</span><span lang="id">LED dan resistornya</span></h3>
+      <div id="ledTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set a red LED on 5 V and R = 100 Ω. Is it too bright? Change R to the E12 value that gives about 10 mA. Now change the colour to blue. What happens to the current?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل LED أحمر على 5 V و R = 100 Ω. هل هو ساطع جداً؟ غيّر R إلى قيمة E12 التي تعطي نحو 10 mA. الآن غيّر اللون إلى الأزرق. ماذا يحدث للتيار؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Pasang LED merah pada 5 V dan R = 100 Ω. Apakah terlalu terang? Ubah R ke nilai E12 yang memberi sekitar 10 mA. Sekarang ganti warna jadi biru. Apa yang terjadi pada arus?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Resistor</span><span lang="ar">المقاومة</span><span lang="id">Resistor</span></td><td><code>R = (V − Vf) ÷ I</code></td><td><code>(5 − 2) ÷ 15 mA = 200 Ω</code></td></tr>
+        <tr><td><span lang="en">Real current</span><span lang="ar">التيار الحقيقي</span><span lang="id">Arus sebenarnya</span></td><td><code>I = (V − Vf) ÷ R</code></td><td><code>(5 − 2) ÷ 220 = 13.6 mA</code></td></tr>
+        <tr><td><span lang="en">Resistor power</span><span lang="ar">قدرة المقاومة</span><span lang="id">Daya resistor</span></td><td><code>P = I² × R</code></td><td><code>(13.6 mA)² × 220 Ω = 41 mW</code></td></tr>
+        <tr><td><span lang="en">Two LEDs in series</span><span lang="ar">LED اثنان على التوالي</span><span lang="id">Dua LED seri</span></td><td><code>R = (V − Vf1 − Vf2) ÷ I</code></td><td><code>(9 − 2 − 2) ÷ 15 mA = 333 Ω</code></td></tr>
+        <tr><td><span lang="en">Two LEDs in parallel</span><span lang="ar">LED اثنان على التوازي</span><span lang="id">Dua LED paralel</span></td><td><span lang="en">one resistor for each LED</span><span lang="ar">مقاومة لكل LED</span><span lang="id">satu resistor untuk tiap LED</span></td><td>–</td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>Why one resistor for each LED in parallel?</b> LEDs are never exactly the same. One takes more current and gets all the heat.</p>
+    <p lang="ar"><b>لماذا مقاومة لكل LED على التوازي؟</b> الـ LED لا تتطابق تماماً. واحد يأخذ تياراً أكثر ويتحمل كل الحرارة.</p>
+    <p lang="id"><b>Kenapa satu resistor untuk tiap LED paralel?</b> LED tidak pernah persis sama. Satu mengambil arus lebih dan menanggung semua panas.</p>
+    <p class="note" lang="en"><b>Test an LED with the meter:</b> diode mode. A good LED shows about 1.7 to 3 V one way and OL the other way, and it glows faintly.</p>
+    <p class="note" lang="ar"><b>اختبر LED بالجهاز:</b> وضع الدايود. الـ LED السليم يعرض نحو 1.7 إلى 3 V في اتجاه و OL في الاتجاه الآخر، ويتوهج بخفوت.</p>
+    <p class="note" lang="id"><b>Tes LED dengan meter:</b> mode dioda. LED baik menunjukkan sekitar 1,7 sampai 3 V satu arah dan OL arah lain, dan menyala redup.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A blue LED on a 9 V battery (middle school)</span><span lang="ar">LED أزرق على بطارية 9 V (المرحلة المتوسطة)</span><span lang="id">LED biru pada baterai 9 V (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Three LEDs on 5 V (vocational school)</span><span lang="ar">ثلاثة LED على 5 V (المدرسة المهنية)</span><span lang="id">Tiga LED pada 5 V (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">A battery that runs down (university and competitions)</span><span lang="ar">بطارية تنفد (الجامعة والمسابقات)</span><span lang="id">Baterai yang menurun (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: red LED, 5 V, 220 Ω. Write I and the voltage across the resistor. Time: 5 minutes.</li>
+      <li>Build it. Measure the voltage across the LED and across the resistor, then work out I. Swap the LED round to see that it does not light. Time: 15 minutes.</li>
+      <li>Pass: I is within 10 % of your prediction, Vf is between 1.7 V and 2.3 V, and V(LED) + V(R) is the supply.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: LED أحمر، 5 V، 220 Ω. اكتب I والجهد على المقاومة. الوقت: 5 دقائق.</li>
+      <li>ابنِ الدائرة. قِس الجهد على الـ LED وعلى المقاومة ثم احسب I. اعكس الـ LED لترى أنه لا يضيء. الوقت: 15 دقيقة.</li>
+      <li>النجاح: I ضمن 10 % من توقّعك، و Vf بين 1.7 V و 2.3 V، و V(LED) + V(R) يساوي المصدر.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: LED merah, 5 V, 220 Ω. Tulis I dan tegangan di resistor. Waktu: 5 menit.</li>
+      <li>Rakit. Ukur tegangan di LED dan di resistor, lalu hitung I. Balik LED untuk melihat bahwa ia tidak menyala. Waktu: 15 menit.</li>
+      <li>Lulus: I dalam 10 % dari prediksi, Vf antara 1,7 V dan 2,3 V, dan V(LED) + V(R) sama dengan sumber.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-7"></span></p>
+    <ul class="checklist" data-key="basics-7">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED does not light?</span><span class="fix">Turn it round. The long leg goes to +.</span></span><span lang="ar"><span class="q">الـ LED لا يضيء؟</span><span class="fix">اعكسه. الساق الطويلة إلى +.</span></span><span lang="id"><span class="q">LED tidak menyala?</span><span class="fix">Balik. Kaki panjang ke +.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED is very dim?</span><span class="fix">R is too big, or the supply is close to Vf. A blue LED on 3 V will hardly light.</span></span><span lang="ar"><span class="q">الـ LED خافت جداً؟</span><span class="fix">R كبيرة جداً، أو المصدر قريب من Vf. LED أزرق على 3 V بالكاد يضيء.</span></span><span lang="id"><span class="q">LED sangat redup?</span><span class="fix">R terlalu besar, atau sumber dekat dengan Vf. LED biru pada 3 V hampir tidak menyala.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The LED flashed and died?</span><span class="fix">No resistor, or one that is too small. Work out the current again with the real Vf.</span></span><span lang="ar"><span class="q">الـ LED أومض ومات؟</span><span class="fix">لا مقاومة أو مقاومة صغيرة جداً. احسب التيار مرة أخرى بقيمة Vf الحقيقية.</span></span><span lang="id"><span class="q">LED menyala sebentar lalu mati?</span><span class="fix">Tanpa resistor, atau terlalu kecil. Hitung ulang arus dengan Vf sebenarnya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Two LEDs in parallel, one brighter than the other?</span><span class="fix">Give each its own resistor.</span></span><span lang="ar"><span class="q">LED اثنان على التوازي، أحدهما أسطع؟</span><span class="fix">أعطِ كل واحد مقاومته الخاصة.</span></span><span lang="id"><span class="q">Dua LED paralel, satu lebih terang?</span><span class="fix">Beri masing-masing resistornya sendiri.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="6-capacitor.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">6. The capacitor</span><span lang="ar">6. المكثف</span><span lang="id">6. Kapasitor</span></a>
+    <a class="next" href="8-diodes.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">8. Diodes</span><span lang="ar">8. الدايود</span><span lang="id">8. Dioda</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 7</span><span lang="ar">الوحدة 7</span><span lang="id">Modul 7</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="7-led.js"></script>
+</body>
+</html>

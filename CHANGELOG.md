@@ -2,6 +2,14 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (Basic electronics reorder, part 2 of 3)
+
+### Changed
+- New modules 6 The capacitor (charge and discharge, τ, values and codes, rating and polarity, RC filter; links to the capacitor lab), 7 The LED (Vf, resistor, series and parallel LEDs) and 8 Diodes: forward and reverse (reverse protection, diode OR gate with HIGH and LOW). EN/AR/ID, same 7 steps, checked tasks, job sheets.
+- The old module 2 "Passive parts and RC timing" is replaced: colour/SMD codes and E12 moved to module 2, capacitor and RC to module 6. `2-passive-parts-and-rc.html` redirects to module 6. The short inductor text is not carried over (it can go to the power analog notes).
+- The old module 3 stays for now (it still holds the transistor switches and the flyback diode for module 9). The LED and diode parts of it are now modules 7 and 8.
+- Contest map: `basics2` points to module 6. Rectifiers and zener regulators are not in Diodes: they are notes for a power analog course.
+
 ## 2026-12-21 (Basic electronics reorder, part 1 of 3)
 
 ### Changed

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الدايود: أمامي وعكسي · 16-Electronics" data-title-id="Dioda: maju dan mundur · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Diodes: forward and reverse · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 8</span><span lang="ar">الوحدة 8</span><span lang="id">Modul 8</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 8</span><span lang="ar">الوحدة 8</span><span lang="id">Modul 8</span></span>
+      <h1><span lang="en">Diodes: forward and reverse</span><span lang="ar">الدايود: أمامي وعكسي</span><span lang="id">Dioda: maju dan mundur</span></h1>
+      <p lang="en">A diode is a one-way valve for current. <mark>Forward: it conducts and drops 0.7 V. Reverse: it blocks.</mark></p>
+    <p lang="ar">الدايود صمام باتجاه واحد للتيار. <mark>أمامياً: يوصّل ويهبط 0.7 V. عكسياً: يمنع.</mark></p>
+    <p lang="id">Dioda adalah katup satu arah untuk arus. <mark>Maju: menghantar dan menjatuhkan 0,7 V. Mundur: menahan.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 110 H130 M210 110 H300" stroke="#1B2A41" stroke-width="4"/><path d="M130 76 V144 L196 110 Z" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><path d="M196 76 V144" stroke="#7A4BC2" stroke-width="5"/><text x="130" y="64" font-size="14" font-weight="800" fill="#1B2A41">A</text><text x="190" y="64" font-size="14" font-weight="800" fill="#1B2A41">K</text><path d="M60 90 l14 -0 l-6 -8 m6 8 l-6 8" stroke="#D9621E" stroke-width="3" fill="none"/><text x="170" y="190" font-size="15" font-weight="800" fill="#D9621E" text-anchor="middle">forward: Vf ≈ 0.7 V</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">You connect a battery the wrong way round. One diode saves the board. Or two buttons must drive one wire. A diode makes it safe.</p>
+    <p class="lead" lang="ar">توصل بطارية بالعكس. دايود واحد ينقذ اللوحة. أو زران يجب أن يشغّلا سلكاً واحداً. الدايود يجعل ذلك آمناً.</p>
+    <p class="lead" lang="id">Kamu memasang baterai terbalik. Satu dioda menyelamatkan papan. Atau dua tombol harus menggerakkan satu kabel. Dioda membuatnya aman.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Reverse protection</b><span>A diode in the supply line.</span></div>
+      <div><b>Logic: OR</b><span>Two signals into one wire.</span></div>
+      <div><b>Reading a datasheet</b><span>Vf, If, reverse voltage.</span></div>
+      <div><b>Fault finding</b><span>A diode in backwards blocks everything.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>الحماية من العكس</b><span>دايود في خط التغذية.</span></div>
+      <div><b>المنطق: OR</b><span>إشارتان في سلك واحد.</span></div>
+      <div><b>قراءة ورقة البيانات</b><span>‏Vf و If والجهد العكسي.</span></div>
+      <div><b>البحث عن الأعطال</b><span>دايود معكوس يمنع كل شيء.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Perlindungan polaritas</b><span>Dioda di jalur catu.</span></div>
+      <div><b>Logika: OR</b><span>Dua sinyal ke satu kabel.</span></div>
+      <div><b>Membaca datasheet</b><span>Vf, If, tegangan balik.</span></div>
+      <div><b>Cari kerusakan</b><span>Dioda terbalik menahan semuanya.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply, multimeter with diode mode, diode 1N4148 and 1N4007, resistor 1 kΩ, a red LED.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة، جهاز قياس بوضع دايود، دايود 1N4148 و 1N4007، مقاومة 1 kΩ، LED أحمر.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply, multimeter dengan mode dioda, dioda 1N4148 dan 1N4007, resistor 1 kΩ, LED merah.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="7-led.html">module 7, the LED</a> first. An LED is a diode that gives light.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="7-led.html">الوحدة 7، الـ LED</a>. الـ LED دايود يعطي ضوءاً.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="7-led.html">modul 7, LED</a> dulu. LED adalah dioda yang memberi cahaya.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Think of a door that opens one way only. Push from the right side and it opens. Push from the wrong side and it stays shut.</p>
+    <p class="lead" lang="ar">فكّر في باب يفتح باتجاه واحد فقط. ادفعه من الجهة الصحيحة فيفتح. ادفعه من الجهة الخطأ فيبقى مغلقاً.</p>
+    <p class="lead" lang="id">Bayangkan pintu yang hanya terbuka satu arah. Dorong dari sisi yang benar, ia terbuka. Dorong dari sisi salah, ia tetap tertutup.</p>
+    <ul class="words" lang="en">
+      <li><strong>Diode</strong> – conducts one way only. The symbol is a triangle that points the way of the current, and a bar.</li>
+      <li><strong>Anode (A) and cathode (K)</strong> – current goes from A to K. The stripe on the part marks K.</li>
+      <li><strong>Forward bias</strong> – A is more positive than K by about 0.7 V or more. The diode conducts.</li>
+      <li><strong>Reverse bias</strong> – A is less positive than K. The diode blocks. Almost no current.</li>
+      <li><strong>Forward voltage Vf</strong> – the drop across a conducting diode. Silicon 0.7 V, Schottky 0.3 V.</li>
+      <li><strong>HIGH and LOW</strong> – HIGH = near the supply (like 5 V). LOW = near 0 V.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الدايود (diode)</strong> – يوصّل باتجاه واحد فقط. رمزه مثلث يشير إلى اتجاه التيار، مع شريط.</li>
+      <li><strong>المصعد (A) والمهبط (K)</strong> – التيار يمر من A إلى K. الشريط على القطعة يدل على K.</li>
+      <li><strong>الانحياز الأمامي (forward)</strong> – ‏A أكثر موجبية من K بنحو 0.7 V أو أكثر. الدايود يوصّل.</li>
+      <li><strong>الانحياز العكسي (reverse)</strong> – ‏A أقل موجبية من K. الدايود يمنع. تقريباً لا تيار.</li>
+      <li><strong>جهد التوصيل Vf</strong> – الهبوط على دايود موصّل. السيليكون 0.7 V وشوتكي 0.3 V.</li>
+      <li><strong>HIGH و LOW</strong> – ‏HIGH = قريب من المصدر (مثل 5 V). ‏LOW = قريب من 0 V.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Dioda</strong> – menghantar satu arah saja. Simbolnya segitiga yang menunjuk arah arus, dan sebuah garis.</li>
+      <li><strong>Anoda (A) dan katoda (K)</strong> – arus dari A ke K. Garis pada komponen menandai K.</li>
+      <li><strong>Bias maju</strong> – A lebih positif dari K sekitar 0,7 V atau lebih. Dioda menghantar.</li>
+      <li><strong>Bias mundur</strong> – A kurang positif dari K. Dioda menahan. Hampir tanpa arus.</li>
+      <li><strong>Tegangan maju Vf</strong> – tegangan jatuh di dioda yang menghantar. Silikon 0,7 V, Schottky 0,3 V.</li>
+      <li><strong>HIGH dan LOW</strong> – HIGH = dekat sumber (misal 5 V). LOW = dekat 0 V.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Move the input voltage from negative to positive. Watch when the diode starts to conduct. Then try the OR gate with two switches.</p>
+    <p class="lead" lang="ar">حرّك جهد الدخل من السالب إلى الموجب. راقب متى يبدأ الدايود بالتوصيل. ثم جرّب بوابة OR بمفتاحين.</p>
+    <p class="lead" lang="id">Geser tegangan input dari negatif ke positif. Perhatikan kapan dioda mulai menghantar. Lalu coba gerbang OR dengan dua saklar.</p>
+    <div class="lab">
+      <h3><span lang="en">A diode with a resistor, and a diode OR</span><span lang="ar">دايود مع مقاومة، وبوابة OR بدايود</span><span lang="id">Dioda dengan resistor, dan OR dioda</span></h3>
+      <div id="diTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set the input to +5 V: how much is Vf? Set it to −5 V: how much is the current? In the OR gate, set A = HIGH and B = LOW. What is Y, and why is it not exactly 5 V?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل الدخل +5 V: كم Vf؟ اجعله −5 V: كم التيار؟ في بوابة OR اجعل A = HIGH و B = LOW. كم Y ولماذا ليس 5 V بالضبط؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set input +5 V: berapa Vf? Set −5 V: berapa arusnya? Pada gerbang OR, set A = HIGH dan B = LOW. Berapa Y, dan kenapa tidak tepat 5 V?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Forward current</span><span lang="ar">التيار الأمامي</span><span lang="id">Arus maju</span></td><td><code>I = (V − Vf) ÷ R</code></td><td><code>(5 − 0.7) ÷ 1 k = 4.3 mA</code></td></tr>
+        <tr><td><span lang="en">Reverse</span><span lang="ar">العكسي</span><span lang="id">Mundur</span></td><td><code>I ≈ 0</code></td><td><span lang="en">blocked</span><span lang="ar">ممنوع</span><span lang="id">tertahan</span></td></tr>
+        <tr><td><span lang="en">Reverse protection</span><span lang="ar">الحماية من العكس</span><span lang="id">Perlindungan polaritas</span></td><td><code>V_load = V − Vf</code></td><td><code>9 − 0.7 = 8.3 V</code></td></tr>
+        <tr><td><span lang="en">Diode OR</span><span lang="ar">OR بدايود</span><span lang="id">OR dioda</span></td><td><code>Y = max(A, B) − Vf</code></td><td><code>5 V, 0 V → 4.3 V</code></td></tr>
+        <tr><td><span lang="en">Power in a diode</span><span lang="ar">القدرة في الدايود</span><span lang="id">Daya di dioda</span></td><td><code>P = Vf × I</code></td><td><code>0.7 V × 100 mA = 70 mW</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>The diode OR:</b> two diodes, anodes to A and B, cathodes joined at Y, and a resistor from Y to GND (pull-down). The higher input wins. Y loses Vf. With both LOW, Y is LOW.</p>
+    <p lang="ar"><b>OR بدايود:</b> دايودان، المصعدان إلى A و B، والمهبطان معاً عند Y، ومقاومة من Y إلى GND (سحب للأسفل). الدخل الأعلى هو الفائز. يخسر Y قيمة Vf. وإذا كان الاثنان LOW يكون Y بمستوى LOW.</p>
+    <p lang="id"><b>OR dioda:</b> dua dioda, anoda ke A dan B, katoda disatukan di Y, dan resistor dari Y ke GND (pull-down). Input yang lebih tinggi menang. Y kehilangan Vf. Jika keduanya LOW, Y juga LOW.</p>
+    <p class="note" lang="en"><b>Not here:</b> rectifiers (AC to DC) and zener regulators come later, in the power analog course.</p>
+    <p class="note" lang="ar"><b>ليس هنا:</b> المقوّمات (AC إلى DC) ومنظّمات الزينر تأتي لاحقاً في دورة القدرة التناظرية.</p>
+    <p class="note" lang="id"><b>Bukan di sini:</b> penyearah (AC ke DC) dan regulator zener datang nanti, di kursus power analog.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which way does the stripe point? (middle school)</span><span lang="ar">إلى أين يشير الشريط؟ (المرحلة المتوسطة)</span><span lang="id">Ke mana garis menunjuk? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Reverse protection (vocational school)</span><span lang="ar">الحماية من العكس (المدرسة المهنية)</span><span lang="id">Perlindungan polaritas (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Schottky or silicon? (university and competitions)</span><span lang="ar">شوتكي أم سيليكون؟ (الجامعة والمسابقات)</span><span lang="id">Schottky atau silikon? (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 5 V, a 1N4148 and 1 kΩ in series. Write I and the voltage across the diode. Time: 5 minutes.</li>
+      <li>Build it. Measure V(diode) and V(R). Turn the diode round and measure again. Use diode mode to read Vf of 1N4148, 1N4007 and the LED. Time: 20 minutes.</li>
+      <li>Pass: forward I is within 10 % of your prediction, reverse I is below 0.01 mA, and you list Vf of the three parts.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 5 V ودايود 1N4148 ومقاومة 1 kΩ على التوالي. اكتب I والجهد على الدايود. الوقت: 5 دقائق.</li>
+      <li>ابنِ الدائرة. قِس V(الدايود) و V(R). اعكس الدايود وقِس مرة أخرى. استعمل وضع الدايود لقراءة Vf لـ 1N4148 و 1N4007 والـ LED. الوقت: 20 دقيقة.</li>
+      <li>النجاح: I الأمامي ضمن 10 % من توقّعك، والتيار العكسي أقل من 0.01 mA، وتكتب Vf للقطع الثلاث.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 5 V, 1N4148 dan 1 kΩ seri. Tulis I dan tegangan di dioda. Waktu: 5 menit.</li>
+      <li>Rakit. Ukur V(dioda) dan V(R). Balik dioda dan ukur lagi. Pakai mode dioda untuk membaca Vf 1N4148, 1N4007 dan LED. Waktu: 20 menit.</li>
+      <li>Lulus: I maju dalam 10 % dari prediksi, I mundur di bawah 0,01 mA, dan kamu mencatat Vf ketiga komponen.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-8"></span></p>
+    <ul class="checklist" data-key="basics-8">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The current is zero in the forward direction?</span><span class="fix">The diode is in backwards. The stripe (K) goes to the more negative side.</span></span><span lang="ar"><span class="q">التيار صفر في الاتجاه الأمامي؟</span><span class="fix">الدايود معكوس. الشريط (K) يذهب إلى الجهة الأكثر سالبية.</span></span><span lang="id"><span class="q">Arus nol pada arah maju?</span><span class="fix">Dioda terbalik. Garis (K) menuju sisi yang lebih negatif.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The meter shows OL in diode mode?</span><span class="fix">Swap the leads. OL one way and 0.5–0.7 V the other way is a good diode. OL both ways: open. Near 0 both ways: short.</span></span><span lang="ar"><span class="q">الجهاز يعرض OL في وضع الدايود؟</span><span class="fix">بدّل السلكين. OL في اتجاه و 0.5–0.7 V في الآخر يعني دايود سليماً. OL في الاتجاهين: مفتوح. قرب 0 في الاتجاهين: قصر.</span></span><span lang="id"><span class="q">Meter menunjukkan OL di mode dioda?</span><span class="fix">Tukar kabel. OL satu arah dan 0,5–0,7 V arah lain berarti dioda baik. OL dua arah: putus. Dekat 0 dua arah: hubung singkat.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The diode OR gives less than you expect?</span><span class="fix">It loses Vf (0.7 V). A 3.3 V input becomes 2.6 V, which may not be HIGH for the next chip.</span></span><span lang="ar"><span class="q">بوابة OR بدايود تعطي أقل من المتوقع؟</span><span class="fix">تخسر Vf (0.7 V). دخل 3.3 V يصبح 2.6 V وقد لا يُعدّ HIGH للشريحة التالية.</span></span><span lang="id"><span class="q">OR dioda memberi kurang dari harapan?</span><span class="fix">Ia kehilangan Vf (0,7 V). Input 3,3 V menjadi 2,6 V, yang mungkin bukan HIGH untuk chip berikutnya.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output floats when both inputs are LOW?</span><span class="fix">Add the pull-down resistor from Y to GND.</span></span><span lang="ar"><span class="q">الخرج عائم عندما يكون الدخلان LOW؟</span><span class="fix">أضف مقاومة السحب للأسفل من Y إلى GND.</span></span><span lang="id"><span class="q">Output mengambang saat kedua input LOW?</span><span class="fix">Tambahkan resistor pull-down dari Y ke GND.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="7-led.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">7. The LED</span><span lang="ar">7. الـ LED</span><span lang="id">7. LED</span></a>
+    <a class="next" href="3-diodes-and-transistor-switches.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">Next: transistor switching (current page, to be moved)</span><span lang="ar">التالي: مفتاح الترانزستور (الصفحة الحالية، ستنتقل)</span><span lang="id">Berikutnya: saklar transistor (halaman saat ini, akan dipindah)</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 8</span><span lang="ar">الوحدة 8</span><span lang="id">Modul 8</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="8-diodes.js"></script>
+</body>
+</html>
