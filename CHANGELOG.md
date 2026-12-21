@@ -2,6 +2,14 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (Basic electronics reorder, part 3 of 3)
+
+### Changed
+- New order complete: 9 Transistor switching and 10 The 555 timer and PWM. Module 9 is the old "Diodes, LEDs and transistor switches" without the LED, zener and rectifier parts (LED is module 7, diodes module 8), with two new level-up tasks (which part, relay driver). Module 10 is the old 555 module with a new bistable part (words, text and a checked task).
+- `3-diodes-and-transistor-switches.html` and `4-555-timer-and-pwm.html` now redirect (to module 8 and module 10). Task keys changed (`basics-3-…`, `basics-4-…` became `basics-9-…`, `basics-10-…`), so old ticks of those modules are not carried over.
+- Contest map: `basics3` points to module 9, `basics4` to module 10, new `basics7` (LED) is used for the "LED fitted backwards" fault.
+- The "Being moved" block on the course page is gone: all ten modules are in the new order.
+
 ## 2026-12-21 (Basic electronics reorder, part 2 of 3)
 
 ### Changed

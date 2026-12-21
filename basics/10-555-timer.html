@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="المؤقّت 555 والـ PWM · 16-Electronics" data-title-id="Timer 555 dan PWM · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The 555 timer and PWM · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 10</span><span lang="ar">الوحدة 10</span><span lang="id">Modul 10</span></span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 10</span><span lang="ar">الوحدة 10</span><span lang="id">Modul 10</span></span>
+      <h1><span lang="en">The 555 timer and PWM</span><span lang="ar">المؤقّت 555 والـ PWM</span><span lang="id">Timer 555 dan PWM</span></h1>
+      <p lang="en">The 555 is a small chip that makes pulses from two resistors and one capacitor. <mark>Astable: it blinks by itself. Monostable: one pulse of a set time when you press. PWM: the share of ON time sets the power.</mark></p>
+      <p lang="ar">الـ 555 شريحة صغيرة تصنع نبضات من مقاومتين ومكثف واحد. <mark>Astable: يومض وحده. Monostable: نبضة واحدة لزمن محدد عندما تضغط. PWM: نسبة زمن التشغيل تحدد القدرة.</mark></p>
+      <p lang="id">555 adalah chip kecil yang membuat pulsa dari dua resistor dan satu kapasitor. <mark>Astable: berkedip sendiri. Monostable: satu pulsa dengan waktu tertentu saat ditekan. PWM: bagian waktu ON menentukan daya.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="220" fill="#fff"/>
+        <rect x="120" y="30" width="100" height="90" rx="6" fill="#1B2A41"/>
+        <g fill="#B8C2CF"><rect x="132" y="20" width="8" height="10"/><rect x="156" y="20" width="8" height="10"/><rect x="180" y="20" width="8" height="10"/><rect x="204" y="20" width="8" height="10"/><rect x="132" y="120" width="8" height="10"/><rect x="156" y="120" width="8" height="10"/><rect x="180" y="120" width="8" height="10"/><rect x="204" y="120" width="8" height="10"/></g>
+        <circle cx="134" cy="44" r="5" fill="#4A5A72"/>
+        <text x="170" y="84" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">555</text>
+        <path d="M20 200 V160 H70 V200 H90 V160 H140 V200 H160 V160 H210 V200 H230 V160 H280 V200 H320" stroke="#D9621E" stroke-width="4" fill="none"/>
+        <text x="45" y="152" font-size="13" font-weight="800" fill="#D9621E" text-anchor="middle">tH</text><text x="80" y="214" font-size="13" font-weight="800" fill="#2563C9" text-anchor="middle">tL</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+    <p class="lead" lang="en">You need a clock signal, a 10-second delay, or a motor at half speed, and there is no microcontroller. The 555 does all three with a few parts. It also teaches the timing ideas that every microcontroller uses.</p>
+    <p class="lead" lang="ar">تحتاج إشارة ساعة، أو تأخيراً 10 ثوانٍ، أو محركاً بنصف السرعة، ولا يوجد متحكم دقيق. الـ 555 يفعل الثلاثة بقطع قليلة. ويعلّمك أيضاً أفكار التوقيت التي يستخدمها كل متحكم دقيق.</p>
+    <p class="lead" lang="id">Kamu butuh sinyal clock, tunda 10 detik, atau motor setengah kecepatan, dan tidak ada mikrokontroler. 555 mengerjakan ketiganya dengan sedikit komponen. Ia juga mengajarkan ide waktu yang dipakai semua mikrokontroler.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Blink and beep</b><span>Flashers, buzzers, clock pulses for counters.</span></div>
+      <div><b>Delay</b><span>A light that stays on for 30 s after a button press.</span></div>
+      <div><b>Control power</b><span>PWM dims LEDs and sets motor speed with little heat.</span></div>
+      <div><b>Competitions</b><span>Calculate f and duty, then prove it with a scope capture.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>وميض وصفير</b><span>مومضات، أجراس، نبضات ساعة للعدادات.</span></div>
+      <div><b>تأخير</b><span>ضوء يبقى مشتعلاً 30 s بعد ضغط زر.</span></div>
+      <div><b>تحكم بالقدرة</b><span>الـ PWM يخفت الـ LEDs ويضبط سرعة المحرك بحرارة قليلة.</span></div>
+      <div><b>المسابقات</b><span>احسب f ونسبة التشغيل، ثم أثبتها بلقطة من راسم الإشارة.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Kedip dan bunyi</b><span>Lampu kedip, buzzer, pulsa clock untuk counter.</span></div>
+      <div><b>Tunda</b><span>Lampu tetap menyala 30 s setelah tombol ditekan.</span></div>
+      <div><b>Atur daya</b><span>PWM meredupkan LED dan mengatur kecepatan motor dengan sedikit panas.</span></div>
+      <div><b>Lomba</b><span>Hitung f dan duty, lalu buktikan dengan capture osiloskop.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>A 555 with sliders and a scope, and checked tasks.</span></div>
+      <div><b>Module 2</b><span>RC timing, τ = R × C.</span></div>
+      <div><b>Lab (optional)</b><span>NE555, 9 V supply, resistors, capacitors, LED, oscilloscope.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>‏555 بمنزلقات وراسم إشارة، ومهام تُفحص.</span></div>
+      <div><b>الوحدة 2</b><span>توقيت RC، ‏τ = R × C.</span></div>
+      <div><b>المختبر (اختياري)</b><span>‏NE555، مصدر 9 V، مقاومات، مكثفات، LED، راسم إشارة.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>555 dengan slider dan osiloskop, dan tugas yang dicek.</span></div>
+      <div><b>Modul 2</b><span>Waktu RC, τ = R × C.</span></div>
+      <div><b>Lab (pilihan)</b><span>NE555, sumber 9 V, resistor, kapasitor, LED, osiloskop.</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+    <ul class="words" lang="en">
+      <li><strong>555 timer</strong> – an 8-pin chip. Inside it watches a capacitor: at 1/3 of the supply it switches the output on, at 2/3 off.</li>
+      <li><strong>Astable</strong> – "not stable": the output goes on and off all the time by itself. A clock.</li>
+      <li><strong>Monostable</strong> – "one stable state": a trigger gives one pulse of a fixed time, then it waits.</li>
+      <li><strong>Bistable</strong> – "two stable states": a button sets the output HIGH (trigger, pin 2 below 1/3), another button sets it LOW (threshold, pin 6 above 2/3). It remembers the last button, like a light switch. No capacitor needed.</li>
+      <li><strong>Trigger (pin 2)</strong> – pull it below 1/3 of the supply to start (monostable) or to set the output high.</li>
+      <li><strong>Threshold (pin 6)</strong> – when it reaches 2/3 of the supply, the output goes low.</li>
+      <li><strong>Discharge (pin 7)</strong> – a switch inside that empties the capacitor.</li>
+      <li><strong>Period T</strong> – the time of one full on + off. <strong>Frequency f</strong> = 1 ÷ T, in hertz (Hz).</li>
+      <li><strong>t<sub>H</sub> and t<sub>L</sub></strong> – the high time and the low time of one period.</li>
+      <li><strong>Duty cycle</strong> – the share of the period that is high: t<sub>H</sub> ÷ T, in %.</li>
+      <li><strong>PWM (pulse-width modulation)</strong> – switching fast and changing the duty cycle to set the power.</li>
+      <li><strong>Average voltage</strong> – what a slow load "feels": duty × supply voltage.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>المؤقّت 555</strong> – شريحة بثمانية أطراف. في داخلها تراقب مكثفاً: عند 1/3 من التغذية تشغّل الخرج، وعند 2/3 تفصله.</li>
+      <li><strong>Astable (غير مستقر)</strong> – الخرج يعمل ويفصل طوال الوقت وحده. ساعة.</li>
+      <li><strong>Monostable (حالة مستقرة واحدة)</strong> – القدح يعطي نبضة واحدة بزمن ثابت، ثم ينتظر.</li>
+      <li><strong>Bistable (حالتان مستقرتان)</strong> – زر يجعل الخرج HIGH (القدح، الطرف 2 تحت 1/3)، وزر آخر يجعله LOW (العتبة، الطرف 6 فوق 2/3). يتذكر آخر زر، مثل مفتاح الإضاءة. لا يحتاج مكثفاً.</li>
+      <li><strong>القدح Trigger (الطرف 2)</strong> – اسحبه تحت 1/3 من التغذية لتبدأ (monostable) أو لتجعل الخرج مرتفعاً.</li>
+      <li><strong>العتبة Threshold (الطرف 6)</strong> – عندما تصل إلى 2/3 من التغذية، ينخفض الخرج.</li>
+      <li><strong>التفريغ Discharge (الطرف 7)</strong> – مفتاح في الداخل يفرّغ المكثف.</li>
+      <li><strong>الدور T</strong> – زمن تشغيل + فصل كامل. <strong>التردد f</strong> = 1 ÷ T، بالهرتز (Hz).</li>
+      <li><strong>t<sub>H</sub> و t<sub>L</sub></strong> – زمن الارتفاع وزمن الانخفاض في دور واحد.</li>
+      <li><strong>نسبة التشغيل (duty cycle)</strong> – جزء الدور الذي يكون فيه الخرج مرتفعاً: t<sub>H</sub> ÷ T، بالـ %.</li>
+      <li><strong>PWM (تعديل عرض النبضة)</strong> – التبديل بسرعة وتغيير نسبة التشغيل لضبط القدرة.</li>
+      <li><strong>متوسط الجهد</strong> – ما "يشعر" به حِمل بطيء: نسبة التشغيل × جهد التغذية.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Timer 555</strong> – chip 8 kaki. Di dalamnya ia mengawasi kapasitor: pada 1/3 tegangan catu output menyala, pada 2/3 mati.</li>
+      <li><strong>Astable</strong> – "tidak stabil": output menyala dan mati terus sendiri. Sebuah clock.</li>
+      <li><strong>Monostable</strong> – "satu keadaan stabil": picu memberi satu pulsa dengan waktu tetap, lalu menunggu.</li>
+      <li><strong>Bistable</strong> – "dua keadaan stabil": satu tombol membuat output HIGH (trigger, pin 2 di bawah 1/3), tombol lain membuatnya LOW (threshold, pin 6 di atas 2/3). Ia mengingat tombol terakhir, seperti saklar lampu. Tanpa kapasitor.</li>
+      <li><strong>Trigger (pin 2)</strong> – tarik di bawah 1/3 catu untuk mulai (monostable) atau membuat output tinggi.</li>
+      <li><strong>Threshold (pin 6)</strong> – saat mencapai 2/3 catu, output menjadi rendah.</li>
+      <li><strong>Discharge (pin 7)</strong> – saklar di dalam yang mengosongkan kapasitor.</li>
+      <li><strong>Periode T</strong> – waktu satu ON + OFF penuh. <strong>Frekuensi f</strong> = 1 ÷ T, dalam hertz (Hz).</li>
+      <li><strong>t<sub>H</sub> dan t<sub>L</sub></strong> – waktu tinggi dan waktu rendah dalam satu periode.</li>
+      <li><strong>Duty cycle</strong> – bagian periode yang tinggi: t<sub>H</sub> ÷ T, dalam %.</li>
+      <li><strong>PWM (pulse-width modulation)</strong> – menyaklar cepat dan mengubah duty cycle untuk mengatur daya.</li>
+      <li><strong>Tegangan rata-rata</strong> – yang "dirasakan" beban lambat: duty × tegangan catu.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+    <p class="lead" lang="en">A 555 astable on 9 V. Change R1, R2 and C. The scope shows the output and measures Freq and Duty for you.</p>
+    <p class="lead" lang="ar">‏555 في وضع astable على 9 V. غيّر R1 و R2 و C. راسم الإشارة يعرض الخرج ويقيس Freq و Duty لك.</p>
+    <p class="lead" lang="id">555 astable pada 9 V. Ubah R1, R2 dan C. Osiloskop menampilkan output dan mengukur Freq dan Duty untukmu.</p>
+    <div class="lab">
+      <h3><span lang="en">555 astable</span><span lang="ar">‏555 في وضع astable</span><span lang="id">555 astable</span></h3>
+      <div id="t555"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Can you get a duty cycle below 50 %? Make R1 big and R2 small, then the other way round. What changes the frequency most?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>هل تستطيع الحصول على نسبة تشغيل أقل من 50 %؟ اجعل R1 كبيرة و R2 صغيرة، ثم العكس. ما الذي يغيّر التردد أكثر؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Bisakah duty cycle di bawah 50 %? Buat R1 besar dan R2 kecil, lalu sebaliknya. Apa yang paling mengubah frekuensi?</p>
+    </div>
+    <div class="lab">
+      <h3><span lang="en">PWM: the share of ON time</span><span lang="ar">‏PWM: نسبة زمن التشغيل</span><span lang="id">PWM: bagian waktu ON</span></h3>
+      <div id="pwmTry"></div>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+    <p class="lead" lang="en">The capacitor charges through <b>R1 + R2</b> (output high) and empties through <b>R2 only</b> (output low). 0.693 is how long RC needs to go from 1/3 to 2/3.</p>
+    <p class="lead" lang="ar">المكثف يُشحن عبر <b>R1 + R2</b> (الخرج مرتفع) ويُفرّغ عبر <b>R2 فقط</b> (الخرج منخفض). ‏0.693 هو الزمن الذي تحتاجه RC للانتقال من 1/3 إلى 2/3.</p>
+    <p class="lead" lang="id">Kapasitor terisi lewat <b>R1 + R2</b> (output tinggi) dan dikosongkan lewat <b>R2 saja</b> (output rendah). 0,693 adalah waktu RC untuk naik dari 1/3 ke 2/3.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Value</span><span lang="ar">القيمة</span><span lang="id">Nilai</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">R1 = 1 k, R2 = 10 k, C = 100 nF</span><span lang="ar">R1 = 1 k، R2 = 10 k، C = 100 nF</span><span lang="id">R1 = 1 k, R2 = 10 k, C = 100 nF</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">High time</span><span lang="ar">زمن الارتفاع</span><span lang="id">Waktu tinggi</span></td><td><code>tH = 0.693 × (R1 + R2) × C</code></td><td><code>0.762 ms</code></td></tr>
+        <tr><td><span lang="en">Low time</span><span lang="ar">زمن الانخفاض</span><span lang="id">Waktu rendah</span></td><td><code>tL = 0.693 × R2 × C</code></td><td><code>0.693 ms</code></td></tr>
+        <tr><td><span lang="en">Frequency</span><span lang="ar">التردد</span><span lang="id">Frekuensi</span></td><td><code>f = 1.44 ÷ ((R1 + 2 × R2) × C)</code></td><td><code>686 Hz</code></td></tr>
+        <tr><td><span lang="en">Duty cycle</span><span lang="ar">نسبة التشغيل</span><span lang="id">Duty cycle</span></td><td><code>D = (R1 + R2) ÷ (R1 + 2 × R2)</code></td><td><code>52.4 %</code></td></tr>
+        <tr><td><span lang="en">Monostable pulse</span><span lang="ar">نبضة monostable</span><span lang="id">Pulsa monostable</span></td><td><code>T = 1.1 × R × C</code></td><td><code>100 k, 100 µF → 11 s</code></td></tr>
+        <tr><td><span lang="en">PWM average</span><span lang="ar">متوسط الـ PWM</span><span lang="id">Rata-rata PWM</span></td><td><code>Vavg = D × Vcc</code></td><td><code>25 % × 12 V = 3 V</code></td></tr>
+      </tbody></table></div>
+    <p lang="en"><b>Bistable (flip-flop) in short:</b> pins 2 and 6 each have a pull-up resistor to the supply and a button to GND. Button on pin 2 → output HIGH. Button on pin 6 → output LOW. Press neither → it keeps its state. The 555 is a small memory.</p>
+    <p lang="ar"><b>الـ Bistable (قلاب) باختصار:</b> لكل من الطرفين 2 و 6 مقاومة رفع إلى التغذية وزر إلى GND. زر الطرف 2 ← الخرج HIGH. زر الطرف 6 ← الخرج LOW. بدون ضغط ← يحتفظ بحالته. الـ 555 ذاكرة صغيرة.</p>
+    <p lang="id"><b>Bistable (flip-flop) singkatnya:</b> pin 2 dan 6 masing-masing punya resistor pull-up ke catu dan tombol ke GND. Tombol di pin 2 → output HIGH. Tombol di pin 6 → output LOW. Tidak ditekan → keadaan bertahan. 555 adalah memori kecil.</p>
+    <svg class="bench-pic" viewBox="0 0 560 230" role="img" aria-label="555 astable: pin 8 and 4 to +9 V, R1 from +9 V to pin 7, R2 from pin 7 to pins 6 and 2, C from pins 6 and 2 to GND, pin 1 to GND, pin 5 through 10 nF to GND, output pin 3." data-label-ar="‏555 astable: الطرفان 8 و 4 إلى +9 V، ‏R1 من +9 V إلى الطرف 7، ‏R2 من الطرف 7 إلى الطرفين 6 و 2، ‏C من الطرفين 6 و 2 إلى GND، الطرف 1 إلى GND، الطرف 5 عبر 10 nF إلى GND، الخرج الطرف 3." data-label-id="555 astable: pin 8 dan 4 ke +9 V, R1 dari +9 V ke pin 7, R2 dari pin 7 ke pin 6 dan 2, C dari pin 6 dan 2 ke GND, pin 1 ke GND, pin 5 lewat 10 nF ke GND, output pin 3.">
+      <text x="110" y="18" font-size="13" font-weight="800" fill="#C62F2F" text-anchor="middle">+9 V</text>
+      <g stroke="#1B2A41" stroke-width="3" fill="none"><path d="M110 24 V40 M110 80 V96 H250 M110 96 V108 M110 148 V170 H250 M110 170 V184 M110 214 V222 H340 M300 24 V40 H360 V60 M300 24 H110 M340 40 V60 M380 130 H460 M330 200 V222 M320 130 V150"/><path d="M250 96 H260 M250 170 H260"/><path d="M290 170 V200 H330"/></g>
+      <rect x="260" y="60" width="120" height="120" rx="6" fill="#1B2A41"/>
+      <text x="320" y="124" font-size="22" font-weight="800" fill="#fff" text-anchor="middle">555</text>
+      <g font-size="11" font-weight="700" fill="#E3E8EF"><text x="266" y="100">7</text><text x="266" y="168">6 2</text><text x="340" y="74">8</text><text x="362" y="74">4</text><text x="370" y="134" text-anchor="end">3</text><text x="324" y="174">5 1</text></g>
+      <path d="M340 40 V60 M360 40 V60" stroke="#1B2A41" stroke-width="3"/>
+      <g fill="#F0EAFA" stroke="#7A4BC2" stroke-width="2.5"><rect x="100" y="40" width="20" height="40"/><rect x="100" y="108" width="20" height="40"/></g>
+      <g font-size="13" font-weight="800" fill="#7A4BC2"><text x="94" y="64" text-anchor="end">R1</text><text x="94" y="132" text-anchor="end">R2</text></g>
+      <path d="M94 190 H126 M94 200 H126" stroke="#2563C9" stroke-width="4"/><path d="M110 184 V190 M110 200 V214" stroke="#1B2A41" stroke-width="3"/><text x="134" y="200" font-size="13" font-weight="800" fill="#2563C9">C</text>
+      <path d="M314 200 H346 M314 208 H346" stroke="#2563C9" stroke-width="3" transform="translate(0,-14)"/><text x="352" y="196" font-size="11" font-weight="700" fill="#2563C9">10 nF</text>
+      <text x="340" y="236" font-size="12" font-weight="700" fill="#1B2A41">GND</text>
+      <text x="466" y="134" font-size="13" font-weight="800" fill="#D9621E">OUT</text>
+    </svg>
+    <p class="note" lang="en"><strong>Duty below 50 %</strong>With the normal circuit, t<sub>H</sub> is always longer than t<sub>L</sub>, so D &gt; 50 %. Put a diode across R2 (anode at pin 7): now it charges through R1 only and t<sub>H</sub> = 0.693 × R1 × C.</p>
+    <p class="note" lang="ar"><strong>نسبة تشغيل أقل من 50 %</strong>في الدائرة العادية t<sub>H</sub> أطول دائماً من t<sub>L</sub>، إذن D &gt; 50 %. ضع دايوداً على R2 (المصعد عند الطرف 7): الآن يُشحن عبر R1 فقط و t<sub>H</sub> = 0.693 × R1 × C.</p>
+    <p class="note" lang="id"><strong>Duty di bawah 50 %</strong>Dengan rangkaian biasa, t<sub>H</sub> selalu lebih lama dari t<sub>L</sub>, jadi D &gt; 50 %. Pasang dioda paralel dengan R2 (anoda di pin 7): sekarang pengisian hanya lewat R1 dan t<sub>H</sub> = 0,693 × R1 × C.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+    <p class="lead" lang="en">Type the number and the unit. Duty cycle in %, for example <code>52.4 %</code>.</p>
+    <p class="lead" lang="ar">اكتب الرقم والوحدة. نسبة التشغيل بالـ %، مثلاً <code>52.4 %</code>.</p>
+    <p class="lead" lang="id">Ketik angka dan satuannya. Duty cycle dalam %, misalnya <code>52.4 %</code>.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+    <div id="t4"></div>
+    <div id="t5"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+    <p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A 1 Hz blinker (middle school)</span><span lang="ar">مومض 1 Hz (المرحلة المتوسطة)</span><span lang="id">Lampu kedip 1 Hz (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">A 5 second timer with real parts (vocational school)</span><span lang="ar">مؤقّت 5 ثوانٍ بقطع حقيقية (المدرسة المهنية)</span><span lang="id">Timer 5 detik dengan komponen nyata (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">10 kHz PWM at 25 % with a diode (university and competitions)</span><span lang="ar">‏PWM بتردد 10 kHz و 25 % مع دايود (الجامعة والمسابقات)</span><span lang="id">PWM 10 kHz pada 25 % dengan dioda (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Calculate f and D for R1 = 1 kΩ, R2 = 10 kΩ, C = 100 nF. Time: 5 minutes.</li>
+      <li>Build the astable on 9 V. Measure pin 3 with the scope (Freq, Duty) and save a capture named <code>C1_T1_C07_P3.png</code>. Also show pin 6: the capacitor goes between 3 V and 6 V.</li>
+      <li>Pass: f within 10 % of your sum (the capacitor has a wide tolerance), D within 3 %, units on every value.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>احسب f و D لـ R1 = 1 kΩ و R2 = 10 kΩ و C = 100 nF. الوقت: 5 دقائق.</li>
+      <li>ابنِ الـ astable على 9 V. قِس الطرف 3 براسم الإشارة (Freq و Duty) واحفظ لقطة باسم <code>C1_T1_C07_P3.png</code>. اعرض أيضاً الطرف 6: المكثف يتحرك بين 3 V و 6 V.</li>
+      <li>النجاح: f ضمن 10 % من حسابك (المكثف سماحيته واسعة)، و D ضمن 3 %، ووحدات على كل قيمة.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Hitung f dan D untuk R1 = 1 kΩ, R2 = 10 kΩ, C = 100 nF. Waktu: 5 menit.</li>
+      <li>Rakit astable pada 9 V. Ukur pin 3 dengan osiloskop (Freq, Duty) dan simpan capture bernama <code>C1_T1_C07_P3.png</code>. Tampilkan juga pin 6: kapasitor bergerak antara 3 V dan 6 V.</li>
+      <li>Lulus: f dalam 10 % dari hitunganmu (kapasitor punya toleransi lebar), D dalam 3 %, satuan di setiap nilai.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-5"></span></p>
+    <ul class="checklist" data-key="basics-10">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output stays low and nothing happens?</span><span class="fix">Pin 4 (reset) must go to +V. Pins 2 and 6 must be joined in an astable.</span></span><span lang="ar"><span class="q">الخرج يبقى منخفضاً ولا يحدث شيء؟</span><span class="fix">الطرف 4 (reset) يجب أن يذهب إلى +V. الطرفان 2 و 6 يجب أن يكونا موصولين في الـ astable.</span></span><span lang="id"><span class="q">Output tetap rendah dan tidak terjadi apa-apa?</span><span class="fix">Pin 4 (reset) harus ke +V. Pin 2 dan 6 harus disambung di astable.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The frequency is 1000 times wrong?</span><span class="fix">Check the capacitor: 104 = 100 nF, not 100 µF. Write R in Ω and C in F, or use kΩ × µF = ms.</span></span><span lang="ar"><span class="q">التردد خاطئ 1000 مرة؟</span><span class="fix">افحص المكثف: 104 = 100 nF وليس 100 µF. اكتب R بالـ Ω و C بالـ F، أو استخدم kΩ × µF = ms.</span></span><span lang="id"><span class="q">Frekuensi salah 1000 kali?</span><span class="fix">Cek kapasitor: 104 = 100 nF, bukan 100 µF. Tulis R dalam Ω dan C dalam F, atau pakai kΩ × µF = ms.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The measured f is 10 to 20 % off?</span><span class="fix">Normal for electrolytics (±20 %). Measure C, or use a film capacitor for accurate timing.</span></span><span lang="ar"><span class="q">التردد المقاس بعيد 10 إلى 20 %؟</span><span class="fix">طبيعي مع المكثفات الإلكتروليتية (±20 %). قِس C، أو استخدم مكثفاً غشائياً لتوقيت دقيق.</span></span><span lang="id"><span class="q">f terukur meleset 10 sampai 20 %?</span><span class="fix">Wajar untuk elco (±20 %). Ukur C, atau pakai kapasitor film untuk waktu yang akurat.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The monostable fires again and again?</span><span class="fix">The trigger stays low longer than the pulse. Make the trigger a short pulse, or add a pull-up on pin 2.</span></span><span lang="ar"><span class="q">الـ monostable ينطلق مرة بعد مرة؟</span><span class="fix">القدح يبقى منخفضاً أطول من النبضة. اجعل القدح نبضة قصيرة، أو أضف مقاومة رفع على الطرف 2.</span></span><span lang="id"><span class="q">Monostable menyala berulang-ulang?</span><span class="fix">Trigger tetap rendah lebih lama dari pulsanya. Jadikan trigger pulsa pendek, atau tambah pull-up di pin 2.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Other parts act strangely when the 555 switches?</span><span class="fix">The 555 takes a big current spike at each edge. Put 100 nF plus 10 µF from pin 8 to GND, close to the chip.</span></span><span lang="ar"><span class="q">قطع أخرى تتصرف بغرابة عندما يبدّل الـ 555؟</span><span class="fix">الـ 555 يسحب قفزة تيار كبيرة عند كل حافة. ضع 100 nF مع 10 µF من الطرف 8 إلى GND، قريباً من الشريحة.</span></span><span lang="id"><span class="q">Komponen lain berulah saat 555 berpindah?</span><span class="fix">555 mengambil lonjakan arus besar di setiap tepi. Pasang 100 nF plus 10 µF dari pin 8 ke GND, dekat chip.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="9-transistor-switching.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">9. Transistor switching</span><span lang="ar">9. مفتاح الترانزستور</span><span lang="id">9. Saklar transistor</span></a>
+    <a class="next" href="../instruments/index.html"><small><span lang="en">Next course &rarr;</span><span lang="ar">الدورة التالية &larr;</span><span lang="id">Kursus berikutnya &rarr;</span></small><span lang="en">Instruments and measurement evidence</span><span lang="ar">أجهزة القياس وإثبات القياس</span><span lang="id">Instrumen dan bukti ukur</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 10</span><span lang="ar">الوحدة 10</span><span lang="id">Modul 10</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="10-555-timer.js"></script>
+</body>
+</html>

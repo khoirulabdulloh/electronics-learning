@@ -28,9 +28,10 @@
   window.ContestMods = window.ContestMods || {
     "basics1": ["../basics/3-kvl-divider.html", { en: "Basics 3 KVL and divider", ar: "الأساسيات 3 KVL والمقسّم", id: "Dasar 3 KVL dan pembagi" }],
     "basics2": ["../basics/6-capacitor.html", { en: "Basics 6 The capacitor and RC", ar: "الأساسيات 6 المكثف وRC", id: "Dasar 6 Kapasitor dan RC" }],
-    "basics3": ["../basics/3-diodes-and-transistor-switches.html", { en: "Basics 3 Diodes and transistor switches", ar: "الأساسيات 3 الثنائيات ومفاتيح الترانزستور", id: "Dasar 3 Dioda dan saklar transistor" }],
+    "basics3": ["../basics/9-transistor-switching.html", { en: "Basics 9 Transistor switching", ar: "الأساسيات 9 مفتاح الترانزستور", id: "Dasar 9 Saklar transistor" }],
+    "basics7": ["../basics/7-led.html", { en: "Basics 7 The LED", ar: "الأساسيات 7 الـ LED", id: "Dasar 7 LED" }],
     "analog1": ["../analog/1-op-amps.html", { en: "Analog 1 Op-amps", ar: "التناظرية 1 المضخمات التشغيلية", id: "Analog 1 Op-amp" }],
-    "basics4": ["../basics/4-555-timer-and-pwm.html", { en: "Basics 4 555 and PWM", ar: "الأساسيات 4 المؤقت 555 وPWM", id: "Dasar 4 555 dan PWM" }],
+    "basics4": ["../basics/10-555-timer.html", { en: "Basics 10 555 and PWM", ar: "الأساسيات 10 المؤقت 555 وPWM", id: "Dasar 10 555 dan PWM" }],
     "digital1": ["../digital/1-digital-logic.html", { en: "Digital 1 Digital logic", ar: "الرقمية 1 المنطق الرقمي", id: "Digital 1 Logika digital" }],
     "instr1": ["../instruments/1-lab-safety-and-power-supply.html", { en: "Instruments 1 Safety and power supply", ar: "الأجهزة 1 السلامة ومصدر القدرة", id: "Instrumen 1 Keselamatan dan power supply" }],
     "instr2": ["../instruments/2-multimeter.html", { en: "Instruments 2 Multimeter", ar: "الأجهزة 2 المقياس المتعدد", id: "Instrumen 2 Multimeter" }],
@@ -107,7 +108,7 @@
       { id: "C1-F3", comp: ["K12", "K4", "K2"], mods: ["analog1", "fault1", "fault2"], what: T("Gain must be 1833: wrong 3.3 MΩ resistor (Rf/Rin = 3.3 MΩ / 1.8 kΩ)", "الربح يجب أن يكون 1833: مقاومة 3.3 MΩ خاطئة (Rf/Rin = 3.3 MΩ / 1.8 kΩ)", "Gain harus 1833: resistor 3,3 MΩ salah (Rf/Rin = 3,3 MΩ / 1,8 kΩ)") },
       { id: "C1-F4", comp: ["K12", "K2"], mods: ["basics1", "fault1", "fault3"], what: T("Wrong Vref: 4.54 V, should be 2.5 V (divider R19)", "Vref خاطئ: 4.54 V، والصحيح 2.5 V (المقسم R19)", "Vref salah: 4,54 V, seharusnya 2,5 V (pembagi R19)") },
       { id: "C1-F5", comp: ["K12", "K6"], mods: ["digital1", "fault2"], what: T("Comparator input tied to GND and cut from the divider (0 V, should be 4.53 V)", "دخل المقارن موصول بـ GND ومقطوع عن المقسم (0 V، والصحيح 4.53 V)", "Input komparator ke GND dan terputus dari pembagi (0 V, seharusnya 4,53 V)") },
-      { id: "C1-F6", comp: ["K12", "K9"], mods: ["basics3", "fault2", "asm4"], what: T("North LED fitted backwards (visual inspection)", "LED الشمال مركّب معكوساً (فحص بصري)", "LED arah utara terpasang terbalik (inspeksi visual)") },
+      { id: "C1-F6", comp: ["K12", "K9"], mods: ["basics7", "fault2", "asm4"], what: T("North LED fitted backwards (visual inspection)", "LED الشمال مركّب معكوساً (فحص بصري)", "LED arah utara terpasang terbalik (inspeksi visual)") },
       { id: "C1-F7", comp: ["K12", "K10", "K3"], mods: ["fault2", "instr3"], what: T("Coil pulse driver TDA2030 broken (scope on pin 2)", "مشغّل نبضات الملف TDA2030 معطوب (أوسيلوسكوب على الطرف 2)", "Driver pulsa coil TDA2030 rusak (osiloskop di pin 2)"), gap: T("Power amplifiers: planned", "مكبرات القدرة: مخططة", "Penguat daya: direncanakan") },
       { id: "C1-REP", comp: ["K9", "K12"], mods: ["fault4", "asm1", "asm2"], what: T("Eight repairs judged by IPC 7711/7721 and IPC-A-610", "ثمانية إصلاحات تُقيَّم بـ IPC 7711/7721 وIPC-A-610", "Delapan perbaikan dinilai dengan IPC 7711/7721 dan IPC-A-610") },
       { id: "C2", comp: ["K10", "K12", "K6"], mods: ["instr2", "instr4", "instr6", "fault3"], what: T("Scope and multimeter measurements, documentation (fault symbols, set-up, proof)", "قياسات الأوسيلوسكوب والمقياس المتعدد، التوثيق (رموز الأعطال، الإعداد، الدليل)", "Pengukuran osiloskop dan multimeter, dokumentasi (simbol kerusakan, setup, bukti)") }

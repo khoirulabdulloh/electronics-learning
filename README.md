@@ -22,7 +22,7 @@ You do not need a GitHub account or any download to use the lessons.
 
 | Folder | Course | Status |
 |---|---|---|
-| `basics/` | Basic electronics (English, العربية, Indonesia): Ohm's law, series/parallel, KVL + divider, KCL, power, capacitor, LED, diodes (modules 1–8 new order); transistor switches and 555 with PWM (old modules, being reordered) | Modules 1–8 done; 9–10 in the next update; older lessons (English only) |
+| `basics/` | Basic electronics (English, العربية, Indonesia): Ohm's law, series/parallel, KVL + divider, KCL, power, capacitor, LED, diodes, transistor switching, 555 with PWM and bistable (10 modules) | Modules 1–10 done; older lessons (English only) |
 | `analog/` | Analog electronics (English, العربية, Indonesia): op-amps (op-amp 2, power stage, ADC planned) | Module 1 done |
 | `digital/` | Digital electronics (English, العربية, Indonesia): logic gates, truth tables, timing diagrams (flip-flops, counters planned) | Module 1 done |
 | `instruments/` | Instruments and measurement evidence (English, العربية, Indonesia): power supply, multimeter, oscilloscope, function generator, evidence | Modules 1–6 done; 7 logic analyzer planned |
