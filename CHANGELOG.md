@@ -2,6 +2,11 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (Dashboard picture)
+
+### Changed
+- Dashboard hero: the building-block pattern is replaced by an original circuit board (PCB) drawing in SVG (traces, SMD parts, IC, header, LED). It is our own drawing, so it needs no outside licence.
+
 ## 2026-12-21 (16-Electronics theme)
 
 ### Changed
