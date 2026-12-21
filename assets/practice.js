@@ -390,8 +390,8 @@
       var s = "", read = el.querySelector(".sp-read"), log = el.querySelector(".sp-log");
       el.querySelectorAll(".sp-v").forEach(function (t) { var k = t.getAttribute("data-for"); t.textContent = k === "V1" ? st.src : st[k]; });
       geo = null;
-      if (!result) { plot.innerHTML = '<rect width="640" height="300" fill="#0F1722"/><text x="320" y="156" fill="#8B98A9" font-size="16" text-anchor="middle" font-family="Lexend, sans-serif">' + esc(L({ en: "Press ▶ Run", ar: "اضغط ▶ Run", id: "Tekan ▶ Run" })) + "</text>"; read.textContent = ""; log.textContent = ""; log.className = "sp-log"; return; }
-      if (result.error) { plot.innerHTML = '<rect width="640" height="300" fill="#0F1722"/><text x="320" y="156" fill="#F7768E" font-size="16" text-anchor="middle" font-family="Lexend, sans-serif">Error</text>'; read.textContent = ""; log.textContent = "Error: " + result.error; log.className = "sp-log bad"; return; }
+      if (!result) { plot.innerHTML = '<rect width="640" height="300" fill="#0F1722"/><text x="320" y="156" fill="#8B98A9" font-size="16" text-anchor="middle" font-family="Inter, sans-serif">' + esc(L({ en: "Press ▶ Run", ar: "اضغط ▶ Run", id: "Tekan ▶ Run" })) + "</text>"; read.textContent = ""; log.textContent = ""; log.className = "sp-log"; return; }
+      if (result.error) { plot.innerHTML = '<rect width="640" height="300" fill="#0F1722"/><text x="320" y="156" fill="#F7768E" font-size="16" text-anchor="middle" font-family="Inter, sans-serif">Error</text>'; read.textContent = ""; log.textContent = "Error: " + result.error; log.className = "sp-log bad"; return; }
       var an = result.analysis, lines = [];
       if (an.type === ".op") {
         var t0 = result.traces[0];

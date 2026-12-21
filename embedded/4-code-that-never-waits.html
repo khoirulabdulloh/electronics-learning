@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n="en ar id" data-title-ar="كود لا ينتظر" data-title-id="Kode yang tidak menunggu">
+<html lang="en" data-i18n="en ar id" data-title-ar="كود لا ينتظر · 16-Electronics" data-title-id="Kode yang tidak menunggu · 16-Electronics">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<title>Code that never waits</title>
+<title>Code that never waits · 16-Electronics</title>
 <script src="../assets/i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
 <style>
   .lanes { display: grid; gap: 10px; }
   .lane { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
@@ -19,12 +20,13 @@
   .lane b { display: block; }
   .lane code { font-size: 0.82rem; }
   .lane .seen { font-family: Consolas, monospace; font-weight: 800; font-size: 1.05rem; text-align: end; white-space: nowrap; }
-  .lane .seen small { display: block; font-family: "Lexend", sans-serif; font-weight: 600; font-size: 0.75rem; color: var(--ink-soft); }
+  .lane .seen small { display: block; font-family: "Inter", sans-serif; font-weight: 600; font-size: 0.75rem; color: var(--ink-soft); }
   .lane.flash { outline: 3px solid var(--farad); }
   .lane.miss { outline: 3px solid var(--red); }
   @media (max-width: 520px) { .lane { grid-template-columns: 30px minmax(0, 1fr); } .lane .seen { grid-column: 1 / -1; text-align: start; } }
   .timeline { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 </style>
+<script src="../assets/brand.js"></script>
 </head>
 <body>
 <div class="wrap">

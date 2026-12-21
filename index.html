@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 
-<html data-i18n="en ar id" data-title-ar="تعلّم الإلكترونيات" data-title-id="Belajar Elektronika" lang="en">
+<html data-i18n="en ar id" data-title-ar="16-Electronics" data-title-id="16-Electronics" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="light" name="color-scheme"/>
 <link href="assets/icon.svg" rel="icon" type="image/svg+xml"/>
 <meta content="Hands-on electronics lessons for beginners: basic electronics, Arduino, embedded patterns and ARM." name="description"/>
-<title>Electronics Learning</title>
+<title>16-Electronics</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/brand.css" rel="stylesheet"/>
 <style>
   .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin: 18px 0 8px; }
   .track { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 20px; padding: 18px; box-shadow: 6px 6px 0 var(--marker); }
@@ -25,40 +26,43 @@
   a.track:hover .go { background: var(--ink); }
   .track.soon { border-style: dashed; box-shadow: none; background: #F7F9FC; }
   .track.soon .go { color: var(--ink-soft); background: transparent; border-style: dashed; border-color: var(--ink-soft); box-shadow: none; }
+  .topbar { display: none; }
+  .hero-art.cubes-art { padding: 0; overflow: hidden; border-radius: 12px; border: 0; box-shadow: none; background: #4A0D66; }
+  .hero-art.cubes-art { width: 100%; max-width: none; height: 230px; }
+  .hero-art.cubes-art svg { height: 100%; width: 100%; }
+  .tracks .track:nth-child(6n+1) { box-shadow: 6px 6px 0 var(--ws-sky); }
+  .tracks .track:nth-child(6n+2) { box-shadow: 6px 6px 0 var(--ws-orange); }
+  .tracks .track:nth-child(6n+3) { box-shadow: 6px 6px 0 var(--ws-blue); }
+  .tracks .track:nth-child(6n+4) { box-shadow: 6px 6px 0 var(--ws-purple); }
+  .tracks .track:nth-child(6n+5) { box-shadow: 6px 6px 0 var(--ws-teal); }
+  .tracks .track:nth-child(6n) { box-shadow: 6px 6px 0 var(--ws-mag); }
+  .tracks .track.soon { box-shadow: none; }
   .path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; margin: 6px 0 0; }
   .path span { background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 14px; }
 </style>
 <script src="assets/i18n.js"></script>
+<script src="assets/brand.js"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="topbar"><span class="crumb" lang="en">Electronics Learning</span><span class="crumb" lang="ar">تعلّم الإلكترونيات</span><span class="crumb" lang="id">Belajar Elektronika</span></div>
 <header class="hero">
 <div>
-<span class="part-num" lang="en">Electronics Learning</span>
-<span class="part-num" lang="ar">تعلّم الإلكترونيات</span>
-<span class="part-num" lang="id">Belajar Elektronika</span>
+<span class="part-num" lang="en">Skill 16 · Electronics</span>
+<span class="part-num" lang="ar">المهارة 16 · الإلكترونيات</span>
+<span class="part-num" lang="id">Skill 16 · Elektronika</span>
 <h1 lang="en">Learn electronics by building</h1>
 <h1 lang="ar">تعلّم الإلكترونيات بالبناء</h1>
 <h1 lang="id">Belajar elektronika dengan membangun</h1>
 <p lang="en">Short, hands-on lessons. Projects also work in free <mark>Tinkercad</mark>.</p>
 <p lang="ar">دروس قصيرة وعملية. المشاريع تعمل أيضاً في <mark>Tinkercad</mark> المجاني.</p>
 <p lang="id">Pelajaran singkat dan praktis. Proyek juga bisa dicoba di <mark>Tinkercad</mark> gratis.</p>
-<div aria-label="Suggested order" class="path" data-label-ar="الترتيب المقترح" data-label-id="Urutan yang disarankan" lang="en"><span>1 Basics</span>→<span>2 Instruments</span>→<span>3 Arduino</span>→<span>4 Embedded patterns</span>→<span>5 ARM</span></div>
-<div aria-label="Suggested order" class="path" data-label-ar="الترتيب المقترح" data-label-id="Urutan yang disarankan" lang="ar"><span>1 الأساسيات</span>←<span>2 الأجهزة</span>←<span>3 Arduino</span>←<span>4 أنماط التضمين</span>←<span>5 ARM</span></div>
-<div aria-label="Suggested order" class="path" data-label-ar="الترتيب المقترح" data-label-id="Urutan yang disarankan" lang="id"><span>1 Dasar</span>→<span>2 Instrumen</span>→<span>3 Arduino</span>→<span>4 Pola embedded</span>→<span>5 ARM</span></div>
 </div>
-<div aria-hidden="true" class="hero-art">
-<svg viewbox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-<rect fill="#1E5E3A" height="172" rx="12" width="300" x="20" y="24"></rect>
-<g fill="none" stroke="#D9B54A" stroke-width="3"><path d="M40 60 H120 V100 H180"></path><path d="M40 160 H100 V130 H200 V80 H290"></path><path d="M220 160 H290"></path></g>
-<rect fill="#1B2A41" height="44" rx="4" width="56" x="170" y="88"></rect>
-<g fill="#B8C2CF"><rect height="8" width="4" x="176" y="80"></rect><rect height="8" width="4" x="188" y="80"></rect><rect height="8" width="4" x="200" y="80"></rect><rect height="8" width="4" x="212" y="80"></rect><rect height="8" width="4" x="176" y="132"></rect><rect height="8" width="4" x="188" y="132"></rect><rect height="8" width="4" x="200" y="132"></rect><rect height="8" width="4" x="212" y="132"></rect></g>
-<rect fill="#C79A5A" height="16" rx="4" width="36" x="70" y="52"></rect>
-<rect fill="#C62F2F" height="16" width="4" x="80" y="52"></rect><rect fill="#1B2A41" height="16" width="4" x="90" y="52"></rect>
-<circle cx="260" cy="60" fill="#E2412E" r="14"></circle><circle cx="260" cy="60" fill="#E2412E" opacity="0.2" r="24"></circle>
-<rect fill="#B8C2CF" height="28" rx="4" width="28" x="246" y="146"></rect><circle cx="260" cy="160" fill="#1B2A41" r="8"></circle>
-<rect fill="#2563C9" height="40" rx="6" width="28" x="56" y="140"></rect>
+<div aria-hidden="true" class="hero-art cubes-art">
+<svg viewBox="0 0 340 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><g id="cb"><polygon points="0,-30 26,-15 0,0 -26,-15" fill="var(--t)"/><polygon points="-26,-15 0,0 0,30 -26,15" fill="var(--l)"/><polygon points="26,-15 0,0 0,30 26,15" fill="var(--r)"/></g>
+<pattern id="cubes" width="52" height="90" patternUnits="userSpaceOnUse"><use href="#cb" x="26" y="30" style="--t:#FEE300;--l:#72D0EB;--r:#0084AD"/><use href="#cb" x="0" y="75" style="--t:#8AE2D1;--l:#D51067;--r:#FF6C0C"/><use href="#cb" x="52" y="75" style="--t:#8AE2D1;--l:#D51067;--r:#FF6C0C"/></pattern></defs>
+<rect width="340" height="220" fill="#4A0D66"/><rect width="340" height="220" fill="url(#cubes)"/>
 </svg>
 </div>
 </header>

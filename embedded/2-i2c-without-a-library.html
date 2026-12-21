@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n="en ar id" data-title-ar="التحدث مع الشرائح عبر I2C" data-title-id="Bicara dengan chip lewat I2C">
+<html lang="en" data-i18n="en ar id" data-title-ar="التحدث مع الشرائح عبر I2C · 16-Electronics" data-title-id="Bicara dengan chip lewat I2C · 16-Electronics">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<title>Talk to chips with I2C</title>
+<title>Talk to chips with I2C · 16-Electronics</title>
 <script src="../assets/i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
 <style>
   .buslab .bubble { min-height: 4.6em; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; margin: 10px 0 0; font-size: 1.05rem; }
   .buslab .bubble b { display: block; color: var(--amp); }
@@ -18,6 +19,7 @@
   .buslab .who { font-weight: 700; color: var(--ink-soft); font-size: 0.9rem; }
   .regmap td:first-child, .regmap td:nth-child(2) { font-family: Consolas, monospace; font-weight: 700; white-space: nowrap; }
 </style>
+<script src="../assets/brand.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -193,7 +195,7 @@
     <h3><span lang="en">A. Build the circuit</span><span lang="ar">أ. ابنِ الدائرة</span><span lang="id">A. Rakit rangkaiannya</span></h3>
     <h3 style="font-size:1.05rem"><span lang="en">1. Schematic</span><span lang="ar">1. المخطط</span><span lang="id">1. Skema</span></h3>
     <figure class="wide">
-      <svg viewBox="0 0 760 430" font-family="Lexend, sans-serif" role="img" aria-label="Schematic: Arduino SDA (A4) and SCL (A5) go to the bus with 4.7 kilo-ohm pull-ups to 5V. U2 TCA9535 at 0x20 with A0, A1, A2 to GND; P0.0 to P0.3 each through 330 ohm to an LED to GND; P1.0 and P1.1 each to a button to GND with 10 kilo-ohm pull-ups. U3 DS3231 at 0x68 on the same bus." data-label-ar="المخطط: SDA (A4) و SCL (A5) من الـ Arduino إلى الناقل مع مقاومتي رفع 4.7 كيلو أوم إلى 5V. U2 TCA9535 على 0x20 وأطراف A0 و A1 و A2 إلى GND؛ P0.0 إلى P0.3 كل منها عبر 330 أوم إلى LED ثم GND؛ P1.0 و P1.1 كل منهما إلى زر ثم GND مع مقاومات رفع 10 كيلو أوم. U3 DS3231 على 0x68 على نفس الناقل." data-label-id="Skema: SDA (A4) dan SCL (A5) Arduino ke bus dengan pull-up 4,7 kilo-ohm ke 5V. U2 TCA9535 di 0x20 dengan A0, A1, A2 ke GND; P0.0 sampai P0.3 masing-masing lewat 330 ohm ke LED lalu GND; P1.0 dan P1.1 masing-masing ke tombol lalu GND dengan pull-up 10 kilo-ohm. U3 DS3231 di 0x68 di bus yang sama.">
+      <svg viewBox="0 0 760 430" font-family="Inter, sans-serif" role="img" aria-label="Schematic: Arduino SDA (A4) and SCL (A5) go to the bus with 4.7 kilo-ohm pull-ups to 5V. U2 TCA9535 at 0x20 with A0, A1, A2 to GND; P0.0 to P0.3 each through 330 ohm to an LED to GND; P1.0 and P1.1 each to a button to GND with 10 kilo-ohm pull-ups. U3 DS3231 at 0x68 on the same bus." data-label-ar="المخطط: SDA (A4) و SCL (A5) من الـ Arduino إلى الناقل مع مقاومتي رفع 4.7 كيلو أوم إلى 5V. U2 TCA9535 على 0x20 وأطراف A0 و A1 و A2 إلى GND؛ P0.0 إلى P0.3 كل منها عبر 330 أوم إلى LED ثم GND؛ P1.0 و P1.1 كل منهما إلى زر ثم GND مع مقاومات رفع 10 كيلو أوم. U3 DS3231 على 0x68 على نفس الناقل." data-label-id="Skema: SDA (A4) dan SCL (A5) Arduino ke bus dengan pull-up 4,7 kilo-ohm ke 5V. U2 TCA9535 di 0x20 dengan A0, A1, A2 ke GND; P0.0 sampai P0.3 masing-masing lewat 330 ohm ke LED lalu GND; P1.0 dan P1.1 masing-masing ke tombol lalu GND dengan pull-up 10 kilo-ohm. U3 DS3231 di 0x68 di bus yang sama.">
 <rect width="760" height="430" fill="#fff"/>
         <path d="M160 40 L500 40" stroke="#C62F2F" stroke-width="2.5" fill="none"/>
         <text x="505" y="44" font-size="11" font-weight="700" fill="#C62F2F" text-anchor="start">5V</text>

@@ -36,7 +36,7 @@
       el("circle", { cx: xq, cy: 20, r: 4, fill: "#D9621E" }, svg);
       /* zoom: 8 steps around the code */
       var first = Math.max(0, Math.min(steps - 8, code - 3)), cw = 80;
-      el("text", { x: X0, y: 74, "font-size": 11, "font-weight": 700, fill: "#4A5A72", "font-family": "Lexend, sans-serif" }, svg, "🔍 " + T({ en: "zoom: 8 steps", ar: "تكبير: 8 خطوات", id: "zoom: 8 langkah" }));
+      el("text", { x: X0, y: 74, "font-size": 11, "font-weight": 700, fill: "#4A5A72", "font-family": "Inter, sans-serif" }, svg, "🔍 " + T({ en: "zoom: 8 steps", ar: "تكبير: 8 خطوات", id: "zoom: 8 langkah" }));
       for (var k = 0; k < 8; k++) {
         var c = first + k, on = c === code;
         el("rect", { x: X0 + k * cw, y: 82, width: cw, height: 34, fill: on ? "#FFE45C" : "#fff", stroke: "#1B2A41", "stroke-width": 1.5 }, svg);
@@ -47,8 +47,8 @@
       el("path", { d: "M" + zx + " 78 V122", stroke: "#2563C9", "stroke-width": 3 }, svg);
       var zq = X0 + (code - first) * cw;
       el("path", { d: "M" + zq + " 78 V122", stroke: "#D9621E", "stroke-width": 3 }, svg);
-      el("text", { x: 8, y: 142, "font-size": 11, "font-weight": 700, fill: "#2563C9", "font-family": "Lexend, sans-serif" }, svg, "▮ " + T({ en: "real voltage", ar: "الجهد الحقيقي", id: "tegangan nyata" }));
-      el("text", { x: 180, y: 142, "font-size": 11, "font-weight": 700, fill: "#D9621E", "font-family": "Lexend, sans-serif" }, svg, "▮ " + T({ en: "what the ADC says (start of the step)", ar: "ما يقوله الـ ADC (بداية الخطوة)", id: "kata ADC (awal langkah)" }));
+      el("text", { x: 8, y: 142, "font-size": 11, "font-weight": 700, fill: "#2563C9", "font-family": "Inter, sans-serif" }, svg, "▮ " + T({ en: "real voltage", ar: "الجهد الحقيقي", id: "tegangan nyata" }));
+      el("text", { x: 180, y: 142, "font-size": 11, "font-weight": 700, fill: "#D9621E", "font-family": "Inter, sans-serif" }, svg, "▮ " + T({ en: "what the ADC says (start of the step)", ar: "ما يقوله الـ ADC (بداية الخطوة)", id: "kata ADC (awal langkah)" }));
       read.innerHTML = "<span>" + T({ en: "code", ar: "الرقم", id: "kode" }) + " = " + code + " / " + (steps - 1) + "</span><span>" + T({ en: "one step", ar: "الخطوة", id: "satu langkah" }) + " = " + (step < 0.001 ? fmt(step * 1e6, 1) + " µV" : fmt(step * 1000, 2) + " mV") + "</span><span>" + T({ en: "volts from code", ar: "فولت من الرقم", id: "volt dari kode" }) + " = " + fmt(back, 3) + " V</span><span>" + T({ en: "error", ar: "الخطأ", id: "error" }) + " = " + fmt(over ? V - back : err * 1000, over ? 2 : 2) + (over ? " V" : " mV") + "</span>";
       note.className = over ? "bad" : "";
       note.textContent = over

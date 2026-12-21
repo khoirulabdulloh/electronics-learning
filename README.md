@@ -1,4 +1,4 @@
-# Electronics Learning
+# 16-Electronics
 
 Hands-on electronics lessons for beginners (about Grade 7), in simple words, in English, Arabic and Indonesian.
 Pictures, animations you can click, and step-by-step projects. Every project also works in the free Tinkercad simulator.
@@ -81,3 +81,4 @@ See `CLAUDE.md` for the full rules (simple English, clickable links, no overlapp
 ## License
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): teachers and students may use, share and adapt these lessons
 for non-commercial teaching, with credit to "Electronics Learning by SkillsHUB Electronics". See `LICENSE`.
+The WorldSkills logo in `assets/brand/` belongs to WorldSkills International and is not covered by this licence.

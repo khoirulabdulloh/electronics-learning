@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n="en ar id" data-title-ar="شرائح سريعة مع SPI" data-title-id="Chip cepat dengan SPI">
+<html lang="en" data-i18n="en ar id" data-title-ar="شرائح سريعة مع SPI · 16-Electronics" data-title-id="Chip cepat dengan SPI · 16-Electronics">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<title>Fast chips with SPI</title>
+<title>Fast chips with SPI · 16-Electronics</title>
 <script src="../assets/i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
 <style>
   .shift { display: grid; gap: 6px; }
   .reg8 { display: flex; gap: 4px; direction: ltr; align-items: center; flex-wrap: nowrap; }
@@ -21,6 +22,7 @@
   .lab input[type=text] { font: inherit; font-family: Consolas, monospace; width: 5em; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 8px; direction: ltr; }
   @media (max-width: 520px) { .reg8 { gap: 2px; flex-wrap: wrap; } .reg8 code { margin-inline-start: 0; } .reg8 i { width: 26px; height: 30px; flex-basis: 26px; } .reg8 b { min-width: 52px; font-size: 0.75rem; } }
 </style>
+<script src="../assets/brand.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -40,9 +42,9 @@
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
         <rect x="14" y="30" width="96" height="160" rx="10" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/>
-        <text x="62" y="58" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff">Uno</text>
+        <text x="62" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="15" fill="#fff">Uno</text>
         <rect x="230" y="30" width="96" height="160" rx="10" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/>
-        <text x="278" y="58" text-anchor="middle" font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff">chip</text>
+        <text x="278" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="15" fill="#fff">chip</text>
         <g font-family="Consolas, monospace" font-weight="800" font-size="13" text-anchor="middle">
           <path d="M110 84 H230" stroke="#1E8C5A" stroke-width="4"/><path d="M214 78 L230 84 L214 90" fill="#1E8C5A"/><text x="170" y="76" fill="#1E8C5A">SCK</text>
           <path d="M110 118 H230" stroke="#2563C9" stroke-width="4"/><path d="M214 112 L230 118 L214 124" fill="#2563C9"/><text x="170" y="110" fill="#2563C9">MOSI</text>
@@ -217,7 +219,7 @@
         <rect width="720" height="300" fill="#fff"/>
         <rect x="20" y="20" width="170" height="260" rx="12" fill="#1E6FA8" stroke="#1B2A41" stroke-width="3"/>
         <rect x="530" y="20" width="170" height="260" rx="12" fill="#2F2F36" stroke="#1B2A41" stroke-width="3"/>
-        <g font-family="Lexend, sans-serif" font-weight="800" font-size="15" fill="#fff" text-anchor="middle"><text x="105" y="52">Arduino Uno</text><text x="615" y="52">SENS-1 (SPI chip)</text></g>
+        <g font-family="Inter, sans-serif" font-weight="800" font-size="15" fill="#fff" text-anchor="middle"><text x="105" y="52">Arduino Uno</text><text x="615" y="52">SENS-1 (SPI chip)</text></g>
         <g font-family="Consolas, monospace" font-weight="800" font-size="14">
           <g fill="#fff"><text x="34" y="96">13</text><text x="34" y="136">11</text><text x="34" y="176">12</text><text x="34" y="216">10</text><text x="34" y="256">5V / GND</text></g>
           <g fill="#fff" text-anchor="end"><text x="686" y="96">SCK</text><text x="686" y="136">MOSI</text><text x="686" y="176">MISO</text><text x="686" y="216">CS</text><text x="686" y="256">VCC / GND</text></g>
