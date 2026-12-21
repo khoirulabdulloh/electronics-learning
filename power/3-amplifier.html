@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="الترانزستور كمضخّم · 16-Electronics" data-title-id="Transistor sebagai penguat · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>The transistor as an amplifier · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span></a></span>
+    <span class="crumb"><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span></span>
+      <h1><span lang="en">The transistor as an amplifier</span><span lang="ar">الترانزستور كمضخّم</span><span lang="id">Transistor sebagai penguat</span></h1>
+      <p lang="en">A transistor can also make a small signal bigger. <mark>First set the quiet current (bias), then the gain is about RC ÷ RE.</mark></p>
+    <p lang="ar">الترانزستور يستطيع أيضاً تكبير إشارة صغيرة. <mark>اضبط أولاً التيار الساكن (الانحياز)، فيكون الكسب نحو RC ÷ RE.</mark></p>
+    <p lang="id">Transistor juga bisa memperbesar sinyal kecil. <mark>Atur dulu arus diam (bias), maka penguatan sekitar RC ÷ RE.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 120 q15 -30 30 0 t30 0" stroke="#2563C9" stroke-width="3" fill="none"/><polygon points="120,60 120,160 230,110" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="5" stroke-linejoin="round"/><path d="M230 110 q25 -80 50 0 t50 0" stroke="#C62F2F" stroke-width="4" fill="none" transform="translate(-30 0)"/><text x="170" y="195" font-size="15" font-weight="800" fill="#1B2A41" text-anchor="middle">Av ≈ −RC ÷ RE</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">Microphones and sensors give millivolts. A speaker or an ADC wants volts. An amplifier makes that step. Module 9 of Basic only used the transistor as a switch. Now it works in between.</p>
+    <p class="lead" lang="ar">الميكروفونات والمجسّات تعطي ملّي فولت. السماعة أو الـ ADC تريد فولتات. المضخّم يقوم بهذه الخطوة. وحدة 9 الأساسية استخدمت الترانزستور كمفتاح فقط. الآن يعمل في المنتصف.</p>
+    <p class="lead" lang="id">Mikrofon dan sensor memberi milivolt. Speaker atau ADC butuh volt. Penguat melakukan langkah itu. Modul Dasar 9 hanya memakai transistor sebagai saklar. Sekarang ia bekerja di tengah.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Small signals</b><span>Sensors and microphones.</span></div>
+      <div><b>Bias</b><span>Without it the signal is cut off.</span></div>
+      <div><b>Part choice</b><span>RC and RE set gain and swing.</span></div>
+      <div><b>Fault finding</b><span>DC voltages tell you if a stage is alive.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>إشارات صغيرة</b><span>المجسّات والميكروفونات.</span></div>
+      <div><b>الانحياز</b><span>بدونه تُقطع الإشارة.</span></div>
+      <div><b>اختيار القطع</b><span>‏RC و RE تحددان الكسب والمدى.</span></div>
+      <div><b>البحث عن الأعطال</b><span>الجهود المستمرة تخبرك إن كانت المرحلة تعمل.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Sinyal kecil</b><span>Sensor dan mikrofon.</span></div>
+      <div><b>Bias</b><span>Tanpa bias sinyal terpotong.</span></div>
+      <div><b>Memilih komponen</b><span>RC dan RE menentukan penguatan dan ayunan.</span></div>
+      <div><b>Cari kerusakan</b><span>Tegangan DC memberi tahu apakah tahap itu hidup.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Supply 12 V, NPN transistor (BC547), resistors 10 kΩ, 2.2 kΩ, 3.3 kΩ, 1 kΩ, function generator, scope.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد 12 V، ترانزستور NPN ‏(BC547)، مقاومات 10 kΩ و 2.2 kΩ و 3.3 kΩ و 1 kΩ، مولّد إشارة، راسم.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Catu 12 V, transistor NPN (BC547), resistor 10 kΩ, 2,2 kΩ, 3,3 kΩ, 1 kΩ, function generator, scope.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="../basics/9-transistor-switching.html">Basic module 9</a> and <a href="../instruments/4-oscilloscope-measure.html">the scope lesson</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="../basics/9-transistor-switching.html">الوحدة الأساسية 9</a> و <a href="../instruments/4-oscilloscope-measure.html">درس الراسم</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="../basics/9-transistor-switching.html">modul Dasar 9</a> dan <a href="../instruments/4-oscilloscope-measure.html">pelajaran scope</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">A switch is ON or OFF. An amplifier sits half way, so a small wobble at the base becomes a big wobble at the collector.</p>
+    <p class="lead" lang="ar">المفتاح إما يعمل أو لا. المضخّم يقف في المنتصف، فتصبح الرجفة الصغيرة عند القاعدة رجفة كبيرة عند المجمّع.</p>
+    <p class="lead" lang="id">Saklar ON atau OFF. Penguat berada di tengah, sehingga goyangan kecil di basis menjadi goyangan besar di kolektor.</p>
+    <ul class="words" lang="en">
+      <li><strong>Bias (quiet point)</strong> – the DC currents and voltages with no signal.</li>
+      <li><strong>Divider bias</strong> – R1 and R2 hold the base at a fixed voltage VB (here 2.7 V).</li>
+      <li><strong>Emitter resistor RE</strong> – sets the current: VE = VB − 0.7 V, IC ≈ VE ÷ RE.</li>
+      <li><strong>Collector resistor RC</strong> – turns current into voltage: VC = Vcc − IC × RC.</li>
+      <li><strong>Voltage gain Av</strong> – output ÷ input. Here Av ≈ −RC ÷ RE. The minus means the output is upside down.</li>
+      <li><strong>Clipping</strong> – the top or bottom of the wave is cut flat when the signal is too big.</li>
+      <li><strong>hFE</strong> – IC ÷ IB, about 100 and different for every part. Good bias does not depend on it.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>الانحياز (نقطة السكون)</strong> – التيارات والجهود المستمرة بلا إشارة.</li>
+      <li><strong>انحياز بمقسّم</strong> – ‏R1 و R2 تثبّتان القاعدة عند جهد VB (هنا 2.7 V).</li>
+      <li><strong>مقاومة الباعث RE</strong> – تحدد التيار: ‏VE = VB − 0.7 V و IC ≈ VE ÷ RE.</li>
+      <li><strong>مقاومة المجمّع RC</strong> – تحوّل التيار إلى جهد: ‏VC = Vcc − IC × RC.</li>
+      <li><strong>كسب الجهد Av</strong> – الخرج ÷ الدخل. هنا Av ≈ −RC ÷ RE. الإشارة السالبة تعني أن الخرج مقلوب.</li>
+      <li><strong>القصّ (clipping)</strong> – تُقطع قمة الموجة أو قاعها عندما تكون الإشارة كبيرة جداً.</li>
+      <li><strong>الكسب hFE</strong> – ‏IC ÷ IB، نحو 100 ويختلف لكل قطعة. الانحياز الجيد لا يعتمد عليه.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Bias (titik diam)</strong> – arus dan tegangan DC tanpa sinyal.</li>
+      <li><strong>Bias pembagi</strong> – R1 dan R2 menahan basis pada tegangan tetap VB (di sini 2,7 V).</li>
+      <li><strong>Resistor emitor RE</strong> – menentukan arus: VE = VB − 0,7 V, IC ≈ VE ÷ RE.</li>
+      <li><strong>Resistor kolektor RC</strong> – mengubah arus jadi tegangan: VC = Vcc − IC × RC.</li>
+      <li><strong>Penguatan tegangan Av</strong> – keluaran ÷ masukan. Di sini Av ≈ −RC ÷ RE. Tanda minus berarti keluaran terbalik.</li>
+      <li><strong>Clipping</strong> – puncak atau dasar gelombang terpotong rata saat sinyal terlalu besar.</li>
+      <li><strong>hFE</strong> – IC ÷ IB, sekitar 100 dan berbeda tiap komponen. Bias yang baik tidak bergantung padanya.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Change RC, RE and the input signal. Watch the gain and the output. Push the input up until the output clips.</p>
+    <p class="lead" lang="ar">غيّر RC و RE وإشارة الدخل. راقب الكسب والخرج. ارفع الدخل حتى يُقصّ الخرج.</p>
+    <p class="lead" lang="id">Ubah RC, RE dan sinyal masukan. Lihat penguatan dan keluaran. Naikkan masukan sampai keluaran terpotong.</p>
+    <div class="lab">
+      <h3><span lang="en">Common-emitter amplifier, Vcc = 12 V, VB = 2.7 V</span><span lang="ar">مضخّم باعث مشترك، Vcc = 12 V، VB = 2.7 V</span><span lang="id">Penguat emitor bersama, Vcc = 12 V, VB = 2,7 V</span></h3>
+      <div id="ampTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Set RE = 1 kΩ, RC = 3.3 kΩ. VC is 5.4 V and the gain 3.3. With an input of 1 V peak the output wants 3.3 V peak: still OK. Try RC = 8.2 kΩ: VC drops under VE and the bottom is cut.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل RE = 1 kΩ و RC = 3.3 kΩ. يكون VC = 5.4 V والكسب 3.3. مع دخل ذروته 1 V يريد الخرج ذروة 3.3 V: ما زال مقبولاً. جرّب RC = 8.2 kΩ: يهبط VC تحت VE ويُقصّ القاع.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set RE = 1 kΩ, RC = 3,3 kΩ. VC 5,4 V dan penguatan 3,3. Dengan masukan puncak 1 V keluaran ingin puncak 3,3 V: masih OK. Coba RC = 8,2 kΩ: VC turun di bawah VE dan bagian bawah terpotong.</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Emitter voltage</span><span lang="ar">جهد الباعث</span><span lang="id">Tegangan emitor</span></td><td><code>VE = VB − 0.7 V</code></td><td><code>2.7 − 0.7 = 2.0 V</code></td></tr>
+        <tr><td><span lang="en">Collector current</span><span lang="ar">تيار المجمّع</span><span lang="id">Arus kolektor</span></td><td><code>IC ≈ VE ÷ RE</code></td><td><code>2.0 V ÷ 1 kΩ = 2 mA</code></td></tr>
+        <tr><td><span lang="en">Collector voltage</span><span lang="ar">جهد المجمّع</span><span lang="id">Tegangan kolektor</span></td><td><code>VC = Vcc − IC × RC</code></td><td><code>12 − 2 mA × 3.3 kΩ = 5.4 V</code></td></tr>
+        <tr><td><span lang="en">Gain</span><span lang="ar">الكسب</span><span lang="id">Penguatan</span></td><td><code>Av ≈ −RC ÷ RE</code></td><td><code>−3.3 ÷ 1 = −3.3</code></td></tr>
+        <tr><td><span lang="en">Swing down</span><span lang="ar">المدى للأسفل</span><span lang="id">Ayunan ke bawah</span></td><td><code>VC − VE − 0.2 V</code></td><td><code>5.4 − 2.0 − 0.2 = 3.2 V</code></td></tr>
+        <tr><td><span lang="en">Swing up</span><span lang="ar">المدى للأعلى</span><span lang="id">Ayunan ke atas</span></td><td><code>Vcc − VC</code></td><td><code>12 − 5.4 = 6.6 V</code></td></tr>
+        </tbody></table></div>
+    <p lang="en"><b>The big idea:</b> IC is set by VB and RE, not by hFE. So you can swap the transistor and the amplifier still works. Bias with a divider, not with one big resistor from Vcc.</p>
+    <p lang="ar"><b>الفكرة الكبرى:</b> يتحدد IC بـ VB و RE لا بـ hFE. لذا يمكنك تبديل الترانزستور ويعمل المضخّم. انحزْ بمقسّم لا بمقاومة كبيرة واحدة من Vcc.</p>
+    <p lang="id"><b>Gagasan utama:</b> IC ditentukan oleh VB dan RE, bukan hFE. Jadi transistor boleh diganti dan penguat tetap bekerja. Bias dengan pembagi, bukan satu resistor besar dari Vcc.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">What if RC is too big? (middle school)</span><span lang="ar">ماذا لو كانت RC كبيرة جداً؟ (المرحلة المتوسطة)</span><span lang="id">Bagaimana jika RC terlalu besar? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Does hFE change the bias? (vocational school)</span><span lang="ar">هل يغيّر hFE الانحياز؟ (المدرسة المهنية)</span><span lang="id">Apakah hFE mengubah bias? (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Largest clean output (university and competitions)</span><span lang="ar">أكبر خرج نظيف (الجامعة والمسابقات)</span><span lang="id">Keluaran bersih terbesar (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Calculate VE, IC and VC for RE = 1 kΩ, RC = 3.3 kΩ. Time: 10 minutes.</li>
+      <li>Build it with divider bias (VB = 2.7 V). Measure VB, VE and VC with the meter. Time: 25 minutes.</li>
+      <li>Feed a 1 kHz, 200 mV peak sine in through a capacitor. Measure the output and the gain on the scope. Then raise the input until it clips. Time: 25 minutes.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>احسب VE و IC و VC عند RE = 1 kΩ و RC = 3.3 kΩ. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة بانحياز المقسّم (VB = 2.7 V). قِس VB و VE و VC بجهاز القياس. الوقت: 25 دقيقة.</li>
+      <li>أدخل موجة جيبية 1 kHz ذروتها 200 mV عبر مكثف. قِس الخرج والكسب على الراسم. ثم ارفع الدخل حتى يُقصّ. الوقت: 25 دقيقة.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Hitung VE, IC dan VC untuk RE = 1 kΩ, RC = 3,3 kΩ. Waktu: 10 menit.</li>
+      <li>Rakit dengan bias pembagi (VB = 2,7 V). Ukur VB, VE dan VC dengan multimeter. Waktu: 25 menit.</li>
+      <li>Beri sinus 1 kHz puncak 200 mV lewat kapasitor. Ukur keluaran dan penguatan di scope. Lalu naikkan masukan sampai terpotong. Waktu: 25 menit.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="power-3"></span></p>
+    <ul class="checklist" data-key="power-3">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">VC is near 12 V and there is no gain?</span><span class="fix">The transistor is OFF. Check VB: it must be about 2.7 V, and VE about 2 V.</span></span><span lang="ar"><span class="q">‏VC قرب 12 V ولا يوجد كسب؟</span><span class="fix">الترانزستور مفصول. افحص VB: يجب أن يكون نحو 2.7 V و VE نحو 2 V.</span></span><span lang="id"><span class="q">VC dekat 12 V dan tidak ada penguatan?</span><span class="fix">Transistor OFF. Cek VB: harus sekitar 2,7 V dan VE sekitar 2 V.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">VC is close to VE?</span><span class="fix">The transistor is saturated: RC is too big or RE too small.</span></span><span lang="ar"><span class="q">‏VC قريب من VE؟</span><span class="fix">الترانزستور مشبع: ‏RC كبيرة جداً أو RE صغيرة جداً.</span></span><span lang="id"><span class="q">VC dekat dengan VE?</span><span class="fix">Transistor saturasi: RC terlalu besar atau RE terlalu kecil.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The output is flat on top or bottom?</span><span class="fix">Clipping: lower the input signal or move VC to the middle.</span></span><span lang="ar"><span class="q">الخرج مسطّح من الأعلى أو الأسفل؟</span><span class="fix">قصّ: خفّض إشارة الدخل أو انقل VC إلى المنتصف.</span></span><span lang="id"><span class="q">Keluaran rata di atas atau bawah?</span><span class="fix">Clipping: turunkan sinyal masukan atau geser VC ke tengah.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The measured gain is less than RC ÷ RE?</span><span class="fix">The next stage or the scope probe loads RC. Use a 10× probe.</span></span><span lang="ar"><span class="q">الكسب المقاس أقل من RC ÷ RE؟</span><span class="fix">المرحلة التالية أو مسبار الراسم يحمّل RC. استخدم مسبار 10×.</span></span><span lang="id"><span class="q">Penguatan terukur lebih kecil dari RC ÷ RE?</span><span class="fix">Tahap berikutnya atau probe scope membebani RC. Pakai probe 10×.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="2-regulators.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">2. Zener and linear regulators</span><span lang="ar">2. الزينر والمنظّمات الخطية</span><span lang="id">2. Zener dan regulator linear</span></a>
+    <a class="next" href="4-power-mosfet.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">4. Power MOSFET and heat</span><span lang="ar">4. MOSFET القدرة والحرارة</span><span lang="id">4. MOSFET daya dan panas</span></a>
+  </nav>
+  <footer><span lang="en">Power analog electronics</span><span lang="ar">إلكترونيات القدرة التناظرية</span><span lang="id">Elektronika analog daya</span> · <span lang="en">Module 3</span><span lang="ar">الوحدة 3</span><span lang="id">Modul 3</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="3-amplifier.js"></script>
+</body>
+</html>
