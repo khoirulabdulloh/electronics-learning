@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="المقاومات على التوالي والتوازي · 16-Electronics" data-title-id="Resistor seri dan paralel · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>Resistors in series and parallel · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span></span>
+      <h1><span lang="en">Resistors in series and parallel</span><span lang="ar">المقاومات على التوالي والتوازي</span><span lang="id">Resistor seri dan paralel</span></h1>
+      <p lang="en">Parts in a line add up. Parts side by side share. <mark>Series: R1 + R2. Parallel: always smaller than the smallest.</mark></p>
+    <p lang="ar">القطع في خط واحد تُجمع. القطع جنباً إلى جنب تتقاسم. <mark>التوالي: R1 + R2. التوازي: دائماً أصغر من الأصغر.</mark></p>
+    <p lang="id">Komponen sejajar satu jalur dijumlahkan. Komponen berdampingan berbagi. <mark>Seri: R1 + R2. Paralel: selalu lebih kecil dari yang terkecil.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 70 H100" stroke="#1B2A41" stroke-width="4"/><rect x="100" y="56" width="60" height="28" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><rect x="190" y="56" width="60" height="28" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><path d="M160 70 H190 M250 70 H310" stroke="#1B2A41" stroke-width="4"/><text x="130" y="48" font-size="15" font-weight="800" fill="#7A4BC2" text-anchor="middle">R1</text><text x="220" y="48" font-size="15" font-weight="800" fill="#7A4BC2" text-anchor="middle">R2</text><path d="M30 150 H100 M240 150 H310 M100 150 V130 M100 150 V176 M240 150 V130 M240 150 V176" stroke="#1B2A41" stroke-width="4"/><rect x="100" y="116" width="140" height="28" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><rect x="100" y="156" width="140" height="28" fill="#F0EAFA" stroke="#7A4BC2" stroke-width="4"/><text x="170" y="136" font-size="14" font-weight="800" fill="#7A4BC2" text-anchor="middle">R1</text><text x="170" y="176" font-size="14" font-weight="800" fill="#7A4BC2" text-anchor="middle">R2</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">You need 3.2 kΩ but you only have 1 kΩ and 2.2 kΩ. Or you need 500 Ω from two 1 kΩ. Series and parallel give you any value.</p>
+    <p class="lead" lang="ar">تحتاج 3.2 kΩ لكن عندك 1 kΩ و 2.2 kΩ فقط. أو تحتاج 500 Ω من مقاومتين 1 kΩ. التوالي والتوازي يعطيانك أي قيمة.</p>
+    <p class="lead" lang="id">Kamu butuh 3,2 kΩ tapi hanya punya 1 kΩ dan 2,2 kΩ. Atau butuh 500 Ω dari dua 1 kΩ. Seri dan paralel memberi nilai apa saja.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Make any value</b><span>The shelf has E12 values only.</span></div>
+      <div><b>Read the code</b><span>Colour bands and SMD numbers tell the value.</span></div>
+      <div><b>Spot a mistake</b><span>Parallel total bigger than one branch? Wrong.</span></div>
+      <div><b>Share power</b><span>Two 1/4 W resistors can do a 1/2 W job.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>اصنع أي قيمة</b><span>الرف فيه قيم E12 فقط.</span></div>
+      <div><b>اقرأ الكود</b><span>أشرطة الألوان وأرقام SMD تخبرك بالقيمة.</span></div>
+      <div><b>اكتشف خطأ</b><span>مجموع التوازي أكبر من فرع؟ خطأ.</span></div>
+      <div><b>قاسم القدرة</b><span>مقاومتان 1/4 W تؤديان عمل 1/2 W.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Buat nilai apa saja</b><span>Rak hanya punya nilai E12.</span></div>
+      <div><b>Baca kodenya</b><span>Gelang warna dan angka SMD memberi tahu nilainya.</span></div>
+      <div><b>Temukan kesalahan</b><span>Total paralel lebih besar dari satu cabang? Salah.</span></div>
+      <div><b>Bagi daya</b><span>Dua resistor 1/4 W bisa mengerjakan tugas 1/2 W.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Multimeter, breadboard, resistors 1 kΩ, 2.2 kΩ, 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>جهاز قياس، لوح تجارب، مقاومات 1 kΩ و 2.2 kΩ و 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Multimeter, breadboard, resistor 1 kΩ, 2,2 kΩ, 4,7 kΩ.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="1-ohm-law.html">module 1, Ohm's law</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="1-ohm-law.html">الوحدة 1، قانون أوم</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="1-ohm-law.html">modul 1, Hukum Ohm</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Two ways to join parts. Look at the path of the current.</p>
+    <p class="lead" lang="ar">طريقتان لوصل القطع. انظر إلى مسار التيار.</p>
+    <p class="lead" lang="id">Dua cara menyambung komponen. Lihat jalur arusnya.</p>
+    <ul class="words" lang="en">
+      <li><strong>Series</strong> – one line, one after the other. The same current goes through all of them.</li>
+      <li><strong>Parallel</strong> – side by side, between the same two points. All get the same voltage.</li>
+      <li><strong>Total (equivalent) resistance</strong> – one resistor that acts like the whole group.</li>
+      <li><strong>Colour code</strong> – bands on a THT resistor. Two digits, a multiplier, a tolerance.</li>
+      <li><strong>SMD code</strong> – numbers on a chip resistor. 472 = 47 and 2 zeros = 4700 Ω.</li>
+      <li><strong>E12</strong> – the usual list of values: 1.0 1.2 1.5 1.8 2.2 2.7 3.3 3.9 4.7 5.6 6.8 8.2, times 10, 100 …</li>
+      <li><strong>Tolerance</strong> – how far the real value may be from the marked one. Gold = ±5 %.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>التوالي (series)</strong> – خط واحد، واحدة بعد الأخرى. نفس التيار يمر فيها كلها.</li>
+      <li><strong>التوازي (parallel)</strong> – جنباً إلى جنب، بين نفس النقطتين. كلها تأخذ نفس الجهد.</li>
+      <li><strong>المقاومة الكلية (المكافئة)</strong> – مقاومة واحدة تتصرف مثل المجموعة كلها.</li>
+      <li><strong>كود الألوان (colour code)</strong> – أشرطة على مقاومة THT. رقمان، ومضاعف، وتفاوت.</li>
+      <li><strong>كود SMD</strong> – أرقام على مقاومة شريحة. 472 = 47 وصفران = 4700 Ω.</li>
+      <li><strong>E12</strong> – قائمة القيم المعتادة: 1.0 1.2 1.5 1.8 2.2 2.7 3.3 3.9 4.7 5.6 6.8 8.2، مضروبة في 10 و 100 …</li>
+      <li><strong>التفاوت (tolerance)</strong> – إلى أي حد قد تبتعد القيمة الحقيقية عن المكتوبة. الذهبي = ±5 %.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Seri</strong> – satu jalur, berurutan. Arus yang sama melewati semuanya.</li>
+      <li><strong>Paralel</strong> – berdampingan, di antara dua titik yang sama. Semua mendapat tegangan yang sama.</li>
+      <li><strong>Hambatan total (ekuivalen)</strong> – satu resistor yang berperilaku seperti seluruh kelompok.</li>
+      <li><strong>Kode warna</strong> – gelang pada resistor THT. Dua digit, pengali, toleransi.</li>
+      <li><strong>Kode SMD</strong> – angka pada resistor chip. 472 = 47 dan 2 nol = 4700 Ω.</li>
+      <li><strong>E12</strong> – daftar nilai yang umum: 1,0 1,2 1,5 1,8 2,2 2,7 3,3 3,9 4,7 5,6 6,8 8,2, dikali 10, 100 …</li>
+      <li><strong>Toleransi</strong> – seberapa jauh nilai asli boleh dari nilai tertulis. Emas = ±5 %.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Pick series or parallel. Move R1 and R2 and watch the total. In parallel, try R1 = R2. Then make R1 very small.</p>
+    <p class="lead" lang="ar">اختر التوالي أو التوازي. حرّك R1 و R2 وراقب المجموع. في التوازي جرّب R1 = R2. ثم اجعل R1 صغيرة جداً.</p>
+    <p class="lead" lang="id">Pilih seri atau paralel. Geser R1 dan R2 dan lihat totalnya. Pada paralel coba R1 = R2. Lalu buat R1 sangat kecil.</p>
+    <div class="lab">
+      <h3><span lang="en">Two resistors: series or parallel</span><span lang="ar">مقاومتان: توالٍ أو توازٍ</span><span lang="id">Dua resistor: seri atau paralel</span></h3>
+      <div id="spTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>In parallel, set R1 = R2 = 1 kΩ. The total is half. Now make R1 = 100 Ω and R2 = 10 kΩ. Which one decides the total?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>في التوازي اجعل R1 = R2 = 1 kΩ. المجموع نصف. الآن R1 = 100 Ω و R2 = 10 kΩ. أيهما يحدد المجموع؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Pada paralel, set R1 = R2 = 1 kΩ. Totalnya setengah. Sekarang R1 = 100 Ω dan R2 = 10 kΩ. Mana yang menentukan total?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Series: add. Parallel: add the <b>conductances</b>, or use the product over the sum for two.</p>
+    <p class="lead" lang="ar">التوالي: اجمع. التوازي: اجمع <b>الموصلية</b>، أو استعمل الضرب على الجمع لاثنتين.</p>
+    <p class="lead" lang="id">Seri: jumlahkan. Paralel: jumlahkan <b>konduktansi</b>, atau pakai hasil kali per jumlah untuk dua resistor.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Case</span><span lang="ar">الحالة</span><span lang="id">Kasus</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Series total</span><span lang="ar">مجموع التوالي</span><span lang="id">Total seri</span></td><td><code>R = R1 + R2</code></td><td><code>1 k + 2.2 k = 3.2 kΩ</code></td></tr>
+        <tr><td><span lang="en">Parallel total (two)</span><span lang="ar">مجموع التوازي (اثنتان)</span><span lang="id">Total paralel (dua)</span></td><td><code>R = R1 × R2 ÷ (R1 + R2)</code></td><td><code>1 k ∥ 1 k = 500 Ω</code></td></tr>
+        <tr><td><span lang="en">Parallel, equal</span><span lang="ar">توازٍ متساوٍ</span><span lang="id">Paralel sama besar</span></td><td><code>R = R ÷ n</code></td><td><code>4 × 1 k ∥ = 250 Ω</code></td></tr>
+        <tr><td><span lang="en">Parallel (any number)</span><span lang="ar">توازٍ (أي عدد)</span><span lang="id">Paralel (berapa pun)</span></td><td><code>1 ÷ R = 1 ÷ R1 + 1 ÷ R2 + …</code></td><td><code>1 ÷ (1/1k + 1/2k + 1/4k)</code></td></tr>
+        </tbody></table></div>
+    <h3 lang="en">Read the colour code</h3>
+    <h3 lang="ar">اقرأ كود الألوان</h3>
+    <h3 lang="id">Baca kode warna</h3>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">Colour</span><span lang="ar">اللون</span><span lang="id">Warna</span></th><th><span lang="en">Digit</span><span lang="ar">الرقم</span><span lang="id">Digit</span></th><th><span lang="en">Colour</span><span lang="ar">اللون</span><span lang="id">Warna</span></th><th><span lang="en">Digit</span><span lang="ar">الرقم</span><span lang="id">Digit</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">black</span><span lang="ar">أسود</span><span lang="id">hitam</span></td><td><code>0</code></td><td><span lang="en">green</span><span lang="ar">أخضر</span><span lang="id">hijau</span></td><td><code>5</code></td></tr>
+        <tr><td><span lang="en">brown</span><span lang="ar">بني</span><span lang="id">cokelat</span></td><td><code>1</code></td><td><span lang="en">blue</span><span lang="ar">أزرق</span><span lang="id">biru</span></td><td><code>6</code></td></tr>
+        <tr><td><span lang="en">red</span><span lang="ar">أحمر</span><span lang="id">merah</span></td><td><code>2</code></td><td><span lang="en">violet</span><span lang="ar">بنفسجي</span><span lang="id">ungu</span></td><td><code>7</code></td></tr>
+        <tr><td><span lang="en">orange</span><span lang="ar">برتقالي</span><span lang="id">oranye</span></td><td><code>3</code></td><td><span lang="en">grey</span><span lang="ar">رمادي</span><span lang="id">abu-abu</span></td><td><code>8</code></td></tr>
+        <tr><td><span lang="en">yellow</span><span lang="ar">أصفر</span><span lang="id">kuning</span></td><td><code>4</code></td><td><span lang="en">white</span><span lang="ar">أبيض</span><span lang="id">putih</span></td><td><code>9</code></td></tr>
+        </tbody></table></div>
+    <p lang="en">Hold the gold band on the right. Band 1 and 2 are digits. Band 3 is the number of zeros. <b>Yellow violet red = 4 7 00 = 4700 Ω = 4.7 kΩ.</b> Gold = ±5 %, silver = ±10 %.</p>
+    <p lang="ar">ضع الشريط الذهبي على اليمين. الشريطان 1 و 2 رقمان. الشريط 3 عدد الأصفار. <b>أصفر بنفسجي أحمر = 4 7 00 = 4700 Ω = 4.7 kΩ.</b> ذهبي = ±5 %، فضي = ±10 %.</p>
+    <p lang="id">Pegang gelang emas di kanan. Gelang 1 dan 2 adalah digit. Gelang 3 jumlah nol. <b>Kuning ungu merah = 4 7 00 = 4700 Ω = 4,7 kΩ.</b> Emas = ±5 %, perak = ±10 %.</p>
+    <p lang="en"><b>SMD:</b> the same idea with numbers. <code>103</code> = 10 and 3 zeros = 10 kΩ. <code>4R7</code> = 4.7 Ω (R is the decimal point).</p>
+    <p lang="ar"><b>SMD:</b> نفس الفكرة بالأرقام. <code>103</code> = 10 وثلاثة أصفار = 10 kΩ. <code>4R7</code> = 4.7 Ω (الحرف R هو الفاصلة).</p>
+    <p lang="id"><b>SMD:</b> ide yang sama dengan angka. <code>103</code> = 10 dan 3 nol = 10 kΩ. <code>4R7</code> = 4,7 Ω (R adalah koma).</p>
+    <p class="note warn" lang="en"><b>Rule of thumb:</b> parallel is smaller than the smallest branch. If your answer is bigger, you added instead of dividing.</p>
+    <p class="note warn" lang="ar"><b>قاعدة عملية:</b> التوازي أصغر من أصغر فرع. إذا كانت إجابتك أكبر، فقد جمعت بدل القسمة.</p>
+    <p class="note warn" lang="id"><b>Aturan praktis:</b> paralel lebih kecil dari cabang terkecil. Kalau jawabanmu lebih besar, berarti kamu menjumlahkan, bukan membagi.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">Which is smaller? (middle school)</span><span lang="ar">أيهما أصغر؟ (المرحلة المتوسطة)</span><span lang="id">Mana yang lebih kecil? (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Make 150 Ω from E12 parts (vocational school)</span><span lang="ar">اصنع 150 Ω من قطع E12 (المدرسة المهنية)</span><span lang="id">Buat 150 Ω dari komponen E12 (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">Worst case with tolerance (university and competitions)</span><span lang="ar">أسوأ حالة مع التفاوت (الجامعة والمسابقات)</span><span lang="id">Kasus terburuk dengan toleransi (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 1 kΩ and 2.2 kΩ, series and parallel. Write both totals. Time: 5 minutes.</li>
+      <li>Build both on the breadboard. Measure each total with the multimeter (power off, parts out of other circuits). Time: 15 minutes.</li>
+      <li>Pass: each measured total is within 5 % of your prediction, and you read the colour code before you measured.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 1 kΩ و 2.2 kΩ، توالٍ وتوازٍ. اكتب المجموعين. الوقت: 5 دقائق.</li>
+      <li>ابنِ الاثنين على لوح التجارب. قِس كل مجموع بجهاز القياس (الطاقة مفصولة والقطع خارج دوائر أخرى). الوقت: 15 دقيقة.</li>
+      <li>النجاح: كل مجموع مقاس ضمن 5 % من توقّعك، وقرأت كود الألوان قبل القياس.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 1 kΩ dan 2,2 kΩ, seri dan paralel. Tulis kedua totalnya. Waktu: 5 menit.</li>
+      <li>Rakit keduanya di breadboard. Ukur tiap total dengan multimeter (daya mati, komponen lepas dari rangkaian lain). Waktu: 15 menit.</li>
+      <li>Lulus: setiap total terukur dalam 5 % dari prediksi, dan kamu membaca kode warna sebelum mengukur.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-2"></span></p>
+    <ul class="checklist" data-key="basics-2">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The parallel total is bigger than the smallest resistor?</span><span class="fix">That cannot be. Check R1 × R2 ÷ (R1 + R2).</span></span><span lang="ar"><span class="q">مجموع التوازي أكبر من أصغر مقاومة؟</span><span class="fix">هذا مستحيل. افحص R1 × R2 ÷ (R1 + R2).</span></span><span lang="id"><span class="q">Total paralel lebih besar dari resistor terkecil?</span><span class="fix">Tidak mungkin. Cek R1 × R2 ÷ (R1 + R2).</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The meter shows a different value than the colour code?</span><span class="fix">Is the resistor still in the circuit? Other parts in parallel change the reading. Take it out. Also check the tolerance band.</span></span><span lang="ar"><span class="q">الجهاز يعرض قيمة مختلفة عن كود الألوان؟</span><span class="fix">هل المقاومة ما زالت في الدائرة؟ قطع أخرى على التوازي تغيّر القراءة. أخرجها. وافحص شريط التفاوت.</span></span><span lang="id"><span class="q">Meter menunjukkan nilai berbeda dari kode warna?</span><span class="fix">Apakah resistor masih di rangkaian? Komponen lain yang paralel mengubah bacaan. Lepaskan. Cek juga gelang toleransi.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">You cannot tell which end the colour code starts from?</span><span class="fix">Start at the end that is closer to the first band. The gold or silver band is always the last.</span></span><span lang="ar"><span class="q">لا تعرف من أي طرف يبدأ كود الألوان؟</span><span class="fix">ابدأ من الطرف الأقرب للشريط الأول. الشريط الذهبي أو الفضي دائماً الأخير.</span></span><span lang="id"><span class="q">Tidak tahu kode warna mulai dari ujung mana?</span><span class="fix">Mulai dari ujung yang lebih dekat ke gelang pertama. Gelang emas atau perak selalu yang terakhir.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your answer is 1000 times too big or too small?</span><span class="fix">Check the prefixes: k = 1000.</span></span><span lang="ar"><span class="q">إجابتك أكبر أو أصغر 1000 مرة؟</span><span class="fix">افحص البادئات: k = 1000.</span></span><span lang="id"><span class="q">Jawabanmu 1000 kali terlalu besar atau kecil?</span><span class="fix">Cek awalan: k = 1000.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="1-ohm-law.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">1. Ohm's law</span><span lang="ar">1. قانون أوم</span><span lang="id">1. Hukum Ohm</span></a>
+    <a class="next" href="3-kvl-divider.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">3. KVL and the voltage divider</span><span lang="ar">3. KVL ومقسّم الجهد</span><span lang="id">3. KVL dan pembagi tegangan</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 2</span><span lang="ar">الوحدة 2</span><span lang="id">Modul 2</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="2-series-parallel.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n="en ar id" data-title-ar="KCL: التيار عند عقدة · 16-Electronics" data-title-id="KCL: arus di sebuah node · 16-Electronics">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<title>KCL: current at a node · 16-Electronics</title>
+<script src="../assets/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link href="../assets/brand.css" rel="stylesheet"/>
+<script src="../assets/brand.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span><a href="../index.html"><span lang="en">&larr; All courses</span><span lang="ar">&rarr; كل الدورات</span><span lang="id">&larr; Semua kursus</span></a> <span class="crumb">/</span> <a href="index.html"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span></a></span>
+    <span class="crumb"><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+  </div>
+
+
+  <header class="hero">
+    <div>
+      <span class="part-num"><span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span></span>
+      <h1><span lang="en">KCL: current at a node</span><span lang="ar">KCL: التيار عند عقدة</span><span lang="id">KCL: arus di sebuah node</span></h1>
+      <p lang="en">Current cannot disappear. <mark>What flows into a node flows out. I1 = I2 + I3.</mark></p>
+    <p lang="ar">التيار لا يختفي. <mark>ما يدخل العقدة يخرج منها. I1 = I2 + I3.</mark></p>
+    <p lang="id">Arus tidak bisa hilang. <mark>Yang masuk ke node, keluar. I1 = I2 + I3.</mark></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#1B2A41" stroke-width="4"><path d="M40 110 H160 M160 110 L280 50 M160 110 L280 170"/></g><circle cx="160" cy="110" r="9" fill="#1B2A41"/><g fill="#D9621E"><path d="M100 110 l-12 -7 v14 z" transform="translate(24 0)"/><path d="M230 76 l-14 2 l7 11 z"/><path d="M230 144 l-7 -11 l-7 11 z" transform="rotate(-20 230 144)"/></g><g font-size="18" font-weight="800" fill="#D9621E"><text x="90" y="96">I1</text><text x="290" y="48">I2</text><text x="290" y="186">I3</text></g><text x="170" y="210" font-size="16" font-weight="800" fill="#1B2A41" text-anchor="middle">I1 = I2 + I3</text>
+      </svg>
+    </div>
+  </header>
+
+  <nav aria-label="Module parts">
+    <ul class="toc">
+      <li><a href="#why"><span lang="en">1. Why it matters</span><span lang="ar">1. لماذا هذا مهم</span><span lang="id">1. Kenapa penting</span></a></li>
+      <li><a href="#words"><span lang="en">2. New words</span><span lang="ar">2. كلمات جديدة</span><span lang="id">2. Kata baru</span></a></li>
+      <li><a href="#try"><span lang="en">3. Try it first</span><span lang="ar">3. جرّب أولاً</span><span lang="id">3. Coba dulu</span></a></li>
+      <li><a href="#pattern"><span lang="en">4. Understand the pattern</span><span lang="ar">4. افهم النمط</span><span lang="id">4. Pahami polanya</span></a></li>
+      <li><a href="#turn"><span lang="en">5. Your turn</span><span lang="ar">5. دورك</span><span lang="id">5. Giliran kamu</span></a></li>
+      <li><a href="#levelup"><span lang="en">6. Level up</span><span lang="ar">6. ارتقِ مستوى</span><span lang="id">6. Naik level</span></a></li>
+      <li><a href="#help"><span lang="en">7. If it does not work</span><span lang="ar">7. إذا لم يعمل</span><span lang="id">7. Kalau tidak jalan</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="part" id="why">
+    <span class="part-num"><span lang="en">Step 1</span><span lang="ar">الخطوة 1</span><span lang="id">Langkah 1</span></span>
+    <h2><span lang="en">Why it matters</span><span lang="ar">لماذا هذا مهم</span><span lang="id">Kenapa penting</span></h2>
+<p class="lead" lang="en">A supply feeds three LEDs. How much current does it give? You add the three. That is KCL.</p>
+    <p class="lead" lang="ar">مصدر يغذي ثلاثة LED. كم تياراً يعطي؟ تجمع الثلاثة. هذا هو KCL.</p>
+    <p class="lead" lang="id">Satu sumber memberi makan tiga LED. Berapa arus yang diberikan? Jumlahkan ketiganya. Itulah KCL.</p>
+    <div class="why-grid" lang="en">
+      <div><b>Size the supply</b><span>Total current = the sum of the branches.</span></div>
+      <div><b>Find a hidden current</b><span>Know two wires? Then you know the third.</span></div>
+      <div><b>Check a measurement</b><span>Do the branch currents add up to the total?</span></div>
+      <div><b>Share a current</b><span>Two parallel resistors split a current.</span></div>
+    </div>
+    <div class="why-grid" lang="ar">
+      <div><b>حدد حجم المصدر</b><span>التيار الكلي = مجموع الفروع.</span></div>
+      <div><b>أوجد تياراً مخفياً</b><span>تعرف سلكين؟ إذن تعرف الثالث.</span></div>
+      <div><b>افحص قياساً</b><span>هل تيارات الفروع مجموعها يساوي الكلي؟</span></div>
+      <div><b>قسّم تياراً</b><span>مقاومتان على التوازي تقسّمان تياراً.</span></div>
+    </div>
+    <div class="why-grid" lang="id">
+      <div><b>Tentukan ukuran sumber</b><span>Arus total = jumlah cabang.</span></div>
+      <div><b>Cari arus tersembunyi</b><span>Tahu dua kabel? Berarti tahu yang ketiga.</span></div>
+      <div><b>Cek hasil ukur</b><span>Apakah arus cabang jumlahnya sama dengan total?</span></div>
+      <div><b>Bagi arus</b><span>Dua resistor paralel membagi arus.</span></div>
+    </div>
+    <h3><span lang="en">What you need</span><span lang="ar">ما تحتاجه</span><span lang="id">Yang kamu perlukan</span></h3>
+    <div class="need" lang="en">
+      <div><b>This page</b><span>Sliders and checked tasks. No kit needed.</span></div>
+      <div><b>A calculator</b><span>Or the calculator on your phone.</span></div>
+      <div><b>Lab (optional)</b><span>Power supply, multimeter with a mA range, resistors 1 kΩ, 2.2 kΩ, 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="ar">
+      <div><b>هذه الصفحة</b><span>منزلقات ومهام تُفحص. لا تحتاج عدة.</span></div>
+      <div><b>آلة حاسبة</b><span>أو الحاسبة في هاتفك.</span></div>
+      <div><b>المختبر (اختياري)</b><span>مزوّد طاقة، جهاز قياس بمدى mA، مقاومات 1 kΩ و 2.2 kΩ و 4.7 kΩ.</span></div>
+    </div>
+    <div class="need" lang="id">
+      <div><b>Halaman ini</b><span>Slider dan tugas yang dicek. Tidak perlu kit.</span></div>
+      <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
+      <div><b>Lab (pilihan)</b><span>Power supply, multimeter dengan rentang mA, resistor 1 kΩ, 2,2 kΩ, 4,7 kΩ.</span></div>
+    </div>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="3-kvl-divider.html">module 3</a> first.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="3-kvl-divider.html">الوحدة 3</a>.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="3-kvl-divider.html">modul 3</a> dulu.</p>
+  </section>
+
+  <section class="part" id="words">
+    <span class="part-num"><span lang="en">Step 2</span><span lang="ar">الخطوة 2</span><span lang="id">Langkah 2</span></span>
+    <h2><span lang="en">New words</span><span lang="ar">كلمات جديدة</span><span lang="id">Kata baru</span></h2>
+<p class="lead" lang="en">Think of water at a T-piece. Water cannot vanish. What comes in goes out.</p>
+    <p class="lead" lang="ar">فكّر في الماء عند وصلة T. الماء لا يختفي. ما يدخل يخرج.</p>
+    <p class="lead" lang="id">Bayangkan air di sambungan T. Air tidak bisa hilang. Yang masuk, keluar.</p>
+    <ul class="words" lang="en">
+      <li><strong>Node</strong> – a point where two or more wires meet.</li>
+      <li><strong>Branch</strong> – one path between two nodes, with one part or more.</li>
+      <li><strong>KCL (Kirchhoff's current law)</strong> – at a node, current in = current out.</li>
+      <li><strong>Current divider</strong> – parallel resistors split a current. The smaller R takes more.</li>
+      <li><strong>Direction</strong> – draw an arrow for each current. If your answer comes out negative, the real current goes the other way.</li>
+    </ul>
+    <ul class="words" lang="ar">
+      <li><strong>العقدة (node)</strong> – نقطة يلتقي فيها سلكان أو أكثر.</li>
+      <li><strong>الفرع (branch)</strong> – مسار واحد بين عقدتين، فيه قطعة أو أكثر.</li>
+      <li><strong>KCL (قانون كيرشوف للتيار)</strong> – عند العقدة، التيار الداخل = التيار الخارج.</li>
+      <li><strong>مقسّم التيار (current divider)</strong> – المقاومات على التوازي تقسّم التيار. الأصغر تأخذ أكثر.</li>
+      <li><strong>الاتجاه (direction)</strong> – ارسم سهماً لكل تيار. إذا خرجت إجابتك سالبة فالتيار الحقيقي في الاتجاه المعاكس.</li>
+    </ul>
+    <ul class="words" lang="id">
+      <li><strong>Node (titik simpul)</strong> – titik tempat dua kabel atau lebih bertemu.</li>
+      <li><strong>Cabang</strong> – satu jalur di antara dua node, berisi satu komponen atau lebih.</li>
+      <li><strong>KCL (hukum arus Kirchhoff)</strong> – di sebuah node, arus masuk = arus keluar.</li>
+      <li><strong>Pembagi arus</strong> – resistor paralel membagi arus. R yang lebih kecil mengambil lebih banyak.</li>
+      <li><strong>Arah</strong> – gambar panah untuk tiap arus. Kalau jawabanmu negatif, arus sebenarnya berlawanan arah.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="try">
+    <span class="part-num"><span lang="en">Step 3</span><span lang="ar">الخطوة 3</span><span lang="id">Langkah 3</span></span>
+    <h2><span lang="en">Try it first</span><span lang="ar">جرّب أولاً</span><span lang="id">Coba dulu</span></h2>
+<p class="lead" lang="en">Three resistors hang on one supply. Move the sliders. I1 is the sum of the three branch currents.</p>
+    <p class="lead" lang="ar">ثلاث مقاومات على مصدر واحد. حرّك المنزلقات. I1 هو مجموع تيارات الفروع الثلاثة.</p>
+    <p class="lead" lang="id">Tiga resistor pada satu sumber. Geser slider. I1 adalah jumlah ketiga arus cabang.</p>
+    <div class="lab">
+      <h3><span lang="en">Three branches on one supply</span><span lang="ar">ثلاثة فروع على مصدر واحد</span><span lang="id">Tiga cabang pada satu sumber</span></h3>
+      <div id="kclTry"></div>
+      <p class="note" lang="en"><strong>Find out</strong>Make all three resistors equal. How do the currents compare? Then make one very small. Where does most of the current go?</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل المقاومات الثلاث متساوية. كيف تقارن التيارات؟ ثم اجعل واحدة صغيرة جداً. أين يذهب معظم التيار؟</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Buat ketiga resistor sama. Bagaimana perbandingan arusnya? Lalu buat satu sangat kecil. Ke mana sebagian besar arus pergi?</p>
+    </div>
+  </section>
+
+  <section class="part" id="pattern">
+    <span class="part-num"><span lang="en">Step 4</span><span lang="ar">الخطوة 4</span><span lang="id">Langkah 4</span></span>
+    <h2><span lang="en">Understand the pattern</span><span lang="ar">افهم النمط</span><span lang="id">Pahami polanya</span></h2>
+<p class="lead" lang="en">Pick a node. Write what goes in, and what goes out. Make them equal.</p>
+    <p class="lead" lang="ar">اختر عقدة. اكتب ما يدخل وما يخرج. اجعلهما متساويين.</p>
+    <p class="lead" lang="id">Pilih sebuah node. Tulis yang masuk dan yang keluar. Samakan keduanya.</p>
+    <div class="scroll"><table>
+      <thead><tr><th><span lang="en">You want</span><span lang="ar">تريد</span><span lang="id">Kamu cari</span></th><th><span lang="en">Rule</span><span lang="ar">القاعدة</span><span lang="id">Rumus</span></th><th><span lang="en">Example</span><span lang="ar">مثال</span><span lang="id">Contoh</span></th></tr></thead>
+      <tbody>
+        <tr><td><code>KCL</code></td><td><code>I_in = I_out</code></td><td><code>50 = 20 + 12 + 18 mA</code></td></tr>
+        <tr><td><span lang="en">Branch current</span><span lang="ar">تيار الفرع</span><span lang="id">Arus cabang</span></td><td><code>I = V ÷ R</code></td><td><code>12 V ÷ 1 k = 12 mA</code></td></tr>
+        <tr><td><span lang="en">Total (parallel)</span><span lang="ar">الكلي (توازٍ)</span><span lang="id">Total (paralel)</span></td><td><code>I = I1 + I2 + I3</code></td><td><code>12 + 6 + 4 = 22 mA</code></td></tr>
+        <tr><td><span lang="en">Current divider (two)</span><span lang="ar">مقسّم التيار (اثنتان)</span><span lang="id">Pembagi arus (dua)</span></td><td><code>I1 = I × R2 ÷ (R1 + R2)</code></td><td><code>30 mA × 2 k ÷ 3 k = 20 mA</code></td></tr>
+        </tbody></table></div>
+    <p lang="en">Careful with the current divider: the resistor on the <b>other</b> side is in the top of the formula. The smaller resistor carries the bigger current.</p>
+    <p lang="ar">انتبه في مقسّم التيار: المقاومة <b>الأخرى</b> هي التي تكون في البسط. المقاومة الأصغر تحمل التيار الأكبر.</p>
+    <p lang="id">Hati-hati pada pembagi arus: resistor di sisi <b>lain</b> ada di atas rumus. Resistor yang lebih kecil membawa arus yang lebih besar.</p>
+    <p class="note" lang="en"><b>KCL and KVL together.</b> KVL gives the voltage in every loop. KCL gives the current at every node. These two laws are enough for any resistor circuit.</p>
+    <p class="note" lang="ar"><b>KCL و KVL معاً.</b> KVL يعطي الجهد في كل حلقة. KCL يعطي التيار عند كل عقدة. هذان القانونان يكفيان لأي دائرة مقاومات.</p>
+    <p class="note" lang="id"><b>KCL dan KVL bersama.</b> KVL memberi tegangan di tiap loop. KCL memberi arus di tiap node. Dua hukum ini cukup untuk rangkaian resistor apa pun.</p>
+  </section>
+
+  <section class="part" id="turn">
+    <span class="part-num"><span lang="en">Step 5</span><span lang="ar">الخطوة 5</span><span lang="id">Langkah 5</span></span>
+    <h2><span lang="en">Your turn</span><span lang="ar">دورك</span><span lang="id">Giliran kamu</span></h2>
+<p class="lead" lang="en">Work it out on paper. Type the number <b>and</b> the unit, for example <code>19.1 mA</code>. Then press Check.</p>
+    <p class="lead" lang="ar">احسبها على الورق. اكتب الرقم <b>و</b>الوحدة، مثلاً <code>19.1 mA</code>. ثم اضغط فحص.</p>
+    <p class="lead" lang="id">Hitung di kertas. Ketik angka <b>dan</b> satuannya, misalnya <code>19.1 mA</code>. Lalu tekan Cek.</p>
+    <div id="t1"></div>
+    <div id="t2"></div>
+    <div id="t3"></div>
+  </section>
+
+  <section class="part" id="levelup">
+    <span class="part-num"><span lang="en">Step 6</span><span lang="ar">الخطوة 6</span><span lang="id">Langkah 6</span></span>
+    <h2><span lang="en">Level up</span><span lang="ar">ارتقِ مستوى</span><span lang="id">Naik level</span></h2>
+<p class="lead" lang="en">Pick your level. You can open all three.</p>
+    <p class="lead" lang="ar">اختر مستواك. يمكنك فتح الثلاثة كلها.</p>
+    <p class="lead" lang="id">Pilih level kamu. Kamu boleh membuka ketiganya.</p>
+    <details class="level basic">
+      <summary><span class="tag basic"><span lang="en">Basic</span><span lang="ar">أساسي</span><span lang="id">Dasar</span></span><span lang="en">A node with three wires (middle school)</span><span lang="ar">عقدة بثلاثة أسلاك (المرحلة المتوسطة)</span><span lang="id">Node dengan tiga kabel (SMP)</span></summary>
+      <div class="lvl-body"><div id="l1"></div></div>
+    </details>
+    <details class="level mid">
+      <summary><span class="tag mid"><span lang="en">Intermediate</span><span lang="ar">متوسط</span><span lang="id">Menengah</span></span><span lang="en">Total current of a supply (vocational school)</span><span lang="ar">التيار الكلي لمصدر (المدرسة المهنية)</span><span lang="id">Arus total sebuah sumber (SMK)</span></summary>
+      <div class="lvl-body"><div id="l2"></div></div>
+    </details>
+    <details class="level adv">
+      <summary><span class="tag adv"><span lang="en">Advanced</span><span lang="ar">متقدم</span><span lang="id">Lanjut</span></span><span lang="en">The node voltage (university and competitions)</span><span lang="ar">جهد العقدة (الجامعة والمسابقات)</span><span lang="id">Tegangan node (kuliah dan lomba)</span></summary>
+      <div class="lvl-body"><div id="l3"></div></div>
+    </details>
+    <h3><span lang="en">Lab job sheet (with real parts)</span><span lang="ar">ورقة عمل المختبر (بقطع حقيقية)</span><span lang="id">Job sheet lab (dengan komponen asli)</span></h3>
+    <ol class="steps" lang="en">
+      <li>Predict first: 12 V on 1 kΩ, 2.2 kΩ and 4.7 kΩ in parallel. Write the three branch currents and the total. Time: 10 minutes.</li>
+      <li>Build it. Current limit 40 mA. Put the meter (mA range) in series with each branch, then in the supply wire. Time: 20 minutes.</li>
+      <li>Pass: the three branch currents add up to the supply current within 3 %, and each is within 5 % of your prediction.</li>
+    </ol>
+    <ol class="steps" lang="ar">
+      <li>توقّع أولاً: 12 V على 1 kΩ و 2.2 kΩ و 4.7 kΩ على التوازي. اكتب تيارات الفروع الثلاثة والكلي. الوقت: 10 دقائق.</li>
+      <li>ابنِ الدائرة. حد التيار 40 mA. ضع الجهاز (مدى mA) على التوالي مع كل فرع، ثم في سلك المصدر. الوقت: 20 دقيقة.</li>
+      <li>النجاح: تيارات الفروع الثلاثة مجموعها يساوي تيار المصدر ضمن 3 %، وكل واحد ضمن 5 % من توقّعك.</li>
+    </ol>
+    <ol class="steps" lang="id">
+      <li>Prediksi dulu: 12 V pada 1 kΩ, 2,2 kΩ dan 4,7 kΩ paralel. Tulis tiga arus cabang dan totalnya. Waktu: 10 menit.</li>
+      <li>Rakit. Batas arus 40 mA. Pasang meter (rentang mA) seri dengan tiap cabang, lalu di kabel sumber. Waktu: 20 menit.</li>
+      <li>Lulus: tiga arus cabang jumlahnya sama dengan arus sumber dalam 3 %, dan masing-masing dalam 5 % dari prediksimu.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="help">
+    <span class="part-num"><span lang="en">Step 7</span><span lang="ar">الخطوة 7</span><span lang="id">Langkah 7</span></span>
+    <h2><span lang="en">If it does not work</span><span lang="ar">إذا لم يعمل</span><span lang="id">Kalau tidak jalan</span></h2>
+    <p class="lead"><span lang="en">Go down the list. Tick each thing you checked.</span><span lang="ar">اتبع القائمة. ضع علامة على كل شيء فحصته.</span><span lang="id">Ikuti daftar ini. Centang setiap hal yang sudah kamu cek.</span> <span class="check-progress" data-for="basics-4"></span></p>
+    <ul class="checklist" data-key="basics-4">
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The branch currents do not add up to the total?</span><span class="fix">Did you move the meter between measurements? Each time it must be in series, and the supply must stay the same.</span></span><span lang="ar"><span class="q">تيارات الفروع لا يساوي مجموعها الكلي؟</span><span class="fix">هل نقلت الجهاز بين القياسات؟ كل مرة يجب أن يكون على التوالي، ويجب أن يبقى المصدر كما هو.</span></span><span lang="id"><span class="q">Arus cabang tidak jumlahnya sama dengan total?</span><span class="fix">Apakah kamu memindahkan meter antar pengukuran? Setiap kali harus seri, dan sumber harus tetap sama.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The meter reads 0 and the fuse is blown?</span><span class="fix">You put the ammeter across the supply (in parallel). An ammeter always goes in series.</span></span><span lang="ar"><span class="q">الجهاز يقرأ 0 والفيوز محترق؟</span><span class="fix">وضعت الأميتر على المصدر (على التوازي). الأميتر يوضع دائماً على التوالي.</span></span><span lang="id"><span class="q">Meter membaca 0 dan sekering putus?</span><span class="fix">Kamu memasang amperemeter paralel di sumber. Amperemeter selalu dipasang seri.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">The current divider gives the wrong branch?</span><span class="fix">Swap the resistors in the formula. The smaller resistor must get the bigger current.</span></span><span lang="ar"><span class="q">مقسّم التيار يعطي الفرع الخطأ؟</span><span class="fix">بدّل المقاومتين في القانون. المقاومة الأصغر يجب أن تأخذ التيار الأكبر.</span></span><span lang="id"><span class="q">Pembagi arus memberi cabang yang salah?</span><span class="fix">Tukar resistor dalam rumus. Resistor yang lebih kecil harus mendapat arus lebih besar.</span></span></label></li>
+      <li><label><input type="checkbox"><span lang="en"><span class="q">Your answer is negative?</span><span class="fix">Not a mistake. The real current goes the other way to your arrow. Say so, and give the size.</span></span><span lang="ar"><span class="q">إجابتك سالبة؟</span><span class="fix">ليس خطأ. التيار الحقيقي عكس سهمك. اذكر ذلك وأعطِ القيمة.</span></span><span lang="id"><span class="q">Jawabanmu negatif?</span><span class="fix">Bukan kesalahan. Arus sebenarnya berlawanan dengan panahmu. Katakan itu, dan sebut besarnya.</span></span></label></li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Next and previous modules">
+    <a href="3-kvl-divider.html"><small><span lang="en">&larr; Previous module</span><span lang="ar">&rarr; الوحدة السابقة</span><span lang="id">&larr; Modul sebelumnya</span></small><span lang="en">3. KVL and the voltage divider</span><span lang="ar">3. KVL ومقسّم الجهد</span><span lang="id">3. KVL dan pembagi tegangan</span></a>
+    <a class="next" href="5-power-law.html"><small><span lang="en">Next module &rarr;</span><span lang="ar">الوحدة التالية &larr;</span><span lang="id">Modul berikutnya &rarr;</span></small><span lang="en">5. The power law</span><span lang="ar">5. قانون القدرة</span><span lang="id">5. Hukum daya</span></a>
+  </nav>
+  <footer><span lang="en">Basic electronics</span><span lang="ar">أساسيات الإلكترونيات</span><span lang="id">Dasar elektronika</span> · <span lang="en">Module 4</span><span lang="ar">الوحدة 4</span><span lang="id">Modul 4</span> · <a class="ext" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></footer>
+</div>
+<script src="../assets/common.js"></script>
+<script src="../assets/instruments.js"></script>
+<script src="../assets/bench.js"></script>
+<script src="4-kcl.js"></script>
+</body>
+</html>

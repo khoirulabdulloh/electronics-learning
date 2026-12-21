@@ -2,6 +2,15 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (Basic electronics reorder, part 1 of 3)
+
+### Changed
+- Basic electronics is being rebuilt in the order the user chose: 1 Ohm's law, 2 Resistors in series and parallel, 3 KVL and the voltage divider, 4 KCL, 5 The power law, then (next updates) 6 Capacitor, 7 LED, 8 Diodes, 9 Transistor switching, 10 The 555 timer.
+- New modules 1-5 (EN/AR/ID, same 7 steps, checked tasks, job sheets). They replace the old module 1 "Ohm's law, power and Kirchhoff"; `1-ohm-power-kirchhoff.html` now redirects to module 1. Task keys changed (`basics-1-…` became `basics-1-current` etc.), so old ticks of that module are not carried over.
+- The old modules 2-4 (passive parts and RC, diodes and transistor switches, 555) stay for now under "Being moved". Their order changes in the next two updates.
+- Contest map: `basics1` now points to module 3 (KVL and divider).
+- Rectifiers and transistor amplification are no longer in Basic. They are notes for a future power analog course (not created yet).
+
 ## 2026-12-21 (Dashboard picture)
 
 ### Changed
