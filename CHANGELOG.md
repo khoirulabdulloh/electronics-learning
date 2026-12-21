@@ -2,6 +2,9 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (Capacitor lab inside Basic module 6)
+- `basics/6-capacitor`: the charge/discharge capacitor lab (battery, switch, tank, LED) now sits in step 3 next to the RC curve, EN/AR/ID. Script moved into `6-capacitor.js`, styles into `style.css`. `capacitor-lab.html` stays as the old standalone page.
+
 ## 2026-12-21 (Basic electronics reorder, part 3 of 3)
 
 ### Changed

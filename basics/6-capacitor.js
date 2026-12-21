@@ -103,3 +103,119 @@
     hints: [X("R = 1 ÷ (6.283 × 1000 × 0.00000001) = 15 915 Ω.", "‏R = 1 ÷ (6.283 × 1000 × 0.00000001) = 15 915 Ω.", "R = 1 ÷ (6,283 × 1000 × 0,00000001) = 15 915 Ω."), X("E12 near 15.9: 15 or 18. 15 is closer.", "قيم E12 قرب 15.9: 15 أو 18. الـ 15 أقرب.", "E12 dekat 15,9: 15 atau 18. 15 lebih dekat.")]
   });
 })();
+
+// Capacitor lab (moved in from capacitor-lab.html)
+(function () {
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n) {
+    if (!isFinite(n)) return "–";
+    return parseFloat(n.toPrecision(12)).toLocaleString("en-US", { maximumFractionDigits: 15 });
+  }
+
+  var cpMode = "charge", cpQ = 0, cpOffset = 0, cpLast = null;
+  var cpC = document.getElementById("cp-c");
+  var cpBlade = document.getElementById("cp-blade");
+  var cpDotsG = document.getElementById("cp-dots");
+  var cpPlus = document.getElementById("cp-plus"), cpMinus = document.getElementById("cp-minus");
+  var cpWater = document.getElementById("cp-water"), cpTank = document.getElementById("cp-tank");
+  var cpGlow = document.getElementById("cp-glow"), cpLed = document.getElementById("cp-led");
+  var cpBar = document.getElementById("cp-bar"), cpSay = document.getElementById("cp-say");
+  var cpBtnC = document.getElementById("cp-charge"), cpBtnD = document.getElementById("cp-discharge");
+  // Current paths, each starting where conventional current leaves the + side.
+  var cpPaths = {
+    charge: [[80, 250], [80, 50], [270, 50], [320, 80], [320, 250], [80, 250]],
+    discharge: [[320, 250], [320, 80], [370, 50], [560, 50], [560, 250], [320, 250]]
+  };
+  function pathLen(pts) {
+    var L = 0;
+    for (var i = 0; i < pts.length - 1; i++) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+    return L;
+  }
+  function pathPoint(pts, d, L) {
+    d = ((d % L) + L) % L;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var a = pts[i], b = pts[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d <= len) { var t = d / len; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+      d -= len;
+    }
+    return pts[0];
+  }
+  var cpDots = [];
+  for (var j = 0; j < 30; j++) {
+    var cd = document.createElementNS(SVGNS, "circle");
+    cd.setAttribute("r", "5");
+    cpDotsG.appendChild(cd);
+    cpDots.push(cd);
+  }
+  function cpTau() { return parseInt(cpC.value, 10) / 1000 * 5; } // seconds: bigger capacitor, slower
+  function cpDrawDots(flow) {
+    var pts = cpPaths[cpMode], L = pathLen(pts), gap = L / cpDots.length;
+    for (var i = 0; i < cpDots.length; i++) {
+      var p = pathPoint(pts, cpOffset + i * gap, L);
+      var hidden = flow < 0.03 ||
+        (p[0] === 80 && p[1] > 108 && p[1] < 192) ||      // inside the battery
+        (p[0] === 320 && p[1] > 132 && p[1] < 168);        // between the plates
+      cpDots[i].setAttribute("cx", p[0].toFixed(1));
+      cpDots[i].setAttribute("cy", p[1].toFixed(1));
+      cpDots[i].setAttribute("opacity", hidden ? 0 : Math.min(1, 0.25 + flow).toFixed(2));
+    }
+  }
+  function cpDraw(flow) {
+    var C = parseInt(cpC.value, 10);
+    var tw = 30 + C / 1000 * 50;
+    cpTank.setAttribute("width", tw.toFixed(0));
+    cpTank.setAttribute("x", (460 - tw / 2).toFixed(0));
+    cpWater.setAttribute("x", (463 - tw / 2).toFixed(0));
+    cpWater.setAttribute("width", (tw - 6).toFixed(0));
+    cpWater.setAttribute("height", (cpQ * 94).toFixed(1));
+    cpWater.setAttribute("y", (204 - cpQ * 94).toFixed(1));
+    // charges sitting on the plates: a bigger capacitor holds more of them
+    var marks = Math.round(cpQ * C / 100), plus = "", minus = "";
+    for (var i = 0; i < marks; i++) {
+      var x = 264 + (i + 0.5) * (112 / Math.max(marks, 4));
+      plus += '<text x="' + x.toFixed(1) + '" y="130">+</text>';
+      minus += '<text x="' + x.toFixed(1) + '" y="182">−</text>';
+    }
+    cpPlus.innerHTML = plus; cpMinus.innerHTML = minus;
+    var V = cpQ * 6;
+    var led = cpMode === "discharge" ? cpQ : 0;
+    cpGlow.setAttribute("opacity", (led * 0.8).toFixed(2));
+    cpLed.setAttribute("fill", led > 0.08 ? "#FFE45C" : "#EFEBD2");
+    document.getElementById("cp-ledtext").textContent = led > 0.6 ? I18N.t({en:"bright",ar:"ساطع",id:"terang"}) : led > 0.25 ? I18N.t({en:"on",ar:"مضاء",id:"nyala"}) : led > 0.08 ? I18N.t({en:"dim",ar:"خافت",id:"redup"}) : I18N.t({en:"off",ar:"مطفأ",id:"mati"});
+    cpBar.style.width = (cpQ * 100).toFixed(0) + "%";
+    var pct = Math.round(cpQ * 100), msg;
+    if (cpMode === "charge") msg = pct >= 99 ? I18N.t({"en":"<mark>Full!</mark> The capacitor now holds 6 V, like the battery.","ar":"<mark>ممتلئ!</mark> يحمل المكثف الآن 6 فولت، مثل البطارية.","id":"<mark>Penuh!</mark> Kapasitor sekarang menyimpan 6 V, seperti baterai."}) : I18N.f({en:"Charging… <mark>{p}% full</mark>, {v} V",ar:"جارٍ الشحن… <mark>{p}% ممتلئ</mark>، {v} فولت",id:"Mengisi… <mark>{p}% penuh</mark>, {v} V"},{p:pct,v:fmt(Math.round(V * 10) / 10)});
+    else msg = pct <= 1 ? I18N.t({"en":"<mark>Empty.</mark> All the stored charge has been used.","ar":"<mark>فارغ.</mark> استُخدمت كل الشحنة المخزنة.","id":"<mark>Kosong.</mark> Semua muatan yang tersimpan sudah terpakai."}) : I18N.f({en:"Discharging… the stored charge lights the LED: <mark>{p}% left</mark>, {v} V",ar:"جارٍ التفريغ… الشحنة المخزنة تضيء LED: <mark>{p}% متبقٍّ</mark>، {v} فولت",id:"Mengosongkan… muatan tersimpan menyalakan LED: <mark>{p}% tersisa</mark>, {v} V"},{p:pct,v:fmt(Math.round(V * 10) / 10)});
+    cpSay.innerHTML = msg;
+    cpDrawDots(flow);
+  }
+  function cpTick(t) {
+    var dt = cpLast === null ? 0 : Math.min(0.05, (t - cpLast) / 1000);
+    cpLast = t;
+    var tau = cpTau();
+    if (cpMode === "charge") cpQ += (1 - cpQ) * (dt / tau);
+    else cpQ -= cpQ * (dt / tau);
+    if (cpQ > 0.995) cpQ = 1;
+    if (cpQ < 0.005) cpQ = 0;
+    var flow = cpMode === "charge" ? 1 - cpQ : cpQ; // current is biggest at the start
+    if (!reduceMotion) cpOffset += (30 + 250 * flow) * dt;
+    cpDraw(reduceMotion ? 0 : flow);
+    requestAnimationFrame(cpTick);
+  }
+  function cpSet(mode) {
+    cpMode = mode;
+    cpBtnC.setAttribute("aria-pressed", mode === "charge");
+    cpBtnD.setAttribute("aria-pressed", mode === "discharge");
+    cpBlade.setAttribute("x2", mode === "charge" ? 270 : 370);
+    cpOffset = 0;
+  }
+  cpBtnC.addEventListener("click", function () { cpSet("charge"); });
+  cpBtnD.addEventListener("click", function () { cpSet("discharge"); });
+  cpC.addEventListener("input", function () {
+    document.getElementById("cp-cval").textContent = cpC.value + " µF";
+    document.getElementById("cp-ctext").textContent = cpC.value + " µF";
+  });
+  cpSet("charge");
+  requestAnimationFrame(cpTick);
+})();

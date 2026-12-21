@@ -89,9 +89,9 @@
       <div><b>Kalkulator</b><span>Atau kalkulator di HP.</span></div>
       <div><b>Lab (pilihan)</b><span>Power supply, multimeter, kapasitor 100 µF, resistor 10 kΩ, stopwatch.</span></div>
     </div>
-    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="5-power-law.html">module 5</a> first. For the animation of charge, open the <a href="capacitor-lab.html">capacitor lab</a>.</p>
-    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="5-power-law.html">الوحدة 5</a>. للرسم المتحرك للشحنة افتح <a href="capacitor-lab.html">مختبر المكثف</a>.</p>
-    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="5-power-law.html">modul 5</a> dulu. Untuk animasi muatan, buka <a href="capacitor-lab.html">lab kapasitor</a>.</p>
+    <p class="note" lang="en"><strong>Before you start</strong>Do <a href="5-power-law.html">module 5</a> first. The capacitor lab is in step 3.</p>
+    <p class="note" lang="ar"><strong>قبل أن تبدأ</strong>ابدأ بـ <a href="5-power-law.html">الوحدة 5</a>. مختبر المكثف في الخطوة 3.</p>
+    <p class="note" lang="id"><strong>Sebelum mulai</strong>Kerjakan <a href="5-power-law.html">modul 5</a> dulu. Lab kapasitor ada di langkah 3.</p>
   </section>
 
   <section class="part" id="words">
@@ -138,10 +138,167 @@
     <div class="lab">
       <h3><span lang="en">Charge a capacitor</span><span lang="ar">اشحن مكثفاً</span><span lang="id">Isi kapasitor</span></h3>
       <div id="rcTry"></div>
-      <p class="note" lang="en"><strong>Find out</strong>Set R = 10 kΩ and C = 100 µF. Find τ. Put t on τ. Is the voltage 63 % of 9 V? For a picture of the charge moving, open the <a href="capacitor-lab.html">capacitor lab</a>.</p>
-      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل R = 10 kΩ و C = 100 µF. أوجد τ. ضع t على τ. هل الجهد 63 % من 9 V؟ لرؤية الشحنة تتحرك افتح <a href="capacitor-lab.html">مختبر المكثف</a>.</p>
-      <p class="note" lang="id"><strong>Cari tahu</strong>Set R = 10 kΩ dan C = 100 µF. Cari τ. Taruh t di τ. Apakah tegangan 63 % dari 9 V? Untuk melihat muatan bergerak, buka <a href="capacitor-lab.html">lab kapasitor</a>.</p>
+      <p class="note" lang="en"><strong>Find out</strong>Set R = 10 kΩ and C = 100 µF. Find τ. Put t on τ. Is the voltage 63 % of 9 V? To see the charge move, use the capacitor lab below.</p>
+      <p class="note" lang="ar"><strong>اكتشف</strong>اجعل R = 10 kΩ و C = 100 µF. أوجد τ. ضع t على τ. هل الجهد 63 % من 9 V؟ لرؤية الشحنة تتحرك استخدم مختبر المكثف أدناه.</p>
+      <p class="note" lang="id"><strong>Cari tahu</strong>Set R = 10 kΩ dan C = 100 µF. Cari τ. Taruh t di τ. Apakah tegangan 63 % dari 9 V? Untuk melihat muatan bergerak, pakai lab kapasitor di bawah.</p>
     </div>
+<div class="lab cap-lab">…</div> block, the CSS and the script into a lesson page.
+      Styles and colours match basic-electronics.html.
+    -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <style>
+      :root {
+        --paper: #EEF4FA;
+        --grid: rgba(34, 99, 201, 0.09);
+        --sheet: #FFFFFF;
+        --ink: #1B2A41;
+        --ink-soft: #4A5A72;
+        --line: #D3DFEC;
+        --marker: #FFE45C;
+        --volt: #2563C9;
+        --farad: #1E8C5A;
+        --farad-bg: #E3F4EB;
+        box-sizing: border-box;
+      }
+      *, *::before, *::after { box-sizing: inherit; }
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 26px 26px;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+      mark { background: linear-gradient(transparent 52%, var(--marker) 52%); color: inherit; padding: 0 2px; }
+      button:focus-visible, input:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+    
+      .lab { background: #F5F9FD; border: 2px solid var(--volt); border-radius: 16px; padding: 18px; margin: 20px 0; }
+      .lab h3 { margin-top: 0; color: var(--volt); font-size: 1.25rem; }
+      .lab label { font-weight: 500; }
+      .lab-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .result { margin-top: 14px; font-size: 1.05rem; font-weight: 700; }
+      .explain { margin-top: 4px; color: var(--ink-soft); font-size: 1rem; }
+    
+      .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+      .seg button { font: inherit; border: 0; background: #fff; color: var(--ink); padding: 7px 14px; cursor: pointer; }
+      .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    
+      .cap-lab svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+      .cl-controls { margin-top: 14px; }
+      .cl-controls label { display: block; margin-bottom: 4px; }
+      .cl-controls input[type="range"] { width: 100%; height: 28px; accent-color: var(--farad); }
+      .cl-ends { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--ink-soft); }
+      .cl-gauge { height: 14px; border-radius: 999px; background: var(--farad-bg); border: 1.5px solid var(--farad); margin-top: 14px; overflow: hidden; }
+      .cl-gauge div { height: 100%; width: 0%; background: var(--farad); border-radius: 999px; transition: width 0.25s; }
+    </style>
+    <script src="../assets/i18n.js"></script>
+    <script src="../assets/brand.js"></script>
+    <link href="../assets/brand.css" rel="stylesheet"/>
+    </head>
+    <body>
+    <div class="wrap">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;padding:14px 0 0;font-size:0.95rem;font-weight:600"><a href="../index.html" lang="en" style="color:#1B2A41;text-decoration:none">← All courses</a>
+    <a href="../index.html" lang="ar" style="color:#1B2A41;text-decoration:none">→ كل الدورات</a>
+    <a href="../index.html" lang="id" style="color:#1B2A41;text-decoration:none">← Semua kursus</a><span style="color:#4A5A72">/</span><a href="index.html" lang="en" style="color:#1B2A41;text-decoration:none">Basic electronics</a>
+    <a href="index.html" lang="ar" style="color:#1B2A41;text-decoration:none">الإلكترونيات الأساسية</a>
+    <a href="index.html" lang="id" style="color:#1B2A41;text-decoration:none">Elektronika dasar</a></div>
+    <div class="lab cap-lab" id="cap-lab">
+    <h3 lang="en">Try it: the capacitor lab</h3>
+    <h3 lang="ar">جرّبها: مختبر المكثف</h3>
+    <h3 lang="id">Coba: lab kapasitor</h3>
+    <p class="explain" lang="en" style="margin-top:0">Press <strong>Charge</strong> to fill the capacitor from the battery. Then press <strong>Discharge</strong> to let the stored charge light the LED.</p>
+    <p class="explain" lang="ar" style="margin-top:0">اضغط <strong>Charge</strong> لتملأ المكثف من البطارية. ثم اضغط <strong>Discharge</strong> ليضيء LED بالشحنة المخزنة.</p>
+    <p class="explain" lang="id" style="margin-top:0">Tekan <strong>Charge</strong> untuk mengisi kapasitor dari baterai. Lalu tekan <strong>Discharge</strong> agar muatan yang tersimpan menyalakan LED.</p>
+    <svg aria-label="A battery, a switch, a capacitor and an LED. The switch sends charge from the battery into the capacitor, or from the capacitor through the LED." data-label-ar="بطارية ومفتاح ومكثف وLED. يرسل المفتاح الشحنة من البطارية إلى المكثف، أو من المكثف عبر LED." data-label-id="Baterai, saklar, kapasitor, dan LED. Saklar mengirim muatan dari baterai ke kapasitor, atau dari kapasitor lewat LED." id="cp-svg" role="img" viewbox="0 0 680 300">
+    <g font-family="Inter, sans-serif">
+    <!-- wires -->
+    <g fill="none" stroke="#1B2A41" stroke-linejoin="round" stroke-width="4">
+    <polyline points="270,50 80,50 80,250 560,250 560,50 370,50"></polyline>
+    <line x1="320" x2="320" y1="80" y2="138"></line>
+    <line x1="320" x2="320" y1="162" y2="250"></line>
+    </g>
+    <!-- switch -->
+    <circle cx="270" cy="50" fill="#fff" r="6" stroke="#1B2A41" stroke-width="3"></circle>
+    <circle cx="370" cy="50" fill="#fff" r="6" stroke="#1B2A41" stroke-width="3"></circle>
+    <line id="cp-blade" stroke="#1B2A41" stroke-linecap="round" stroke-width="5" x1="320" x2="270" y1="80" y2="50"></line>
+    <circle cx="320" cy="80" fill="#1B2A41" r="6"></circle>
+    <text fill="#4A5A72" font-size="15" lang="en" text-anchor="middle" x="320" y="24">switch</text>
+    <text fill="#4A5A72" font-size="15" lang="ar" text-anchor="middle" x="320" y="24">المفتاح</text>
+    <text fill="#4A5A72" font-size="15" lang="id" text-anchor="middle" x="320" y="24">saklar</text>
+    <!-- tank -->
+    <rect fill="#fff" height="100" id="cp-tank" rx="6" stroke="#1E8C5A" stroke-width="3" width="60" x="430" y="110"></rect>
+    <rect fill="#BFE0FA" height="0" id="cp-water" width="54" x="433" y="207"></rect>
+    <text fill="#1E8C5A" font-size="14" lang="en" text-anchor="middle" x="460" y="230">like a tank</text>
+    <text fill="#1E8C5A" font-size="14" lang="ar" text-anchor="middle" x="460" y="230">مثل خزان</text>
+    <text fill="#1E8C5A" font-size="14" lang="id" text-anchor="middle" x="460" y="230">seperti tangki</text>
+    <!-- LED glow -->
+    <circle cx="560" cy="150" fill="#FFE45C" id="cp-glow" opacity="0" r="34"></circle>
+    <!-- moving charges -->
+    <g fill="#D9621E" id="cp-dots"></g>
+    <!-- battery -->
+    <rect fill="#fff" height="84" width="36" x="62" y="108"></rect>
+    <line stroke="#2563C9" stroke-width="5" x1="58" x2="102" y1="140" y2="140"></line>
+    <line stroke="#2563C9" stroke-width="8" x1="68" x2="92" y1="156" y2="156"></line>
+    <text fill="#2563C9" font-size="16" font-weight="700" text-anchor="end" x="50" y="136">+</text>
+    <text fill="#2563C9" font-size="18" font-weight="700" lang="en" x="108" y="144">Battery</text>
+    <text fill="#2563C9" font-size="18" font-weight="700" lang="ar" x="108" y="144">بطارية</text>
+    <text fill="#2563C9" font-size="18" font-weight="700" lang="id" x="108" y="144">Baterai</text>
+    <text fill="#2563C9" font-size="16" x="108" y="166">6 V</text>
+    <!-- capacitor plates -->
+    <rect fill="#fff" height="26" width="116" x="262" y="137"></rect>
+    <line stroke="#1E8C5A" stroke-width="6" x1="264" x2="376" y1="138" y2="138"></line>
+    <line stroke="#1E8C5A" stroke-width="6" x1="264" x2="376" y1="162" y2="162"></line>
+    <g fill="#D9621E" font-size="16" font-weight="700" id="cp-plus" text-anchor="middle"></g>
+    <g fill="#2563C9" font-size="16" font-weight="700" id="cp-minus" text-anchor="middle"></g>
+    <text fill="#1E8C5A" font-size="18" font-weight="700" lang="en" x="330" y="205">Capacitor</text>
+    <text fill="#1E8C5A" font-size="18" font-weight="700" lang="ar" x="330" y="205">مكثف</text>
+    <text fill="#1E8C5A" font-size="18" font-weight="700" lang="id" x="330" y="205">Kapasitor</text>
+    <text fill="#1E8C5A" font-size="16" id="cp-ctext" x="330" y="227">470 µF</text>
+    <!-- LED -->
+    <rect fill="#fff" height="44" width="36" x="542" y="128"></rect>
+    <polygon fill="#EFEBD2" id="cp-led" points="544,132 576,132 560,160" stroke="#1B2A41" stroke-linejoin="round" stroke-width="3"></polygon>
+    <line stroke="#1B2A41" stroke-width="3" x1="544" x2="576" y1="162" y2="162"></line>
+    <text fill="#1B2A41" font-size="18" font-weight="700" x="602" y="144">LED</text>
+    <text fill="#1B2A41" font-size="16" id="cp-ledtext" lang="en" x="602" y="166">off</text>
+    <text fill="#1B2A41" font-size="16" id="cp-ledtext" lang="ar" x="602" y="166">مطفأ</text>
+    <text fill="#1B2A41" font-size="16" id="cp-ledtext" lang="id" x="602" y="166">mati</text>
+    </g>
+    </svg>
+    <div class="lab-row" style="margin-top:14px">
+    <div aria-label="Switch position" class="seg" data-label-ar="وضع المفتاح" data-label-id="Posisi saklar" role="group">
+    <button aria-pressed="true" id="cp-charge" lang="en" type="button">Charge</button>
+    <button aria-pressed="true" id="cp-charge" lang="ar" type="button">اشحن</button>
+    <button aria-pressed="true" id="cp-charge" lang="id" type="button">Isi muatan</button>
+    <button aria-pressed="false" id="cp-discharge" lang="en" type="button">Discharge (light the LED)</button>
+    <button aria-pressed="false" id="cp-discharge" lang="ar" type="button">فرّغ (أضئ LED)</button>
+    <button aria-pressed="false" id="cp-discharge" lang="id" type="button">Kosongkan (nyalakan LED)</button>
+    </div>
+    </div>
+    <div class="cl-controls">
+    <label for="cp-c" lang="en">Capacitance (tank size): <strong id="cp-cval" style="color:var(--farad)">470 µF</strong></label>
+    <label for="cp-c" lang="ar">السعة (حجم الخزان): <strong id="cp-cval" style="color:var(--farad)">470 µF</strong></label>
+    <label for="cp-c" lang="id">Kapasitansi (ukuran tangki): <strong id="cp-cval" style="color:var(--farad)">470 µF</strong></label>
+    <input id="cp-c" max="1000" min="100" step="10" type="range" value="470"/>
+    <div class="cl-ends"><span lang="en">small tank</span>
+    <span lang="ar">خزان صغير</span>
+    <span lang="id">tangki kecil</span><span lang="en">big tank</span>
+    <span lang="ar">خزان كبير</span>
+    <span lang="id">tangki besar</span></div>
+    </div>
+    <div aria-hidden="true" class="cl-gauge"><div id="cp-bar"></div></div>
+    <p aria-live="polite" class="result" id="cp-say"></p>
+    <p class="explain" lang="en">A <mark>bigger capacitor</mark> is like a bigger tank: it takes longer to fill, stores more charge, and keeps the LED on for longer.</p>
+    <p class="explain" lang="ar"><mark>المكثف الأكبر</mark> مثل خزان أكبر: يستغرق ملؤه وقتاً أطول، ويخزّن شحنة أكثر، ويُبقي LED مضاءً مدة أطول.</p>
+    <p class="explain" lang="id"><mark>Kapasitor yang lebih besar</mark> seperti tangki yang lebih besar: butuh waktu lebih lama untuk terisi, menyimpan muatan lebih banyak, dan menjaga LED menyala lebih lama.</p>
+    </div>
+    
   </section>
 
   <section class="part" id="pattern">
