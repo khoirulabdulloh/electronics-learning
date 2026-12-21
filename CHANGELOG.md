@@ -2,6 +2,16 @@
 
 All notable changes to the Electronics Learning site. Newest first.
 
+## 2026-12-21 (16-Electronics theme)
+
+### Changed
+- New name and theme: the site is now **16-Electronics** (Skill 16 = Electronics). Tab titles are "16-Electronics" on the dashboard and "Lesson · 16-Electronics" on every other page, in EN/AR/ID.
+- WorldSkills look from the official brand book v3.1: navy header and footer, official white logo (`assets/brand/worldskills-white.png`, copied unchanged from the logo pack), palette tokens (`--ws-*`) and a brighter marker yellow, magenta rule under part titles, Inter font (the brand's free web substitute for Frutiger).
+- One header on every page (`assets/brand.js` + `assets/brand.css`): logo, name, and a single language dropdown (keyboard: Esc, arrows) that replaces the three language buttons.
+- One footer on every page: motto (EN/AR/ID), copyright and CC BY-NC 4.0 link. Old footers that only repeated the licence are removed; lesson footers stay.
+- Dashboard: isometric building-block art, coloured card shadows, the "suggested order" row removed.
+- The logo is not covered by the CC BY-NC licence; see `assets/brand/README.md`.
+
 ## 2026-12-20 (Shorter dashboard text)
 
 ### Changed

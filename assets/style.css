@@ -1,15 +1,15 @@
 /* Shared style for the Arduino beginner module (module/*.html).
-   Based on the lesson pages in the parent folder: light theme, Lexend, grid paper. */
+   Based on the lesson pages in the parent folder: light theme, Inter, grid paper. */
 :root {
-  --paper: #EEF4FA;
-  --grid: rgba(34, 99, 201, 0.09);
+  --paper: #F3F7FB;
+  --grid: rgba(0, 55, 100, 0.06);
   --sheet: #FFFFFF;
-  --ink: #1B2A41;
+  --ink: #0F2745;
   --ink-soft: #4A5A72;
   --line: #D3DFEC;
-  --marker: #FFE45C;
-  --volt: #2563C9;
-  --volt-bg: #E6EFFC;
+  --marker: #FEE300;
+  --volt: #00709A;
+  --volt-bg: #E3F3F9;
   --amp: #D9621E;
   --amp-bg: #FDEEE3;
   --ohm: #7A4BC2;
@@ -19,6 +19,7 @@
   --arduino: #00878F;
   --arduino-bg: #E0F3F4;
   --red: #C62F2F;
+  --ws-navy: #003764; --ws-mag: #D51067; --ws-yellow: #FEE300; --ws-sky: #72D0EB; --ws-teal: #8AE2D1; --ws-blue: #0084AD; --ws-orange: #FF6C0C; --ws-purple: #4A0D66;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -28,7 +29,7 @@ html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 16px); scroll-be
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
-  font-family: "Lexend", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background-color: var(--paper);
   background-image:
@@ -391,13 +392,16 @@ figure.wide figcaption { position: sticky; left: 0; }
 .vkeypad .keys button.abc { background: #F2C230; }
 .vkeypad .keys button:active { transform: translateY(2px); background: var(--amp); color: #fff; }
 
+/* section titles: magenta rule (WorldSkills brand book style) */
+section.part > h2::after { content: ""; display: block; height: 5px; width: 100%; background: var(--ws-mag); border-radius: 2px; margin-top: 10px; }
+
 /* ---------- languages (assets/i18n.js): picker, draft note, right-to-left for Arabic ---------- */
 .lang-pick { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .lang-pick a { font-size: 0.88rem; font-weight: 600; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 12px; background: #fff; color: var(--ink); text-decoration: none; }
 .lang-pick a[aria-current] { background: var(--ink); color: #fff; }
 .draft-note { margin: 10px 0 0; max-width: none; font-size: 0.88rem; color: #6B5A00; background: #FFF8D6; border: 1.5px dashed #C9A800; border-radius: 10px; padding: 4px 12px; }
-html[lang="ar"] body { font-family: "Noto Sans Arabic", "Lexend", "Segoe UI", Tahoma, sans-serif; line-height: 1.85; }
-html[lang="ar"] svg { font-family: "Lexend", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; line-height: normal; }
+html[lang="ar"] body { font-family: "Noto Sans Arabic", "Inter", "Segoe UI", Tahoma, sans-serif; line-height: 1.85; }
+html[lang="ar"] svg { font-family: "Inter", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; line-height: normal; }
 html[lang="ar"] svg text { unicode-bidi: plaintext; }
 html[lang="ar"] .hero h1, html[lang="ar"] h2 { letter-spacing: 0; line-height: 1.35; }
 /* code, drawings and monitors always read left to right */
@@ -464,7 +468,7 @@ details.level .lvl-body { padding: 0 16px 14px; }
 .bitrow .gap { width: 10px; flex: none; }
 .readout { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .readout span { font-family: Consolas, monospace; font-weight: 700; font-size: 1.05rem; background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 12px; }
-.readout span i { unicode-bidi: isolate; font-style: normal; font-family: "Lexend", sans-serif; font-weight: 600; font-size: 0.8rem; color: var(--ink-soft); margin-inline-end: 6px; }
+.readout span i { unicode-bidi: isolate; font-style: normal; font-family: "Inter", sans-serif; font-weight: 600; font-size: 0.8rem; color: var(--ink-soft); margin-inline-end: 6px; }
 .oplab select, .oplab input { font: inherit; padding: 5px 8px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
 .oplab .codeline { font-family: Consolas, monospace; font-weight: 700; background: #17212F; color: #E6EDF3; border-radius: 10px; padding: 8px 12px; direction: ltr; text-align: left; overflow-x: auto; white-space: pre; }
 @media (max-width: 520px) { .bitrow { gap: 3px; } .bitrow button { flex-basis: 40px; } .bitrow button b { font-size: 1.15rem; } .bitrow .gap { width: 4px; } }
@@ -490,7 +494,7 @@ details.level .lvl-body { padding: 0 16px 14px; }
 .i2c-clock { display: inline-block; font-family: Consolas, monospace; font-weight: 800; font-size: 1.1rem; background: #17212F; color: #9ECE6A; border-radius: 8px; padding: 2px 10px; direction: ltr; }
 .i2c-regs { min-width: 0; font-family: Consolas, monospace; font-size: 0.82rem; margin-top: 6px; }
 .i2c-regs th, .i2c-regs td { padding: 2px 6px; }
-.i2c-regs th { font-family: "Lexend", sans-serif; }
+.i2c-regs th { font-family: "Inter", sans-serif; }
 .i2c-regs tr.ptr td { background: #FFF4B8; }
 .i2c-log { margin-top: 10px; }
 .i2c-log small { font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }

@@ -317,7 +317,7 @@
       var all = []; plotData.forEach(function (r) { all = all.concat(r); });
       var lo = Math.min(0, Math.min.apply(null, all.length ? all : [0])), hi = Math.max.apply(null, all.length ? all : [1]);
       if (hi === lo) hi = lo + 1;
-      c.strokeStyle = "#D3DFEC"; c.fillStyle = "#4A5A72"; c.font = "11px Lexend, sans-serif"; c.lineWidth = 1;
+      c.strokeStyle = "#D3DFEC"; c.fillStyle = "#4A5A72"; c.font = "11px Inter, sans-serif"; c.lineWidth = 1;
       for (var k = 0; k <= 4; k++) {
         var yv = lo + (hi - lo) * k / 4, yy = H - 10 - (H - 20) * k / 4;
         c.beginPath(); c.moveTo(pad, yy); c.lineTo(W - 6, yy); c.stroke();

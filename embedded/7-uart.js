@@ -47,7 +47,7 @@
       var stopV = lvl(t0 + 9.5 * r), startV = lvl(t0 + 0.5 * r);
       var same = val === code && stopV === 1 && startV === 0;
       var pr = val >= 32 && val < 127 ? String.fromCharCode(val) : "·";
-      el("text", { x: 8, y: 190, "font-size": 11, fill: "#4A5A72", "font-family": "Lexend, sans-serif" }, svg, "▮ " + T({ en: "the receiver looks at the wire here", ar: "المستقبِل ينظر إلى السلك هنا", id: "penerima melihat kabel di sini" }));
+      el("text", { x: 8, y: 190, "font-size": 11, fill: "#4A5A72", "font-family": "Inter, sans-serif" }, svg, "▮ " + T({ en: "the receiver looks at the wire here", ar: "المستقبِل ينظر إلى السلك هنا", id: "penerima melihat kabel di sini" }));
       read.innerHTML = "<span>" + T({ en: "sent", ar: "مُرسَل", id: "dikirim" }) + ": " + (code >= 32 && code < 127 ? ch : "·") + " = " + hex(code) + "</span><span>" + T({ en: "received", ar: "مُستلَم", id: "diterima" }) + ": " + pr + " = " + hex(val) + "</span><span>1 bit = " + Math.round(1e6 / tx) + " µs</span>";
       note.className = same ? "good" : "bad";
       note.textContent = same
